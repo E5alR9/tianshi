@@ -187,8 +187,9 @@ function step(sim,keys,dt,sfx=()=>{}){
  if(sim.over)return;
  sim.elapsed+=dt;sim.timer-=dt;sim.shake*=exp(-dt*10);
  for(let car of cars){
-  if(sim.rundown&&car.finish!==null)continue;
-  const c=car,m=c.model,i=c.i,own=i===0,grip=m.grip*.01;
+  // In the isolated classic post-race clone, every driver keeps circulating.
+  // Recorded finish timestamps remain immutable; the player is now AI-driven.
+  const c=car,m=c.model,i=c.i,own=i===0&&!sim.rundown,grip=m.grip*.01;
   const start=t.view(c.d,c.x);
   let p=t.view(c.d+10),ahead=t.view(c.d+33),next=t.view(c.d+64),bend=.64*p.k+.36*ahead.k,k=abs(bend);
   const input=limit((+!!keys.right)-(+!!keys.left)+(keys.axis||0),-1,1);
@@ -214,7 +215,7 @@ function step(sim,keys,dt,sfx=()=>{}){
    }
    steer=limit((limit(target,-6.8,6.8)-c.x)*.24,-1,1);
    gas=sin(phase*1.6)>.87&&c.v>44;
-   let adjust=limit((me.d-c.d)/1850,-.056,.047);
+   let adjust=limit(((sim.rundown?sim.finishReferenceD:me.d)-c.d)/1850,-.056,.047);
    goal=(84+i*1.03+sin(phase)*4)*(skill+adjust)*(1-min(.30,max(k,abs(next.k)*.81)*26));
   }else{
    let chase=cars.some(o=>o!==me&&o.d-me.d>4.25&&o.d-me.d<27&&abs(o.x-me.x)<1.95);

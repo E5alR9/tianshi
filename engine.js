@@ -1146,16 +1146,16 @@ function gridCamera(s,chase,width=W,height=H){
  from.y+=ang(chase.y-from.y)*w;
  return from
 }
-// Isolated post-race cinematic candidate. Camera observes rigid chassis only.
+// Live post-race cinematic. Observe rigid pose or the actual classic clone pose.
 // Shot changes are intentional cuts; the simulation and results are untouched.
 function postFinishCamera(s,width=W,height=H){
- const t=s.track,m=s.me,a=m.phys.origin,stamp=max(0,s.postElapsed||0);
+ const t=s.track,m=s.me,a=m.phys?.origin||t.view(m.d,m.x,m.y+m.ramp+.009),stamp=max(0,s.postElapsed||0);
  const duration=5.2,scene=floor(stamp/duration),shot=mod(scene,4),phase=mod(stamp,duration)/duration;
  const ease=phase*phase*(3-2*phase),tall=width<height,prev=s.finishCamera;
  const dt=prev&&stamp>=prev.time?min(.12,stamp-prev.time):0;
  const same=prev&&prev.scene===scene&&stamp>=prev.time;
  // Horizontal forward from the live body basis (model -Y), not scripted d.
- const f=m.phys.basis?.[1],road=t.view(m.d,m.x),heading=f&&hypot(f[0],f[2])>.25?atan2(-f[0],-f[2]):m.phys.heading??road.h;
+ const f=m.phys?.basis?.[1],road=t.view(m.d,m.x),heading=f&&hypot(f[0],f[2])>.25?atan2(-f[0],-f[2]):m.phys?.heading??(road.h+(m.slip||0));
  const h=prev&&dt>0?prev.heading+ang(heading-prev.heading)*(1-exp(-dt*7)):same?prev.heading:heading;
  const sx=cos(h),sz=-sin(h),fx=sin(h),fz=cos(h);
  // Alternate orbit side only between cuts. Unobstructed, roomier lane wins
@@ -1192,12 +1192,12 @@ function postFinishCamera(s,width=W,height=H){
   const x=a.x+sx*side+fx*back,z=a.z+sz*side+fz*back;
   return {x,z,y:max(a.y+lift,surfaceAt(x,z)+.80)}
  };
- const sweep=p=>s.rigid.cameraClearance?limit(s.rigid.cameraClearance(from,p),0,1):1;
+ const sweep=p=>s.rigid?.cameraClearance?limit(s.rigid.cameraClearance(from,p),0,1):1;
  const dist=p=>hypot(p.x-from.x,p.y-from.y,p.z-from.z);
  // Geometry sweep ignores dynamic cars intentionally. Reject camera inside
  // another chassis by its live bounding sphere; sweep against static
  // surfaces first, then prefer original composition or elevated alternative.
- const dynamicRoom=p=>s.cars.every(c=>c===m||!c.phys||hypot(p.x-c.phys.origin.x,p.y-c.phys.origin.y-.65,p.z-c.phys.origin.z)>2.9);
+ const dynamicRoom=p=>s.cars.every(c=>{if(c===m)return true;const pos=c.phys?.origin||t.view(c.d,c.x,c.y+c.ramp+.009);return hypot(p.x-pos.x,p.y-pos.y-.65,p.z-pos.z)>2.9});
  const choose=(side)=>{
   let best=null;
   for(const [fac,lift] of [[1,0],[1,1.3],[1,2.7],[.72,1.3],[.48,3.2],[.22,6.5],[.05,10]]){
@@ -1239,7 +1239,7 @@ function postFinishCamera(s,width=W,height=H){
 
 function cameraView(s,time,width=W,height=H){
  const film=Number.isFinite(time),W=film?896:width,H=film?504:height;
- const cinematic=!film&&s.postFinish&&s.rigid&&s.me.phys;
+ const cinematic=!film&&s.postFinish&&s.me;
  const chase=cinematic?postFinishCamera(s,W,H):chaseCamera(s,film,W,H);
  const grid=film||ready&&s.count>0&&!s.steadyStart;
  const {p,y,pitch,focus,origin,horiz}=grid&&!cinematic?gridCamera(film?{...s,count:3-time}:s,chase,W,H):chase;

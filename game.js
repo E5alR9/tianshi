@@ -808,12 +808,13 @@ function endRace(s){
  if(pb)pref.bests[t.index]=mine;
  s.resultState={mine,old,pb,playerId:s.me.model.i,rank,cup,closed:false,shown:false,legacy:null,title:isSolo?(pb?'個人新紀錄':'挑戰完成'):(rank===1?'贏得冠軍':'第 '+rank+' 名')};
  persist();
- if(s.rigid?.beginPostFinish?.()){document.body.classList.add('post-finish');elapsed=0}
+ document.body.classList.add('post-finish');
+ if(s.rigid?.beginPostFinish?.()){elapsed=0}
  else{
   // Classic mode still uses its normal distance/finish engine at real-time dt.
   // Clone cars and race state so the completed player's statistics stay frozen.
   const cars=s.cars.map(c=>({...c}));s.postFinish=true;s.postElapsed=0;elapsed=0;
-  s.resultState.legacy={...s,cars,me:cars[0],over:false,rundown:true};
+  s.resultState.legacy={...s,cars,me:cars[0],over:false,rundown:true,finishReferenceD:s.me.d,postElapsed:0};
  }
  refreshResults(s);
  let token=++passId;setTimeout(()=>{if(token!==passId||sim!==s)return;s.resultState.shown=true;refreshResults(s,true)},710)
@@ -1065,7 +1066,7 @@ function loop(now){
   if(document.hidden){elapsed=0}
   else{const backgroundDt=min(.1,dt);elapsed+=backgroundDt;while(elapsed>=1/120){
    if(sim.rigid?.postStep)sim.rigid.postStep(1/120);
-   else if(!sim.resultState.closed){step(sim.resultState.legacy,{},1/120);sim.postElapsed+=1/120}
+   else if(sim.resultState.legacy){step(sim.resultState.legacy,{},1/120);sim.postElapsed+=1/120;sim.resultState.legacy.postElapsed=sim.postElapsed}
    elapsed-=1/120;
    if(sim.resultState.cup&&!sim.resultState.closed&&sim.postElapsed>=RESULT_WAIT-1e-7)finalizeResult(sim);
   }adaptive(backgroundDt);viewRace(sim.resultState.legacy||sim,backgroundDt);refreshResults(sim)}

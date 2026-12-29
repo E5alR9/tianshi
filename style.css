@@ -471,3 +471,13 @@ html,body,#app,#race,#race *{-webkit-touch-callout:none;-webkit-user-drag:none}
 .post-finish #panel{width:min(440px,43vw);max-height:94dvh;background:linear-gradient(135deg,#20293be6,#0c121fe9);backdrop-filter:blur(5px);padding:clamp(14px,2.2vw,28px)}
 .post-finish #modal:before{content:'賽後實時運鏡';position:absolute;top:clamp(15px,4vh,36px);left:clamp(16px,4vw,52px);font:700 12px system-ui,sans-serif;letter-spacing:.12em;color:#f3f6ff;text-shadow:0 2px 8px #000;pointer-events:none}
 @media(orientation:portrait){.post-finish #modal{place-items:end center;background:linear-gradient(180deg,#070b1400 0%,#070b1414 40%,#070b14c0 100%);padding:10px 10px max(10px,env(safe-area-inset-bottom))}.post-finish #panel{width:min(94vw,480px);max-height:53dvh;padding:15px 20px}}
+@media(max-height:480px) and (orientation:landscape){
+ .post-finish #modal{padding:8px max(12px,env(safe-area-inset-right)) 8px 12px}
+ .post-finish #panel{max-height:calc(100dvh - 16px);padding:12px 14px}
+ .post-finish #panel .head{margin-bottom:7px}
+ .post-finish #panel .head h2{font-size:clamp(18px,5.2vh,24px)}
+ .post-finish #panel .score,.post-finish #panel .row{min-height:27px;padding:5px 0;font-size:clamp(11px,3.1vh,14px)}
+ .post-finish #panel p{margin:7px 0;font-size:clamp(10px,3vh,12px)}
+ .post-finish #panel .actions{margin-top:7px}
+ .post-finish #panel .actions button{min-height:36px;padding:7px 9px;font-size:clamp(12px,3.4vh,16px)}
+}
