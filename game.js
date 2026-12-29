@@ -95,7 +95,10 @@ function replacePortableSave(storage,current,next){
  }
 }
 const getSave=()=>{try{return JSON.parse(localStorage.getItem(saveKey))||{}}catch{return {}}};
+// pref.track is the legacy three-course selector, never a physical route ID.
+const legacyTrackIndex=value=>Number.isInteger(value)&&tracks[value]?value:0;
 let pref=Object.assign(saveDefaults(),getSave());
+pref.track=legacyTrackIndex(pref.track);
 if(!Number.isInteger(pref.car)||!carlist[pref.car])pref.car=0;
 if(!Number.isInteger(pref.quality)||pref.quality<0||pref.quality>4)pref.quality=1;
 pref.rayTrace=pref.rayTrace===true;pref.aiMixed=pref.aiMixed!==false;pref.rims=sanitizeRims(pref.rims,carlist);
@@ -493,7 +496,7 @@ const gridMovie=(()=>{
   const mixed=cup?!!cup.lineup:pref.aiMixed&&pref.mode!==1&&pref.mode!==3;
   const roster=pref.mode===1||pref.mode===3?[id]:cup?cup.roster:mixed?[id]:raceGrid(carlist[id]);warmAngles(roster);if(mixed||roster.some(externalAvailable))return;
   if(pref.mode===3||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const route=cup?cup.round:pref.mode===2?0:pref.track;
+  const route=cup?cup.round:pref.mode===2?0:legacyTrackIndex(pref.track);
   gridFinish.warm(route,id);load(src(route,id,pref.mode))
  }
  function stop(){
@@ -536,7 +539,7 @@ const gridMovie=(()=>{
 })();
 function eventLabel(){
  gridMovie.warm();
- const t=tracks[pref.mode===2?0:pref.track];
+ const t=tracks[pref.mode===2?0:legacyTrackIndex(pref.track)];
  $('mode').textContent=modes[pref.mode]+'  ·  '+(pref.mode===3?'不限圈數':pref.mode===2?'三站積分制':(t.L/1000).toFixed(2)+' km');
  $('route').textContent=pref.mode===2?'天駛巡迴盃':t.name;
  $('plan').innerHTML=trackIcon(t);$('startText').textContent=pref.mode===3?'出發巡航':pref.mode===2&&pref.savedCup?'繼續巡迴賽':'開始競速'
@@ -800,6 +803,7 @@ function activatePreparedRace(s,count=null){
 }
 async function startRace(netRace=null,trial=false,environmentOverride=null,replayLineup=null,holdForRoom=false){
  if(state==='loading')return null;
+ pref.track=legacyTrackIndex(pref.track);
  if(!netRace?.online)netRace=null;else cup=null;
  trial=!netRace&&trial;if(trial)cup=null;
  const real=!netRace&&(trial||pref.rigidTest);
