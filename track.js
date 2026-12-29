@@ -64,6 +64,16 @@ const tracks=[
  course(1,'霓光環線',3184,9.5,a=>.71*cos(2*a+.7)-.37*sin(6*a+.45)+.135*sin(10*a),a=>3.5*sin(4*a)+4*sin(8*a+.4),'午夜市區'),
  course(2,'凌雲飛橋',3840,10,a=>.58*sin(4*a)-.44*sin(2*a-.1)+.244*cos(10*a-.8),a=>12*sin(3*a+.35)+6*cos(7*a+.45)+3*cos(11*a),'山海大橋')
 ];
+// Add immediately after the existing `const tracks=[...];` block.
+// Separate local free-drive option: never enter persistent tracks[]/online IDs.
+const speedTrialTrack=(()=>{
+ const straight=4000,arc=1100,L=2*(straight+arc);
+ const yaw=d=>d<straight?0:d<straight+arc?PI*(d-straight)/arc:d<2*straight+arc?PI:PI+PI*(d-2*straight-arc)/arc;
+ const t=course(0,'極速試驗場',L,18,a=>yaw(a/TAU*L)-a,()=>0,'晴朗・4 km 直線');
+ t.rigidRouteIndex=3;t.speedTrial=true;t.items=[];
+ return t;
+})();
+
 function trackIcon(t){
  return '<svg viewBox="0 0 260 200" fill="none" stroke-linejoin="round"><path d="M'+t.pts.filter((v,i)=>i%5===0).map(p=>p.mx.toFixed(1)+' '+p.mz.toFixed(1)).join('L')+'Z" stroke="#ffd536" stroke-width="11"/><circle cx="'+t.pts[0].mx+'" cy="'+t.pts[0].mz+'" r="13" fill="#fff" stroke="#161823" stroke-width="5"/></svg>'
 }
@@ -98,6 +108,7 @@ function newRace(car,track,mode,level,roster=raceGrid(car),localLook=null){
  return {track,cars,me:cars[0],mode,level,elapsed:0,count:mode===3?0:3,km:0,laps:0,combo:0,points:0,streak:0,steerX:0,followX:0,followH:0,followGrade:track.view(0).g,zoom:0,pitch:0,nitro:.66,shake:0,fly:0,top:0,drift:0,pass:0,air:0,cam:0,timer:0,msg:'',sparks:[],jumps:0,rank:list.length,over:false,elapsedFinish:0}
 }
 function isTunnel(t,d){
+ if(t.speedTrial)return false;
  const f=mod(d/t.L,1);return (f>.318&&f<.396)||(t.index===1&&f>.695&&f<.766)
 }
 const gearTop=[0,.202,.333,.472,.614,.778,.937,1.203];

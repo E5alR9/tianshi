@@ -72,8 +72,8 @@ function readPortableSave(raw){
   requireValue(Array.isArray(cup.drivers)&&cup.drivers.length<=carlist.length&&roster.every(id=>id<cup.drivers.length));
   const drivers=carlist.map((_,i)=>{
    if(i>=cup.drivers.length)return {pts:0,time:0};
-   const driver=cup.drivers[i];fields(driver,['pts','time']);
-   return {pts:number(driver.pts,30,true),time:number(driver.time,3e8)}
+   const driver=cup.drivers[i];fields(driver,['pts','time','dnf']);
+   return {pts:number(driver.pts,30,true),time:number(driver.time,3e8),...(Object.hasOwn(driver,'dnf')?{dnf:number(driver.dnf,3,true)}:{})}
   });
   save.savedCup={car,round,level,roster,drivers}
  }
@@ -548,6 +548,12 @@ if(bayUrl)bayRasterImage.src=bayUrl[1];
 function clearKeys(){
  for(const g of touchGestures.values())clearTimeout(g.timer);touchGestures.clear();pressed={};keys={};document.querySelectorAll('.held').forEach(b=>b.classList.remove('held'))
 }
+function clearRecoveryKeys(){
+ // A held throttle is still a real driver input after rescue. Clear steering,
+ // braking and boost to avoid a second crash, but preserve W/Up manual gas.
+ const pedal=Object.entries(pressed).filter(([k,a])=>a==='throttle'&&(k==='KeyW'||k==='ArrowUp'));
+ clearKeys();for(const [k,a] of pedal)hold(k,a)
+}
 function closePanel(){$('modal').hidden=true;$('panel').innerHTML='';$('garage').inert=false;$('race').inert=false}
 function dialog(name,html,back=closePanel){
  clearKeys();$('modal').hidden=false;$('garage').inert=true;$('race').inert=true;let p=$('panel');
@@ -565,6 +571,7 @@ function openTracks(){
  listen('typePick',i=>{pref.mode=i;persist();eventLabel();openTracks()});
  listen('locations',i=>{if(mode===2){toast('巡迴賽依三站順序進行');return}pref.track=i;persist();eventLabel();closePanel()});
  $('accept').onclick=closePanel;
+ const trialButton=document.createElement('button');trialButton.className='secondary';trialButton.id='speedTrial';trialButton.textContent='極速試驗場・4 km 直線';$('accept').parentElement.insertBefore(trialButton,$('accept'));trialButton.onclick=()=>{enableSound();startRace(null,true)};
  if($('newcup'))$('newcup').onclick=()=>{dialog('重新開賽','<p>要清除尚未結束的巡迴賽進度嗎？個人紀錄會保留。</p><div class="actions"><button class="secondary" id="cancel">取消</button><button class="primary" id="confirm">重新開賽</button></div>',openTracks);$('cancel').onclick=openTracks;$('confirm').onclick=()=>{pref.savedCup=null;persist();eventLabel();closePanel()}}
 }
 $('event').onclick=openTracks;
@@ -681,11 +688,11 @@ function previewSave(save,backup=null){
 $('trophy').onclick=()=>showRecords();
 
 function controls(){
- if(!sim.online)sim.manual=!pref.auto;
+ if(!sim.online)sim.manual=sim.track.speedTrial?false:!pref.auto;
  $('race').classList.toggle('manual',sim.manual);$('recover').hidden=!sim.rigid?.requestRecovery;
  $('race').classList.toggle('cruise',sim.mode===3);applyTouchMode();
  bindings.KeyW=bindings.ArrowUp=sim.manual?'throttle':'nitro';
- $('keyTips').innerHTML='<kbd>A</kbd><kbd>D</kbd> 轉向 '+(sim.manual?'<kbd>W</kbd> 油門 ':'')+'<kbd>S</kbd> 煞車 <kbd>空白鍵</kbd> 甩尾 <kbd>Shift</kbd> 氮氣 <kbd>C</kbd> 鏡頭'+(sim.rigid?' <kbd>R</kbd> 倒車 <kbd>T</kbd> 重置':'')
+ $('keyTips').innerHTML='<kbd>A</kbd><kbd>D</kbd> 轉向 '+(sim.manual?'<kbd>W</kbd> 油門 ':'')+'<kbd>S</kbd> 煞車 <kbd>空白鍵</kbd> 甩尾 <kbd>Shift</kbd> 氮氣 <kbd>C</kbd> 鏡頭'+(sim.rigid?' <kbd>B</kbd> 倒車 <kbd>R</kbd>/<kbd>T</kbd> 重置':'')
 }
 let rigidLoading=null;
 function loadRigidRuntime(){
@@ -709,18 +716,20 @@ function begin(){
  startRace()
 }
 $('start').onclick=begin;
-function startRace(netRace=null){
+function startRace(netRace=null,trial=false){
  if(!netRace?.online)netRace=null;else cup=null;
- const real=!netRace&&pref.rigidTest;
+ trial=!!trial&&!netRace;if(trial)cup=null;
+ const real=!netRace&&(trial||pref.rigidTest);
  if(real&&!ready){toast('剛體巡航需要 WebGL 3D 模式');return}
- if(real&&!window.TianshiRigid){const prior=state;toast('正在載入真正物理引擎…',2600);loadRigidRuntime().then(()=>{if(state===prior&&pref.rigidTest)startRace()}).catch(()=>toast('物理引擎載入失敗，請再試一次'));return}
- if(sim?.rigid)sim.rigid.dispose();clearDamageGeometry();
+ if(real&&!window.TianshiRigid){const prior=state;toast('正在載入真正物理引擎…',2600);loadRigidRuntime().then(()=>{if(state===prior&&(trial||pref.rigidTest))startRace(null,trial)}).catch(()=>toast('物理引擎載入失敗，請再試一次'));return}
+ if(sim?.rigid)sim.rigid.dispose();clearDamageGeometry();document.body.classList.remove('post-finish');
  renderScale=1;light=false;lowTime=fastTime=0;fpsStart=0;fpsFrames=0;$('perf').hidden=true;
- closePanel();clearKeys();touchLane=0;tiltBase=null;tiltAxis=0;state='racing';radio.use('race');let t=netRace?.track||tracks[cup?cup.round:pref.track];
- sim=netRace||newRace(carlist[pref.car],t,real&&pref.mode===3?0:pref.mode,cup?cup.level:pref.level,cup?.roster,livery(carlist[pref.car],paint[pref.car],pref.plate));
- if(real){try{if(pref.mode===3){sim.mode=3;sim.count=0}sim.rigid=window.TianshiRigid.mode(sim)}catch(e){console.warn('Rigid mode initialization',e);garage();toast('剛體巡航初始化失敗');return}}
+ closePanel();clearKeys();touchLane=0;tiltBase=null;tiltAxis=0;state='racing';radio.use('race');let t=netRace?.track||(trial?speedTrialTrack:tracks[cup?cup.round:pref.track]);
+ sim=netRace||newRace(carlist[pref.car],t,trial?3:real&&pref.mode===3?0:pref.mode,cup?cup.level:pref.level,cup?.roster,livery(carlist[pref.car],paint[pref.car],pref.plate));
+ if(real){try{if(trial||pref.mode===3){sim.mode=3;sim.count=0}sim.rigid=window.TianshiRigid.mode(sim)}catch(e){console.warn('Rigid mode initialization',e);garage();toast('剛體巡航初始化失敗');return}}
  if(!ready){if(netRace)warmPlayers(sim.cars);else warmAngles(sim.cars.map(c=>c.model.i))}
- sim.steadyStart=!!sim.rigid||matchMedia('(prefers-reduced-motion: reduce)').matches;
+ // Physical races use live 3-2-1 camera shots; only reduced-motion preference opts out.
+ sim.steadyStart=matchMedia('(prefers-reduced-motion: reduce)').matches;
  controls();if(ready){warmRaceModels(sim.cars);buildWorld(t)}
  $('garage').hidden=true;$('race').hidden=false;rasterBay();document.body.dataset.screen=state;
  bay.style.filter=['none','brightness(.44) hue-rotate(248deg) saturate(1.65)','hue-rotate(-22deg) brightness(1.08)'][t.index];
@@ -731,52 +740,85 @@ function startRace(netRace=null){
  if(!netRace&&!real)gridMovie.start(sim);last=performance.now();if(sim.count>0)sfx('tick')
 }
 function garage(){
- gridMovie.stop();closePanel();clearKeys();if(sim?.rigid)sim.rigid.dispose();clearDamageGeometry();sim=null;cup=null;state='garage';rasterBay();radio.use('lobby');document.body.dataset.screen=state;bay.style.cssText='';$('garage').hidden=false;$('race').hidden=true;dirty=true;select(pref.car);resize();soundFrame()
+ gridMovie.stop();closePanel();clearKeys();if(sim?.rigid)sim.rigid.dispose();clearDamageGeometry();document.body.classList.remove('post-finish');sim=null;cup=null;state='garage';rasterBay();radio.use('lobby');document.body.dataset.screen=state;bay.style.cssText='';$('garage').hidden=false;$('race').hidden=true;dirty=true;select(pref.car);resize();soundFrame()
 }
 function paused(){
  if(sim?.online){online.pause();return}
  if(!sim||sim.over)return;
  state='pause';gridMovie.pause();soundFrame();radio.dim();dialog('暫停','<p>'+sim.track.name+'　·　'+modes[sim.mode]+'　·　'+fmt(sim.elapsed)+'</p><div class="actions"><button class="primary" id="continue">'+(sim.mode===3?'繼續巡航':'繼續比賽')+'</button></div><div class="actions"><button class="secondary" id="retry">重新開始</button><button class="secondary" id="tune">設定</button><button class="secondary" id="home">回車庫</button></div>',resume);
- $('continue').onclick=resume;$('tune').onclick=()=>config(paused);$('home').onclick=garage;$('retry').onclick=startRace
+ $('continue').onclick=resume;$('tune').onclick=()=>config(paused);$('home').onclick=garage;$('retry').onclick=()=>startRace(null,!!sim?.track.speedTrial)
 }
 function resume(){if(!sim||sim.over)return;closePanel();clearKeys();state='racing';gridMovie.resume();radio.dim();enableSound();fpsStart=0;last=performance.now();elapsed=0}
 $('pause').onclick=paused;
 function changeCamera(){pref.camera=1-pref.camera;persist();toast(pref.camera?'廣角視角':'追車視角')}
 $('camera').onclick=changeCamera;
-function requestRecovery(){if(state!=='racing'||!sim?.rigid?.requestRecovery||sim.count>0)return;clearKeys();sim.rigid.requestRecovery();}
+function requestRecovery(){if(state!=='racing'||!sim?.rigid?.requestRecovery||sim.count>0)return;clearRecoveryKeys();sim.rigid.requestRecovery();}
 $('recover').onclick=requestRecovery;
-function endRace(s){
- state='finish';radio.dim();soundFrame();clearKeys();
- let mine=s.me;
- const results=s.cars.map(c=>({...c}));
- // Simulate remaining competitors to the finish line without changing the podium shot.
- if(results.some(c=>c.finish===null)){
-  const finishers={...s,cars:results,me:results[0],over:false,rundown:true};
-  for(let i=0;i<5200&&results.some(c=>c.finish===null);i++)step(finishers,{},1/60)
- }
- results.sort((a,b)=>(a.finish??Infinity)-(b.finish??Infinity));
- const rank=results.findIndex(c=>!c.i)+1,t=s.track,old=pref.bests[t.index]??Infinity;
- pref.top=max(pref.top,round(s.top*3.6));pref.jumps+=s.jumps;pref.total++;
- if(rank===1&&s.mode!==1)pref.wins++;
- if(mine.finish<old)pref.bests[t.index]=mine.finish;
- let final=false,standings=[];
- if(cup){
-  results.forEach((c,i)=>{let a=cup.drivers[c.model.i];a.pts+=points[i];a.time+=c.finish||1e3});
-  standings=cup.roster.map(id=>({...cup.drivers[id],id})).sort((a,b)=>b.pts-a.pts||a.time-b.time);
-  cup.round++;final=cup.round===3;pref.savedCup=final?null:cup;
-  if(final&&standings[0].id===pref.car)pref.crowns++
- }
- persist();
- let text=mine.finish<old?'個人新紀錄':'完成比賽',isSolo=s.mode===1;
- let title=final?'巡迴賽總排名':isSolo?text:(rank===1?'奪得冠軍':'第 '+rank+' 名');
- let html='<p><b>'+t.name+'</b>　'+fmt(mine.finish)+(mine.finish<old&&!isSolo?'　個人新紀錄':'')+'</p>';
- const entry=(id,i,t,pts)=>'<div class="score '+(id===pref.car?'me':'')+'"><span class="mono">'+pad(i+1)+'</span><strong>'+carlist[id].full+(id===pref.car?' · 你':'')+'</strong><b>'+fmt(t)+'</b>'+(cup?'<small>'+pts+' 分</small>':'')+'</div>';
- if(final)html+='<p>三站總積分　·　同分按總用時排名</p>'+standings.map((a,i)=>entry(a.id,i,a.time,a.pts)).join('');
- else if(!isSolo)html+=results.map((c,i)=>entry(c.model.i,i,c.finish,cup?cup.drivers[c.model.i].pts:0)).join('');
- else html+='<div class="row">最佳圈速<b class="mono">'+fmt(pref.bests[t.index])+'</b></div><div class="row">上次最佳<b class="mono">'+fmt(old)+'</b></div>';
- html+='<p>極速 '+round(s.top*3.6)+' km/h　甩尾 '+floor(s.drift)+' m　飛躍 '+s.jumps+' 次</p><div class="actions"><button class="secondary" id="home">返回車庫</button><button class="primary" id="again">'+(cup&&!final?'下一站':'再跑一次')+'</button></div>';
- let token=++passId;setTimeout(()=>{if(token!==passId||sim!==s)return;dialog(title,html,null);$('home').onclick=garage;$('again').onclick=begin},710)
+// Result rows are observations, never an accelerated simulation of the future.
+const RESULT_WAIT=45;
+function finishRows(s){
+ const r=s.resultState,source=r.legacy?r.legacy.cars:s.cars;
+ return source.map(c=>({i:c.i,id:c.model.i,finish:c.finish})).sort((a,b)=>(a.finish??Infinity)-(b.finish??Infinity)||a.i-b.i);
 }
+function finalizeResult(s){
+ const r=s.resultState;if(!r||r.closed)return;
+ r.closed=true;s.postResultsClosed=true;r.rows=finishRows(s);
+ if(r.cup){
+  r.rows.forEach((c,i)=>{const a=r.cup.drivers[c.id];if(c.finish!==null){a.pts+=points[i];a.time+=c.finish}else a.dnf=(a.dnf||0)+1});
+  r.standings=r.cup.roster.map(id=>({...r.cup.drivers[id],id})).sort((a,b)=>b.pts-a.pts||(a.dnf||0)-(b.dnf||0)||a.time-b.time);
+  r.cup.round++;r.final=r.cup.round===3;pref.savedCup=r.final?null:r.cup;
+  if(r.final&&r.standings[0].id===r.cup.car)pref.crowns++;
+  persist();
+ }
+}
+function resultHTML(s){
+ const r=s.resultState,rows=r.closed?r.rows:finishRows(s),isSolo=s.mode===1,mine=r.mine;
+ const title=r.final?'錦標賽總排名':r.title;
+ const entry=(id,place,label,pts)=>'<div class="score '+(id===r.playerId?'me':'')+'"><span class="mono">'+place+'</span><strong>'+carlist[id].full+(id===r.playerId?' · 你':'')+'</strong><b>'+label+'</b>'+(r.cup?'<small>'+pts+' 分</small>':'')+'</div>';
+ let html='<p><b>'+s.track.name+'</b>　'+fmt(mine)+(r.pb&&!isSolo?'　個人新紀錄':'')+'</p>';
+ if(!isSolo){
+  html+=rows.map((c,i)=>entry(c.id,c.finish===null?'—':pad(i+1),c.finish===null?(r.closed?'未完賽 (DNF)':'行駛中'):fmt(c.finish),r.cup?(r.closed?r.cup.drivers[c.id].pts:(r.cup.drivers[c.id].pts+(c.finish===null?0:points[i]))):0)).join('');
+  if(r.final)html+='<p>三場總積分 · 同分先比未完賽次數，再比實際完賽總時間</p>'+r.standings.map((a,i)=>entry(a.id,pad(i+1),(a.dnf===3?'無完賽時間':fmt(a.time))+(a.dnf?' · DNF × '+a.dnf:''),a.pts)).join('');
+  if(!r.closed&&rows.some(c=>c.finish===null))html+='<p>'+(r.cup?'等待實際完賽中 · 剩餘 '+Math.max(0,Math.ceil(RESULT_WAIT-s.postElapsed))+' 秒；離開會將未完成車手列為 DNF。':'其餘車手仍在行駛，通過終點後才顯示成績。')+'</p>';
+ }else html+='<div class="row">最佳成績<b class="mono">'+fmt(pref.bests[s.track.index])+'</b></div><div class="row">上次最佳<b class="mono">'+fmt(r.old)+'</b></div>';
+ html+='<p>極速 '+round(s.top*3.6)+' km/h　甩尾 '+floor(s.drift)+' m　飛躍 '+s.jumps+' 次</p><div class="actions"><button class="secondary" id="home">返回車庫</button><button class="primary" id="again">'+(r.cup&&!r.final?(!r.closed&&r.cup.round===2?'結算並再跑':'下一場'):'再跑一次')+'</button></div>';
+ return {title,html};
+}
+function refreshResults(s,force=false){
+ const r=s.resultState;if(!r)return;
+ const rows=finishRows(s),complete=rows.every(c=>c.finish!==null),expired=r.cup&&s.postElapsed>=RESULT_WAIT;
+ if(!r.closed&&(complete||expired))finalizeResult(s);
+ // Rebuild only after the modal is open and a result/status/countdown changes.
+ if(!r.shown)return;
+ const signature=JSON.stringify([r.closed,r.final,rows.map(c=>c.finish),r.cup&&!r.closed?Math.max(0,Math.ceil(RESULT_WAIT-s.postElapsed)):0]);
+ if(!force&&signature===r.signature)return;r.signature=signature;
+ const {title,html}=resultHTML(s),panel=$('panel'),scroll=panel.scrollTop;
+ dialog(title,html,null);panel.scrollTop=scroll;
+ $('home').onclick=()=>{finalizeResult(s);garage()};$('again').onclick=()=>{finalizeResult(s);begin()};
+}
+function endRace(s){
+ if(s.resultState||s.track.speedTrial)return;
+ state='finish';radio.dim();soundFrame();clearKeys();
+ const mine=s.me.finish,t=s.track,old=pref.bests[t.index]??Infinity,isSolo=s.mode===1;
+ const rank=s.cars.filter(c=>c.finish!==null&&(c.finish<mine||(c.finish===mine&&c.i===0))).length;
+ const pb=mine<old;
+ pref.top=max(pref.top,round(s.top*3.6));pref.jumps+=s.jumps;pref.total++;
+ if(rank===1&&!isSolo)pref.wins++;
+ if(pb)pref.bests[t.index]=mine;
+ s.resultState={mine,old,pb,playerId:s.me.model.i,rank,cup,closed:false,shown:false,legacy:null,title:isSolo?(pb?'個人新紀錄':'挑戰完成'):(rank===1?'贏得冠軍':'第 '+rank+' 名')};
+ persist();
+ if(s.rigid?.beginPostFinish?.()){document.body.classList.add('post-finish');elapsed=0}
+ else{
+  // Classic mode still uses its normal distance/finish engine at real-time dt.
+  // Clone cars and race state so the completed player's statistics stay frozen.
+  const cars=s.cars.map(c=>({...c}));s.postFinish=true;s.postElapsed=0;elapsed=0;
+  s.resultState.legacy={...s,cars,me:cars[0],over:false,rundown:true};
+ }
+ refreshResults(s);
+ let token=++passId;setTimeout(()=>{if(token!==passId||sim!==s)return;s.resultState.shown=true;refreshResults(s,true)},710)
+}
+// A reload/navigation away explicitly ends waiting, just like Home/Again.
+window.addEventListener('pagehide',()=>{if(state==='finish'&&sim?.resultState?.cup)finalizeResult(sim)});
 let lastMap=-10;
 function drawMap(s){
  if(s.elapsed>lastMap&&s.elapsed-lastMap<.047)return;lastMap=s.elapsed;
@@ -809,6 +851,7 @@ function hud(s){
  $('speedo').classList.toggle('upshift',m.rpm>.902);
  let info=s.mode===3?'第 '+(s.laps+1)+' 圈':(pref.bests[s.track.index]?'PB '+fmt(pref.bests[s.track.index]):'');
  if(s.rigid)info='剛體即時 · '+(abs(m.slip)>PI*.5&&m.v>1?'逆向':s.mode===3?'自由駕駛':'檢查點競速');
+ if(s.track.speedTrial)info='MAX '+round(s.top*3.6)+' km/h';
  if(s.online)info=(s.mode===3?'第 '+(s.laps+1)+' 圈 · ':'')+(s.local?'同機練習':(s.ping??'–')+' ms');
  else if(s.points>0||s.combo>0)info+='  '+round(s.points+s.combo)+' PT';
  if($('record').textContent!==info)$('record').textContent=info;
@@ -822,7 +865,7 @@ function hud(s){
  $('keyTips').style.opacity=s.elapsed>6?0:1;
  drawMap(s)
 }
-const bindings={KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',KeyS:'brake',ArrowDown:'brake',Space:'drift',KeyR:'reverse',ShiftLeft:'nitro',ShiftRight:'nitro',ArrowUp:'nitro',KeyW:'nitro'};
+const bindings={KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',KeyS:'brake',ArrowDown:'brake',Space:'drift',KeyB:'reverse',ShiftLeft:'nitro',ShiftRight:'nitro',ArrowUp:'nitro',KeyW:'nitro'};
 function hold(id,act){
  if(act)pressed[id]=act;else delete pressed[id];
  let active=Object.values(pressed);keys={};for(let a of active)keys[a]=true;
@@ -972,9 +1015,9 @@ addEventListener('keydown',e=>{
   if(k==='PageUp'||k==='PageDown'){e.preventDefault();if(!e.repeat)pageTo(floor(pref.car/perPage)+(k==='PageDown'?1:-1))}
   if(k==='Enter'&&!e.repeat&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();begin()}
  }else if(state==='racing'){
-  if(bindings[k]){e.preventDefault();if(!e.repeat)hold(k,bindings[k])}
+  if(bindings[k]){e.preventDefault();if(!e.repeat||pressed[k]!==bindings[k])hold(k,bindings[k])}
   if(k==='KeyC'&&!e.repeat)changeCamera();
-  if(k==='KeyT'&&!e.repeat){e.preventDefault();requestRecovery()}
+  if((k==='KeyT'||k==='KeyR')&&!e.repeat){e.preventDefault();requestRecovery()}
  }
 });
 addEventListener('keyup',e=>{if(bindings[e.code])hold(e.code,null)});
@@ -1012,9 +1055,19 @@ function loop(now){
   while(elapsed>=1/120&&!sim.over){step(sim,inputs,1/120,sfx);elapsed-=1/120}
   if(!gridMovie.covering()){adaptive(dt);viewRace(sim,dt)}
   }
-  if(sim.recoveryNotice){toast(sim.recoveryNotice);sim.recoveryNotice=null;clearKeys()}
+  if(sim.recoveryNotice){toast(sim.recoveryNotice);sim.recoveryNotice=null;clearRecoveryKeys()}
   drawStats(now);hud(sim);soundFrame();
   if(sim.over&&!sim.online)endRace(sim)
+ }else if(state==='finish'&&sim?.postFinish&&sim.resultState){
+  // Fixed-step live background only. Do not call the racing HUD, inputs,
+  // scoring, persistence or endRace again. Hidden tabs do not catch up.
+  if(document.hidden){elapsed=0}
+  else{const backgroundDt=min(.1,dt);elapsed+=backgroundDt;while(elapsed>=1/120){
+   if(sim.rigid?.postStep)sim.rigid.postStep(1/120);
+   else if(!sim.resultState.closed){step(sim.resultState.legacy,{},1/120);sim.postElapsed+=1/120}
+   elapsed-=1/120;
+   if(sim.resultState.cup&&!sim.resultState.closed&&sim.postElapsed>=RESULT_WAIT-1e-7)finalizeResult(sim);
+  }adaptive(backgroundDt);viewRace(sim.resultState.legacy||sim,backgroundDt);refreshResults(sim)}
  }
  requestAnimationFrame(loop)
 }

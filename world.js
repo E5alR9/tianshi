@@ -727,6 +727,7 @@ function courseSigns(){
  gl.generateMipmap(gl.TEXTURE_2D);return tex
 }
 function elevatedRoad(t,d){
+ if(t.speedTrial)return false;
  const f=mod(d,t.L)/t.L;
  return !isTunnel(t,d)&&(t.index===2?(f<.28||f>.84||f>.46&&f<.66):f>.734&&f<.85)
 }
@@ -742,7 +743,7 @@ function buildWorld(t){
  const seaLevel=min(-16.5,t.pts.reduce((low,p)=>min(low,p.y),Infinity)-8);
  const waterOffset=d=>seaLevel-t.view(d).y;
  const Wd=t.width,night=t.index===1,bridge=t.index===2,sun=courseSun(t.index),lighting=roadLighting(t,sun);
- let verts=new Float32Array(t.N*9*450),ptr=0,first=[],road=night?0x232c38:bridge?0x494c4e:0x494749;
+ let verts=new Float32Array(t.N*9*(t.speedTrial?60:450)),ptr=0,first=[],road=night?0x232c38:bridge?0x494c4e:0x494749;
  const steel=night?0x424c57:0x697477,line=night?0x6bb4c0:0xcaa773,accent=night?0xd57989:0xd3b366;
  let ci=0;
  const V=(p,c,u=0,v=0,m=1)=>{
@@ -1292,10 +1293,30 @@ function buildWorld(t){
    block(d,x-.017*side,anchor,.046,.105,.16,side>0?0xd88258:0xe3cc9f,0xc5bdaf)
   }
  }
- countryside();
+ if(t.speedTrial){
+  const xs=t.pts.map(p=>p.x),zs=t.pts.map(p=>p.z),loX=min(...xs)-1000,hiX=max(...xs)+1000,loZ=min(...zs)-1000,hiZ=max(...zs)+1000;
+  face([loX,-.24,loZ],[hiX,-.24,loZ],[hiX,-.24,hiZ],[loX,-.24,hiZ],0x676f59);
+ }else countryside();
  const distantEnd=ptr/9;
  for(let i=0;i<t.N;i++){
   first[i]=ptr/9;ci=i;const a=i*4,b=a+4,n=i/t.N;
+  if(t.speedTrial){
+   // Flat, broad, unbroken proving ground: visual edges exactly match physical guards.
+   span(a,b,-Wd,Wd,0,0,0x3d4145,0);
+   for(const side of [-1,1]){
+    const x=Wd*side;
+    span(a,b,x,x+4*side,.005,-.16,0x848783);
+    span(a,b,x-.3*side,x-.16*side,.014,.014,0xe5e7df);
+    span(a,b,x+.06*side,x+.06*side,.0,1.35,0x929ba1,9);
+    span(a,b,x+.06*side,x+.22*side,1.35,1.35,0x59636c);
+    if(i%5===0)block(a,x+.18*side,0,.16,1.45,.20,0x677078,0x818991);
+   }
+   if(i%3===0)for(const x of [-Wd*.5,0,Wd*.5])span(a,b,x-.072,x+.072,.014,.014,0xe8e5d9);
+   // Small 100m distance cues and a contrasting finish-of-straight braking band.
+   if(i%25===0)for(const side of [-1,1])block(a,Wd*side+.6*side,0,.22,1.85,.28,0xd4c38a,0x818991);
+   if((a>=3700&&a<4000)||(a>=8800&&a<9100))if(i%4===0)for(const side of [-1,1])span(a,b,(Wd-1.4)*side,(Wd-.55)*side,.018,.018,0xd5b35b);
+   continue;
+  }
   const tunnel=isTunnel(t,a+.01),town=n<.174||n>.896||(n>.51&&n<.69);
   const elevated=elevatedRoad(t,a+.01);
   span(a,b,-Wd,Wd,0,0,tunnel?0x161d25:road,elevated?.10:0);
@@ -1405,7 +1426,7 @@ function buildWorld(t){
  let vbo=gl.createBuffer();
  gl.bindBuffer(gl.ARRAY_BUFFER,vbo);gl.bufferData(gl.ARRAY_BUFFER,verts.subarray(0,ptr),gl.STATIC_DRAW);
  const tile=scene?.tile||surfaceTexture(),signs=scene?.signs||courseSigns();
- const district=scene?.district||(t.index<2?districtSigns():null);
+ const district=scene?.district||(!t.speedTrial&&t.index<2?districtSigns():null);
  WP.use();WP.unit('coastMirror',6);WP.unit('districtMap',7);
  scene={first,vbo,track:t,seaLevel,distantEnd,tile,signs,district,sun,sky:horizonTexture,illumination:lighting.finish(),probe:makeStreetProbe()}
 }

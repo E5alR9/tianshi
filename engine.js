@@ -1089,7 +1089,9 @@ function gridCamera(s,chase,width=W,height=H){
  const beat=Math.ceil(s.count),u=limit(beat-s.count,0,1);
  const ease=v=>v*v*(3-2*v);
  const k=.62*u+.38*ease(u),tall=W<H;
- const car=s.me,t=s.track,base=t.view(car.d,car.x);
+ const car=s.me,t=s.track,road=t.view(car.d,car.x),heading=car.phys?.heading;
+ // Physical countdown uses the live settled chassis origin, never a recorded car pose.
+ const base=car.phys?{...road,...car.phys.origin,h:heading,c:cos(heading),s:sin(heading)}:road;
  const point=(x,d,h)=>({x:base.x+x*base.c+d*base.s,
   z:base.z-x*base.s+d*base.c,y:base.y+base.g*d+h});
  function aim(x,d,h,z,targetH,lens){
@@ -1116,11 +1118,103 @@ function gridCamera(s,chase,width=W,height=H){
  from.y+=ang(chase.y-from.y)*w;
  return from
 }
+// Isolated post-race cinematic candidate. Camera observes rigid chassis only.
+// Shot changes are intentional cuts; the simulation and results are untouched.
+function postFinishCamera(s,width=W,height=H){
+ const t=s.track,m=s.me,a=m.phys.origin,stamp=max(0,s.postElapsed||0);
+ const duration=5.2,scene=floor(stamp/duration),shot=mod(scene,4),phase=mod(stamp,duration)/duration;
+ const ease=phase*phase*(3-2*phase),tall=width<height,prev=s.finishCamera;
+ const dt=prev&&stamp>=prev.time?min(.12,stamp-prev.time):0;
+ const same=prev&&prev.scene===scene&&stamp>=prev.time;
+ // Horizontal forward from the live body basis (model -Y), not scripted d.
+ const f=m.phys.basis?.[1],road=t.view(m.d,m.x),heading=f&&hypot(f[0],f[2])>.25?atan2(-f[0],-f[2]):m.phys.heading??road.h;
+ const h=prev&&dt>0?prev.heading+ang(heading-prev.heading)*(1-exp(-dt*7)):same?prev.heading:heading;
+ const sx=cos(h),sz=-sin(h),fx=sin(h),fz=cos(h);
+ // Alternate orbit side only between cuts. Unobstructed, roomier lane wins
+ // if the live car is close to a guardrail.
+ const room=abs(m.x)>t.width*.24?-Math.sign(m.x):((floor(scene/4)+shot)%2?-1:1);
+ const styles=[
+  // broad rear three-quarter / dolly orbit
+  {lat:6.5+3.2*ease,long:-11+5.8*ease,high:5.6+1.7*ease,lens:.83,lead:.7},
+  // close side tracking; truck past the front wheel
+  {lat:7.7+.8*sin(ease*PI),long:-3.4+7.6*ease,high:1.7+.55*ease,lens:.97,lead:.1},
+  // low telephoto front approach
+  {lat:3.5+1.05*ease,long:12.9-1.7*ease,high:1.55+.35*ease,lens:1.46,lead:.2},
+  // high crane moves around the roof, both front and rear visible
+  {lat:6.7-2.2*ease,long:7-10.4*ease,high:15.9+3.4*ease,lens:.92,lead:1.1}
+ ];
+ const style=styles[shot];
+ const surfaceAt=(x,z)=>{
+  // Search actual nearest road segment to the proposed camera; samples on
+  // both sides of the seam use wrapped distance, including repeating ramps.
+  let best=Infinity,surface=road.y;
+  const at=mod(m.d,t.L);
+  for(let offset=-34;offset<=34;offset+=2){
+   const d=mod(at+offset,t.L),r=t.view(d);
+   const side=(x-r.x)*r.c-(z-r.z)*r.s;
+   const l=limit(side,-t.width,t.width),p=t.view(d,l);
+   const ds=(p.x-x)*(p.x-x)+(p.z-z)*(p.z-z);
+   if(ds<best){best=ds;surface=p.y+rampContact(t,d,l).height}
+  }
+  return surface
+ };
+ const target={x:a.x+fx*style.lead,y:a.y+.72,z:a.z+fz*style.lead};
+ let from={x:a.x,y:max(target.y,surfaceAt(a.x,a.z)+1.15),z:a.z};
+ const point=(side,back,lift)=>{
+  const x=a.x+sx*side+fx*back,z=a.z+sz*side+fz*back;
+  return {x,z,y:max(a.y+lift,surfaceAt(x,z)+.80)}
+ };
+ const sweep=p=>s.rigid.cameraClearance?limit(s.rigid.cameraClearance(from,p),0,1):1;
+ const dist=p=>hypot(p.x-from.x,p.y-from.y,p.z-from.z);
+ // Geometry sweep ignores dynamic cars intentionally. Reject camera inside
+ // another chassis by its live bounding sphere; sweep against static
+ // surfaces first, then prefer original composition or elevated alternative.
+ const dynamicRoom=p=>s.cars.every(c=>c===m||!c.phys||hypot(p.x-c.phys.origin.x,p.y-c.phys.origin.y-.65,p.z-c.phys.origin.z)>2.9);
+ const choose=(side)=>{
+  let best=null;
+  for(const [fac,lift] of [[1,0],[1,1.3],[1,2.7],[.72,1.3],[.48,3.2],[.22,6.5],[.05,10]]){
+   const want=point(side*style.lat*fac,style.long*fac,style.high+lift),r=sweep(want);
+   const p=r<.999?{x:mix(from.x,want.x,r),y:mix(from.y,want.y,r),z:mix(from.z,want.z,r)}:want;
+   const valid=dist(p)>4.2&&dynamicRoom(p)&&p.y>=surfaceAt(p.x,p.z)+.52;
+   const score=(valid?20:0)+r*6+min(1,dist(p)/max(1,dist(want)))*2-lift*.16-(1-fac)*2;
+   if(!best||score>best.score)best={p,score,valid};
+   if(valid&&r>.999)break
+  }
+  return best
+ };
+ let side=same?prev.side:room,best=choose(side);
+ if(!best.valid){const alt=choose(-side);if(alt.score>best.score){best=alt;side=-side}}
+ let p=best.p;
+ if(!best.valid){ // an embedded or overturned chassis may start under a ramp
+  for(const lift of [1.5,3.5,6]){
+   from={x:a.x,y:max(target.y,surfaceAt(a.x,a.z)+1.15)+lift,z:a.z};
+   const top=point(0,-1.1,10+lift),k=sweep(top);
+   const q={x:mix(from.x,top.x,k),y:mix(from.y,top.y,k),z:mix(from.z,top.z,k)};
+   if(k>.6&&dynamicRoom(q)&&dist(q)>4.2){p=q;break}
+  }
+ }
+ // Smooth only relative camera displacement within each shot, not the actual
+ // chassis, and re-sweep every interpolated sample. Instant cross-shot cuts.
+ if(same&&dt>0&&prev.offset){
+  const k=1-exp(-dt*8),q={x:a.x+mix(prev.offset.x,p.x-a.x,k),y:a.y+mix(prev.offset.y,p.y-a.y,k),z:a.z+mix(prev.offset.z,p.z-a.z,k)};
+  if(sweep(q)>.999&&dynamicRoom(q)&&dist(q)>4.2&&q.y>=surfaceAt(q.x,q.z)+.52)p=q
+ }
+ s.finishCamera={time:stamp,scene,heading:h,side,offset:{x:p.x-a.x,y:p.y-a.y,z:p.z-a.z}};
+ const y=atan2(target.x-p.x,target.z-p.z),pitch=atan2(target.y-p.y,hypot(target.x-p.x,target.z-p.z));
+ // Match shot-specific framing. Lens scales down on portraits; aim stays
+ // safely in the background near the unobscured top portion of results.
+ const focus=min(width*(tall?1.08:1.4),height*style.lens);
+ return {p,y,pitch,focus,origin:width*(tall?.5:.32),horiz:height*(tall?.26:.47)}
+}
+
+
+
 function cameraView(s,time,width=W,height=H){
  const film=Number.isFinite(time),W=film?896:width,H=film?504:height;
- const chase=chaseCamera(s,film,W,H);
+ const cinematic=!film&&s.postFinish&&s.rigid&&s.me.phys;
+ const chase=cinematic?postFinishCamera(s,W,H):chaseCamera(s,film,W,H);
  const grid=film||ready&&s.count>0&&!s.steadyStart;
- const {p,y,pitch,focus,origin,horiz}=grid?gridCamera(film?{...s,count:3-time}:s,chase,W,H):chase;
+ const {p,y,pitch,focus,origin,horiz}=grid&&!cinematic?gridCamera(film?{...s,count:3-time}:s,chase,W,H):chase;
  let sy=sin(y),cy=cos(y),sp=sin(pitch),cp=cos(pitch);
  let r=[cy,0,-sy],u=[-sy*sp,cp,-cy*sp],f=[sy*cp,sp,cy*cp];
  let lens=[2*focus/W,2*focus/H,origin*2/W-1,1-horiz*2/H];

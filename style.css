@@ -464,3 +464,10 @@ html,body,#app,#race,#race *{-webkit-touch-callout:none;-webkit-user-drag:none}
 #bayRaster{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-touch-callout:none}
 #race:not([hidden]),#race:not([hidden]) *{touch-action:none!important;-webkit-touch-callout:none!important;-webkit-user-select:none!important}
 #race:not([hidden]) #pause,#race:not([hidden]) #camera{touch-action:manipulation!important}
+
+/* Post-finish live cinematic: reserve an unobstructed car view, not the paused blur. */
+.post-finish #race .hudLeft,.post-finish #race .hudRight,.post-finish #rProgress,.post-finish #speedo,.post-finish #centerMsg,.post-finish #feat,.post-finish #keyTips,.post-finish #driveHint,.post-finish .touch-zones,.post-finish .tap-actions,.post-finish .pads{visibility:hidden!important}
+.post-finish #modal{backdrop-filter:none;background:linear-gradient(90deg,#070b1410 0%,#070b140b 43%,#070b14b0 100%);place-items:center end;padding:clamp(10px,3vw,48px)}
+.post-finish #panel{width:min(440px,43vw);max-height:94dvh;background:linear-gradient(135deg,#20293be6,#0c121fe9);backdrop-filter:blur(5px);padding:clamp(14px,2.2vw,28px)}
+.post-finish #modal:before{content:'賽後實時運鏡';position:absolute;top:clamp(15px,4vh,36px);left:clamp(16px,4vw,52px);font:700 12px system-ui,sans-serif;letter-spacing:.12em;color:#f3f6ff;text-shadow:0 2px 8px #000;pointer-events:none}
+@media(orientation:portrait){.post-finish #modal{place-items:end center;background:linear-gradient(180deg,#070b1400 0%,#070b1414 40%,#070b14c0 100%);padding:10px 10px max(10px,env(safe-area-inset-bottom))}.post-finish #panel{width:min(94vw,480px);max-height:53dvh;padding:15px 20px}}
