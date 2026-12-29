@@ -20,6 +20,7 @@ varying float depth;
 uniform vec4 state,car0,car1,car2,car3,car4,car5,car6,car7;
 uniform vec3 origin,sun;
 uniform vec2 sunRoad;
+uniform vec4 roadFrame;
 varying vec3 localPoint;
 uniform vec4 lightPower,lampMount;
 uniform vec4 outlets;
@@ -79,6 +80,29 @@ vec3 skySample(vec3 ray,float blur){
  return mix(dusk,coast,state.y);
 }
 vec3 skyColor(vec3 ray){return skySample(ray,0.);}
+// Night key lights are the real masts: one row per side, 44 m apart, the right
+// row 16 m further on. The lap length is no multiple of 44, so honour the seam.
+vec2 mastA,mastB,mastPower;
+// y fades out where the last mast of a lap hands over to the first one.
+vec2 mastOffset(float z,float phase){
+ float s=z-phase-44.*clamp(floor((z-phase)/44.+.5),0.,floor((size-4.-phase)/44.));
+ float next=z-phase-size,nearer=abs(next)-abs(s);
+ return vec2(nearer<0.?next:s,smoothstep(0.,5.,abs(nearer)));
+}
+float mastFall(vec2 toward){float q=1.+dot(toward,toward);return 1./(q*sqrt(q));}
+void mastKeys(vec2 at,float open){
+ vec2 a=mastOffset(at.y,0.),b=mastOffset(at.y,16.);
+ mastA=vec2(1.9-halfRoad-at.x,-a.x)/7.1;
+ mastB=vec2(halfRoad-1.9-at.x,-b.x)/7.1;
+ mastPower=vec2(mastFall(mastA)*a.y,mastFall(mastB)*b.y);
+ mastPower*=.84*open/(mastPower.x+mastPower.y+.075);
+}
+// Footprint swept from the sills to the roof, away from one lamp head.
+float mastShadow(mat2 rot,vec2 delta,vec2 key,float h){
+ float up=clamp(-dot(delta,key)/max(.001,dot(key,key)),h+.12,h+1.02);
+ float edge=length(max(abs(rot*(delta+key*up))-vec2(.74,1.95)+.22*(up-h),0.));
+ return 1.-smoothstep(.0,.10+.34*up,edge);
+}
 float shadow(vec4 car,vec2 coords,float surfaceHeight){
  float dz=mod(coords.y-car.y+size*.5,size)-size*.5;
  vec2 delta=vec2(coords.x-car.x,dz);
@@ -91,10 +115,11 @@ float shadow(vec4 car,vec2 coords,float surfaceHeight){
  float tire=1.-smoothstep(.07,.34,length((r-vec2(.82,1.41))*vec2(1.,.75)));
  float inner=exp(-dot(r*vec2(.75,.39),r*vec2(.75,.39)));
   float ao=max(tire*.97,max(chassis,inner*.79))/(1.+h*2.);
+ if(state.x>.5)return max(ao,(mastPower.x*mastShadow(rot,delta,mastA,h)+mastPower.y*mastShadow(rot,delta,mastB,h))/(1.+h*.28));
  vec2 footprint=abs(rot*(delta+sunRoad*(.29+h)));
  float outline=length(max(footprint-vec2(.67,1.60),0.));
  float projected=(1.-smoothstep(.02,.69+.40*h,outline))*.35/(1.+h*.28);
- return max(ao,projected*(1.-.65*state.x));
+ return max(ao,projected);
 }
 float tireContact(){
  if(lightPower.w<.5||abs(localPoint.x)>2.1||abs(localPoint.z)>3.4)return 0.;
@@ -110,6 +135,26 @@ float driverShadows(vec2 coords,float height){
  float v=max(max(shadow(car0,coords,height),shadow(car1,coords,height)),max(shadow(car2,coords,height),max(shadow(car3,coords,height),shadow(car4,coords,height))));
  if(car5.x<50.)v=max(v,max(shadow(car5,coords,height),max(shadow(car6,coords,height),shadow(car7,coords,height))));
  return max(v,tireContact());
+}
+// Light arriving at the road from what stands beside it. The masts are spots at
+// lamp height; shopfronts and neon are read from the baked map where the
+// mirrored ray meets the building line. Both fade to nothing between emitters.
+vec3 neonColour(vec4 lit){return vec3(.50,.315,.155)*lit.g+vec3(.055,.30,.42)*lit.b+vec3(.50,.075,.27)*lit.a;}
+vec3 nightMirror(vec2 at,vec3 ray){
+ float bend=(mod(at.y-roadFrame.w+size*.5,size)-size*.5)*roadFrame.z;
+ vec2 axis=normalize(vec2(roadFrame.x-roadFrame.y*bend,roadFrame.y+roadFrame.x*bend));
+ vec2 level=vec2(ray.x*axis.x-ray.z*axis.y,ray.x*axis.y+ray.z*axis.x);
+ float rise=max(ray.y,.035),reach=7.1/rise;
+ vec2 along=normalize(level+vec2(.0001)),across=vec2(-along.y,along.x),hit=at+level*reach;
+ vec2 lobe=1./vec2(.35+.050*reach,min(7.,.20*reach/rise));
+ float z=mod(hit.y,size);
+ vec2 rowA=mastOffset(z,0.),rowB=mastOffset(z,16.);
+ vec2 a=vec2(hit.x+halfRoad-1.9,rowA.x),b=vec2(hit.x-halfRoad+1.9,rowB.x);
+ a=vec2(dot(a,across),dot(a,along))*lobe;b=vec2(dot(b,across),dot(b,along))*lobe;
+ vec3 sum=vec3(1.7,1.32,.84)*(rowA.y*exp(-dot(a,a))+rowB.y*exp(-dot(b,b)))*(1.-smoothstep(70.,150.,reach));
+ float wall=(halfRoad+8.-sign(level.x)*at.x)/max(abs(level.x),.02),high=rise*wall,far=level.y*wall;
+ vec4 lit=texture2D(lightMap,vec2(level.x>0.?.95:.05,(at.y+far)/size),1.2);
+ return sum+neonColour(lit)*2.6*exp(-high*high*.035)*(1.-smoothstep(40.,120.,abs(far)));
 }
 // Chassis space X points right, Y up and Z forward. Distances are metres.
 vec3 vehicleLight(){
@@ -143,6 +188,7 @@ void main(){
  if(m>10.5){gl_FragColor=vec4(skyColor(normalize(worldPos)),1.);return;}
  if(mirrorInfo.x<-.5&&(m>4.5&&m<5.5||worldPos.y<mirrorInfo.y))discard;
  vec3 c=color;float receiver=.0;
+ if(night>.5&&m<4.5)mastKeys(info.xy,m<.5?step(.09,color.r):1.);
  float fog=1.-exp(-max(0.,depth-48.)*mix(.0021,.0033,night));
  if(realism>.5)fog=1.-exp(-max(0.,depth-26.)*mix(.0019,.0027,night));
  if(m<.5){
@@ -170,9 +216,9 @@ void main(){
   float sunPath=pow(max(0.,dot(-worldView,normalize(sun.xz))),8.);
   float wet=.32+.68*smoothstep(.27,.73,patch+.18*(stone.r-.5));
   if(realism>.5)wet=mix(.20,.44,night)*(.55+.45*smoothstep(.33,.72,patch));
-  vec3 sunset=mix(vec3(.27,.122,.058),vec3(.070,.095,.26),night);
-  c+=sunset*(.12+sunPath*.88)*wet*(.52+.48*stone.g);
-  c+=mix(vec3(.075,.048,.035),vec3(.095,.067,.17),night)*wet*(.22+.78*pow(y,3.));
+  vec3 sunset=mix(vec3(.27,.122,.058),vec3(.060,.070,.185),night);
+  c+=sunset*(.12+sunPath*mix(.88,.34,night))*wet*(.52+.48*stone.g);
+  c+=mix(vec3(.075,.048,.035)*(.22+.78*pow(y,3.)),vec3(.016,.015,.040),night)*wet;
   float rough=mix(.95,.57,repair)*mix(1.,.72,night);
   vec3 view=normalize(origin-worldPos);
   vec3 reflected=reflect(-view,vec3(0.,1.,0.));
@@ -192,7 +238,7 @@ void main(){
    c*=1.+.15*detail*dot(n-vec3(0.,1.,0.),normalize(sun));
   }
   float sunLobe=pow(max(dot(reflected,sun),0.),mix(60.,18.,rough));
-  c+=horizon*(mix(vec3(.072,.079,.095),vec3(.052,.068,.10),night)
+  c+=horizon*(mix(vec3(.072,.079,.095),vec3(.034,.036,.070),night)
     +vec3(.26,.15,.078)*sunLobe*(1.-night)*(.6+repair*.5));
   // Expansion joints are confined to the elevated deck. Lane paint wears with the binder.
   float joint=band(mod(z+1.4,28.)-14.,.026,aa);
@@ -215,24 +261,19 @@ void main(){
    float tile=mod(floor((x+14.)/.55)+floor(z/.55),2.);
    c=mix(c,mix(vec3(.12,.13,.14),marking,tile),.81);
   }
-  vec3 baked=texture2D(lightMap,vec2(.5+x/(2.*(halfRoad+mix(14.,4.,state.y))),fract(z/size))).rgb;
+  vec4 baked=texture2D(lightMap,vec2(.5+x/(2.*(halfRoad+mix(14.,4.,state.y))),fract(z/size)));
   float occ=baked.r;
   c*=mix(vec3(1.),mix(vec3(.56,.63,.72),vec3(.85,.89,.95),night),occ);
-  // Masts are 44 m apart, staggered by 16 m. Bridge deck reflections
-  // come from these emitters and the discrete inserts in the parapet.
-  if(night>.5)c+=vec3(.28,.14,.063)*baked.g+vec3(.055,.17,.21)*baked.b;
-  float elevated=step(.06,m);
-  float source=mod(z-16.*step(0.,x)+22.,44.)-22.;
-  float lateral=abs(x)-(halfRoad-1.9);
-  float lamp=1./(1.+.030*lateral*lateral+.032*source*source);
   float streak=.52+.32*patch+.16*stone.g;
   float tunnel=step(color.r,.09);
-  float sideBlend=realism>.5?smoothstep(-halfRoad*.92,halfRoad*.92,x):step(0.,x);
-  vec3 shopLight=mix(vec3(.11,.32,.49),vec3(.44,.085,.23),sideBlend);
-  if(realism>.5)shopLight=mix(vec3(.21,.20,.18),shopLight,.39);
-  c+=night*(1.-tunnel)*lamp*mix(shopLight,vec3(.30,.245,.15),elevated)*streak;
-  float lightPath=pow(max(0.,1.-abs(abs(x)-halfRoad+2.7)*.35),2.);
-  c+=night*(1.-tunnel)*(1.-.79*elevated)*lightPath*wet*(.18+.32*stone.g)*mix(vec3(.22,.40,.79),vec3(.70,.16,.47),sideBlend);
+  if(night>.5&&tunnel<.5){
+   // Pools under the masts, shopfronts and neon were summed at build time, so
+   // colours meet by falloff across the full width instead of at a centre line.
+   c+=neonColour(baked)*(.62+.30*stone.r+.24*(aggregate-.5))*(.80+.40*streak);
+   vec3 ripple=normalize(vec3(.030*(stone.g-.5),1.,.034*(patch-.5)));
+   float fresnel=.045+.955*pow(1.-max(view.y,0.),5.);
+   c+=nightMirror(info.xy,reflect(-view,ripple))*wet*(.10+.90*fresnel)*(.62+.50*stone.g);
+  }
   if(realism>.5){
    // AO only at shoulder contact and under parapets; no artificial full-width stripe.
    float edgeAO=exp(-max(0.,halfRoad-abs(x))/.28);
@@ -461,9 +502,9 @@ void main(){
     float seam=band(mod(info.x,1.16)-.58,.012,.022)+band(mod(info.y,1.6)-.8,.012,.022);
     c*=.91+.11*grit-.075*seam;
     if(state.y<.5){
-     vec3 street=texture2D(lightMap,vec2(.5+info.x/(2.*(halfRoad+14.)),fract(info.y/size))).rgb;
+     vec4 street=texture2D(lightMap,vec2(.5+info.x/(2.*(halfRoad+14.)),fract(info.y/size)));
      c*=1.-mix(.29,.13,night)*street.r;
-     c+=night*(vec3(.34,.18,.078)*street.g+vec3(.059,.22,.25)*street.b);
+     if(night>.5)c+=neonColour(street)*(.70+.55*grit);
     }
    }
   }else{
@@ -539,17 +580,20 @@ function roadLighting(t,sun){
    points.push([x+dx-lx*level/slope,dz-lz*level/slope]);
   silhouette(d,points)
  }
- // Night shop and canopy spill are calculated once at the physical frontage.
- // Green and blue channels store warm and cool illumination beside the shadow mask.
+ // Night emitters are summed once at the place where they are built. Channels:
+ // green = warm lamps and windows, blue = cyan / blue neon, alpha = pink neon.
+ // height is the emitter height that sets the falloff; half its half length.
  let spills=null;
- function frontage(d,x,strength,cool){
-  if(!spills){const el=document.createElement('canvas');el.width=w;el.height=h;spills=el.getContext('2d',{willReadFrequently:true})}
-  const col=cool?'0,0,255':'0,255,0';
-  for(const wrap of [0,...(d<24?[t.L]:d>t.L-24?[-t.L]:[])]){
-   spills.save();spills.translate((x+extent)*sx,(d+wrap)*sy);spills.scale(11*sx,13*sy);
-   const fall=spills.createRadialGradient(0,0,0,0,0,1);
-   fall.addColorStop(0,'rgba('+col+','+strength+')');fall.addColorStop(.4,'rgba('+col+','+strength*.50+')');
-   fall.addColorStop(1,'rgba('+col+',0)');spills.fillStyle=fall;spills.fillRect(-1,-1,2,2);spills.restore()
+ function emit(d,x,height,half,power,channel){
+  if(!spills)spills=new Float32Array(w*h*3);
+  const reach=height*sqrt(Math.pow(power/.007,2/3)-1),rows=Math.ceil((reach+half)*sy),mid=d*sy;
+  const c0=max(0,floor((x-reach+extent)*sx)),c1=min(w-1,Math.ceil((x+reach+extent)*sx));
+  for(let j=-rows;j<=rows;j++){
+   const row=floor(mid)+j,dz=max(0,abs((row+.5-mid)/sy)-half),base=mod(row,h)*w;
+   for(let i=c0;i<=c1;i++){
+    const dx=(i+.5)/sx-extent-x,q=1+(dx*dx+dz*dz)/(height*height);
+    spills[(base+i)*3+channel]+=max(0,power/(q*sqrt(q))-.007)
+   }
   }
  }
  function finish(){
@@ -557,11 +601,11 @@ function roadLighting(t,sun){
   for(let i=0;i<mask.length;i++)mask[i]=raw[4*i];
   gl.bindTexture(gl.TEXTURE_2D,tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
   if(spills){
-   const rgb=new Uint8Array(mask.length*3),tints=spills.getImageData(0,0,w,h).data;
+   const data=new Uint8Array(mask.length*4);
    for(let i=0;i<mask.length;i++){
-    rgb[i*3]=mask[i];const alpha=tints[i*4+3]/255;rgb[i*3+1]=tints[i*4+1]*alpha;rgb[i*3+2]=tints[i*4+2]*alpha
+    data[i*4]=mask[i];for(let k=0;k<3;k++)data[i*4+k+1]=255*min(1,spills[i*3+k])
    }
-   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,w,h,0,gl.RGB,gl.UNSIGNED_BYTE,rgb)
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,data)
   }else gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,w,h,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,mask);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.generateMipmap(gl.TEXTURE_2D);
@@ -571,7 +615,7 @@ function roadLighting(t,sun){
    return mix(mix(read(a,b),read(a+1,b),col-a),mix(read(a,b+1),read(a+1,b+1),col-a),row-b)
   }}
  }
- return {box,frontage,finish}
+ return {box,emit,finish}
 }
 function courseSky(){
  const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
@@ -1031,6 +1075,7 @@ function buildWorld(t){
   if(night){
    const trim=i%3===0?0xee578e:i%3===1?0x6299e4:0x59c6c6;
    block(d,faceX-side*.06,4.12,.24,.115,length+1.75,trim,trim);
+   lighting.emit(d,faceX-side*.06,7.2,length*.5,.72,i%3===0?2:1);
    if(i%3!==1){
     block(d,faceX-side*1.24,3.45,2.42,.20,length*.78,0x3e464d,dark);
     block(d,faceX-side*2.34,3.43,.10,.055,length*.76,0xc0b49b,0xa6937c)
@@ -1263,7 +1308,10 @@ function buildWorld(t){
   if(!night&&kind===0)block(d+4,rearX,rearH*.65,14.45,.36,length*.83,0xaa9986,0x908772);
   // Step and reveal at the doors give the illuminated business a grounded threshold.
   block(d-end*.48,front-side*.47,.12,.94,.16,1.98,night?0x777477:0x9f9889,0x706b63);
-  if(night)lighting.frontage(d,front-side*.6,theatre?1:.72,id===6);
+  if(night){
+   lighting.emit(d,front-side*.6,4.6,length*.36,theatre?.62:.56,id===6?1:0);
+   if(theatre)lighting.emit(d,front-side*2.9,5.4,length*.30,.46,2)
+  }
  }
 
  function bridgeTower(d){
@@ -1318,7 +1366,8 @@ function buildWorld(t){
    beam(P(d,post-side*.32,y-.28),P(d,x-side*1.8,y+.08),.062,0x9da29e,steel);
    block(d,x-side*1.9,y,.76,.15,.36,steel,0x4c5154);
    block(d,x-side*1.91,y-.035,.56,.056,.29,night?0xffe1af:0xd5d1bc,night?0xf5deb7:0xaaa89d);
-   lighting.box(d,post,.1,.18,7,.25)
+   lighting.box(d,post,.1,.18,7,.25);
+   if(night)lighting.emit(d,x-side*1.9,7.1,0,.78,0)
   }
  }
  // Roadside geometry is visual only: every piece terminates beyond the driveable edge
@@ -1723,6 +1772,7 @@ function drawWorld(s,cam,drivers=s.cars){
  gl.activeTexture(gl.TEXTURE0);w.u('useStreet',0);
  w.u('sun',...sun);w.u('sunRoad',(sun[0]*frame.c-sun[2]*frame.s)/sun[1],(sun[0]*frame.s+sun[2]*frame.c)/sun[1]);
  w.u('realism',globalThis.worldRealismCandidate===false?0:1);w.u('worldDetail',pref.quality>=3?1:0);
+ w.u('roadFrame',frame.c,frame.s,ang(t.view(sceneD+40).h-frame.h)/40,mod(sceneD,t.L));
  w.u('state',+(t.index===1),+(t.index===2),s.elapsed,s.me.turbo);w.u('hasSky',scene.sky?.available?1:0);
  w.u('halfRoad',t.width);w.u('size',t.L);w.u('mirrorInfo',0,scene.seaLevel,0,0);
  gl.activeTexture(gl.TEXTURE6);gl.bindTexture(gl.TEXTURE_2D,signs);gl.activeTexture(gl.TEXTURE0);

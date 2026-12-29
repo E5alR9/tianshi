@@ -1617,6 +1617,144 @@ function visibleDrivers(s,cam){
  }
  return group.sort((a,b)=>b.d-a.d||b.i-a.i)
 }
+// Actual extruded, bevelled start-line props. A shot selects a fixed road-space
+// anchor once; normal depth testing against world and cars does the occlusion.
+const countdownWorld=(()=>{
+ const shapes={
+  3:[[.02,1],[.79,1],[.96,.85],[.96,.62],[.80,.50],[.96,.38],[.96,.15],[.79,0],[.02,0],[.02,.20],[.67,.20],[.75,.28],[.75,.34],[.67,.40],[.28,.40],[.28,.60],[.67,.60],[.75,.67],[.75,.73],[.67,.80],[.02,.80]],
+  2:[[.02,1],[.78,1],[.96,.82],[.96,.60],[.75,.43],[.23,.22],[.23,.20],[.96,.20],[.96,0],[.02,0],[.02,.34],[.73,.67],[.75,.71],[.75,.74],[.67,.80],[.02,.80]],
+  1:[[.05,.63],[.05,.80],[.43,1],[.68,1],[.68,.20],[.93,.20],[.93,0],[.14,0],[.14,.20],[.43,.20],[.43,.80]]};
+ const V=`precision highp float;
+ attribute vec3 p,n;attribute float mat;
+ uniform vec3 anchor,rightAxis,normalAxis,dimensions,eye,rt,up,fw;
+ uniform vec4 lens;
+ varying vec3 normal,worldPoint,local;varying float material;
+ void main(){vec3 q=p*dimensions;worldPoint=anchor+rightAxis*q.x+vec3(0.,q.y,0.)+normalAxis*q.z;
+ normal=normalize(rightAxis*n.x/dimensions.x+vec3(0.,n.y/dimensions.y,0.)+normalAxis*n.z/dimensions.z);
+ local=p;material=mat;vec3 v=worldPoint-eye;float z=dot(v,fw);
+ gl_Position=vec4(vec2(dot(v,rt),dot(v,up))*lens.xy+z*lens.zw,z*.99993-.18,z);}`;
+ const F=`precision highp float;
+ varying vec3 normal,worldPoint,local;varying float material;
+ uniform vec3 eye,sun;uniform float night;
+ void main(){vec3 N=normalize(normal),L=normalize(sun),E=normalize(eye-worldPoint),H=normalize(L+E);
+ float nl=max(0.,dot(N,L)),spec=pow(max(0.,dot(N,H)),38.),edge=pow(1.-max(0.,dot(N,E)),3.);
+ vec3 paint=mix(vec3(.74,.80,.84),vec3(.98,.99,1.),clamp(local.y,0.,1.));
+ // Satin silver-white face, polished bevel and thick blue-silver sides.
+ vec3 col=paint*(.78+.20*nl)+vec3(.32,.35,.40)*spec;
+ if(material>.5&&material<1.5)col=vec3(.88,.93,1.)*(.58+.40*nl)+vec3(.50,.56,.63)*spec+vec3(.23,.25,.29)*edge;
+ if(material>1.5&&material<2.5)col=vec3(.33,.41,.49)*(.64+.40*nl)+vec3(.42,.47,.52)*spec+vec3(.16,.21,.27)*edge;
+ if(material>2.5)col=vec3(.16,.19,.24)*(.46+.64*nl)+vec3(.14,.16,.18)*spec;
+ if(material<.5)col=mix(col,max(col,paint*.94),night*.8);
+ gl_FragColor=vec4(clamp(col,0.,1.),1.);}`;
+ let gen=-1,res=null,failed=-1,last=null;
+ const area=p=>p.reduce((a,q,i)=>{const r=p[(i+1)%p.length];return a+q[0]*r[1]-q[1]*r[0]},0)/2,
+ cross2=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+ function contour(id){
+  let p=shapes[id].map(v=>[(v[0]-.49)*.80+.17*(v[1]-.5),v[1]]);
+  if(area(p)<0)p.reverse();return p
+ }
+ function inset(p,r){
+  return p.map((q,i)=>{
+   const a=p[mod(i-1,p.length)],b=p[(i+1)%p.length],l=hypot(q[0]-a[0],q[1]-a[1]),m=hypot(b[0]-q[0],b[1]-q[1]);
+   const u=[-(q[1]-a[1])/l,(q[0]-a[0])/l],v=[-(b[1]-q[1])/m,(b[0]-q[0])/m],den=max(.25,1+u[0]*v[0]+u[1]*v[1]);
+   return [q[0]+r*(u[0]+v[0])/den,q[1]+r*(u[1]+v[1])/den]
+  })
+ }
+ function triangulate(p){
+  const left=p.map((_,i)=>i),out=[];
+  const inside=(q,a,b,c)=>cross2(a,b,q)>=-1e-8&&cross2(b,c,q)>=-1e-8&&cross2(c,a,q)>=-1e-8;
+  while(left.length>3){let ear=false;for(let i=0;i<left.length;i++){
+    const a=left[mod(i-1,left.length)],b=left[i],c=left[(i+1)%left.length];
+    if(cross2(p[a],p[b],p[c])<=1e-9||left.some(k=>k!==a&&k!==b&&k!==c&&inside(p[k],p[a],p[b],p[c])))continue;
+    out.push([a,b,c]);left.splice(i,1);ear=true;break
+   }if(!ear)throw Error('countdown glyph polygon triangulation')}
+  out.push(left);return out
+ }
+ function geometry(id){
+  const out=[],tri=(a,b,c,material)=>{
+   const u=b.map((v,i)=>v-a[i]),v=c.map((v,i)=>v-a[i]),n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],l=hypot(...n);
+   if(l<1e-9)return;for(const p of [a,b,c])out.push(...p,...n.map(q=>q/l),material)
+  },quad=(a,b,c,d,m)=>{tri(a,b,c,m);tri(a,c,d,m)};
+  if(id===0){const a=[-.5,0,-.5],b=[.5,0,-.5],c=[.5,0,.5],d=[-.5,0,.5],A=[-.5,1,-.5],B=[.5,1,-.5],C=[.5,1,.5],D=[-.5,1,.5];
+   quad(a,b,c,d,3);quad(A,D,C,B,3);quad(a,A,B,b,3);quad(b,B,C,c,3);quad(c,C,D,d,3);quad(d,D,A,a,3);return new Float32Array(out)
+  }
+  const p=contour(id),q=inset(p,.020),front=q.map(v=>[...v,.106]),back=q.map(v=>[...v,-.106]),outerF=p.map(v=>[...v,.080]),outerB=p.map(v=>[...v,-.080]);
+  for(const [i,j,k] of triangulate(q)){tri(front[i],front[j],front[k],0);tri(back[k],back[j],back[i],2)}
+  for(let i=0;i<p.length;i++){const j=(i+1)%p.length;
+   quad(outerB[i],outerB[j],outerF[j],outerF[i],2);
+   quad(outerF[i],outerF[j],front[j],front[i],1);
+   quad(back[i],back[j],outerB[j],outerB[i],1)
+  }return new Float32Array(out)
+ }
+ function prepare(){
+  if(gen===glGeneration)return res;
+  gen=glGeneration;res=null;
+  try{
+   const prog=program(V,F),buffers={};
+   for(let id=0;id<=3;id++){const data=geometry(id),b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);buffers[id]={b,count:data.length/7}}
+   res={prog,buffers};return res
+  }catch(e){failed=gen;console.warn('3D countdown fallback',e);return null}
+ }
+ function active(s){return ready&&s?.count>0&&failed!==glGeneration}
+ // Layout search is entirely ground anchored, fixed for a particular beat
+ // and viewport (not camera-attached, not re-oriented each rendered frame).
+ function place(s,id){
+  const t=s.track,m=s.me,camList=[.015,.24,.49,.74,.985].map(phase=>cameraView({...s,count:id-phase},undefined,W,H)),ref=camList[2],car=m.phys?.origin||t.view(m.d,m.x);
+  const poses=camList.map(cam=>({cam,depth:cam.view(car)[2],roof:cam.project({...car,y:car.y+1.2})?.y??H*.50}));
+  let best=null;const portrait=W<H,close=portrait&&id===1&&!s.steadyStart;
+  for(const d of (close?[-30,-24,-19,-15,-11,-7,-3,-1,0,1,2,4,6,10,15,20,26,33]:[-30,-24,-19,-15,-11,-7,-3,1,6,10,15,20,26,33]))for(const x of (close?[-.89,-.66,-.42,-.19,-.08,0,.08,.19,.42,.66,.89]:[-.89,-.66,-.42,-.19,0,.19,.42,.66,.89]).map(k=>k*t.width)){
+   const ground=t.view(m.d+d,x),dist=hypot(ref.p.x-ground.x,ref.p.z-ground.z);if(dist<(close?3.2:5))continue;
+   const normal=[(ref.p.x-ground.x)/dist,0,(ref.p.z-ground.z)/dist],side=[-normal[2],0,normal[0]],depth=ref.view(ground)[2];if(depth<(close?3.8:7))continue;
+   for(const scale of close?[1.55,2.0,2.45,2.8,3.6,4.5,5.6,6.8]:[2.8,3.6,4.5,5.6,6.8,8.2]){
+    const aim=H*.245;let lo=ground.y,hi=ground.y+16;
+    for(let j=0;j<12;j++){const y=(lo+hi)*.5,q=ref.project({...ground,y});if(!q||q.y>aim)lo=y;else hi=y}
+    const lift=limit((lo+hi)*.5-ground.y-scale*.5,.35,7.4),base={x:ground.x,y:ground.y+lift,z:ground.z};
+    const bounds=[];let valid=true,score=0;
+    for(const {cam,depth:carDepth,roof} of poses){
+     let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity,near=Infinity;
+     for(const u of [-.49,.49])for(const v of [0,1])for(const z of [-.106,.106]){
+      const q=cam.project({x:base.x+scale*(side[0]*u+normal[0]*z),y:base.y+scale*v,z:base.z+scale*(side[2]*u+normal[2]*z)});
+      if(!q){valid=false;break}left=min(left,q.x);right=max(right,q.x);top=min(top,q.y);bottom=max(bottom,q.y);near=min(near,q.z)
+     }
+     if(!valid)break;
+     const height=(bottom-top)/H,mid=(left+right)/(2*W),center=(top+bottom)/(2*H),pad=W*.035;
+     // Prefer the numeral fully clear of the frame edge and the car's roof.
+     const bad=max(0,pad-left)/W+max(0,right-W+pad)/W+max(0,H*.04-top)/H+max(0,bottom-min(H*.53,roof-H*.018))/H;
+     const depthBad=max(0,carDepth+(close?-.4:1.25)-near);
+     score+=bad*80+depthBad*2+abs(height-(close?.22:.31))*3.6+abs(mid-.5)*.44+abs(center-.255)*1.2+max(0,.16-height)*12+max(0,height-.40)*15;
+     bounds.push([left,top,right,bottom,near])
+    }
+    if(!valid)continue;
+    // A roadside prop is preferable, but safely behind the player is paramount.
+    score+=!close&&abs(x)<t.width*.48?1.1:0;score+=lift*.022+dist*.012;
+    if(!best||score<best.score)best={id,base,ground:{x:ground.x,y:ground.y,z:ground.z},normal,side,scale,lift,score,bounds,d,x}
+   }
+  }
+  return best
+ }
+ function draw(s,cam){
+  if(!active(s))return false;
+  const resource=prepare();if(!resource)return false;
+  const id=limit(Math.ceil(s.count),1,3),key=id+':'+W+':'+H+':'+(s.steadyStart?1:0)+':'+pref.camera;
+  // Cache on this race only. Rebuild after resize/camera-choice change, not
+  // during the shot. It stays on the same physical road point throughout.
+  if(!s.countdownProp||s.countdownProp.key!==key)s.countdownProp={key,layout:place(s,id)};
+  const layout=s.countdownProp.layout;if(!layout){failed=glGeneration;return false}
+  const {base,ground,normal,side,scale,lift}=layout,{prog,buffers}=resource;
+  const depth=gl.getParameter(gl.DEPTH_WRITEMASK),blend=gl.isEnabled(gl.BLEND),cull=gl.isEnabled(gl.CULL_FACE),test=gl.isEnabled(gl.DEPTH_TEST);
+  try{
+   gl.depthMask(true);gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.disable(gl.CULL_FACE);
+   prog.use();prog.u('eye',cam.p.x,cam.p.y,cam.p.z);prog.u('rt',...cam.r);prog.u('up',...cam.u);prog.u('fw',...cam.f);prog.u('lens',...cam.lens);prog.u('sun',...(scene?.sun||[.36,.78,.51]));prog.u('night',+(s.track.index===1));prog.u('rightAxis',...side);prog.u('normalAxis',...normal);
+   function mesh(which,a,dim){const b=buffers[which];gl.bindBuffer(gl.ARRAY_BUFFER,b.b);prog.a('p',3,gl.FLOAT,false,28,0);prog.a('n',3,gl.FLOAT,false,28,12);prog.a('mat',1,gl.FLOAT,false,28,24);prog.u('anchor',a.x,a.y,a.z);prog.u('dimensions',...dim);gl.drawArrays(gl.TRIANGLES,0,b.count)}
+   // The race introduction uses an intentionally floating solid monolith.
+   // Its ground reference sets altitude; no physical collider/pedestal is added.
+   mesh(id,base,[scale,scale,scale]);
+   last={id,layout,count:buffers[id].count,generation:glGeneration};return true
+  }finally{prog.off('p');prog.off('n');prog.off('mat');gl.depthMask(depth);if(blend)gl.enable(gl.BLEND);if(cull)gl.enable(gl.CULL_FACE);if(!test)gl.disable(gl.DEPTH_TEST)}
+ }
+ return {active,draw,status:()=>last,geometry,place}
+})();
+
 function viewRace(s,dt){
  let cam=cameraView(s),m=s.me,t=s.track;
  ctx.clearRect(0,0,W,H);
@@ -1629,6 +1767,7 @@ function viewRace(s,dt){
   const baseCP=CP,baseWP=WP;const rt=rtScene(s,cam,group);if(rt){CP=rtHybrid.programs.car;WP=rtHybrid.programs.world;}
   try{
   drawWorld(s,cam,s.online?[m,...group.filter(c=>c!==m)]:s.cars);
+  countdownWorld.draw(s,cam);
   tyreContactFX.draw(s,cam);
   // Draw opaque surfaces first so a passing driver cannot erase the player.
   const order=cam.fades?group.filter(c=>!cam.fades.has(c)).concat([...cam.fades.keys()]):group;

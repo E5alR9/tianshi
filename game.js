@@ -111,7 +111,7 @@ if(pref.savedCup){
  if(!saved.roster)saved.roster=[saved.car,...[0,1,2,3,4].filter(id=>id!==saved.car)];
  saved.drivers=carlist.map(({i})=>saved.drivers[i]||{pts:0,time:0})
 }
-let touchLane=0,tiltBase=null,tiltRaw=null,tiltAxis=0,tiltStamp=-Infinity,touchActive=navigator.maxTouchPoints>0;
+let touchLane=0,tiltBase=null,tiltRaw=null,tiltAxis=0,tiltStamp=-Infinity,touchActive=navigator.maxTouchPoints>0||matchMedia('(pointer:coarse),(any-pointer:coarse)').matches;
 const touchGestures=new Map();
 let sim=null,state='garage',keys={},pressed={},cup=null,passId=0,audioCtx,master,motor,filter,revs,buzz,whine,rush,airVol,toastId=0,last=0,elapsed=0;
 function persist(){try{if($('paintBooth').hidden)pref.paint=paint.slice();localStorage.setItem(saveKey,JSON.stringify(pref))}catch{}}
@@ -154,7 +154,7 @@ function setSound(){
  $('music').setAttribute('aria-pressed',String(pref.sound));
  if(!pref.sound&&master)master.gain.value=0;
 }
-document.addEventListener('pointerdown',e=>{if(!$('film').hidden)return;if(pref.sound&&!audioCtx)enableSound();if(e.target.closest('button')&&!e.target.closest('.pads'))sfx('click')},{passive:true});
+document.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')touchActive=true;if(!$('film').hidden)return;if(pref.sound&&!audioCtx)enableSound();if(e.target.closest('button')&&!e.target.closest('.pads'))sfx('click')},{passive:true});
 $('music').onclick=()=>{pref.sound=!pref.sound;setSound();if(pref.sound){enableSound();sfx('tick')}persist()};
 $('full').onclick=()=>{let f=document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.();if(f)f.catch(()=>toast('目前瀏覽器無法切換全螢幕'));else toast('此瀏覽器可用橫向模式遊玩')};
 if(!document.documentElement.requestFullscreen)$('full').hidden=true;
@@ -637,7 +637,7 @@ function gpuInfo(){
 function config(back=closePanel){
  const row=(label,key,opt,n)=>'<div class="row"><span>'+label+'</span>'+switchset(key,opt,n)+'</div>';
  dialog('遊戲設定',(!sim?row('對手','level',['入門','標準','高手'],pref.level):'')+row('畫質','quality',['低','中','高','極高','最高'],pref.quality)+row('行駛光追（最高畫質）','rayTraceToggle',['關閉','開啟'],+(pref.rayTrace&&pref.quality===4))+row('視角','cam',['追車','廣角'],pref.camera)+row('音效','snd',['關閉','開啟'],+pref.sound)+
- row('真實物理（測試）','realPhysics',['關閉','開啟'],+!!pref.rigidTest)+row('油門','driveStyle',['手動','自動'],+pref.auto)+row('觸控模式','touchDriveMode',['TouchDrive','重力感應','點擊轉向'],pref.touchMode)+(pref.touchMode===1?'<div class="row"><span>重力感應校正</span><div class="choices"><button id="tiltCalibration">啟用／校正</button></div></div>':'')+row('顯示 FPS','perfToggle',['關閉','開啟'],+!!pref.fps)+'<div class="row"><span>背景音樂</span><div class="choices"><button id="radioSettings">車載音樂</button></div></div><p class="device"><b id="resolution"></b><br><span id="renderer"></span><br><span id="rayStatus"></span></p>'+
+ row('真實物理（測試）','realPhysics',['關閉','開啟'],+!!pref.rigidTest)+row(pref.touchMode===0?'一般油門（非 TouchDrive）':'油門','driveStyle',['手動','自動'],+pref.auto)+row('駕駛輔助／觸控','touchDriveMode',['TouchDrive','重力感應','點擊轉向'],pref.touchMode)+(pref.touchMode===1?'<div class="row"><span>重力感應校正</span><div class="choices"><button id="tiltCalibration">啟用／校正</button></div></div>':'')+row('顯示 FPS','perfToggle',['關閉','開啟'],+!!pref.fps)+'<div class="row"><span>背景音樂</span><div class="choices"><button id="radioSettings">車載音樂</button></div></div><p class="device"><b id="resolution"></b><br><span id="renderer"></span><br><span id="rayStatus"></span></p>'+
  '<p><b>行駛光追（實驗）</b>　對鄰近車輛的三角形和局部路面運算光線交點，改善車身反射、路面反射與動態陰影；其餘環境仍使用一般渲染。不相容時自動回退。<br><a href="lab/raytrace/?w=640&amp;mesh=medium&amp;spp=24" target="_blank" rel="noopener" style="color:inherit">獨立 WebGPU 車庫光追展示</a></p><p><b>真實物理</b>　開啟後以實際物理引擎進行全部離線賽事，自由掉頭、倒車與真實碰撞。多人連線仍使用原本伺服器，直至新版驗證完成。<br></p><p><b>操作</b>　左右方向鍵或 A、D 轉向，按住空白鍵配合轉向甩尾，放開後出彎加速。手動油門用 W 或 ↑，Shift 使用氮氣，S 煞車，C 換視角，Esc 暫停。</p><p><b>觸控</b>　TouchDrive：自動加速與車道輔助，左右滑動選車道。重力感應：傾斜手機轉向，左半屏甩尾、右半屏點擊氮氣。點擊轉向：左／右半屏轉向，另有甩尾與氮氣控制。未允許感應時仍可使用方向鍵。藍色晶體補充氮氣，藍色加速帶衝刺，橘色斜坡飛躍。</p><div class="actions">'+(!sim?'<button class="secondary" id="againMovie">重播車剪</button>':'')+'<button class="primary" id="done">完成</button></div>',back);
  $('renderer').textContent=gpuInfo()+' · '+qualityProfile().label+(pref.quality===4?' · '+ '高階硬體目標':'');$('resolution').textContent='渲染解析度　'+renderSize();
  const r=typeof rtStatus==='function'?rtStatus():null;
@@ -733,7 +733,9 @@ function previewSave(save,backup=null){
 $('trophy').onclick=()=>showRecords();
 
 function controls(){
- if(!sim.online)sim.manual=sim.track.speedTrial?false:!pref.auto;
+ // Explicit TouchDrive is automatic on every device. The ordinary pedal
+ // preference is preserved for the other driving modes.
+ if(!sim.online)sim.manual=sim.track.speedTrial||pref.touchMode===0?false:!pref.auto;
  $('race').classList.toggle('manual',sim.manual);$('recover').hidden=!sim.rigid?.requestRecovery;
  $('race').classList.toggle('cruise',sim.mode===3);applyTouchMode();
  bindings.KeyW=bindings.ArrowUp=sim.manual?'throttle':'nitro';
@@ -884,6 +886,7 @@ function hud(s){
  const shot=s.count>0?Math.ceil(s.count):0;
  const cinematic=shot>0&&!s.steadyStart;
  $('race').classList.toggle('gridShots',cinematic);
+ $('race').classList.toggle('worldCountdown',shot>0&&countdownWorld.active(s));
  if(cinematic){
   if(s.lastShot!==shot){
    s.lastShot=shot;
@@ -1023,8 +1026,11 @@ document.addEventListener('touchend',e=>{
 },{capture:true,passive:false});
 
 function touchInputs(base){
- if(!touchDisplay.matches||!touchActive||!sim)return base;
+ if(!sim)return base;
  const m=pref.touchMode;
+ // TouchDrive is an explicit driving mode, not a hardware-detection heuristic.
+ // A desktop or WebView reporting zero touch points must still auto-drive.
+ if(m!==0&&(!touchDisplay.matches||!touchActive))return base;
  if(m===2)return base;
  if(m===1){
   if(!sensorFresh()||base.left||base.right)return base;
@@ -1096,8 +1102,12 @@ function loop(now){
   try{
    const pads=navigator.getGamepads?.(),pad=pads&&Array.from(pads).find(c=>c?.connected&&c.mapping==='standard');
    if(pad){
-    const axis=pad.axes[0];inputs={...keys,axis:Math.sign(axis)*max(0,abs(axis)-.11)/.89};
-    for(const [k,i] of [['throttle',7],['brake',6],['drift',1],['nitro',0]])if(pad.buttons[i]?.pressed)inputs[k]=true;
+    const axis=pad.axes[0],active=Math.abs(axis)>.11||[7,6,1,0].some(i=>pad.buttons[i]?.pressed);
+    // An idle connected gamepad must not silently cancel explicit TouchDrive.
+    if(pref.touchMode!==0||active){inputs={...keys,axis:Math.sign(axis)*max(0,abs(axis)-.11)/.89};
+     if(pref.touchMode===0)inputs.throttle=true;
+     for(const [k,i] of [['throttle',7],['brake',6],['drift',1],['nitro',0]])if(pad.buttons[i]?.pressed)inputs[k]=true;
+    }
     if(pad.buttons[9]?.pressed&&!sim.padPause){sim.padPause=true;paused()}
     if(!pad.buttons[9]?.pressed)sim.padPause=false
    }
