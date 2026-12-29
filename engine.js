@@ -1431,12 +1431,31 @@ function postFinishCamera(s,width=W,height=H){
 
 
 
+function loadingGridCamera(s,width=W,height=H){
+ const poses=s.cars.map(c=>c.phys?.origin||s.track.view(c.d,c.x,c.y+c.ramp+.009));
+ const n=poses.length,at=poses.reduce((v,p)=>({x:v.x+p.x/n,y:v.y+p.y/n,z:v.z+p.z/n}),{x:0,y:.7,z:0});
+ const radius=Math.max(8,...poses.map(p=>Math.hypot(p.x-at.x,p.z-at.z)))+8;
+ const road=s.track.view(s.me.d,s.me.x),clock=s.steadyStart?0:(s.loadingClock||0),a=.65+clock*.12;
+ // Keep the cinematic camera inside the road corridor rather than orbiting
+ // through buildings, cliff-side props or vegetation beyond the guardrail.
+ const side=Math.sin(a)*Math.min(radius,s.track.width*.70),long=Math.cos(a)*radius;
+ const p={x:at.x+side*Math.cos(road.h)+long*Math.sin(road.h),z:at.z-side*Math.sin(road.h)+long*Math.cos(road.h),y:Math.max(...poses.map(q=>q.y))+Math.max(6,radius*.48)};
+ const y=atan2(at.x-p.x,at.z-p.z),pitch=atan2(at.y-p.y,hypot(at.x-p.x,at.z-p.z));
+ const right=[cos(y),0,-sin(y)],up=[-sin(y)*sin(pitch),cos(pitch),-cos(y)*sin(pitch)],forward=[sin(y)*cos(pitch),sin(pitch),cos(y)*cos(pitch)];
+ // Fit the complete starting grid in both orientations, including car length,
+ // depth and the loading bar's reserved lower portion. No camera teleport.
+ let focus=min(width*.64,height*.87);
+ for(const q of poses){const delta=[q.x-p.x,q.y+.65-p.y,q.z-p.z],z=max(1,dot(delta,forward)-3);
+  focus=min(focus,width*.44*z/(abs(dot(delta,right))+3),height*.32*z/(abs(dot(delta,up))+2.2));
+ }
+ return {p,y,pitch,focus,origin:width*.5,horiz:height*.43,sceneD:s.me.d}
+}
 function cameraView(s,time,width=W,height=H){
  const film=Number.isFinite(time),W=film?896:width,H=film?504:height;
  const cinematic=!film&&s.postFinish&&s.me;
  const chase=cinematic?postFinishCamera(s,W,H):chaseCamera(s,film,W,H);
- const grid=film||ready&&s.count>0&&!s.steadyStart;
- const {p,y,pitch,focus,origin,horiz}=grid&&!cinematic?gridCamera(film?{...s,count:3-time}:s,chase,W,H):chase;
+ const grid=!!s.loadingScene||film||ready&&s.count>0&&!s.steadyStart;
+ const {p,y,pitch,focus,origin,horiz}=s.loadingScene&&ready?loadingGridCamera(s,W,H):grid&&!cinematic?gridCamera(film?{...s,count:3-time}:s,chase,W,H):chase;
  let sy=sin(y),cy=cos(y),sp=sin(pitch),cp=cos(pitch);
  let r=[cy,0,-sy],u=[-sy*sp,cp,-cy*sp],f=[sy*cp,sp,cy*cp];
  let lens=[2*focus/W,2*focus/H,origin*2/W-1,1-horiz*2/H];
@@ -1597,6 +1616,7 @@ function drawGridPlate(s,at,g,video){
 // Store fades on this camera only, never on the synchronised driver state.
 function visibleDrivers(s,cam){
  const m=s.me;
+ if(s.loadingScene)return s.cars.filter(c=>!c.dnf).sort((a,b)=>cam.view(b.phys?.origin||s.track.view(b.d,b.x))[2]-cam.view(a.phys?.origin||s.track.view(a.d,a.x))[2]);
  if(s.rigid)return s.cars.filter(c=>c===m||c.phys&&cam.view(c.phys.origin)[2]>-.5&&cam.view(c.phys.origin)[2]<210).sort((a,b)=>cam.view(b.phys.origin)[2]-cam.view(a.phys.origin)[2]);
  if(!s.online&&Number.isFinite(cam.sceneD))return s.cars.filter(c=>{const o=s.track.view(c.d,c.x,c.y+c.ramp+.009),z=cam.view(o)[2];return z>-.5&&z<230}).sort((a,b)=>cam.view(s.track.view(b.d,b.x))[2]-cam.view(s.track.view(a.d,a.x))[2]);
  if(!s.online)return s.cars.filter(c=>c===m||(c.d>m.d-(ready?3:1.15)&&c.d<m.d+198)).sort((a,b)=>b.d-a.d);
@@ -1741,7 +1761,7 @@ const countdownWorld=(()=>{
   const id=limit(Math.ceil(s.count),1,3),key=id+':'+W+':'+H+':'+(s.steadyStart?1:0)+':'+pref.camera;
   // Cache on this race only. Rebuild after resize/camera-choice change, not
   // during the shot. It stays on the same physical road point throughout.
-  if(!s.countdownProp||s.countdownProp.key!==key)s.countdownProp={key,layout:place(s,id)};
+  if(!s.countdownProp||s.countdownProp.key!==key)s.countdownProp={key,layout:s.countdownLayouts?.get(key)||place(s,id)};
   const layout=s.countdownProp.layout;if(!layout){failed=glGeneration;return false}
   const {base,ground,normal,side,scale,lift}=layout,{prog,buffers}=resource;
   const depth=gl.getParameter(gl.DEPTH_WRITEMASK),blend=gl.isEnabled(gl.BLEND),cull=gl.isEnabled(gl.CULL_FACE),test=gl.isEnabled(gl.DEPTH_TEST);
@@ -1755,7 +1775,7 @@ const countdownWorld=(()=>{
    last={id,layout,count:buffers[id].count,generation:glGeneration};return true
   }finally{prog.off('p');prog.off('n');prog.off('mat');gl.depthMask(depth);if(blend)gl.enable(gl.BLEND);if(cull)gl.enable(gl.CULL_FACE);if(!test)gl.disable(gl.DEPTH_TEST)}
  }
- return {active,draw,status:()=>last,geometry,place}
+ return {active,draw,status:()=>last,geometry,place,warm(s){if(!ready||!prepare())return;s.countdownLayouts=new Map();const snapshot={...s,loadingScene:false};for(const id of [3,2,1]){const key=id+':'+W+':'+H+':'+(s.steadyStart?1:0)+':'+pref.camera;s.countdownLayouts.set(key,place(snapshot,id))}}}
 })();
 
 // Actual rigid exhaust nozzles in the model's coordinates. Render after all opaque cars,
@@ -1813,7 +1833,7 @@ function viewRace(s,dt){
   const baseCP=CP,baseWP=WP;const rt=rtScene(s,cam,group);if(rt){CP=rtHybrid.programs.car;WP=rtHybrid.programs.world;}
   try{
   drawWorld(s,cam,s.online?[m,...group.filter(c=>c!==m)]:s.cars);
-  countdownWorld.draw(s,cam);
+  if(!s.loadingScene)countdownWorld.draw(s,cam);
   tyreContactFX.draw(s,cam);
   // Draw opaque surfaces first so a passing driver cannot erase the player.
   const order=cam.fades?group.filter(c=>!cam.fades.has(c)).concat([...cam.fades.keys()]):group;

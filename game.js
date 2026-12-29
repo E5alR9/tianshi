@@ -773,34 +773,115 @@ function begin(){
  startRace()
 }
 $('start').onclick=begin;
-function startRace(netRace=null,trial=false,environmentOverride=null,replayLineup=null){
+let raceLoadSerial=0;
+const raceLoadingUI=document.createElement('section');
+raceLoadingUI.id='raceLoading';raceLoadingUI.hidden=true;raceLoadingUI.setAttribute('role','status');
+raceLoadingUI.innerHTML='<div class="loadTitle"><strong>正在準備比賽</strong><span id="raceLoadValue">0%</span></div><div class="loadRail"><i></i></div><div class="loadFooter"><span id="raceLoadDetail">準備起跑車陣</span><button id="raceLoadCancel" type="button">取消</button></div>';
+$('race').append(raceLoadingUI);
+function showRaceLoading(detail='準備起跑車陣',fraction=0){
+ raceLoadingUI.hidden=false;$('race').classList.add('assetLoading');
+ $('raceLoadDetail').textContent=detail;$('raceLoadValue').textContent=Math.round(fraction*100)+'%';raceLoadingUI.querySelector('i').style.width=Math.round(fraction*100)+'%';
+}
+function clearRaceLoading(){raceLoadingUI.hidden=true;$('race').classList.remove('assetLoading')}
+$('raceLoadCancel').onclick=()=>{if(sim?.online)online.leave();else garage()};
+function renderRaceLoading(now){
+ if(!sim?.loadingScene||!sim.loadRenderable||document.hidden)return;
+ if(now-(sim.loadFrameAt||0)<32)return;
+ sim.loadFrameAt=now;sim.loadingClock=(now-sim.loadStarted)/1000;
+ viewRace(sim,0);
+}
+function activatePreparedRace(s,count=null){
+ if(sim!==s||state!=='loading'||!s.assetsReady)return false;
+ s.loadingScene=false;if(count!==null)s.count=count;
+ clearRaceLoading();clearKeys();state='racing';document.body.dataset.screen=state;radio.use('race');
+ elapsed=0;s.lastShot=null;hud(s);viewRace(s,0);last=performance.now();
+ if(!s.online&&!s.loadingReal)gridMovie.start(s);
+ if(s.count>0)sfx('tick');return true;
+}
+async function startRace(netRace=null,trial=false,environmentOverride=null,replayLineup=null,holdForRoom=false){
+ if(state==='loading')return null;
  if(!netRace?.online)netRace=null;else cup=null;
  trial=!netRace&&trial;if(trial)cup=null;
  const real=!netRace&&(trial||pref.rigidTest);
  if(real&&!ready&&!trial?.longRoute){toast('剛體巡航需要 WebGL 3D 模式');return}
- if(real&&!window.TianshiRigid){const prior=state;toast('正在載入真正物理引擎…',2600);loadRigidRuntime().then(()=>{if(state===prior&&(trial||pref.rigidTest))startRace(null,trial,environmentOverride,replayLineup)}).catch(()=>toast('物理引擎載入失敗，請再試一次'));return}
+
+ const ticket=++raceLoadSerial;
  if(sim?.rigid)sim.rigid.dispose();clearDamageGeometry();document.body.classList.remove('post-finish');
  renderScale=1;light=false;lowTime=fastTime=0;fpsStart=0;fpsFrames=0;$('perf').hidden=true;
- closePanel();clearKeys();touchLane=0;tiltBase=null;tiltAxis=0;state='racing';radio.use('race');let t=netRace?.track||(trial?.longRoute?trial:trial?speedTrialTrack:tracks[cup?cup.round:pref.track]);
+ closePanel();clearKeys();touchLane=0;tiltBase=null;tiltAxis=0;state='loading';let t=netRace?.track||(trial?.longRoute?trial:trial?speedTrialTrack:tracks[cup?cup.round:pref.track]);
  const lineup=cup?.lineup||validRaceLineup(replayLineup,carlist[pref.car]);
  const roster=cup?.roster||(lineup?lineup.map(v=>v.model):pref.aiMixed?undefined:raceGrid(carlist[pref.car]));
  sim=netRace||newRace(carlist[pref.car],t,trial?.sprint?(pref.mode===1?1:0):trial?.longRoute?(pref.mode===0?0:pref.mode===1?1:3):trial?3:real&&pref.mode===3?0:pref.mode,cup?cup.level:pref.level,roster,livery(carlist[pref.car],paint[pref.car],pref.plate),lineup);
+ if(!netRace&&sim.mode===3&&trial!==true)sim.count=3;
  if(!netRace)sim.raceEnvironment=validRaceEnvironment(environmentOverride)?{time:environmentOverride.time,weather:environmentOverride.weather,seed:environmentOverride.seed}:randomRaceEnvironment();
- if(real){try{if(trial===true||pref.mode===3&&!trial?.sprint||trial?.longRoute&&sim.mode===3){sim.mode=3;sim.count=0}sim.rigid=window.TianshiRigid.mode(sim)}catch(e){console.warn('Rigid mode initialization',e);garage();toast('剛體巡航初始化失敗');return}}
- if(!ready){if(netRace||sim.mixedAI)warmPlayers(sim.cars);else warmAngles(sim.cars.map(c=>c.model.i))}
+
+
  // Physical races use live 3-2-1 camera shots; only reduced-motion preference opts out.
  sim.steadyStart=matchMedia('(prefers-reduced-motion: reduce)').matches;
- controls();if(ready){warmRaceModels(sim.cars);buildWorld(t,raceVisualProfile(sim))}
+
  $('garage').hidden=true;$('race').hidden=false;rasterBay();document.body.dataset.screen=state;
  bay.style.filter=['none','brightness(.44) hue-rotate(248deg) saturate(1.65)','hue-rotate(-22deg) brightness(1.08)'][t.index];
  $('stage').title=raceEnvironmentLabel(sim);$('stage').innerText=cup?'第 '+(cup.round+1)+' 站':t.name;
  $('keyTips').style.opacity=1;
  $('record').innerText=real?'剛體物理 · 離線測試':pref.mode===3?'自由巡航':pref.bests[t.index]?'PB  '+fmt(pref.bests[t.index]):'';
- elapsed=0;resize();hud(sim);viewRace(sim,0);
- if(!netRace&&!real)gridMovie.start(sim);last=performance.now();if(sim.count>0)sfx('tick')
+ elapsed=0;resize();
+
+ const prepared=sim;prepared.loadingScene=true;prepared.loadingReal=real;prepared.loadStarted=performance.now();prepared.assetsReady=false;prepared.loadRenderable=false;
+ const ids=[...new Set(prepared.cars.map(c=>c.model.i))],total=ids.length+3;let done=0,degraded=0;const loadDeadline=performance.now()+35000;
+ const live=()=>raceLoadSerial===ticket&&sim===prepared&&state==='loading';
+ const report=text=>{if(live())showRaceLoading(text,done/total)};
+ const finish=text=>{done++;report(text)};
+ const bounded=(promise,ms=30000)=>{let timer;return Promise.race([promise,new Promise((_,reject)=>timer=setTimeout(()=>reject(Error('LOAD_TIMEOUT')),Math.max(1,Math.min(ms,loadDeadline-performance.now()))))]).finally(()=>clearTimeout(timer))};
+ raceLoadingUI.querySelector('strong').textContent=prepared.mode===3?'正在準備巡航':'正在準備比賽';showRaceLoading('載入物理與賽道',0);document.body.dataset.screen=state;radio.dim();
+ try{
+  if(real&&!window.TianshiRigid)await bounded(loadRigidRuntime());
+  if(!live())return null;
+ if(real){try{if(trial===true||pref.mode===3&&!trial?.sprint||trial?.longRoute&&sim.mode===3){sim.mode=3;sim.count=trial===true?0:3}sim.rigid=window.TianshiRigid.mode(sim)}catch(e){throw e}}
+
+  finish('物理已準備');controls();
+  if(ready){buildWorld(t,raceVisualProfile(prepared));if(scene?.track!==t)throw Error('SCENE_NOT_READY')}
+  prepared.loadRenderable=true;finish('賽道已準備');renderRaceLoading(performance.now());
+  await Promise.all(ids.map(async id=>{
+   try{
+    if(ready){
+     const entry=buffers[id];if(!entry?.far)throw Error('NO_FAR_MESH');
+     if(!entry.near){const generation=glGeneration;const bytes=await bounded(mesh(id,true));if(!live())return;if(!ready||generation!==glGeneration)throw Error('CONTEXT_LOST');if(!entry.near)entry.near=upload(bytes);dirty=true}
+     if(id===prepared.me.model.i&&pref.quality>=4&&hasCinema(id)&&gl.getExtension('OES_element_index_uint')){
+      wantCinema(id);const pending=meshData.get('media/cinema'+id+'.bin');if(pending)try{await bounded(pending)}catch{degraded++}
+     }
+     if(externalAvailable(id)){
+      const rec=externalRecord(id);if(rec){await bounded(rec.load);if(!live())return;const selected=id===prepared.me.model.i,base=(selected&&pref.quality>=4?entry.cinema:null)||entry.near||entry.far;externalFor(id,base,entry,!selected,false);
+       // Existing texture budgets determine which maps are mandatory; other
+       // external cars retain their authored average materials.
+       const deadline=Math.min(loadDeadline,performance.now()+18000);
+       while(live()&&performance.now()<deadline){const tier=base===entry.cinema?'cinema':base===entry.near?'near':'far',uv=rec.tiers[tier],mapWait=pref.quality>=2&&selected&&!rec.imageTextures&&!rec.textureFailed;
+        if((uv?.buffer||uv?.failed||rec.failed)&&!mapWait)break;
+        await new Promise(resolve=>setTimeout(resolve,40));
+       }
+       if(!rec.tiers[base===entry.cinema?'cinema':base===entry.near?'near':'far']?.buffer||pref.quality>=2&&selected&&!rec.imageTextures)degraded++;
+      }
+     }
+    }else{
+     await bounded(Promise.all(viewNames.map((name,k)=>assets.image(angles[k][id],'media/'+name+id+'.webp'))));
+    }
+   }catch(e){if(!live())return;if(ready&&buffers[id]?.far){degraded++;console.warn('Race model fallback',id,e.message)}else throw e}
+   if(live())finish(carlist[id].full+' 已準備')
+  }));
+  if(!live())return null;
+  if(!ready){await bounded(Promise.all(ids.flatMap(id=>viewNames.map((name,k)=>assets.image(angles[k][id],'media/'+name+id+'.webp')))));if(!live())return null;warmPlayers(prepared.cars)}else if(prepared.count>0)countdownWorld.warm(prepared);
+  finish('起跑畫面已準備');
+  prepared.assetsReady=true;prepared.loadingDegraded=degraded;report(degraded?'必要資源已就緒（部分使用相容模型）':holdForRoom?'已載入，等待其他玩家':'載入完成');
+  if(!holdForRoom)activatePreparedRace(prepared);
+  return prepared;
+ }catch(e){
+  if(!live())return null;
+  console.warn('Race preparation failed',e);showRaceLoading('載入失敗，請取消或重試。',done/total);
+  if(!holdForRoom){garage();toast('比賽載入失敗，請重試')}
+  return null;
+ }
 }
 function garage(){
- gridMovie.stop();closePanel();clearKeys();if(sim?.rigid)sim.rigid.dispose();clearDamageGeometry();document.body.classList.remove('post-finish');sim=null;cup=null;state='garage';rasterBay();radio.use('lobby');document.body.dataset.screen=state;bay.style.cssText='';$('garage').hidden=false;$('race').hidden=true;dirty=true;select(pref.car);resize();soundFrame()
+ raceLoadSerial++;clearRaceLoading();gridMovie.stop();closePanel();clearKeys();if(sim?.rigid)sim.rigid.dispose();clearDamageGeometry();document.body.classList.remove('post-finish');sim=null;cup=null;state='garage';rasterBay();radio.use('lobby');document.body.dataset.screen=state;bay.style.cssText='';$('garage').hidden=false;$('race').hidden=true;dirty=true;select(pref.car);resize();soundFrame()
 }
 function paused(){
  if(sim?.online){online.pause();return}
@@ -1072,7 +1153,7 @@ addEventListener('keydown',e=>{
  if(k==='Escape'||k==='KeyP'){
   if(e.repeat)return;e.preventDefault();
   if(!$('modal').hidden){$('panel').querySelector('.close')?.click();return}
-  if(state==='racing')paused();return
+  if(state==='loading'){$('raceLoadCancel').click();return}if(state==='racing')paused();return
  }
  if(!$('modal').hidden)return;
  if(state==='garage'){
@@ -1110,6 +1191,7 @@ function loop(now){
   }else if(!active||reduced){if(drag===null)gyro=0}
   if(dirty&&!document.hidden)garageRender();
  }
+ if(state==='loading'){renderRaceLoading(now)}
  if(state==='racing'){
   if(pressed[touchNitroKey]&&sim.nitro<=.022)hold(touchNitroKey,null);
   let inputs=touchInputs(keys);updateDriveHint();

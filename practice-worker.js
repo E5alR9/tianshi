@@ -513,7 +513,7 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
  const rooms=new Map(),peers=new Map(),records=tracks.map(()=>[]);
  const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
  const codeGen=makeCode||(()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>alphabet[n%32]).join(''));
- const dt=1/120,rejoinMs=30000,cap=8;
+ const dt=1/120,rejoinMs=30000,loadLimit=45000,cap=8;
  const envTimes=['dawn','day','sunset','night'],envWeather=['clear','cloudy','rain','fog'];
  // New room settings are preferences only. The server creates the immutable
  // environment for the round, never accepting a player-supplied seed.
@@ -524,6 +524,8 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
   return ['random',...envTimes].includes(value.time)&&['random',...envWeather].includes(value.weather)?{time:value.time,weather:value.weather}:null;
  }
  const compatible=r=>r.players.length>0&&r.players.every(p=>p.environmentProtocol===1);
+ const loadCompatible=r=>compatible(r)&&r.players.every(p=>p.loadingProtocol===1);
+ const loadProtocol=a=>a.environmentProtocol===1&&a.loadingProtocol===1?1:0;
  function chooseRaceEnvironment(r){
   if(!compatible(r))return null;
   const o=r.quick?randomOptions():environmentOptions(r.environmentOptions)||randomOptions();
@@ -534,8 +536,8 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
  const tell=(r,data)=>{const raw=JSON.stringify(data);for(const p of r.players)if(p.w)try{p.w.send(raw)}catch{}};
  function status(r){
   return {t:'room',ts:now(),code:r.code,mode:r.mode,track:r.track,quick:r.quick,host:r.host,phase:r.phase,
-   queueAt:r.queueAt,startAt:r.startAt,round:r.round,endAt:r.endAt,environmentVersion:1,environmentCompatible:compatible(r),environmentOptions:r.quick?randomOptions():(environmentOptions(r.environmentOptions)||randomOptions()),raceEnvironment:r.raceEnvironment??null,leaders:r.phase==='results'&&!r.mode?records[r.track]:[],
-   players:r.players.map(p=>({id:p.id,livery:p.look,online:!!p.w,manual:p.manual,ready:p.ready,slot:p.slot,dnf:p.dnf,finish:p.finish,rank:p.rank}))}
+   queueAt:r.queueAt,startAt:r.startAt,round:r.round,endAt:r.endAt,environmentVersion:1,environmentCompatible:compatible(r),environmentOptions:r.quick?randomOptions():(environmentOptions(r.environmentOptions)||randomOptions()),raceEnvironment:r.raceEnvironment??null,loadingVersion:1,loadingCompatible:loadCompatible(r),loadingDeadline:r.loadingDeadline||0,loadingError:r.loadingError||null,leaders:r.phase==='results'&&!r.mode?records[r.track]:[],
+   players:r.players.map(p=>({id:p.id,livery:p.look,online:!!p.w,manual:p.manual,ready:p.ready,loaded:!!p.loaded,slot:p.slot,dnf:p.dnf,finish:p.finish,rank:p.rank}))}
  }
  function announce(r){tell(r,status(r))}
  function fail(w,error,fatal=false){
@@ -562,29 +564,32 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
   const {r,p}=connection;
   if(p.w!==w)return;
   p.w=null;p.lost=now();p.keys={};
+  const loading=r.phase==='loading',counting=r.loadingEnabled&&r.phase==='race'&&now()<r.startAt;
+  if(loading||counting)p.loaded=false;
   if(quit){
    p.quit=true;p.token=null;
-   if(r.phase==='lobby'||r.mode===3)r.players.splice(r.players.indexOf(p),1);
+   if(r.phase==='lobby'||loading||counting||r.mode===3)r.players.splice(r.players.indexOf(p),1);
    else if(!p.finish)p.dnf=true
   }
   if(r.players.every(q=>q.quit))rooms.delete(r.code);
+  else if((loading&&quit)||counting)abortLoading(r,'LOAD_DISCONNECTED');
   else govern(r)
  }
  function attach(w){
   if(peers.size>=capacity){w.close(1013,'FULL');return false}
   peers.set(w,{last:now(),lastAction:-Infinity,meter:now(),packets:0});return true
  }
- function fresh(mode,track,quick,options,protocol){
+ function fresh(mode,track,quick,options,protocol,loadingProtocol){
   if(rooms.size>=64)return;
   for(let i=0;i<6;i++){
    const code=codeGen();
    if(rooms.has(code))continue;
-   const r={code,track,mode,quick,players:[],host:'',phase:'lobby',queueAt:0,round:0,startAt:0,endAt:0,born:now(),environmentOptions:quick?randomOptions():options,raceEnvironment:null,environmentProtocol:protocol};
+   const r={code,track,mode,quick,players:[],host:'',phase:'lobby',queueAt:0,round:0,startAt:0,endAt:0,born:now(),environmentOptions:quick?randomOptions():options,raceEnvironment:null,environmentProtocol:protocol,loadingProtocol,loadingEnabled:false,loadingDeadline:0,loadingError:null};
    rooms.set(code,r);return r
   }
  }
  function greet(w,c,a){
-  const {kind,code,track,mode,livery:look}=a,protocol=a.environmentProtocol===1?1:0;
+  const {kind,code,track,mode,livery:look}=a,protocol=a.environmentProtocol===1?1:0,loadingProtocol=loadProtocol(a);
   if(!['create','match','join','resume'].includes(kind))return fail(w,'PROTOCOL',true);
   if((kind==='join'||kind==='resume')&&!/^[A-Z0-9]{6}$/.test(code))return fail(w,'NO_ROOM',true);
   let r=rooms.get(code),p;
@@ -592,8 +597,9 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
    p=r?.players.find(q=>!q.quit&&q.token&&q.token===a.token);
    if(!p||(!p.w&&now()-p.lost>rejoinMs))return fail(w,'EXPIRED',true);
    if(r.phase==='race'&&r.raceEnvironment&&protocol!==1)return fail(w,'PROTOCOL',true);
-   if(r.phase==='lobby'&&r.quick&&(r.environmentProtocol||0)!==protocol)return fail(w,'PROTOCOL',true);
-   p.environmentProtocol=protocol;
+   if((r.phase==='loading'||r.phase==='race'&&r.loadingEnabled)&&loadingProtocol!==1)return fail(w,'PROTOCOL',true);
+   if(r.phase==='lobby'&&r.quick&&((r.environmentProtocol||0)!==protocol||(r.loadingProtocol||0)!==loadingProtocol))return fail(w,'PROTOCOL',true);
+   p.environmentProtocol=protocol;p.loadingProtocol=loadingProtocol;if(r.phase==='loading')p.loaded=false;
    const old=p.w;
    if(old){peers.delete(old);try{old.close(4003,'REPLACED')}catch{}}
    p.keys={};p.lastInput=now();p.seq=-1
@@ -601,33 +607,51 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
    if(!Number.isInteger(look?.model)||!carlist[look.model]||!cleanPlate(look.plate)||typeof look.paint!=='string'||!/^#[0-9a-fA-F]{6}$/.test(look.paint))return fail(w,'LOOK',true);
    if(kind!=='join'){
     if(!Number.isInteger(track)||!tracks[track]||![0,3].includes(mode))return fail(w,'PROTOCOL',true);
-    r=kind==='match'&&Array.from(rooms.values()).find(q=>q.phase==='lobby'&&q.quick&&(q.environmentProtocol||0)===protocol&&q.track===track&&q.mode===mode&&q.players.length<cap&&q.players.every(x=>x.w));
+    r=kind==='match'&&Array.from(rooms.values()).find(q=>q.phase==='lobby'&&q.quick&&(q.environmentProtocol||0)===protocol&&(q.loadingProtocol||0)===loadingProtocol&&q.track===track&&q.mode===mode&&q.players.length<cap&&q.players.every(x=>x.w));
     const options=kind==='match'?randomOptions():environmentOptions(a.environmentOptions);
     if(!options)return fail(w,'ENV',true);
-    if(!r)r=fresh(mode,track,kind==='match',options,protocol)
+    if(!r)r=fresh(mode,track,kind==='match',options,protocol,loadingProtocol)
    }
    if(!r)return fail(w,kind==='join'?'NO_ROOM':'FULL',true);
    if(r.phase!=='lobby')return fail(w,'STARTED',true);
    if(r.players.length>=cap)return fail(w,'FULL',true);
    const id=crypto.randomUUID().slice(0,8);
    if(!r.host)r.host=id;
-   p={id,token:crypto.randomUUID(),ready:r.quick||id===r.host,look:livery(carlist[look.model],look.paint,look.plate),keys:{},manual:!!a.manual,environmentProtocol:protocol,quit:false,dnf:false,finish:null,rank:0};
+   p={id,token:crypto.randomUUID(),ready:r.quick||id===r.host,look:livery(carlist[look.model],look.paint,look.plate),keys:{},manual:!!a.manual,environmentProtocol:protocol,loadingProtocol,loaded:false,quit:false,dnf:false,finish:null,rank:0};
    r.players.push(p)
   }
   p.w=w;c.r=r;c.p=p;p.lost=0;
   send(w,{t:'welcome',id:p.id,token:p.token,code:r.code,ts:now()});
   govern(r);if(r.phase==='race'&&!storage?.manualFrames)send(w,frame(r))
  }
+ // Stage a single immutable round (roster, slots, environment) before
+ // accepting asset readiness. No simulation exists and startAt is zero.
  function begin(r){
-  r.phase='race';r.queueAt=0;r.startAt=now()+3300;r.endAt=r.mode===3?0:r.startAt+210000;r.round++;r.steps=0;r.raceEnvironment=chooseRaceEnvironment(r);
+  r.queueAt=0;r.startAt=0;r.endAt=0;r.round++;r.steps=0;r.raceEnvironment=chooseRaceEnvironment(r);
+  r.loadingError=null;r.loadingEnabled=loadCompatible(r);
+  r.players.forEach((p,i)=>{p.slot=i;p.seq=-1;p.keys={};p.s=null;p.finish=null;p.dnf=false;p.rank=i+1;p.loaded=false});
+  if(r.loadingEnabled){r.phase='loading';r.loadingDeadline=now()+loadLimit;announce(r)}
+  else launch(r)
+ }
+ function launch(r){
+  r.phase='race';r.startAt=now()+3300;r.endAt=r.mode===3?0:r.startAt+210000;r.loadingDeadline=0;
   const n=r.players.length;
   for(let i=0;i<n;i++){
-   const p=r.players[i];p.slot=i;p.seq=-1;p.keys={};p.lastInput=now();p.finish=null;p.dnf=false;p.rank=i+1;
+   const p=r.players[i];p.lastInput=now();
    const s=p.s=newRace(carlist[p.look.model],tracks[r.track],r.mode===3?3:1,1,undefined,p.look);
    s.manual=p.manual;s.count=0;s.raceEnvironment=r.raceEnvironment;
    s.me.x=s.followX=(i-(n-1)/2)*min(3.82,15.5/(n-1))
   }
   announce(r);if(!storage?.manualFrames)tell(r,frame(r))
+ }
+ function abortLoading(r,error){
+  r.phase='lobby';r.startAt=r.endAt=r.queueAt=r.loadingDeadline=0;r.raceEnvironment=null;r.loadingError=error;r.loadingEnabled=false;
+  // An aborted quick match becomes a normal private lobby so a delayed seat
+  // cannot trigger an endless automatic retry. Remaining players may retry.
+  r.quick=false;
+  r.players=r.players.filter(p=>!p.quit);
+  for(const p of r.players){p.s=null;p.loaded=false;p.finish=null;p.dnf=false;p.rank=0;p.ready=p.id===r.host}
+  govern(r)
  }
  function input(w,raw){
   const c=peers.get(w);if(!c)return;
@@ -648,12 +672,19 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
    p.keys={axis:Number.isFinite(a.axis)?limit(a.axis,-1,1):0,brake:!!a.brake,drift:!!a.drift,nitro:!!a.nitro,throttle:!!a.throttle};
    return
   }
+  if(a.t==='loaded'){
+   if(r.phase!=='loading'||p.loadingProtocol!==1||a.round!==r.round||p.loaded||at>=r.loadingDeadline)return;
+   p.loaded=true;
+   if(r.players.length>=2&&r.players.every(q=>q.w&&q.loaded))launch(r);
+   else announce(r);
+   return
+  }
   if(at-c.lastAction<90)return;
   c.lastAction=at;
   if(r.phase==='results'&&a.t==='rematch'){
-   r.phase='lobby';r.startAt=r.endAt=r.queueAt=0;r.raceEnvironment=null;
+   r.phase='lobby';r.startAt=r.endAt=r.queueAt=r.loadingDeadline=0;r.raceEnvironment=null;r.loadingError=null;r.loadingEnabled=false;
    r.players=r.players.filter(q=>!q.quit&&(q.w||at-q.lost<=rejoinMs));
-   for(const q of r.players){q.s=null;q.finish=null;q.dnf=false;q.rank=0;q.ready=r.quick||q.id===r.host||p===q}
+   for(const q of r.players){q.s=null;q.loaded=false;q.finish=null;q.dnf=false;q.rank=0;q.ready=r.quick||q.id===r.host||p===q}
    govern(r);return
   }
   if(a.t==='environment'){
@@ -714,6 +745,7 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
    let changed=false;
    for(const p of r.players)if(!p.w&&!p.quit&&t-p.lost>rejoinMs){p.quit=true;p.token=null;p.dnf=!p.finish;changed=true}
    if(r.players.every(p=>p.quit)){rooms.delete(r.code);continue}
+   if(r.phase==='loading'&&(changed||t>=r.loadingDeadline)){abortLoading(r,changed?'LOAD_DISCONNECTED':'LOAD_TIMEOUT');continue}
    if(changed){
     if(r.phase==='lobby'||r.mode===3)r.players=r.players.filter(p=>!p.quit);
     govern(r)

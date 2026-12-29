@@ -22,7 +22,7 @@ const online=(()=>{
  const sessionKey=()=>'tianshi.room.4.'+(local?'practice':endpoint);
  let wire,identity,room,handshake,alive=0,attempt=0,until=0,timer,retry,handTimer;
  let offset=0,latency=null,seq=0,lastSend=0,buffer=[],lastMsg='',lastSent='',timings=[],accum=0,goal=null;
- let framePeriod=50;
+ let framePeriod=50,preparedRound=null;
  const now=()=>Date.now()+offset;
  function note(text){if(lastMsg!==text){lounge.connection(text);lastMsg=text}}
  function send(data){if(wire?.readyState===1)wire.send(JSON.stringify(data))}
@@ -38,7 +38,7 @@ const online=(()=>{
   const old=wire;wire=null;old?.close()
  }
  function leave(){
-  forgetSocket(true);identity=room=handshake=goal=null;until=attempt=0;buffer=[];remember();note('');
+  forgetSocket(true);identity=room=handshake=goal=null;preparedRound=null;until=attempt=0;buffer=[];remember();note('');
   if(sim?.online)garage();else closePanel()
  }
  function fail(msg,retryConnection=false){
@@ -55,7 +55,7 @@ const online=(()=>{
   lounge.open()
  }
  function practice(){
-  const worker=new SharedWorker('practice-worker.js?v=5eaa02ff990886ac','tianshi-v4-5eaa02ff990886ac'),port=worker.port;
+  const worker=new SharedWorker('practice-worker.js?v=ccf31764c5cea0ce','tianshi-v5-ccf31764c5cea0ce'),port=worker.port;
   const sock={worker,readyState:0,send:s=>port.postMessage(s),close(){port.close();this.readyState=3}};
   worker.onerror=()=>sock.onclose?.({code:4100});
   port.onmessage=({data})=>typeof data==='string'?sock.onmessage({data}):sock.onclose(data);
@@ -78,7 +78,7 @@ const online=(()=>{
   if(!identity)return fail(local?'同機練習無法啟動，請重新整理網頁。':'無法連上賽道伺服器，請稍後再試。',true);
   if(!until)until=Date.now()+30000;
   if(Date.now()>=until)return fail(messages.EXPIRED);
-  if(sim?.online&&state==='racing')note('連線中斷，正在重連…');
+  if(sim?.online&&(state==='racing'||state==='loading'))note('連線中斷，正在重連…');
   else lounge.busy('正在重新連線…');
   const delay=min(3000,350*2**attempt++)*(.8+Math.random()*.4);
   retry=setTimeout(dial,min(delay,max(0,until-Date.now())))
@@ -93,7 +93,7 @@ const online=(()=>{
   handTimer=setTimeout(()=>{if(wire===w)lost(0)},until?min(7000,max(1,until-Date.now())):7000);
   w.onopen=()=>{
    if(w!==wire)return;
-   send({...hello,t:'hello',environmentProtocol:1,...(rigidTransport()?{compact:1}:{})});alive=Date.now();send({t:'ping',at:alive,ts:alive});
+   send({...hello,t:'hello',environmentProtocol:1,loadingProtocol:1,...(rigidTransport()?{compact:1}:{})});alive=Date.now();send({t:'ping',at:alive,ts:alive});
    timer=setInterval(()=>{
     if(Date.now()-alive>9500)return lost(0);
     const stamp=Date.now();send({t:'ping',at:stamp,ts:stamp});remember()
@@ -152,10 +152,13 @@ const online=(()=>{
    if(!me)return fail(messages.EXPIRED);
    room=d;
    if(d.phase==='lobby'){
-    if(sim?.online)garage();
-    lounge.room(d,id)
+    preparedRound=null;if(sim?.online||state==='loading')garage();
+    lounge.room(d,id);if(d.loadingError)toast(d.loadingError==='LOAD_TIMEOUT'?'有玩家載入逾時，請重新開始。':'玩家中斷連線，請重新開始。');
+   }else if(d.phase==='loading'&&d.loadingVersion===1){
+    prepareRound(d,me);
    }else if(d.phase==='race'){
-    if(!sim?.online||sim.round!==d.round)enter(d,me);
+    if(state==='loading'&&preparedRound?.round===d.round&&preparedRound.code===(d.code||identity.code)){prepareRound(d,me);}
+    else if(!sim?.online||sim.round!==d.round)enter(d,me);
     else{
      sim.cars=sim.cars.filter(c=>d.players.some(p=>p.id===c.pid));
      sim.cars.forEach((c,i)=>{let p=d.players.find(p=>p.id===c.pid);c.i=i;c.offline=!p.online;c.dnf=p.dnf})
@@ -190,7 +193,7 @@ const online=(()=>{
   }
  }
  function validatedEnvironment(e){return e&&['dawn','day','sunset','night'].includes(e.time)&&['clear','cloudy','rain','fog'].includes(e.weather)&&Number.isInteger(e.seed)&&e.seed>=0&&e.seed<=0xffffffff?{time:e.time,weather:e.weather,seed:e.seed}:null}
- function enter(d,me){
+ function onlineRace(d,me){
   const t=tracks[d.track],n=d.players.length;
   const spawn=p=>newRace(carlist[p.livery.model],t,d.mode===3?3:1,1,undefined,p.livery);
   const s=spawn(me);s.mode=d.mode;const environment=validatedEnvironment(d.raceEnvironment);if(environment)s.raceEnvironment=environment;s.online=true;s.local=local;s.round=d.round;s.manual=typeof me.manual==='boolean'?me.manual:!pref.auto;
@@ -201,7 +204,22 @@ const online=(()=>{
   });
   s.followX=s.me.x;s.count=limit((d.startAt-now())*.001,0,3);s.rank=me.rank;
   seq=lastSend=accum=0;lastSent='';buffer=[];rigFrames=[];goal=null;
-  startRace(s)
+  return s
+ }
+ function enter(d,me){const s=onlineRace(d,me);startRace(s,null,null,null,true).then(p=>{if(p&&room?.phase==='race'&&room.round===d.round)activatePreparedRace(p,limit((room.startAt-now())*.001,0,3))})}
+ function prepareRound(d,me){
+  const code=d.code||identity.code;
+  if(!preparedRound||preparedRound.round!==d.round||preparedRound.code!==code){
+   const current=preparedRound={code,round:d.round,sim:null};
+   const s=onlineRace(d,me);
+   startRace(s,null,null,null,true).then(p=>{if(preparedRound!==current||!p||room?.round!==current.round)return;current.sim=p;prepareRound(room,room.players.find(q=>q.id===identity?.id))});
+   return;
+  }
+  const p=preparedRound.sim;if(!p||!me)return;
+  if(d.phase==='loading'){
+   if(!me.loaded&&wire?.readyState===1)send({t:'loaded',round:d.round});
+   if(state==='loading')showRaceLoading((p.loadingDegraded?'相容模型・':'')+'已準備 '+d.players.filter(q=>q.loaded).length+' / '+d.players.length+' 位玩家，等待一起起跑',1);
+  }else if(d.phase==='race'&&state==='loading'){if(activatePreparedRace(p,limit((d.startAt-now())*.001,0,3)))preparedRound=null}
  }
  const fields={6:'x',7:'v',8:'y',9:'slip',10:'rack',11:'lean',12:'ramp',13:'turbo',14:'drift',15:'heave',16:'climb',21:'burst',22:'lateral',23:'steering',24:'sliding',25:'rpm',26:'shift',27:'hit',28:'air'};
  function other(s,c,a,b,k,lead,dt,visibility,stamp,expiry){

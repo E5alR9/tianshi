@@ -518,3 +518,9 @@ html,body,#app,#race,#race *{-webkit-touch-callout:none;-webkit-user-drag:none}
 
 /* Same accessible countdown text remains for screen readers; the 3D prop is visible in WebGL. */
 #race.worldCountdown #centerMsg{width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;transform:none;pointer-events:none}
+
+#race.assetLoading :is(.hudLeft,#rProgress,#keyTips,#camera,#perf,#speedo,#feat,#centerMsg,#pause,#recover,.pads,#driveHint,.tap-actions,.tap-hints,.touch-zones){visibility:hidden!important}
+#raceLoading{position:absolute;z-index:40;left:0;right:0;bottom:0;padding:18px max(6vw,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom));color:white;background:linear-gradient(transparent,#090e1aef 36%,#070b13);pointer-events:auto}
+#raceLoading[hidden]{display:none!important}#raceLoading .loadTitle,#raceLoading .loadFooter{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0;font-size:clamp(12px,2.8vmin,20px)}
+#raceLoading .loadRail{height:7px;background:#ffffff30;border-radius:4px;overflow:hidden}#raceLoading .loadRail i{display:block;height:100%;width:0;background:linear-gradient(90deg,#00c6ff,#b5f4ff);transition:width .15s linear}
+#raceLoadCancel{padding:6px 16px;border:1px solid #ffffff66;border-radius:4px;background:#141d30;color:white;cursor:pointer}
