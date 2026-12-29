@@ -513,3 +513,5 @@ html,body,#app,#race,#race *{-webkit-touch-callout:none;-webkit-user-drag:none}
 .introSkydriveCrop img{position:absolute;max-width:none;width:108%;height:auto;left:50%;top:50%;transform:translate(-50%,-48%);display:block}
 @media(orientation:portrait){.introSkydriveCrop{width:clamp(136px,39vw,220px)}.cinematic.introSkydrive{margin:.6em 0}}
 @media(max-height:490px) and (orientation:landscape){.introSkydriveCrop{width:clamp(140px,22vw,230px)}}
+
+.long-route-list h3{font-size:13px;margin:12px 0;color:#b2bfce}.long-route-list .item{width:100%;margin-bottom:6px;text-align:left}.long-route-list .item svg{width:64px;height:46px;flex-shrink:0}

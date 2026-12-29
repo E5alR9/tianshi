@@ -74,6 +74,73 @@ const speedTrialTrack=(()=>{
  return t;
 })();
 
+// Distinct fictional engineering alignments; metres, not a rescale of legacy circuits.
+// Each waypoint is [east,north,minimum curve radius]. Symmetric curvature ramps
+// give G2 continuous tangents at every straight/curve interface.
+const longRouteDesigns=[
+ {name:'潮岬海岸線',weather:'海岸公路 · 港灣、海岬、橋隧',theme:0,width:9.5,
+  nodes:[[-2100,-1100,250], [250,-1100,450],[1200,-850,300],[1850,-300,190],[1700,250,160],[2350,760,260],[2450,1500,220],[1350,2000,380],[150,1850,300],[-1000,2150,280],[-2250,1500,300],[-2600,300,400]],
+  height:[[0,18],[.16,24],[.28,86],[.39,31],[.50,52],[.66,120],[.78,55],[.91,15],[1,18]],
+  sectors:[[0,.16,'harbor'],[.16,.28,'coast'],[.28,.36,'tunnel'],[.36,.44,'bridge'],[.44,.66,'coast'],[.66,.76,'ridge'],[.76,.91,'village'],[.91,1,'harbor']]},
+ {name:'霓虹環城高速',weather:'都市高速 · 高架、地下、河岸',theme:1,width:11,
+  nodes:[[-2600,-1000,350],[1800,-1000,350],[2350,-450,240],[2350,800,160],[1850,1350,160],[800,1350,260],[300,2100,260],[-900,2100,380],[-1300,1400,220],[-2500,1400,240],[-2850,650,380]],
+  height:[[0,9],[.18,13],[.31,32],[.45,8],[.54,-3],[.65,11],[.78,26],[.90,9],[1,9]],
+  sectors:[[0,.15,'city'],[.15,.32,'viaduct'],[.32,.46,'city'],[.46,.57,'tunnel'],[.57,.73,'river'],[.73,.86,'viaduct'],[.86,1,'city']]},
+ {name:'雲嶺盤山環線',weather:'山區道路 · 髮夾、山谷、隘口',theme:2,width:8.5,
+  nodes:[[-2000,-1000,170],[200,-1000,300],[1100,-850,200],[1850,-200,120],[1800,450,100],[1120,800,90],[850,1550,80],[1700,2000,130],[1100,2600,170],[-200,2700,240],[-1300,2050,150],[-2130,1820,90],[-1190,1360,80],[-2500,700,130],[-2500,-200,200]],
+  height:[[0,44],[.16,70],[.28,145],[.40,220],[.52,290],[.64,215],[.78,130],[.90,53],[1,44]],
+  sectors:[[0,.14,'village'],[.14,.29,'forest'],[.29,.47,'ridge'],[.47,.57,'tunnel'],[.57,.68,'bridge'],[.68,.87,'forest'],[.87,1,'village']]}
+];
+function engineeringRoute(design,id){
+ const {nodes,width,height,sectors,theme}=design,n=nodes.length,unit=(a,b)=>{const x=b[0]-a[0],z=b[1]-a[1],l=hypot(x,z);return [x/l,z/l]},cross=(a,b)=>a[0]*b[1]-a[1]*b[0],dot=(a,b)=>a[0]*b[0]+a[1]*b[1];
+ const corners=nodes.map((p,i)=>{
+  const A=unit(nodes[mod(i-1,n)],p),B=unit(p,nodes[(i+1)%n]),turn=atan2(cross(A,B),dot(A,B)),sg=Math.sign(turn),theta=abs(turn),R=p[2],ramp=min(65,R*theta*.30),len=R*theta+ramp,step=.25,K=Math.ceil(len/step),ds=len/K;
+  // Integrate smooth cosine curvature ramps, then a constant-radius arc.
+  const integrated=s=>s<=ramp?(s/2-ramp/(2*PI)*sin(PI*s/ramp)):s>=len-ramp?(R*theta-(len-s)/2+ramp/(2*PI)*sin(PI*(len-s)/ramp)):s-ramp/2;
+  const yaw=s=>sg*integrated(s)/R,curve=[[0,0,0]];let x=0,z=0;
+  for(let j=0;j<K;j++){const h=yaw((j+.5)*ds);x+=cos(h)*ds;z+=sin(h)*ds;curve.push([x,z,yaw((j+1)*ds)])}
+  const trim=x/(1+cos(turn)),entry=[p[0]-A[0]*trim,p[1]-A[1]*trim],exit=[p[0]+B[0]*trim,p[1]+B[1]*trim];
+  if(!(trim>0))throw Error('invalid corner '+id+'/'+i);
+  return {A,B,entry,exit,trim,len,curve,ds,k:sg/R,yaw}
+ });
+ const raw=[],segments=[];let total=0;
+ function add(x,z,h,d){raw.push({x,z,h,d});}
+ // Begin at exit of vertex 0; outgoing road is a long, true straight.
+ for(let i=0;i<n;i++){
+  const a=corners[i],b=corners[(i+1)%n],D=hypot(b.entry[0]-a.exit[0],b.entry[1]-a.exit[1]),heading=atan2(a.B[0],a.B[1]);
+  const edge=hypot(nodes[(i+1)%n][0]-nodes[i][0],nodes[(i+1)%n][1]-nodes[i][1]);
+  if(edge-a.trim-b.trim<20)throw Error('overlapping waypoints '+id+'/'+i);
+  add(...a.exit,heading,total);segments.push({kind:'straight',start:total,end:total+D});
+  total+=D;segments.push({kind:'curve',start:total,end:total+b.len,radius:nodes[(i+1)%n][2]});
+  for(let j=0;j<b.curve.length;j++){const [x,z,h]=b.curve[j];add(b.entry[0]+b.A[0]*x-b.A[1]*z,b.entry[1]+b.A[1]*x+b.A[0]*z,heading-h,total+j*b.ds)}
+  total+=b.len;
+ }
+ // Exact closed arc-length contract: correct at most 2 metres over 10+ km
+ // solely to meet engine 4m samples, not a legacy track scale-up.
+ const L=4*Math.round(total/4),N=L/4,scale=L/total;
+ const elev=f=>{let j=height.findIndex(v=>v[0]>f);if(j<0)j=height.length-1;const a=height[j-1],b=height[j],q=(f-a[0])/(b[0]-a[0]);return mix(a[1],b[1],.5-.5*cos(PI*q))};
+ let cursor=0,pts=[];
+ for(let i=0;i<N;i++){
+  const d=i*4/scale;while(cursor+1<raw.length-1&&raw[cursor+1].d<=d)cursor++;
+  const a=raw[cursor],b=raw[cursor+1],f=(d-a.d)/(b.d-a.d||1),h=a.h+ang(b.h-a.h)*f;
+  pts.push({x:(mix(a.x,b.x,f)-raw[0].x)*scale,z:(mix(a.z,b.z,f)-raw[0].z)*scale,y:elev(i/N),h,c:cos(h),s:sin(h),i})
+ }
+ const xmin=min(...pts.map(p=>p.x)),xmax=max(...pts.map(p=>p.x)),zmin=min(...pts.map(p=>p.z)),zmax=max(...pts.map(p=>p.z)),m=min(232/(xmax-xmin),170/(zmax-zmin));
+ for(let i=0;i<N;i++){const p=pts[i],a=pts[mod(i-1,N)],b=pts[(i+1)%N];p.k=ang(b.h-a.h)/8;p.g=(b.y-a.y)/8;p.mx=130+(p.x-(xmin+xmax)*.5)*m;p.mz=100-(p.z-(zmin+zmax)*.5)*m}
+ const view=(d,x=0,dy=0)=>{const v=mod(d,L)/4,p=pts[floor(v)],q=pts[(floor(v)+1)%N],f=v%1,h=p.h+ang(q.h-p.h)*f,c=cos(h),s=sin(h);return {x:mix(p.x,q.x,f)+c*x,z:mix(p.z,q.z,f)-s*x,y:mix(p.y,q.y,f)+dy,c,s,h,g:mix(p.g,q.g,f),k:mix(p.k,q.k,f),mx:mix(p.mx,q.mx,f),mz:mix(p.mz,q.mz,f)}};
+ const sector=d=>sectors.find(v=>mod(d,L)/L>=v[0]&&mod(d,L)/L<v[1])?.[2]||sectors[0][2],items=[];
+ // Genuine straight sections only: ramps do not occupy turns, bridge or tunnel.
+ for(const seg of segments){if(seg.kind!=='straight'||seg.end-seg.start<300)continue;
+  const mid=round((seg.start*.62+seg.end*.38)*scale/4)*4,type=sector(mid);
+  if(mid<120||type==='tunnel')continue;
+  items.push({d:mid,x:0,typ:'pad'});
+  if(seg.end-seg.start>560){const d=round((seg.start*.30+seg.end*.70)*scale/4)*4;if(!['tunnel','bridge','viaduct'].includes(sector(d))&&abs(view(d).g)<.025)items.push({d,x:4.0,typ:'ramp'})}
+  const d=mid+64;items.push({d,x:-3.5,typ:'cell'})
+ }
+ return {name:design.name,index:theme,rigidRouteIndex:id,longRoute:true,L,width,weather:design.weather,N,pts,view,items,sector,segments:segments.map(s=>({...s,start:s.start*scale,end:s.end*scale})),bounds:[xmin,xmax,zmin,zmax]};
+}
+const longRoutes=longRouteDesigns.map((d,i)=>engineeringRoute(d,4+i));
+
 function trackIcon(t){
  return '<svg viewBox="0 0 260 200" fill="none" stroke-linejoin="round"><path d="M'+t.pts.filter((v,i)=>i%5===0).map(p=>p.mx.toFixed(1)+' '+p.mz.toFixed(1)).join('L')+'Z" stroke="#ffd536" stroke-width="11"/><circle cx="'+t.pts[0].mx+'" cy="'+t.pts[0].mz+'" r="13" fill="#fff" stroke="#161823" stroke-width="5"/></svg>'
 }
@@ -109,6 +176,7 @@ function newRace(car,track,mode,level,roster=raceGrid(car),localLook=null){
 }
 function isTunnel(t,d){
  if(t.speedTrial)return false;
+ if(t.longRoute)return t.sector(d)==='tunnel';
  const f=mod(d/t.L,1);return (f>.318&&f<.396)||(t.index===1&&f>.695&&f<.766)
 }
 const gearTop=[0,.202,.333,.472,.614,.778,.937,1.203];

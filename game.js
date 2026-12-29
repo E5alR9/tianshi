@@ -613,6 +613,9 @@ function openTracks(){
  listen('locations',i=>{if(mode===2){toast('巡迴賽依三站順序進行');return}pref.track=i;persist();eventLabel();closePanel()});
  $('accept').onclick=closePanel;
  const trialButton=document.createElement('button');trialButton.className='secondary';trialButton.id='speedTrial';trialButton.textContent='極速試驗場・4 km 直線';$('accept').parentElement.insertBefore(trialButton,$('accept'));trialButton.onclick=()=>{enableSound();startRace(null,true)};
+ const longList=document.createElement('div');longList.className='long-route-list';
+ longList.innerHTML='<h3>長程公路 · 本機測試</h3>'+longRoutes.map(t=>'<button class="item">'+trackIcon(t)+'<span class="detail"><strong>'+t.name+'</strong><small>'+t.weather+' · '+(t.L/1000).toFixed(2)+' km</small></span><span>▶</span></button>').join('');
+ $('locations').after(longList);[...longList.querySelectorAll('button')].forEach((b,i)=>b.onclick=()=>{enableSound();startRace(null,longRoutes[i])});
  if($('newcup'))$('newcup').onclick=()=>{dialog('重新開賽','<p>要清除尚未結束的巡迴賽進度嗎？個人紀錄會保留。</p><div class="actions"><button class="secondary" id="cancel">取消</button><button class="primary" id="confirm">重新開賽</button></div>',openTracks);$('cancel').onclick=openTracks;$('confirm').onclick=()=>{pref.savedCup=null;persist();eventLabel();closePanel()}}
 }
 $('event').onclick=openTracks;
@@ -760,15 +763,15 @@ function begin(){
 $('start').onclick=begin;
 function startRace(netRace=null,trial=false){
  if(!netRace?.online)netRace=null;else cup=null;
- trial=!!trial&&!netRace;if(trial)cup=null;
+ trial=!netRace&&trial;if(trial)cup=null;
  const real=!netRace&&(trial||pref.rigidTest);
- if(real&&!ready){toast('剛體巡航需要 WebGL 3D 模式');return}
+ if(real&&!ready&&!trial?.longRoute){toast('剛體巡航需要 WebGL 3D 模式');return}
  if(real&&!window.TianshiRigid){const prior=state;toast('正在載入真正物理引擎…',2600);loadRigidRuntime().then(()=>{if(state===prior&&(trial||pref.rigidTest))startRace(null,trial)}).catch(()=>toast('物理引擎載入失敗，請再試一次'));return}
  if(sim?.rigid)sim.rigid.dispose();clearDamageGeometry();document.body.classList.remove('post-finish');
  renderScale=1;light=false;lowTime=fastTime=0;fpsStart=0;fpsFrames=0;$('perf').hidden=true;
- closePanel();clearKeys();touchLane=0;tiltBase=null;tiltAxis=0;state='racing';radio.use('race');let t=netRace?.track||(trial?speedTrialTrack:tracks[cup?cup.round:pref.track]);
- sim=netRace||newRace(carlist[pref.car],t,trial?3:real&&pref.mode===3?0:pref.mode,cup?cup.level:pref.level,cup?.roster,livery(carlist[pref.car],paint[pref.car],pref.plate));
- if(real){try{if(trial||pref.mode===3){sim.mode=3;sim.count=0}sim.rigid=window.TianshiRigid.mode(sim)}catch(e){console.warn('Rigid mode initialization',e);garage();toast('剛體巡航初始化失敗');return}}
+ closePanel();clearKeys();touchLane=0;tiltBase=null;tiltAxis=0;state='racing';radio.use('race');let t=netRace?.track||(trial?.longRoute?trial:trial?speedTrialTrack:tracks[cup?cup.round:pref.track]);
+ sim=netRace||newRace(carlist[pref.car],t,trial?.longRoute?(pref.mode===0?0:pref.mode===1?1:3):trial?3:real&&pref.mode===3?0:pref.mode,cup?cup.level:pref.level,cup?.roster,livery(carlist[pref.car],paint[pref.car],pref.plate));
+ if(real){try{if(trial===true||pref.mode===3||trial?.longRoute&&sim.mode===3){sim.mode=3;sim.count=0}sim.rigid=window.TianshiRigid.mode(sim)}catch(e){console.warn('Rigid mode initialization',e);garage();toast('剛體巡航初始化失敗');return}}
  if(!ready){if(netRace)warmPlayers(sim.cars);else warmAngles(sim.cars.map(c=>c.model.i))}
  // Physical races use live 3-2-1 camera shots; only reduced-motion preference opts out.
  sim.steadyStart=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -788,7 +791,7 @@ function paused(){
  if(sim?.online){online.pause();return}
  if(!sim||sim.over)return;
  state='pause';gridMovie.pause();soundFrame();radio.dim();dialog('暫停','<p>'+sim.track.name+'　·　'+modes[sim.mode]+'　·　'+fmt(sim.elapsed)+'</p><div class="actions"><button class="primary" id="continue">'+(sim.mode===3?'繼續巡航':'繼續比賽')+'</button></div><div class="actions"><button class="secondary" id="retry">重新開始</button><button class="secondary" id="tune">設定</button><button class="secondary" id="home">回車庫</button></div>',resume);
- $('continue').onclick=resume;$('tune').onclick=()=>config(paused);$('home').onclick=garage;$('retry').onclick=()=>startRace(null,!!sim?.track.speedTrial)
+ $('continue').onclick=resume;$('tune').onclick=()=>config(paused);$('home').onclick=garage;$('retry').onclick=()=>startRace(null,sim?.track.longRoute?sim.track:!!sim?.track.speedTrial)
 }
 function resume(){if(!sim||sim.over)return;closePanel();clearKeys();state='racing';gridMovie.resume();radio.dim();enableSound();fpsStart=0;last=performance.now();elapsed=0}
 $('pause').onclick=paused;
@@ -822,7 +825,7 @@ function resultHTML(s){
   html+=rows.map((c,i)=>entry(c.id,c.finish===null?'—':pad(i+1),c.finish===null?(r.closed?'未完賽 (DNF)':'行駛中'):fmt(c.finish),r.cup?(r.closed?r.cup.drivers[c.id].pts:(r.cup.drivers[c.id].pts+(c.finish===null?0:points[i]))):0)).join('');
   if(r.final)html+='<p>三場總積分 · 同分先比未完賽次數，再比實際完賽總時間</p>'+r.standings.map((a,i)=>entry(a.id,pad(i+1),(a.dnf===3?'無完賽時間':fmt(a.time))+(a.dnf?' · DNF × '+a.dnf:''),a.pts)).join('');
   if(!r.closed&&rows.some(c=>c.finish===null))html+='<p>'+(r.cup?'等待實際完賽中 · 剩餘 '+Math.max(0,Math.ceil(RESULT_WAIT-s.postElapsed))+' 秒；離開會將未完成車手列為 DNF。':'其餘車手仍在行駛，通過終點後才顯示成績。')+'</p>';
- }else html+='<div class="row">最佳成績<b class="mono">'+fmt(pref.bests[s.track.index])+'</b></div><div class="row">上次最佳<b class="mono">'+fmt(r.old)+'</b></div>';
+ }else if(!s.track.longRoute)html+='<div class="row">最佳成績<b class="mono">'+fmt(pref.bests[s.track.index])+'</b></div><div class="row">上次最佳<b class="mono">'+fmt(r.old)+'</b></div>';
  html+='<p>極速 '+round(s.top*3.6)+' km/h　甩尾 '+floor(s.drift)+' m　飛躍 '+s.jumps+' 次</p><div class="actions"><button class="secondary" id="home">返回車庫</button><button class="primary" id="again">'+(r.cup&&!r.final?(!r.closed&&r.cup.round===2?'結算並再跑':'下一場'):'再跑一次')+'</button></div>';
  return {title,html};
 }
@@ -836,17 +839,17 @@ function refreshResults(s,force=false){
  if(!force&&signature===r.signature)return;r.signature=signature;
  const {title,html}=resultHTML(s),panel=$('panel'),scroll=panel.scrollTop;
  dialog(title,html,null);panel.scrollTop=scroll;
- $('home').onclick=()=>{finalizeResult(s);garage()};$('again').onclick=()=>{finalizeResult(s);begin()};
+ $('home').onclick=()=>{finalizeResult(s);garage()};$('again').onclick=()=>{finalizeResult(s);s.track.longRoute?startRace(null,s.track):begin()};
 }
 function endRace(s){
  if(s.resultState||s.track.speedTrial)return;
  state='finish';radio.dim();soundFrame();clearKeys();
- const mine=s.me.finish,t=s.track,old=pref.bests[t.index]??Infinity,isSolo=s.mode===1;
+ const mine=s.me.finish,t=s.track,old=t.longRoute?Infinity:pref.bests[t.index]??Infinity,isSolo=s.mode===1;
  const rank=s.cars.filter(c=>c.finish!==null&&(c.finish<mine||(c.finish===mine&&c.i===0))).length;
- const pb=mine<old;
- pref.top=max(pref.top,round(s.top*3.6));pref.jumps+=s.jumps;pref.total++;
+ const pb=!t.longRoute&&mine<old;
+ if(!t.longRoute){pref.top=max(pref.top,round(s.top*3.6));pref.jumps+=s.jumps;pref.total++;
  if(rank===1&&!isSolo)pref.wins++;
- if(pb)pref.bests[t.index]=mine;
+ if(pb)pref.bests[t.index]=mine;}
  s.resultState={mine,old,pb,playerId:s.me.model.i,rank,cup,closed:false,shown:false,legacy:null,title:isSolo?(pb?'個人新紀錄':'挑戰完成'):(rank===1?'贏得冠軍':'第 '+rank+' 名')};
  persist();
  document.body.classList.add('post-finish');
@@ -894,6 +897,7 @@ function hud(s){
  $('speedo').classList.toggle('upshift',m.rpm>.902);
  let info=s.mode===3?'第 '+(s.laps+1)+' 圈':(pref.bests[s.track.index]?'PB '+fmt(pref.bests[s.track.index]):'');
  if(s.rigid)info='剛體即時 · '+(abs(m.slip)>PI*.5&&m.v>1?'逆向':s.mode===3?'自由駕駛':'檢查點競速');
+ if(s.track.longRoute)info=(s.track.L/1000).toFixed(2)+' km';
  if(s.track.speedTrial)info='MAX '+round(s.top*3.6)+' km/h';
  if(s.online)info=(s.mode===3?'第 '+(s.laps+1)+' 圈 · ':'')+(s.local?'同機練習':(s.ping??'–')+' ms');
  else if(s.points>0||s.combo>0)info+='  '+round(s.points+s.combo)+' PT';

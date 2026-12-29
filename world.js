@@ -28,6 +28,7 @@ uniform vec2 bulbSize;
 uniform sampler2D surface,lightMap,signMap,skyPlate,coastMirror,districtMap;
 uniform vec4 mirrorInfo;
 uniform float size,halfRoad,useStreet,hasSky;
+uniform float realism,worldDetail;
 uniform samplerCube streetEnv;
 float hash(vec2 p){vec3 v=fract(vec3(p.xyx)*.1031);v+=dot(v,v.yzx+33.33);return fract((v.x+v.y)*v.z);}
 float band(float d,float r,float aa){return 1.-smoothstep(r,r+aa,abs(d));}
@@ -143,6 +144,7 @@ void main(){
  if(mirrorInfo.x<-.5&&(m>4.5&&m<5.5||worldPos.y<mirrorInfo.y))discard;
  vec3 c=color;float receiver=.0;
  float fog=1.-exp(-max(0.,depth-48.)*mix(.0021,.0033,night));
+ if(realism>.5)fog=1.-exp(-max(0.,depth-26.)*mix(.0019,.0027,night));
  if(m<.5){
   float x=info.x,z=info.y,y=abs(x)/halfRoad;
   float aa=clamp(depth*.00072,.012,.29);
@@ -152,13 +154,22 @@ void main(){
   float tire=band(seat-.94,.20,.42);
   float repair=smoothstep(.38,.71,patch);
   float aggregate=texture2D(surface,info.xy*.87).g;
-  c*=.68+.27*stone.r+.23*patch+.20*aggregate-.15*tire;
+  if(realism>.5){
+   // Existing mip-filtered world-metre tile: material variation is subtle and
+   // mostly neutral, not road-width blocks. Detail fades with pixel footprint.
+   float grain=(stone.r-.5)*(1.-smoothstep(9.,45.,depth));
+   float repairTone=(patch-.5)*.19+(aggregate-.5)*.18;
+   vec3 binder=mix(vec3(.245,.239,.237),vec3(.165,.174,.184),night);
+   c=mix(c,binder,(.68*(1.-step(.06,color.r))))*0.85;
+   c*=.96+repairTone+.28*grain-.095*tire;
+  }else c*=.68+.27*stone.r+.23*patch+.20*aggregate-.15*tire;
   // Sparse wandering repairs in the asphalt, not a repeating clean colour block.
   float oldPatch=smoothstep(.52,.78,texture2D(surface,info.xy*vec2(.18,.08)).b);
   c*=1.-.09*oldPatch;
   vec2 worldView=normalize(origin-worldPos).xz;
   float sunPath=pow(max(0.,dot(-worldView,normalize(sun.xz))),8.);
   float wet=.32+.68*smoothstep(.27,.73,patch+.18*(stone.r-.5));
+  if(realism>.5)wet=mix(.20,.44,night)*(.55+.45*smoothstep(.33,.72,patch));
   vec3 sunset=mix(vec3(.27,.122,.058),vec3(.070,.095,.26),night);
   c+=sunset*(.12+sunPath*.88)*wet*(.52+.48*stone.g);
   c+=mix(vec3(.075,.048,.035),vec3(.095,.067,.17),night)*wet*(.22+.78*pow(y,3.));
@@ -170,6 +181,15 @@ void main(){
    vec3 normal=normalize(vec3(.021*(stone.g-.5),1.,.029*(patch-.5)));
    vec3 street=textureCube(streetEnv,reflect(-view,normal),2.8).rgb;
    c+=street*(.04+.21*night)*horizon*wet*(1.-smoothstep(45.,100.,depth));
+  }
+  if(realism>.5&&worldDetail>.5&&depth<65.){
+   // Two cheap nearby texture reads approximate aggregate slope, mip-filtered.
+   vec2 uv=info.xy*.48;
+   vec2 grad=vec2(texture2D(surface,uv+vec2(.0039,0.)).r-stone.r,texture2D(surface,uv+vec2(0.,.0039)).r-stone.r);
+   float detail=1.-smoothstep(12.,55.,depth);
+   vec3 n=normalize(vec3(grad.x*.17*detail,1.,grad.y*.17*detail));
+   reflected=reflect(-view,n);
+   c*=1.+.15*detail*dot(n-vec3(0.,1.,0.),normalize(sun));
   }
   float sunLobe=pow(max(dot(reflected,sun),0.),mix(60.,18.,rough));
   c+=horizon*(mix(vec3(.072,.079,.095),vec3(.052,.068,.10),night)
@@ -207,17 +227,24 @@ void main(){
   float lamp=1./(1.+.030*lateral*lateral+.032*source*source);
   float streak=.52+.32*patch+.16*stone.g;
   float tunnel=step(color.r,.09);
-  vec3 shopLight=mix(vec3(.11,.32,.49),vec3(.44,.085,.23),step(0.,x));
+  float sideBlend=realism>.5?smoothstep(-halfRoad*.92,halfRoad*.92,x):step(0.,x);
+  vec3 shopLight=mix(vec3(.11,.32,.49),vec3(.44,.085,.23),sideBlend);
+  if(realism>.5)shopLight=mix(vec3(.21,.20,.18),shopLight,.39);
   c+=night*(1.-tunnel)*lamp*mix(shopLight,vec3(.30,.245,.15),elevated)*streak;
   float lightPath=pow(max(0.,1.-abs(abs(x)-halfRoad+2.7)*.35),2.);
-  c+=night*(1.-tunnel)*(1.-.79*elevated)*lightPath*wet*(.18+.32*stone.g)*mix(vec3(.22,.40,.79),vec3(.70,.16,.47),step(0.,x));
+  c+=night*(1.-tunnel)*(1.-.79*elevated)*lightPath*wet*(.18+.32*stone.g)*mix(vec3(.22,.40,.79),vec3(.70,.16,.47),sideBlend);
+  if(realism>.5){
+   // AO only at shoulder contact and under parapets; no artificial full-width stripe.
+   float edgeAO=exp(-max(0.,halfRoad-abs(x))/.28);
+   c*=1.-.18*edgeAO;
+  }
   if(tunnel>.5){
    float row=mod(z+10.,20.)-10.,side=abs(x)-halfRoad*.77;
    float pool=1./(1.+.031*row*row+.041*side*side);
    c=mix(c*.77+vec3(.007,.01,.017),c+.19*vec3(.84,.83,.72)*streak,pool);
   }
   float shade=driverShadows(info.xy,0.);
-  c*=1.-shade*.91;
+  c*=1.-shade*mix(.91,.86,realism);
   receiver=(.85+.23*patch+.13*stone.g)*(1.-.86*shade);
  }else if(m>1.45&&m<1.5){
   // Atmospheric colour is already baked into these distant, world-space
@@ -383,7 +410,12 @@ void main(){
   receiver=.91;
  }else if(m>6.5&&m<7.5){
   float leaf=texture2D(surface,worldPos.xy*vec2(.40,.68)+worldPos.z*.23).g;
-  c*=.77+leaf*.42;
+  if(realism>.5){
+   float clump=texture2D(surface,worldPos.xz*.13+worldPos.y*vec2(.19,.11)).b;
+   float fine=1.-smoothstep(25.,100.,depth);
+   c*=.91+.21*leaf+fine*(.34*(clump-.5));
+   c=mix(c,c*vec3(.87,1.,.81),.24);
+  }else c*=.77+leaf*.42;
  }else if(m>7.5&&m<8.5){
   float z=info.y,span=abs(info.x);
   float dv=span-halfRoad*.77,dz=mod(z+10.,20.)-10.;
@@ -728,25 +760,27 @@ function courseSigns(){
 }
 function elevatedRoad(t,d){
  if(t.speedTrial)return false;
+ if(t.longRoute)return ['bridge','viaduct'].includes(t.sector(d))&&!isTunnel(t,d);
  const f=mod(d,t.L)/t.L;
  return !isTunnel(t,d)&&(t.index===2?(f<.28||f>.84||f>.46&&f<.66):f>.734&&f<.85)
 }
 function buildWorld(t){
  if(!ready||scene?.track===t)return;
  if(scene){
-  gl.deleteBuffer(scene.vbo);gl.deleteTexture(scene.illumination.tex);
+  gl.deleteBuffer(scene.vbo);if(scene.geoVbo)gl.deleteBuffer(scene.geoVbo);gl.deleteTexture(scene.illumination.tex);
   for(const tex of scene.probe.maps)gl.deleteTexture(tex);
   gl.deleteFramebuffer(scene.probe.fbo);gl.deleteRenderbuffer(scene.probe.depth);
   if(scene.mirror){gl.deleteFramebuffer(scene.mirror.fbo);gl.deleteRenderbuffer(scene.mirror.depth);gl.deleteTexture(scene.mirror.tex)}
  }
  // Beach objects and bridge foundations all share one absolute water plane.
- const seaLevel=min(-16.5,t.pts.reduce((low,p)=>min(low,p.y),Infinity)-8);
+ const seaLevel=t.longRoute?(t.index===0?0:t.index===1?-12:18):min(-16.5,t.pts.reduce((low,p)=>min(low,p.y),Infinity)-8);
  const waterOffset=d=>seaLevel-t.view(d).y;
  const Wd=t.width,night=t.index===1,bridge=t.index===2,sun=courseSun(t.index),lighting=roadLighting(t,sun);
- let verts=new Float32Array(t.N*9*(t.speedTrial?60:450)),ptr=0,first=[],road=night?0x232c38:bridge?0x494c4e:0x494749;
+ let verts=new Float32Array(t.N*9*(t.speedTrial?60:t.longRoute?135:450)),ptr=0,first=[],road=night?0x232c38:bridge?0x494c4e:0x494749;
  const steel=night?0x424c57:0x697477,line=night?0x6bb4c0:0xcaa773,accent=night?0xd57989:0xd3b366;
- let ci=0;
+ let ci=0,geo=[],geoFirst=[],lod=false;
  const V=(p,c,u=0,v=0,m=1)=>{
+  if(lod){geo.push(p[0],p[1],p[2],(c>>16)/255,((c>>8)&255)/255,(c&255)/255,u,v,m);return}
   if(ptr+9>verts.length){let bigger=new Float32Array(Math.ceil(verts.length*1.5));bigger.set(verts);verts=bigger}
   verts[ptr++]=p[0];verts[ptr++]=p[1];verts[ptr++]=p[2];
   verts[ptr++]=(c>>16)/255;verts[ptr++]=((c>>8)&255)/255;verts[ptr++]=(c&255)/255;
@@ -871,7 +905,7 @@ function buildWorld(t){
   const landWeight=a=>{
    const f=limit((abs(ang(a))-.80)/.75,0,1);return f*f*(3-2*f)
   };
-  const reach=(a,layer)=>shore+layer*360+73*sin(a*3.1+.2)*sin(a*.5)+36*cos(7*a-.8);
+  const reach=(a,layer)=>shore+layer*(300+70*sin(a*3+1.1))+98*sin(a*3+.2)+55*cos(7*a-.8)+19*sin(a*12+layer*.43);
   const crest=(a,layer)=>layer===0?12+15*sin(a*3+.8)**2+5*cos(a*11)+2*sin(a*36):
     57+43*sin(a*2-.73)**2+18*cos(a*7)+13*sin(a*13+.8)+8*cos(a*29)+4*sin(a*48);
   for(let layer=1;layer>=0;layer--){
@@ -893,6 +927,21 @@ function buildWorld(t){
     }
    }
   }
+  // Distinct horizons break up the uniformly wrapped sea wall: layered foothill spurs,
+  // compact nightlife districts and a stepped port rather than one repeated skyline.
+  const ridges=t.index===2?[
+   [1.53,155,550,0x454351],[2.32,188,650,0x504753],[3.72,135,550,0x53505a],[4.23,186,670,0x4c4551]
+  ]:night?[[1.65,48,450,0x28283a],[3.07,44,430,0x292839],[4.34,59,510,0x272737]]:[
+   [1.49,83,450,0x7a7476],[3.2,84,430,0x78685e],[4.55,58,490,0x695d5e]];
+  for(const [az,peak,depth,clr] of ridges){
+   const section=k=>{
+    const f=k/12,b=az+(f-.5)*.73,w=sin(f*PI),rr=reach(b,0)-22;
+    return [bank(b,rr,seaLevel-.5),bank(b,rr+depth*.37,seaLevel+peak*w*(.42+.12*sin(b*11))),
+     bank(b,rr+depth,seaLevel+peak*w*(.83+.17*cos(b*18)))];
+   };
+   for(let j=0;j<12;j++){const A=section(j),B=section(j+1);for(let k=0;k<2;k++)
+    face(A[k],B[k],B[k+1],A[k+1],tint(clr,(k===0?.84:1.01)+.10*sin(j*2.3)),1.47)}
+  }
   // Housing and harbour blocks stand at the water line in small districts.
   for(let i=0;i<216;i++){
    const a=i*TAU/216,cluster=.47*cos(a*3-.8)+.31*sin(a*5)+.22*cos(a*8+.4);
@@ -913,23 +962,26 @@ function buildWorld(t){
    [[q,-q,-q],[-q,-q,-q],[-q,q,-q],[q,q,-q]],[[-q,-q,-q],[-q,-q,q],[-q,q,q],[-q,q,-q]],
    [[-q,q,q],[q,q,q],[q,q,-q],[-q,q,-q]],[[-q,-q,q],[-q,-q,-q],[q,-q,-q],[q,-q,q]]])face(a,b,c,d,0xffffff,11);
  }
+ // Layered conifer silhouettes are always present; smaller branches are budgeted separately.
  function cedar(d,x,h,y){
-  const foot=P(d,x,y),crown=P(d,x,y+h);
-  beam(foot,crown,.14,0x635449,0x554b41);
-  for(let tier=0;tier<6;tier++){
-   const base=(.13+tier*.12)*h,width=h*(.225-.029*tier);
-   for(let j=0;j<8;j++){
-    const a=j*TAU/8+d+tier*.66,len=width*(.72+.38*rnd(d+tier*13+j));
-    const local=(r,az,z)=>[foot[0]+cos(az)*r,foot[1]+z,foot[2]+sin(az)*r];
-    const tip=local(len,a,base+h*(.01+.033*rnd(j-d))),peak=local(0,a,base+h*(tier===5?.27:.31));
-    const left=local(len*.76,a-.43,base+.085*h),right=local(len*.81,a+.43,base+.069*h);
-    const light=.67+.36*max(0.,cos(a)*sun[0]+sin(a)*sun[2]);
-    const col=tint([0x414d3b,0x485841,0x4e6048][(j+tier)%3],light);
-    for(const pair of [[left,tip],[tip,right]]){
-     V(pair[0],tint(col,.82),0,0,7);V(peak,col,.5,1,7);V(pair[1],col,1,0,7)
-    }
+  const root=P(d,x,y),local=(r,a,z)=>[root[0]+cos(a)*r,root[1]+z,root[2]+sin(a)*r];
+  beam(root,local(0,0,h*.79),h*.016,0x6a5848,0x4c483b);
+  const greens=t.index===2?[0x3e4b37,0x4c5b40,0x566449]:[0x52614a,0x58684a,0x61734f];
+  function tiers(n,segments,small){
+   lod=small;
+   for(let tier=0;tier<n;tier++)for(let j=0;j<segments;j++){
+    const a=j*TAU/segments+d+tier*.41,b=(j+1)*TAU/segments+d+tier*.41;
+    const z=h*(.19+tier*.62/n+(small?.048:0)),rad=h*(.27-.19*tier/n)*(small?1.09:1.);
+    const ring=(az,k)=>(.87+.24*rnd(d+az*11+tier*13+k*.001))*rad;
+    const A=local(ring(a,j),a,z),B=local(ring(b,j+1),b,z-h*.015),C=local(0,0,z+h*(.43-.13*tier/n));
+    const c=tint(greens[(tier+j)%3],.76+.28*max(0,cos(a)*sun[0]+sin(a)*sun[2]));
+    if(small){const tip=local(rad*1.12,a+(b-a)*.46,z-h*.054);V(A,c,0,0,7);V(C,c,.5,1,7);V(tip,tint(c,.77),1,0,7);V(tip,tint(c,.77),0,0,7);V(C,c,.5,1,7);V(B,c,1,0,7)}
+    else {V(A,tint(c,.83),0,0,7);V(B,c,1,0,7);V(C,c,.5,1,7)}
    }
+   lod=false;
   }
+  tiers(4,6,false);
+  if(abs(x)<Wd+39)tiers(4,6,true);
  }
  function observation(d,s){
   let ctr=P(d,48*s,25.5),r=24,guide=t.view(d),c=night?0xa1b6cb:0xd5b48e,b=night?0x98707d:0x8b6c66;
@@ -1269,6 +1321,75 @@ function buildWorld(t){
    lighting.box(d,post,.1,.18,7,.25)
   }
  }
+ // Roadside geometry is visual only: every piece terminates beyond the driveable edge
+ // or below its surface. Width, track spline and all collision data remain authored by track.js.
+ function roadSupport(a,b,side,elevated,tunnel,town,waterfront){
+  const x=Wd*side,S=n=>x+n*side,surface=(l,r,z,z1,col)=>span(a,b,S(l),S(r),z,z1,col);
+  if(tunnel){
+   // Outer side of the tunnel plus rectangular liner rings outside the drive envelope.
+   surface(.58,1.3,8.99,8.99,0x716e66);surface(1.3,1.33,9.08,-.7,0x5d5b58);
+   if(t.longRoute){
+    // Enclose the bore in a cut-and-cover/rock mass connected to the valley floor.
+    // A separate outer cap sits above fixture ceiling; nothing crosses the drive envelope.
+    span(a,b,0,S(1.36),10.14,10.14,0x706958,1.46);
+    const edge=[1.36,3.5,13,25,42],height=[10.14,10.2,6.5,-4,-15];
+    for(let k=0;k<edge.length-1;k++){
+     const col=tint(t.index===1?0x51535a:0x6e735e,.91+.09*sin(a*.03+k));
+     surface(edge[k],edge[k+1],height[k],height[k+1],col)
+    }
+    if(!isTunnel(t,a-3.99)||!isTunnel(t,b+.01)){
+     const d=!isTunnel(t,a-3.99)?a:b;
+     for(let k=0;k<edge.length-1;k++)face(P(d,S(edge[k]),height[k]),P(d,S(edge[k+1]),height[k+1]),P(d,S(edge[k+1]),-15),P(d,S(edge[k]),-15),0x68665e,1.46)
+    }
+   }
+   if(ci%4===0){block(a,S(.77),.73,.42,7.18,.34,0x7c776d,0x5a5953);
+    block(a,S(.57),7.86,.31,1.21,.43,0x827b6c,0x656257)}
+   if(!isTunnel(t,a-3.99)||!isTunnel(t,b+.01)){
+    const d=!isTunnel(t,a-3.99)?a:b,off=side*1.3;
+    block(d,S(1.15),-.95,1.45,10.67,1.55,0x8f8676,0x65645d);
+    for(let j=0;j<3;j++)block(d+(j-1)*.37,S(1.06),1.00,.17,7.28,.14,0x898371,0x777365);
+    if(side===1){
+     block(d,0,9.07,2*Wd+5.8,.78,1.78,0x98907f,0x77726a);
+     block(d,0,9.83,2*Wd+4.1,.22,2.10,0xa7a08d,0x89867e)
+    }
+    beam(P(d,S(.86),4.22),P(d+off,S(4.3),-1.04),.24,0x6c6861,0x545450)
+   }
+   return
+  }
+  if(elevated){
+   // Visible load path: deck nosing, parallel beams, crosshead, twin piers, footing.
+   surface(.44,.77,-.06,-.58,0x92887a);surface(.75,.27,-.58,-.97,0x625e58);
+   surface(-2.38,-2.38,-1.28,-2.28,0x736e66);
+   surface(-2.38,-3.22,-2.28,-2.28,0x575752);
+   surface(-3.22,-3.22,-2.28,-1.28,0x686761);
+   if(ci%14===0){
+    const bed=t.longRoute?(t.sector(a)==='bridge'?min(-25,waterOffset(a)-1.1):-23):waterOffset(a)-1.1;
+    block(a,S(-2.65),-2.78,5.4,.53,2.92,0x827c71,0x6a6963);
+    block(a,S(-2.55),bed,2.15,max(.2,-2.73-bed),1.83,0x888377,0x6a675f,1.065);
+    block(a,S(-2.55),bed,4.14,1.03,3.46,0x8d8577,0x716c64);
+    block(a,S(-2.55),-1.42,2.22,.19,1.79,0x524f4a,0x57524a);
+    if(side===1)block(a,0,-2.53,2*Wd-4.6,.45,1.32,0x7d7770,0x676360)
+   }
+   return
+  }
+  // Distinct cleaved concrete or gravel verge, recess and narrow drain trough.
+  const curb=night?0x64616b:0xb0a48f,gravel=night?0x45484e:0x7f7969;
+  surface(.29,.73,.12,.11,curb);surface(.73,.88,.11,-.10,0x514f46);
+  surface(.88,1.22,-.10,-.10,night?0x282a33:0x585448);
+  surface(1.22,1.43,-.10,.12,curb);surface(1.43,2.26,.124,.125,gravel);
+  if(ci%6===(side===1?2:4)){
+   block(a+1.8,S(1.07),-.095,.36,.027,1.18,0x5d5f5a,0x434640);
+   lod=true;for(let k=0;k<4;k++)block(a+1.39+k*.24,S(1.07),-.061,.36,.021,.049,0x8b8e83,0x515955);lod=false
+  }
+  if(ci%3===0)block(a+1,S(.34),-.06,.40,.18,.37,0x8b8479,0x6c6860);
+  if(waterfront&&ci%3===0){
+   // Stone quays read as a wall with coping and anchored rail, not the edge of a flat strip.
+   const at=S(5.5);
+   block(a+2,at,.12,.58,.34,4.001,0x9b8b74,0x83725e);
+   block(a+2,at,.4,.30,.95,.37,0x635f54,0x484740);
+   beam(P(a,at,1.29),P(b,at,1.29),.049,0x756e60,0x5a584d)
+  }
+ }
  function barrier(d,side,elevated,tunnel){
   const x=Wd*side;
   if(elevated||tunnel){
@@ -1293,13 +1414,46 @@ function buildWorld(t){
    block(d,x-.017*side,anchor,.046,.105,.16,side>0?0xd88258:0xe3cc9f,0xc5bdaf)
   }
  }
- if(t.speedTrial){
+ // Procedural, metre-scale terrain unique to the long alignments. Real road
+ // engineering inspiration, original authored coordinates, no copied map assets.
+ function longLandscape(){
+  const [loX,hiX,loZ,hiZ]=t.bounds,margin=650,step=64,near=t.pts.filter((_,i)=>i%8===0),nx=Math.ceil((hiX-loX+margin*2)/step),nz=Math.ceil((hiZ-loZ+margin*2)/step);
+  const A=loX-margin,B=loZ-margin,grid=[];
+  function sample(x,z){
+   let best=Infinity,p=near[0];
+   for(const q of near){const e=(q.x-x)**2+(q.z-z)**2;if(e<best){best=e;p=q}}
+   const D=sqrt(best),side=(x-p.x)*p.c-(z-p.z)*p.s,sector=t.sector(p.i*4),wet=t.index===0&&side>0&&['coast','harbor','bridge'].includes(sector)||sector==='river'||sector==='bridge';
+   const wave=sin(x*.0036)*cos(z*.0032)+.39*sin(x*.0107+z*.007)+.16*sin(x*.0201-z*.0272);
+   let y=p.y-12+min(120,max(0,D-90))*(t.index===2?.68:.18)*wave;
+   if(wet)y=mix(y,seaLevel-2,limit((D-22)/85,0,1));
+   if(sector==='viaduct')y=min(y,p.y-18);
+   if(sector==='bridge')y=min(y,p.y-23);
+   // A generous clearance through the entire corridor avoids terrain clipping
+   // on crests and inside bends despite the coarse distant grid.
+   if(D<100)y=min(y,p.y-12);
+   return [x,y,z]
+  }
+  for(let j=0;j<=nz;j++){const row=[];for(let i=0;i<=nx;i++)row.push(sample(A+i*step,B+j*step));grid.push(row)}
+  for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){
+   const a=grid[j][i],b=grid[j][i+1],c=grid[j+1][i+1],d=grid[j+1][i];
+   const color=tint(t.index===1?0x444650:t.index===2?0x52634c:0x69785c,.92+.08*sin(i*.74+j*.61)+.05*cos(j*.29-i*.53));
+   face(a,b,c,d,color,1.46)
+  }
+  face([A-1500,seaLevel,B-1500],[A+(nx*step)+1500,seaLevel,B-1500],[A+nx*step+1500,seaLevel,B+nz*step+1500],[A-1500,seaLevel,B+nz*step+1500],0x647272,5);
+  const q=max(10000,hiX-loX+3000,hiZ-loZ+3000);
+  for(const [a,b,c,d] of [
+   [[-q,-q,q],[q,-q,q],[q,q,q],[-q,q,q]],[[q,-q,q],[q,-q,-q],[q,q,-q],[q,q,q]],
+   [[q,-q,-q],[-q,-q,-q],[-q,q,-q],[q,q,-q]],[[-q,-q,-q],[-q,-q,q],[-q,q,q],[-q,q,-q]],
+   [[-q,q,q],[q,q,q],[q,q,-q],[-q,q,-q]],[[-q,-q,q],[-q,-q,-q],[q,-q,-q],[q,-q,q]]])face(a,b,c,d,0xffffff,11)
+ }
+ if(t.longRoute)longLandscape();
+ else if(t.speedTrial){
   const xs=t.pts.map(p=>p.x),zs=t.pts.map(p=>p.z),loX=min(...xs)-1000,hiX=max(...xs)+1000,loZ=min(...zs)-1000,hiZ=max(...zs)+1000;
   face([loX,-.24,loZ],[hiX,-.24,loZ],[hiX,-.24,hiZ],[loX,-.24,hiZ],0x676f59);
  }else countryside();
  const distantEnd=ptr/9;
  for(let i=0;i<t.N;i++){
-  first[i]=ptr/9;ci=i;const a=i*4,b=a+4,n=i/t.N;
+  first[i]=ptr/9;geoFirst[i]=geo.length/9;ci=i;const a=i*4,b=a+4,n=i/t.N;
   if(t.speedTrial){
    // Flat, broad, unbroken proving ground: visual edges exactly match physical guards.
    span(a,b,-Wd,Wd,0,0,0x3d4145,0);
@@ -1317,6 +1471,68 @@ function buildWorld(t){
    if((a>=3700&&a<4000)||(a>=8800&&a<9100))if(i%4===0)for(const side of [-1,1])span(a,b,(Wd-1.4)*side,(Wd-.55)*side,.018,.018,0xd5b35b);
    continue;
   }
+  if(t.longRoute){
+   const sector=t.sector(a+.01),tunnel=isTunnel(t,a+.01),elevated=elevatedRoad(t,a+.01),urban=['city','harbor','village','river'].includes(sector);
+   span(a,b,-Wd,Wd,0,0,tunnel?0x161d25:road,elevated?.10:0);
+   // Lane-scale paved shoulders and actual physical guard positions.
+   if(i%3===0)for(const lane of [-Wd*.5,0,Wd*.5])span(a,b,lane-.065,lane+.065,.014,.014,0xe5e5db);
+   if(i===0||i===15||i%260===100)gantry(a,i===0||i===15);
+   for(const side of [-1,1]){
+    const x=Wd*side;
+    barrier(a,side,elevated,tunnel);fixtures(i,a,side,tunnel);roadSupport(a,b,side,elevated,tunnel,urban,t.index===0&&side>0&&['coast','harbor'].includes(sector));
+    span(a,b,x-.26*side,x-.12*side,.013,.013,0xe3e3dc);
+    if(tunnel)continue;
+    // Deck edge and actual piers to valley floor; underpasses are scenic,
+    // never an alternate racing route. No physical road self-intersection.
+    if(elevated){
+     span(a,b,x+.38*side,x+.38*side,.02,-1.35,0x747779);
+     span(a,b,0,x+.38*side,-1.35,-1.35,0x696b6c);
+     // Support piers now generated by roadSupport.
+     if(sector==='viaduct'&&i%18===(side<0?7:0)){
+      const setback=Wd+32+rnd(i+side)*20,height=26+rnd(i+97*side)*81;
+      block(a,setback*side,-18,15+rnd(i)*15,height,20+rnd(i+77)*18,night?0x414657:0x92938b,0x393d4a,2.12)
+     }
+     if(sector==='viaduct'&&i%125===55){
+      // Ground-level transverse road, >=11m clear below main deck.
+      face(P(a-3,-78,-16),P(a-3,78,-16),P(a+3,78,-16),P(a+3,-78,-16),0x343940);
+     }
+     continue
+    }
+    const water=t.index===0&&side>0&&['coast','harbor'].includes(sector),ridge=['ridge','forest'].includes(sector)||sector==='coast'&&!water;
+    span(a,b,x+2.26*side,x+4.8*side,.125,.06,urban?0x9c9a8d:0x888474,9.12);
+    if(water){
+      const edge=x+7*side;
+      span(a,b,x+4.8*side,edge,.06,-.30,0x878777);
+      face(P(a,edge,-.30),P(a,edge,waterOffset(a)-1),P(b,edge,waterOffset(b)-1),P(b,edge,-.30),0x8d816e,1.46);
+      if(i%30===0&&sector==='harbor')piers(a,side);
+    }else{
+      const bank=(d,k)=>{
+       const curve=abs(t.view(d).k),extent=min(80,.62/max(.0001,curve)),off=[4.8,12,23,39,80][k];
+       const width=k===0?off:mix(4.8,extent,(off-4.8)/75.2)+sin(d*.012+side*k)*min(1.5,k*.45);
+       const wave=sin(d*.020+side*2)+.47*sin(d*.054+k);
+       const h=k===0?.06:ridge?[0,2,8,15,-13][k]+(k>1?wave*3.4:wave*.7):[0,-.25,-2,-8,-13][k]+(k>1?wave*.9:0);
+       return P(d,x+side*width,h)
+      };
+      for(let k=0;k<4;k++){
+       const A=bank(a,k),B=bank(b,k),C=bank(b,k+1),D=bank(a,k+1);
+       const c=ridge?[0x68785b,0x707560,0x627455,0x65765a][k]:urban?0x6a6a64:0x747e62;
+       const m=tint(c,.93+.08*sin(a*.029+k*2)+.04*cos(a*.077+side));
+       face(A,B,C,D,m,1.46)
+      }
+      if(ridge&&i%6===0){
+       const bankPos=bank(a,1),base=bankPos[1]-t.view(a).y,offset=Wd+Math.hypot(bankPos[0]-P(a,0)[0],bankPos[2]-P(a,0)[2])-Wd;
+       cedar(a,offset*side,5.3+8*rnd(i*3),base-.10);
+       if(i%12===0){const pos=bank(a,2),v=t.view(a),lateral=(pos[0]-v.x)*v.c-(pos[2]-v.z)*v.s;
+        cedar(a,lateral,7+9*rnd(i+17),pos[1]-v.y-.10)}
+      }
+      if(urban&&i%14===(side<0?4:0))architecture(i,a,side*(Wd+24+rnd(i)*8),side);
+    }
+    if(i%10===0&&t.view(a+12).k*side<-.0038){
+      block(a,x+.65*side,.6,.10,1.4,.12,0x97928b,steel);
+      face(P(a,x+.18*side,1.32),P(a,x+1.12*side,1.32),P(a,x+1.12*side,2),P(a,x+.18*side,2),0xe7c47d,3,1.7,1)
+    }
+   }
+  }else{
   const tunnel=isTunnel(t,a+.01),town=n<.174||n>.896||(n>.51&&n<.69);
   const elevated=elevatedRoad(t,a+.01);
   span(a,b,-Wd,Wd,0,0,tunnel?0x161d25:road,elevated?.10:0);
@@ -1329,15 +1545,11 @@ function buildWorld(t){
   for(let side of [-1,1]){
    const x=Wd*side,coast=side===1&&n>.188&&n<.314||!town&&side<0&&n>.4&&n<.49;
    const waterfront=!night&&side<0&&(n<.13||n>.91||n>.41&&n<.51);
-   barrier(a,side,elevated,tunnel);fixtures(i,a,side,tunnel);
+   barrier(a,side,elevated,tunnel);fixtures(i,a,side,tunnel);roadSupport(a,b,side,elevated,tunnel,town,waterfront);
    if(tunnel)continue;
    if(elevated){
     span(a,b,x+.52*side,x+.52*side,.02,-1.28,0x847c71);
-    if(i%14===0){
-     const bed=waterOffset(a)-1.2;
-     block(a,x*.69,bed,1.3,-.74-bed,1.68,0x8e8d84,0x797b75,1.065);
-     block(a,x*.69,-1.12,3.38,.53,2.11,0x8d8883,0x716f70)
-    }
+    // Piers and crossheads are part of roadSupport; no floating duplicate piers.
    }else{
     const far=waterfront?6.0:coast?13:160;
     const walk=min(far,6.4);
@@ -1406,6 +1618,7 @@ function buildWorld(t){
     face(P(a,post-.47,1.32),P(a,post+.47,1.32),P(a,post+.47,2.01),P(a,post-.47,2.01),0xe7c47d,3,1.7,1)
    }
   }
+  }
   const it=t.items.find(v=>v.d===a);
   if(it&&it.typ!=='cell'){
    const w=it.typ==='ramp'?2.94:2.61,h=it.typ==='ramp'?1.75:.048,k=it.typ==='ramp'?0xf29054:0x44d9df;
@@ -1422,13 +1635,15 @@ function buildWorld(t){
    for(let sign of [-1,1]){let x=it.x+w*sign;face(P(a-16,x,.028),P(a-4,x,.028),P(a-4,x,h),P(a-16,x,.059),0x393a3c)}
   }
  }
- first[t.N]=ptr/9;
+ first[t.N]=ptr/9;geoFirst[t.N]=geo.length/9;
  let vbo=gl.createBuffer();
  gl.bindBuffer(gl.ARRAY_BUFFER,vbo);gl.bufferData(gl.ARRAY_BUFFER,verts.subarray(0,ptr),gl.STATIC_DRAW);
+ const geoVbo=geo.length?gl.createBuffer():null;
+ if(geoVbo){gl.bindBuffer(gl.ARRAY_BUFFER,geoVbo);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(geo),gl.STATIC_DRAW)}
  const tile=scene?.tile||surfaceTexture(),signs=scene?.signs||courseSigns();
  const district=scene?.district||(!t.speedTrial&&t.index<2?districtSigns():null);
  WP.use();WP.unit('coastMirror',6);WP.unit('districtMap',7);
- scene={first,vbo,track:t,seaLevel,distantEnd,tile,signs,district,sun,sky:horizonTexture,illumination:lighting.finish(),probe:makeStreetProbe()}
+ scene={first,vbo,geoFirst,geoVbo,track:t,seaLevel,distantEnd,tile,signs,district,sun,sky:horizonTexture,illumination:lighting.finish(),probe:makeStreetProbe()}
 }
 // Capture only the static course. Complete all six faces at one origin before
 // exposing them to a car. No texture is read while attached for drawing.
@@ -1507,17 +1722,27 @@ function drawWorld(s,cam,drivers=s.cars){
  gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_CUBE_MAP,probe.maps[probe.read]);
  gl.activeTexture(gl.TEXTURE0);w.u('useStreet',0);
  w.u('sun',...sun);w.u('sunRoad',(sun[0]*frame.c-sun[2]*frame.s)/sun[1],(sun[0]*frame.s+sun[2]*frame.c)/sun[1]);
+ w.u('realism',globalThis.worldRealismCandidate===false?0:1);w.u('worldDetail',pref.quality>=3?1:0);
  w.u('state',+(t.index===1),+(t.index===2),s.elapsed,s.me.turbo);w.u('hasSky',scene.sky?.available?1:0);
  w.u('halfRoad',t.width);w.u('size',t.L);w.u('mirrorInfo',0,scene.seaLevel,0,0);
  gl.activeTexture(gl.TEXTURE6);gl.bindTexture(gl.TEXTURE_2D,signs);gl.activeTexture(gl.TEXTURE0);
  function camera(p,r,u,f,lens){
   w.u('origin',p.x,p.y,p.z);w.u('rt',...r);w.u('up',...u);w.u('fw',...f);w.u('lens',...lens)
  }
- function scenery(start,len){
-  gl.drawArrays(gl.TRIANGLES,0,scene.distantEnd);
-  const a=mod(start,n),b=a+len;
-  gl.drawArrays(gl.TRIANGLES,first[a],first[min(n,b)]-first[a]);
-  if(b>n)gl.drawArrays(gl.TRIANGLES,first[0],first[b-n]-first[0])
+ function range(rows,start,len){
+  const a=mod(start,n),b=a+min(n,len);
+  gl.drawArrays(gl.TRIANGLES,rows[a],rows[min(n,b)]-rows[a]);
+  if(b>n)gl.drawArrays(gl.TRIANGLES,rows[0],rows[b-n]-rows[0])
+ }
+ function scenery(start,len,showDetail=false){
+  const bind=buffer=>{gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+   for(let i=0;i<3;i++)w.a(['pos','shade','uv'][i],3,gl.FLOAT,false,36,12*i)};
+  bind(vbo);gl.drawArrays(gl.TRIANGLES,0,scene.distantEnd);range(first,start,len);
+  // Fine geometry only in the camera's near window; reflection/probe and Low use silhouettes.
+  if(showDetail&&scene.geoVbo&&pref.quality>0&&!light){
+   const at=floor(sceneD/4),lo=max(start,at-8),hi=min(start+len,at+(pref.quality>1?29:16));
+   if(hi>lo){bind(scene.geoVbo);range(scene.geoFirst,lo,hi-lo)}
+  }
  }
  const refresh=probe.enabled&&pref.quality>0&&!light&&
    (probe.face!==0||abs(s.me.d-probe.at)>24)&&++probe.tick%(probe.available?4:1)===0;
@@ -1542,7 +1767,7 @@ function drawWorld(s,cam,drivers=s.cars){
  gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_CUBE_MAP,probe.maps[probe.read]);
  gl.activeTexture(gl.TEXTURE0);
  const distance=mod(sceneD,t.L),stretch=distance/t.L;
- const waterside=elevatedRoad(t,distance)||t.index!==1&&(stretch<.13||stretch>.91||stretch>.41&&stretch<.51);
+ const waterside=t.longRoute?['harbor','coast','bridge','river'].includes(t.sector(distance)):elevatedRoad(t,distance)||t.index!==1&&(stretch<.13||stretch>.91||stretch>.41&&stretch<.51);
  if(waterside&&!cam.grid&&!light&&pref.quality>0){
   const scale=profile.water/max(screenEl.width,screenEl.height);
   const mirror=mirrorTarget(scene,max(1,round(screenEl.width*scale)),max(1,round(screenEl.height*scale)));
@@ -1571,7 +1796,7 @@ function drawWorld(s,cam,drivers=s.cars){
  const len=profile.road;
  const behind=Number.isFinite(cam.sceneD)?floor(len*.50):s.rigid?floor(len*.50):!cam.grid?7:s.count>2?len-10:s.count>1?floor(len*.5):7;
  if(rtHybrid.active&&w===rtHybrid.programs?.world)rtBind(w,cam,null);
- scenery(floor(sceneD/4)-behind,len)
+ scenery(floor(sceneD/4)-behind,len,true)
 }
 function poly(a,col){
  if(a.some(p=>!p))return;
@@ -1840,12 +2065,12 @@ function fallbackRoad(s,c,group){
    a=hi;P=p(a,0,0)
   }
   const segment=i*4+.01,bridge=elevatedRoad(t,segment);
-  let city=!bridge&&(f<.176||f>.895||night||f>.51&&f<.71);
+  let city=t.longRoute?!bridge&&['city','harbor','village','river'].includes(t.sector(segment)):!bridge&&(f<.176||f>.895||night||f>.51&&f<.71);
   const tunnel=isTunnel(t,segment);
   ctx.globalAlpha=limit(1.34-P.z*.0042,.29,1);
   function slab(x,X,y,Y,col){poly([p(a,x,y),p(a,X,Y),p(b,X,Y),p(b,x,y)],col)}
   for(let q of [-1,1]){
-   const promenade=t.index!==2&&(q<0&&ia<60||q>0&&abs(ia-t.N*.63)<41);
+   const promenade=!t.longRoute&&t.index!==2&&(q<0&&ia<60||q>0&&abs(ia-t.N*.63)<41);
    if(promenade&&(q<0&&ia===43||q>0&&ia===floor(t.N*.63))){
     const hub=p(a,q*48,25.5);
     if(hub){
@@ -1860,11 +2085,11 @@ function fallbackRoad(s,c,group){
      }
     }
    }
-   if(!bridge&&!tunnel&&!city&&!night&&q>0&&(f<.315||f>.41&&f<.51)){
+   if(!bridge&&!tunnel&&!city&&!night&&(t.longRoute?(['ridge','forest'].includes(t.sector(segment))||t.sector(segment)==='coast'&&q<0):q>0&&(f<.315||f>.41&&f<.51))){
     // Both edges use the height at their own distance. Adjacent four-metre
     // sections then meet, including when viewed from above on a jump.
-    const ridge=d=>[p(d,w+.04,-.65),p(d,16,.3+.42*sin(d*.035)),
-     p(d,29,7.1+1.4*sin(d*.026)+.64*cos(d*.064)),p(d,47,19+3.2*sin(d*.024)+1.6*cos(d*.047))];
+    const side=t.longRoute?q:1,ridge=d=>[p(d,(w+.04)*side,-.65),p(d,16*side,.3+.42*sin(d*.035)),
+     p(d,29*side,7.1+1.4*sin(d*.026)+.64*cos(d*.064)),p(d,47*side,19+3.2*sin(d*.024)+1.6*cos(d*.047))];
     const near=ridge(a),far=ridge(b),opacity=ctx.globalAlpha;
     ctx.globalAlpha=1;
     const haze=limit((P.z-50)/185,0,1),light=3.5*sin(a*.034);
@@ -1936,6 +2161,23 @@ function fallbackRoad(s,c,group){
   }
   for(let q of [-1,1]){
    let x=q*w;
+   // Retain readably grounded silhouettes in the Canvas fallback, no close detail.
+   if(bridge){
+    slab((w+.57)*q,(w+.57)*q,.02,-1.32,'#716c65');
+    slab((w+.55)*q,(w-2.76)*q,-1.32,-2.12,'#56544e');
+    if(ia%14===0){
+     const y=min(-10,-16.5-t.view(a).y);
+     poly([p(a+.10,(w-2.44)*q,-1.35),p(a+1.35,(w-2.44)*q,-1.35),p(a+1.35,(w-2.44)*q,y),p(a+.10,(w-2.44)*q,y)],'#65625d');
+    }
+   }else if(tunnel){
+    if(!isTunnel(t,segment-4)||!isTunnel(t,segment+4)){
+     slab((w+.27)*q,(w+1.62)*q,8.98,8.98,'#74736a');
+     slab((w+1.32)*q,(w+1.32)*q,-.10,9.23,'#66645d');
+    }
+   }else{
+    slab((w+.41)*q,(w+.77)*q,.08,-.07,night?'#5f5d64':'#908372');
+    slab((w+.78)*q,(w+1.32)*q,-.07,.06,night?'#32343c':'#6b6556');
+   }
    slab(x,x-.52*q,0,0,i%2?'#e3473b':'#f5ebcb');slab(x-.75*q,x-.89*q,0,0,'#ebe5e3');
    slab(x,x,.03,1,'#191e33');slab(x,x,.43,.6,night?'#34f9ff':'#ffb44b');
    slab(x,x+.6*q,1,1,'#a4aaba');slab(x,x,1.4,1.5,'#171729');
