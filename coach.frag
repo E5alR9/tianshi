@@ -123,6 +123,37 @@ void filmProps(float m,out vec3 base,out float metal,out float rough,out float c
  else if(m==26.){base=vec3(.84,.86,.875);metal=.08;rough=.35;coat=0.;emission=base*.31;}
  else if(m==27.){base=vec3(.38,.405,.438);metal=.76;rough=.265;coat=0.;}
 }
+// Local weathering: accumulation depends on the material and its physical
+// position, not a screen-space noise overlay. Clearcoat stays clean above the sills.
+vec2 livedSurface(float m){
+ vec3 q=local;
+ float grain=studioGrain(q*vec3(52.,74.,63.));
+ float broad=studioGrain(q*vec3(7.8,14.,19.));
+ if(m==1.||m==12.){
+  float side=smoothstep(.45,.92,abs(q.x));
+  float below=1.-smoothstep(.16,.48,q.z);
+  float nearAxle=exp(-min(sq((q.y+uAxle.x)/.48),sq((q.y-uAxle.y)/.55)));
+  float sill=side*below;
+  // Wheel spray on lower rocker panels, light discontinuous film near axles;
+  // painted upper panels remain glossy and largely clean.
+  return vec2(sill*(.015+.068*broad+.045*nearAxle*grain),.025*(grain-.5)+.022*broad);
+ }
+ if(m==10.)return vec2(.05+.17*broad,.045*(grain-.5)+.045*broad);
+ if(m==6.||m==7.||m==11.||m==27.){
+  float lathe=.5+.5*sin(length(q.yz)*360.+broad*4.);
+  return vec2(.02+.045*lathe*broad,.035*(grain-.5)+.045*lathe);
+ }
+ if(m==4.||m==16.||m==19.)return vec2(.018+.035*broad,.03*(grain-.5)+.075*broad);
+ if(m==2.||m==15.||m==22.)return vec2(0.,.011*(grain-.5));
+ return vec2(0.);
+}
+void applyLivedSurface(float m,vec2 cond,inout vec3 base,inout float rough,inout float coat){
+ if(m==1.||m==12.){base=mix(base,vec3(.064,.050,.040),cond.x);coat*=1.-.7*cond.x;}
+ else if(m==10.)base*=1.+cond.x*.45;
+ else if(m==6.||m==7.||m==11.||m==27.)base*=1.-cond.x;
+ else if(m==4.||m==16.||m==19.)base*=1.+cond.x;
+ rough=clamp(rough+cond.y,.085,.95);
+}
 vec3 studioFinish(vec3 N,vec3 V,vec3 R,float m,vec3 existing){
  vec3 n=studioWorld(N),v=studioWorld(V),r=studioWorld(R);
  float nv=max(.035,dot(n,v)),fine=studioGrain(p*105.),macro=studioGrain(p*8.);
@@ -165,6 +196,8 @@ vec3 studioFinish(vec3 N,vec3 V,vec3 R,float m,vec3 existing){
   rough=.55+.19*macro;f0=vec3(.04);
  }
  if(uCinema>.5){vec3 emission;filmProps(m,base,metal,rough,coat,emission);f0=mix(vec3(.04),base,metal);if(m==1.)rough+=.018*(fine-.5);}
+ applyLivedSurface(m,livedSurface(m),base,rough,coat);
+ if(painted||metallic||uCinema>.5)f0=mix(vec3(.04),base,metal);
  vec3 c=base*(.15+.12*max(n.z,0.))*(rubber?.86:1.);
  vec3 coatF=studioF(vec3(.04),nv);
  vec4 envTex=textureCube(uLocalEnv,r,rough*6.);
@@ -210,14 +243,17 @@ void main(){
  // perimeter vertices. Bend the optical normal only; seams keep their shape.
  vec3 vertical=vec3(uRight.z,uUp.z,uLook.z)*uWheel.w;
  vec3 transverse=vec3(uRight.x,uUp.x,uLook.x);
+ // High-detail geometry determines the reflection normal; retain only a
+ // small correction on the legacy meshes and none on cinematic topology.
+ float opticalCorrection=uCinema>.5?0.:uPhysical>.5?.35:1.;
  if(m==1.){
   float side=smoothstep(.64,.94,abs(dot(N,transverse)));
   float skin=side*(1.-smoothstep(.68,1.51,abs(local.y)))*smoothstep(.16,.32,local.z);
   float crown=smoothstep(.25,.88,local.z)-.43;
   float bonnet=smoothstep(.6,.93,abs(dot(N,vertical)))*smoothstep(.46,1.,-local.y);
-  N=normalize(N+vertical*(skin*.51*crown)+transverse*(.085*local.x*bonnet));
+  N=normalize(N+opticalCorrection*(vertical*(skin*.51*crown)+transverse*(.085*local.x*bonnet)));
  }else if(m==2.){
-  N=normalize(N+transverse*(local.x*.12)+vertical*(local.z-1.)*.22);
+  N=normalize(N+opticalCorrection*(transverse*(local.x*.12)+vertical*(local.z-1.)*.22));
  }
  if(dot(N,V)<0.)N=-N;
  float facing=max(0.,dot(V,N)),edge=fresnel(facing);
@@ -238,7 +274,8 @@ void main(){
  // instead of the studio's per-pixel four-area-light integration.
  float worn=(.5+.5*sin(p.x*13.7+sin(p.y*8.1))*sin(p.z*21.3-p.y*11.7));
  float fine=(.5+.5*sin(p.x*92.+p.y*43.)*sin(p.z*58.-p.y*67.));
- if(onRoad&&uPhysical>.5){vec3 fb,fe;float fm,fr,fc;filmProps(m,fb,fm,fr,fc,fe);rough=fr*6.3;}
+ vec2 condition=vec2(0.);
+ if(onRoad&&uPhysical>.5){vec3 fb,fe;float fm,fr,fc;filmProps(m,fb,fm,fr,fc,fe);condition=livedSurface(m);rough=clamp(fr+condition.y,.085,.95)*6.3;}
   else if(onRoad)rough+=m==1.||m==12.?.14+.70*worn:m==10.?1.2:.28*worn;
  vec3 env=vec3(.23,.26,.33);
  if(!onRoad){
@@ -344,7 +381,8 @@ void main(){
   if(onRoad&&uPhysical>.5){
    vec3 base,emission;float metal,perceptual,coat;
    filmProps(m,base,metal,perceptual,coat,emission);
-   if(m==1.){float dust=(1.-smoothstep(.08,.46,p.z))*smoothstep(.45,.95,abs(p.x));base=mix(base,vec3(.07,.058,.048),dust*.055*worn);perceptual+=.025*worn;}
+   applyLivedSurface(m,condition,base,perceptual,coat);
+   if(m==1.)perceptual+=.015*worn;
    vec3 f0=mix(vec3(.04),base,metal),F=studioF(f0,facing);
    vec3 view=worldRay(V),light=normalize(sun),halfway=normalize(view+light);
    float nv=max(.035,facing),nl=max(dot(n,light),0.),nh=max(dot(n,halfway),0.),vh=max(dot(view,halfway),0.);

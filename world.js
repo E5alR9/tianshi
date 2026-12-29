@@ -188,7 +188,9 @@ void main(){
   float dash=band(mod(z+4.,14.)-7.,2.9,aa);
   float paint=max(band(seat,.055,aa)*dash*step(y,.74),band(abs(x)-halfRoad+.52,.058,aa));
   vec3 marking=mix(vec3(.80,.77,.70),vec3(.66,.73,.80),night)*(.80+.17*stone.r);
-  c=mix(c,marking,paint*.88);
+  // Broken paint edges and wear along the wheel paths rather than uniform white tape.
+  float paintWear=smoothstep(.47,.78,.55*stone.r+.45*aggregate)*near*(.16+.20*tire);
+  c=mix(c,marking,paint*.88*(1.-paintWear));
   if(z<1.65){
    float tile=mod(floor((x+14.)/.55)+floor(z/.55),2.);
    c=mix(c,mix(vec3(.12,.13,.14),marking,tile),.81);
@@ -264,6 +266,9 @@ void main(){
   float wallSun=max(0.,dot(normal,normalize(vec3(sun.x,0.,sun.z))));
   float facadeWeather=texture2D(surface,worldPos.xz*.043+worldPos.y*vec2(.013,.051)).r;
   c*=mix(.92+.18*facadeWeather,.71+.21*facadeWeather,night)*mix(.57+.43*wallSun,.81,night);
+  // Directional daylight: preserve cooler shaded facades instead of flattening
+  // the entire street to one evenly illuminated toy-like value.
+  c*=mix(mix(vec3(.82,.89,1.02),vec3(1.03,1.00,.96),wallSun),vec3(1.),night);
   vec3 facadeRay=reflect(normalize(worldPos-origin),normal);
   facadeRay.y=abs(facadeRay.y)*.82+.014*(room-.5);
   vec3 reflectedSky=skyColor(normalize(facadeRay));
@@ -298,6 +303,12 @@ void main(){
   c*=1.-.22*(1.-smoothstep(.13,.24,f.y))*(1.-smoothstep(90.,240.,depth));
   float edgeDirt=1.-smoothstep(.02,.10,min(min(f.x,1.-f.x),min(f.y,1.-f.y)));
   c*=1.-.07*edgeDirt*(.45+.55*facadeWeather);
+  // Localized runoff beneath sill edges and expansion joints; fade from distant buildings.
+  // This field follows vertical world coordinates, not screen-space speckle.
+  float drip=texture2D(surface,vec2(uv.x*2.3,id.y*.137+f.y*.15)).b;
+  float run=smoothstep(.59,.83,drip)*(1.-smoothstep(.12,.53,f.y))*edgeDirt;
+  float weatherMask=1.-smoothstep(32.,135.,depth);
+  c*=1.-weatherMask*(.16*run+.045*(1.-sash)*smoothstep(.61,.91,facadeWeather));
  }else if(m>2.5&&m<3.5){
   float q=fract(info.x*.56-abs(info.y-.5)*.68);
   c=mix(vec3(.095,.103,.108),c,step(q,.47));
