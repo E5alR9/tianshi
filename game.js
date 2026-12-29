@@ -877,8 +877,9 @@ addEventListener('deviceorientation',event=>{
  tiltRaw=raw;if(tiltBase===null)tiltBase=raw;
  let delta=((raw-tiltBase+540)%360)-180;
  if(landscape&&a<0||a===270)delta=-delta;
- const dead=3,sign=Math.sign(delta);
- tiltAxis=sign*limit((Math.abs(delta)-dead)/26,0,1);tiltStamp=performance.now()
+ const dead=2.5,sign=Math.sign(delta);
+ // Reach full steering with a comfortable phone tilt; retain a neutral dead zone.
+ tiltAxis=sign*Math.pow(limit((Math.abs(delta)-dead)/17,0,1),.86);tiltStamp=performance.now()
 },{passive:true});
 for(const zone of document.querySelectorAll('[data-touch-action]')){
  zone.querySelector('span').insertAdjacentHTML('afterbegin',svg(zone.dataset.touchAction));
