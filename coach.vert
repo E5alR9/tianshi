@@ -6,6 +6,7 @@ uniform vec4 uLens,uWheel;
 varying vec3 eye,nrm,p;
 varying float mat;
 uniform vec4 uDynamics;
+uniform float uPitch;
 varying vec3 local;
 void main(){
  p=aPos*.0001;
@@ -17,25 +18,31 @@ void main(){
    n=vec3(0.,sign(aNor.y),0.);
  }
  if(aMat.y>.5){
-   float y=aMat.y<2.5?-uAxle.x:uAxle.y;
-   vec2 sc=vec2(sin(uWheel.x),cos(uWheel.x));
+   // Groups 5–8 are fixed calipers on the same hubs as wheel groups 1–4.
+   bool caliper=aMat.y>4.5;
+   float group=caliper?aMat.y-4.:aMat.y;
+   float y=group<2.5?-uAxle.x:uAxle.y;
+   float spin=caliper?0.:uWheel.x;
+   vec2 sc=vec2(sin(spin),cos(spin));
    mat2 w=mat2(sc.y,sc.x,-sc.x,sc.y);
    p.yz=w*(p.yz-vec2(y,uAxle.z))+vec2(y,uAxle.z);
    n.yz=w*n.yz;
    local.yz-=vec2(y,uAxle.z);
    float track=sign(p.x)*uDynamics.w;
-   if(aMat.y<2.5){
-     float c=cos(uDynamics.x),s=sin(uDynamics.x);
+   if(group<2.5){
+     float tangent=tan(uDynamics.x);
+     float angle=atan(tangent/(1.-track*tangent/(uAxle.x+uAxle.y)));
+     float c=cos(angle),s=sin(angle);
      mat2 steer=mat2(c,s,-s,c);
      vec2 pivot=vec2(track,y);p.xy=steer*(p.xy-pivot)+pivot;
      n.xy=steer*n.xy;
    }
  }else{
-   float spring=uDynamics.z,roll=uDynamics.y;
-   p.z+=roll*p.x+spring*(p.y*.40-.14);
-   p.x-=roll*(p.z-.24);
-   n.z+=roll*n.x+spring*.40*n.y;
-   n.x-=roll*n.z;
+   float roll=uDynamics.y;
+   mat2 pitch=mat2(cos(uPitch),-sin(uPitch),sin(uPitch),cos(uPitch));
+   mat2 bank=mat2(cos(roll),sin(roll),-sin(roll),cos(roll));
+   p.z-=.48;p.yz=pitch*p.yz;p.xz=bank*p.xz;p.z+=.48+uDynamics.z;
+   n.yz=pitch*n.yz;n.xz=bank*n.xz;
  }
  vec3 v=p;
  v.z*=uWheel.w; n.z*=uWheel.w;

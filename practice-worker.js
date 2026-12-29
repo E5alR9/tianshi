@@ -23,7 +23,12 @@ const carlist=[
  ['F40','','FERRARI','RWD',337,3.4,83,'#f20f14',.335,1.22,1.172,'躍馬紅',true],
  ['488','PISTA','FERRARI','RWD',350,2.75,91,'#eff1ec',.345,1.05,1.191,'冰白',true],
  ['REVUELTO','','LAMBORGHINI','AWD',370,2.5,86,'#ff570b',.365,.941,1.087,'烈焰橘',true],
- ['P1','','McLAREN','RWD',365,2.7,84,'#ffae01',.35,1.13,1.171,'日冕金',true]
+ ['P1','','McLAREN','RWD',365,2.7,84,'#ffae01',.35,1.13,1.171,'日冕金',true],
+ ['KAIRO','S6 TA','寬體計時賽車','RWD',339,2.95,96,'#39d7aa',.344,1.19,1.158,'孔雀綠'],
+ ['BRUTE','GTX','長鼻肌肉轎跑','RWD',359,3.35,78,'#c84537',.374,1.16,.724,'硃砂紅'],
+ ['ION','RX4','越野拉力鋼砲','AWD',298,2.42,100,'#f4af21',.341,.77,1.072,'番紅花黃'],
+ ['CORSA','DUE','雙峰敞篷跑車','RWD',332,2.66,94,'#6badd3',.348,1.11,1.24,'瓷釉藍'],
+ ['PULSE','LT','長尾耐力原型車','RWD',367,2.8,87,'#cddbc0',.36,.88,1.335,'月岩綠']
 ].map(([name,id,style,drive,speed,acc,grip,color,r,driftBias,pitch,paintName,replica=false],i)=>
  ({name,id,style,drive,speed,acc,grip,color,r,driftBias,pitch,paintName,replica,i,full:id?name+' '+id:name}));
 const pad=n=>String(n).padStart(2,'0'),fmt=t=>!Number.isFinite(t)?'--:--.---':pad(floor(t/60))+':'+pad(floor(t%60))+'.'+String(floor(1000*t)%1000).padStart(3,'0');
@@ -65,7 +70,9 @@ function trackIcon(t){
 function rnd(n){let a=sin(n*133.711+.17)*93325.6;return a-floor(a)}
 // Keep the same four rivals for a whole cup and its start-line captures.
 function raceGrid(car){
- return [0,1,2,4,7].map(offset=>mod(car.i+offset,carlist.length))
+ // The original cars' compatibility films already contain their V4 opponents.
+ const size=car.i<20?20:carlist.length;
+ return [0,1,2,4,7].map(offset=>mod(car.i+offset,size))
 }
 // Only appearance travels with a driver. Race records and local settings stay local.
 function cleanPlate(text){
@@ -82,7 +89,7 @@ function livery(model,paint,plate){
 }
 function newRace(car,track,mode,level,roster=raceGrid(car),localLook=null){
  const list=mode===1||mode===3?[car]:roster.map(id=>carlist[id]);
- const cars=list.map((model,i)=>({model,i,d:i?8+floor((i-1)/2)*8:0,x:i?[0,-3.5,3.5,-3.5,3.5][i]:0,v:0,ramp:0,spin:0,rack:0,load:0,steering:0,sliding:0,heave:0,damper:0,lateral:0,gear:1,rpm:.13,shift:0,braking:false,slip:0,y:0,climb:0,air:0,draft:0,hit:0,turbo:0,burst:0,finish:null,last:-1,drift:0,lean:0}));
+ const cars=list.map((model,i)=>({model,i,d:i?8+floor((i-1)/2)*8:0,x:i?[0,-3.5,3.5,-3.5,3.5][i]:0,v:0,ramp:0,spin:0,rack:0,load:0,pitch:0,steering:0,sliding:0,heave:0,damper:0,lateral:0,gear:1,rpm:.13,shift:0,braking:false,slip:0,y:0,climb:0,air:0,draft:0,hit:0,turbo:0,burst:0,finish:null,last:-1,drift:0,lean:0}));
  for(const c of cars){
   const appearance=c.i?null:localLook;
   c.livery=livery(c.model,appearance?.paint,appearance?.plate);
@@ -94,6 +101,56 @@ function isTunnel(t,d){
  const f=mod(d/t.L,1);return (f>.318&&f<.396)||(t.index===1&&f>.695&&f<.766)
 }
 const gearTop=[0,.202,.333,.472,.614,.778,.937,1.203];
+const rampLength=12,rampHeight=1.75,rampGrade=(rampHeight-.04)/rampLength,gravity=9.81;
+// Average the front and rear contact patches at the foot of the wedge. At the
+// lip the rear axle still supports the car, so continue its tangent into flight.
+function rampContact(track,d,x){
+ for(const it of track.items){
+  if(it.typ!=='ramp')continue;
+  const run=d-(it.d-16),side=limit((3.40-abs(it.x-x))/.80,0,1);
+  if(run<=-1.4||run>rampLength||side===0)continue;
+  const front=max(0,run+1.4),rear=max(0,run-1.4);
+  return {height:side*((front+rear)*.5*rampGrade+.04*limit(front/2.8,0,1)),
+   grade:side*rampGrade*(run<1.4?.5:1)}
+ }
+ return {height:0,grade:0}
+}
+function advanceChassis(c,t,prev,start,dt){
+ const road=t.view(c.d,c.x),ds=c.d-prev,speed=ds/dt;
+ const contact=rampContact(t,c.d,c.x);
+ const oldHeight=c.ramp,lip=oldHeight>0&&contact.height===0;
+ const roadAccel=(road.g-start.g)*speed/dt;
+ const previousAir=c.air>0;
+ const crest=!oldHeight&&!contact.height&&roadAccel < -gravity-.35;
+ let impact=0,airTime=0;
+ if(!previousAir&&(lip||crest)){
+  c.climb=speed*start.g+(lip?min(rampGrade*speed,oldHeight/1.5*speed):0);
+  c.y=oldHeight;c.air=Number.EPSILON
+ }
+ if(c.air>0){
+  c.y+=start.y-road.y+c.climb*dt-.5*gravity*dt*dt;
+  c.climb-=gravity*dt;c.air+=dt;
+  if(c.y<=contact.height&&c.climb<=speed*(road.g+contact.grade)){
+   impact=max(0,speed*(road.g+contact.grade)-c.climb);
+   airTime=c.air;c.y=c.climb=c.air=0
+  }
+ }
+ c.ramp=c.air?0:contact.height;
+ const grade=c.air?atan2(c.climb,max(1,speed))-Math.atan(road.g):Math.atan(contact.grade);
+ // Follow the trajectory gradually in flight. Attitude settles onto the tyre
+ // plane at contact; the sprung mass takes the remaining impulse.
+ c.pitch=mix(c.pitch,limit(grade,-.29,.29),1-exp(-dt*(c.air?3.4:20)));
+ const target=c.air?.026:limit(-roadAccel*.0019,-.055,.036);
+ c.damper=limit(c.damper-min(2.3,impact*.21),-2.4,1.6);
+ c.damper+=((target-c.heave)*211-c.damper*(c.damper<0?13:16))*dt;
+ c.heave=limit(c.heave+c.damper*dt,-.105,.072);
+ const dx=road.x-start.x,dz=road.z-start.z;
+ const path=hypot(dx,dz,road.y-start.y+c.ramp-oldHeight);
+ const travelYaw=atan2(dx,dz);
+ const rolling=c.air||previousAir?c.v*dt:path*cos(ang(travelYaw-road.h)-c.slip);
+ c.spin+=rolling/c.model.r;
+ return {impact,airTime,launched:!previousAir&&lip}
+}
 function drive(c,throttle,dt,sfx){
  const k=c.v*3.6/c.model.speed;
  c.shift=max(0,c.shift-dt);
@@ -121,6 +178,7 @@ function step(sim,keys,dt,sfx=()=>{}){
  for(let car of cars){
   if(sim.rundown&&car.finish!==null)continue;
   const c=car,m=c.model,i=c.i,own=i===0,grip=m.grip*.01;
+  const start=t.view(c.d,c.x);
   let p=t.view(c.d+10),ahead=t.view(c.d+33),next=t.view(c.d+64),bend=.64*p.k+.36*ahead.k,k=abs(bend);
   const input=limit((+!!keys.right)-(+!!keys.left)+(keys.axis||0),-1,1);
   c.steering=mix(c.steering,input,1-exp(-dt*(input===0?13.2:7.1+grip*2.7)));
@@ -129,7 +187,7 @@ function step(sim,keys,dt,sfx=()=>{}){
   c.braking=!!brake;
   const vBefore=c.v;
   c.crashCool=max(0,(c.crashCool||0)-dt);
-  let sliding=own&&keys.drift&&going&&c.y<.12&&abs(steer)>.1;
+  let sliding=own&&keys.drift&&going&&!c.air&&abs(steer)>.1;
   let gas=own&&keys.nitro&&sim.nitro>(c.firing?.003:.065)&&!c.finish;
   let top=m.speed/3.6,skill=[.859,.975,1.115][sim.level],goal=top;
   c.burst=max(0,c.burst-dt);c.hit=max(0,c.hit-dt);
@@ -170,12 +228,12 @@ function step(sim,keys,dt,sfx=()=>{}){
   c.turbo=mix(c.turbo,gas||c.burst>0?1:0,1-exp(-dt*12));
   goal+=gas?24:c.burst>0?16:0;
   let accel=(27.78/m.acc)*(c.v<28?1:1.74-.66*c.v/top)*(own?1:(.83*skill+.062))+(gas?21:c.burst>0?18:0);
-  if(brake)accel=-27-9*grip;
+  if(brake)accel=-(25+9*grip)*(1-.17*c.sliding);
   else if(own&&!throttle)accel=-2.8-c.v*c.v*.00149;
   else if(c.v>goal)accel=-min(22,(c.v-goal)*2.1);
   if(c.shift>.076&&accel>0)accel*=.23;
-  if(c.y<=0)accel-=p.g*8.2;
-  else accel=gas?3:-.94;
+  if(!c.air)accel-=gravity*(start.g+(c.ramp?rampGrade:0));
+  else accel=-.0011*c.v*c.v;
   c.v=limit(c.v+accel*dt,0,top+27);
   const driftBias=m.driftBias;
   c.sliding=mix(c.sliding,sliding?1:0,1-exp(-dt*(sliding?6.5:3.9)));
@@ -195,14 +253,20 @@ function step(sim,keys,dt,sfx=()=>{}){
    if(margin<3&&vx*c.x>0&&abs(steer)<.12)vx*=limit((margin-1.29)*.64,1-level,1)
   }
   vx*=1-.12*min(1,c.v/97)*(1-c.sliding);
-  c.lateral=mix(c.lateral,vx,1-exp(-dt*(sliding?5.1:c.y>.25?3.4:6+grip*5)));
+  const beforeLat=c.lateral;
+  const response=c.air?.36:mix(7+grip*4.8,3.15,c.sliding)*(brake?1.16:1);
+  c.lateral=mix(c.lateral,vx,1-exp(-dt*response));
   c.x+=c.lateral*dt;
-  c.slip=mix(c.slip,(.115+.351*driftBias*c.sliding)*steer*min(1,c.v/19)+bend*1.87,1-exp(-dt*(5.2+grip*2.8)));
-  c.rack=mix(c.rack,limit(-steer*(.39-.24*min(1,c.v/64))+.45*steer*c.sliding-bend*4,-.46,.46),1-exp(-dt*14));
-  c.load=mix(c.load,limit((c.v-vBefore)/dt,-32,22),1-exp(-dt*10));
-  c.damper+=((c.load*.00147-c.heave)*235-18.6*c.damper)*dt;
-  c.heave=limit(c.heave+c.damper*dt,-.069,.056);
-  c.lean=mix(c.lean,limit((-steer-bend*91)*.031*min(1,c.v/26),-.058,.058),1-exp(-dt*7.65));
+  const pathYaw=atan2(c.lateral,max(14,c.v)),traction=min(1,c.v/16);
+  const driftYaw=.355*driftBias*c.sliding*steer;
+  c.slip=mix(c.slip,limit(pathYaw*.78+driftYaw,-.64,.64)*traction,1-exp(-dt*(c.air?.75:6.3)));
+  // Model +X is the driver's left. Steer into the turn on entry and align the
+  // front tyres with the velocity vector once the rear slides outward.
+  const rack=-steer*(.42-.265*min(1,c.v/66))-bend*2.65+c.sliding*(c.slip-pathYaw);
+  c.rack=mix(c.rack,limit(rack,-.48,.48),1-exp(-dt*13));
+  c.load=mix(c.load,c.air?0:limit((c.v-vBefore)/dt,-35,23),1-exp(-dt*8.6));
+  const cornerLoad=(c.lateral-beforeLat)/dt+start.k*c.v*c.v;
+  c.lean=mix(c.lean,c.air?0:limit(-.00185*cornerLoad,-.064,.064),1-exp(-dt*6.8));
   if(abs(c.x)>t.width-1.24){
    if(!c.hit&&c.v>23){
     c.v*=.8;c.hit=.78;c.damper=-.45;
@@ -211,30 +275,29 @@ function step(sim,keys,dt,sfx=()=>{}){
    c.x=Math.sign(c.x)*(t.width-1.25);c.lateral*=-.45;c.x-=Math.sign(c.x)*.12;c.burst=0
   }
   let prev=c.d;
-  c.d+=dt*c.v*(1-.021*abs(steer))*limit(1+c.x*bend,.929,1.074);c.spin=mod(c.spin+dt*c.v/m.r,TAU);
-  if(c.y>0||c.climb>0){
-   c.climb-=dt*23;c.y+=c.climb*dt;c.air+=dt;
-   if(c.y<=0){
-    c.y=c.climb=0;
-    c.damper=1.1;if(own){sim.shake=.125;sim.air+=c.air;sim.jumps++;msg('飛躍  '+c.air.toFixed(2)+' 秒');sim.nitro=min(1,sim.nitro+.27);sfx('land')}
-    c.air=0;c.burst=.68;
+  const forward=sqrt(max(0,c.v*c.v-c.lateral*c.lateral));
+  c.d+=dt*forward*limit(1/(1-c.x*start.k),.91,1.11);
+  const motion=advanceChassis(c,t,prev,start,dt);
+  if(own&&motion.launched){msg('飛躍');sfx('jet')}
+  if(motion.airTime>.22){
+   c.burst=.68;
+   if(own){
+    sim.shake=limit(motion.impact*.006,.025,.09);sim.air+=motion.airTime;sim.jumps++;
+    msg('飛躍  '+motion.airTime.toFixed(2)+' 秒');sim.nitro=min(1,sim.nitro+.27);sfx('land')
    }
   }
-  c.ramp=0;
   for(let it of t.items){
    let at=it.d-(it.typ==='ramp'?4:6);
-   if(it.typ==='ramp'&&c.d<=at&&c.d>at-12&&abs(it.x-c.x)<3.2)c.ramp=1.75*(1-(at-c.d)/12);
    if(prev<=at&&c.d>at&&abs(it.x-c.x)<(it.typ==='cell'?2.08:3.2)&&c.y<.3){
-    if(it.typ==='ramp'){c.y=1.75;c.climb=9.8+c.v*.051;c.burst=.88;if(own){msg('飛躍');sfx('jet')}}
     if(it.typ==='pad'){c.burst=1.22;if(own){msg('加速帶');sfx('jet')}}
     if(it.typ==='cell'&&own){sim.nitro=min(1,sim.nitro+.394);msg('氮氣補給');sfx('pickup')}
    }
   }
   if(own){
    sim.km+=max(0,c.d-prev)/1000;
-   sim.followX=mix(sim.followX,c.x,1-exp(-dt*10));
-   sim.followH=mix(sim.followH,c.y*.72+c.ramp*.64,1-exp(-dt*9));
-   sim.followGrade=mix(sim.followGrade,t.view(c.d+7).g,1-exp(-dt*8));
+   sim.followX=mix(sim.followX,c.x,1-exp(-dt*7));
+   sim.followH=mix(sim.followH,c.y*.78+c.ramp*.70,1-exp(-dt*(c.air?5.2:7)));
+   sim.followGrade=mix(sim.followGrade,.65*t.view(c.d+11).g+.35*start.g,1-exp(-dt*5.4));
    sim.zoom=mix(sim.zoom,c.turbo*.082+.028*min(1,c.v/98),1-exp(-dt*5.2));
    if(!sim.rundown)for(const f of [.238,.527,.834])if(prev<t.L*f&&c.d>=t.L*f){
     let n=round(c.v*3.6);sim.points+=n;msg('測速區  '+n+' km/h',1.4);sfx('pickup')
@@ -264,7 +327,7 @@ function step(sim,keys,dt,sfx=()=>{}){
 
 // Shared, deterministic race authority. Clients send controls, never telemetry
 // or elapsed times. Each driver has a separate simulation (non-contact racing).
-function createHub({now=Date.now,makeCode,capacity=96}={}){
+function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
  const rooms=new Map(),peers=new Map(),records=tracks.map(()=>[]);
  const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
  const codeGen=makeCode||(()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>alphabet[n%32]).join(''));
@@ -328,7 +391,7 @@ function createHub({now=Date.now,makeCode,capacity=96}={}){
   if((kind==='join'||kind==='resume')&&!/^[A-Z0-9]{6}$/.test(code))return fail(w,'NO_ROOM',true);
   let r=rooms.get(code),p;
   if(kind==='resume'){
-   p=r?.players.find(q=>!q.quit&&q.token&&q.token===a.token&&!q.dnf);
+   p=r?.players.find(q=>!q.quit&&q.token&&q.token===a.token);
    if(!p||(!p.w&&now()-p.lost>rejoinMs))return fail(w,'EXPIRED',true);
    const old=p.w;
    if(old){peers.delete(old);try{old.close(4003,'REPLACED')}catch{}}
@@ -350,7 +413,7 @@ function createHub({now=Date.now,makeCode,capacity=96}={}){
   }
   p.w=w;c.r=r;c.p=p;p.lost=0;
   send(w,{t:'welcome',id:p.id,token:p.token,code:r.code,ts:now()});
-  govern(r);if(r.phase==='race')send(w,frame(r))
+  govern(r);if(r.phase==='race'&&!storage?.manualFrames)send(w,frame(r))
  }
  function begin(r){
   r.phase='race';r.queueAt=0;r.startAt=now()+3300;r.endAt=r.mode===3?0:r.startAt+210000;r.round++;r.steps=0;
@@ -361,7 +424,7 @@ function createHub({now=Date.now,makeCode,capacity=96}={}){
    s.manual=p.manual;s.count=0;
    s.me.x=s.followX=(i-(n-1)/2)*min(3.82,15.5/(n-1))
   }
-  announce(r);tell(r,frame(r))
+  announce(r);if(!storage?.manualFrames)tell(r,frame(r))
  }
  function input(w,raw){
   const c=peers.get(w);if(!c)return;
@@ -386,7 +449,7 @@ function createHub({now=Date.now,makeCode,capacity=96}={}){
   c.lastAction=at;
   if(r.phase==='results'&&a.t==='rematch'){
    r.phase='lobby';r.startAt=r.endAt=r.queueAt=0;
-   r.players=r.players.filter(q=>q.w);
+   r.players=r.players.filter(q=>!q.quit&&(q.w||at-q.lost<=rejoinMs));
    for(const q of r.players){q.s=null;q.finish=null;q.dnf=false;q.rank=0;q.ready=r.quick||q.id===r.host||p===q}
    govern(r);return
   }
@@ -402,7 +465,7 @@ function createHub({now=Date.now,makeCode,capacity=96}={}){
  function frame(r){
   return {t:'frame',ts:now(),round:r.round,elapsed:r.steps*dt,endAt:r.endAt,cars:r.players.map(p=>{
    const s=p.s,c=s.me;
-   return [p.id,p.rank,p.finish,p.dnf?1:0,s.laps,round3(c.d),round3(c.x),round3(c.v),round3(c.y),round3(c.slip),round3(c.rack),round3(c.lean),round3(c.ramp),round3(c.turbo),round3(c.drift),round3(c.heave),round3(c.climb),c.braking?1:0,round3(s.nitro),p.seq,c.gear,round3(c.burst),round3(c.lateral),round3(c.steering),round3(c.sliding),round3(c.rpm),round3(c.shift),round3(c.hit),round3(c.air)]
+   return [p.id,p.rank,p.finish,p.dnf?1:0,s.laps,round3(c.d),round3(c.x),round3(c.v),round3(c.y),round3(c.slip),round3(c.rack),round3(c.lean),round3(c.ramp),round3(c.turbo),round3(c.drift),round3(c.heave),round3(c.climb),c.braking?1:0,round3(s.nitro),p.seq,c.gear,round3(c.burst),round3(c.lateral),round3(c.steering),round3(c.sliding),round3(c.rpm),round3(c.shift),round3(c.hit),round3(c.air),round3(c.load),round3(c.damper),round3(c.pitch),round3(c.spin)]
   })}
  }
  function order(r){
@@ -426,7 +489,7 @@ function createHub({now=Date.now,makeCode,capacity=96}={}){
   }
   r.steps=until;
   if(r.endAt&&t>=r.endAt)for(const p of r.players)if(!p.finish)p.dnf=true;
-  order(r);tell(r,frame(r));
+  order(r);if(!storage?.manualFrames)tell(r,frame(r));
   if(r.players.every(p=>p.finish||p.dnf)){
    r.phase='results';r.done=t;changed=true
   }
@@ -451,6 +514,8 @@ function createHub({now=Date.now,makeCode,capacity=96}={}){
    if(r.phase==='race')run(r,t)
   }
  }
+ // Optional access for the D1 adapter to persist one authoritative room.
+ if(storage)Object.assign(storage,{rooms,peers,records,status,frame});
  return {attach,detach,input,tick,stats:()=>({rooms:rooms.size,connections:peers.size})}
 }
 // Full race simulation shared by windows on the same device. No network.

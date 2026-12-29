@@ -4,7 +4,7 @@ const lounge=(()=>{
  const entry=document.createElement('div');
  entry.id='playRow';
  $('start').before(entry);
- entry.innerHTML=`<button id="multiPlay">${riders}${online.local?'同機練習':'多人連線'}</button>`;
+ entry.innerHTML=`<button id="multiPlay">${riders}<span id="netEntryLabel">${online.local?'同機練習':'多人連線'}</span></button>`;
  entry.append($('start'));
  $('multiPlay').onclick=()=>open();
 
@@ -33,10 +33,17 @@ const lounge=(()=>{
   return `<img alt="" src="${esc(image)}"><div class="netCar"><strong>${esc(style.plate)}</strong><small><i style="background:${swatch}"></i>${esc(carlist[n].full)}</small></div>`;
  }
  function open(code=''){
+  $('netEntryLabel').textContent=online.local?'同機練習':'多人連線';
   lastCode=clean(code);
   mode=pref.mode===3?3:0;
   track=tracks[pref.track]?pref.track:0;
   menu();
+ }
+ function switchButton(){
+  return online.canSwitch?`<button class="netAlternate" id="netSwitch">${online.local?'返回多人連線':'改用同機練習'}</button>`:'';
+ }
+ function bindSwitch(){
+  const button=$('netSwitch');if(button)button.onclick=online.switchMode;
  }
  function menu(){
   panel(lastCode?'加入房間':online.local?'同機練習':'多人連線',`
@@ -48,7 +55,8 @@ const lounge=(()=>{
    </form>
    <div id="netMode" class="tabs">${[0,3].map(m=>`<button data-mode="${m}" aria-pressed="${m===mode}">${modeLabel(m)}</button>`).join('')}</div>
    <div id="netCourses">${tracks.map((t,i)=>`<button data-course="${i}" aria-pressed="${i===track}">${trackIcon(t)}<strong>${esc(t.name)}</strong><small>${(t.L/1000).toFixed(2)} km</small></button>`).join('')}</div>
-   <div class="actions"><button id="netCreate" class="secondary">建立房間</button><button id="netMatch" class="primary">${riders}快速配對</button></div>`,closePanel);
+   <div class="actions"><button id="netCreate" class="secondary">建立房間</button><button id="netMatch" class="primary">${riders}快速配對</button></div>${switchButton()}`,closePanel);
+  bindSwitch();
   const field=$('netCode');
   const sync=()=>{
    field.value=clean(field.value);
@@ -81,10 +89,11 @@ const lounge=(()=>{
   panel(online.local?'同機練習':'多人連線',`<div class="netWait" role="status"><i></i>${esc(message)}</div><button class="secondary netWide" id="netCancel">取消連線</button>`);
   $('netCancel').onclick=leave;
  }
- function error(message){
-  panel('連線提示',`<p role="alert">${esc(message)}</p><div class="actions"><button class="secondary" id="netBack">回車庫</button><button class="primary" id="netRetry">重新選擇</button></div>`);
+ function error(message,retry){
+  panel('連線提示',`<p role="alert">${esc(message)}</p><div class="actions"><button class="secondary" id="netBack">回車庫</button><button class="primary" id="netRetry">${retry?'重新連線':'重新選擇'}</button></div>${switchButton()}`);
   $('netBack').onclick=leave;
-  $('netRetry').onclick=()=>{leave();menu()};
+  $('netRetry').onclick=retry||(()=>{leave();menu()});
+  bindSwitch();
  }
  async function copy(value,label){
   const field=$('netManualCopy');

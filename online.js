@@ -1,18 +1,33 @@
 'use strict';
+// V4 used columns 0–28. Wheel travel is unwrapped because a tyre can cover
+// two revolutions between 20 Hz snapshots. Body attitude uses the short arc.
+function interpolateChassis(c,a,b,k,lead,dt){
+ const complete=row=>Number.isFinite(row[29])&&Number.isFinite(row[30])&&Number.isFinite(row[31])&&Number.isFinite(row[32]);
+ if(!complete(b)){
+  if(!c.finish&&!c.dnf)c.spin+=dt*c.v/c.model.r;
+  return
+ }
+ if(!complete(a))a=b;
+ c.load=mix(a[29],b[29],k);c.damper=mix(a[30],b[30],k);
+ c.pitch=a[31]+k*ang(b[31]-a[31]);
+ c.spin=mix(a[32],b[32],k)+(c.finish||c.dnf?0:lead*c.v/c.model.r)
+}
 // Two transports, one wire protocol. Practice is explicitly confined to this browser.
 const online=(()=>{
- const endpoint=window.TIANSHI_SERVER||'',local=!endpoint;
+ const endpoint=window.TIANSHI_SERVER||'';
+ let local=!endpoint||new URL(location.href).searchParams.get('practice')==='1';
  const messages={NO_ROOM:'找不到這個房號，請確認房號和房主是否在線。',FULL:'房間或伺服器已滿。',WAIT:'還有車手沒準備好。',HOST:'只有房主能開始比賽。',EXPIRED:'連線保留時間已過，請重新加入。',STARTED:'這場比賽已經開始，請等下一場。',SLOW:'傳送過於頻繁，請稍後重試。',LOOK:'請先確認車牌和車色。',PROTOCOL:'遊戲版本不同，請更新網頁。'};
- const sessionKey='tianshi.room.4.'+(endpoint||'practice');
+ const sessionKey=()=>'tianshi.room.4.'+(local?'practice':endpoint);
  let wire,identity,room,handshake,alive=0,attempt=0,until=0,timer,retry,handTimer;
  let offset=0,latency=null,seq=0,lastSend=0,buffer=[],lastMsg='',lastSent='',timings=[],accum=0,goal=null;
+ let framePeriod=50;
  const now=()=>Date.now()+offset;
  function note(text){if(lastMsg!==text){lounge.connection(text);lastMsg=text}}
  function send(data){if(wire?.readyState===1)wire.send(JSON.stringify(data))}
  function remember(){
   try{
-   if(identity)sessionStorage.setItem(sessionKey,JSON.stringify({...identity,at:Date.now()}));
-   else sessionStorage.removeItem(sessionKey)
+   if(identity)sessionStorage.setItem(sessionKey(),JSON.stringify({...identity,at:Date.now()}));
+   else sessionStorage.removeItem(sessionKey())
   }catch{}
  }
  function forgetSocket(quit){
@@ -24,9 +39,21 @@ const online=(()=>{
   forgetSocket(true);identity=room=handshake=goal=null;until=attempt=0;buffer=[];remember();note('');
   if(sim?.online)garage();else closePanel()
  }
- function fail(msg){leave();lounge.error(msg)}
+ function fail(msg,retryConnection=false){
+  const options=retryConnection&&handshake;
+  leave();lounge.error(msg,options?()=>connect(options):null)
+ }
+ function switchMode(){
+  if(!endpoint)return;
+  leave();local=!local;
+  const url=new URL(location.href);
+  url.searchParams.delete('room');
+  if(local)url.searchParams.set('practice','1');else url.searchParams.delete('practice');
+  history.replaceState(null,'',url);
+  lounge.open()
+ }
  function practice(){
-  const worker=new SharedWorker('practice-worker.js?v=4','tianshi-v4'),port=worker.port;
+  const worker=new SharedWorker('practice-worker.js?v=7392b4b4180e90b5','tianshi-v4-7392b4b4180e90b5'),port=worker.port;
   const sock={worker,readyState:0,send:s=>port.postMessage(s),close(){port.close();this.readyState=3}};
   worker.onerror=()=>sock.onclose?.({code:4100});
   port.onmessage=({data})=>typeof data==='string'?sock.onmessage({data}):sock.onclose(data);
@@ -37,27 +64,30 @@ const online=(()=>{
   const u=new URL(endpoint,location.href);
   if(u.protocol==='https:')u.protocol='wss:';
   if(u.protocol==='http:')u.protocol='ws:';
-  for(const k of ['kind','code','mode','track'])if(data[k]!==undefined)u.searchParams.set(k,data[k]);
+  const keys=data.kind==='join'||data.kind==='resume'?['kind','code']:['kind','mode','track'];
+  for(const k of keys)if(data[k]!==undefined)u.searchParams.set(k,data[k]);
   return new WebSocket(u)
  }
  function lost(code){
   forgetSocket(false);
   if(code===4100)return fail('目前瀏覽器無法開啟同機練習，請使用支援共享背景程式的瀏覽器。');
   if(code===4003)return fail('這個車手已從其他分頁重新連線。');
-  if(code===4004||code===1013)return fail(messages[code===4004?'EXPIRED':'FULL']);
-  if(!identity)return fail(local?'同機練習無法啟動，請重新整理網頁。':'無法連上賽道伺服器，請稍後再試。');
-  if(!until)until=Date.now()+29000;
+  if(code===4004||code===4005||code===1013)return fail(messages[code===4004?'EXPIRED':'FULL']);
+  if(!identity)return fail(local?'同機練習無法啟動，請重新整理網頁。':'無法連上賽道伺服器，請稍後再試。',true);
+  if(!until)until=Date.now()+30000;
   if(Date.now()>=until)return fail(messages.EXPIRED);
   if(sim?.online&&state==='racing')note('連線中斷，正在重連…');
   else lounge.busy('正在重新連線…');
-  retry=setTimeout(dial,min(3600,350*2**attempt++))
+  const delay=min(3000,350*2**attempt++)*(.8+Math.random()*.4);
+  retry=setTimeout(dial,min(delay,max(0,until-Date.now())))
  }
  function dial(){
-  forgetSocket(false);buffer=[];goal=null;
+  forgetSocket(false);buffer=[];goal=null;framePeriod=50;
+  if(until&&Date.now()>=until)return fail(messages.EXPIRED);
   const hello=identity?{kind:'resume',token:identity.token,code:identity.code}:handshake;
   let w;
   try{w=wire=socket(hello)}catch{return lost(local?4100:0)}
-  handTimer=setTimeout(()=>{if(wire===w)lost(0)},7000);
+  handTimer=setTimeout(()=>{if(wire===w)lost(0)},until?min(7000,max(1,until-Date.now())):7000);
   w.onopen=()=>{
    if(w!==wire)return;
    send({...hello,t:'hello'});alive=Date.now();send({t:'ping',at:alive});
@@ -85,7 +115,7 @@ const online=(()=>{
   if(d.t==='welcome'){
    clearTimeout(handTimer);
    identity={id:d.id,code:d.code,token:d.token};remember();until=attempt=0;note('');
-   offset=d.ts-Date.now();timings=[];return
+   offset=d.ts-Date.now();timings=[];lastSent='';return
   }
   if(d.t==='pong'){
    const rtt=Date.now()-d.at;
@@ -121,6 +151,11 @@ const online=(()=>{
    }
   }
   if(d.t==='frame'&&sim?.online&&d.round===sim.round&&state==='racing'){
+   if(goal){
+    if(d.ts<=goal.ts)return;
+    const gap=limit(d.ts-goal.ts,16,650);
+    framePeriod=mix(framePeriod,gap,gap>framePeriod?.38:.16)
+   }
    d.byId=new Map(d.cars.map(v=>[v[0],v]));room.endAt=d.endAt;
    buffer.push(d);if(buffer.length>8)buffer.shift();goal=d
   }
@@ -146,20 +181,27 @@ const online=(()=>{
   c.d=dist;
   for(const i in fields)c[fields[i]]=mix(a[i],b[i],k);
   c.gear=b[20];c.finish=b[2];c.braking=!!b[17];c.dnf=!!b[3];c.firing=c.turbo>.10;
-  if(!c.finish&&!c.dnf)c.spin=mod(c.spin+dt*c.v/c.model.r,TAU)
+  interpolateChassis(c,a,b,k,lead,dt)
  }
+ // Use the cadence measured on this transport. Between sparse snapshots,
+ // pulling a predicted car toward an old distance makes it move backwards.
+ const horizon=()=>limit(2*framePeriod+(latency||0)*.6+100,300,850);
  function sync(s,m,dt,at){
   const c=s.me,L=s.track.L;
-  const age=limit((at-room.startAt)*.001-goal.elapsed,0,.18);
+  const window=horizon();
+  if(s.aligned&&m[2]==null&&at-goal.ts>window)return;
+  const age=limit((at-room.startAt)*.001-goal.elapsed,0,window*.001);
   const target=m[4]*L+m[5]+(m[2]?0:age*m[7]),error=target-(s.laps*L+c.d);
-  const hard=!s.aligned||abs(error)>9||abs(c.x-m[6])>4.8||m[2]!=null;
+  const recovery=max(9,c.v*limit(framePeriod*.001+.07,.1,.32));
+  const hard=!s.aligned||abs(error)>recovery||abs(c.x-m[6])>4.8||m[2]!=null;
   const weight=hard?1:1-exp(-dt*9);
   const distance=max(0,s.laps*L+c.d+weight*error);
   s.laps=s.mode===3?floor(distance/L):0;c.d=distance-s.laps*L;
   if(s.mode===3)s.km=distance/1000;
   if(hard){
    for(const i in fields)c[fields[i]]=m[i];
-   c.gear=m[20];c.braking=!!m[17];s.followX=c.x;s.followH=c.y*.72+c.ramp*.64;s.aligned=true
+   c.gear=m[20];c.braking=!!m[17];interpolateChassis(c,m,m,1,0,0);
+   s.followX=c.x;s.followH=c.y*.78+c.ramp*.70;s.aligned=true
   }else{
    c.v=mix(c.v,m[7],1-exp(-dt*5));
    c.x=mix(c.x,m[6]+m[22]*age,weight);
@@ -176,15 +218,18 @@ const online=(()=>{
   if(Math.ceil(oldCount)>Math.ceil(s.count))sfx(s.count?'tick':'go');
   s.ping=latency;
   const k=$('modal').hidden&&!document.hidden?keys:{brake:true};
-  const input={axis:limit((+!!k.right)-(+!!k.left)+(k.axis||0),-1,1),brake:!!k.brake,nitro:!!k.nitro,throttle:!!k.throttle,drift:!!k.drift};
+  const axis=round(limit((+!!k.right)-(+!!k.left)+(k.axis||0),-1,1)*100)/100;
+  const input={axis,brake:!!k.brake,nitro:!!k.nitro,throttle:!!k.throttle,drift:!!k.drift};
   const sign=JSON.stringify(input),ts=performance.now();
-  if(!s.over&&!until&&(ts-lastSend>=49||(sign!==lastSent&&ts-lastSend>=19))){
+  // The authority holds controls for 1350 ms. Refresh steady inputs at 2.5 Hz
+  // and coalesce analog changes to at most 20 Hz independently of render FPS.
+  if(!s.over&&!until&&(!lastSent||ts-lastSend>=(sign===lastSent?400:50))){
    send({t:'drive',round:s.round,seq:++seq,...input});lastSend=ts;lastSent=sign
   }
   if(!goal||until)return;
   const m=goal.byId.get(identity.id);
   if(!m)return;
-  if(!s.count&&!s.over&&at-goal.ts<500){
+  if(!s.count&&!s.over&&at-goal.ts<horizon()){
    const cars=s.cars;s.cars=[s.me];s.rank=1;
    accum+=min(dt,max(0,(at-room.startAt)/1000));
    while(accum>=1/120&&!s.over){step(s,input,1/120,name=>{if(name!=='win')sfx(name)});accum-=1/120}
@@ -192,10 +237,10 @@ const online=(()=>{
   }
   s.elapsed=max(0,(at-room.startAt)/1000);
   sync(s,m,dt,at);
-  const renderAt=at-limit(65+(latency||0)*.58,70,260);
+  const renderAt=at-limit(max(65+(latency||0)*.58,framePeriod+25+(latency||0)*.5),70,600);
   let a=buffer[0],b=goal;
   for(const frame of buffer){if(frame.ts<=renderAt)a=frame;else{b=frame;break}}
-  const weight=b.ts>a.ts?limit((renderAt-a.ts)/(b.ts-a.ts),0,1):1,lead=limit((renderAt-b.ts)*.001,0,.14);
+  const weight=b.ts>a.ts?limit((renderAt-a.ts)/(b.ts-a.ts),0,1):1,lead=limit((renderAt-b.ts)*.001,0,limit(framePeriod*.0012,.14,.32));
   for(const c of s.cars)if(c.i)other(s,c,a.byId.get(c.pid),b.byId.get(c.pid),weight,lead,dt);
   note(at-goal.ts>1700?'等待連線恢復…':s.over?'已完賽 · 等待其他車手 '+max(0,Math.ceil((room.endAt-at)/1000))+' 秒':'')
  }
@@ -204,7 +249,7 @@ const online=(()=>{
   dialog(room.mode===3?'自由巡航':'多人競速','<p>其他車手仍在行駛。選單開啟時，車輛會自動煞車。</p><div class="actions"><button class="secondary" id="exitNet">離開房間</button><button class="primary" id="backNet">繼續駕駛</button></div>');
   $('exitNet').onclick=leave;$('backNet').onclick=closePanel
  }
- function invite(){const u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('room',room.code);return u.href}
+ function invite(){const u=new URL(location.href);u.search='';u.hash='';if(local)u.searchParams.set('practice','1');u.searchParams.set('room',room.code);return u.href}
  addEventListener('pagehide',()=>{if(identity){remember();forgetSocket(false)}});
  addEventListener('pageshow',e=>{if(e.persisted&&identity&&!wire)dial()});
  document.addEventListener('intro-end',()=>{
@@ -214,10 +259,10 @@ const online=(()=>{
    try{history.replaceState(null,'',url.href)}catch{}
    lounge.open(code);return
   }
-  let last;try{last=JSON.parse(sessionStorage.getItem(sessionKey))}catch{}
+  let last;try{last=JSON.parse(sessionStorage.getItem(sessionKey()))}catch{}
   if(last?.token&&Date.now()-last.at<30000&&performance.getEntriesByType('navigation')[0]?.type==='reload'){
-   identity=last;until=Date.now()+22000;lounge.busy('正在返回房間…');dial()
+   identity=last;until=last.at+30000;lounge.busy('正在返回房間…');dial()
   }
  },{once:true});
- return {local,connect,leave,invite,frame,pause,ready:ready=>send({t:'ready',ready}),start:()=>send({t:'start'}),rematch:()=>send({t:'rematch'})}
+ return {get local(){return local},canSwitch:!!endpoint,switchMode,connect,leave,invite,frame,pause,ready:ready=>send({t:'ready',ready}),start:()=>send({t:'start'}),rematch:()=>send({t:'rematch'})}
 })();

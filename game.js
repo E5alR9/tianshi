@@ -238,7 +238,7 @@ function markSelected(button,selected){
 }
 const fleet=$('fleet'),pages=$('fleetPages'),perPage=5,numPages=Math.ceil(carlist.length/perPage);
 $('totalCars').textContent=pad(carlist.length);
-fleet.innerHTML=carlist.map(c=>'<button class="car'+(c.full.length>9?' longName':'')+'" data-car="'+c.i+'"><img alt="" draggable="false" src="card'+c.i+'.webp?v=fleet312"><span>'+c.full+'</span></button>').join('');
+fleet.innerHTML=carlist.map(c=>'<button class="car'+(c.full.length>9?' longName':'')+'" data-car="'+c.i+'"><img alt="" draggable="false" src="'+assets.url('media/card'+c.i+'.webp')+'"><span>'+c.full+'</span></button>').join('');
 pages.innerHTML=Array.from({length:numPages},(_,i)=>{
  const lo=pad(i*perPage+1),hi=pad(min(carlist.length,(i+1)*perPage));
  return '<button aria-controls="fleet" aria-label="車款 '+lo+' 至 '+hi+'">'+lo+'–'+hi+'</button>'
@@ -247,7 +247,13 @@ function pageTo(i){
  const page=mod(i,numPages);
  if(page!==floor(pref.car/perPage)){select(page*perPage);sfx('pick')}
 }
-[...pages.children].forEach((b,i)=>b.onclick=()=>pageTo(i));
+[...pages.children].forEach((b,i)=>{
+ b.onclick=()=>pageTo(i);
+ // Chrome can suppress the first synthetic click immediately after a swipe.
+ b.onpointerup=e=>{
+  if(e.isPrimary&&e.pointerType==='touch'&&document.elementFromPoint(e.clientX,e.clientY)?.closest('button')===b)pageTo(i)
+ }
+});
 let swipe=null,swiped=false;
 fleet.onpointerdown=e=>{
  if(!e.isPrimary||e.button!==0)return;
@@ -269,7 +275,7 @@ for(const b of fleet.children)b.onclick=e=>{
 };
 function select(n){
  const oldPage=floor(pref.car/perPage);
- n=mod(n,carlist.length);pref.car=n;
+ n=mod(n,carlist.length);pref.car=n;wantNear(n);
  const page=floor(n/perPage);
  [...pages.children].forEach((b,i)=>markSelected(b,i===page));
  [...fleet.children].forEach((b,i)=>{
@@ -285,17 +291,42 @@ function select(n){
  $('seq').innerText=pad(n+1);$('drive').innerText=car.drive;$('type').innerText=car.style;
  $('model').innerHTML=car.name+' <em>'+car.id+'</em>';
  $('bars').innerHTML=[['極速',car.speed,'km/h',car.speed/3.85],['0–100',car.acc.toFixed(1),'秒',101-(car.acc-2.42)*45],['操控',car.grip,'/ 100',car.grip]].map(([t,val,unit,num])=>'<div class="stat"><div><span>'+t+'</span><b>'+val+'<small>'+unit+'</small></b></div><div><i style="width:'+num+'%"></i></div></div>').join('');
- rearView=false;if(!ready)setFallbackView();yaw=.785;gyro=0;dirty=true;showColors();persist();eventLabel()
+ // At initial selection the intro covers the garage. Request its 2D layers
+ // once the renderer is known, including when a live context has been lost.
+ rearView=false;if(!ready&&glGeneration)setFallbackView();yaw=.785;gyro=0;dirty=true;showColors();persist();eventLabel()
 }
 // The compatibility renderer uses short, silent captures of the same GL scene.
 let compatMode=false;
 const gridMovie=(()=>{
  const el=$('gridVideo'),box=$('gridCompat'),decal=$('gridDecal').getContext('2d');
- let run=null,url='',stalled=0,frame=0,callback=0,painted=-1;
+ let run=null,url='',stalled=0,frame=0,callback=0,painted=-1,still=null;
  function present(s,time){
-  const n=limit(round(time*30),0,89);
-  if(n===painted||el.readyState<2)return;
-  drawGridPlate(s,n/30,decal,el);painted=n
+  if(el.readyState<2)return;
+  let source=el,snapshot=null;
+  if(s.me.model.i>=20){
+   // The native decoder can progress while a paint mask is being read. Keep
+   // the background, paint and projected plate on the very same decoded image.
+   if(typeof VideoFrame==='function'){
+    try{
+     snapshot=new VideoFrame(el);source=snapshot;
+     const pts=snapshot.timestamp/1e6;
+     if(Number.isFinite(pts)&&abs(pts-time)<.5)time=pts
+    }catch{}
+   }
+   if(!snapshot){
+    if(!still){
+     const canvas=document.createElement('canvas');
+     canvas.width=el.videoWidth;canvas.height=el.videoHeight;
+     still=canvas.getContext('2d',{alpha:false})
+    }
+    still.drawImage(el,0,0);source=still.canvas
+   }
+  }
+  try{
+   const n=limit(round(time*30),0,89);
+   if(n===painted)return;
+   drawGridPlate(s,n/30,decal,source);painted=n
+  }finally{snapshot?.close()}
  }
  function schedule(s){
   if(!el.requestVideoFrameCallback)return;
@@ -304,14 +335,14 @@ const gridMovie=(()=>{
    present(s,meta.mediaTime);schedule(s)
   })
  }
- const src=(route,id,mode)=>'media/grid/'+route+id+(mode===1?'s':'')+'.mp4?v=fleet312';
+ const src=(route,id,mode)=>'media/grid/'+route+id+(mode===1?'s':'')+'.mp4';
  // The first two seconds of each single-car film are byte-for-byte the
  // same H.264 picture data. The small companion file keeps its own header,
  // timing and final shot, where the four opponents are absent.
  let asset=null,objURL='',ticket=0;
  async function soloFilm(base,delta){
   const bytes=await Promise.all([base,delta].map(async file=>{
-   const q=await packed.read(file);
+   const q=await assets.read(file);
    return new Uint8Array(await q.arrayBuffer())
   }));
   const [common,solo]=bytes,view=new DataView(solo.buffer);
@@ -334,9 +365,9 @@ const gridMovie=(()=>{
   url=path;el.preload='auto';el.muted=true;
   if(objURL){URL.revokeObjectURL(objURL);objURL=''}
   asset=null;
-  
+  if(typeof packed==='undefined'&&!path.endsWith('s.mp4')){el.src=path;return null}
   el.removeAttribute('src');el.load();
-  asset=(path.includes('s.mp4?')?soloFilm(path.replace('s.mp4?','.mp4?'),path.replace('s.mp4?','s.bin?')):packed.read(path)).then(file=>{
+  asset=(path.endsWith('s.mp4')?soloFilm(path.replace(/s\.mp4$/,'.mp4'),path.replace(/s\.mp4$/,'s.bin')):assets.read(path)).then(file=>{
    if(request===ticket){objURL=URL.createObjectURL(file);el.src=objURL}
   }).catch(()=>{if(request===ticket){url='';stop()}});
   return asset
@@ -377,7 +408,10 @@ const gridMovie=(()=>{
   if(ready||el.error||now-stalled>1550){stop();return dt}
   let time=el.ended?3:el.currentTime;
   if(time>frame+.001){stalled=now;frame=time}
-  if(el.readyState>=2&&time>0){if(!callback||painted<0)present(s,time);box.hidden=false;box.style.opacity=limit((3-time)/.107,0,1)}
+  if(el.readyState>=2&&time>0){
+   if(!callback||(painted<0&&s.me.model.i<20))present(s,time);
+   if(painted>=0){box.hidden=false;box.style.opacity=limit((3-time)/.107,0,1)}
+  }
   const step=max(0,time-(3-s.count)-elapsed+1e-7);
   if(time>=2.9999){stop();return s.count+1e-6}
   return step
@@ -394,10 +428,10 @@ function eventLabel(){
 let rearView=false;
 function setFallbackView(){
   $('turnArea').classList.add('fixed');
- lacquer2D.showroom(pref.car,rearView?'aft':'show');
  $('turn').innerHTML=svg('turn')+(rearView?'檢視車頭':'檢視車尾');
  $('shadow').style.cssText=rearView?'transform:rotate(7deg)':'';
- $('turnArea').setAttribute('aria-label',rearView?'檢視車頭':'檢視車尾')
+ $('turnArea').setAttribute('aria-label',rearView?'檢視車頭':'檢視車尾');
+ return lacquer2D.showroom(pref.car,rearView?'aft':'show')
 }
 const turn=$('turnArea');
 turn.onclick=()=>{if(!ready){rearView=!rearView;setFallbackView()}};
@@ -485,7 +519,7 @@ function startRace(netRace=null){
  sim=netRace||newRace(carlist[pref.car],t,pref.mode,cup?cup.level:pref.level,cup?.roster,livery(carlist[pref.car],paint[pref.car],pref.plate));
  if(!ready){if(netRace)warmPlayers(sim.cars);else warmAngles(sim.cars.map(c=>c.model.i))}
  sim.steadyStart=matchMedia('(prefers-reduced-motion: reduce)').matches;
- controls();if(ready)buildWorld(t);
+ controls();if(ready){warmRaceModels(sim.cars);buildWorld(t)}
  $('garage').hidden=true;$('race').hidden=false;document.body.dataset.screen=state;
  bay.style.filter=['none','brightness(.44) hue-rotate(248deg) saturate(1.65)','hue-rotate(-22deg) brightness(1.08)'][t.index];
  $('stage').innerText=cup?'第 '+(cup.round+1)+' 站':t.name;
@@ -656,7 +690,6 @@ function loop(now){
 select(pref.car);setSound();resize();introFilm.bind(async advance=>{
  if(pref.sound)enableSound();
  await initGL(advance);compatMode=!ready;gridMovie.warm();dirty=true;
- if(!ready&&hero.decode)await Promise.race([packed.decoded(hero).catch(()=>{}),new Promise(ok=>setTimeout(ok,1400))]);
  requestAnimationFrame(loop)
 });
 
