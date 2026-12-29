@@ -101,8 +101,11 @@ vec3 skySample(vec3 ray,float blur){
  vec3 neon=vec3(sky.r*.28+sky.b*.09,sky.g*.16+sky.b*.09,sky.b*.46+sky.r*.36);
  neon+=vec3(.004,.012,.039)+vec3(.07,.015,.069)*twilight;
  vec3 dusk=mix(sky,neon,state.x);
- vec3 coast=mix(sky*vec3(.89,.92,1.02),vec3(.44,.56,.71),.15);
- return mix(dusk,coast,state.y);
+ // The shared legacy sky/reflection grade leaves bright sun/cloud cores intact.
+ // Dynamic weather took the earlier branch, with its own sun and haze.
+ float core=smoothstep(.72,.98,sky.g);
+ vec3 coast=mix(sky*vec3(.93,.93,.98),vec3(.50,.53,.62),.10*(1.-core));
+ return mix(dusk,mix(coast,sky,core),state.y);
 }
 vec3 skyColor(vec3 ray){return skySample(ray,0.);}
 // Night key lights are the real masts: one row per side, 44 m apart, the right
@@ -282,13 +285,16 @@ void main(){
    c+=street*(.04+.21*night+.26*rain)*horizon*wet*(1.-smoothstep(45.,100.,depth));
   }
   if(realism>.5&&worldDetail>.5&&depth<65.){
-   // Two cheap nearby texture reads approximate aggregate slope, mip-filtered.
-   vec2 uv=info.xy*.48;
-   vec2 grad=vec2(texture2D(surface,uv+vec2(.0039,0.)).r-stone.r,texture2D(surface,uv+vec2(0.,.0039)).r-stone.r);
-   float detail=1.-smoothstep(12.,55.,depth);
-   vec3 n=normalize(vec3(grad.x*.17*detail,1.,grad.y*.17*detail));
+   // Real-size aggregate is sampled from the original tile's spare alpha.
+   // Mipmaps remove stones smaller than the projected pixel. Do not flatten the
+   // existing rain reflection or change any legacy/low-detail RGB noise.
+   vec2 uv=info.xy*.4166667;
+   float grainHeight=texture2D(surface,uv).a;
+   vec2 grad=vec2(texture2D(surface,uv+vec2(.00390625,0.)).a-grainHeight,texture2D(surface,uv+vec2(0.,.00390625)).a-grainHeight);
+   float detail=1.-smoothstep(10.,45.,depth);
+   vec3 n=normalize(vec3(grad.x*.22*detail,1.,grad.y*.22*detail));
    reflected=reflect(-view,n);
-   c*=1.+.15*detail*dot(n-vec3(0.,1.,0.),normalize(sun));
+   c*=1.+.11*detail*(grainHeight-.48)+.18*detail*dot(n-vec3(0.,1.,0.),normalize(sun));
   }
   float sunLobe=pow(max(dot(reflected,sun),0.),mix(60.,18.,rough));
   c+=horizon*(mix(vec3(.072,.079,.095),vec3(.034,.036,.070),night)
@@ -523,6 +529,15 @@ void main(){
   c=mix(c,vec3(.082,.096,.102),strip*.74);
   c+=edge*vec3(.15,.14,.107);
   receiver=.91;
+ }else if(m>7.19&&m<7.21){
+  // Sparse clusters break the crown outline. Fade all fine geometry before
+  // detail chunk eviction; the opaque core remains underneath.
+  vec2 q=fract(info.xy)*2.-1.;
+  float grain=texture2D(surface,info.xy*vec2(.19,.16)).g;
+  float ragged=texture2D(surface,info.xy*.37).r;
+  float coverage=(1.-smoothstep(45.,92.,depth))*smoothstep(.12,.44,ragged);
+  if(dot(q,q)>.26+.70*grain||coverage<.15+.28*grain)discard;
+  c*=mix(vec3(.76,.89,.69),vec3(.81,.84,.78),night)*(.84+.32*grain);
  }else if(m>6.5&&m<7.5){
   float leaf=texture2D(surface,worldPos.xy*vec2(.40,.68)+worldPos.z*.23).g;
   if(realism>.5){
@@ -621,7 +636,19 @@ function surfaceTexture(){
   const i=y*n+x,at=p=>noise(x*p/n,y*p/n,p);
   data[i*4]=255*(.68*random[i]+.32*at(128));
   data[i*4+1]=255*(.48*at(8)+.29*at(16)+.15*at(32)+.08*at(64));
-  data[i*4+2]=255*(.44*at(4)+.28*at(8)+.16*at(16)+.08*at(32)+.04*at(64));data[i*4+3]=255
+  data[i*4+2]=255*(.44*at(4)+.28*at(8)+.16*at(16)+.08*at(32)+.04*at(64));
+  // Seamless staggered 18.75mm aggregate packed into the previously constant alpha.
+  // Preserve every RGB sample (clouds, water, terrain and facade). Existing texture,
+  // upload size and sampler remain unchanged. 2.4m / 128 cells.
+  const cells=n/2,cx=x>>1,cy=y>>1,px=(x&1)*.5+.25,py=(y&1)*.5+.25;
+  let nearest=9,stoneId=0;
+  for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+   const k=(((cy+dy+cells)%cells)*cells+(cx+dx+cells)%cells)*4;
+   const X=dx+.16+.68*random[k]-px,Y=dy+.16+.68*random[k+1]-py;
+   const distance=(X*X+Y*Y)*(1.25-.50*random[k+2]);
+   if(distance<nearest){nearest=distance;stoneId=k}
+  }
+  data[i*4+3]=255*max(0,1-nearest*2.4)*(.60+.40*random[stoneId+3])
  }
  const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,n,n,0,gl.RGBA,gl.UNSIGNED_BYTE,data);
@@ -1278,7 +1305,7 @@ function buildWorld(t,visual=raceVisualProfile({track:t})){
    const cx=x+cos(angle)*radius,cd=d+sin(angle)*radius,h=height*(j===2?.91:.75);
    const branch=P(cd,cx,h-.28);beam(fork,branch,.075,0x73664e,0x51483d);
    const center=P(cd,cx,h),r=height*(j===2?.255:.30),rings=[];
-   const leaf=night?0x496353:0x788556;
+   const leaf=night?0x495747:0x788556;
    for(const [level,width] of [[-.56,.61],[-.02,1],[.52,.73]]){
     const ring=[];
     for(let k=0;k<7;k++){
@@ -1299,6 +1326,20 @@ function buildWorld(t,visual=raceVisualProfile({track:t})){
     emit(rings[2][k]);V(peak,tint(leaf,1.08),0,0,7);emit(rings[2][n]);
     emit(rings[0][n]);V(low,tint(leaf,.54),0,0,7);emit(rings[0][k])
    }
+   // Leaf clusters live only in detailed VBO; keep the existing low silhouette.
+   // 12 cards per crown, varying normals, no extra textures, no collision.
+   const oldLOD=lod;lod=true;
+   for(let k=0;k<12;k++){
+    const up=1-2*(k+.5)/12,a=k*2.39996+angle,fl=sqrt(1-up*up),n=[cos(a)*fl,up,sin(a)*fl];
+    const reach=r*(.70+.22*rnd(k+d+j)),size=r*(.34+.12*rnd(k*5+j+d));
+    const o=[center[0]+n[0]*reach,center[1]+n[1]*reach*.77,center[2]+n[2]*reach];
+    const w=[n[0]+.5*(rnd(k+d)-.5),n[1]*.6+.4*(rnd(k*3+d)-.5),n[2]+.5*(rnd(k*7+d)-.5)],l=hypot(...w)||1;
+    const g=hypot(w[0],w[2])||1,u=[w[2]/g,0,-w[0]/g],v=[-u[2]*w[1]/l,(u[2]*w[0]-u[0]*w[2])/l,u[0]*w[1]/l];
+    const corner=(p,q)=>o.map((c,i)=>c+size*(p*u[i]+q*v[i]));
+    const glow=tint(leaf,.72+.36*max(0,n[0]*sun[0]+n[1]*sun[1]+n[2]*sun[2])+.13*up),id=k+12*j;
+    face(corner(-1,-1),corner(1,-1),corner(1,1),corner(-1,1),glow,7.2,id+.98,.98,id+.02,.02)
+   }
+   lod=oldLOD;
   }
   lighting.box(d,x,height*.50,2.6,height*.48,2.6)
  }
@@ -1359,6 +1400,18 @@ function buildWorld(t,visual=raceVisualProfile({track:t})){
    else pane(B,A,D,C,id,guide.h-side*PI*.5,j);
    block(d+z,front-side*.16,y-.13,.16,.16,2*half+.25,frame,frame);
    block(d+z,front-side*.165,y,.12,top-y,.074,frame,frame)
+  }
+  // Small glass entry behind the existing street frame; visual-only detail.
+  // Position in centre of one bay, leave the road and sidewalk width untouched.
+  {
+   const z=-end+.70+(floor(bays*.5)+.5)*bayWidth,out=front-side*.24,tall=2.42,base=hall?.36:.30;
+   const oldLOD=lod;lod=true;
+   for(const k of [-1,1])block(d+z+k*1.02,out,base,.20,tall+.12,.11,frame,frame);
+   block(d+z,out,base+tall,.24,.16,2.15,frame,frame);
+   for(const k of [-1,1])block(d+z+k*.04,out,base,.10,tall,.055,frame,frame);
+   for(const k of [-1,1])block(d+z+k*.15,front-side*.36,base+.72,.05,.78,.045,0xc9c2ae,0x9c9686);
+   block(d+z,front-side*.62,base-.17,.78,.10,2.3,0x8f897c,0x6c675e);
+   lod=oldLOD;
   }
   // A continuous fascia faces the pavement, with one readable name per lot.
   function fascia(z,offset,y,half,height){
