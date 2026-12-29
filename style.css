@@ -500,3 +500,10 @@ html,body,#app,#race,#race *{-webkit-touch-callout:none;-webkit-user-drag:none}
 #rimBooth .paintFoot button{border-radius:8px;padding:10px 13px;background:#18253a;color:#fff;font-weight:800;box-shadow:inset 0 0 0 1px #ffffff42;cursor:pointer}
 #rimBooth .paintFoot button:last-child{background:#ffda37;color:#11182a;box-shadow:none}
 #rimBooth .paintFoot button:focus-visible,#rimChoices button:focus-visible{outline:2px solid white;outline-offset:3px}
+
+/* Keep the gear badge, three reserved speed digits and unit on a single stable row. */
+#km{display:grid;grid-template-columns:max-content max-content max-content;justify-content:end;align-items:end;column-gap:clamp(3px,.44vw,8px);white-space:nowrap}
+#km #speed{display:block;inline-size:3ch;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#km #gear{margin:0 0 .13em;align-self:end}
+#km #unit{margin:0 0 .10em;align-self:end;white-space:nowrap}
+@media(orientation:portrait){#km{justify-content:center}}
