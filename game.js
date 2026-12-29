@@ -8,6 +8,7 @@ const icons={
  full:'<path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/>',
  cup:'<path d="M6 3h12v6a6 6 0 0 1-12 0zM6 5H2q0 7 5.5 7M18 5h4q0 7-5.5 7M12 15v4m-5 2h10m-8 0 1-2h4l1 2"/>',
  option:'<path d="M10 2h4l.7 2.6L17 6l2.6-.7 2 3.5-1.9 1.9v2.6l1.9 1.9-2 3.5L17 18l-2.3 1.4L14 22h-4l-.7-2.6L7 18l-2.6.7-2-3.5 1.9-1.9v-2.6L2.4 8.8l2-3.5L7 6l2.3-1.4z"/><circle cx="12" cy="12" r="3.3"/>',
+ recover:'<path d="M3 12a9 9 0 1 1 3 6.8M3 12V5m0 7h7"/><path d="M10 9h6m-6 4h6"/>',
  camera:'<path d="M3 6h4l2-3h6l2 3h4v14H3z"/><circle cx="12" cy="13" r="4"/>',
  pause:'<path d="M6 4h4v16H6zm8 0h4v16h-4z" fill="currentColor" stroke="none"/>',
  close:'<path d="m5 5 14 14M5 19 19 5"/>',
@@ -20,7 +21,7 @@ const icons={
  left:'<path d="M18 4 8 12l10 8" stroke-width="3.4"/>',right:'<path d="m6 4 10 8-10 8" stroke-width="3.4"/>'
 };
 function svg(key){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">'+icons[key]+'</svg>'}
-for(let [id,n] of Object.entries({trophy:'cup',settings:'option',full:'full',music:'sound',deckicon:'car',flag:'flag',change:'edit',camera:'camera',pause:'pause',boostIcon:'nitro'}))$(id).innerHTML=svg(n);
+for(let [id,n] of Object.entries({trophy:'cup',settings:'option',full:'full',music:'sound',deckicon:'car',flag:'flag',change:'edit',camera:'camera',recover:'recover',pause:'pause',boostIcon:'nitro'}))$(id).innerHTML=svg(n);
 const saveKey='tianshi.v1',backupKey='tianshi.v1.backup',saveFileLimit=64*1024;
 const saveDefaults=()=>({car:0,track:0,level:1,mode:0,camera:0,sound:true,quality:1,bests:{},total:0,wins:0,crowns:0,jumps:0,top:0,savedCup:null,help:false,auto:true,touchMode:1,rigidTest:true,rayTrace:false});
 // Portable saves use the game's original JSON shape. Only these fields cross
@@ -681,10 +682,10 @@ $('trophy').onclick=()=>showRecords();
 
 function controls(){
  if(!sim.online)sim.manual=!pref.auto;
- $('race').classList.toggle('manual',sim.manual);
+ $('race').classList.toggle('manual',sim.manual);$('recover').hidden=!sim.rigid?.requestRecovery;
  $('race').classList.toggle('cruise',sim.mode===3);applyTouchMode();
  bindings.KeyW=bindings.ArrowUp=sim.manual?'throttle':'nitro';
- $('keyTips').innerHTML='<kbd>A</kbd><kbd>D</kbd> 轉向 '+(sim.manual?'<kbd>W</kbd> 油門 ':'')+'<kbd>S</kbd> 煞車 <kbd>空白鍵</kbd> 甩尾 <kbd>Shift</kbd> 氮氣 <kbd>C</kbd> 鏡頭'+(sim.rigid?' <kbd>R</kbd> 倒車':'')
+ $('keyTips').innerHTML='<kbd>A</kbd><kbd>D</kbd> 轉向 '+(sim.manual?'<kbd>W</kbd> 油門 ':'')+'<kbd>S</kbd> 煞車 <kbd>空白鍵</kbd> 甩尾 <kbd>Shift</kbd> 氮氣 <kbd>C</kbd> 鏡頭'+(sim.rigid?' <kbd>R</kbd> 倒車 <kbd>T</kbd> 重置':'')
 }
 let rigidLoading=null;
 function loadRigidRuntime(){
@@ -742,6 +743,8 @@ function resume(){if(!sim||sim.over)return;closePanel();clearKeys();state='racin
 $('pause').onclick=paused;
 function changeCamera(){pref.camera=1-pref.camera;persist();toast(pref.camera?'廣角視角':'追車視角')}
 $('camera').onclick=changeCamera;
+function requestRecovery(){if(state!=='racing'||!sim?.rigid?.requestRecovery||sim.count>0)return;clearKeys();sim.rigid.requestRecovery();}
+$('recover').onclick=requestRecovery;
 function endRace(s){
  state='finish';radio.dim();soundFrame();clearKeys();
  let mine=s.me;
@@ -914,7 +917,7 @@ for(const zone of document.querySelectorAll('[data-touch-action]')){
 // gesture on the touch regions (real buttons keep click/accessibility behavior).
 const raceTouch=$('race');
 for(const event of ['touchstart','touchmove','touchend','gesturestart','gesturechange','gestureend']){
- raceTouch.addEventListener(event,e=>{if(state==='racing'&&!e.target.closest('#pause,#camera')&&e.cancelable)e.preventDefault()},{capture:true,passive:false})
+ raceTouch.addEventListener(event,e=>{if(state==='racing'&&!e.target.closest('#pause,#camera,#recover')&&e.cancelable)e.preventDefault()},{capture:true,passive:false})
 }
 raceTouch.addEventListener('contextmenu',e=>e.preventDefault(),{capture:true});
 raceTouch.addEventListener('dblclick',e=>e.preventDefault(),{capture:true});
@@ -970,7 +973,8 @@ addEventListener('keydown',e=>{
   if(k==='Enter'&&!e.repeat&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();begin()}
  }else if(state==='racing'){
   if(bindings[k]){e.preventDefault();if(!e.repeat)hold(k,bindings[k])}
-  if(k==='KeyC'&&!e.repeat)changeCamera()
+  if(k==='KeyC'&&!e.repeat)changeCamera();
+  if(k==='KeyT'&&!e.repeat){e.preventDefault();requestRecovery()}
  }
 });
 addEventListener('keyup',e=>{if(bindings[e.code])hold(e.code,null)});
@@ -1008,6 +1012,7 @@ function loop(now){
   while(elapsed>=1/120&&!sim.over){step(sim,inputs,1/120,sfx);elapsed-=1/120}
   if(!gridMovie.covering()){adaptive(dt);viewRace(sim,dt)}
   }
+  if(sim.recoveryNotice){toast(sim.recoveryNotice);sim.recoveryNotice=null;clearKeys()}
   drawStats(now);hud(sim);soundFrame();
   if(sim.over&&!sim.online)endRace(sim)
  }

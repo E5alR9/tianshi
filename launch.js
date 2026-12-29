@@ -2,9 +2,25 @@
 const introFilm=(()=>{
  const find=id=>document.getElementById(id),film=find('film'),video=find('opening'),enter=find('enter'),app=find('app'),progress=find('lengthBar'),tip=find('loadTip');
  const mute=find('filmMute'),src='vanta-r9-av.mp4?v=ac6e388b5ce05d52';
+ // Match the game effects' .26 master gain. The source film peaks near 0 dBFS.
+ const level=.26,ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ let filmCtx,filmGain,filmSource;
  let boot,loaded=false,active=false,skip=false,returning=false,seq=0;
+ function levelAudio(off){
+  // Safari on iOS can ignore HTMLMediaElement.volume; use a reusable media
+  // gain on a trusted input. Other browsers need no extra audio context.
+  if(ios&&!off&&!filmSource)try{
+   filmCtx??=new(window.AudioContext||window.webkitAudioContext)();
+   const gain=filmCtx.createGain();gain.gain.value=0;gain.connect(filmCtx.destination);
+   filmSource=filmCtx.createMediaElementSource(video);filmSource.connect(gain);filmGain=gain
+  }catch{}
+  if(filmGain){
+   video.volume=1;filmGain.gain.value=off?0:level;
+   if(!off)filmCtx.resume().catch(()=>{})
+  }else video.volume=level
+ }
  function sound(off){
-  video.muted=off;
+  levelAudio(off);video.muted=off;
   mute.setAttribute('aria-pressed',String(off));
   mute.setAttribute('aria-label',off?'開啟片頭原聲':'片頭靜音')
  }
@@ -13,7 +29,7 @@ const introFilm=(()=>{
   skip=true;
   if(!loaded){tip.textContent='正在載入車庫';return}
   active=false;returning=false;seq++;film.hidden=true;app.inert=false;
-  video.pause();video.removeAttribute('src');video.load();
+  video.pause();video.removeAttribute('src');video.load();filmCtx?.suspend().catch(()=>{});
   document.dispatchEvent(new Event('intro-end'))
  }
  function advance(frac){
@@ -26,6 +42,7 @@ const introFilm=(()=>{
  }
  function play(){
   const id=++seq;
+  if(!video.muted&&filmCtx)filmCtx.resume().catch(()=>{});
   video.play().catch(()=>{
    if(id!==seq||!active)return;
    if(document.hidden)returning=true;
@@ -38,8 +55,9 @@ const introFilm=(()=>{
   enter.hidden=true;tip.hidden=false;mute.hidden=false;film.classList.add('running');
   document.dispatchEvent(new Event('intro-start'));
   if(!video.getAttribute('src'))video.src=src;
-  video.playsInline=true;video.defaultMuted=false;sound(false);
-  // Start with sound in the same trusted click that enters the game.
+  video.playsInline=true;video.defaultMuted=!pref.sound;sound(!pref.sound);
+  // Respect game sound preference on entry/replay; the film's mute button
+  // overrides only this playback, not the saved game preference.
   video.currentTime=0;play();
   if(replay||loaded)done();
   else{advance(.01);boot(advance).finally(done)}

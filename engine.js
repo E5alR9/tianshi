@@ -996,9 +996,20 @@ function chaseCamera(s,film=false,width=W,height=H){
   const stamp=s.elapsed||0,prev=s.rigidChase;
   const h=prev&&stamp>=prev.time?prev.heading+ang(actual-prev.heading)*(1-exp(-min(.15,stamp-prev.time)*11)):actual;
   s.rigidChase={heading:h,time:stamp};
-  const p={x:a.x-sin(h)*far,y:max(a.y+alt,t.view(m.d,m.x).y+1.65),z:a.z-cos(h)*far};
-  const focus=narrow?min(W*1.08,H*.82):min(W*.86,H*.99);
-  return {p,y:h,pitch:atan2(a.y+.55-p.y,far+8),focus,origin:W*.5,horiz:H*(narrow?.52:.50)}
+  let p={x:a.x-sin(h)*far,y:max(a.y+alt,t.view(m.d,m.x).y+1.65),z:a.z-cos(h)*far};
+  const target={x:a.x,y:max(a.y+.86,t.view(m.d,m.x).y+rampContact(t,m.d,m.x).height+1.08),z:a.z};
+  if(s.rigid.cameraClearance){
+   // Prefer lifting behind the car over shortening the boom into its body.
+   // A swept sphere includes the camera near plane; no car or simulation moves.
+   let desired=p,ratio=s.rigid.cameraClearance(target,desired);
+   if(ratio<.999){
+    for(let lift=.8;lift<=3.21;lift+=.8){const candidate={...p,y:p.y+lift},r=s.rigid.cameraClearance(target,candidate);if(r>ratio){desired=candidate;ratio=r}if(r>.999)break}
+    if(ratio<.999){const k=max(.06,ratio);desired={x:mix(target.x,desired.x,k),y:mix(target.y,desired.y,k),z:mix(target.z,desired.z,k)}}
+   }
+   p=desired;
+  }
+  const actualFar=hypot(a.x-p.x,a.z-p.z),focus=narrow?min(W*1.08,H*.82):min(W*.86,H*.99);
+  return {p,y:h,pitch:atan2(a.y+.55-p.y,actualFar+8),focus,origin:W*.5,horiz:H*(narrow?.52:.50)}
  }
  const pull=limit(s.elapsed/.86,0,1),shift=pull*pull*(3-2*pull);
  let far=(narrow?6.98-.53*shift:7.75-1.01*shift)*factor,up=(narrow?3.02-.64*shift:2.38-.49*shift)*factor;
