@@ -937,7 +937,7 @@ function touchInputs(base){
   return {...base,axis:tiltAxis}
  }
  if(base.left||base.right)return {...base,throttle:true};
- if(sim.rigid)return {...base,axis:sim.rigid.assist(touchLane),throttle:true};
+ if(sim.rigid)return {...base,axis:sim.rigid.assist(touchLane),throttle:true,assisted:true};
  const c=sim.me,t=sim.track,target=touchLane*min(4.5,t.width*.45);
  let axis=limit((target-c.x)*.29-c.lateral*.055,-1,1);
  if(base.drift&&abs(axis)<.17){const bend=t.view(c.d+26).k;if(abs(bend)>.00035)axis=.18*Math.sign(bend)}
