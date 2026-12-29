@@ -583,7 +583,9 @@ function resize(){
  dirty=true
 }
 function program(v,f){
- const p=gl.createProgram(),att={},un={};
+ const p=gl.createProgram(),att={},un=Object.create(null);
+ // A linked program never changes locations. Cache inactive (null) uniforms too.
+ const loc=name=>name in un?un[name]:(un[name]=gl.getUniformLocation(p,name));
  for(let s=0;s<2;s++){
   const a=gl.createShader(s?gl.FRAGMENT_SHADER:gl.VERTEX_SHADER);
   gl.shaderSource(a,s?f:v);gl.compileShader(a);
@@ -591,7 +593,7 @@ function program(v,f){
   gl.attachShader(p,a)
  }
  gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
- return {use(){gl.useProgram(p)},unit(name,n){gl.uniform1i(gl.getUniformLocation(p,name),n)},off(name){let i=att[name]??(att[name]=gl.getAttribLocation(p,name));if(i>=0){gl.disableVertexAttribArray(i);gl.vertexAttrib2f(i,0,0)}},a(name,count,t,n,stride,offset){let i=att[name]??(att[name]=gl.getAttribLocation(p,name));if(i>=0){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,count,t,n,stride,offset)}},u(name,...val){let l=un[name]??(un[name]=gl.getUniformLocation(p,name));gl['uniform'+val.length+'f'](l,...val)},v4(name,val){let l=un[name]??(un[name]=gl.getUniformLocation(p,name));gl.uniform4fv(l,val)}}
+ return {use(){gl.useProgram(p)},unit(name,n){const l=loc(name);if(l!==null)gl.uniform1i(l,n)},off(name){let i=att[name]??(att[name]=gl.getAttribLocation(p,name));if(i>=0){gl.disableVertexAttribArray(i);gl.vertexAttrib2f(i,0,0)}},a(name,count,t,n,stride,offset){let i=att[name]??(att[name]=gl.getAttribLocation(p,name));if(i>=0){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,count,t,n,stride,offset)}},u(name,...val){const l=loc(name);if(l!==null)gl['uniform'+val.length+'f'](l,...val)},v4(name,val){const l=loc(name);if(l!==null)gl.uniform4fv(l,val)}}
 }
 /* Opt-in hybrid rays: actual existing far-LOD triangle BVH, bounded stackless
  traversal on WebGL float textures. No extra CPU or GPU work while disabled. */

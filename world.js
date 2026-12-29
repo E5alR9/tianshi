@@ -941,21 +941,26 @@ function sceneChunks(data,rows,n){
 }
 // Conservative padded frustum against actual AABBs. No distance along the
 // spline, so folded roads and reverse-looking broadcast cameras stay present.
-function sceneChunkVisible(b,cam,far,pad){
+function sceneCullPlanes(cam,pad){
+ const [sx,sy,ox,oy]=cam.lens,planes=[];
+ for(const [axis,scale,offset] of [[cam.r,sx,ox],[cam.u,sy,oy]])for(const sign of [-1,1]){
+  const k=1.16-sign*offset;
+  const plane=[sign*scale*axis[0]-k*cam.f[0],sign*scale*axis[1]-k*cam.f[1],sign*scale*axis[2]-k*cam.f[2]];
+  planes.push([plane,pad*hypot(...plane)])
+ }
+ return planes
+}
+function sceneChunkVisible(b,cam,far,pad,planes=null){
  const x=b.x-cam.p.x,y=b.y-cam.p.y,z=b.z-cam.p.z;
  const dx=max(0,abs(x)-b.ex),dy=max(0,abs(y)-b.ey),dz=max(0,abs(z)-b.ez);
  if(dx*dx+dy*dy+dz*dz>far*far)return false;
- const extent=v=>abs(v[0])*b.ex+abs(v[1])*b.ey+abs(v[2])*b.ez;
- const proj=v=>v[0]*x+v[1]*y+v[2]*z;
- const depth=proj(cam.f);
- if(depth+extent(cam.f)<-pad)return false;
- const [sx,sy,ox,oy]=cam.lens;
- for(const [axis,scale,offset] of [[cam.r,sx,ox],[cam.u,sy,oy]]){
-  for(const sign of [-1,1]){
-   const k=1.16-sign*offset;
-   const plane=[sign*scale*axis[0]-k*cam.f[0],sign*scale*axis[1]-k*cam.f[1],sign*scale*axis[2]-k*cam.f[2]];
-   if(proj(plane)-extent(plane)>pad*hypot(...plane))return false
-  }
+ const depth=cam.f[0]*x+cam.f[1]*y+cam.f[2]*z;
+ const forwardExtent=abs(cam.f[0])*b.ex+abs(cam.f[1])*b.ey+abs(cam.f[2])*b.ez;
+ if(depth+forwardExtent<-pad)return false;
+ for(const [plane,threshold] of planes||sceneCullPlanes(cam,pad)){
+  const proj=plane[0]*x+plane[1]*y+plane[2]*z;
+  const extent=abs(plane[0])*b.ex+abs(plane[1])*b.ey+abs(plane[2])*b.ez;
+  if(proj-extent>threshold)return false;
  }
  return true
 }
@@ -2114,13 +2119,14 @@ function drawWorld(s,cam,drivers=s.cars){
  const q=pref.quality,far=[365,500,675,860,1080][q]||500;
  const detailFar=[0,100,145,188,230][q]||0;
  const speed=max(0,s.me.v||0),pad=18+min(30,speed*.30);
+ const cullPlanes=sceneCullPlanes(cam,pad);
  const bind=buffer=>{gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
   for(let i=0;i<3;i++)w.a(['pos','shade','uv'][i],3,gl.FLOAT,false,36,12*i)};
  const drawChunks=(chunks,distance)=>{
   let start=-1,end=0;
   const flush=()=>{if(start>=0){gl.drawArrays(gl.TRIANGLES,start,end-start);start=-1}};
   for(const chunk of chunks){
-   if(!sceneChunkVisible(chunk,cam,distance,pad)){flush();continue}
+   if(!sceneChunkVisible(chunk,cam,distance,pad,cullPlanes)){flush();continue}
    if(start<0)start=chunk.start;
    else if(chunk.start!==end){flush();start=chunk.start}
    end=chunk.start+chunk.count
