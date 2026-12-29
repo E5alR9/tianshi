@@ -6,6 +6,30 @@ const introFilm=(()=>{
  const level=.26,ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  let filmCtx,filmGain,filmSource;
  let boot,loaded=false,active=false,skip=false,returning=false,seq=0;
+ // Wide live backdrop uses the already-decoded video, not a second player.
+ // Its small canvas only refreshes at 12fps while a visible landscape intro runs.
+ let backdrop,backdropContext,backdropFrame=0,backdropStamp=-Infinity;
+ function paintBackdrop(t){
+  backdropFrame=0;
+  if(!active||document.hidden)return;
+  if(matchMedia('(orientation:landscape)').matches&&video.readyState>=2&&t-backdropStamp>=83){
+   if(!backdrop){
+    backdrop=document.createElement('canvas');backdrop.className='filmBackdrop';backdrop.width=480;backdrop.height=270;
+    backdrop.setAttribute('aria-hidden','true');backdrop.hidden=true;
+    video.parentElement.insertBefore(backdrop,video);backdropContext=backdrop.getContext('2d',{alpha:false})
+   }
+   if(backdropContext)try{
+    // Crop only the secondary backdrop. The original video remains complete.
+    const w=video.videoWidth,h=video.videoHeight,cw=backdrop.width,ch=backdrop.height;
+    if(w&&h){const scale=Math.max(cw/w,ch/h),sw=cw/scale,sh=ch/scale;
+     backdropContext.drawImage(video,(w-sw)/2,(h-sh)*.55,sw,sh,0,0,cw,ch);backdrop.hidden=false}
+   }catch{backdrop.hidden=true}
+   backdropStamp=t
+  }
+  backdropFrame=requestAnimationFrame(paintBackdrop)
+ }
+ function startBackdrop(){if(!backdropFrame&&!document.hidden)backdropFrame=requestAnimationFrame(paintBackdrop)}
+ function stopBackdrop(){cancelAnimationFrame(backdropFrame);backdropFrame=0;if(backdrop)backdrop.hidden=true}
  function levelAudio(off){
   // Safari on iOS can ignore HTMLMediaElement.volume; use a reusable media
   // gain on a trusted input. Other browsers need no extra audio context.
@@ -28,7 +52,7 @@ const introFilm=(()=>{
   if(!active)return;
   skip=true;
   if(!loaded){tip.textContent='正在載入車庫';return}
-  active=false;returning=false;seq++;film.hidden=true;app.inert=false;
+  active=false;returning=false;seq++;stopBackdrop();film.hidden=true;app.inert=false;
   video.pause();video.removeAttribute('src');video.load();filmCtx?.suspend().catch(()=>{});
   document.dispatchEvent(new Event('intro-end'))
  }
@@ -58,7 +82,7 @@ const introFilm=(()=>{
   video.playsInline=true;video.defaultMuted=!pref.sound;sound(!pref.sound);
   // Respect game sound preference on entry/replay; the film's mute button
   // overrides only this playback, not the saved game preference.
-  video.currentTime=0;play();
+  video.currentTime=0;play();startBackdrop();
   if(replay||loaded)done();
   else{advance(.01);boot(advance).finally(done)}
  }
@@ -72,9 +96,9 @@ const introFilm=(()=>{
  document.addEventListener('visibilitychange',()=>{
   if(!active)return;
   if(document.hidden){
-   returning=!video.paused;
+   stopBackdrop();returning=!video.paused;
    if(returning){seq++;video.pause()}
-  }else if(returning){returning=false;play()}
+  }else{startBackdrop();if(returning){returning=false;play()}}
  });
  window.addEventListener('keydown',e=>{
   if(film.hidden||!['Enter','Space','Escape'].includes(e.code))return;

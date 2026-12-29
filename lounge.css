@@ -466,3 +466,93 @@
   #customizeCarPage .customizeExit{min-height:36px}
   .paintHead .customizeBackToHub{min-height:24px;padding:3px 5px}
 }
+
+/* Active multiplayer menu/room only; leave in-race results and wait dialogs alone. */
+#panel[data-dialog-layout="net-menu"],#panel[data-dialog-layout="net-room"]{
+ width:min(1160px,calc(100vw - 48px));height:min(92dvh,600px);max-height:calc(100dvh - 18px);
+ display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden;padding:clamp(15px,2vw,26px);
+}
+#panel[data-dialog-layout="net-room"]{height:min(92dvh,700px)}
+#panel[data-dialog-layout^="net-"] .netBody{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;min-width:0;gap:8px}
+#panel[data-dialog-layout^="net-"] .netScrollBody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,2vw,28px);align-items:start;overflow:auto;min-height:0;padding:0 6px 12px 0;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#7890aa80 #111a2a}
+#panel[data-dialog-layout^="net-"] .netDialogLeft,#panel[data-dialog-layout^="net-"] .netDialogRight{min-width:0;min-height:0}
+#panel[data-dialog-layout^="net-"] .netDialogRight{border-left:1px solid #ffffff24;padding-left:clamp(14px,1.7vw,24px)}
+#panel[data-dialog-layout^="net-"] .netDialogRight .netList{margin:0;min-height:0;max-height:none;display:grid;grid-template-columns:1fr;overflow:visible}
+#panel[data-dialog-layout^="net-"] .netDialogFooter{border-top:1px solid #ffffff26;padding-top:8px;min-width:0}
+#panel[data-dialog-layout^="net-"] .netDialogFooter .actions{margin:0;gap:9px}
+#panel[data-dialog-layout^="net-"] .netDialogFooter button{min-height:44px;height:auto;padding:8px 12px;white-space:normal;line-height:1.2;font-weight:800}
+#panel[data-dialog-layout^="net-"] .netDialogFooter .netAlternate{margin:3px auto 0;min-height:27px;padding:3px 10px;font-size:12px}
+#panel[data-dialog-layout^="net-"] .netEnvironment{gap:12px;padding:6px 0}
+#panel[data-dialog-layout^="net-"] .netEnvRow{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;gap:5px}
+#panel[data-dialog-layout^="net-"] .netEnvRow>span{min-width:0;font-size:15px;font-weight:800;color:#e6edf7}
+#panel[data-dialog-layout^="net-"] .netEnvRow>div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+#panel[data-dialog-layout^="net-"] .netEnvRow button{position:relative;min-width:0;white-space:normal;overflow-wrap:anywhere;font-size:14px;min-height:37px;padding:6px 4px;border:1px solid #b7cce43d;background:#142030;color:#dce6f3;line-height:1.22;font-weight:650}
+#panel[data-dialog-layout^="net-"] .netEnvRow button[aria-pressed=true]{background:#ffda39;color:#111b27;border:2px solid #fff0a2;box-shadow:0 0 0 1px #ffda39,inset 0 1px 0 #fff9;font-weight:900;padding:5px 3px}
+#panel[data-dialog-layout^="net-"] .netEnvRow button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#panel[data-dialog-layout^="net-"] .netEnvironment>small{font-size:13px;line-height:1.55;opacity:1;color:#c1cfdf}
+#panel[data-dialog-layout^="net-"] .netEnvironment #netEnvApply{min-height:40px;font-size:14px;font-weight:800}
+@media(orientation:landscape) and (max-height:585px){
+ #panel[data-dialog-layout="net-menu"],#panel[data-dialog-layout="net-room"]{width:calc(100vw - 24px);height:calc(100dvh - 16px);padding:10px 16px}
+ #panel[data-dialog-layout^="net-"] .netBody{gap:4px}
+ #panel[data-dialog-layout^="net-"] .netEnvironment{gap:7px;padding:3px 0}
+ #panel[data-dialog-layout^="net-"] .netEnvRow>span{font-size:14px}
+ #panel[data-dialog-layout^="net-"] .netEnvRow button{font-size:13px;min-height:34px;padding:4px 2px}
+ #panel[data-dialog-layout^="net-"] .netEnvRow button[aria-pressed=true]{padding:3px 1px}
+ #panel[data-dialog-layout^="net-"] .netDialogFooter{padding-top:5px}
+ #panel[data-dialog-layout^="net-"] .netDialogFooter button{min-height:40px;padding:5px 8px;font-size:14px}
+ #panel[data-dialog-layout^="net-"] .netDialogFooter .netAlternate{min-height:24px;margin-top:2px;padding:2px 5px;font-size:12px}
+ #panel[data-dialog-layout^="net-"] .netDialogLeft>.netDriver{min-height:34px;padding:2px 8px}
+ #panel[data-dialog-layout^="net-"] .netDialogLeft>.netDriver img{height:31px}
+ #panel[data-dialog-layout^="net-"] #netCourses button{min-width:0;white-space:normal;font-size:13px}
+}
+@media(orientation:portrait),(max-width:699px){
+ #panel[data-dialog-layout="net-menu"],#panel[data-dialog-layout="net-room"]{width:calc(100vw - 22px);height:min(92dvh,780px);padding:13px 15px}
+ #panel[data-dialog-layout^="net-"] .netScrollBody{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+ #panel[data-dialog-layout^="net-"] .netDialogRight{border-left:0;border-top:1px solid #ffffff24;padding:10px 0 0}
+ #panel[data-dialog-layout^="net-"] .netEnvRow button{font-size:13px;padding:5px 2px;min-height:36px}
+ #panel[data-dialog-layout^="net-"] .netEnvRow button[aria-pressed=true]{padding:4px 1px}
+ #panel[data-dialog-layout^="net-"] .netEnvironment{gap:9px}
+ #panel[data-dialog-layout^="net-"] .netDialogFooter button{min-height:44px;padding:6px 8px;font-size:14px}
+}
+
+/* Dedicated, labelled career entrance beside the current-event card. */
+#eventGroup{display:flex;align-items:stretch;gap:clamp(5px,.55vw,11px);width:100%;min-width:0}
+#entry #eventGroup #event{width:auto;flex:1;min-width:0;gap:4%;overflow:hidden}
+#eventGroup #event .detail{min-width:0;flex:1;overflow:hidden}
+#eventGroup #event .detail>small,#eventGroup #event .detail>strong{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#eventGroup #change,#eventGroup #plan{flex-shrink:0}
+#careerOpen{flex:0 0 clamp(58px,7vw,114px);min-width:0;display:flex;align-items:center;justify-content:center;gap:.35em;border-radius:9px;color:#ffe292;background:linear-gradient(145deg,#312d238f,#152333eb);border:1px solid #d6ae5866;box-shadow:inset 0 0 0 1px #e5bb4324;font-weight:800;letter-spacing:.04em;font-size:clamp(13px,1.15vw,21px);white-space:nowrap}
+#careerOpen svg{flex:0 0 auto;width:1.12em;height:1.12em}
+#careerOpen:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.careerPanel{min-width:0}
+.careerHero{display:flex;justify-content:space-between;align-items:stretch;gap:12px;padding:clamp(10px,2vw,20px);background:linear-gradient(125deg,#35445bce,#121e30c9 70%);border:1px solid #e0b96050;border-radius:10px}
+.careerHero>div{display:flex;flex-direction:column;min-width:0;justify-content:center;gap:4px}
+.careerHero>div:first-child{flex:1}
+.careerHero small,.careerHero span{font-size:clamp(11px,1vw,15px);color:#cbd7e9;letter-spacing:.03em}
+.careerHero strong{font-size:clamp(17px,2.2vw,30px);line-height:1.2;overflow-wrap:anywhere;color:#fff}
+.careerPoints{align-items:flex-end;text-align:right;flex-shrink:0;white-space:nowrap}
+.careerPoints b{font:italic 700 clamp(28px,4vw,46px) Dash;color:var(--accent);line-height:1}
+.careerStages{display:grid;gap:7px}
+.careerStage{display:flex;align-items:center;gap:12px;padding:10px 12px;background:#0b1626a6;border:1px solid #9eb7d329;border-radius:8px;min-width:0}
+.careerStage.current{border-color:#ffd5479c;box-shadow:inset 3px 0 var(--accent)}
+.careerStage.complete{border-color:#7bd6aa66}
+.careerStageNum{font:italic 700 clamp(22px,3vw,34px) Dash;color:#a9bad2}
+.careerStage.current .careerStageNum,.careerStage.current>b{color:var(--accent)}
+.careerStage.complete>b{color:#9ae7bf}
+.careerStage .detail{flex:1;min-width:0;white-space:normal}
+.careerStage .detail strong{font-size:clamp(13px,1.4vw,20px);overflow-wrap:anywhere}
+.careerStage .detail small{font-size:11px}
+.careerStage>b{flex-shrink:0;color:#bbcce1;font-size:clamp(11px,1vw,14px)}
+.careerActions{position:sticky;bottom:0;padding-top:8px;padding-bottom:3px;background:linear-gradient(transparent,#101a29 25%)}
+@media(orientation:portrait) and (min-aspect-ratio:3/5){#entry #eventGroup{width:37%;flex:0 0 37%}#entry #eventGroup #event{width:auto;padding:0 5px}#careerOpen{flex-basis:clamp(42px,9vw,65px);font-size:12px}#careerOpen svg{display:none}}
+@media(max-width:360px) and (orientation:portrait){#eventGroup #plan{display:none}#careerOpen{flex-basis:56px;font-size:13px}#careerOpen svg{width:1em}}
+@media(max-height:585px) and (orientation:landscape){#careerOpen{border-radius:6px;flex-basis:clamp(44px,6.7vw,70px);font-size:12px}#careerOpen svg{display:none}.careerHero{padding:9px}.careerStage{padding:7px 10px}}
+@media (orientation:landscape) and (min-width:740px){
+ #modal #panel:has(.careerPanel){width:min(90vw,910px);padding:clamp(16px,2vw,28px)}
+ .careerPanel{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(10px,1.3vw,18px)}
+ .careerPanel>.careerHero{grid-column:1;grid-row:1;align-self:start}
+ .careerPanel>p{grid-column:1;grid-row:2;margin:0;align-self:start}
+ .careerPanel>.careerStages{grid-column:2;grid-row:1/3}
+ .careerPanel>.careerActions{grid-column:1/-1;grid-row:3;position:static;margin-top:0;padding:0;background:none}
+ .careerPanel>.careerActions>.primary{flex:1}
+}

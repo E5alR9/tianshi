@@ -524,3 +524,123 @@ html,body,#app,#race,#race *{-webkit-touch-callout:none;-webkit-user-drag:none}
 #raceLoading[hidden]{display:none!important}#raceLoading .loadTitle,#raceLoading .loadFooter{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0;font-size:clamp(12px,2.8vmin,20px)}
 #raceLoading .loadRail{height:7px;background:#ffffff30;border-radius:4px;overflow:hidden}#raceLoading .loadRail i{display:block;height:100%;width:0;background:linear-gradient(90deg,#00c6ff,#b5f4ff);transition:width .15s linear}
 #raceLoadCancel{padding:6px 16px;border:1px solid #ffffff66;border-radius:4px;background:#141d30;color:white;cursor:pointer}
+
+/* Scoped menu layout: keep the action row available regardless of content length. */
+#panel[data-dialog-layout="settings"],#panel[data-dialog-layout="routes"]{
+ width:min(1260px,calc(100vw - 48px));height:min(92dvh,720px);max-height:calc(100dvh - 18px);
+ display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;padding:clamp(15px,2vw,28px);min-height:0;
+}
+#panel[data-dialog-layout="routes"]{height:min(92dvh,620px)}
+#panel[data-dialog-layout] .head{min-width:0;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid #ffffff26}
+#panel[data-dialog-layout] .head h2{flex:1;min-width:0;overflow-wrap:anywhere}
+#panel[data-dialog-layout] .head .close{flex:none}
+#panel[data-dialog-layout] .dialogBody{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#7890aa80 #111a2a;padding:0 6px 12px 0;touch-action:pan-y}
+#panel[data-dialog-layout] .dialogFooter{display:flex;align-items:stretch;gap:10px;margin:8px 0 0;padding-top:10px;border-top:1px solid #ffffff26;min-width:0;background:none}
+#panel[data-dialog-layout] .dialogFooter button{min-width:0;min-height:44px;height:auto;padding:8px 12px;font-size:clamp(13px,1.15vw,17px);white-space:normal;line-height:1.2}
+#panel[data-dialog-layout] .dialogFooter .primary{color:#172132;font-weight:900}
+#panel[data-dialog-layout="settings"] .dialogBody{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,.87fr);gap:clamp(16px,2vw,28px);align-items:start}
+#panel[data-dialog-layout="settings"] .settingsOptions,#panel[data-dialog-layout="settings"] .settingsHelp{min-width:0}
+#panel[data-dialog-layout="settings"] .settingsHelp{border-left:1px solid #ffffff20;padding-left:clamp(14px,1.6vw,22px)}
+#panel[data-dialog-layout="settings"] .row{display:grid;grid-template-columns:minmax(100px,.79fr) minmax(0,1.35fr);min-height:46px;gap:8px;padding:8px 0;align-items:center}
+#panel[data-dialog-layout="settings"] .row>span:first-child{white-space:normal;overflow-wrap:anywhere;font-weight:700;line-height:1.35;font-size:14px}
+#panel[data-dialog-layout="settings"] .choices{display:flex;flex-wrap:wrap;min-width:0;gap:5px}
+#panel[data-dialog-layout="settings"] .choices button{min-height:32px;padding:6px 9px;max-width:100%;white-space:normal;line-height:1.15;font-size:13px;flex-shrink:0}
+#panel[data-dialog-layout="settings"] .choices .on{background:var(--accent);color:#161d2a;box-shadow:inset 0 0 0 1px #fff8;font-weight:750}
+#panel[data-dialog-layout="settings"] .settingsHelp p{font-size:14px;line-height:1.65;margin:0 0 12px;overflow-wrap:anywhere}
+#panel[data-dialog-layout="settings"] .settingsHelp p.device{padding:9px 12px;background:#111c2c;border:1px solid #ffffff21;border-radius:7px;color:#d5e7ff;line-height:1.4}
+#renderDebug[hidden]{display:none!important}
+#panel[data-dialog-layout="routes"] .dialogBody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px clamp(15px,2vw,28px);align-items:start}
+#panel[data-dialog-layout="routes"] .dialogBody>#typePick,#panel[data-dialog-layout="routes"] .dialogBody>p{grid-column:1/-1;margin:0 0 4px}
+#panel[data-dialog-layout="routes"] .dialogBody>#locations{grid-column:1;grid-row:3}
+#panel[data-dialog-layout="routes"] .dialogBody>.long-route-list:not(.sprint-route-list){grid-column:2;grid-row:3}
+#panel[data-dialog-layout="routes"] .dialogBody>.sprint-route-list{grid-column:1/-1;grid-row:4}
+#panel[data-dialog-layout="routes"] #locations:before{content:'經典賽道';display:block;color:#b2bfce;font-weight:800;font-size:13px;margin:9px 0}
+#panel[data-dialog-layout="routes"] .long-route-list h3{margin:9px 0;font-size:13px}
+#panel[data-dialog-layout="routes"] .item{min-width:0;min-height:58px;margin:5px 0;padding:9px 11px;gap:10px}
+#panel[data-dialog-layout="routes"] .item .detail{min-width:0;flex:1}
+#panel[data-dialog-layout="routes"] .item .detail strong{overflow-wrap:anywhere;line-height:1.25}
+#panel[data-dialog-layout="routes"] .item svg{width:52px;height:36px;flex-shrink:0}
+#panel[data-dialog-layout="routes"] .item .mono{flex:none;font-size:15px;margin:0}
+#panel[data-dialog-layout="routes"] #typePick button{white-space:normal;line-height:1.2;min-height:37px;font-size:14px}
+#panel[data-dialog-layout="routes"] .item.on{background:#ffda321b;border-color:var(--accent);box-shadow:inset 2px 0 0 var(--accent)}
+@media(orientation:landscape) and (max-height:585px){
+ #panel[data-dialog-layout="settings"],#panel[data-dialog-layout="routes"]{width:calc(100vw - 24px);height:calc(100dvh - 16px);padding:10px 16px}
+ #panel[data-dialog-layout] .head{margin-bottom:6px;padding-bottom:5px}
+ #panel[data-dialog-layout] .head h2{font-size:clamp(20px,5.4vh,27px)}
+ #panel[data-dialog-layout] .dialogFooter{margin-top:5px;padding-top:6px}
+ #panel[data-dialog-layout] .dialogFooter button{min-height:40px;padding:5px 9px;font-size:14px}
+ #panel[data-dialog-layout="settings"] .row{min-height:35px;padding:5px 0;gap:6px;grid-template-columns:minmax(94px,.78fr) minmax(0,1.38fr)}
+ #panel[data-dialog-layout="settings"] .row>span:first-child{font-size:12px}
+ #panel[data-dialog-layout="settings"] .choices button{min-height:28px;padding:5px 7px;font-size:12px;gap:4px}
+ #panel[data-dialog-layout="settings"] .settingsHelp p{font-size:13px;margin-bottom:9px;line-height:1.5}
+ #panel[data-dialog-layout="routes"] .item{min-height:46px;padding:6px 8px;gap:8px}
+ #panel[data-dialog-layout="routes"] .item svg{width:46px;height:32px}
+ #panel[data-dialog-layout="routes"] .item .detail strong{font-size:14px}
+ #panel[data-dialog-layout="routes"] #typePick button{font-size:13px;min-height:32px;padding:5px 8px}
+ #panel[data-dialog-layout="routes"] .dialogBody>p{font-size:13px;line-height:1.4}
+}
+@media(orientation:portrait),(max-width:699px){
+ #panel[data-dialog-layout="settings"],#panel[data-dialog-layout="routes"]{width:calc(100vw - 22px);height:min(92dvh,840px);padding:13px 15px}
+ #panel[data-dialog-layout="settings"] .dialogBody,#panel[data-dialog-layout="routes"] .dialogBody{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+ #panel[data-dialog-layout="settings"] .settingsHelp{border-left:0;border-top:1px solid #ffffff20;padding:12px 0 0}
+ #panel[data-dialog-layout="settings"] .row{grid-template-columns:minmax(100px,.77fr) minmax(0,1.3fr);gap:6px}
+ #panel[data-dialog-layout="settings"] .choices button{font-size:13px;padding:6px 8px}
+ #panel[data-dialog-layout="routes"] .item{min-height:52px}
+ #panel[data-dialog-layout="routes"] #typePick button{padding:7px 4px;font-size:13px}
+ #panel[data-dialog-layout] .dialogFooter{gap:6px}
+ #panel[data-dialog-layout] .dialogFooter button{min-height:44px;font-size:13px;padding:6px 7px}
+}
+
+/* Astra cinematic entry R1 — scoped to the intro; keep original video/audio and launch hooks. */
+#film{--intro-inset:max(5vw,24px,env(safe-area-inset-left));background:#060b14}
+#film:before{inset:0;opacity:1;z-index:1;pointer-events:none;background:linear-gradient(90deg,#030710ef 0%,#050c18ad 25%,#08132130 54%,transparent 79%),linear-gradient(0deg,#030710cb,transparent 27%,transparent 80%,#03071035)}
+#film .movieStage{left:0;right:0;top:0;bottom:0;width:100%;height:100%;transform:none;box-shadow:none;isolation:isolate;overflow:hidden}
+#film .movieStage:before{content:"";position:absolute;inset:-30px;z-index:-1;background:#061320 url(launch.webp?v=7eae9466f7359dd0) center 57%/cover no-repeat;filter:blur(24px) brightness(.55) saturate(1.12);transform:scale(1.035)}
+#film:not(.running) .movieStage{background:transparent}
+#film:not(.running) .movieStage:after{content:"";position:absolute;inset:0;background:url(launch.webp?v=7eae9466f7359dd0) right 55%/cover no-repeat;z-index:0;mask-image:linear-gradient(90deg,transparent 6%,#000 40%)}
+#film .openingTitle{left:var(--intro-inset);top:41%;transform:translateY(-50%);z-index:2}
+#film .filmMark{font-size:clamp(36px,7.8vw,110px);line-height:1.08;letter-spacing:.025em;white-space:nowrap;color:#fff}
+#film .filmMark img{width:.88em;margin-right:.18em}
+#film .cinematic.introSkydrive{margin:.65em 0 0}
+#film .cinematic.introSkydrive .introSkydriveCrop{width:clamp(150px,21vw,350px);aspect-ratio:3.3;background:none;border-radius:0;box-shadow:none;isolation:auto;mix-blend-mode:screen}
+#film .introSkydriveCrop img{width:108%;filter:invert(1) hue-rotate(180deg) contrast(1.12)}
+#film .filmActions{left:var(--intro-inset);bottom:max(8vh,20px,env(safe-area-inset-bottom));transform:none;z-index:3}
+#film #enter{justify-content:center;min-width:clamp(152px,16vw,270px);background:#ffd536;color:#10131a;box-shadow:0 9px 42px #041121a8;border:1px solid #ffe27b;letter-spacing:.1em}
+#film #loadTip{background:#080e19f2;border:1px solid #a8b8d578;border-radius:8px;color:#fff;box-shadow:0 4px 16px #0009;min-height:44px;display:flex;align-items:center;letter-spacing:.05em;font-size:clamp(14px,1.08vw,18px)}
+#film #filmMute{background:#080e19eb;border:1px solid #d3e0fc9e;color:#fff;top:max(3.5vh,12px,env(safe-area-inset-top));right:max(4vw,12px,env(safe-area-inset-right));z-index:4}
+#film .filmLine{z-index:4;height:3px}
+@media(orientation:landscape){
+ #film.running #opening{position:absolute;top:0;bottom:0;left:50%;width:min(62%,calc(100dvh * .5625));height:100%;transform:translateX(-12%);object-fit:contain;object-position:center;box-shadow:0 0 76px #050a18a3}
+ #film.running:before{background:linear-gradient(90deg,#030710dd,rgba(5,12,24,.72) 29%,transparent 51%,transparent 78%,#03071075),linear-gradient(0deg,#03071088,transparent 18%,transparent 86%,#03071022)}
+ #film.running .openingTitle{top:38%}
+ #film.running .filmMark{font-size:clamp(32px,5.9vw,82px)}
+ #film.running .cinematic.introSkydrive .introSkydriveCrop{width:clamp(138px,16vw,270px)}
+}
+@media(orientation:landscape) and (max-height:490px){
+ #film .filmMark{font-size:clamp(30px,11.7vh,57px)}
+ #film.running .filmMark{font-size:clamp(29px,9.5vh,48px)}
+ #film .cinematic.introSkydrive .introSkydriveCrop{width:clamp(130px,39vh,230px)}
+ #film.running .cinematic.introSkydrive .introSkydriveCrop{width:clamp(120px,33vh,200px)}
+ #film .openingTitle{top:40%}
+ #film .filmActions{bottom:max(8vh,12px,env(safe-area-inset-bottom))}
+}
+@media(orientation:portrait){
+ #film{--intro-inset:max(6vw,18px,env(safe-area-inset-left))}
+ #film:before,#film.running:before{background:linear-gradient(180deg,#030710e4,rgba(3,7,16,.26) 28%,transparent 53%,#03071095 83%,#030710da)}
+ #film:not(.running) .movieStage:after{background-position:center; background-size:contain;mask-image:none}
+ #film .openingTitle,#film.running .openingTitle{top:max(4.4vh,16px,env(safe-area-inset-top));transform:none}
+ #film .filmMark{font-size:clamp(34px,9.3vw,52px)}
+ #film .cinematic.introSkydrive .introSkydriveCrop{width:clamp(136px,42vw,210px)}
+ #film .filmActions{left:50%;transform:translateX(-50%);bottom:max(6vh,18px,env(safe-area-inset-bottom))}
+ #film #enter{min-width:clamp(155px,52vw,240px)}
+ #film #opening{position:absolute;inset:0;object-fit:contain}
+}
+/* R2: blend entire title stacking context, not just the nested logo; no white or black card. */
+#film .openingTitle{mix-blend-mode:screen}
+#film .movieStage .filmBackdrop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:0;filter:blur(9px) brightness(.60) saturate(1.16);transform:scale(1.035)}
+#film.running #opening{z-index:1}
+@media(orientation:landscape){
+ #film.running #opening{left:51%;transform:translateX(-10%);box-shadow:0 0 40px #050a1850}
+ #film.running:before{background:linear-gradient(90deg,#030710eb,rgba(5,12,24,.75) 20%,rgba(5,12,24,.12) 47%,transparent 59%,transparent 83%,#03071060),linear-gradient(0deg,#0307108c,transparent 21%,transparent 78%,#03071022)}
+}
+@media(orientation:portrait){#film .movieStage .filmBackdrop{display:none}}

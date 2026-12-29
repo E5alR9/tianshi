@@ -64,9 +64,23 @@ const lounge=(()=>{
   };
   if(apply)$('netEnvApply').onclick=()=>apply({...value})
  }
- function panel(title,html,back=null){
+ // Keep existing forms, choices, IDs and handlers. Only arrange the lobby/menu
+ // or active room into scrollable content and a separate fixed action area.
+ function wideNetDialog(layout){
+  const p=$('panel'),net=p.querySelector('.netBody'),content=document.createElement('div');content.className='netScrollBody';
+  const left=document.createElement('div'),right=document.createElement('div'),footer=document.createElement('div');
+  left.className='netDialogLeft';right.className='netDialogRight';footer.className='netDialogFooter';
+  for(const el of [...net.children]){
+   if(el.classList.contains('actions')||el.classList.contains('netAlternate'))footer.append(el);
+   else if(layout==='menu'?el.classList.contains('netEnvironment'):el.classList.contains('netList'))right.append(el);
+   else left.append(el);
+  }
+  content.append(left,right);net.append(content,footer);p.dataset.dialogLayout='net-'+layout;
+ }
+ function panel(title,html,back=null,layout=''){
   connection('');
   dialog(title,`<div class="netBody">${html}</div>`,back);
+  if(layout)wideNetDialog(layout);
   for(const img of $('panel').querySelectorAll('img[data-paint]')){
    portrait(Number(img.dataset.model),img.dataset.paint).then(src=>{
     if(img.isConnected)img.src=src
@@ -105,7 +119,7 @@ const lounge=(()=>{
    <div id="netMode" class="tabs">${[0,3].map(m=>`<button data-mode="${m}" aria-pressed="${m===mode}">${modeLabel(m)}</button>`).join('')}</div>
    <div id="netCourses">${tracks.map((t,i)=>`<button data-course="${i}" aria-pressed="${i===track}">${trackIcon(t)}<strong>${esc(t.name)}</strong><small>${(t.L/1000).toFixed(2)} km</small></button>`).join('')}</div>
    ${environmentEditor(createEnvironment)}
-   <div class="actions"><button id="netCreate" class="secondary">建立房間</button><button id="netMatch" class="primary">${riders}快速配對</button></div>${switchButton()}`,closePanel);
+   <div class="actions"><button id="netCreate" class="secondary">建立房間</button><button id="netMatch" class="primary">${riders}快速配對</button></div>${switchButton()}`,closePanel,'menu');
   bindSwitch();
   const field=$('netCode');
   const sync=()=>{
@@ -207,14 +221,16 @@ const lounge=(()=>{
    host?environmentEditor(envSettings,true):`<div class="netHint">房主設定　${envLabel(envSettings)}</div>`;
   const oldList=$('panel').querySelector('.netList');
   const scroll=oldList?.dataset.code===r.code?oldList.scrollTop:0;
+  const bodyScroll=oldList?.dataset.code===r.code?oldList.closest('.netScrollBody')?.scrollTop||0:0;
   panel(ended?(cruise?'巡航結束':'比賽成績'):r.quick?'快速配對':online.local?'練習房間':'好友房間',`
     <div class="netLocation">${trackIcon(trackInfo)}<strong>${esc(trackInfo.name)}</strong><small>${modeLabel(r.mode)}</small><span>${ended?players.length+' 人':players.length+' / 8 席'}<small id="netScrollNote" hidden>滑動名單</small></span></div>
     ${invite}
     ${envBlock}
     <div class="netList${players.length>4?' netFullGrid':''}" data-code="${clean(r.code)}" role="list" aria-label="車手名單">${players.map(row).join('')}</div>
     ${ended?record:`<div class="netHint" role="status">${hint}</div>`}
-    <div class="actions"><button class="secondary" id="netLeave">${!ended&&r.quick?'取消配對':'離開房間'}</button>${actionButton}</div>`);
+    <div class="actions"><button class="secondary" id="netLeave">${!ended&&r.quick?'取消配對':'離開房間'}</button>${actionButton}</div>`,null,ended?'':'room');
   $('panel').querySelector('.netList').scrollTop=scroll;
+  const body=$('panel').querySelector('.netScrollBody');if(body)body.scrollTop=bodyScroll;
   scrollHint();
   if(invite){
    $('netCopy').onclick=()=>copy(clean(r.code),'房號');

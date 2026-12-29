@@ -602,20 +602,33 @@ function clearRecoveryKeys(){
  const pedal=Object.entries(pressed).filter(([k,a])=>a==='throttle'&&(k==='KeyW'||k==='ArrowUp'));
  clearKeys();for(const [k,a] of pedal)hold(k,a)
 }
-function closePanel(){$('modal').hidden=true;$('panel').innerHTML='';$('garage').inert=false;$('race').inert=false}
+function closePanel(){$('modal').hidden=true;delete $('panel').dataset.dialogLayout;$('panel').innerHTML='';$('garage').inert=false;$('race').inert=false}
 function dialog(name,html,back=closePanel){
- clearKeys();$('modal').hidden=false;$('garage').inert=true;$('race').inert=true;let p=$('panel');
+ clearKeys();$('modal').hidden=false;$('garage').inert=true;$('race').inert=true;let p=$('panel');delete p.dataset.dialogLayout;
  p.innerHTML='<div class="head"><h2>'+name+'</h2>'+(back?'<button aria-label="關閉" class="close">'+svg('close')+'</button>':'')+'</div>'+html;
  if(back)p.querySelector('.close').onclick=back;
  p.scrollTop=0
+}
+// Only settings and route selection: header/footer stay visible, body scrolls.
+function fixedDialog(layout,footer,scroll=0){
+ const p=$('panel'),body=document.createElement('div');body.className='dialogBody';
+ const children=[...p.children].filter(el=>el!==footer&&!el.classList.contains('head'));
+ if(layout==='settings'){
+  const controls=document.createElement('section'),help=document.createElement('section');
+  controls.className='settingsOptions';help.className='settingsHelp';
+  for(const el of children)(el.classList.contains('row')?controls:help).append(el);
+  body.append(controls,help);
+ }else for(const el of children)body.append(el);
+ p.dataset.dialogLayout=layout;footer.classList.add('dialogFooter');p.insertBefore(body,footer);body.scrollTop=scroll;
 }
 function switchset(tag,opts,num,cls='choices'){
  return '<div class="'+cls+'" id="'+tag+'">'+opts.map((v,i)=>'<button data-opt="'+i+'" class="'+(num===i?'on':'')+'">'+v+'</button>').join('')+'</div>'
 }
 function listen(id,fn){[...$(id).children].forEach((v,i)=>v.onclick=()=>fn(i))}
 function openTracks(){
+ const scroll=$('panel').dataset.dialogLayout==='routes'?$('panel').querySelector('.dialogBody')?.scrollTop||0:0;
  let mode=pref.mode;
- dialog('選擇賽事',switchset('typePick',modes,mode,'tabs')+'<p>'+['和四名車手跑一圈，率先衝過終點。','獨自挑戰單圈紀錄，找出每個彎的最佳路線。','跑完三站，依名次取得 10、7、5、3、1 分。總分相同時，比較三站總用時。','不限圈數，沒有對手。沿途衝過測速區、練習甩尾或探索海岸，暫停就能回車庫。'][mode]+'</p><div id="locations">'+tracks.map((t,i)=>'<button class="item '+(mode!==2&&pref.track===i?'on':'')+'">'+trackIcon(t)+'<span class="detail"><strong>'+t.name+'</strong><small>'+t.weather+' · '+(t.L/1000).toFixed(2)+' km</small></span><span class="mono">'+(mode===2?'第 '+(i+1)+' 站':fmt(pref.bests[i]))+'</span></button>').join('')+'</div><div class="actions">'+(mode===2&&pref.savedCup?'<button class="secondary" id="newcup">重新開賽</button>':'')+'<button class="primary" id="accept">確定</button></div>');
+ dialog('選擇賽事',switchset('typePick',modes.map((label,i)=>i===2?'生涯・巡迴賽':label),mode,'tabs')+'<p>'+['和四名車手跑一圈，率先衝過終點。','獨自挑戰單圈紀錄，找出每個彎的最佳路線。','跑完三站，依名次取得 10、7、5、3、1 分。總分相同時，比較三站總用時。','不限圈數，沒有對手。沿途衝過測速區、練習甩尾或探索海岸，暫停就能回車庫。'][mode]+'</p><div id="locations">'+tracks.map((t,i)=>'<button class="item '+(mode!==2&&pref.track===i?'on':'')+'">'+trackIcon(t)+'<span class="detail"><strong>'+t.name+'</strong><small>'+t.weather+' · '+(t.L/1000).toFixed(2)+' km</small></span><span class="mono">'+(mode===2?'第 '+(i+1)+' 站':fmt(pref.bests[i]))+'</span></button>').join('')+'</div><div class="actions">'+(mode===2&&pref.savedCup?'<button class="secondary" id="newcup">重新開賽</button>':'')+'<button class="primary" id="accept">確定</button></div>');
  listen('typePick',i=>{pref.mode=i;persist();eventLabel();openTracks()});
  listen('locations',i=>{if(mode===2){toast('巡迴賽依三站順序進行');return}pref.track=i;persist();eventLabel();closePanel()});
  $('accept').onclick=closePanel;
@@ -625,6 +638,7 @@ function openTracks(){
  $('locations').after(longList);[...longList.querySelectorAll('button')].forEach((b,i)=>b.onclick=()=>{enableSound();startRace(null,longRoutes[i])});
  const sprintList=document.createElement('div');sprintList.className='long-route-list sprint-route-list';sprintList.innerHTML='<h3>單程地圖・本機競賽</h3>'+sprintRoutes.map(t=>'<button class="item">'+trackIcon(t)+'<span class="detail"><strong>'+t.name+'</strong><small>起終點不同・'+(t.finishDistance/1000).toFixed(2)+' km</small></span><span>→</span></button>').join('');longList.after(sprintList);[...sprintList.querySelectorAll('button')].forEach((b,i)=>b.onclick=()=>{enableSound();startRace(null,sprintRoutes[i])});
  if($('newcup'))$('newcup').onclick=()=>{dialog('重新開賽','<p>要清除尚未結束的巡迴賽進度嗎？個人紀錄會保留。</p><div class="actions"><button class="secondary" id="cancel">取消</button><button class="primary" id="confirm">重新開賽</button></div>',openTracks);$('cancel').onclick=openTracks;$('confirm').onclick=()=>{pref.savedCup=null;persist();eventLabel();closePanel()}}
+ fixedDialog('routes',$('accept').parentElement,scroll);
 }
 $('event').onclick=openTracks;
 let fpsStart=0,fpsFrames=0,fpsRead=0;
@@ -643,10 +657,12 @@ function gpuInfo(){
  return 'WebGL  ·  裝置未提供顯卡名稱'
 }
 function config(back=closePanel){
+ const scroll=$('panel').dataset.dialogLayout==='settings'?$('panel').querySelector('.dialogBody')?.scrollTop||0:0;
  const row=(label,key,opt,n)=>'<div class="row"><span>'+label+'</span>'+switchset(key,opt,n)+'</div>';
  dialog('遊戲設定',(!sim?row('AI 對手','level',['混合隨機','入門測試','挑戰測試','高手測試'],pref.aiMixed?0:pref.level+1):'')+row('畫質','quality',['低','中','高','極高','最高'],pref.quality)+row('行駛光追（最高畫質）','rayTraceToggle',['關閉','開啟'],+(pref.rayTrace&&pref.quality===4))+row('視角','cam',['追車','廣角'],pref.camera)+row('音效','snd',['關閉','開啟'],+pref.sound)+
- row('真實物理（測試）','realPhysics',['關閉','開啟'],+!!pref.rigidTest)+row(pref.touchMode===0?'一般油門（非 TouchDrive）':'油門','driveStyle',['手動','自動'],+pref.auto)+row('駕駛輔助／觸控','touchDriveMode',['TouchDrive','重力感應','點擊轉向'],pref.touchMode)+(pref.touchMode===1?'<div class="row"><span>重力感應校正</span><div class="choices"><button id="tiltCalibration">啟用／校正</button></div></div>':'')+row('顯示 FPS','perfToggle',['關閉','開啟'],+!!pref.fps)+'<div class="row"><span>背景音樂</span><div class="choices"><button id="radioSettings">車載音樂</button></div></div><p class="device"><b id="resolution"></b><br><span id="renderer"></span><br><span id="rayStatus"></span></p>'+
+ row('真實物理（測試）','realPhysics',['關閉','開啟'],+!!pref.rigidTest)+row(pref.touchMode===0?'一般油門（非 TouchDrive）':'油門','driveStyle',['手動','自動'],+pref.auto)+row('駕駛輔助／觸控','touchDriveMode',['TouchDrive','重力感應','點擊轉向'],pref.touchMode)+(pref.touchMode===1?'<div class="row"><span>重力感應校正</span><div class="choices"><button id="tiltCalibration">啟用／校正</button></div></div>':'')+row('顯示 FPS','perfToggle',['關閉','開啟'],+!!pref.fps)+'<div class="row"><span>背景音樂</span><div class="choices"><button id="radioSettings">車載音樂</button></div></div><p class="device"><span id="renderDebug" hidden><b id="resolution"></b><br><span id="renderer"></span><br></span><span id="rayStatus"></span></p>'+
  '<p><b>行駛光追（實驗）</b>　對鄰近車輛的三角形和局部路面運算光線交點，改善車身反射、路面反射與動態陰影；其餘環境仍使用一般渲染。不相容時自動回退。<br><a href="lab/raytrace/?w=640&amp;mesh=medium&amp;spp=24" target="_blank" rel="noopener" style="color:inherit">獨立 WebGPU 車庫光追展示</a></p><p><b>真實物理</b>　開啟後以實際物理引擎進行全部離線賽事，自由掉頭、倒車與真實碰撞。多人連線仍使用原本伺服器，直至新版驗證完成。<br></p><p><b>操作</b>　左右方向鍵或 A、D 轉向，按住空白鍵配合轉向甩尾，放開後出彎加速。手動油門用 W 或 ↑，Shift 使用氮氣，S 煞車，C 換視角，Esc 暫停。</p><p><b>觸控</b>　TouchDrive：自動加速與車道輔助，左右滑動選車道。重力感應：傾斜手機轉向，左半屏甩尾、右半屏點擊氮氣。點擊轉向：左／右半屏轉向，另有甩尾與氮氣控制。未允許感應時仍可使用方向鍵。藍色晶體補充氮氣，藍色加速帶衝刺，橘色斜坡飛躍。</p><div class="actions">'+(!sim?'<button class="secondary" id="againMovie">重播車剪</button>':'')+'<button class="primary" id="done">完成</button></div>',back);
+ $('renderDebug').hidden=new URLSearchParams(location.search).get('debug')!=='1';
  $('renderer').textContent=gpuInfo()+' · '+qualityProfile().label+(pref.quality===4?' · '+ '高階硬體目標':'');$('resolution').textContent='渲染解析度　'+renderSize();
  const r=typeof rtStatus==='function'?rtStatus():null;
  $('rayStatus').textContent='光追　'+(!pref.rayTrace?'已關閉':pref.quality!==4?'需要最高畫質':!sim?'進入賽道後啟用':r?.active?'運算中（'+r.cars+' 台車）':r?.state==='unsupported'?'裝置不支援，使用一般渲染':r?.state==='error'?'載入失敗，使用一般渲染':r?.state==='loading'?'正在載入加速資料':'準備中');
@@ -662,7 +678,8 @@ function config(back=closePanel){
  listen('rayTraceToggle',i=>{pref.rayTrace=!!i;if(i)pref.quality=4;renderScale=1;lowTime=fastTime=0;light=false;persist();resize();if(sim)viewRace(sim,0);config(back)});
  listen('quality',i=>{pref.quality=i;renderScale=1;lowTime=fastTime=0;light=false;persist();resize();if(sim)viewRace(sim,0);config(back)});
  listen('cam',i=>{pref.camera=i;persist();config(back)});
- listen('snd',i=>{pref.sound=!!i;setSound();if(pref.sound)enableSound();persist();config(back)});$('done').onclick=back
+ listen('snd',i=>{pref.sound=!!i;setSound();if(pref.sound)enableSound();persist();config(back)});$('done').onclick=back;
+ fixedDialog('settings',$('done').parentElement,scroll);
 }
 $('settings').onclick=()=>config();
 function showRecords(message=''){
@@ -1506,4 +1523,21 @@ select(pref.car);setSound();resize();introFilm.bind(async advance=>{
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});
   else install();
+})();
+
+/* Career is the existing three-stage championship, not a new simulated progression system. */
+(function(){
+ const entry=$('entry'),event=$('event');if(!entry||!event||$('careerOpen'))return;
+ const group=document.createElement('div');group.id='eventGroup';entry.insertBefore(group,event);group.append(event);
+ const btn=document.createElement('button');btn.id='careerOpen';btn.type='button';btn.setAttribute('aria-label','生涯・巡迴賽');btn.title='生涯・巡迴賽';btn.innerHTML=svg('cup')+'<span>生涯</span>';group.append(btn);
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const back=()=>{closePanel();requestAnimationFrame(()=>btn.focus({preventScroll:true}))};
+ function career(){
+  const saved=pref.savedCup,step=saved?Math.max(0,Math.min(tracks.length-1,saved.round)):0,car=carlist[saved?.car??pref.car],driver=saved?.drivers?.[saved.car];
+  const name=car?.full||'目前車輛',pts=Number(driver?.pts)||0,champions=Number(pref.crowns)||0;
+  dialog('生涯 · 巡迴賽','<div class="careerPanel"><div class="careerHero"><div><small>天駛錦標賽</small><strong>'+esc(name)+'</strong><span>'+(saved?'第 '+(step+1)+' 站／共 '+tracks.length+' 站':'三站積分制 · 使用目前車輛')+'</span></div><div class="careerPoints"><span>本季積分</span><b>'+pts+'</b><small>累計冠軍 '+champions+'</small></div></div><p>依序完成三站，按名次取得 10、7、5、3、1 分。中途離開仍保留已完成站次及原陣容。</p><div class="careerStages">'+tracks.map((t,i)=>'<div class="careerStage '+(saved&&i<step?'complete':i===step?'current':'later')+'"><span class="careerStageNum">'+String(i+1).padStart(2,'0')+'</span><span class="detail"><strong>'+esc(t.name)+'</strong><small>'+esc(t.weather)+' · '+(t.L/1000).toFixed(2)+' km</small></span><b>'+(saved&&i<step?'已完成':i===step?'下一站':'待挑戰')+'</b></div>').join('')+'</div><div class="actions careerActions">'+(saved?'<button class="secondary" id="careerRestart">重新開賽</button>':'')+'<button class="primary" id="careerBegin">'+(saved?'繼續第 '+(step+1)+' 站':'開始生涯')+'</button></div></div>',back);
+  if($('careerRestart'))$('careerRestart').onclick=()=>{dialog('重新開賽','<p>清除目前巡迴賽進度？車手紀錄與已獲得的冠軍不受影響。</p><div class="actions"><button class="secondary" id="careerKeep">取消</button><button class="primary" id="careerReset">重新開賽</button></div>',career);$('careerKeep').onclick=career;$('careerReset').onclick=()=>{pref.savedCup=null;persist();eventLabel();career()}};
+  $('careerBegin').onclick=()=>{pref.mode=2;persist();eventLabel();closePanel();begin()};
+ }
+ btn.onclick=career;
 })();
