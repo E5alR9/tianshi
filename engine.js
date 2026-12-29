@@ -94,7 +94,8 @@ void main(){
    vec3 reflection=texture2D(mirrorMap,screen+shift).rgb*.24;
    for(int i=0;i<8;i++){float angle=float(i)*2.39996;vec2 offset=vec2(cos(angle),sin(angle))*sqrt((float(i)+.5)/8.);
     reflection+=texture2D(mirrorMap,screen+shift+mirrorStep*offset*blur).rgb*.095;}
-   reflection=pow(reflection,vec3(2.2));
+   // HDR planar target stores scene-linear radiance; do not gamma-decode it twice.
+   if(mirrorLinear<.5)reflection=pow(max(reflection,vec3(0.)),vec3(2.2));
    c+=reflection*(.14+.19*wet+.30*grazing)*(1.-seam*.43);
   }else c+=vec3(.015,.021,.031)*(.55+.55*wet+grazing);
   if(captureOnly<.5){

@@ -1326,6 +1326,10 @@ select(pref.car);setSound();resize();introFilm.bind(async advance=>{
     dialog('品牌車庫','<div id="brandCatalog" class="brandCatalog"></div>',closeCatalogue);
     const root=document.getElementById('brandCatalog');
     root.append(node('p','brandCatalogLead','按品牌瀏覽目前已可遊玩的車輛；原本的車庫分頁與選車方式仍保留。'));
+    // The category cards share the existing lazy packed thumbnail path.
+    if('IntersectionObserver' in window)watch=new IntersectionObserver(entries=>{
+      for(const e of entries)if(e.isIntersecting){watch?.unobserve(e.target);e.target._brandLoad?.();delete e.target._brandLoad}
+    },{root:document.getElementById('panel'),rootMargin:'100px'});
     const quick=node('div','brandCatalogQuick');
     function groupCard(g,kind){
       const card=button('brandCatalogBrand '+kind,undefined,()=>openCars(g.key,g.label,g.cars));
@@ -1333,6 +1337,14 @@ select(pref.car);setSound();resize();introFilm.bind(async advance=>{
       const main=node('div','brandCatalogName',g.label);
       const info=node('span','brandCatalogCount',g.cars.length+' 輛');
       const arrow=node('span','brandCatalogArrow','›');arrow.setAttribute('aria-hidden','true');
+      // Prefer the car already selected, otherwise the first actually playable member.
+      const representative=g.cars.find(c=>c.i===pref.car)||g.cars[0];
+      if(representative){
+        const cover=node('div','brandCatalogCover brandCatalogGroupCover');
+        const img=node('img','brandCatalogImage');img.alt='';img.decoding='async';img.draggable=false;img.loading='lazy';
+        cover.append(img);card.dataset.representativeCar=String(representative.i);attachCover(img,representative);
+        card.append(cover);
+      }
       card.append(main,info,arrow);
       card.setAttribute('aria-label',g.label+'，'+g.cars.length+' 輛車');
       return card;

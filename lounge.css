@@ -556,3 +556,74 @@
  .careerPanel>.careerActions{grid-column:1/-1;grid-row:3;position:static;margin-top:0;padding:0;background:none}
  .careerPanel>.careerActions>.primary{flex:1}
 }
+
+/* Astra brand catalogue visual gallery — only the catalogue dialog. Existing packed car artwork. */
+#panel:has(#brandCatalog){width:min(1120px,94vw);max-width:100%;overflow:auto}
+#brandCatalog{gap:14px}
+#panel #brandCatalog .brandCatalogLead{color:#bacbdd;max-width:76ch;line-height:1.48}
+#brandCatalog .brandCatalogSection{margin-top:8px;font-size:clamp(12px,1.35vw,17px);color:#e0e8f2;letter-spacing:.065em;border-left:3px solid var(--accent);padding-left:9px}
+#brandCatalog .brandCatalogQuick{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+#brandCatalog .brandCatalogGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+#brandCatalog .brandCatalogBrand{grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:auto auto;align-content:start;align-items:center;gap:0 8px;min-width:0;min-height:0;padding:0 11px 12px;border-radius:11px;overflow:hidden;background:linear-gradient(145deg,#24374b,#0d1929 86%);position:relative;border:1px solid #92abc044}
+#brandCatalog .brandCatalogGroupCover{grid-column:1/-1;grid-row:1;aspect-ratio:16/9;width:calc(100% + 22px);margin:0 -11px 9px;border-radius:0;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#415167 0%,#23364b 37%,#142335 80%);border-bottom:1px solid #ffffff1e}
+#brandCatalog .brandCatalogGroupCover:after{content:"";pointer-events:none;position:absolute;inset:0;background:linear-gradient(0deg,#101d2b59,transparent 26%);z-index:1}
+#brandCatalog .brandCatalogName{font-size:clamp(13px,1.3vw,17px);line-height:1.24;min-width:0;overflow-wrap:anywhere}
+#brandCatalog .brandCatalogCount{font-size:clamp(11px,.9vw,14px);color:#c5d5e6}
+#brandCatalog .brandCatalogArrow{font-size:21px;line-height:1;color:#aebfd4}
+#brandCatalog .brandCatalogQuick .brandCatalogBrand{grid-template-columns:minmax(100px,32%) minmax(0,1fr) auto auto;grid-template-rows:auto;align-items:center;align-content:center;padding:7px 14px 7px 7px;border-color:#f7cd5374;gap:8px;min-height:68px}
+#brandCatalog .brandCatalogQuick .brandCatalogGroupCover{grid-column:1;grid-row:1;aspect-ratio:16/9;width:100%;margin:0;border-radius:7px;border:0}
+#brandCatalog .brandCatalogQuick .brandCatalogName{grid-column:2}
+#brandCatalog .brandCatalogQuick .brandCatalogCount{grid-column:3}
+#brandCatalog .brandCatalogQuick .brandCatalogArrow{grid-column:4}
+#brandCatalog .brandCatalogAll,#brandCatalog .brandCatalogOriginal{background:linear-gradient(130deg,#2f382c,#142235 62%,#101c2a)}
+#brandCatalog .brandCatalogImage{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;min-width:0;padding:4%;filter:drop-shadow(0 6px 5px #04101d90)}
+#brandCatalog .brandCatalogCars{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#brandCatalog .brandCatalogCar{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start;min-width:0;min-height:0;padding:0;overflow:hidden;border-radius:11px;gap:0}
+#brandCatalog .brandCatalogCar .brandCatalogCover{aspect-ratio:16/9;width:100%;border-radius:0;background:radial-gradient(ellipse at 50% 40%,#415167,#1d3146 58%,#132236 95%);border-bottom:1px solid #ffffff16}
+#brandCatalog .brandCatalogCarText{padding:11px 12px 12px;align-content:start;gap:5px;min-height:79px}
+#brandCatalog .brandCatalogModel{font-size:clamp(13px,1.25vw,18px);line-height:1.22}
+#brandCatalog .brandCatalogMeta{font-size:clamp(11px,.95vw,13px);line-height:1.35;min-height:2.4em}
+#brandCatalog .brandCatalogSelected{color:var(--accent);font-size:11px}
+#brandCatalog .brandCatalogCar.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px #ffda4c66}
+#brandCatalog .brandCatalogCar .brandCatalogImage{padding:3%}
+#brandCatalog .brandCatalogQuick .brandCatalogImage{padding:2%}
+@media(hover:hover){#brandCatalog .brandCatalogBrand:hover,#brandCatalog .brandCatalogCar:hover{border-color:#ffda4c;filter:brightness(1.08)}}
+@media(max-width:1000px){#brandCatalog .brandCatalogGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(orientation:landscape) and (max-height:500px){
+ #brandCatalog{gap:8px}
+ #brandCatalog .brandCatalogQuick{gap:7px}
+ #brandCatalog .brandCatalogQuick .brandCatalogBrand{min-height:52px;grid-template-columns:minmax(72px,26%) minmax(0,1fr) auto auto;padding:5px 8px 5px 5px}
+ #brandCatalog .brandCatalogQuick .brandCatalogGroupCover{aspect-ratio:2/1}
+ #brandCatalog .brandCatalogGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ #brandCatalog .brandCatalogBrand{padding-bottom:8px}
+ #brandCatalog .brandCatalogGroupCover{aspect-ratio:2.05/1;margin-bottom:6px}
+ #brandCatalog .brandCatalogCars{gap:8px}
+ #brandCatalog .brandCatalogCarText{padding:8px 10px 9px;min-height:65px}
+}
+@media(orientation:portrait){
+ #panel:has(#brandCatalog){width:min(94vw,760px)}
+ #brandCatalog .brandCatalogGrid,#brandCatalog .brandCatalogQuick,#brandCatalog .brandCatalogCars{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #brandCatalog .brandCatalogQuick .brandCatalogBrand{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-content:start;padding:0 8px 8px;gap:0 5px}
+ #brandCatalog .brandCatalogQuick .brandCatalogGroupCover{grid-column:1/-1;grid-row:1;width:calc(100% + 16px);margin:0 -8px 6px;border-radius:0;aspect-ratio:2/1}
+ #brandCatalog .brandCatalogQuick .brandCatalogName{grid-column:1}
+ #brandCatalog .brandCatalogQuick .brandCatalogCount{grid-column:2}
+ #brandCatalog .brandCatalogArrow,#brandCatalog .brandCatalogQuick .brandCatalogArrow{display:none}
+ #brandCatalog .brandCatalogBrand{grid-template-columns:minmax(0,1fr) auto;padding:0 8px 8px;gap:0 5px}
+ #brandCatalog .brandCatalogGroupCover{width:calc(100% + 16px);margin:0 -8px 6px}
+ #brandCatalog .brandCatalogName{font-size:13px;overflow-wrap:anywhere}
+ #brandCatalog .brandCatalogCount{font-size:11px;align-self:center}
+ #brandCatalog .brandCatalogCarText{padding:8px;min-height:76px}
+ #brandCatalog .brandCatalogMeta{font-size:10px}
+}
+@media(max-width:350px) and (orientation:portrait){
+ #brandCatalog .brandCatalogName{font-size:12px}
+ #brandCatalog .brandCatalogCount{font-size:10px}
+ #brandCatalog .brandCatalogBrand,#brandCatalog .brandCatalogQuick .brandCatalogBrand{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto}
+ #brandCatalog .brandCatalogQuick .brandCatalogCount{grid-column:1}
+ #brandCatalog .brandCatalogCarText{padding:7px}
+}
+/* Sparse brand collections keep the same card size, without an empty 1120px panel. */
+#panel:has(#brandCatalog .brandCatalogCars > .brandCatalogCar:only-child){width:min(420px,94vw)}
+#brandCatalog .brandCatalogCars:has(>.brandCatalogCar:only-child){grid-template-columns:minmax(0,1fr)}
+#panel:has(#brandCatalog .brandCatalogCars > .brandCatalogCar:nth-child(2):last-child){width:min(790px,94vw)}
+#brandCatalog .brandCatalogCars:has(>.brandCatalogCar:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
