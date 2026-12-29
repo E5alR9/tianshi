@@ -1319,7 +1319,7 @@ function gridCamera(s,chase,width=W,height=H){
 // Shot changes are intentional cuts; the simulation and results are untouched.
 function postFinishCamera(s,width=W,height=H){
  const t=s.track,m=s.me,a=m.phys?.origin||t.view(m.d,m.x,m.y+m.ramp+.009),stamp=max(0,s.postElapsed||0);
- const duration=5.2,scene=floor(stamp/duration),shot=mod(scene,4),phase=mod(stamp,duration)/duration;
+ const duration=4.6,scene=floor(stamp/duration),shot=mod(scene,6),phase=mod(stamp,duration)/duration;
  const ease=phase*phase*(3-2*phase),tall=width<height,prev=s.finishCamera;
  const dt=prev&&stamp>=prev.time?min(.12,stamp-prev.time):0;
  const same=prev&&prev.scene===scene&&stamp>=prev.time;
@@ -1329,7 +1329,29 @@ function postFinishCamera(s,width=W,height=H){
  const sx=cos(h),sz=-sin(h),fx=sin(h),fz=cos(h);
  // Alternate orbit side only between cuts. Unobstructed, roomier lane wins
  // if the live car is close to a guardrail.
- const room=abs(m.x)>t.width*.24?-Math.sign(m.x):((floor(scene/4)+shot)%2?-1:1);
+ const room=abs(m.x)>t.width*.24?-Math.sign(m.x):((floor(scene/6)+shot)%2?-1:1);
+ // Broadcast tripod positions are chosen once at the cut. Neither the
+ // camera mast nor the locked shot's yaw/pitch moves with the vehicle.
+ if(shot===1||shot===3){
+  const mode=shot===1?'tripod-pan':'tripod-locked';
+  let fixed=same&&prev.fixed?.mode===mode?prev.fixed:null;
+  if(!fixed){
+   const anchor=m.d+limit((m.v||0)*(shot===1?1.50:1.9),24,105),side=room||1;
+   const lift=shot===1?3.2:8.5,offset=side*t.width*.91,roadside=t.view(anchor,offset);
+   const p={x:roadside.x,z:roadside.z,y:roadside.y+lift};
+   const look=t.view(anchor+(shot===3?7:0),0,1.0);
+   const yaw=atan2(look.x-p.x,look.z-p.z),pitch=atan2(look.y-p.y,hypot(look.x-p.x,look.z-p.z));
+   fixed={mode,anchor,p,yaw,pitch,side};
+  }
+  const p=fixed.p,target={x:a.x,y:a.y+.9,z:a.z};
+  let y=fixed.yaw,pitch=fixed.pitch;
+  if(mode==='tripod-pan'){
+   const aim=atan2(target.x-p.x,target.z-p.z),tilt=atan2(target.y-p.y,hypot(target.x-p.x,target.z-p.z));
+   const k=1-exp(-max(dt,1/120)*8.5);y=same&&prev.fixed?prev.yaw+ang(aim-prev.yaw)*k:aim;pitch=same&&prev.fixed?mix(prev.pitch,tilt,k):tilt;
+  }
+  s.finishCamera={time:stamp,scene,heading:h,side:fixed.side,fixed,yaw:y,pitch};
+  return {p,y,pitch,focus:min(width*(tall?1.02:1.29),height*(shot===1?.92:.72)),origin:width*(tall?.5:.36),horiz:height*(tall?.29:.50),sceneD:fixed.anchor,shotMode:mode};
+ }
  const styles=[
   // broad rear three-quarter / dolly orbit
   {lat:6.5+3.2*ease,long:-11+5.8*ease,high:5.6+1.7*ease,lens:.83,lead:.7},
@@ -1340,7 +1362,7 @@ function postFinishCamera(s,width=W,height=H){
   // high crane moves around the roof, both front and rear visible
   {lat:6.7-2.2*ease,long:7-10.4*ease,high:15.9+3.4*ease,lens:.92,lead:1.1}
  ];
- const style=styles[shot];
+ const style=styles[shot===0?0:shot===2?1:shot===4?2:3];
  const surfaceAt=(x,z)=>{
   // Search actual nearest road segment to the proposed camera; samples on
   // both sides of the seam use wrapped distance, including repeating ramps.
@@ -1401,7 +1423,7 @@ function postFinishCamera(s,width=W,height=H){
  // Match shot-specific framing. Lens scales down on portraits; aim stays
  // safely in the background near the unobscured top portion of results.
  const focus=min(width*(tall?1.08:1.4),height*style.lens);
- return {p,y,pitch,focus,origin:width*(tall?.5:.32),horiz:height*(tall?.26:.47)}
+ return {p,y,pitch,focus,origin:width*(tall?.5:.32),horiz:height*(tall?.26:.47),shotMode:"tracking"}
 }
 
 
@@ -1417,7 +1439,7 @@ function cameraView(s,time,width=W,height=H){
  let lens=[2*focus/W,2*focus/H,origin*2/W-1,1-horiz*2/H];
  let view=o=>{let v=[o.x-p.x,o.y-p.y,o.z-p.z];return [dot(v,r),dot(v,u),dot(v,f)]};
  let project=o=>{let [x,y,z]=view(o);if(z<.27)return null;return {x:origin+focus*x/z,y:horiz-focus*y/z,z,k:focus/z}};
- return {p,r,u,f,lens,y,focus,origin,horiz,pitch,view,project,grid};
+ return {p,r,u,f,lens,y,focus,origin,horiz,pitch,view,project,grid,sceneD:chase.sceneD,shotMode:chase.shotMode};
 }
 function wheelPitch(t,c){
  if(c.air)return (c.pitch||0)*limit(c.y/.55,0,1);
@@ -1573,6 +1595,7 @@ function drawGridPlate(s,at,g,video){
 function visibleDrivers(s,cam){
  const m=s.me;
  if(s.rigid)return s.cars.filter(c=>c===m||c.phys&&cam.view(c.phys.origin)[2]>-.5&&cam.view(c.phys.origin)[2]<210).sort((a,b)=>cam.view(b.phys.origin)[2]-cam.view(a.phys.origin)[2]);
+ if(!s.online&&Number.isFinite(cam.sceneD))return s.cars.filter(c=>{const o=s.track.view(c.d,c.x,c.y+c.ramp+.009),z=cam.view(o)[2];return z>-.5&&z<230}).sort((a,b)=>cam.view(s.track.view(b.d,b.x))[2]-cam.view(s.track.view(a.d,a.x))[2]);
  if(!s.online)return s.cars.filter(c=>c===m||(c.d>m.d-(ready?3:1.15)&&c.d<m.d+198)).sort((a,b)=>b.d-a.d);
  const group=[m],near=cam.grid?cam.view(s.track.view(m.d,m.x))[2]:0;
  for(const c of s.cars){

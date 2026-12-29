@@ -507,3 +507,9 @@ html,body,#app,#race,#race *{-webkit-touch-callout:none;-webkit-user-drag:none}
 #km #gear{margin:0 0 .13em;align-self:end}
 #km #unit{margin:0 0 .10em;align-self:end;white-space:nowrap}
 @media(orientation:portrait){#km{justify-content:center}}
+/* Opening subtitle: use E5's exact supplied logo, cropped by the layout only. */
+.cinematic.introSkydrive{display:block;margin:.75em 0;letter-spacing:0;text-shadow:none}
+.cinematic.introSkydrive .introSkydriveCrop{opacity:1;display:block;position:relative;overflow:hidden;isolation:isolate;width:clamp(156px,17vw,320px);aspect-ratio:3.1;background:#fff;border-radius:5px;box-shadow:0 4px 18px #0006}
+.introSkydriveCrop img{position:absolute;max-width:none;width:108%;height:auto;left:50%;top:50%;transform:translate(-50%,-48%);display:block}
+@media(orientation:portrait){.introSkydriveCrop{width:clamp(136px,39vw,220px)}.cinematic.introSkydrive{margin:.6em 0}}
+@media(max-height:490px) and (orientation:landscape){.introSkydriveCrop{width:clamp(140px,22vw,230px)}}

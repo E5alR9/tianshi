@@ -1502,7 +1502,8 @@ function drawWorld(s,cam,drivers=s.cars){
   gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,texture)
  }
  gl.activeTexture(gl.TEXTURE0);
- const frame=t.view(s.me.d);
+ const sceneD=Number.isFinite(cam.sceneD)?cam.sceneD:s.me.d;
+ const frame=t.view(sceneD);
  gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_CUBE_MAP,probe.maps[probe.read]);
  gl.activeTexture(gl.TEXTURE0);w.u('useStreet',0);
  w.u('sun',...sun);w.u('sunRoad',(sun[0]*frame.c-sun[2]*frame.s)/sun[1],(sun[0]*frame.s+sun[2]*frame.c)/sun[1]);
@@ -1540,7 +1541,7 @@ function drawWorld(s,cam,drivers=s.cars){
  }
  gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_CUBE_MAP,probe.maps[probe.read]);
  gl.activeTexture(gl.TEXTURE0);
- const distance=mod(s.me.d,t.L),stretch=distance/t.L;
+ const distance=mod(sceneD,t.L),stretch=distance/t.L;
  const waterside=elevatedRoad(t,distance)||t.index!==1&&(stretch<.13||stretch>.91||stretch>.41&&stretch<.51);
  if(waterside&&!cam.grid&&!light&&pref.quality>0){
   const scale=profile.water/max(screenEl.width,screenEl.height);
@@ -1568,9 +1569,9 @@ function drawWorld(s,cam,drivers=s.cars){
   w.u('car'+i,car?car.x:100,car?mod(car.d,t.L):0,height,car?.slip||0)
  }
  const len=profile.road;
- const behind=s.rigid?floor(len*.50):!cam.grid?7:s.count>2?len-10:s.count>1?floor(len*.5):7;
+ const behind=Number.isFinite(cam.sceneD)?floor(len*.50):s.rigid?floor(len*.50):!cam.grid?7:s.count>2?len-10:s.count>1?floor(len*.5):7;
  if(rtHybrid.active&&w===rtHybrid.programs?.world)rtBind(w,cam,null);
- scenery(floor(s.me.d/4)-behind,len)
+ scenery(floor(sceneD/4)-behind,len)
 }
 function poly(a,col){
  if(a.some(p=>!p))return;
@@ -1814,7 +1815,8 @@ function fallbackRoad(s,c,group){
  const t=s.track,w=t.width,m=s.me,night=t.index===1;
  rescueTails.ensure(s);
  const p=(d,x,h)=>c.project(t.view(d,x,h));
- let start=floor(m.d/4)-4;
+ const fixed=Number.isFinite(c.sceneD),sceneD=fixed?c.sceneD:m.d,extent=light?40:qualityProfile().compat;
+ let start=floor(sceneD/4)-(fixed?floor(extent/2):4);
  let cloud=c.horiz+c.focus*c.pitch,sky=max(0,cloud-3);
  let water=ctx.createLinearGradient(0,sky,0,H);
  water.addColorStop(0,night?'#482659':'#d58471');water.addColorStop(.07,night?'#252043':'#67506a');water.addColorStop(1,'#192132');
@@ -1822,9 +1824,11 @@ function fallbackRoad(s,c,group){
  compatibilitySky(t.index,c,sky);
  for(let i=0;i<58;i++){ctx.fillStyle='#ffca8333';ctx.fillRect((i*137.11)%W,sky+rnd(i)*.26*H,W*.035,1)}
  const line=(a,b,weight,color)=>{if(!a||!b)return;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.lineWidth=weight;ctx.strokeStyle=color;ctx.stroke()};
- compatibilityBridges(t,c,m.d);
+ compatibilityBridges(t,c,sceneD);
  let surf=slabTexture(night);
- for(let i=start+(light?40:qualityProfile().compat);i>=start;i--){
+ const segments=Array.from({length:extent+1},(_,j)=>start+extent-j);
+ if(fixed)segments.sort((a,b)=>c.view(t.view(b*4+2))[2]-c.view(t.view(a*4+2))[2]);
+ for(const i of segments){
   let a=i*4,b=a+4,ia=mod(i,t.N),f=ia/t.N,P=p(a,0,0);
   // The closest four-metre slab frequently crosses the camera. Clip its near
   // edge before projection instead of exposing the background below the HUD.
