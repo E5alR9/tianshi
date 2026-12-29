@@ -675,3 +675,19 @@
  #garage #fleetPages button{min-height:32px}
 }
 @media(pointer:coarse),(any-pointer:coarse),(max-width:900px){#race #keyTips{display:none}}
+
+/* Keep editable dialog controls above a mobile software keyboard. Actual visualViewport only. */
+#modal.modalKeyboard{top:var(--modal-keyboard-top,0px);bottom:auto;height:var(--modal-keyboard-height,100dvh);padding-top:max(6px,env(safe-area-inset-top));padding-bottom:max(6px,env(safe-area-inset-bottom));grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr);box-sizing:border-box}
+#modal.modalKeyboard #panel{min-height:0;max-width:100%;max-height:min(100%,calc(var(--modal-keyboard-height,100dvh) - max(6px,env(safe-area-inset-top)) - max(6px,env(safe-area-inset-bottom))))}
+#modal.modalKeyboard #panel[data-dialog-layout^="net-"] .netScrollBody{min-height:0;overscroll-behavior:contain}
+/* Prevent portrait flex columns from collapsing over one another as the keyboard reduces height. */
+#modal.modalKeyboard #panel[data-dialog-layout^="net-"] .netScrollBody>.netDialogLeft,
+#modal.modalKeyboard #panel[data-dialog-layout^="net-"] .netScrollBody>.netDialogRight{flex:0 0 auto;min-height:min-content}
+@media(orientation:portrait){
+ #modal.modalKeyboard #panel[data-dialog-layout^="net-"] .netDialogFooter .actions{display:flex;flex-direction:row;align-items:stretch;gap:6px}
+ #modal.modalKeyboard #panel[data-dialog-layout^="net-"] .netDialogFooter .actions button{min-height:36px;font-size:12px;padding:5px 6px}
+ #modal.modalKeyboard #panel[data-dialog-layout^="net-"] .netDialogFooter .netAlternate{min-height:22px;font-size:11px;padding:2px 5px;margin-top:2px}
+}
+
+/* Keep the catalogue's title/close control available when returning to a lower brand. */
+#modal #panel:has(#brandCatalog)>.head{position:sticky;top:0;z-index:5;background:linear-gradient(110deg,#19283b,#152234);border-bottom:1px solid #9db1c52f;border-radius:5px;padding:5px 8px 9px;margin-inline:-8px;box-shadow:0 5px 9px #0a142e50}

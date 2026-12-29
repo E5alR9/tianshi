@@ -602,13 +602,58 @@ function clearRecoveryKeys(){
  const pedal=Object.entries(pressed).filter(([k,a])=>a==='throttle'&&(k==='KeyW'||k==='ArrowUp'));
  clearKeys();for(const [k,a] of pedal)hold(k,a)
 }
-function closePanel(){$('modal').hidden=true;delete $('panel').dataset.dialogLayout;$('panel').innerHTML='';$('garage').inert=false;$('race').inert=false}
-function dialog(name,html,back=closePanel){
- clearKeys();$('modal').hidden=false;$('garage').inert=true;$('race').inert=true;let p=$('panel');delete p.dataset.dialogLayout;
- p.innerHTML='<div class="head"><h2>'+name+'</h2>'+(back?'<button aria-label="關閉" class="close">'+svg('close')+'</button>':'')+'</div>'+html;
- if(back)p.querySelector('.close').onclick=back;
- p.scrollTop=0
+// Keep focus on the active modal across option rerenders; don't override page-specific focus.
+let modalOpener=null,modalFocusEpoch=0;
+const modalFocusSelector='button:not([disabled]),a[href],input:not([disabled]):not([type="hidden"]),textarea:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])';
+function modalFocusable(el){return !!(el?.isConnected&&!el.disabled&&!el.closest('[hidden],[inert]')&&el.getClientRects().length)}
+function modalFocusKey(el,panel){
+ if(!el||!panel.contains(el))return null;
+ if(el.id)return {id:el.id};
+ const group=el.closest('[id]');
+ if(group&&group!==panel&&el.hasAttribute('data-opt'))return {group:group.id,opt:el.getAttribute('data-opt')};
+ const attrs=['data-brand-key','data-catalog-car','data-customize-category','data-mode','data-course','data-env','data-value'].filter(k=>el.hasAttribute(k)).map(k=>[k,el.getAttribute(k)]);
+ return attrs.length?{attrs}:null
 }
+function findModalFocus(panel,key){
+ if(!key)return null;
+ if(key.id){const el=$(key.id);return panel.contains(el)?el:null}
+ if(key.group){const group=$(key.group);return panel.contains(group)?[...group.querySelectorAll('[data-opt]')].find(el=>el.getAttribute('data-opt')===key.opt):null}
+ return [...panel.querySelectorAll(modalFocusSelector)].find(el=>key.attrs.every(([k,v])=>el.getAttribute(k)===v))
+}
+function closePanel(){
+ const modal=$('modal'),p=$('panel'),wasOpen=!modal.hidden,opener=modalOpener,epoch=++modalFocusEpoch;
+ modalOpener=null;modal.hidden=true;delete p.dataset.dialogLayout;p.removeAttribute('aria-labelledby');p.innerHTML='';$('garage').inert=false;$('race').inert=false;
+ // A custom catalogue/hub may focus its own trigger immediately. Respect that.
+ if(wasOpen&&opener)requestAnimationFrame(()=>{
+  if(epoch!==modalFocusEpoch||!modal.hidden||!modalFocusable(opener))return;
+  if(!modalFocusable(document.activeElement)||document.activeElement===document.body)opener.focus({preventScroll:true})
+ })
+}
+function dialog(name,html,back=closePanel){
+ const modal=$('modal'),p=$('panel'),active=document.activeElement,wasOpen=!modal.hidden,prior=wasOpen?modalFocusKey(active,p):null,epoch=++modalFocusEpoch;
+ if(!wasOpen)modalOpener=active!==document.body&&modalFocusable(active)?active:null;
+ clearKeys();modal.hidden=false;$('garage').inert=true;$('race').inert=true;delete p.dataset.dialogLayout;
+ p.innerHTML='<div class="head"><h2 id="gameDialogTitle">'+name+'</h2>'+(back?'<button aria-label="關閉" class="close">'+svg('close')+'</button>':'')+'</div>'+html;
+ p.setAttribute('aria-labelledby','gameDialogTitle');
+ if(back)p.querySelector('.close').onclick=back;
+ p.scrollTop=0;
+ requestAnimationFrame(()=>{
+  if(epoch!==modalFocusEpoch||modal.hidden||modalFocusable(document.activeElement)&&p.contains(document.activeElement))return;
+  const saved=findModalFocus(p,prior);
+  const first=modalFocusable(saved)?saved:[...p.querySelectorAll(modalFocusSelector)].find(modalFocusable);
+  if(first)first.focus({preventScroll:true});
+  else{p.tabIndex=-1;p.focus({preventScroll:true})}
+ })
+}
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Tab'||$('modal').hidden)return;
+ const p=$('panel'),choices=[...p.querySelectorAll(modalFocusSelector)].filter(modalFocusable);
+ if(!choices.length){e.preventDefault();p.tabIndex=-1;p.focus({preventScroll:true});return}
+ const i=choices.indexOf(document.activeElement);
+ if(i<0||e.shiftKey&&i===0||!e.shiftKey&&i===choices.length-1){
+  e.preventDefault();(e.shiftKey?choices[choices.length-1]:choices[0]).focus({preventScroll:true})
+ }
+},true);
 // Only settings and route selection: header/footer stay visible, body scrolls.
 function fixedDialog(layout,footer,scroll=0){
  const p=$('panel'),body=document.createElement('div');body.className='dialogBody';
@@ -1196,7 +1241,43 @@ addEventListener('keyup',e=>{if(bindings[e.code])hold(e.code,null)});
 addEventListener('blur',()=>{clearKeys();if(state==='racing'&&!sim?.online)paused()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='racing'){clearKeys();if(!sim?.online)paused()}});
 window.addEventListener('resize',()=>{resize();rasterBay();if((state==='pause'||state==='finish')&&sim)viewRace(sim,0)});
-window.addEventListener('contextmenu',e=>e.preventDefault());
+// Preserve native long-press text selection/copy in fields; race UI still blocks browser menus.
+const selectableGameField='input:not([type]),input[type="text"],input[type="search"],input[type="tel"],input[type="email"],input[type="url"],input[type="password"],textarea,[contenteditable="true"],[contenteditable="plaintext-only"]';
+window.addEventListener('contextmenu',e=>{if(!e.target?.closest?.(selectableGameField))e.preventDefault()});
+// Mobile keyboard may shrink only visualViewport, leaving a layout-height dialog hidden behind it.
+// Keep this scoped to real text fields in modal dialogs, not gameplay or standalone paint/plate booths.
+;(()=>{
+ const modal=$('modal'),panel=$('panel'),vv=window.visualViewport;
+ if(!modal||!panel||!vv)return;
+ let frame=0;
+ function clearKeyboardLayout(){
+  modal.classList.remove('modalKeyboard');
+  modal.style.removeProperty('--modal-keyboard-top');
+  modal.style.removeProperty('--modal-keyboard-height');
+ }
+ function fitKeyboard(){
+  frame=0;
+  const field=document.activeElement;
+  if(modal.hidden||!panel.contains(field)||!field?.matches?.(selectableGameField)){clearKeyboardLayout();return}
+  const height=vv.height,layout=window.innerHeight;
+  if(!Number.isFinite(height)||height<1||layout-height<90){clearKeyboardLayout();return}
+  const top=Math.max(0,Math.min(layout-height,Number(vv.offsetTop)||0));
+  modal.style.setProperty('--modal-keyboard-top',top+'px');
+  modal.style.setProperty('--modal-keyboard-height',height+'px');
+  modal.classList.add('modalKeyboard');
+  // Scroll only the existing dialog content, never the entire fixed game.
+  const scroller=field.closest('.netScrollBody')||panel,box=scroller.getBoundingClientRect(),r=field.getBoundingClientRect();
+  if(r.bottom>box.bottom-8)scroller.scrollTop+=r.bottom-box.bottom+8;
+  else if(r.top<box.top+8)scroller.scrollTop-=box.top-r.top+8
+ }
+ function schedule(){if(!frame)frame=requestAnimationFrame(fitKeyboard)}
+ document.addEventListener('focusin',schedule);
+ document.addEventListener('focusout',schedule);
+ vv.addEventListener('resize',schedule);
+ vv.addEventListener('scroll',schedule);
+ window.addEventListener('orientationchange',schedule);
+ if('MutationObserver' in window)new MutationObserver(schedule).observe(modal,{attributes:true,attributeFilter:['hidden']});
+})();
 function loop(now){
  // Match the three seconds to real time even if rendering stalls on a phone.
  let frameTime=max(0,(now-last)*.001);last=now;
@@ -1321,7 +1402,7 @@ select(pref.car);setSound();resize();introFilm.bind(async advance=>{
       img._brandLoad=image;watch.observe(img);
     }else image();
   }
-  function openRoot(restoreKey){
+  function openRoot(restoreKey,restoreScroll=0){
     stopWatch();
     if(state!=='garage')return;
     const data=groups();
@@ -1363,17 +1444,27 @@ select(pref.car);setSound();resize();introFilm.bind(async advance=>{
       const grid=node('div','brandCatalogGrid');data.fiction.forEach(g=>grid.append(groupCard(g,'brandCatalogFiction')));root.append(grid);
     }
     const choices=[...root.querySelectorAll('button[data-brand-key]')];
-    (choices.find(b=>b.dataset.brandKey===restoreKey)||choices[0])?.focus({preventScroll:true});
+    const restored=choices.find(b=>b.dataset.brandKey===restoreKey)||choices[0];
+    const panel=$('panel');
+    // Preserve the catalogue's actual vertical position when returning from a brand.
+    if(restoreKey&&restored){
+      panel.scrollTop=restoreScroll;
+      const view=panel.getBoundingClientRect(),card=restored.getBoundingClientRect(),head=panel.querySelector('.head')?.getBoundingClientRect(),visibleTop=Math.max(view.top,head?.bottom||view.top);
+      if(card.bottom>view.bottom-8)panel.scrollTop+=card.bottom-view.bottom+8;
+      else if(card.top<visibleTop+8)panel.scrollTop-=visibleTop-card.top+8
+    }
+    restored?.focus({preventScroll:true});
   }
   function openCars(key,label,cars){
     stopWatch();
     if(state!=='garage')return;
-    dialog('品牌車庫','<div id="brandCatalog" class="brandCatalog"></div>',()=>openRoot(key));
+    const rootScroll=$('panel').scrollTop;
+    dialog('品牌車庫','<div id="brandCatalog" class="brandCatalog"></div>',()=>openRoot(key,rootScroll));
     const root=document.getElementById('brandCatalog');
     const close=document.querySelector('#panel>.head>.close');
     if(close)close.setAttribute('aria-label','返回品牌分類');
     const top=node('div','brandCatalogHeader');
-    const back=button('brandCatalogBack','‹ 返回品牌',()=>openRoot(key));
+    const back=button('brandCatalogBack','‹ 返回品牌',()=>openRoot(key,rootScroll));
     const title=node('h3','brandCatalogTitle',label+' · '+cars.length+' 輛');
     top.append(back,title);root.append(top);
     const list=node('div','brandCatalogCars');
