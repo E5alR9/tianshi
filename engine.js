@@ -814,21 +814,27 @@ function wantNear(id){
   },5100)
  }).finally(()=>{entry.loading=false})
 }
+function hasCinema(id){return id===0||!!assets.has?.('media/cinema'+id+'.bin')}
 function wantCinema(id){
  const entry=buffers[id];
- if(id!==0||pref.quality<4||!ready||!entry||entry.cinema||entry.cinemaLoading||entry.cinemaRetryAt>performance.now())return;
+ if(!hasCinema(id)||pref.quality<4||!ready||!entry||entry.cinemaLoading||entry.cinemaRetryAt>performance.now())return;
+ if(entry.cinema){entry.cinemaUsedAt=performance.now();return;}
  if(!gl.getExtension('OES_element_index_uint'))return;
- const key='media/cinema0.bin',fleet=buffers;entry.cinemaLoading=true;
+ const key='media/cinema'+id+'.bin',fleet=buffers;entry.cinemaLoading=true;
  if(!meshData.has(key))meshData.set(key,assets.read(key,true).then(blob=>blob.arrayBuffer()).catch(e=>{meshData.delete(key);throw e}));
  meshData.get(key).then(data=>{
   if(!ready||buffers!==fleet||gl.isContextLost())return;
-  entry.cinema=upload(data);dirty=true;
+  // Only the VANTA's authored film project uses its dedicated material values.
+  // Any other wide model carries its own geometry, while the original material IDs remain intact.
+  entry.cinema=upload(data);entry.cinema.filmMaterials=id===0;entry.cinemaUsedAt=performance.now();dirty=true;
+  const stale=fleet.map((item,i)=>({item,i})).filter(x=>x.i!==id&&x.item?.cinema).sort((a,b)=>b.item.cinemaUsedAt-a.item.cinemaUsedAt).slice(1);
+  for(const {item,i} of stale){const b=item.cinema;gl.deleteBuffer(b.v);gl.deleteBuffer(b.i);if(b.rims)gl.deleteBuffer(b.rims);item.cinema=null;meshData.delete('media/cinema'+i+'.bin');}
   if(sim&&state!=='racing')viewRace(sim,0)
  }).catch(e=>{console.warn('Cinema mesh unavailable',e.message);entry.cinemaRetryAt=performance.now()+10000}).finally(()=>{entry.cinemaLoading=false})
 }
 function vehicleMesh(id,ai=false){
  const entry=buffers[id];if(!entry)return null;
- if(id===0&&!ai&&pref.quality>=4){wantCinema(id);if(entry.cinema)return entry.cinema}
+ if(!ai&&pref.quality>=4&&hasCinema(id)){wantCinema(id);if(entry.cinema)return entry.cinema}
  return entry.near||entry.far
 }
 function warmRaceModels(cars){for(const car of cars)wantNear(car.model.i)}
@@ -878,7 +884,7 @@ function renderCar(id,r,u,d,center,lens,wheel=0,brake=0,jet=0,night=0,reflection
    const w=driver.phys.wheels[j];p.u('uRigidCenter['+j+']',...w.center);p.u('uRigidRest['+j+']',...w.rest);p.u('uRigidRotation['+j+']',...w.rotation);p.u('uRigidKnuckle['+j+']',...w.knuckle)
   }
  }
- p.u('uCinema',buf.cinema?1:0);p.u('uPhysical',pref.quality>=3?1:0);p.u('uAxle',...buf.ax);p.u('uRight',...r);p.u('uUp',...u);p.u('uLook',...d);p.u('uCenter',...center);
+ p.u('uCinema',buf.filmMaterials?1:0);p.u('uDetailMesh',buf.cinema?1:0);p.u('uPhysical',pref.quality>=3?1:0);p.u('uAxle',...buf.ax);p.u('uRight',...r);p.u('uUp',...u);p.u('uLook',...d);p.u('uCenter',...center);
  p.u('uDynamics',driver?.rack||0,driver?.lean||0,driver?.heave||0,base.halfWidth);
  p.u('uPitch',driver?bodyPitch(scene.track,driver):0);
  p.u('uMotion',driver?.d||0,heading,driver?(tunnel?2:1):0);

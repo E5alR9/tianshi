@@ -24,6 +24,23 @@ class ShuffleBag{
 const radio=(()=>{
  const modes=['lobby','race'],shelf=window.TIANSHI_MUSIC,bags={lobby:new ShuffleBag,race:new ShuffleBag};
  const inFilm=()=>$('film')?.hidden===false, fading=new Set();
+ // Each fetch is associated with the selected track, including when a deck is reused.
+ let loadSerial=0;
+ // Silent PCM is only used to activate the iOS media element during a real gesture.
+ let primingURL=null;
+ function primeIOS(deck){
+  if(!ios||!deck.loading||deck.primed||document.hidden||inFilm())return;
+  if(navigator.userActivation&&!navigator.userActivation.isActive)return;
+  if(!primingURL){
+   const bytes=new Uint8Array(8044).fill(128,44),view=new DataView(bytes.buffer);
+   for(const [offset,text] of [[0,"RIFF"],[8,"WAVE"],[12,"fmt "],[36,"data"]])for(let i=0;i<text.length;i++)bytes[offset+i]=text.charCodeAt(i);
+   view.setUint32(4,8036,true);view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,1,true);view.setUint32(24,8000,true);view.setUint32(28,8000,true);view.setUint16(32,1,true);view.setUint16(34,8,true);view.setUint32(40,8000,true);
+   primingURL=URL.createObjectURL(new Blob([bytes],{type:"audio/wav"}))
+  }
+  const token=deck.loadToken;
+  deck.primed=true;deck.audio.loop=true;deck.audio.src=primingURL;
+  try{deck.audio.play()?.catch(()=>{if(deck.loading&&deck.loadToken===token)deck.primed=false})}catch{deck.primed=false}
+ }
  const labels={lobby:'大廳',race:'比賽'};
  let active='lobby',playing=null,sceneMusic='lobby',blocked=false,gesture=false,ac,db,memoryOnly=false;
  let recoveryTimers=[],recovering=false,fromBackground=false;
@@ -32,17 +49,17 @@ const radio=(()=>{
  const timestamp=t=>Number.isFinite(t)?Math.floor(Math.round(t)/60)+':'+String(Math.round(t)%60).padStart(2,'0'):'–:––';
  function showTime(){
   const b=$('audioTime'),deck=playing;if(!b)return;
-  b.textContent=deck?timestamp(deck.audio.currentTime||0)+' / '+timestamp(deck.audio.duration):'';
-  $('tuneProgress').value=deck&&deck.audio.duration?(deck.audio.currentTime||0)/deck.audio.duration:0
+  b.textContent=deck?timestamp(deck.loading?0:deck.audio.currentTime||0)+' / '+timestamp(deck.loading?deck.item.seconds:deck.audio.duration):'';
+  $('tuneProgress').value=deck&&!deck.loading&&deck.audio.duration?(deck.audio.currentTime||0)/deck.audio.duration:0
  }
  const ui=()=>{
   const activeTrack=playing?.item;
-  $('radio').classList.toggle('playing',!!playing&&!blocked);
+  $('radio').classList.toggle('playing',!!playing&&!playing.loading&&!blocked);
   $('radio').title=activeTrack?'車載音樂 · '+activeTrack.title:'車載音樂';
   if(!$('nowSong'))return;
   showTime();
-  $('nowSong').textContent=(!pref.bgm?'音樂已關閉':blocked?'點一下繼續播放':playing?playing.item.title:labels[active]+'暫無音樂');
-  $('nowWhere').textContent=labels[active]+(active===sceneMusic?'　隨機播放':'　試聽')+(playing?.item?.src?'　/　Gemini':'');
+  $('nowSong').textContent=(!pref.bgm?'音樂已關閉':blocked?'點一下繼續播放':playing?playing.item.title+(playing.loading?' · …':''):labels[active]+'暫無音樂');
+  $('nowWhere').textContent=labels[active]+(active===sceneMusic?'　隨機播放':'　試聽')+((playing?.item?.src||playing?.item?.packed)?'　/　Gemini':'');
   $('nextSong').disabled=!pref.bgm||!available().length;
   $('bgSwitch').textContent=pref.bgm?'開啟':'關閉';$('bgSwitch').classList.toggle('on',pref.bgm);
   document.querySelectorAll('#songList .song').forEach(b=>b.classList.toggle('now',b.track===playing?.item))
@@ -62,12 +79,12 @@ const radio=(()=>{
  }
  function volume(){return pref.vol*(state==='pause'?.33:state==='finish'?.75:1)}
  function fade(){
-  const prev=playing;if(!prev)return;playing=null;
+  const prev=playing;if(!prev)return;playing=null;prev.loading=false;prev.loadToken=++loadSerial;
   prev.audio.onended=prev.audio.onerror=prev.audio.ontimeupdate=prev.audio.onloadedmetadata=prev.audio.onplaying=null;
   fading.add(prev);gain(prev,0,.44);setTimeout(()=>{
    fading.delete(prev);
-   clearInterval(prev.fader);prev.audio.pause();prev.audio.removeAttribute('src');prev.audio.load();
-   if(prev.url)URL.revokeObjectURL(prev.url);
+   clearInterval(prev.fader);prev.audio.pause();prev.audio.loop=false;prev.audio.removeAttribute('src');prev.audio.load();
+   if(prev.url)URL.revokeObjectURL(prev.url);prev.url=null;
    prev.source?.disconnect();prev.node?.disconnect()
   },540)
  }
@@ -76,25 +93,34 @@ const radio=(()=>{
   deck.item.failed=true;toast('此音檔無法播放，已跳過');next()
  }
  function play(deck){
+  if(deck.loading)return;
   blocked=false;
   ac?.resume().catch(()=>{});
+  const token=deck.loadToken;
   try{
    deck.audio.play()?.catch(e=>{
-    if(playing!==deck||document.hidden||e.name==='AbortError')return;
+    if(playing!==deck||deck.loadToken!==token||document.hidden||e.name==='AbortError')return;
      if(recovering&&e.name!=='NotAllowedError')return;
     if(e.name==='NotAllowedError'){blocked=true;ui()}else fail(deck)
    });
   }catch{fail(deck)}
  }
  function next(pick=null,reuse=false){
-  let previous=reuse?playing:null;
+  // Keep the user-unlocked media element on iOS, even on a scene switch.
+  let previous=(reuse||ios)?playing:null;
   if(previous){
+   previous.loadToken=++loadSerial;previous.loading=false;
+   previous.audio.onended=previous.audio.onerror=previous.audio.ontimeupdate=previous.audio.onloadedmetadata=previous.audio.onplaying=null;
+   previous.audio.pause();previous.audio.loop=false;previous.audio.removeAttribute('src');previous.audio.load();
    if(previous.url)URL.revokeObjectURL(previous.url);
    previous.url=null;playing=null
   }else fade();
   blocked=false;
-  if(inFilm()||!pref.bgm||!gesture||document.hidden){ui();return}
-  const bag=bags[active],item=pick||bag.choose(available());if(!item){ui();return}
+  if(inFilm()||!pref.bgm||!gesture||document.hidden){
+   previous?.source?.disconnect();previous?.node?.disconnect();if(previous)clearInterval(previous.fader);
+   ui();return
+  }
+  const bag=bags[active],item=pick||bag.choose(available());if(!item){previous?.source?.disconnect();previous?.node?.disconnect();if(previous)clearInterval(previous.fader);ui();return}
   if(pick){
    if(!bag.rest.length){
     bag.rest=available();
@@ -103,17 +129,34 @@ const radio=(()=>{
    bag.rest=bag.rest.filter(x=>x!==pick);bag.last=pick
   }
   const audio=previous?.audio||new Audio(),deck=playing=previous||{item,audio};
-  deck.item=item;audio.playsInline=true;
+  deck.item=item;deck.restoreTime=null;deck.loading=false;deck.primed=false;deck.loadToken=++loadSerial;audio.playsInline=true;
   audio.preload='auto';
   if(!previous)try{
    ac??=new (window.AudioContext||window.webkitAudioContext)();
    let src=ac.createMediaElementSource(audio),gn=ac.createGain();
    gn.gain.value=0;src.connect(gn);gn.connect(ac.destination);deck.source=src;deck.node=gn
   }catch{audio.volume=0}
-  audio.ontimeupdate=audio.onloadedmetadata=()=>{if(playing===deck)showTime()};
-  audio.onplaying=()=>{if(playing===deck){blocked=false;if(!deck.node||ac?.state==='running'){recovering=false;fromBackground=false}ui()}};
-  audio.onended=()=>{if(playing===deck)next(null,true)};audio.onerror=()=>{if(!document.hidden&&!recovering)fail(deck)};
+  audio.ontimeupdate=audio.onloadedmetadata=()=>{if(playing===deck&&!deck.loading)showTime()};
+  audio.onplaying=()=>{if(playing===deck&&!deck.loading){blocked=false;if(!deck.node||ac?.state==='running'){recovering=false;fromBackground=false}ui()}};
+  audio.onended=()=>{if(playing===deck&&!deck.loading)next(null,true)};audio.onerror=()=>{if(!deck.loading&&!document.hidden&&!recovering)fail(deck)};
   const fallback=item.alt&&audio.canPlayType&&!audio.canPlayType('audio/mp4; codecs="mp4a.40.2"');
+  if(item.packed){
+   deck.loading=true;
+   const token=deck.loadToken;
+   // Resume while the initiating gesture is active; if Safari still requires
+   // a second gesture for HTMLMediaElement.play, show the existing tap notice.
+   ac?.resume().catch(()=>{});
+   primeIOS(deck);
+   const request=typeof packed==="undefined"?fetch(item.packed).then(r=>{if(!r.ok)throw Error("Missing audio");return r.blob()}):packed.read(item.packed,true);
+   request.then(blob=>{
+    if(playing!==deck||deck.loadToken!==token)return;
+    deck.loading=false;audio.pause();audio.loop=false;
+    deck.url=URL.createObjectURL(new Blob([blob],{type:'audio/mpeg'}));
+    audio.src=deck.url;
+    if(!document.hidden&&!inFilm()&&pref.bgm){play(deck);gain(deck,volume())}ui()
+   }).catch(()=>{if(playing===deck&&deck.loadToken===token){deck.loading=false;deck.audio.pause();deck.audio.loop=false;fail(deck)}});
+   ui();return
+  }
   audio.src=item.file?(deck.url=URL.createObjectURL(item.file)):(fallback?item.alt:item.src);
   play(deck);gain(deck,volume());ui()
  }
@@ -139,7 +182,7 @@ const radio=(()=>{
  function recover(trusted=false){
   if(inFilm()||!gesture||!pref.bgm||document.hidden)return;
   if(!playing){if(available().length)next();return}
-  const deck=playing;recovering=true;
+  const deck=playing;if(deck.loading){ac?.resume().catch(()=>{});if(trusted)primeIOS(deck);return}recovering=true;
   if(trusted&&ios&&fromBackground&&deck.node&&ac?.state==='interrupted'){nativeRecovery(deck);fromBackground=false;return}
   if(deck.audio.error&&deck.restoreTime!=null){try{deck.audio.load();deck.audio.addEventListener('loadedmetadata',()=>{if(playing===deck)try{deck.audio.currentTime=deck.restoreTime}catch{}},{once:true})}catch{}}
   ac?.resume().catch(()=>{});
@@ -150,14 +193,14 @@ const radio=(()=>{
   clearRecovery();recover();
   for(const delay of [180,700,1600])recoveryTimers.push(setTimeout(()=>{
    if(!playing||playing.audio.paused||(playing.node&&ac?.state!=='running'))recover();
-   if(delay===1600){recovering=false;if(playing&&!playing.audio.paused&&(!playing.node||ac?.state==='running'))fromBackground=false;else if(playing){blocked=true;ui()}}
+   if(delay===1600){recovering=false;if(playing?.loading)return;if(playing&&!playing.audio.paused&&(!playing.node||ac?.state==='running'))fromBackground=false;else if(playing){blocked=true;ui()}}
   },delay))
  }
  function touch(event){
   if(inFilm())return;
   gesture=true;if(!pref.bgm||document.hidden)return;
   if(!playing&&available().length)next();
-  else if(playing&&(blocked||playing.audio.paused||playing.node&&ac?.state!=='running'))recover(!!event?.isTrusted);
+  else if(playing&&(playing.loading||blocked||playing.audio.paused||playing.node&&ac?.state!=='running'))recover(!!event?.isTrusted);
   else if(ac&&ac.state!=='running')ac.resume().catch(()=>{})
  }
  function use(kind){active=sceneMusic=kind;next()}
@@ -214,7 +257,7 @@ const radio=(()=>{
     pref.bgm=true;persist();t.failed=false;active=pane;next(t);list()
    };
    row.append(name);
-   if(t.src){const len=document.createElement('small');len.textContent=timestamp(t.seconds);row.append(len)}
+   if(t.src||t.packed){const len=document.createElement('small');len.textContent=timestamp(t.seconds);row.append(len)}
    if(t.key){
     const x=document.createElement('button');x.innerHTML=svg('close');x.setAttribute('aria-label','移除 '+t.title);x.onclick=async()=>{
      if(!confirm('從'+labels[pane]+'歌單移除「'+t.title+'」？'))return;

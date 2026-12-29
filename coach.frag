@@ -7,7 +7,7 @@ uniform vec4 uWheel,uProbe,uCamera;
 uniform vec2 uMood;
 uniform sampler2D uStreet,uPlate,uGarageSky;
 uniform samplerCube uLocalEnv;
-uniform float uHasLocal,uPhoto,uStudioHDR,uCinema,uPhysical,uGarageEnvHDR;
+uniform float uHasLocal,uPhoto,uStudioHDR,uCinema,uDetailMesh,uPhysical,uGarageEnvHDR;
 float sat(float x){return clamp(x,0.,1.);}
 float sq(float x){return x*x;}
 float fresnel(float v){float a=1.-v;return a*a*a*a*a;}
@@ -245,7 +245,7 @@ void main(){
  vec3 transverse=vec3(uRight.x,uUp.x,uLook.x);
  // High-detail geometry determines the reflection normal; retain only a
  // small correction on the legacy meshes and none on cinematic topology.
- float opticalCorrection=uCinema>.5?0.:uPhysical>.5?.35:1.;
+ float opticalCorrection=uDetailMesh>.5?0.:uPhysical>.5?.35:1.;
  if(m==1.){
   float side=smoothstep(.64,.94,abs(dot(N,transverse)));
   float skin=side*(1.-smoothstep(.68,1.51,abs(local.y)))*smoothstep(.16,.32,local.z);

@@ -89,11 +89,11 @@ const online=(()=>{
   if(until&&Date.now()>=until)return fail(messages.EXPIRED);
   const hello=identity?{kind:'resume',token:identity.token,code:identity.code}:handshake;
   let w;
-  try{w=wire=socket(hello)}catch{return lost(local?4100:0)}
+  try{w=wire=socket(hello);if(rigidTransport())w.binaryType='arraybuffer'}catch{return lost(local?4100:0)}
   handTimer=setTimeout(()=>{if(wire===w)lost(0)},until?min(7000,max(1,until-Date.now())):7000);
   w.onopen=()=>{
    if(w!==wire)return;
-   send({...hello,t:'hello'});alive=Date.now();send({t:'ping',at:alive,ts:alive});
+   send({...hello,t:'hello',...(rigidTransport()?{compact:1}:{})});alive=Date.now();send({t:'ping',at:alive,ts:alive});
    timer=setInterval(()=>{
     if(Date.now()-alive>9500)return lost(0);
     const stamp=Date.now();send({t:'ping',at:stamp,ts:stamp});remember()
@@ -101,7 +101,7 @@ const online=(()=>{
   };
   w.onmessage=e=>{
    if(w!==wire)return;
-   let data;try{data=JSON.parse(e.data)}catch{return fail(messages.PROTOCOL)}
+   let data;try{data=typeof e.data==='string'?JSON.parse(e.data):decodeCompactFrame(e.data,room)}catch{return fail(messages.PROTOCOL)}
    alive=Date.now();receive(data)
   };
   w.onclose=e=>{if(wire===w)lost(e.code)}
@@ -113,6 +113,25 @@ const online=(()=>{
   lounge.busy(options.kind==='join'?'加入房間中…':options.kind==='match'?'尋找車手…':'建立房間中…');
   dial()
  }
+ // BEGIN shared compact-frame decoder
+ function decodeCompactFrame(data,room){
+  const d=data instanceof ArrayBuffer?new DataView(data):new DataView(data.buffer,data.byteOffset,data.byteLength);let o=0;
+  const u8=()=>d.getUint8(o++),u16=()=>{const v=d.getUint16(o,true);o+=2;return v},i16=()=>{const v=d.getInt16(o,true);o+=2;return v},u32=()=>{const v=d.getUint32(o,true);o+=4;return v},i32=()=>{const v=d.getInt32(o,true);o+=4;return v},f32=()=>{const v=d.getFloat32(o,true);o+=4;return v},f64=()=>{const v=d.getFloat64(o,true);o+=8;return v};
+  const vec=n=>Array.from({length:n},f32),unit=n=>{const a=Array.from({length:n},()=>i16()/32767),m=Math.hypot(...a);if(!Number.isFinite(m)||m<.1)throw Error('bad compact rotation');return a.map(v=>v/m)};
+  if(d.byteLength<29||u32()!==0x32525354||!room?.players)throw Error('unsupported compact frame');
+  const round=u32(),tick=u32(),ts=f64(),elapsed=f32(),countdown=f32(),n=u8();if(!n||n>8||![ts,elapsed,countdown].every(Number.isFinite))throw Error('invalid compact frame');
+  const players=[],seen=new Set();
+  for(let i=0;i<n;i++){
+   const slot=u8(),model=u8(),member=room.players.find(p=>p.slot===slot);if(!member||member.model!==model||seen.has(slot))throw Error('unknown compact slot');seen.add(slot);
+   const ack=i32(),nitro=u8(),rank=u8(),lap=u16(),checkpoint=u16(),contactCount=u8(),dnf=!!u8(),finishVal=f32(),speed=f32(),position=vec(3),rotation=unit(4),velocity=vec(3),angular=vec(3),up=unit(3);
+   const wheels=[];for(let j=0;j<4;j++){const p=position.map(v=>v+i16()/1000),q=unit(4),knuckle=unit(4),contact=!!u8();wheels.push({position:p,rotation:q,knuckle,contact})}
+   const l=u16();if(o+l*4>d.byteLength)throw Error('compact lapTimes length');const lapTimes=Array.from({length:l},f32);
+   if(![speed,...position,...velocity,...angular,...lapTimes].every(Number.isFinite)||(!Number.isNaN(finishVal)&&!Number.isFinite(finishVal)))throw Error('bad compact values');
+   players.push({id:member.id,slot,model,livery:member.livery,ack,nitro,rank,lap,checkpoint,contactCount,dnf,finish:Number.isNaN(finishVal)?null:finishVal,speed,position,rotation,velocity,angular,up,wheels,lapTimes});
+  }
+  if(o!==d.byteLength)throw Error('compact trailing bytes');return {t:'frame',round,tick,ts,elapsed,countdown,players}
+ }
+ // END shared compact-frame decoder
  function receive(d){
   if(d.t==='error')return (d.fatal?fail:toast)(messages[d.error]||'連線失敗，請重新進入。');
   if(d.t==='welcome'){
