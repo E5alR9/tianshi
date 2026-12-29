@@ -29,16 +29,41 @@ uniform vec2 bulbSize;
 uniform sampler2D surface,lightMap,signMap,skyPlate,coastMirror,districtMap;
 uniform vec4 mirrorInfo;
 uniform float size,halfRoad,useStreet,hasSky;
-uniform float realism,worldDetail;
+uniform float realism,worldDetail,routeOpen;
+uniform vec4 raceWeather; // enabled, cloud cover, haze, rain
+uniform vec3 raceSkyLow,raceSkyHigh;
+uniform float raceSkySeed,raceExposure;
 uniform samplerCube streetEnv;
 float hash(vec2 p){vec3 v=fract(vec3(p.xyx)*.1031);v+=dot(v,v.yzx+33.33);return fract((v.x+v.y)*v.z);}
 float band(float d,float r,float aa){return 1.-smoothstep(r,r+aa,abs(d));}
 vec3 haze(){
+ if(raceWeather.x>.5)return raceSkyLow;
  return mix(mix(vec3(.87,.63,.55),vec3(.14,.19,.31),state.x),vec3(.72,.78,.81),state.y);
 }
 // Use the original bay art for distant clouds and shore only. A continuous
 // angular mapping keeps it fixed to the world as cameras and paint probes turn.
 vec3 skySample(vec3 ray,float blur){
+ if(raceWeather.x>.5){
+  float elev=max(0.,ray.y),high=smoothstep(-.035,.84,ray.y);
+  vec3 air=mix(raceSkyLow,raceSkyHigh,high);
+  float glow=pow(max(0.,dot(ray,sun)),7.);
+  vec3 solar=mix(vec3(1.,.73,.42),vec3(.55,.67,.91),state.x);
+  air+=solar*glow*(.14+.17*(1.-state.x))*(1.-raceWeather.y*.78);
+  // Existing mip-filtered noise tile, world-angular cloud projection and
+  // seeded drift. No new sky image or repeated fixed sunset photograph.
+  vec2 cloudUV=ray.xz/(.22+elev)*.12+vec2(raceSkySeed*.047,raceSkySeed*.071);
+  float broad=texture2D(surface,cloudUV,blur*.36).b;
+  float detail=texture2D(surface,cloudUV*2.21+vec2(.17,.43),blur*.35).g;
+  float field=.72*broad+.28*detail,threshold=mix(.70,.30,raceWeather.y);
+  float clouds=smoothstep(threshold-.085,threshold+.10,field)*smoothstep(-.05,.062,ray.y);
+  vec3 bright=mix(vec3(.91,.93,.94),vec3(.135,.18,.26),state.x);
+  bright=mix(bright,vec3(.44,.49,.56)*(1.-state.x*.62),raceWeather.w*.78);
+  vec3 shaded=mix(air*.65,bright,.59+.36*smoothstep(.30,.64,field));
+  air=mix(air,shaded,clouds*(.74+.25*raceWeather.y));
+  float disc=smoothstep(.99953,.99984,dot(ray,sun))*(1.-clouds)*smoothstep(.03,.12,ray.y);
+  air=mix(air,mix(vec3(1.,.94,.78),vec3(.79,.86,1.),state.x),disc*(1.-raceWeather.z*.83));
+  return mix(air,raceSkyLow,raceWeather.z*.48*(1.-high*.4));
+ }
  if(hasSky<.5){
   float high=smoothstep(-.015,.73,ray.y);
   vec3 dusk=mix(vec3(.94,.50,.31),vec3(.17,.22,.39),high);
@@ -104,7 +129,7 @@ float mastShadow(mat2 rot,vec2 delta,vec2 key,float h){
  return 1.-smoothstep(.0,.10+.34*up,edge);
 }
 float shadow(vec4 car,vec2 coords,float surfaceHeight){
- float dz=mod(coords.y-car.y+size*.5,size)-size*.5;
+ float dz=routeOpen>.5?coords.y-car.y:mod(coords.y-car.y+size*.5,size)-size*.5;
  vec2 delta=vec2(coords.x-car.x,dz);
  if(max(abs(delta.x),abs(delta.y))>9.)return 0.;
  float h=clamp(car.z-surfaceHeight,0.,7.);
@@ -216,6 +241,9 @@ void main(){
   float sunPath=pow(max(0.,dot(-worldView,normalize(sun.xz))),8.);
   float wet=.32+.68*smoothstep(.27,.73,patch+.18*(stone.r-.5));
   if(realism>.5)wet=mix(.20,.44,night)*(.55+.45*smoothstep(.33,.72,patch));
+  float rain=step(.5,raceWeather.x)*raceWeather.w*(1.-step(color.r,.09));
+  wet=mix(wet,.80+.19*patch,rain);
+  c*=1.-.19*rain;
   vec3 sunset=mix(vec3(.27,.122,.058),vec3(.060,.070,.185),night);
   c+=sunset*(.12+sunPath*mix(.88,.34,night))*wet*(.52+.48*stone.g);
   c+=mix(vec3(.075,.048,.035)*(.22+.78*pow(y,3.)),vec3(.016,.015,.040),night)*wet;
@@ -223,10 +251,11 @@ void main(){
   vec3 view=normalize(origin-worldPos);
   vec3 reflected=reflect(-view,vec3(0.,1.,0.));
   float horizon=pow(1.-max(view.y,.0),4.);
+  if(rain>.5)c+=skySample(reflected,2.8)*(.055+.24*horizon)*wet;
   if(useStreet>.5&&depth<100.){
    vec3 normal=normalize(vec3(.021*(stone.g-.5),1.,.029*(patch-.5)));
    vec3 street=textureCube(streetEnv,reflect(-view,normal),2.8).rgb;
-   c+=street*(.04+.21*night)*horizon*wet*(1.-smoothstep(45.,100.,depth));
+   c+=street*(.04+.21*night+.26*rain)*horizon*wet*(1.-smoothstep(45.,100.,depth));
   }
   if(realism>.5&&worldDetail>.5&&depth<65.){
    // Two cheap nearby texture reads approximate aggregate slope, mip-filtered.
@@ -261,7 +290,7 @@ void main(){
    float tile=mod(floor((x+14.)/.55)+floor(z/.55),2.);
    c=mix(c,mix(vec3(.12,.13,.14),marking,tile),.81);
   }
-  vec4 baked=texture2D(lightMap,vec2(.5+x/(2.*(halfRoad+mix(14.,4.,state.y))),fract(z/size)));
+  vec4 baked=texture2D(lightMap,vec2(.5+x/(2.*(halfRoad+mix(14.,4.,state.y))),(routeOpen>.5?clamp(z/size,0.,1.):fract(z/size))));
   float occ=baked.r;
   c*=mix(vec3(1.),mix(vec3(.56,.63,.72),vec3(.85,.89,.95),night),occ);
   float streak=.52+.32*patch+.16*stone.g;
@@ -502,7 +531,7 @@ void main(){
     float seam=band(mod(info.x,1.16)-.58,.012,.022)+band(mod(info.y,1.6)-.8,.012,.022);
     c*=.91+.11*grit-.075*seam;
     if(state.y<.5){
-     vec4 street=texture2D(lightMap,vec2(.5+info.x/(2.*(halfRoad+14.)),fract(info.y/size)));
+     vec4 street=texture2D(lightMap,vec2(.5+info.x/(2.*(halfRoad+14.)),(routeOpen>.5?clamp(info.y/size,0.,1.):fract(info.y/size))));
      c*=1.-mix(.29,.13,night)*street.r;
      if(night>.5)c+=neonColour(street)*(.70+.55*grit);
     }
@@ -515,8 +544,15 @@ void main(){
   }
  }
 
+ if(raceWeather.x>.5){
+  // Tunnels have their own luminaires, not outdoor weather exposure.
+  bool enclosed=(m<.5&&color.r<.09)||(m>5.5&&m<6.5)||(m>7.5&&m<8.5);
+  if(!enclosed)c*=raceExposure;
+  float air=1.-exp(-max(0.,depth-mix(34.,5.,raceWeather.z))*mix(.0015,.025,raceWeather.z));
+  fog=max(fog,air*(enclosed?.30:1.));
+ }
  if(receiver>.0)c+=receiver*vehicleLight();
- gl_FragColor=vec4(mix(c,haze(),min(.90,fog)),1.);
+ gl_FragColor=vec4(mix(c,haze(),min(raceWeather.x>.5?.96:.90,fog)),1.);
 }`;
 
 // The surface tile packs aggregate, binder variation and a band-limited cloud field.
@@ -568,7 +604,7 @@ function roadLighting(t,sun){
   for(let p of sorted)append(lower,p);
   for(let i=sorted.length-1;i>=0;i--)append(upper,sorted[i]);
   lower.pop();upper.pop();let hull=lower.concat(upper);
-  for(const wrap of [0,...(d<130?[t.L]:d>t.L-130?[-t.L]:[])]){
+  for(const wrap of (t.sprint?[0]:[0,...(d<130?[t.L]:d>t.L-130?[-t.L]:[])])){
    g.beginPath();for(const p of hull)g.lineTo((p[0]+extent)*sx,(p[1]+d+wrap)*sy);
    g.closePath();g.fill()
   }
@@ -609,11 +645,12 @@ function roadLighting(t,sun){
   }else gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,w,h,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,mask);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.generateMipmap(gl.TEXTURE_2D);
-  return {tex,at(x,d){
-   const col=limit((x+extent)*sx-.5,0,w-1),row=mod(d*sy-.5,h),a=floor(col),b=floor(row);
-   const read=(i,j)=>mask[(j%h)*w+min(i,w-1)]/255;
-   return mix(mix(read(a,b),read(a+1,b),col-a),mix(read(a,b+1),read(a+1,b+1),col-a),row-b)
-  }}
+  function sample(x,d,read){
+   const col=limit((x+extent)*sx-.5,0,w-1),row=t.sprint?limit(d*sy-.5,0,h-1):mod(d*sy-.5,h),a=floor(col),b=floor(row);
+   const at=(i,j)=>read((t.sprint?min(j,h-1):j%h)*w+min(i,w-1));
+   return mix(mix(at(a,b),at(a+1,b),col-a),mix(at(a,b+1),at(a+1,b+1),col-a),row-b)
+  }
+  return {tex,at:(x,d)=>sample(x,d,i=>mask[i]/255),lightAt:(x,d)=>spills?sample(x,d,i=>min(1,spills[i*3]+.65*spills[i*3+1]+.65*spills[i*3+2])):0}
  }
  return {box,emit,finish}
 }
@@ -808,8 +845,8 @@ function elevatedRoad(t,d){
  const f=mod(d,t.L)/t.L;
  return !isTunnel(t,d)&&(t.index===2?(f<.28||f>.84||f>.46&&f<.66):f>.734&&f<.85)
 }
-function buildWorld(t){
- if(!ready||scene?.track===t)return;
+function buildWorld(t,visual=raceVisualProfile({track:t})){
+ if(!ready||scene?.track===t&&scene?.visual?.key===visual.key)return;
  if(scene){
   gl.deleteBuffer(scene.vbo);if(scene.geoVbo)gl.deleteBuffer(scene.geoVbo);gl.deleteTexture(scene.illumination.tex);
   for(const tex of scene.probe.maps)gl.deleteTexture(tex);
@@ -819,7 +856,7 @@ function buildWorld(t){
  // Beach objects and bridge foundations all share one absolute water plane.
  const seaLevel=t.longRoute?(t.index===0?0:t.index===1?-12:18):min(-16.5,t.pts.reduce((low,p)=>min(low,p.y),Infinity)-8);
  const waterOffset=d=>seaLevel-t.view(d).y;
- const Wd=t.width,night=t.index===1,bridge=t.index===2,sun=courseSun(t.index),lighting=roadLighting(t,sun);
+ const Wd=t.width,night=t.index===1,bridge=t.index===2,sun=visual.legacy?courseSun(t.index):visual.sun,lighting=roadLighting(t,sun);
  let verts=new Float32Array(t.N*9*(t.speedTrial?60:t.longRoute?135:450)),ptr=0,first=[],road=night?0x232c38:bridge?0x494c4e:0x494749;
  const steel=night?0x424c57:0x697477,line=night?0x6bb4c0:0xcaa773,accent=night?0xd57989:0xd3b366;
  let ci=0,geo=[],geoFirst=[],lod=false;
@@ -1367,7 +1404,7 @@ function buildWorld(t){
    block(d,x-side*1.9,y,.76,.15,.36,steel,0x4c5154);
    block(d,x-side*1.91,y-.035,.56,.056,.29,night?0xffe1af:0xd5d1bc,night?0xf5deb7:0xaaa89d);
    lighting.box(d,post,.1,.18,7,.25);
-   if(night)lighting.emit(d,x-side*1.9,7.1,0,.78,0)
+   if(night||!visual.legacy&&visual.night>.5)lighting.emit(d,x-side*1.9,7.1,0,.78,0)
   }
  }
  // Roadside geometry is visual only: every piece terminates beyond the driveable edge
@@ -1525,7 +1562,13 @@ function buildWorld(t){
    span(a,b,-Wd,Wd,0,0,tunnel?0x161d25:road,elevated?.10:0);
    // Lane-scale paved shoulders and actual physical guard positions.
    if(i%3===0)for(const lane of [-Wd*.5,0,Wd*.5])span(a,b,lane-.065,lane+.065,.014,.014,0xe5e5db);
-   if(i===0||i===15||i%260===100)gantry(a,i===0||i===15);
+   if(t.sprint){
+    // Distinct staging gantry and actual finish gate; runoff remains physical.
+    if(i===12||a===t.finishDistance)gantry(a,true);
+    else if(i%260===100&&a<t.finishDistance-100)gantry(a,false);
+    if(a===t.finishDistance||i===12){for(let k=0;k<20;k++){let l=-Wd+k*Wd/10;span(a,b,l,l+Wd/10,.026,.026,k%2?0xf2eadd:0x292d34)}}
+    if(i===0||i===t.N-1){const end=i===0?0:t.L;block(end,0,-.10,2*Wd+.12,2.14,.28,0x87857a,0x676861);for(let k=0;k<10;k++)block(end,-Wd+(k+.5)*Wd/5,.8,Wd/5-.025,.42,.34,k%2?0xe6d291:0x2e3540,0x535753);face(P(end,-Wd,0),P(end,Wd,0),P(end,Wd,-14),P(end,-Wd,-14),0x64665b,1.46)}
+   }else if(i===0||i===15||i%260===100)gantry(a,i===0||i===15);
    for(const side of [-1,1]){
     const x=Wd*side;
     barrier(a,side,elevated,tunnel);fixtures(i,a,side,tunnel);roadSupport(a,b,side,elevated,tunnel,urban,t.index===0&&side>0&&['coast','harbor'].includes(sector));
@@ -1574,7 +1617,23 @@ function buildWorld(t){
        if(i%12===0){const pos=bank(a,2),v=t.view(a),lateral=(pos[0]-v.x)*v.c-(pos[2]-v.z)*v.s;
         cedar(a,lateral,7+9*rnd(i+17),pos[1]-v.y-.10)}
       }
-      if(urban&&i%14===(side<0?4:0))architecture(i,a,side*(Wd+24+rnd(i)*8),side);
+      if(urban&&i%14===(side<0?4:0)&&(!t.sprint||sector!=='village'||abs(mod(i-(side>0?24:94)+77,155)-77)>7))architecture(i,a,side*(Wd+24+rnd(i)*8),side);
+    }
+    if(t.sprint&&sector==='village'){
+     // Continuous local frontage street links several closed access junctions.
+     // Secondary road is scenery outside real protection barriers, not race physics.
+     const S=n=>x+n*side,z=-7.82;
+     span(a,b,S(74.1),S(82.5),z,z,0x535457);span(a,b,S(72.6),S(74.1),z+.02,z+.02,0xaca596);span(a,b,S(82.5),S(84),z+.02,z+.02,0xaca596);
+     if(i%3===0)span(a,b,S(78.25),S(78.36),z+.026,z+.026,0xe5dfd0);
+     for(const n of [72.6,84])span(a,b,S(n),S(n),z,-14,0x79766b,1.46);
+     if(t.sector(a-3.99)!=='village'||t.sector(b+.01)!=='village'){const d=t.sector(a-3.99)!=='village'?a:b;block(d,S(78.3),z,10.9,.57,.34,0x908776,0x625f59)}
+    }
+    if(t.sprint&&sector==='village'&&i%155===(side>0?24:94)&&a>100&&a<t.finishDistance-80){
+     // Closed access junctions: visible road and shoulders connect to a village
+     // street beyond the race guard. Not an alternate drivable physics route.
+     const ramp=(f)=>.15-8*f*f,loc=(f,lat)=>P(a+lat,(Wd+2.3+f*76)*side,ramp(f));
+     for(let j=0;j<8;j++){const f=j/8,g=(j+1)/8;face(loc(f,-4.9),loc(f,4.9),loc(g,4.9),loc(g,-4.9),0x4a4b4b);face(loc(f,-6.1),loc(f,-4.9),loc(g,-4.9),loc(g,-6.1),0x9d9985);face(loc(f,4.9),loc(f,6.1),loc(g,6.1),loc(g,4.9),0x9d9985);if(j%2===0){const mark=(n,l)=>{const q=loc(n,l);q[1]+=.025;return q};face(mark(f,-.075),mark(f,.075),mark(g,.075),mark(g,-.075),0xe5dfd0)}for(const edge of [-6.1,6.1])face(loc(f,edge),loc(g,edge),P(a+edge,(Wd+2.3+g*76)*side,ramp(g)-3.4),P(a+edge,(Wd+2.3+f*76)*side,ramp(f)-3.4),0x817b69,1.46)}
+     block(a,(Wd+3.2)*side,.12,.34,.93,9.6,0x787971,0x555b55);for(let q of [-3.4,3.4])block(a+q,(Wd+6.6)*side,.12,.16,1.8,.16,0xd5ba73,0x6f6d60);
     }
     if(i%10===0&&t.view(a+12).k*side<-.0038){
       block(a,x+.65*side,.6,.10,1.4,.12,0x97928b,steel);
@@ -1692,7 +1751,7 @@ function buildWorld(t){
  const tile=scene?.tile||surfaceTexture(),signs=scene?.signs||courseSigns();
  const district=scene?.district||(!t.speedTrial&&t.index<2?districtSigns():null);
  WP.use();WP.unit('coastMirror',6);WP.unit('districtMap',7);
- scene={first,vbo,geoFirst,geoVbo,track:t,seaLevel,distantEnd,tile,signs,district,sun,sky:horizonTexture,illumination:lighting.finish(),probe:makeStreetProbe()}
+ scene={first,vbo,geoFirst,geoVbo,track:t,visual,seaLevel,distantEnd,tile,signs,district,sun,sky:horizonTexture,illumination:lighting.finish(),probe:makeStreetProbe()}
 }
 // Capture only the static course. Complete all six faces at one origin before
 // exposing them to a car. No texture is read while attached for drawing.
@@ -1716,6 +1775,67 @@ function makeStreetProbe(){
  return {res,fbo,depth,maps,read:0,face:0,tick:0,available:false,at:-1e5,enabled:true}
 }
 // Inverse of the same rigid transform used for the visible car and its exhaust.
+function raceLocalIllumination(s,car,visual,dt=0){
+ const t=s.track,sceneLight=scene?.track===t?scene.illumination:null;
+ // Tunnel ceiling occlusion is sampled at neighbouring real course points,
+ // so entrances/exits have a measured transition length, not an index toggle.
+ let cover=0;for(const [offset,weight] of [[-12,.10],[-6,.22],[0,.36],[6,.22],[12,.10]])cover+=(isTunnel(t,t.sprint?limit(car.d+offset,0,t.L):car.d+offset)?1:0)*weight;
+ cover=cover*cover*(3-2*cover);
+ const shadow=sceneLight?.at(car.x,car.d)??0,street=sceneLight?.lightAt?.(car.x,car.d)??0;
+ const row=mod(car.d+10,20)-10,lane=abs(abs(car.x)-t.width*.77);
+ const ceiling=1/(1+.071*row*row+.11*(lane*lane+4));
+ const outdoor=visual.ambient*(1-.50*shadow)+(visual.night>.5?street*.12:0);
+ const indoor=.105+ceiling*.17+street*.03;
+ const ambient=limit(mix(outdoor,indoor,cover),0,1);
+ const old=car.raceIllumination,reset=!old||old.key!==visual.key;
+ const effective=ambient*(1-(.65*visual.haze+.20*visual.rain)*(1-cover));
+ let on=reset?effective<.36:old.on;
+ // Hysteresis avoids rapid toggling under adjacent trees and at tunnel portals.
+ if(on&&effective>.46)on=false;else if(!on&&effective<.34)on=true;
+ const power=reset?+on:mix(old.headlights,+on,1-exp(-max(0,min(dt,.15))*6));
+ const measured={key:visual.key,ambient,effective,tunnel:cover,shadow,street,on,headlights:power};
+ car.raceIllumination=measured;return measured
+}
+function updateRaceIllumination(s,visual,dt){
+ for(const c of s.cars)raceLocalIllumination(s,c,visual,dt)
+}
+function raceWeatherOverlay(s,cam,visual){
+ if(visual.legacy||!visual.rain&&ready)return;
+ const cover=s.me.raceIllumination?.tunnel||0,open=1-cover;
+ // The 3D scene already has distance fog from its shader. Canvas compatibility
+ // gets a restrained veil, while rain streaks appear in both drawing paths.
+ if(!ready&&visual.haze>.04){
+  const color=visual.low.map(v=>round(255*v)).join(',');
+  ctx.save();const fade=ctx.createLinearGradient(0,0,0,H);
+  fade.addColorStop(0,'rgba('+color+','+(visual.haze*.06*open)+')');
+  fade.addColorStop(.48,'rgba('+color+','+(visual.haze*.34*open)+')');
+  fade.addColorStop(1,'rgba('+color+','+(visual.haze*.10*open)+')');
+  ctx.fillStyle=fade;ctx.fillRect(0,0,W,H);ctx.restore()
+ }
+ if(visual.rain&&open>.02){
+  // Deterministic seed/time, viewport-scaled atmospheric precipitation; no
+  // force impulse, particles in the simulation, or frame-dependent RNG.
+  const n=light||pref.quality===0?43:pref.quality===1?72:110;
+  const seconds=s.count>0?3-s.count:s.elapsed+(s.postFinish?s.postElapsed||0:0),wind=.14*sin(cam.y+.7),speed=limit((s.me.v||0)/82,0,1),seed=(visual.seed%8191)*.011;
+  ctx.save();ctx.strokeStyle='rgba(192,222,240,'+(.18*open)+')';ctx.lineWidth=max(.6,min(1.25,W*.0012));
+  ctx.beginPath();
+  for(let i=0;i<n;i++){
+   const a=rnd(i*13.97+seed),b=rnd(i*7.71+seed*2),rate=.56+1.15*rnd(i*5.73-seed);
+   const y=mod((b+seconds*rate)*H,H+80)-45,x=mod((a+seconds*(.09+wind)+y/H*(.05+speed*.08))*W,W+80)-35;
+   const len=(8+18*rate)*(1+speed*.72)*max(.75,min(1.65,H/570));
+   ctx.moveTo(x,y);ctx.lineTo(x-(.17+wind+speed*.22)*len,y-len)
+  }
+  ctx.stroke();ctx.restore()
+ }
+}
+function raceCompatibilitySky(s,cam,horizon,visual){
+ const rgb=a=>'rgb('+a.map(v=>round(limit(v,0,1)*255)).join(',')+')',g=ctx.createLinearGradient(0,0,0,max(1,horizon));
+ g.addColorStop(0,rgb(visual.high));g.addColorStop(1,rgb(visual.low));ctx.fillStyle=g;ctx.fillRect(0,0,W,horizon+1);
+ const cloud=visual.cloud;if(cloud>.1){ctx.save();ctx.globalAlpha=(.16+cloud*.17)*(visual.night>.5?.50:1);ctx.fillStyle=visual.rain?'#647589':'#dce5e9';
+  const seed=(visual.seed%8191)*.01;for(let i=0;i<10;i++){const x=mod(rnd(i*5+seed)*W+sin(cam.y)*W*.24,W),y=rnd(i*8+seed)*max(1,horizon)*.78,r=W*(.12+.11*rnd(i+seed));ctx.beginPath();ctx.ellipse(x,y,r,max(4,r*.11),0,0,TAU);ctx.fill()}ctx.restore()
+ }
+}
+
 function vehicleLamps(w,s,cam){
  const car=s.me,t=s.track,pose=carPose(t,car,cam);
  const axes=[[1,0,0],[0,1,0],[0,0,1]].map(axis=>pose.mat(axis));
@@ -1734,8 +1854,8 @@ function vehicleLamps(w,s,cam){
  w.u('bulbSize',led?led[0]:.735,rear[0]);
  w.u('outlets',Math.min(...rear[4]),Math.max(...rear[4]),rear[3],rear[2]);
  w.u('wheels',mesh.halfWidth,mesh.ax[0],mesh.ax[1]);
- const night=t.index===1||isTunnel(t,car.d);
- w.u('lightPower',night?1:0,(car.braking||car.drift>.05?1:.13)*(night?1:.68),car.turbo*(night?1:.72),1)
+ const lamp=car.raceIllumination,night=lamp?max(lamp.headlights,scene?.visual?.night||0) : +(t.index===1||isTunnel(t,car.d));
+ w.u('lightPower',lamp?lamp.headlights:night,(car.braking||car.drift>.05?1:.13)*mix(.68,1,night),car.turbo*mix(.72,1,night),1)
 }
 // Colour and depth are capped at 192 / 320 pixels on the longest side.
 function mirrorTarget(scene,width,height){
@@ -1771,15 +1891,18 @@ function drawWorld(s,cam,drivers=s.cars){
  gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_CUBE_MAP,probe.maps[probe.read]);
  gl.activeTexture(gl.TEXTURE0);w.u('useStreet',0);
  w.u('sun',...sun);w.u('sunRoad',(sun[0]*frame.c-sun[2]*frame.s)/sun[1],(sun[0]*frame.s+sun[2]*frame.c)/sun[1]);
- w.u('realism',globalThis.worldRealismCandidate===false?0:1);w.u('worldDetail',pref.quality>=3?1:0);
- w.u('roadFrame',frame.c,frame.s,ang(t.view(sceneD+40).h-frame.h)/40,mod(sceneD,t.L));
- w.u('state',+(t.index===1),+(t.index===2),s.elapsed,s.me.turbo);w.u('hasSky',scene.sky?.available?1:0);
+ w.u('realism',globalThis.worldRealismCandidate===false?0:1);w.u('worldDetail',pref.quality>=3?1:0);w.u('routeOpen',t.sprint?1:0);
+ w.u('roadFrame',frame.c,frame.s,ang(t.view(sceneD+40).h-frame.h)/40,t.sprint?limit(sceneD,0,t.L):mod(sceneD,t.L));
+ const visual=scene.visual||raceVisualProfile(s);w.u('state',visual.night,+(t.index===2),s.elapsed,s.me.turbo);w.u('hasSky',scene.sky?.available?1:0);
+ w.u('raceWeather',visual.legacy?0:1,visual.cloud,visual.haze,visual.rain);w.u('raceSkyLow',...visual.low);w.u('raceSkyHigh',...visual.high);
+ w.u('raceSkySeed',(visual.seed%100003)/997);w.u('raceExposure',visual.exposure);
  w.u('halfRoad',t.width);w.u('size',t.L);w.u('mirrorInfo',0,scene.seaLevel,0,0);
  gl.activeTexture(gl.TEXTURE6);gl.bindTexture(gl.TEXTURE_2D,signs);gl.activeTexture(gl.TEXTURE0);
  function camera(p,r,u,f,lens){
   w.u('origin',p.x,p.y,p.z);w.u('rt',...r);w.u('up',...u);w.u('fw',...f);w.u('lens',...lens)
  }
  function range(rows,start,len){
+  if(t.sprint){const a=limit(start,0,n),b=limit(start+len,0,n);if(b>a)gl.drawArrays(gl.TRIANGLES,rows[a],rows[b]-rows[a]);return}
   const a=mod(start,n),b=a+min(n,len);
   gl.drawArrays(gl.TRIANGLES,rows[a],rows[min(n,b)]-rows[a]);
   if(b>n)gl.drawArrays(gl.TRIANGLES,rows[0],rows[b-n]-rows[0])
@@ -1816,7 +1939,7 @@ function drawWorld(s,cam,drivers=s.cars){
  }
  gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_CUBE_MAP,probe.maps[probe.read]);
  gl.activeTexture(gl.TEXTURE0);
- const distance=mod(sceneD,t.L),stretch=distance/t.L;
+ const distance=t.sprint?limit(sceneD,0,t.L):mod(sceneD,t.L),stretch=distance/t.L;
  const waterside=t.longRoute?['harbor','coast','bridge','river'].includes(t.sector(distance)):elevatedRoad(t,distance)||t.index!==1&&(stretch<.13||stretch>.91||stretch>.41&&stretch<.51);
  if(waterside&&!cam.grid&&!light&&pref.quality>0){
   const scale=profile.water/max(screenEl.width,screenEl.height);
@@ -1841,7 +1964,7 @@ function drawWorld(s,cam,drivers=s.cars){
  for(let i=0;i<8;i++){
   const car=drivers[i],fade=cam.fades?.get(car);
   const y=car?car.y+car.ramp:0,height=fade?((1+y*1.4)/fade-1)/1.4:y;
-  w.u('car'+i,car?car.x:100,car?mod(car.d,t.L):0,height,car?.slip||0)
+  w.u('car'+i,car?car.x:100,car?(t.sprint?limit(car.d,0,t.L):mod(car.d,t.L)):0,height,car?.slip||0)
  }
  const len=profile.road;
  const behind=Number.isFinite(cam.sceneD)?floor(len*.50):s.rigid?floor(len*.50):!cam.grid?7:s.count>2?len-10:s.count>1?floor(len*.5):7;
@@ -2075,7 +2198,7 @@ function compatibilityBridges(t,c,metres){
  }
  const end=floor((metres+(light?190:260))/4),begin=floor((metres-70)/4);
  for(let i=end;i>=begin;i--){
-  const id=mod(i,t.N),d=i*4;if(id%46!==20||!elevatedRoad(t,d+.01))continue;
+  if(t.sprint&&(i<0||i>=t.N))continue;const id=mod(i,t.N),d=i*4;if(id%46!==20||!elevatedRoad(t,d+.01))continue;
   for(const q of [-1,1]){
    const at=o=>(w+o)*q,base=point(d,at(1.6),.5),elbow=point(d,at(3),13.5);
    member(base,elbow,1.80,paint);member(elbow,point(d,at(-4.6),40.5),1.24,paint);
@@ -2087,7 +2210,7 @@ function compatibilityBridges(t,c,metres){
  }
 }
 function fallbackRoad(s,c,group){
- const t=s.track,w=t.width,m=s.me,night=t.index===1;
+ const t=s.track,w=t.width,m=s.me,visual=raceVisualProfile(s),night=visual.night>.5,themeNight=t.index===1;
  rescueTails.ensure(s);
  const p=(d,x,h)=>c.project(t.view(d,x,h));
  const fixed=Number.isFinite(c.sceneD),sceneD=fixed?c.sceneD:m.d,extent=light?40:qualityProfile().compat;
@@ -2096,7 +2219,7 @@ function fallbackRoad(s,c,group){
  let water=ctx.createLinearGradient(0,sky,0,H);
  water.addColorStop(0,night?'#482659':'#d58471');water.addColorStop(.07,night?'#252043':'#67506a');water.addColorStop(1,'#192132');
  ctx.fillStyle=water;ctx.fillRect(0,sky,W,H);
- compatibilitySky(t.index,c,sky);
+ if(visual.legacy)compatibilitySky(t.index,c,sky);else raceCompatibilitySky(s,c,sky,visual);
  for(let i=0;i<58;i++){ctx.fillStyle='#ffca8333';ctx.fillRect((i*137.11)%W,sky+rnd(i)*.26*H,W*.035,1)}
  const line=(a,b,weight,color)=>{if(!a||!b)return;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.lineWidth=weight;ctx.strokeStyle=color;ctx.stroke()};
  compatibilityBridges(t,c,sceneD);
@@ -2104,7 +2227,7 @@ function fallbackRoad(s,c,group){
  const segments=Array.from({length:extent+1},(_,j)=>start+extent-j);
  if(fixed)segments.sort((a,b)=>c.view(t.view(b*4+2))[2]-c.view(t.view(a*4+2))[2]);
  for(const i of segments){
-  let a=i*4,b=a+4,ia=mod(i,t.N),f=ia/t.N,P=p(a,0,0);
+  if(t.sprint&&(i<0||i>=t.N))continue;let a=i*4,b=a+4,ia=mod(i,t.N),f=ia/t.N,P=p(a,0,0);
   // The closest four-metre slab frequently crosses the camera. Clip its near
   // edge before projection instead of exposing the background below the HUD.
   if(!P||P.z<.65||!p(a,-w,0)||!p(a,w,0)){
@@ -2115,7 +2238,7 @@ function fallbackRoad(s,c,group){
    a=hi;P=p(a,0,0)
   }
   const segment=i*4+.01,bridge=elevatedRoad(t,segment);
-  let city=t.longRoute?!bridge&&['city','harbor','village','river'].includes(t.sector(segment)):!bridge&&(f<.176||f>.895||night||f>.51&&f<.71);
+  let city=t.longRoute?!bridge&&['city','harbor','village','river'].includes(t.sector(segment)):!bridge&&(f<.176||f>.895||themeNight||f>.51&&f<.71);
   const tunnel=isTunnel(t,segment);
   ctx.globalAlpha=limit(1.34-P.z*.0042,.29,1);
   function slab(x,X,y,Y,col){poly([p(a,x,y),p(a,X,Y),p(b,X,Y),p(b,x,y)],col)}
@@ -2182,7 +2305,7 @@ function fallbackRoad(s,c,group){
   }
   let l=p(a,-w,0),r=p(a,w,0),L=p(b,-w,0),R=p(b,w,0);
   if(!l||!r||!L||!R)continue;
-  slab(-w,w,0,0,night?'#252b3c':'#44454c');
+  slab(-w,w,0,0,visual.rain?(night?'#1a2431':'#333d43'):night?'#252b3c':'#44454c');
   if(P.z<(light?40:82)&&r.x>l.x&&P.y>0){
    // Project each near strip in its own road frame. Adjacent strips share
    // their screen edge and sample the same texel at the join.
@@ -2403,7 +2526,7 @@ const tyreContactFX=(()=>{
  function draw(s,cam){
   if(cam.grid||s.count>0||ready&&!material)return;
   update(s);count=0;
-  const now=s.elapsed,night=s.track.index===1,cheap=!ready||light||pref.quality===0;
+  const now=s.elapsed,night=raceVisualProfile(s).night>.5,cheap=!ready||light||pref.quality===0;
   for(let i=0;i<capacity;i++){
    const p=points[(head+i)%capacity],age=now-p.born;
    if(age<0||age>.62)continue;

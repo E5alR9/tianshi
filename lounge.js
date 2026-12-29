@@ -46,6 +46,24 @@ const lounge=(()=>{
   })
  }
  let mode,track,lastCode='';
+ const envTimes={random:'隨機',dawn:'清晨',day:'白天',sunset:'黃昏',night:'夜晚'};
+ const envWeather={random:'隨機',clear:'晴天',cloudy:'多雲',rain:'下雨',fog:'霧天'};
+ const randomEnvironmentOptions=()=>({time:'random',weather:'random'});
+ let createEnvironment=randomEnvironmentOptions();
+ const envLabel=(e)=>e?esc(envTimes[e.time]||'隨機')+' / '+esc(envWeather[e.weather]||'隨機'):'隨機 / 隨機';
+ function environmentEditor(e,apply=false){
+  const opts=(key,map)=>Object.entries(map).map(([value,label])=>`<button type="button" data-env="${key}" data-value="${value}" aria-pressed="${e[key]===value}">${label}</button>`).join('');
+  return `<section class="netEnvironment" aria-label="房間時間與天氣"><div class="netEnvRow"><span>時間</span><div>${opts('time',envTimes)}</div></div><div class="netEnvRow"><span>天氣</span><div>${opts('weather',envWeather)}</div></div>${apply?'<button type="button" id="netEnvApply" class="secondary netWide">套用房間環境</button>':'<small>僅建立好友房間時使用；快速配對一律隨機。</small>'}</section>`
+ }
+ function bindEnvironment(initial,change,apply){
+  const value={...initial};
+  for(const b of $('panel').querySelectorAll('button[data-env]'))b.onclick=()=>{
+   value[b.dataset.env]=b.dataset.value;
+   for(const el of $('panel').querySelectorAll('button[data-env="'+b.dataset.env+'"]'))el.setAttribute('aria-pressed',String(el===b));
+   if(change)change({...value})
+  };
+  if(apply)$('netEnvApply').onclick=()=>apply({...value})
+ }
  function panel(title,html,back=null){
   connection('');
   dialog(title,`<div class="netBody">${html}</div>`,back);
@@ -65,7 +83,7 @@ const lounge=(()=>{
  }
  function open(code=''){
   $('netEntryLabel').textContent=online.local?'同機練習':'多人連線';
-  lastCode=clean(code);
+  lastCode=clean(code);createEnvironment=randomEnvironmentOptions();
   mode=pref.mode===3?3:0;
   track=tracks[pref.track]?pref.track:0;
   menu();
@@ -86,6 +104,7 @@ const lounge=(()=>{
    </form>
    <div id="netMode" class="tabs">${[0,3].map(m=>`<button data-mode="${m}" aria-pressed="${m===mode}">${modeLabel(m)}</button>`).join('')}</div>
    <div id="netCourses">${tracks.map((t,i)=>`<button data-course="${i}" aria-pressed="${i===track}">${trackIcon(t)}<strong>${esc(t.name)}</strong><small>${(t.L/1000).toFixed(2)} km</small></button>`).join('')}</div>
+   ${environmentEditor(createEnvironment)}
    <div class="actions"><button id="netCreate" class="secondary">建立房間</button><button id="netMatch" class="primary">${riders}快速配對</button></div>${switchButton()}`,closePanel);
   bindSwitch();
   const field=$('netCode');
@@ -113,7 +132,8 @@ const lounge=(()=>{
   };
   pick('netMode','mode',m=>mode=m);
   pick('netCourses','course',i=>track=i);
-  $('netCreate').onclick=()=>{lastCode='';online.connect({kind:'create',mode,track})};
+  bindEnvironment(createEnvironment,e=>createEnvironment=e);
+  $('netCreate').onclick=()=>{lastCode='';online.connect({kind:'create',mode,track,environmentOptions:createEnvironment})};
   $('netMatch').onclick=()=>{lastCode='';online.connect({kind:'match',mode,track})};
  }
  function busy(message){
@@ -178,11 +198,19 @@ const lounge=(()=>{
      <button id="netCopy" aria-label="複製房號">房號 <strong>${clean(r.code)}</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg></button>
      <button id="netLink">${online.local?'開啟第二視窗':'複製邀請連結'}</button>
     </div><input id="netManualCopy" aria-label="長按複製" readonly hidden>`:'';
+  const supportsEnvironment=r.environmentVersion===1;
+  const envSettings=r.environmentOptions||randomEnvironmentOptions();
+  const envBlock=!supportsEnvironment?'<div class="netHint">目前伺服器尚未支援同步時間與天氣，使用賽道原有設定。</div>':
+   ended?`<div class="netHint">本局環境　${r.raceEnvironment?envLabel(r.raceEnvironment):'賽道原有設定'}</div>`:
+   !r.environmentCompatible?'<div class="netHint">有車手尚未使用新版，這局保留原賽道環境；所有車手更新後可同步自訂。</div>':
+   r.quick?'<div class="netHint">時間與天氣將於出發時由伺服器隨機決定，所有車手相同。</div>':
+   host?environmentEditor(envSettings,true):`<div class="netHint">房主設定　${envLabel(envSettings)}</div>`;
   const oldList=$('panel').querySelector('.netList');
   const scroll=oldList?.dataset.code===r.code?oldList.scrollTop:0;
   panel(ended?(cruise?'巡航結束':'比賽成績'):r.quick?'快速配對':online.local?'練習房間':'好友房間',`
     <div class="netLocation">${trackIcon(trackInfo)}<strong>${esc(trackInfo.name)}</strong><small>${modeLabel(r.mode)}</small><span>${ended?players.length+' 人':players.length+' / 8 席'}<small id="netScrollNote" hidden>滑動名單</small></span></div>
     ${invite}
+    ${envBlock}
     <div class="netList${players.length>4?' netFullGrid':''}" data-code="${clean(r.code)}" role="list" aria-label="車手名單">${players.map(row).join('')}</div>
     ${ended?record:`<div class="netHint" role="status">${hint}</div>`}
     <div class="actions"><button class="secondary" id="netLeave">${!ended&&r.quick?'取消配對':'離開房間'}</button>${actionButton}</div>`);
@@ -192,6 +220,7 @@ const lounge=(()=>{
    $('netCopy').onclick=()=>copy(clean(r.code),'房號');
    $('netLink').onclick=()=>online.local?window.open(online.invite(),'_blank','noopener'):copy(online.invite(),'邀請連結');
   }
+  if(supportsEnvironment&&r.environmentCompatible&&!ended&&!r.quick&&host)bindEnvironment(envSettings,null,online.environment);
   $('netLeave').onclick=leave;
   if(actionButton)$('netGo').onclick=()=>ended?online.rematch():host?online.start():online.ready(!me?.ready);
  }

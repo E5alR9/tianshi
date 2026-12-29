@@ -504,7 +504,7 @@ const gridMovie=(()=>{
  }
  function start(s){
   stop();
-  if(ready||!s.count||s.steadyStart||s.cars.some(c=>externalAvailable(c.model.i)))return;
+  if(ready||validRaceEnvironment(s.raceEnvironment)||!s.count||s.steadyStart||s.cars.some(c=>externalAvailable(c.model.i)))return;
   const clip=load(src(s.track.index,s.me.model.i,s.mode));
   const tint=gridFinish.warm(s.track.index,s.me.model.i);
   run=s;frame=0;painted=-1;stalled=performance.now();
@@ -616,6 +616,7 @@ function openTracks(){
  const longList=document.createElement('div');longList.className='long-route-list';
  longList.innerHTML='<h3>長程公路 · 本機測試</h3>'+longRoutes.map(t=>'<button class="item">'+trackIcon(t)+'<span class="detail"><strong>'+t.name+'</strong><small>'+t.weather+' · '+(t.L/1000).toFixed(2)+' km</small></span><span>▶</span></button>').join('');
  $('locations').after(longList);[...longList.querySelectorAll('button')].forEach((b,i)=>b.onclick=()=>{enableSound();startRace(null,longRoutes[i])});
+ const sprintList=document.createElement('div');sprintList.className='long-route-list sprint-route-list';sprintList.innerHTML='<h3>單程地圖・本機競賽</h3>'+sprintRoutes.map(t=>'<button class="item">'+trackIcon(t)+'<span class="detail"><strong>'+t.name+'</strong><small>起終點不同・'+(t.finishDistance/1000).toFixed(2)+' km</small></span><span>→</span></button>').join('');longList.after(sprintList);[...sprintList.querySelectorAll('button')].forEach((b,i)=>b.onclick=()=>{enableSound();startRace(null,sprintRoutes[i])});
  if($('newcup'))$('newcup').onclick=()=>{dialog('重新開賽','<p>要清除尚未結束的巡迴賽進度嗎？個人紀錄會保留。</p><div class="actions"><button class="secondary" id="cancel">取消</button><button class="primary" id="confirm">重新開賽</button></div>',openTracks);$('cancel').onclick=openTracks;$('confirm').onclick=()=>{pref.savedCup=null;persist();eventLabel();closePanel()}}
 }
 $('event').onclick=openTracks;
@@ -763,24 +764,25 @@ function begin(){
  startRace()
 }
 $('start').onclick=begin;
-function startRace(netRace=null,trial=false){
+function startRace(netRace=null,trial=false,environmentOverride=null){
  if(!netRace?.online)netRace=null;else cup=null;
  trial=!netRace&&trial;if(trial)cup=null;
  const real=!netRace&&(trial||pref.rigidTest);
  if(real&&!ready&&!trial?.longRoute){toast('剛體巡航需要 WebGL 3D 模式');return}
- if(real&&!window.TianshiRigid){const prior=state;toast('正在載入真正物理引擎…',2600);loadRigidRuntime().then(()=>{if(state===prior&&(trial||pref.rigidTest))startRace(null,trial)}).catch(()=>toast('物理引擎載入失敗，請再試一次'));return}
+ if(real&&!window.TianshiRigid){const prior=state;toast('正在載入真正物理引擎…',2600);loadRigidRuntime().then(()=>{if(state===prior&&(trial||pref.rigidTest))startRace(null,trial,environmentOverride)}).catch(()=>toast('物理引擎載入失敗，請再試一次'));return}
  if(sim?.rigid)sim.rigid.dispose();clearDamageGeometry();document.body.classList.remove('post-finish');
  renderScale=1;light=false;lowTime=fastTime=0;fpsStart=0;fpsFrames=0;$('perf').hidden=true;
  closePanel();clearKeys();touchLane=0;tiltBase=null;tiltAxis=0;state='racing';radio.use('race');let t=netRace?.track||(trial?.longRoute?trial:trial?speedTrialTrack:tracks[cup?cup.round:pref.track]);
- sim=netRace||newRace(carlist[pref.car],t,trial?.longRoute?(pref.mode===0?0:pref.mode===1?1:3):trial?3:real&&pref.mode===3?0:pref.mode,cup?cup.level:pref.level,cup?.roster,livery(carlist[pref.car],paint[pref.car],pref.plate));
- if(real){try{if(trial===true||pref.mode===3||trial?.longRoute&&sim.mode===3){sim.mode=3;sim.count=0}sim.rigid=window.TianshiRigid.mode(sim)}catch(e){console.warn('Rigid mode initialization',e);garage();toast('剛體巡航初始化失敗');return}}
+ sim=netRace||newRace(carlist[pref.car],t,trial?.sprint?(pref.mode===1?1:0):trial?.longRoute?(pref.mode===0?0:pref.mode===1?1:3):trial?3:real&&pref.mode===3?0:pref.mode,cup?cup.level:pref.level,cup?.roster,livery(carlist[pref.car],paint[pref.car],pref.plate));
+ if(!netRace)sim.raceEnvironment=validRaceEnvironment(environmentOverride)?{time:environmentOverride.time,weather:environmentOverride.weather,seed:environmentOverride.seed}:randomRaceEnvironment();
+ if(real){try{if(trial===true||pref.mode===3&&!trial?.sprint||trial?.longRoute&&sim.mode===3){sim.mode=3;sim.count=0}sim.rigid=window.TianshiRigid.mode(sim)}catch(e){console.warn('Rigid mode initialization',e);garage();toast('剛體巡航初始化失敗');return}}
  if(!ready){if(netRace)warmPlayers(sim.cars);else warmAngles(sim.cars.map(c=>c.model.i))}
  // Physical races use live 3-2-1 camera shots; only reduced-motion preference opts out.
  sim.steadyStart=matchMedia('(prefers-reduced-motion: reduce)').matches;
- controls();if(ready){warmRaceModels(sim.cars);buildWorld(t)}
+ controls();if(ready){warmRaceModels(sim.cars);buildWorld(t,raceVisualProfile(sim))}
  $('garage').hidden=true;$('race').hidden=false;rasterBay();document.body.dataset.screen=state;
  bay.style.filter=['none','brightness(.44) hue-rotate(248deg) saturate(1.65)','hue-rotate(-22deg) brightness(1.08)'][t.index];
- $('stage').innerText=cup?'第 '+(cup.round+1)+' 站':t.name;
+ $('stage').title=raceEnvironmentLabel(sim);$('stage').innerText=cup?'第 '+(cup.round+1)+' 站':t.name;
  $('keyTips').style.opacity=1;
  $('record').innerText=real?'剛體物理 · 離線測試':pref.mode===3?'自由巡航':pref.bests[t.index]?'PB  '+fmt(pref.bests[t.index]):'';
  elapsed=0;resize();hud(sim);viewRace(sim,0);
@@ -873,8 +875,8 @@ function drawMap(s){
  const el=$('map'),g=el.getContext('2d'),t=s.track;
  g.setTransform(1.3,0,0,1.3,10,13);g.clearRect(-12,-14,300,270);g.beginPath();
  for(let k=0;k<t.N;k+=4){let p=t.pts[k];g.lineTo(p.mx,p.mz)}
- g.closePath();g.strokeStyle='#050819bb';g.lineWidth=11;g.stroke();g.lineWidth=5;g.strokeStyle='#e0edffde';g.stroke();
- g.fillStyle='white';g.fillRect(t.pts[0].mx-6,t.pts[0].mz-6,12,12);
+ if(t.sprint){const p=t.pts[t.N];g.lineTo(p.mx,p.mz)}else g.closePath();g.strokeStyle='#050819bb';g.lineWidth=11;g.stroke();g.lineWidth=5;g.strokeStyle='#e0edffde';g.stroke();
+ g.fillStyle='white';g.fillRect(t.pts[0].mx-6,t.pts[0].mz-6,12,12);if(t.sprint){const f=t.view(t.finishDistance);g.fillStyle='#ff7959';g.fillRect(f.mx-5,f.mz-5,10,10)}
  for(let i=s.cars.length-1;i>=0;i--){
   let c=s.cars[i],p=t.view(c.d);if(c.dnf||c.netAlpha===0)continue;
   g.globalAlpha=c.netAlpha??1;g.beginPath();g.arc(p.mx,p.mz,i?5.3:8.9,0,TAU);g.fillStyle=i?'#ff4965':'#ffda21';g.strokeStyle='#151829';g.lineWidth=2;g.fill();g.stroke()
@@ -900,14 +902,15 @@ function hud(s){
  $('speedo').classList.toggle('upshift',m.rpm>.902);
  let info=s.mode===3?'第 '+(s.laps+1)+' 圈':(pref.bests[s.track.index]?'PB '+fmt(pref.bests[s.track.index]):'');
  if(s.rigid)info='剛體即時 · '+(abs(m.slip)>PI*.5&&m.v>1?'逆向':s.mode===3?'自由駕駛':'檢查點競速');
- if(s.track.longRoute)info=(s.track.L/1000).toFixed(2)+' km';
+ if(s.track.longRoute)info=((s.track.sprint?s.track.finishDistance:s.track.L)/1000).toFixed(2)+' km';
  if(s.track.speedTrial)info='MAX '+round(s.top*3.6)+' km/h';
  if(s.online)info=(s.mode===3?'第 '+(s.laps+1)+' 圈 · ':'')+(s.local?'同機練習':(s.ping??'–')+' ms');
  else if(s.points>0||s.combo>0)info+='  '+round(s.points+s.combo)+' PT';
+ if(validRaceEnvironment(s.raceEnvironment))info+=' · '+raceEnvironmentLabel(s);
  if($('record').textContent!==info)$('record').textContent=info;
  let rank=s.mode===3?'<b>'+s.km.toFixed(s.km<10?2:s.km<100?1:0)+'</b> KM':s.mode===1?'<b>1</b> / 1':'<b>'+s.rank+'</b> / '+s.cars.length;if($('placing').innerHTML!==rank)$('placing').innerHTML=rank;
  $('speed').textContent=round(m.v*3.6);$('timer').textContent=fmt(m.finish??s.elapsed);
- $('tank').style.width=s.nitro*100+'%';let progress=limit((s.rigid&&s.mode!==3?s.realProgress:m.d)/s.track.L*100,0,100);
+ $('tank').style.width=s.nitro*100+'%';let progress=limit((s.rigid&&s.mode!==3?s.realProgress:m.d)/(s.track.sprint?s.track.finishDistance:s.track.L)*100,0,100);
  $('metres').style.width=progress+'%';$('progress').textContent=floor(progress)+'%';
  let center=!s.over&&s.manual&&m.v<.4&&s.count<=0?(matchMedia('(pointer:coarse),(max-width:900px)').matches?'按住油門':'按 W 起步'):s.over?'FINISH':s.count>0?min(3,Math.ceil(s.count))+'<small>'+s.track.name+'　'+(s.track.L/1000).toFixed(2)+' km</small>':s.elapsed<.64?'GO':'';
  if($('centerMsg').innerHTML!==center)$('centerMsg').innerHTML=center;$('centerMsg').classList.toggle('pedalHint',s.manual&&m.v<.4&&s.count<=0);
@@ -1037,7 +1040,7 @@ function touchInputs(base){
   return {...base,axis:tiltAxis}
  }
  if(base.left||base.right)return {...base,throttle:true};
- if(sim.rigid)return {...base,axis:sim.rigid.assist(touchLane),throttle:true,assisted:true};
+ if(sim.rigid)return {...base,axis:sim.rigid.assist(touchLane),throttle:true,assisted:true,manualPedal:!!base.throttle};
  const c=sim.me,t=sim.track,target=touchLane*min(4.5,t.width*.45);
  let axis=limit((target-c.x)*.29-c.lateral*.055,-1,1);
  if(base.drift&&abs(axis)<.17){const bend=t.view(c.d+26).k;if(abs(bend)>.00035)axis=.18*Math.sign(bend)}

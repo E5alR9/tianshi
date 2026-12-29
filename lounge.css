@@ -140,3 +140,5 @@
 @media (orientation:portrait) and (max-width:350px){
  .netList .netDriver:has(.netRank) img{display:none}
 }
+
+.netEnvironment{display:grid;gap:7px;padding:8px 0}.netEnvRow{display:flex;align-items:center;gap:8px}.netEnvRow>span{min-width:36px;font-size:12px;white-space:nowrap}.netEnvRow>div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;flex:1}.netEnvRow button{font-size:11px;white-space:nowrap;padding:5px 3px;min-height:30px;border-radius:5px}.netEnvRow button[aria-pressed=true]{border-color:var(--gold,#f8c94e);color:#f8c94e;background:rgba(248,201,78,.14)}.netEnvironment>small{font-size:11px;opacity:.72}.netEnvironment #netEnvApply{min-height:30px}

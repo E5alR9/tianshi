@@ -1033,7 +1033,7 @@ async function initGL(advance=()=>{}){
   gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.clearColor(0,0,0,0);
   ready=true;dirty=true;resize();$('turnArea').classList.remove('fixed');$('turnArea').setAttribute('aria-label','拖曳旋轉車身');
   if(!sim){$('shadow').style.transform='';showColors();$('turn').innerHTML=svg('turn')+'拖曳旋轉'}
-  else{warmRaceModels(sim.cars);buildWorld(sim.track);if(state!=='racing')viewRace(sim,0)}
+  else{warmRaceModels(sim.cars);buildWorld(sim.track,raceVisualProfile(sim));if(state!=='racing')viewRace(sim,0)}
  }catch(e){
   if(generation!==glGeneration)return;
   console.warn(e);ready=false;dirty=true;screenEl.style.display='none';
@@ -1122,7 +1122,7 @@ function renderCar(id,r,u,d,center,lens,wheel=0,brake=0,jet=0,night=0,reflection
  p.u('uCinema',buf.filmMaterials?1:0);p.u('uDetailMesh',buf.cinema||ext?1:0);p.u('uPhysical',pref.quality>=3?1:0);p.u('uAxle',...buf.ax);p.u('uRight',...r);p.u('uUp',...u);p.u('uLook',...d);p.u('uCenter',...center);
  p.u('uDynamics',driver?.rack||0,driver?.lean||0,driver?.heave||0,base.halfWidth);
  p.u('uPitch',driver?bodyPitch(scene.track,driver):0);
- p.u('uMotion',driver?.d||0,heading,driver?(tunnel?2:1):0);
+ p.u('uMotion',driver?.d||0,heading,driver?1+(driver.raceIllumination?.tunnel??+tunnel):0);
  const track=scene?.track;
  const local=driver&&scene?.probe.available&&pref.quality>0&&!light;
  p.u('uHasLocal',local||studioEnv?1:0);p.u('uStudioHDR',studioHDR?1:0);p.u('uGarageEnvHDR',studioEnv&&pref.quality>=3?1:0);
@@ -1140,10 +1140,13 @@ function renderCar(id,r,u,d,center,lens,wheel=0,brake=0,jet=0,night=0,reflection
  if(driver&&tex?.available){
   const rel=heading-track.view(driver.d).h;
   gl.bindTexture(gl.TEXTURE_2D,tex);
-  p.u('uProbe',cos(rel),sin(rel),8*mod(driver.d,track.L)/track.L,1)
+  p.u('uProbe',cos(rel),sin(rel),8*(track.sprint?limit(driver.d,0,track.L):mod(driver.d,track.L))/track.L,1)
  }else p.u('uProbe',1,0,0,0);
  const phase=mod(wheel,TAU);
  p.u('uLens',...lens);p.u('uWheel',phase,+brake,jet,reflection?-1:1);p.u('uMood',night,driver&&scene?scene.illumination.at(driver.x,driver.d):0);
+ const visual=driver?scene?.visual:null,active=visual&&!visual.legacy,ambient=active?limit(visual.exposure,.50,1.25):1;
+ p.u('uRaceVisual',active?1:0,ambient,driver?.raceIllumination?.headlights??1,active?1-exp(-max(0,center[2]-15)*mix(.0015,.025,visual.haze)):0);
+ p.u('uRaceHaze',...(active?visual.low:[0,0,0]));
  const selected=paint[id];
  const hex=driver?.livery?.paint||(ai?carlist[id].color:typeof selected==='string'?selected:carlist[selected]?.color||carlist[id].color);
  if(gl.activeTexture)plates.bind(driver?.livery?.plate||plateDraft||pref.plate);
@@ -1367,9 +1370,9 @@ function postFinishCamera(s,width=W,height=H){
   // Search actual nearest road segment to the proposed camera; samples on
   // both sides of the seam use wrapped distance, including repeating ramps.
   let best=Infinity,surface=road.y;
-  const at=mod(m.d,t.L);
+  const at=t.sprint?limit(m.d,0,t.L):mod(m.d,t.L);
   for(let offset=-34;offset<=34;offset+=2){
-   const d=mod(at+offset,t.L),r=t.view(d);
+   const d=t.sprint?limit(at+offset,0,t.L):mod(at+offset,t.L),r=t.view(d);
    const side=(x-r.x)*r.c-(z-r.z)*r.s;
    const l=limit(side,-t.width,t.width),p=t.view(d,l);
    const ds=(p.x-x)*(p.x-x)+(p.z-z)*(p.z-z);
@@ -1744,7 +1747,7 @@ const countdownWorld=(()=>{
   const depth=gl.getParameter(gl.DEPTH_WRITEMASK),blend=gl.isEnabled(gl.BLEND),cull=gl.isEnabled(gl.CULL_FACE),test=gl.isEnabled(gl.DEPTH_TEST);
   try{
    gl.depthMask(true);gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.disable(gl.CULL_FACE);
-   prog.use();prog.u('eye',cam.p.x,cam.p.y,cam.p.z);prog.u('rt',...cam.r);prog.u('up',...cam.u);prog.u('fw',...cam.f);prog.u('lens',...cam.lens);prog.u('sun',...(scene?.sun||[.36,.78,.51]));prog.u('night',+(s.track.index===1));prog.u('rightAxis',...side);prog.u('normalAxis',...normal);
+   prog.use();prog.u('eye',cam.p.x,cam.p.y,cam.p.z);prog.u('rt',...cam.r);prog.u('up',...cam.u);prog.u('fw',...cam.f);prog.u('lens',...cam.lens);prog.u('sun',...(scene?.sun||[.36,.78,.51]));prog.u('night',+(raceVisualProfile(s).night>.5));prog.u('rightAxis',...side);prog.u('normalAxis',...normal);
    function mesh(which,a,dim){const b=buffers[which];gl.bindBuffer(gl.ARRAY_BUFFER,b.b);prog.a('p',3,gl.FLOAT,false,28,0);prog.a('n',3,gl.FLOAT,false,28,12);prog.a('mat',1,gl.FLOAT,false,28,24);prog.u('anchor',a.x,a.y,a.z);prog.u('dimensions',...dim);gl.drawArrays(gl.TRIANGLES,0,b.count)}
    // The race introduction uses an intentionally floating solid monolith.
    // Its ground reference sets altitude; no physical collider/pedestal is added.
@@ -1756,7 +1759,9 @@ const countdownWorld=(()=>{
 })();
 
 function viewRace(s,dt){
- let cam=cameraView(s),m=s.me,t=s.track;
+ let cam=cameraView(s),m=s.me,t=s.track;const visual=raceVisualProfile(s);
+ if(ready&&(!scene||scene.track!==t||scene.visual?.key!==visual.key))buildWorld(t,visual);
+ updateRaceIllumination(s,visual,dt);
  ctx.clearRect(0,0,W,H);
  let off=limit((cam.pitch*cam.focus/H)*100,-15,8);
  bay.style.backgroundPosition='50% 50%';
@@ -1780,12 +1785,13 @@ function viewRace(s,dt){
     gl.blendFunc(gl.CONSTANT_ALPHA,gl.ONE_MINUS_CONSTANT_ALPHA)
    }
    if(rt){CP.use();rtBind(CP,cam,c)}
-   renderCar(c.model.i,mat(cam.r),mat(cam.u),mat(cam.f),v,cam.lens,c.spin,c.drift>0||c.braking,c.turbo,t.index===1?1:0,false,c!==m,c,cam.y,isTunnel(t,c.d),dt,cam.pitch);
+   renderCar(c.model.i,mat(cam.r),mat(cam.u),mat(cam.f),v,cam.lens,c.spin,c.drift>0||c.braking,c.turbo,visual.night,false,c!==m,c,cam.y,isTunnel(t,c.d),dt,cam.pitch);
    if(fade)gl.disable(gl.BLEND)
   }
   }finally{CP=baseCP;WP=baseWP;}
  }else fallbackRoad(s,cam,group);
- if(!cam.grid&&!s.rigid)drawEffects(s,cam,group,dt)
+ if(!cam.grid&&!s.rigid)drawEffects(s,cam,group,dt);
+ raceWeatherOverlay(s,cam,visual)
 }
 screenEl.addEventListener('webglcontextlost',ev=>{ev.preventDefault();clearAllCustomRims(false);clearDamageGeometry();externalClear(false);glGeneration++;ready=false;screenEl.style.display='none';hero.hidden=false;setFallbackView();dirty=true;showColors();if(sim)warmPlayers(sim.cars);else gridMovie.warm()});
 screenEl.addEventListener('webglcontextrestored',()=>{screenEl.style.display='';initGL()});

@@ -18,7 +18,7 @@ const online=(()=>{
  const endpoint=rigidEndpoint||window.TIANSHI_SERVER||'';
  let local=!endpoint||new URL(location.href).searchParams.get('practice')==='1';
  const rigidTransport=()=>!!rigidEndpoint&&!local;let rigFrames=[];
- const messages={NO_ROOM:'找不到這個房號，請確認房號和房主是否在線。',FULL:'房間或伺服器已滿。',WAIT:'還有車手沒準備好。',HOST:'只有房主能開始比賽。',EXPIRED:'連線保留時間已過，請重新加入。',STARTED:'這場比賽已經開始，請等下一場。',SLOW:'傳送過於頻繁，請稍後重試。',LOOK:'請先確認車牌和車色。',PROTOCOL:'遊戲版本不同，請更新網頁。'};
+ const messages={ENV:'時間或天氣設定不正確，請重新選擇。',NO_ROOM:'找不到這個房號，請確認房號和房主是否在線。',FULL:'房間或伺服器已滿。',WAIT:'還有車手沒準備好。',HOST:'只有房主能開始比賽。',EXPIRED:'連線保留時間已過，請重新加入。',STARTED:'這場比賽已經開始，請等下一場。',SLOW:'傳送過於頻繁，請稍後重試。',LOOK:'請先確認車牌和車色。',PROTOCOL:'遊戲版本不同，請更新網頁。'};
  const sessionKey=()=>'tianshi.room.4.'+(local?'practice':endpoint);
  let wire,identity,room,handshake,alive=0,attempt=0,until=0,timer,retry,handTimer;
  let offset=0,latency=null,seq=0,lastSend=0,buffer=[],lastMsg='',lastSent='',timings=[],accum=0,goal=null;
@@ -55,7 +55,7 @@ const online=(()=>{
   lounge.open()
  }
  function practice(){
-  const worker=new SharedWorker('practice-worker.js?v=001380371dd0e7e1','tianshi-v4-001380371dd0e7e1'),port=worker.port;
+  const worker=new SharedWorker('practice-worker.js?v=2bad7d019f9240fc','tianshi-v4-2bad7d019f9240fc'),port=worker.port;
   const sock={worker,readyState:0,send:s=>port.postMessage(s),close(){port.close();this.readyState=3}};
   worker.onerror=()=>sock.onclose?.({code:4100});
   port.onmessage=({data})=>typeof data==='string'?sock.onmessage({data}):sock.onclose(data);
@@ -93,7 +93,7 @@ const online=(()=>{
   handTimer=setTimeout(()=>{if(wire===w)lost(0)},until?min(7000,max(1,until-Date.now())):7000);
   w.onopen=()=>{
    if(w!==wire)return;
-   send({...hello,t:'hello',...(rigidTransport()?{compact:1}:{})});alive=Date.now();send({t:'ping',at:alive,ts:alive});
+   send({...hello,t:'hello',environmentProtocol:1,...(rigidTransport()?{compact:1}:{})});alive=Date.now();send({t:'ping',at:alive,ts:alive});
    timer=setInterval(()=>{
     if(Date.now()-alive>9500)return lost(0);
     const stamp=Date.now();send({t:'ping',at:stamp,ts:stamp});remember()
@@ -189,10 +189,11 @@ const online=(()=>{
    buffer.push(d);if(buffer.length>8)buffer.shift();goal=d
   }
  }
+ function validatedEnvironment(e){return e&&['dawn','day','sunset','night'].includes(e.time)&&['clear','cloudy','rain','fog'].includes(e.weather)&&Number.isInteger(e.seed)&&e.seed>=0&&e.seed<=0xffffffff?{time:e.time,weather:e.weather,seed:e.seed}:null}
  function enter(d,me){
   const t=tracks[d.track],n=d.players.length;
   const spawn=p=>newRace(carlist[p.livery.model],t,d.mode===3?3:1,1,undefined,p.livery);
-  const s=spawn(me);s.mode=d.mode;s.online=true;s.local=local;s.round=d.round;s.manual=typeof me.manual==='boolean'?me.manual:!pref.auto;
+  const s=spawn(me);s.mode=d.mode;const environment=validatedEnvironment(d.raceEnvironment);if(environment)s.raceEnvironment=environment;s.online=true;s.local=local;s.round=d.round;s.manual=typeof me.manual==='boolean'?me.manual:!pref.auto;
   if(rigidTransport()){s.rigidRemote=true;s.rigid={remote:true,dispose(){},assist(lane){const c=s.me,look=t.view(c.d+max(10,c.v*.65));const err=ang(look.h-(c.phys?.heading??look.h));return limit(err*2.35+(lane*4.5-c.x)*.16,-1,1)}}}
   s.cars=[me,...d.players.filter(p=>p!==me)].map((p,i)=>{
    const c=i?spawn(p).me:s.me;
@@ -390,5 +391,5 @@ const online=(()=>{
    identity=last;until=last.at+30000;lounge.busy('正在返回房間…');dial()
   }
  },{once:true});
- return {get local(){return local},canSwitch:!!endpoint,switchMode,connect,leave,invite,frame,pause,ready:ready=>send({t:'ready',ready}),start:()=>send({t:'start'}),rematch:()=>send({t:'rematch'})}
+ return {get local(){return local},canSwitch:!!endpoint,switchMode,connect,leave,invite,frame,pause,ready:ready=>send({t:'ready',ready}),environment:environmentOptions=>send({t:'environment',environmentOptions}),start:()=>send({t:'start'}),rematch:()=>send({t:'rematch'})}
 })();

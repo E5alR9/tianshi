@@ -31,6 +31,33 @@ const carlist=[
  ['PULSE','LT','長尾耐力原型車','RWD',367,2.8,87,'#cddbc0',.36,.88,1.335,'月岩綠']
 ].map(([name,id,style,drive,speed,acc,grip,color,r,driftBias,pitch,paintName,replica=false],i)=>
  ({name,id,style,drive,speed,acc,grip,color,r,driftBias,pitch,paintName,replica,i,full:id?name+' '+id:name}));
+const raceTimes=Object.freeze(['dawn','day','sunset','night']),raceWeathers=Object.freeze(['clear','cloudy','rain','fog']);
+function validRaceEnvironment(v){return !!v&&raceTimes.includes(v.time)&&raceWeathers.includes(v.weather)&&Number.isInteger(v.seed)&&v.seed>=0&&v.seed<=0xffffffff}
+function randomRaceEnvironment(){
+ const a=new Uint32Array(3);if(globalThis.crypto?.getRandomValues)globalThis.crypto.getRandomValues(a);else for(let i=0;i<3;i++)a[i]=Math.floor(Math.random()*4294967296);
+ return {time:raceTimes[a[0]%4],weather:raceWeathers[a[1]%4],seed:a[2]}
+}
+function raceEnvironmentOf(s){const e=s?.raceEnvironment;return validRaceEnvironment(e)?{time:e.time,weather:e.weather,seed:e.seed}: {time:s?.track?.index===1?'night':'sunset',weather:'clear',seed:0}}
+function raceEnvironmentLabel(s){const e=raceEnvironmentOf(s);return ['黎明','白天','黃昏','夜晚'][raceTimes.indexOf(e.time)]+' / '+['晴朗','陰天','下雨','濃霧'][raceWeathers.indexOf(e.weather)]}
+function raceVisualProfile(s){
+ const e=raceEnvironmentOf(s),legacy=!validRaceEnvironment(s?.raceEnvironment),key=(legacy?'legacy:':'')+e.time+':'+e.weather+':'+e.seed;
+ if(s?._raceVisual?.key===key)return s._raceVisual;
+ const byTime={
+  dawn:{low:[.94,.62,.46],high:[.21,.35,.57],sun:[-.67,.24,-.70],ambient:.50,exposure:.91,night:.13},
+  day:{low:[.65,.81,.94],high:[.15,.43,.79],sun:[.33,.83,.45],ambient:.98,exposure:1.21,night:0},
+  sunset:{low:[.95,.50,.32],high:[.18,.22,.40],sun:[.327,.282,.902],ambient:.62,exposure:1,night:0},
+  night:{low:[.135,.20,.32],high:[.018,.036,.085],sun:[.55,.52,-.65],ambient:.14,exposure:.67,night:1}
+ },byWeather={
+  clear:{cloud:.20,haze:.025,ambient:1,exposure:1,rain:0},
+  cloudy:{cloud:.79,haze:.19,ambient:.70,exposure:.84,rain:0},
+  rain:{cloud:.96,haze:.47,ambient:.58,exposure:.70,rain:1},
+  fog:{cloud:.72,haze:.92,ambient:.73,exposure:.88,rain:0}
+ },t=byTime[e.time],w=byWeather[e.weather],sun=t.sun.slice(),a=((e.seed>>>8&1023)/1023-.5)*.46,c=cos(a),b=sin(a),length=hypot(...sun);
+ const low=t.low.map((v,i)=>mix(v,[.66,.71,.76][i]*(e.time==='night'?.39:1),w.haze*.62)),high=t.high.map((v,i)=>mix(v,[.44,.49,.56][i]*(e.time==='night'?.38:1),w.cloud*.35+w.haze*.22));
+ const out={key,legacy,time:e.time,weather:e.weather,seed:e.seed,low,high,sun:legacy?[.327,.282,.902].map(x=>x/hypot(.327,.282,.902)):[(sun[0]*c-sun[2]*b)/length,sun[1]/length,(sun[0]*b+sun[2]*c)/length],ambient:t.ambient*w.ambient,exposure:t.exposure*w.exposure,night:t.night,cloud:w.cloud,haze:w.haze,rain:w.rain};
+ if(s)s._raceVisual=out;return out
+}
+
 const pad=n=>String(n).padStart(2,'0'),fmt=t=>!Number.isFinite(t)?'--:--.---':pad(floor(t/60))+':'+pad(floor(t%60))+'.'+String(floor(1000*t)%1000).padStart(3,'0');
 const modes=['單場競速','單圈計時','巡迴賽','自由巡航'], riders=['阿嶼','岑','洛奇','凜','雷恩'],points=[10,7,5,3,1];
 function course(index,name,L,width,fn,elev,weather){
@@ -141,8 +168,46 @@ function engineeringRoute(design,id){
 }
 const longRoutes=longRouteDesigns.map((d,i)=>engineeringRoute(d,4+i));
 
+// Original open coast-to-highland alignment. Two separate towns, no closure.
+// Race ends before the terminal runoff; the physical road itself never wraps.
+function openSprint(){
+ const nodes=[[0,0,0],[0,1250,300],[520,1900,220],[1410,2100,180],[2200,2700,260],[2100,3650,220],[2750,4400,170],[3620,4610,200],[4200,5300,180],[4320,6080,230],[5050,6750,250],[5050,8550,0]];
+ const height=[[0,18],[.12,26],[.26,74],[.36,42],[.46,89],[.58,133],[.68,178],[.79,146],[.88,98],[1,96]];
+ const sectors=[[0,.12,'harbor'],[.12,.22,'coast'],[.22,.30,'tunnel'],[.30,.37,'bridge'],[.37,.48,'village'],[.48,.62,'forest'],[.62,.78,'ridge'],[.78,.89,'forest'],[.89,1,'village']];
+ const n=nodes.length,unit=(a,b)=>{const x=b[0]-a[0],z=b[1]-a[1],l=hypot(x,z);return [x/l,z/l]},cross=(a,b)=>a[0]*b[1]-a[1]*b[0],dot=(a,b)=>a[0]*b[0]+a[1]*b[1];
+ const corners=nodes.map((p,i)=>{
+  if(i===0)return {entry:p.slice(0,2),exit:p.slice(0,2),trim:0,B:unit(p,nodes[1])};
+  if(i===n-1)return {entry:p.slice(0,2),exit:p.slice(0,2),trim:0};
+  const A=unit(nodes[i-1],p),B=unit(p,nodes[i+1]),turn=atan2(cross(A,B),dot(A,B)),sg=Math.sign(turn),theta=abs(turn),R=p[2],ramp=min(65,R*theta*.30),len=R*theta+ramp,K=Math.ceil(len/.25),ds=len/K;
+  const integrated=s=>s<=ramp?(s/2-ramp/(2*PI)*sin(PI*s/ramp)):s>=len-ramp?(R*theta-(len-s)/2+ramp/(2*PI)*sin(PI*(len-s)/ramp)):s-ramp/2;
+  const yaw=s=>sg*integrated(s)/R,curve=[[0,0,0]];let x=0,z=0;
+  for(let j=0;j<K;j++){const h=yaw((j+.5)*ds);x+=cos(h)*ds;z+=sin(h)*ds;curve.push([x,z,yaw((j+1)*ds)])}
+  const trim=x/(1+cos(turn)),entry=[p[0]-A[0]*trim,p[1]-A[1]*trim],exit=[p[0]+B[0]*trim,p[1]+B[1]*trim];
+  return {A,B,entry,exit,trim,len,curve,ds};
+ });
+ const raw=[],segments=[];let total=0;const add=(x,z,h,d)=>raw.push({x,z,h,d});
+ for(let i=0;i<n-1;i++){
+  const a=corners[i],b=corners[i+1],D=hypot(b.entry[0]-a.exit[0],b.entry[1]-a.exit[1]),heading=atan2(a.B[0],a.B[1]);
+  if(hypot(nodes[i+1][0]-nodes[i][0],nodes[i+1][1]-nodes[i][1])-a.trim-b.trim<40)throw Error('sprint corner overlap '+i);
+  add(...a.exit,heading,total);segments.push({kind:'straight',start:total,end:total+D});total+=D;add(...b.entry,heading,total);
+  if(i+1<n-1){segments.push({kind:'curve',start:total,end:total+b.len,radius:nodes[i+1][2]});for(let j=0;j<b.curve.length;j++){const [x,z,h]=b.curve[j];add(b.entry[0]+b.A[0]*x-b.A[1]*z,b.entry[1]+b.A[1]*x+b.A[0]*z,heading-h,total+j*b.ds)}total+=b.len}
+ }
+ const L=4*Math.round(total/4),N=L/4,scale=L/total,finishDistance=L-960,width=9.5,pts=[];let cursor=0;
+ const elev=f=>{let j=height.findIndex(v=>v[0]>f);if(j<0)j=height.length-1;const a=height[j-1],b=height[j],q=limit((f-a[0])/(b[0]-a[0]),0,1);return mix(a[1],b[1],.5-.5*cos(PI*q))};
+ for(let i=0;i<=N;i++){const d=i*4/scale;while(cursor+1<raw.length-1&&raw[cursor+1].d<=d)cursor++;const a=raw[cursor],b=raw[cursor+1],f=limit((d-a.d)/(b.d-a.d||1),0,1),h=a.h+ang(b.h-a.h)*f;pts.push({x:mix(a.x,b.x,f)*scale,z:mix(a.z,b.z,f)*scale,y:elev(i/N),h,c:cos(h),s:sin(h),i})}
+ const xmin=min(...pts.map(p=>p.x)),xmax=max(...pts.map(p=>p.x)),zmin=min(...pts.map(p=>p.z)),zmax=max(...pts.map(p=>p.z)),m=min(232/(xmax-xmin),170/(zmax-zmin));
+ for(let i=0;i<=N;i++){const p=pts[i],a=pts[max(0,i-1)],b=pts[min(N,i+1)],span=i===0||i===N?4:8;p.k=ang(b.h-a.h)/span;p.g=(b.y-a.y)/span;p.mx=130+(p.x-(xmin+xmax)*.5)*m;p.mz=100-(p.z-(zmin+zmax)*.5)*m}
+ const view=(d,x=0,dy=0)=>{const v=limit(d,0,L)/4,i=min(N-1,floor(v)),p=pts[i],q=pts[i+1],f=v-i,h=p.h+ang(q.h-p.h)*f,c=cos(h),s=sin(h);return {x:mix(p.x,q.x,f)+c*x,z:mix(p.z,q.z,f)-s*x,y:mix(p.y,q.y,f)+dy,c,s,h,g:mix(p.g,q.g,f),k:mix(p.k,q.k,f),mx:mix(p.mx,q.mx,f),mz:mix(p.mz,q.mz,f)}};
+ const sector=d=>{const f=limit(d/L,0,.999999);return sectors.find(v=>f>=v[0]&&f<v[1])?.[2]||'village'},items=[];
+ // No ramps on the point-to-point pilot: preserve coherent bridge, tunnel and runoff.
+ for(const seg of segments){if(seg.kind!=='straight'||seg.end-seg.start<250)continue;const d=round((seg.start*.45+seg.end*.55)*scale/4)*4;if(d>150&&d<finishDistance-350&&!['tunnel','bridge'].includes(sector(d))){items.push({d,x:0,typ:'pad'},{d:d+50,x:-3.5,typ:'cell'})}}
+ return {name:'海港・山城縱走',weather:'單程競速・海港至山城',index:0,rigidRouteIndex:7,longRoute:true,sprint:true,finishDistance,L,N,width,pts,view,items,sector,segments:segments.map(s=>({...s,start:s.start*scale,end:s.end*scale})),bounds:[xmin,xmax,zmin,zmax]};
+}
+const sprintRoutes=[openSprint()];
+
+
 function trackIcon(t){
- return '<svg viewBox="0 0 260 200" fill="none" stroke-linejoin="round"><path d="M'+t.pts.filter((v,i)=>i%5===0).map(p=>p.mx.toFixed(1)+' '+p.mz.toFixed(1)).join('L')+'Z" stroke="#ffd536" stroke-width="11"/><circle cx="'+t.pts[0].mx+'" cy="'+t.pts[0].mz+'" r="13" fill="#fff" stroke="#161823" stroke-width="5"/></svg>'
+ return '<svg viewBox="0 0 260 200" fill="none" stroke-linejoin="round"><path d="M'+t.pts.filter((v,i)=>i%5===0).map(p=>p.mx.toFixed(1)+' '+p.mz.toFixed(1)).join('L')+(t.sprint?'':'Z')+'" stroke="#ffd536" stroke-width="11"/><circle cx="'+t.pts[0].mx+'" cy="'+t.pts[0].mz+'" r="13" fill="#fff" stroke="#161823" stroke-width="5"/>'+(t.sprint?'<circle cx="'+t.view(t.finishDistance).mx+'" cy="'+t.view(t.finishDistance).mz+'" r="11" fill="#ff7959" stroke="#161823" stroke-width="4"/>':'')+'</svg>'
 }
 function rnd(n){let a=sin(n*133.711+.17)*93325.6;return a-floor(a)}
 // Keep the same four rivals for a whole cup and its start-line captures.

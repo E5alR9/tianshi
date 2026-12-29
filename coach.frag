@@ -8,6 +8,8 @@ uniform vec3 uPaint,uMotion,uSun;
 uniform vec3 uRight,uUp,uLook,uAxle;
 uniform vec4 uWheel,uProbe,uCamera;
 uniform vec2 uMood;
+uniform vec4 uRaceVisual; // active, outdoor exposure, auto headlamp, distance fog
+uniform vec3 uRaceHaze;
 uniform sampler2D uStreet,uPlate,uGarageSky;
 uniform samplerCube uLocalEnv;
 uniform float uHasLocal,uPhoto,uStudioHDR,uCinema,uDetailMesh,uPhysical,uGarageEnvHDR;
@@ -119,7 +121,7 @@ void filmProps(float m,out vec3 base,out float metal,out float rough,out float c
  else if(m==5.){base=vec3(.003,.003,.005);metal=0.;rough=.56;coat=0.;}
  else if(m==6.){base=vec3(.718,.79,.87);metal=.99;rough=.138;coat=0.;}
  else if(m==7.){base=vec3(.332,.345,.37);metal=.93;rough=.235;coat=.33;}
- else if(m==8.){base=vec3(.68,.88,1.);metal=.14;rough=.112;coat=0.;emission=base*3.51;}
+ else if(m==8.){base=vec3(.68,.88,1.);metal=.14;rough=.112;coat=0.;emission=base*3.51*(uMotion.z>.5&&uRaceVisual.x>.5?mix(.17,1.,uRaceVisual.z):1.);}
  else if(m==9.){base=vec3(1.,.012,.002);metal=.23;rough=.18;coat=.4;emission=base*(.72+1.6*uWheel.y);}
  else if(m==10.){base=vec3(.014,.015,.018);metal=0.;rough=.517;coat=0.;}
  else if(m==11.){base=vec3(.194,.197,.205);metal=.78;rough=.39;coat=0.;}
@@ -283,7 +285,7 @@ void main(){
  bool onRoad=uMotion.z>.5;
  vec3 n=onRoad?worldRay(N):N,ray=onRoad?worldRay(R):R;
  vec3 sun=onRoad?uSun:normalize(vec3(-.63,.67,-.39));
- float night=uMood.x,tunnel=step(1.5,uMotion.z),lit=1.-uMood.y;
+ float night=uMood.x,tunnel=clamp(uMotion.z-1.,0.,1.),lit=1.-uMood.y;
  float rough=(m==10.||m==16.||m==19.)?3.3:(m==3.||m==4.||m==7.)?1.65:.36;
  // Road cars share the same nonuniform finish, with a cheaper stable field
  // instead of the studio's per-pixel four-area-light integration.
@@ -306,6 +308,7 @@ void main(){
  else if(onRoad&&uProbe.w>.5){
   vec3 r=vec3(R.x*uProbe.x+R.z*uProbe.y,R.y,R.z*uProbe.x-R.x*uProbe.y);
   env=streetSample(r,mix(uProbe.z,3.,tunnel));
+  if(uRaceVisual.x>.5)env=mix(env,uRaceHaze*.78,.63);
  }
  float hemi=smoothstep(-.8,.88,n.y),direct=max(dot(n,sun),0.)*lit;
  float ao=.66+.34*smoothstep(.08,.78,p.z);
@@ -316,9 +319,9 @@ void main(){
   fill=mix(vec3(.135,.17,.225),vec3(.095,.13,.20),night);
   irradiance=fill*(.66+.94*hemi)+warm*direct*mix(.96,.32,night);
  }
- if(tunnel>.5)irradiance=vec3(.145,.185,.23)*(.67+.76*hemi);
+ if(onRoad){if(uRaceVisual.x>.5)irradiance*=uRaceVisual.y;irradiance=mix(irradiance,vec3(.145,.185,.23)*(.67+.76*hemi),tunnel);}
  float alignment=max(0.,dot(ray,sun));
- vec3 specSun=warm*lit*(1.-tunnel)*mix(1.,.14,night);
+ vec3 specSun=warm*lit*(1.-tunnel)*mix(1.,.14,night)*(uRaceVisual.x>.5?min(1.,uRaceVisual.y):1.);
  vec3 envLinear=env*env,linearColor;
  if(m==1.||m==12.){
   vec3 pigment=m==12.?vec3(.93,.092,.039):uPaint;
@@ -375,7 +378,7 @@ void main(){
   linearColor=vec3(.94,.97,1.)*rubber+envLinear*(.012+.058*edge+.025*shoulder);
  }else if(m==8.||m==9.||m==13.){
   vec3 lamp=m==8.?vec3(.84,.94,1.):m==13.?vec3(1.,.40,.045):mix(vec3(.79,.058,.052),vec3(1.,.19,.095),uWheel.y);
-  linearColor=lamp*lamp*(.83+.16*facing+uWheel.y*.15);
+  linearColor=lamp*lamp*(.83+.16*facing+uWheel.y*.15)*(m==8.&&onRoad&&uRaceVisual.x>.5?mix(.36,1.,uRaceVisual.z):1.);
  }else if(m==20.||m==26.){
   linearColor=vec3(.73,.76,.78)*(.56+.39*hemi);
  }else if(m==11.){
@@ -444,6 +447,7 @@ void main(){
   if(peak>.87)c*=(.87+.13*(1.-exp(-(peak-.87)/.13)))/peak;
  }
  c+=vec3(.13,.32,.58)*uWheel.z*(1.-smoothstep(.10,.47,p.z))*.39;
+ if(onRoad&&uRaceVisual.x>.5)c=mix(c,uRaceHaze,clamp(uRaceVisual.w,0.,.92));
  if(uWheel.w<0.)gl_FragColor=vec4(c*.75,.23*max(0.,1.-1.8*p.z)*externalAlpha());
  else gl_FragColor=vec4(c,externalAlpha());
 }

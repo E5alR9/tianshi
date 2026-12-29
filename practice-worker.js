@@ -31,6 +31,33 @@ const carlist=[
  ['PULSE','LT','長尾耐力原型車','RWD',367,2.8,87,'#cddbc0',.36,.88,1.335,'月岩綠']
 ].map(([name,id,style,drive,speed,acc,grip,color,r,driftBias,pitch,paintName,replica=false],i)=>
  ({name,id,style,drive,speed,acc,grip,color,r,driftBias,pitch,paintName,replica,i,full:id?name+' '+id:name}));
+const raceTimes=Object.freeze(['dawn','day','sunset','night']),raceWeathers=Object.freeze(['clear','cloudy','rain','fog']);
+function validRaceEnvironment(v){return !!v&&raceTimes.includes(v.time)&&raceWeathers.includes(v.weather)&&Number.isInteger(v.seed)&&v.seed>=0&&v.seed<=0xffffffff}
+function randomRaceEnvironment(){
+ const a=new Uint32Array(3);if(globalThis.crypto?.getRandomValues)globalThis.crypto.getRandomValues(a);else for(let i=0;i<3;i++)a[i]=Math.floor(Math.random()*4294967296);
+ return {time:raceTimes[a[0]%4],weather:raceWeathers[a[1]%4],seed:a[2]}
+}
+function raceEnvironmentOf(s){const e=s?.raceEnvironment;return validRaceEnvironment(e)?{time:e.time,weather:e.weather,seed:e.seed}: {time:s?.track?.index===1?'night':'sunset',weather:'clear',seed:0}}
+function raceEnvironmentLabel(s){const e=raceEnvironmentOf(s);return ['黎明','白天','黃昏','夜晚'][raceTimes.indexOf(e.time)]+' / '+['晴朗','陰天','下雨','濃霧'][raceWeathers.indexOf(e.weather)]}
+function raceVisualProfile(s){
+ const e=raceEnvironmentOf(s),legacy=!validRaceEnvironment(s?.raceEnvironment),key=(legacy?'legacy:':'')+e.time+':'+e.weather+':'+e.seed;
+ if(s?._raceVisual?.key===key)return s._raceVisual;
+ const byTime={
+  dawn:{low:[.94,.62,.46],high:[.21,.35,.57],sun:[-.67,.24,-.70],ambient:.50,exposure:.91,night:.13},
+  day:{low:[.65,.81,.94],high:[.15,.43,.79],sun:[.33,.83,.45],ambient:.98,exposure:1.21,night:0},
+  sunset:{low:[.95,.50,.32],high:[.18,.22,.40],sun:[.327,.282,.902],ambient:.62,exposure:1,night:0},
+  night:{low:[.135,.20,.32],high:[.018,.036,.085],sun:[.55,.52,-.65],ambient:.14,exposure:.67,night:1}
+ },byWeather={
+  clear:{cloud:.20,haze:.025,ambient:1,exposure:1,rain:0},
+  cloudy:{cloud:.79,haze:.19,ambient:.70,exposure:.84,rain:0},
+  rain:{cloud:.96,haze:.47,ambient:.58,exposure:.70,rain:1},
+  fog:{cloud:.72,haze:.92,ambient:.73,exposure:.88,rain:0}
+ },t=byTime[e.time],w=byWeather[e.weather],sun=t.sun.slice(),a=((e.seed>>>8&1023)/1023-.5)*.46,c=cos(a),b=sin(a),length=hypot(...sun);
+ const low=t.low.map((v,i)=>mix(v,[.66,.71,.76][i]*(e.time==='night'?.39:1),w.haze*.62)),high=t.high.map((v,i)=>mix(v,[.44,.49,.56][i]*(e.time==='night'?.38:1),w.cloud*.35+w.haze*.22));
+ const out={key,legacy,time:e.time,weather:e.weather,seed:e.seed,low,high,sun:legacy?[.327,.282,.902].map(x=>x/hypot(.327,.282,.902)):[(sun[0]*c-sun[2]*b)/length,sun[1]/length,(sun[0]*b+sun[2]*c)/length],ambient:t.ambient*w.ambient,exposure:t.exposure*w.exposure,night:t.night,cloud:w.cloud,haze:w.haze,rain:w.rain};
+ if(s)s._raceVisual=out;return out
+}
+
 const pad=n=>String(n).padStart(2,'0'),fmt=t=>!Number.isFinite(t)?'--:--.---':pad(floor(t/60))+':'+pad(floor(t%60))+'.'+String(floor(1000*t)%1000).padStart(3,'0');
 const modes=['單場競速','單圈計時','巡迴賽','自由巡航'], riders=['阿嶼','岑','洛奇','凜','雷恩'],points=[10,7,5,3,1];
 function course(index,name,L,width,fn,elev,weather){
@@ -141,8 +168,46 @@ function engineeringRoute(design,id){
 }
 const longRoutes=longRouteDesigns.map((d,i)=>engineeringRoute(d,4+i));
 
+// Original open coast-to-highland alignment. Two separate towns, no closure.
+// Race ends before the terminal runoff; the physical road itself never wraps.
+function openSprint(){
+ const nodes=[[0,0,0],[0,1250,300],[520,1900,220],[1410,2100,180],[2200,2700,260],[2100,3650,220],[2750,4400,170],[3620,4610,200],[4200,5300,180],[4320,6080,230],[5050,6750,250],[5050,8550,0]];
+ const height=[[0,18],[.12,26],[.26,74],[.36,42],[.46,89],[.58,133],[.68,178],[.79,146],[.88,98],[1,96]];
+ const sectors=[[0,.12,'harbor'],[.12,.22,'coast'],[.22,.30,'tunnel'],[.30,.37,'bridge'],[.37,.48,'village'],[.48,.62,'forest'],[.62,.78,'ridge'],[.78,.89,'forest'],[.89,1,'village']];
+ const n=nodes.length,unit=(a,b)=>{const x=b[0]-a[0],z=b[1]-a[1],l=hypot(x,z);return [x/l,z/l]},cross=(a,b)=>a[0]*b[1]-a[1]*b[0],dot=(a,b)=>a[0]*b[0]+a[1]*b[1];
+ const corners=nodes.map((p,i)=>{
+  if(i===0)return {entry:p.slice(0,2),exit:p.slice(0,2),trim:0,B:unit(p,nodes[1])};
+  if(i===n-1)return {entry:p.slice(0,2),exit:p.slice(0,2),trim:0};
+  const A=unit(nodes[i-1],p),B=unit(p,nodes[i+1]),turn=atan2(cross(A,B),dot(A,B)),sg=Math.sign(turn),theta=abs(turn),R=p[2],ramp=min(65,R*theta*.30),len=R*theta+ramp,K=Math.ceil(len/.25),ds=len/K;
+  const integrated=s=>s<=ramp?(s/2-ramp/(2*PI)*sin(PI*s/ramp)):s>=len-ramp?(R*theta-(len-s)/2+ramp/(2*PI)*sin(PI*(len-s)/ramp)):s-ramp/2;
+  const yaw=s=>sg*integrated(s)/R,curve=[[0,0,0]];let x=0,z=0;
+  for(let j=0;j<K;j++){const h=yaw((j+.5)*ds);x+=cos(h)*ds;z+=sin(h)*ds;curve.push([x,z,yaw((j+1)*ds)])}
+  const trim=x/(1+cos(turn)),entry=[p[0]-A[0]*trim,p[1]-A[1]*trim],exit=[p[0]+B[0]*trim,p[1]+B[1]*trim];
+  return {A,B,entry,exit,trim,len,curve,ds};
+ });
+ const raw=[],segments=[];let total=0;const add=(x,z,h,d)=>raw.push({x,z,h,d});
+ for(let i=0;i<n-1;i++){
+  const a=corners[i],b=corners[i+1],D=hypot(b.entry[0]-a.exit[0],b.entry[1]-a.exit[1]),heading=atan2(a.B[0],a.B[1]);
+  if(hypot(nodes[i+1][0]-nodes[i][0],nodes[i+1][1]-nodes[i][1])-a.trim-b.trim<40)throw Error('sprint corner overlap '+i);
+  add(...a.exit,heading,total);segments.push({kind:'straight',start:total,end:total+D});total+=D;add(...b.entry,heading,total);
+  if(i+1<n-1){segments.push({kind:'curve',start:total,end:total+b.len,radius:nodes[i+1][2]});for(let j=0;j<b.curve.length;j++){const [x,z,h]=b.curve[j];add(b.entry[0]+b.A[0]*x-b.A[1]*z,b.entry[1]+b.A[1]*x+b.A[0]*z,heading-h,total+j*b.ds)}total+=b.len}
+ }
+ const L=4*Math.round(total/4),N=L/4,scale=L/total,finishDistance=L-960,width=9.5,pts=[];let cursor=0;
+ const elev=f=>{let j=height.findIndex(v=>v[0]>f);if(j<0)j=height.length-1;const a=height[j-1],b=height[j],q=limit((f-a[0])/(b[0]-a[0]),0,1);return mix(a[1],b[1],.5-.5*cos(PI*q))};
+ for(let i=0;i<=N;i++){const d=i*4/scale;while(cursor+1<raw.length-1&&raw[cursor+1].d<=d)cursor++;const a=raw[cursor],b=raw[cursor+1],f=limit((d-a.d)/(b.d-a.d||1),0,1),h=a.h+ang(b.h-a.h)*f;pts.push({x:mix(a.x,b.x,f)*scale,z:mix(a.z,b.z,f)*scale,y:elev(i/N),h,c:cos(h),s:sin(h),i})}
+ const xmin=min(...pts.map(p=>p.x)),xmax=max(...pts.map(p=>p.x)),zmin=min(...pts.map(p=>p.z)),zmax=max(...pts.map(p=>p.z)),m=min(232/(xmax-xmin),170/(zmax-zmin));
+ for(let i=0;i<=N;i++){const p=pts[i],a=pts[max(0,i-1)],b=pts[min(N,i+1)],span=i===0||i===N?4:8;p.k=ang(b.h-a.h)/span;p.g=(b.y-a.y)/span;p.mx=130+(p.x-(xmin+xmax)*.5)*m;p.mz=100-(p.z-(zmin+zmax)*.5)*m}
+ const view=(d,x=0,dy=0)=>{const v=limit(d,0,L)/4,i=min(N-1,floor(v)),p=pts[i],q=pts[i+1],f=v-i,h=p.h+ang(q.h-p.h)*f,c=cos(h),s=sin(h);return {x:mix(p.x,q.x,f)+c*x,z:mix(p.z,q.z,f)-s*x,y:mix(p.y,q.y,f)+dy,c,s,h,g:mix(p.g,q.g,f),k:mix(p.k,q.k,f),mx:mix(p.mx,q.mx,f),mz:mix(p.mz,q.mz,f)}};
+ const sector=d=>{const f=limit(d/L,0,.999999);return sectors.find(v=>f>=v[0]&&f<v[1])?.[2]||'village'},items=[];
+ // No ramps on the point-to-point pilot: preserve coherent bridge, tunnel and runoff.
+ for(const seg of segments){if(seg.kind!=='straight'||seg.end-seg.start<250)continue;const d=round((seg.start*.45+seg.end*.55)*scale/4)*4;if(d>150&&d<finishDistance-350&&!['tunnel','bridge'].includes(sector(d))){items.push({d,x:0,typ:'pad'},{d:d+50,x:-3.5,typ:'cell'})}}
+ return {name:'海港・山城縱走',weather:'單程競速・海港至山城',index:0,rigidRouteIndex:7,longRoute:true,sprint:true,finishDistance,L,N,width,pts,view,items,sector,segments:segments.map(s=>({...s,start:s.start*scale,end:s.end*scale})),bounds:[xmin,xmax,zmin,zmax]};
+}
+const sprintRoutes=[openSprint()];
+
+
 function trackIcon(t){
- return '<svg viewBox="0 0 260 200" fill="none" stroke-linejoin="round"><path d="M'+t.pts.filter((v,i)=>i%5===0).map(p=>p.mx.toFixed(1)+' '+p.mz.toFixed(1)).join('L')+'Z" stroke="#ffd536" stroke-width="11"/><circle cx="'+t.pts[0].mx+'" cy="'+t.pts[0].mz+'" r="13" fill="#fff" stroke="#161823" stroke-width="5"/></svg>'
+ return '<svg viewBox="0 0 260 200" fill="none" stroke-linejoin="round"><path d="M'+t.pts.filter((v,i)=>i%5===0).map(p=>p.mx.toFixed(1)+' '+p.mz.toFixed(1)).join('L')+(t.sprint?'':'Z')+'" stroke="#ffd536" stroke-width="11"/><circle cx="'+t.pts[0].mx+'" cy="'+t.pts[0].mz+'" r="13" fill="#fff" stroke="#161823" stroke-width="5"/>'+(t.sprint?'<circle cx="'+t.view(t.finishDistance).mx+'" cy="'+t.view(t.finishDistance).mz+'" r="11" fill="#ff7959" stroke="#161823" stroke-width="4"/>':'')+'</svg>'
 }
 function rnd(n){let a=sin(n*133.711+.17)*93325.6;return a-floor(a)}
 // Keep the same four rivals for a whole cup and its start-line captures.
@@ -412,11 +477,27 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
  const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
  const codeGen=makeCode||(()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>alphabet[n%32]).join(''));
  const dt=1/120,rejoinMs=30000,cap=8;
+ const envTimes=['dawn','day','sunset','night'],envWeather=['clear','cloudy','rain','fog'];
+ // New room settings are preferences only. The server creates the immutable
+ // environment for the round, never accepting a player-supplied seed.
+ const randomOptions=()=>({time:'random',weather:'random'});
+ function environmentOptions(value){
+  if(value===undefined)return randomOptions();
+  if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).length!==2||!Object.hasOwn(value,'time')||!Object.hasOwn(value,'weather'))return null;
+  return ['random',...envTimes].includes(value.time)&&['random',...envWeather].includes(value.weather)?{time:value.time,weather:value.weather}:null;
+ }
+ const compatible=r=>r.players.length>0&&r.players.every(p=>p.environmentProtocol===1);
+ function chooseRaceEnvironment(r){
+  if(!compatible(r))return null;
+  const o=r.quick?randomOptions():environmentOptions(r.environmentOptions)||randomOptions();
+  const n=crypto.getRandomValues(new Uint32Array(3));
+  return {time:o.time==='random'?envTimes[n[0]%envTimes.length]:o.time,weather:o.weather==='random'?envWeather[n[1]%envWeather.length]:o.weather,seed:n[2]};
+ }
  const send=(w,data)=>{if(w)try{w.send(JSON.stringify(data))}catch{}};
  const tell=(r,data)=>{const raw=JSON.stringify(data);for(const p of r.players)if(p.w)try{p.w.send(raw)}catch{}};
  function status(r){
   return {t:'room',ts:now(),code:r.code,mode:r.mode,track:r.track,quick:r.quick,host:r.host,phase:r.phase,
-   queueAt:r.queueAt,startAt:r.startAt,round:r.round,endAt:r.endAt,leaders:r.phase==='results'&&!r.mode?records[r.track]:[],
+   queueAt:r.queueAt,startAt:r.startAt,round:r.round,endAt:r.endAt,environmentVersion:1,environmentCompatible:compatible(r),environmentOptions:r.quick?randomOptions():(environmentOptions(r.environmentOptions)||randomOptions()),raceEnvironment:r.raceEnvironment??null,leaders:r.phase==='results'&&!r.mode?records[r.track]:[],
    players:r.players.map(p=>({id:p.id,livery:p.look,online:!!p.w,manual:p.manual,ready:p.ready,slot:p.slot,dnf:p.dnf,finish:p.finish,rank:p.rank}))}
  }
  function announce(r){tell(r,status(r))}
@@ -456,23 +537,26 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
   if(peers.size>=capacity){w.close(1013,'FULL');return false}
   peers.set(w,{last:now(),lastAction:-Infinity,meter:now(),packets:0});return true
  }
- function fresh(mode,track,quick){
+ function fresh(mode,track,quick,options,protocol){
   if(rooms.size>=64)return;
   for(let i=0;i<6;i++){
    const code=codeGen();
    if(rooms.has(code))continue;
-   const r={code,track,mode,quick,players:[],host:'',phase:'lobby',queueAt:0,round:0,startAt:0,endAt:0,born:now()};
+   const r={code,track,mode,quick,players:[],host:'',phase:'lobby',queueAt:0,round:0,startAt:0,endAt:0,born:now(),environmentOptions:quick?randomOptions():options,raceEnvironment:null,environmentProtocol:protocol};
    rooms.set(code,r);return r
   }
  }
  function greet(w,c,a){
-  const {kind,code,track,mode,livery:look}=a;
+  const {kind,code,track,mode,livery:look}=a,protocol=a.environmentProtocol===1?1:0;
   if(!['create','match','join','resume'].includes(kind))return fail(w,'PROTOCOL',true);
   if((kind==='join'||kind==='resume')&&!/^[A-Z0-9]{6}$/.test(code))return fail(w,'NO_ROOM',true);
   let r=rooms.get(code),p;
   if(kind==='resume'){
    p=r?.players.find(q=>!q.quit&&q.token&&q.token===a.token);
    if(!p||(!p.w&&now()-p.lost>rejoinMs))return fail(w,'EXPIRED',true);
+   if(r.phase==='race'&&r.raceEnvironment&&protocol!==1)return fail(w,'PROTOCOL',true);
+   if(r.phase==='lobby'&&r.quick&&(r.environmentProtocol||0)!==protocol)return fail(w,'PROTOCOL',true);
+   p.environmentProtocol=protocol;
    const old=p.w;
    if(old){peers.delete(old);try{old.close(4003,'REPLACED')}catch{}}
    p.keys={};p.lastInput=now();p.seq=-1
@@ -480,15 +564,17 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
    if(!Number.isInteger(look?.model)||!carlist[look.model]||!cleanPlate(look.plate)||typeof look.paint!=='string'||!/^#[0-9a-fA-F]{6}$/.test(look.paint))return fail(w,'LOOK',true);
    if(kind!=='join'){
     if(!Number.isInteger(track)||!tracks[track]||![0,3].includes(mode))return fail(w,'PROTOCOL',true);
-    r=kind==='match'&&Array.from(rooms.values()).find(q=>q.phase==='lobby'&&q.quick&&q.track===track&&q.mode===mode&&q.players.length<cap&&q.players.every(x=>x.w));
-    if(!r)r=fresh(mode,track,kind==='match')
+    r=kind==='match'&&Array.from(rooms.values()).find(q=>q.phase==='lobby'&&q.quick&&(q.environmentProtocol||0)===protocol&&q.track===track&&q.mode===mode&&q.players.length<cap&&q.players.every(x=>x.w));
+    const options=kind==='match'?randomOptions():environmentOptions(a.environmentOptions);
+    if(!options)return fail(w,'ENV',true);
+    if(!r)r=fresh(mode,track,kind==='match',options,protocol)
    }
    if(!r)return fail(w,kind==='join'?'NO_ROOM':'FULL',true);
    if(r.phase!=='lobby')return fail(w,'STARTED',true);
    if(r.players.length>=cap)return fail(w,'FULL',true);
    const id=crypto.randomUUID().slice(0,8);
    if(!r.host)r.host=id;
-   p={id,token:crypto.randomUUID(),ready:r.quick||id===r.host,look:livery(carlist[look.model],look.paint,look.plate),keys:{},manual:!!a.manual,quit:false,dnf:false,finish:null,rank:0};
+   p={id,token:crypto.randomUUID(),ready:r.quick||id===r.host,look:livery(carlist[look.model],look.paint,look.plate),keys:{},manual:!!a.manual,environmentProtocol:protocol,quit:false,dnf:false,finish:null,rank:0};
    r.players.push(p)
   }
   p.w=w;c.r=r;c.p=p;p.lost=0;
@@ -496,12 +582,12 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
   govern(r);if(r.phase==='race'&&!storage?.manualFrames)send(w,frame(r))
  }
  function begin(r){
-  r.phase='race';r.queueAt=0;r.startAt=now()+3300;r.endAt=r.mode===3?0:r.startAt+210000;r.round++;r.steps=0;
+  r.phase='race';r.queueAt=0;r.startAt=now()+3300;r.endAt=r.mode===3?0:r.startAt+210000;r.round++;r.steps=0;r.raceEnvironment=chooseRaceEnvironment(r);
   const n=r.players.length;
   for(let i=0;i<n;i++){
    const p=r.players[i];p.slot=i;p.seq=-1;p.keys={};p.lastInput=now();p.finish=null;p.dnf=false;p.rank=i+1;
    const s=p.s=newRace(carlist[p.look.model],tracks[r.track],r.mode===3?3:1,1,undefined,p.look);
-   s.manual=p.manual;s.count=0;
+   s.manual=p.manual;s.count=0;s.raceEnvironment=r.raceEnvironment;
    s.me.x=s.followX=(i-(n-1)/2)*min(3.82,15.5/(n-1))
   }
   announce(r);if(!storage?.manualFrames)tell(r,frame(r))
@@ -528,10 +614,15 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
   if(at-c.lastAction<90)return;
   c.lastAction=at;
   if(r.phase==='results'&&a.t==='rematch'){
-   r.phase='lobby';r.startAt=r.endAt=r.queueAt=0;
+   r.phase='lobby';r.startAt=r.endAt=r.queueAt=0;r.raceEnvironment=null;
    r.players=r.players.filter(q=>!q.quit&&(q.w||at-q.lost<=rejoinMs));
    for(const q of r.players){q.s=null;q.finish=null;q.dnf=false;q.rank=0;q.ready=r.quick||q.id===r.host||p===q}
    govern(r);return
+  }
+  if(a.t==='environment'){
+   if(r.phase!=='lobby'||r.quick||r.host!==p.id||!compatible(r))return fail(w,'HOST');
+   const options=environmentOptions(a.environmentOptions);if(!options)return fail(w,'ENV');
+   r.environmentOptions=options;announce(r);return;
   }
   if(r.phase!=='lobby')return;
   if(a.t==='ready'&&!r.quick&&p.id!==r.host){p.ready=!!a.ready;announce(r)}
