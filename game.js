@@ -764,7 +764,8 @@ function controls(){
  $('race').classList.toggle('manual',sim.manual);$('recover').hidden=!sim.rigid?.requestRecovery;
  $('race').classList.toggle('cruise',sim.mode===3);applyTouchMode();
  bindings.KeyW=bindings.ArrowUp=sim.manual?'throttle':'nitro';
- $('keyTips').innerHTML='<kbd>A</kbd><kbd>D</kbd> 轉向 '+(sim.manual?'<kbd>W</kbd> 油門 ':'')+'<kbd>S</kbd> 煞車 <kbd>空白鍵</kbd> 甩尾 <kbd>Shift</kbd> 氮氣 <kbd>C</kbd> 鏡頭'+(sim.rigid?' <kbd>B</kbd> 倒車 <kbd>R</kbd>/<kbd>T</kbd> 重置':'')
+ const tip=(keys,label)=>'<span class="keyTipGroup">'+keys.map(k=>'<kbd>'+k+'</kbd>').join('')+'<span>'+label+'</span></span>';
+ $('keyTips').innerHTML=tip(['A','D'],'轉向')+(sim.manual?tip(['W'],'油門'):'')+tip(['S'],'煞車')+tip(['空白鍵'],'甩尾')+tip(['Shift'],'氮氣')+tip(['C'],'鏡頭')+(sim.rigid?tip(['B'],'倒車')+tip(['R','T'],'重置'):'')
 }
 let rigidLoading=null;
 function loadRigidRuntime(){
@@ -1029,7 +1030,7 @@ function hud(s){
  let center=!s.over&&s.manual&&m.v<.4&&s.count<=0?(matchMedia('(pointer:coarse),(max-width:900px)').matches?'按住油門':'按 W 起步'):s.over?'FINISH':s.count>0?min(3,Math.ceil(s.count))+'<small>'+s.track.name+'　'+(s.track.L/1000).toFixed(2)+' km</small>':s.elapsed<.64?'GO':'';
  if($('centerMsg').innerHTML!==center)$('centerMsg').innerHTML=center;$('centerMsg').classList.toggle('pedalHint',s.manual&&m.v<.4&&s.count<=0);
  $('feat').textContent=s.over?'':s.timer>0?s.msg:m.drift>.11?(s.rigid?'甩尾 + 氮氣':'甩尾  '+round(s.combo)+' PT'):m.firing?'氮氣加速':m.draft>.33?'尾流蓄氣':'';
- $('keyTips').style.opacity=s.elapsed>6?0:1;
+ $('keyTips').style.opacity=s.elapsed>14?0:1;
  drawMap(s)
 }
 const bindings={KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',KeyS:'brake',ArrowDown:'brake',Space:'drift',KeyB:'reverse',ShiftLeft:'nitro',ShiftRight:'nitro',ArrowUp:'nitro',KeyW:'nitro'};
@@ -1061,7 +1062,7 @@ function applyTouchMode(){
   zone.dataset.driveAction=a;zone.querySelector('span').innerHTML=svg(a)+(m===2?(i?'按住右轉':'按住左轉'):(i?'點擊氮氣':'按住甩尾'))
  }
  const hint=$('driveHint');
- hint.textContent=m===0?'TouchDrive · 滑動選擇車道':m===1?(sensorFresh()?'傾斜手機轉向':'重力感應未啟用 · 可用方向鍵'):'點擊轉向';
+ hint.textContent=m===0?'TouchDrive · 滑動選車道':m===1?(sensorFresh()?'傾斜手機轉向':'重力感應未啟用 · 可用方向鍵'):'按住左右區域轉向' ;
 }
 function updateDriveHint(){
  const hint=$('driveHint');if(!hint||!sim)return;
