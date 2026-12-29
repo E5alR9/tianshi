@@ -1027,7 +1027,7 @@ async function initGL(advance=()=>{}){
   WP.use();
   for(const [name,unit] of [['surface',0],['lightMap',1],['signMap',2],['skyPlate',4],['streetEnv',5]])WP.unit(name,unit);
   plates.clear();CP.use();CP.unit('uStreet',0);CP.unit('uPlate',1);CP.unit('uLocalEnv',3);CP.unit('uGarageSky',4);
-  scene=null;buffers=far.map(data=>({far:upload(data,false)}));
+  scene=null;buffers=far.map((data,id)=>{const b=upload(data,false);if(customRimSupported(id)&&!externalAvailable(id))b.rimSource=data;return {far:b}});
   if(near)buffers[selected].near=upload(near);
   preparePaint();horizonTexture=courseSky();
   gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.clearColor(0,0,0,0);
