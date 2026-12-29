@@ -229,15 +229,40 @@ function rollPlate(){
 function livery(model,paint,plate){
  return {v:1,model:model.i,paint:typeof paint==='string'&&/^#[0-9a-f]{6}$/i.test(paint)?paint.toUpperCase():model.color.toUpperCase(),plate:cleanPlate(plate)||('TS-'+pad(model.i+1))}
 }
-function newRace(car,track,mode,level,roster=raceGrid(car),localLook=null){
- const list=mode===1||mode===3?[car]:roster.map(id=>carlist[id]);
+// Formal offline races draw distinct models and independently assigned skill
+// from the full roster once. Lineups are serializable, reproducible on retry,
+// and deliberately separate from the old fixed-film/testing grid.
+const AI_TIER_LABELS=Object.freeze(['新手','業餘','熟練','高手','大師']);
+const AI_PAINTS=Object.freeze(['#D9DEE4','#252C35','#B92631','#2768A4','#245D4B','#CDA44A','#A5ABB3','#F0F0EA','#764D91','#CF6B22','#5D7186','#8B9A35']);
+function shuffledRacePool(list,rng=Math.random){const a=list.slice();for(let i=a.length-1;i>0;i--){const j=Math.min(i,Math.max(0,floor(rng()*(i+1))));[a[i],a[j]]=[a[j],a[i]]}return a}
+function randomRaceLineup(car,localLook=null,rng=Math.random){
+ const first=livery(car,localLook?.paint,localLook?.plate),used=new Set([first.plate]);
+ const ids=shuffledRacePool(carlist.filter(c=>c.i!==car.i).map(c=>c.i),rng).slice(0,4),skills=shuffledRacePool([0,1,2,3,4],rng).slice(0,ids.length),colors=shuffledRacePool(AI_PAINTS,rng);
+ return [{...first,skill:null},...ids.map((id,i)=>{
+  const abc='ABCDEFGHJKLMNPQRSTUVWXYZ',pick=()=>abc[Math.min(abc.length-1,floor(rng()*abc.length))];
+  let plate;for(let attempt=0;attempt<12;attempt++){plate=pick()+pick()+'-'+String(Math.min(9999,floor(rng()*10000))).padStart(4,'0');if(!used.has(plate))break}
+  if(used.has(plate)){let n=i+1;do{plate='AI-'+String(n++).padStart(4,'0')}while(used.has(plate))}used.add(plate);
+  return {...livery(carlist[id],colors[i],plate),skill:skills[i]}
+ })]
+}
+function validRaceLineup(lineup,car,roster=null){
+ if(!Array.isArray(lineup)||lineup.length!==5||lineup[0]?.model!==car.i||new Set(lineup.map(v=>v?.model)).size!==5||new Set(lineup.map(v=>v?.plate)).size!==5)return null;
+ if(roster&&lineup.some((v,i)=>v?.model!==roster[i]))return null;
+ const tiers=new Set();for(let i=0;i<lineup.length;i++){const v=lineup[i];if(!v||v.v!==1||!Number.isInteger(v.model)||!carlist[v.model]||typeof v.paint!=='string'||!/^#[0-9a-f]{6}$/i.test(v.paint)||cleanPlate(v.plate)!==v.plate)return null;if(i){if(!Number.isInteger(v.skill)||v.skill<0||v.skill>4||tiers.has(v.skill))return null;tiers.add(v.skill)}else if(v.skill!==null)return null}
+ return lineup.map(v=>({...livery(carlist[v.model],v.paint,v.plate),skill:v.skill}))
+}
+function newRace(car,track,mode,level,roster=undefined,localLook=null,lineup=null){
+ const solo=mode===1||mode===3,mixed=solo?null:validRaceLineup(lineup,car,roster)||(!roster?randomRaceLineup(car,localLook):null);
+ const list=solo?[car]:(mixed?mixed.map(v=>v.model):roster||raceGrid(car)).map(id=>carlist[id]);
  const cars=list.map((model,i)=>({model,i,d:i?8+floor((i-1)/2)*8:0,x:i?[0,-3.5,3.5,-3.5,3.5][i]:0,v:0,ramp:0,spin:0,rack:0,load:0,pitch:0,steering:0,sliding:0,heave:0,damper:0,lateral:0,gear:1,rpm:.13,shift:0,braking:false,slip:0,y:0,climb:0,air:0,draft:0,hit:0,turbo:0,burst:0,finish:null,last:-1,drift:0,lean:0}));
+ const usedPlates=new Set();
  for(const c of cars){
-  const appearance=c.i?null:localLook;
+  const appearance=mixed?mixed[c.i]:c.i?null:localLook;
   c.livery=livery(c.model,appearance?.paint,appearance?.plate);
-  if(c.i&&c.livery.plate===cars[0].livery.plate)c.livery.plate='AI-'+pad(c.model.i+1)
+  if(c.i&&usedPlates.has(c.livery.plate)){let n=c.i;do{c.livery.plate='AI-'+pad(n++)}while(usedPlates.has(c.livery.plate))}usedPlates.add(c.livery.plate);
+  if(mixed&&c.i){c.aiSkill=appearance.skill;c.aiSkillLabel=AI_TIER_LABELS[c.aiSkill];c.aiNitro=.66}
  }
- return {track,cars,me:cars[0],mode,level,elapsed:0,count:mode===3?0:3,km:0,laps:0,combo:0,points:0,streak:0,steerX:0,followX:0,followH:0,followGrade:track.view(0).g,zoom:0,pitch:0,nitro:.66,shake:0,fly:0,top:0,drift:0,pass:0,air:0,cam:0,timer:0,msg:'',sparks:[],jumps:0,rank:list.length,over:false,elapsedFinish:0}
+ return {track,cars,me:cars[0],mode,level:mixed?1:level,mixedAI:!!mixed,raceLineup:mixed,elapsed:0,count:mode===3?0:3,km:0,laps:0,combo:0,points:0,streak:0,steerX:0,followX:0,followH:0,followGrade:track.view(0).g,zoom:0,pitch:0,nitro:.66,shake:0,fly:0,top:0,drift:0,pass:0,air:0,cam:0,timer:0,msg:'',sparks:[],jumps:0,rank:list.length,over:false,elapsedFinish:0}
 }
 function isTunnel(t,d){
  if(t.speedTrial)return false;
@@ -334,9 +359,21 @@ function step(sim,keys,dt,sfx=()=>{}){
   c.crashCool=max(0,(c.crashCool||0)-dt);
   let sliding=own&&keys.drift&&going&&!c.air&&abs(steer)>.1;
   let gas=own&&keys.nitro&&sim.nitro>(c.firing?.003:.065)&&!c.finish;
-  let top=m.speed/3.6,skill=[.859,.975,1.115][sim.level],goal=top;
+  let top=m.speed/3.6,individual=!own&&sim.mixedAI&&Number.isInteger(c.aiSkill),skill=individual?[.74,.81,.88,.95,1][c.aiSkill]:[.859,.975,1.115][sim.level],goal=top;
   c.burst=max(0,c.burst-dt);c.hit=max(0,c.hit-dt);
-  if(!own){
+  if(individual){
+   // Classic compatibility: individual chosen speed/pedal, never rival or
+   // player's location based power. The same nominal vehicle speed applies.
+   const turn=Math.max(k,abs(next.k)*.81),lane=limit((i%2?1:-1)*2.35+limit(ahead.k*300,-2,2),-t.width+2,t.width-2);
+   let target=lane;
+   for(const v of cars)if(v!==c&&v.d>c.d&&v.d-c.d<Math.max(18,c.v*.56)&&abs(v.x-target)<2.8)target=limit(target+(v.x>0?-3.6:3.6),-t.width+2,t.width-2);
+   steer=limit((target-c.x)*(.18+c.aiSkill*.015),-1,1);
+   const traffic=cars.some(v=>v!==c&&v.d>c.d&&v.d-c.d<Math.max(20,c.v*.62)&&abs(v.x-c.x)<2.9);
+   gas=c.aiSkill>=2&&!traffic&&turn<.0017&&abs(steer)<.22&&c.v>26&&(c.aiNitro??.66)>(c.firing?.015:.13)&&c.v<top+20;
+   c.aiNitro=limit((c.aiNitro??.66)+(gas?-.272:.011)*dt,0,1);
+   goal=top*skill*(1-min(.35,turn*28));
+   if(traffic){let nextCar=cars.filter(v=>v!==c&&v.d>c.d&&v.d-c.d<Math.max(20,c.v*.62)&&abs(v.x-c.x)<2.9).sort((a,b)=>a.d-b.d)[0];goal=min(goal,nextCar.v+max(0,(nextCar.d-c.d-6)*.4))}
+  }else if(!own){
    const phase=sim.elapsed*.57+i*4.8;
    let target=(i%2?1:-1)*3.24+sin(phase)*2.1+limit(ahead.k*360,-2.7,2.7);
    if(i>2)target=sin(phase+1)*4.9;
@@ -372,7 +409,7 @@ function step(sim,keys,dt,sfx=()=>{}){
   c.firing=!!gas;
   c.turbo=mix(c.turbo,gas||c.burst>0?1:0,1-exp(-dt*12));
   goal+=gas?24:c.burst>0?16:0;
-  let accel=(27.78/m.acc)*(c.v<28?1:1.74-.66*c.v/top)*(own?1:(.83*skill+.062))+(gas?21:c.burst>0?18:0);
+  let accel=(27.78/m.acc)*(c.v<28?1:1.74-.66*c.v/top)*(own?1:individual?skill:(.83*skill+.062))+(gas?21:c.burst>0?18:0);
   if(brake)accel=-(25+9*grip)*(1-.17*c.sliding);
   else if(own&&!throttle)accel=-2.8-c.v*c.v*.00149;
   else if(c.v>goal)accel=-min(22,(c.v-goal)*2.1);

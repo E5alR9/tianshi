@@ -142,3 +142,32 @@
 }
 
 .netEnvironment{display:grid;gap:7px;padding:8px 0}.netEnvRow{display:flex;align-items:center;gap:8px}.netEnvRow>span{min-width:36px;font-size:12px;white-space:nowrap}.netEnvRow>div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;flex:1}.netEnvRow button{font-size:11px;white-space:nowrap;padding:5px 3px;min-height:30px;border-radius:5px}.netEnvRow button[aria-pressed=true]{border-color:var(--gold,#f8c94e);color:#f8c94e;background:rgba(248,201,78,.14)}.netEnvironment>small{font-size:11px;opacity:.72}.netEnvironment #netEnvApply{min-height:30px}
+
+/* Hold-Tab roster: a lightweight race HUD, not a modal. */
+#racePlayerList[hidden]{display:none}
+#racePlayerList{position:absolute;z-index:30;top:13%;left:50%;transform:translateX(-50%);width:min(660px,calc(100% - 28px));box-sizing:border-box;max-height:74%;overflow:hidden;background:rgba(12,17,26,.94);border:1px solid rgba(235,244,255,.28);color:#f8fafc;box-shadow:0 12px 50px #0007;pointer-events:none;font-size:14px;line-height:1.35}
+#racePlayerList header{display:flex;align-items:baseline;justify-content:space-between;padding:14px 17px;border-bottom:1px solid #ffffff26;background:linear-gradient(100deg,#39465e75,transparent)}
+#racePlayerList header strong{font-size:20px;letter-spacing:.13em}
+#racePlayerList header small{color:#bbc5d5;letter-spacing:.06em}
+#racePlayerList table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
+#racePlayerList th,#racePlayerList td{text-align:left;padding:9px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#racePlayerList th{font-size:12px;color:#adbcd2;background:#ffffff0a}
+#racePlayerList th:first-child,#racePlayerList td:first-child{width:55px;padding-left:17px;font-weight:700}
+#racePlayerList th:nth-child(2){width:22%}
+#racePlayerList th:nth-child(3){width:29%}
+#racePlayerList th:nth-child(4){width:16%}
+#racePlayerList th:last-child,#racePlayerList td:last-child{text-align:right;padding-right:17px}
+#racePlayerList tbody tr{border-bottom:1px solid #ffffff12}
+#racePlayerList tbody tr.raceListSelf{background:#6686b833;color:#cbe5ff}
+#racePlayerList .raceListTag{display:inline-block;margin-left:5px;padding:1px 4px;background:#b9d4fa24;color:#d3e7ff;font-size:10px;vertical-align:1px}
+#racePlayerList footer{padding:8px 17px;color:#adbcd2;font-size:12px;text-align:right}
+#racePlayerList kbd{padding:1px 6px;border:1px solid #ffffff40;border-radius:3px;color:#fff}
+@media(max-width:620px),(max-height:500px){
+ #racePlayerList{top:10%;font-size:11px;width:min(590px,calc(100% - 16px));max-height:83%}
+ #racePlayerList header{padding:7px 10px}#racePlayerList header strong{font-size:15px}
+ #racePlayerList th,#racePlayerList td{padding:4px}#racePlayerList th{font-size:10px}
+ #racePlayerList th:first-child,#racePlayerList td:first-child{width:30px;padding-left:8px}
+ #racePlayerList th:last-child,#racePlayerList td:last-child{padding-right:8px}
+ #racePlayerList .raceListTag{font-size:8px;margin-left:2px;padding:1px 2px}
+ #racePlayerList footer{padding:3px 8px;font-size:10px}
+}

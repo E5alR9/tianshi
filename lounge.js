@@ -227,3 +227,67 @@ const lounge=(()=>{
  return {open,busy,error,room,results,connection};
 })();
 
+
+// Hold Tab to inspect the actual participants without taking keyboard focus.
+const racePlayerList=(()=>{
+ const panel=document.createElement('section');
+ panel.id='racePlayerList';panel.hidden=true;panel.setAttribute('aria-label','\u73a9\u5bb6\u5217\u8868');
+ panel.innerHTML='<header><strong>\u73a9\u5bb6\u5217\u8868</strong><small></small></header><table aria-label="\u53c3\u8cfd\u8eca\u624b"><thead><tr><th>\u540d\u6b21</th><th>\u8eca\u724c</th><th>\u8eca\u578b</th><th>\u72c0\u614b</th><th>\u5b8c\u8cfd\u6642\u9593</th></tr></thead><tbody></tbody></table><footer><kbd>Tab</kbd> \u653e\u958b\u95dc\u9589</footer>';
+ $('race').append(panel);const body=panel.querySelector('tbody'),header=panel.querySelector('small');
+ let held=false,timer=0,signature='';
+ const active=()=>state==='racing'&&!!sim&&!document.hidden&&$('modal').hidden&&$('film').hidden;
+ const stop=()=>{held=false;panel.hidden=true;clearTimeout(timer);timer=0;signature=''};
+ function rows(s){
+  if(s.online)return online.playerList(s);
+  const entries=s.rigid?.entries;
+  const progress=new Map((Array.isArray(entries)?entries:[]).map(e=>[e.c,e.rankValue]));
+  const cars=s.cars.slice().sort((a,b)=>{
+   if(a.finish!=null||b.finish!=null)return (a.finish??Infinity)-(b.finish??Infinity)||a.i-b.i;
+   return (progress.get(b)??b.d)-(progress.get(a)??a.d)||a.i-b.i;
+  });
+  return cars.map((c,i)=>({slot:c.i,rank:i+1,model:c.model?.i,plate:c.livery?.plate,self:c===s.me,ai:c!==s.me,online:true,finish:c.finish,dnf:!!c.dnf}))
+ }
+ function paint(){
+  if(!held||!active())return stop();
+  const cruise=sim.mode===3&&!sim.track.sprint;
+  const data=rows(sim).sort((a,b)=>cruise?(a.slot??Infinity)-(b.slot??Infinity):(a.rank>0?a.rank:Infinity)-(b.rank>0?b.rank:Infinity)||(a.slot??Infinity)-(b.slot??Infinity));
+  const text=data.map(p=>{
+   const finish=Number.isFinite(p.finish)&&p.finish>=0;
+   const rank=cruise&&Number.isInteger(p.slot)&&p.slot>=0?String(p.slot+1):!cruise&&!p.dnf&&Number.isInteger(p.rank)&&p.rank>0?String(p.rank):'\u2014';
+   const name=String(p.plate||'\u2014');
+   const model=Number.isInteger(p.model)?carlist[p.model]?.full:null;
+   const status=p.dnf?'DNF':finish?'\u5df2\u5b8c\u8cfd':!p.online?'\u96e2\u7dda':sim.count>0?'\u6e96\u5099\u4e2d':cruise?'\u884c\u99db\u4e2d':'\u7af6\u901f\u4e2d';
+   return {self:p.self,ai:p.ai,rank,name,model:model||'\u2014',status,time:finish&&!p.dnf?fmt(p.finish):'\u2014'};
+  });
+  const next=JSON.stringify(text);
+  if(next!==signature){
+   signature=next;panel.querySelector('th').textContent=cruise?'\u8eca\u4f4d':'\u540d\u6b21';header.textContent=(sim.online?'\u591a\u4eba\u9023\u7dda':'\u55ae\u4eba\u6a21\u5f0f')+'  /  '+text.length+' \u8eca';
+   const frag=document.createDocumentFragment();
+   for(const p of text){
+    const tr=document.createElement('tr');if(p.self)tr.className='raceListSelf';
+    for(const [key,value] of Object.entries({rank:p.rank,name:p.name,model:p.model,status:p.status,time:p.time})){
+     const td=document.createElement('td');td.textContent=value;
+     if(key==='name'&&(p.self||p.ai)){const tag=document.createElement('span');tag.className='raceListTag';tag.textContent=p.self?'\u4f60':'AI';td.append(tag)}
+     tr.append(td)
+    }frag.append(tr)
+   }body.replaceChildren(frag)
+  }
+  panel.hidden=false;timer=setTimeout(paint,220);
+ }
+ window.addEventListener('keydown',e=>{
+  if(e.code!=='Tab'||!active())return;
+  // Preserve Ctrl+Tab (browser tabs); ordinary/Shift+Tab during driving
+  // does not change focus. A game menu is never in this active condition.
+  if(e.ctrlKey||e.altKey||e.metaKey)return;e.preventDefault();
+  if(!held){held=true;paint()}
+ },true);
+ window.addEventListener('keyup',e=>{if(e.code==='Tab'&&held){e.preventDefault();stop()}},true);
+ window.addEventListener('blur',stop);window.addEventListener('pagehide',stop);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+ // Observe only actual screen or dialog transitions, not the simulation loop.
+ const observer=new MutationObserver(()=>{if(held&&!active())stop()});
+ observer.observe(document.body,{attributes:true,attributeFilter:['data-screen']});
+ observer.observe($('modal'),{attributes:true,attributeFilter:['hidden']});
+ observer.observe($('film'),{attributes:true,attributeFilter:['hidden']});
+ return {hide:stop};
+})();

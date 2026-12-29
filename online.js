@@ -55,7 +55,7 @@ const online=(()=>{
   lounge.open()
  }
  function practice(){
-  const worker=new SharedWorker('practice-worker.js?v=2bad7d019f9240fc','tianshi-v4-2bad7d019f9240fc'),port=worker.port;
+  const worker=new SharedWorker('practice-worker.js?v=5eaa02ff990886ac','tianshi-v4-5eaa02ff990886ac'),port=worker.port;
   const sock={worker,readyState:0,send:s=>port.postMessage(s),close(){port.close();this.readyState=3}};
   worker.onerror=()=>sock.onclose?.({code:4100});
   port.onmessage=({data})=>typeof data==='string'?sock.onmessage({data}):sock.onclose(data);
@@ -391,5 +391,19 @@ const online=(()=>{
    identity=last;until=last.at+30000;lounge.busy('正在返回房間…');dial()
   }
  },{once:true});
- return {get local(){return local},canSwitch:!!endpoint,switchMode,connect,leave,invite,frame,pause,ready:ready=>send({t:'ready',ready}),environment:environmentOptions=>send({t:'environment',environmentOptions}),start:()=>send({t:'start'}),rematch:()=>send({t:'rematch'})}
+ function playerList(s){
+  if(!room||!identity||room.round!==s?.round)return [];
+  // Use the newest authoritative pose/legacy frame, never interpolated telemetry
+  // or locally predicted crossings. Room statuses are the fallback before a frame.
+  const frame=s.rigidRemote?rigFrames.at(-1):goal;
+  const fresh=frame?.round===room.round&&room.phase==='race';
+  return room.players.map(p=>{
+   const v=fresh?frame.byId?.get(p.id):null;
+   const rank=p.dnf?null:(v?(s.rigidRemote?v.rank:v[1]):p.rank);
+   const finish=p.finish!=null?p.finish:v?(s.rigidRemote?v.finish:v[2]):null;
+   return {slot:p.slot,model:p.livery?.model,plate:p.livery?.plate,self:p.id===identity.id,
+    rank,finish,dnf:p.dnf||!!(v&&(s.rigidRemote?v.dnf:v[3])),online:!!p.online&&!(p.id===identity.id&&until)};
+  })
+ }
+ return {playerList,get local(){return local},canSwitch:!!endpoint,switchMode,connect,leave,invite,frame,pause,ready:ready=>send({t:'ready',ready}),environment:environmentOptions=>send({t:'environment',environmentOptions}),start:()=>send({t:'start'}),rematch:()=>send({t:'rematch'})}
 })();

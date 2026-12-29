@@ -845,6 +845,43 @@ function elevatedRoad(t,d){
  const f=mod(d,t.L)/t.L;
  return !isTunnel(t,d)&&(t.index===2?(f<.28||f>.84||f>.46&&f<.66):f>.734&&f<.85)
 }
+// Immutable world-space bounds: scenery already lives in the course VBO.
+// Group 32m of route at a time; bounds include the actual buildings, bridges,
+// trees, frontage roads and other overhanging geometry, not just centerline.
+function sceneChunks(data,rows,n){
+ const result=[];
+ for(let a=0;a<n;a+=8){
+  const b=min(n,a+8),start=rows[a],count=rows[b]-start;
+  if(!count)continue;
+  let lx=Infinity,ly=Infinity,lz=Infinity,hx=-Infinity,hy=-Infinity,hz=-Infinity;
+  for(let j=start*9,end=(start+count)*9;j<end;j+=9){
+   const x=data[j],y=data[j+1],z=data[j+2];
+   lx=min(lx,x);ly=min(ly,y);lz=min(lz,z);hx=max(hx,x);hy=max(hy,y);hz=max(hz,z)
+  }
+  result.push({start,count,x:(lx+hx)/2,y:(ly+hy)/2,z:(lz+hz)/2,ex:(hx-lx)/2,ey:(hy-ly)/2,ez:(hz-lz)/2})
+ }
+ return result
+}
+// Conservative padded frustum against actual AABBs. No distance along the
+// spline, so folded roads and reverse-looking broadcast cameras stay present.
+function sceneChunkVisible(b,cam,far,pad){
+ const x=b.x-cam.p.x,y=b.y-cam.p.y,z=b.z-cam.p.z;
+ const dx=max(0,abs(x)-b.ex),dy=max(0,abs(y)-b.ey),dz=max(0,abs(z)-b.ez);
+ if(dx*dx+dy*dy+dz*dz>far*far)return false;
+ const extent=v=>abs(v[0])*b.ex+abs(v[1])*b.ey+abs(v[2])*b.ez;
+ const proj=v=>v[0]*x+v[1]*y+v[2]*z;
+ const depth=proj(cam.f);
+ if(depth+extent(cam.f)<-pad)return false;
+ const [sx,sy,ox,oy]=cam.lens;
+ for(const [axis,scale,offset] of [[cam.r,sx,ox],[cam.u,sy,oy]]){
+  for(const sign of [-1,1]){
+   const k=1.16-sign*offset;
+   const plane=[sign*scale*axis[0]-k*cam.f[0],sign*scale*axis[1]-k*cam.f[1],sign*scale*axis[2]-k*cam.f[2]];
+   if(proj(plane)-extent(plane)>pad*hypot(...plane))return false
+  }
+ }
+ return true
+}
 function buildWorld(t,visual=raceVisualProfile({track:t})){
  if(!ready||scene?.track===t&&scene?.visual?.key===visual.key)return;
  if(scene){
@@ -1751,7 +1788,7 @@ function buildWorld(t,visual=raceVisualProfile({track:t})){
  const tile=scene?.tile||surfaceTexture(),signs=scene?.signs||courseSigns();
  const district=scene?.district||(!t.speedTrial&&t.index<2?districtSigns():null);
  WP.use();WP.unit('coastMirror',6);WP.unit('districtMap',7);
- scene={first,vbo,geoFirst,geoVbo,track:t,visual,seaLevel,distantEnd,tile,signs,district,sun,sky:horizonTexture,illumination:lighting.finish(),probe:makeStreetProbe()}
+ scene={first,vbo,geoFirst,geoVbo,chunks:sceneChunks(verts,first,t.N),detailChunks:sceneChunks(geo,geoFirst,t.N),track:t,visual,seaLevel,distantEnd,tile,signs,district,sun,sky:horizonTexture,illumination:lighting.finish(),probe:makeStreetProbe()}
 }
 // Capture only the static course. Complete all six faces at one origin before
 // exposing them to a car. No texture is read while attached for drawing.
@@ -1953,7 +1990,7 @@ function drawWorld(s,cam,drivers=s.cars){
    w.u('mirrorInfo',-1,scene.seaLevel,0,0);w.u('lightPower',0,0,0,0);
    const flip=axis=>[axis[0],-axis[1],axis[2]];
    camera({x:cam.p.x,y:2*scene.seaLevel-cam.p.y,z:cam.p.z},flip(cam.r),flip(cam.u),flip(cam.f),cam.lens);
-   scenery(floor(distance/4)-10,profile.waterScene);
+   scenery(floor(distance/4)-(Number.isFinite(cam.sceneD)||cam.grid?floor(profile.waterScene/2):18),profile.waterScene+12);
    gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,screenEl.width,screenEl.height);
    gl.activeTexture(gl.TEXTURE6);gl.bindTexture(gl.TEXTURE_2D,mirror.tex);gl.activeTexture(gl.TEXTURE0);
    w.u('mirrorInfo',1,scene.seaLevel,1/screenEl.width,1/screenEl.height)
@@ -1966,10 +2003,30 @@ function drawWorld(s,cam,drivers=s.cars){
   const y=car?car.y+car.ramp:0,height=fade?((1+y*1.4)/fade-1)/1.4:y;
   w.u('car'+i,car?car.x:100,car?(t.sprint?limit(car.d,0,t.L):mod(car.d,t.L)):0,height,car?.slip||0)
  }
- const len=profile.road;
- const behind=Number.isFinite(cam.sceneD)?floor(len*.50):s.rigid?floor(len*.50):!cam.grid?7:s.count>2?len-10:s.count>1?floor(len*.5):7;
+ // World geometry uses camera-space visibility instead of a moving arc window.
+ // Larger distance envelopes preserve the original quality hierarchy. Merge
+ // contiguous selected chunks to avoid issuing a draw per 32m section.
+ const q=pref.quality,far=[365,500,675,860,1080][q]||500;
+ const detailFar=[0,100,145,188,230][q]||0;
+ const speed=max(0,s.me.v||0),pad=18+min(30,speed*.30);
+ const bind=buffer=>{gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+  for(let i=0;i<3;i++)w.a(['pos','shade','uv'][i],3,gl.FLOAT,false,36,12*i)};
+ const drawChunks=(chunks,distance)=>{
+  let start=-1,end=0;
+  const flush=()=>{if(start>=0){gl.drawArrays(gl.TRIANGLES,start,end-start);start=-1}};
+  for(const chunk of chunks){
+   if(!sceneChunkVisible(chunk,cam,distance,pad)){flush();continue}
+   if(start<0)start=chunk.start;
+   else if(chunk.start!==end){flush();start=chunk.start}
+   end=chunk.start+chunk.count
+  }
+  flush()
+ };
  if(rtHybrid.active&&w===rtHybrid.programs?.world)rtBind(w,cam,null);
- scenery(floor(sceneD/4)-behind,len,true)
+ bind(vbo);gl.drawArrays(gl.TRIANGLES,0,scene.distantEnd);
+ drawChunks(scene.chunks,far+pad);
+ if(scene.geoVbo&&detailFar&&!light){bind(scene.geoVbo);drawChunks(scene.detailChunks,detailFar+pad)}
+
 }
 function poly(a,col){
  if(a.some(p=>!p))return;
@@ -2135,9 +2192,11 @@ function compatibilityCar(s,c,car){
  const standard=car.livery.paint.toLowerCase()===car.model.color.toLowerCase();
  let frame=tinted||(img.naturalWidth&&standard?img:null);
  if(!frame){
-  const spare=rescueTails.frame(car);
+  // While another camera angle is loading, prefer the correct paint/model
+  // tail photograph to the wrong stock colour. The full tint replaces it.
+  const spare=s.mixedAI&&lacquer2D.frame(car.model.i,2,car.livery.paint)||rescueTails.frame(car);
   if(spare){frame=spare;which=2;img=tails[car.model.i]}
-  else if(img.naturalWidth)frame=img
+  else if(img.naturalWidth&&(!s.mixedAI||standard))frame=img
  }
  const w=q.k*(s.online&&car!==s.me?.83:1)*(which===2?3.72:abs(which-2)===2?5.01:4.65);
  const h=w*(img.naturalHeight||488)/(img.naturalWidth||640);
@@ -2213,8 +2272,10 @@ function fallbackRoad(s,c,group){
  const t=s.track,w=t.width,m=s.me,visual=raceVisualProfile(s),night=visual.night>.5,themeNight=t.index===1;
  rescueTails.ensure(s);
  const p=(d,x,h)=>c.project(t.view(d,x,h));
- const fixed=Number.isFinite(c.sceneD),sceneD=fixed?c.sceneD:m.d,extent=light?40:qualityProfile().compat;
- let start=floor(sceneD/4)-(fixed?floor(extent/2):4);
+ const fixed=Number.isFinite(c.sceneD),sceneD=fixed?c.sceneD:m.d,base=light?40:qualityProfile().compat,extent=base+20;
+ const tangent=t.view(sceneD),forward=c.f[0]*tangent.s+c.f[2]*tangent.c;
+ const behind=fixed||c.grid?floor(extent/2):round(extent*(.50-.38*forward));
+ let start=floor(sceneD/4)-behind;
  let cloud=c.horiz+c.focus*c.pitch,sky=max(0,cloud-3);
  let water=ctx.createLinearGradient(0,sky,0,H);
  water.addColorStop(0,night?'#482659':'#d58471');water.addColorStop(.07,night?'#252043':'#67506a');water.addColorStop(1,'#192132');
@@ -2225,7 +2286,7 @@ function fallbackRoad(s,c,group){
  compatibilityBridges(t,c,sceneD);
  let surf=slabTexture(night);
  const segments=Array.from({length:extent+1},(_,j)=>start+extent-j);
- if(fixed)segments.sort((a,b)=>c.view(t.view(b*4+2))[2]-c.view(t.view(a*4+2))[2]);
+ if(fixed||c.grid||forward<.8)segments.sort((a,b)=>c.view(t.view(b*4+2))[2]-c.view(t.view(a*4+2))[2]);
  for(const i of segments){
   if(t.sprint&&(i<0||i>=t.N))continue;let a=i*4,b=a+4,ia=mod(i,t.N),f=ia/t.N,P=p(a,0,0);
   // The closest four-metre slab frequently crosses the camera. Clip its near
@@ -2394,6 +2455,10 @@ function fallbackRoad(s,c,group){
   grad.addColorStop(0,'#070911fa');grad.addColorStop(.69,'#090914e6');grad.addColorStop(1,'#08081900');
   ctx.save();ctx.translate(0,ground);ctx.scale(q.k*(1.6+abs(a)*.22),q.k*.46);ctx.fillStyle=grad;ctx.fillRect(-1,-1,2,2);ctx.restore();
   ctx.rotate(car.lean*.66);if(frame)ctx.drawImage(frame,-w*.5,-h*.566,w,h);
+  else if(s.mixedAI){ // Loading placeholder: do not show a mismatched stock paint/plate.
+   ctx.fillStyle=car.livery.paint;ctx.beginPath();ctx.moveTo(-w*.44,-h*.03);ctx.lineTo(-w*.34,-h*.32);ctx.lineTo(-w*.18,-h*.48);ctx.lineTo(w*.18,-h*.48);ctx.lineTo(w*.34,-h*.32);ctx.lineTo(w*.44,-h*.03);ctx.closePath();ctx.fill();
+   if(w>65){ctx.fillStyle='#111b';ctx.fillRect(-w*.23,-h*.20,w*.46,h*.12);ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font=Math.max(8,w*.09)+'px sans-serif';ctx.fillText(car.livery.plate,0,-h*.105)}
+  }
   if(frame&&w>58){
    ctx.translate(-w*.5,-h*.566);
    plates.sprite(ctx,car.model.i,viewNames[which],car.livery.plate,w,h)
