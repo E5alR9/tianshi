@@ -38,7 +38,7 @@ uniform vec2 size,mirrorStep;
 uniform vec3 accent,lampPos[4],lampRGB[4],lampU[4],lampV[4];
 uniform vec3 shadowOrigin,shadowX,shadowY,shadowZ;
 uniform vec4 contact[4],vehicleBounds;
-uniform float outputMode,hasMirror,captureOnly,exposure,roomAngle;
+uniform float outputMode,hasMirror,captureOnly,exposure,roomAngle,mirrorLinear,studioHigh;
 `+transfer+`
 float shadeTap(vec2 uv,float z){vec2 xy=texture2D(shadowMap,uv).rg;return step(xy.x+xy.y/255.+.0036,z);}
 float floorShadow(vec3 p){
@@ -69,7 +69,7 @@ void main(){
   vec4 grain=texture2D(stone,uv*.14);float cloudy=texture2D(stone,uv*.031).b;
   vec2 slab=vec2(uv.x/2.75+mod(floor(uv.y/1.40),2.)*.5,uv.y/1.40);
   vec2 edge=min(fract(slab),1.-fract(slab))*vec2(2.75,1.40);
-  float seam=1.-smoothstep(.003,.016,min(edge.x,edge.y));
+  float seam=(1.-smoothstep(.003,.016,min(edge.x,edge.y)))*(studioHigh>.5?.13:1.);
   // Local scuff bands, small scratches and irregular polish near the wheel path.
   float wear=texture2D(stone,uv*vec2(1.3,.081)).r;
   float scratch=pow(max(0.,sin(uv.x*148.+uv.y*17.+grain.r*4.)),24.)*.015;
@@ -88,7 +88,9 @@ void main(){
    vec2 screen=gl_FragCoord.xy/size;
    float distanceToView=length(eye-P);
    vec2 shift=(grain.rg-.5)*(.0011+.00008*min(12.,distanceToView))*(1.-wet*.64);
+    if(studioHigh>.5)shift+=(texture2D(stone,uv*.52).rg-.5)*(.0030+.0035*(1.-wet));
    float blur=(1.15+3.6*(1.-wet))*clamp(distanceToView*.105,.45,2.8)*(1.-.56*grazing);
+    if(studioHigh>.5)blur=(4.5+15.*(1.-wet))*clamp(distanceToView*.12,.65,2.8)*(1.-.35*grazing);
    vec3 reflection=texture2D(mirrorMap,screen+shift).rgb*.24;
    for(int i=0;i<8;i++){float angle=float(i)*2.39996;vec2 offset=vec2(cos(angle),sin(angle))*sqrt((float(i)+.5)/8.);
     reflection+=texture2D(mirrorMap,screen+shift+mirrorStep*offset*blur).rgb*.095;}
@@ -107,7 +109,7 @@ void main(){
   float along=.68+.32*cos(P.x*.29-P.y*.22);
   c=base*(.13+direct*.53)*(.78+.30*variation);
   float rub=pow(max(0.,1.-abs(P.z-.28)*6.),2.)*texture2D(stone,vec2(P.x*.55+P.y*.55,P.z*7.)).b;
-  c+=accent*projected*along*.17;
+  c+=accent*projected*along*(studioHigh>.5?.32:.17);
   c*=1.-.12*rub;
  }else if(mat<2.5)c=base*(.15+direct*.48);
  else if(mat<3.5)c=base*1.8;
@@ -276,7 +278,7 @@ void main(){
  }
  function flipped(cam){const f=v=>[v[0],v[1],-v[2]];return {eye:f(cam.eye),right:f(cam.right),up:f(cam.up),forward:f(cam.forward),lens:cam.lens,center:cam.center}}
  function shadowPass(g,id){
-  const model=buffers[id]?.near||buffers[id]?.far;if(!model)return;
+  const model=vehicleMesh(id);if(!model)return;
   if(g.shadowVehicle===model)return;
   g.shadowVehicle=model;
   const origin=STUDIO_DATA.lights[0].position,bz=unit(mul(origin,-1)),bx=unit(cross3(bz,[0,0,1])),by=unit(cross3(bx,bz));
@@ -286,7 +288,7 @@ void main(){
   g.sp.use();gl.bindBuffer(gl.ARRAY_BUFFER,model.v);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,model.i);
   g.sp.a('position',3,gl.SHORT,false,12,0);
   g.sp.u('center',...origin);g.sp.u('bx',...bx);g.sp.u('by',...by);g.sp.u('bz',...bz);
-  gl.drawElements(gl.TRIANGLES,model.count,gl.UNSIGNED_SHORT,0)
+  gl.drawElements(gl.TRIANGLES,model.count,model.indexType||gl.UNSIGNED_SHORT,0)
  }
  function drawRoom(g,cam,id,reflected,mirror,accent,probe=false,hdr=false){
   const p=g.stage,geom=g.geometry,lit=STUDIO_DATA.lights;
@@ -300,7 +302,7 @@ void main(){
   p.u('accent',...accent);p.u('exposure',.88);
   const bounds=STUDIO_DATA.cars[id]?.bounds;
   p.u('vehicleBounds',bounds?.[0]?.[1]??-2.3,bounds?.[1]?.[1]??2.3,bounds?.[1]?.[0]??1.0,0);
-  p.u('outputMode',hdr?1:0);p.u('hasMirror',mirror?1:0);p.u('captureOnly',reflected||probe?1:0);p.u('roomAngle',0);
+  p.u('outputMode',probe&&g.envRGBM?2:hdr?1:0);p.u('mirrorLinear',mirror&&g.mirrorLinear?1:0);p.u('studioHigh',pref.quality>=3?1:0);p.u('hasMirror',mirror?1:0);p.u('captureOnly',reflected||probe?1:0);p.u('roomAngle',0);
   for(let i=0;i<4;i++){
    const l=lit[i];p.u('lampPos['+i+']',...l.position);
    p.u('lampRGB['+i+']',...l.color.map((x,j)=>x*l.power/485));
@@ -317,7 +319,9 @@ void main(){
  }
 
  function captureEnvironment(g,id,accent){
-  if(g.env&&g.envSize===qualityProfile().garageProbe)return;
+  const rgbm=pref.quality>=3;
+   if(g.env&&g.envSize===qualityProfile().garageProbe&&g.envRGBM===rgbm)return;
+   g.envRGBM=rgbm;
   if(g.env)gl.deleteTexture(g.env);g.env=null;
   const n=qualityProfile().garageProbe,cube=gl.createTexture(),fb=gl.createFramebuffer(),depth=gl.createRenderbuffer();
   g.envSize=n;
@@ -377,17 +381,24 @@ void main(){
    // A lower-resolution planar reflection preserves true parallax and paint/plate updates.
    const profile=qualityProfile(),scale=profile.garageMirror;
    const w=Math.max(64,Math.round(screenEl.width*scale)),h=Math.max(64,Math.round(screenEl.height*scale));
-   if(scale>0&&(!g.mirror||g.mirror.w!==w||g.mirror.h!==h)){dispose(g.mirror);g.mirror=target(w,h)}
+   if(scale>0){
+     const linear=pref.quality>=3&&!!g.half&&!g.mirrorHalfFailed;
+     if(!g.mirror||g.mirror.w!==w||g.mirror.h!==h||g.mirrorLinear!==linear){
+      dispose(g.mirror);g.mirror=null;g.mirrorLinear=false;
+      if(linear)try{g.mirror=target(w,h,g.half,g.filter);g.mirrorLinear=true}catch{g.mirrorHalfFailed=true;while(gl.getError()!==gl.NO_ERROR){}}
+      if(!g.mirror)g.mirror=target(w,h)
+     }
+    }
    if(scale===0&&g.mirror){dispose(g.mirror);g.mirror=null}
    if(g.shadow.w!==profile.shadow){dispose(g.shadow);g.shadow=target(profile.shadow,profile.shadow);g.shadowVehicle=null;}
    gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.BLEND);gl.disable(gl.CULL_FACE);
-   const accent=[.10,.27,.60];captureEnvironment(g,id,accent);
+   const accent=pref.quality>=3?[.05,.38,.89]:[.10,.27,.60];captureEnvironment(g,id,accent);
    shadowPass(g,id);
    if(g.mirror){
     gl.bindFramebuffer(gl.FRAMEBUFFER,g.mirror.fb);gl.viewport(0,0,w,h);
     gl.clearColor(.015,.02,.035,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-    drawRoom(g,flipped(cam),id,true,false,accent);
-    renderCar(id,right,up,forward,center,lens,0,0,0,0,true,false,null,0,false,0,0,g.env);
+    drawRoom(g,flipped(cam),id,true,false,accent,false,!!g.mirrorLinear);
+    renderCar(id,right,up,forward,center,lens,0,0,0,0,true,false,null,0,false,0,0,g.env,!!g.mirrorLinear);
    }
    const hdr=ensureHDR(g);
    gl.bindFramebuffer(gl.FRAMEBUFFER,hdr?g.hdr.fb:null);gl.viewport(0,0,screenEl.width,screenEl.height);
@@ -582,16 +593,18 @@ function program(v,f){
 }
 function upload(buf,near=true){
  let [n,count]=new Uint32Array(buf,0,2);
- if(buf.byteLength!==20+n*12+count*2)throw Error('mesh length');
+ const wide=buf.byteLength===20+n*12+count*4;
+ if(!wide&&buf.byteLength!==20+n*12+count*2)throw Error('mesh length');
+ if(wide&&!gl.getExtension('OES_element_index_uint'))throw Error('32-bit mesh indices unavailable');
  let v=gl.createBuffer(),i=gl.createBuffer();
  gl.bindBuffer(gl.ARRAY_BUFFER,v);gl.bufferData(gl.ARRAY_BUFFER,new Uint8Array(buf,20,n*12),gl.STATIC_DRAW);
- const indices=new Uint16Array(buf,20+n*12,count),data=new DataView(buf,20,n*12);
+ const Index=wide?Uint32Array:Uint16Array,indices=new Index(buf,20+n*12,count),data=new DataView(buf,20,n*12);
  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,i);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,indices,gl.STATIC_DRAW);
  let left=Infinity,right=-Infinity;
  for(let j=0;j<n;j++)if(data.getUint8(j*12+10)===1&&data.getUint8(j*12+9)===10){
   const x=data.getInt16(j*12,true)*.0001;left=min(left,x);right=max(right,x)
  }
- const result={v,i,count,ax:[...new Float32Array(buf,8,3)],halfWidth:Number.isFinite(left)?abs((right+left)*.5):.84};
+ const result={v,i,count,indexType:wide?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT,cinema:wide,ax:[...new Float32Array(buf,8,3)],halfWidth:Number.isFinite(left)?abs((right+left)*.5):.84};
  if(near){
   const rims=[];
   for(let j=0;j<count;j+=3){
@@ -601,7 +614,7 @@ function upload(buf,near=true){
   }
   result.rims=gl.createBuffer();result.rimCount=rims.length;
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,result.rims);
-  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(rims),gl.STATIC_DRAW)
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Index(rims),gl.STATIC_DRAW)
  }
  return result
 }
@@ -633,6 +646,23 @@ function wantNear(id){
    if(buffers===fleet&&navigator.onLine&&(sim?sim.cars.some(c=>c.model.i===id):pref.car===id))wantNear(id)
   },5100)
  }).finally(()=>{entry.loading=false})
+}
+function wantCinema(id){
+ const entry=buffers[id];
+ if(id!==0||pref.quality<4||!ready||!entry||entry.cinema||entry.cinemaLoading||entry.cinemaRetryAt>performance.now())return;
+ if(!gl.getExtension('OES_element_index_uint'))return;
+ const key='media/cinema0.bin',fleet=buffers;entry.cinemaLoading=true;
+ if(!meshData.has(key))meshData.set(key,assets.read(key,true).then(blob=>blob.arrayBuffer()).catch(e=>{meshData.delete(key);throw e}));
+ meshData.get(key).then(data=>{
+  if(!ready||buffers!==fleet||gl.isContextLost())return;
+  entry.cinema=upload(data);dirty=true;
+  if(sim&&state!=='racing')viewRace(sim,0)
+ }).catch(e=>{console.warn('Cinema mesh unavailable',e.message);entry.cinemaRetryAt=performance.now()+10000}).finally(()=>{entry.cinemaLoading=false})
+}
+function vehicleMesh(id,ai=false){
+ const entry=buffers[id];if(!entry)return null;
+ if(id===0&&!ai&&pref.quality>=4){wantCinema(id);if(entry.cinema)return entry.cinema}
+ return entry.near||entry.far
 }
 function warmRaceModels(cars){for(const car of cars)wantNear(car.model.i)}
 async function initGL(advance=()=>{}){
@@ -669,19 +699,19 @@ async function initGL(advance=()=>{}){
  }
 }
 function renderCar(id,r,u,d,center,lens,wheel=0,brake=0,jet=0,night=0,reflection=false,ai=false,driver=null,heading=0,tunnel=false,dt=0,cameraPitch=0,studioEnv=null,studioHDR=false){
- const entry=buffers[id],base=entry.near||entry.far;
+ const entry=buffers[id],base=vehicleMesh(id,ai);
  const distant=ai&&center[2]>(light?15:qualityProfile().lod);
  const buf=distant?entry.far:base,p=CP;
  if(!distant&&!entry.near)wantNear(id);
  p.use();gl.bindBuffer(gl.ARRAY_BUFFER,buf.v);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,buf.i);
  p.a('aPos',3,gl.SHORT,false,12,0);p.a('aNor',3,gl.BYTE,true,12,6);p.a('aMat',2,gl.UNSIGNED_BYTE,false,12,9);
- p.u('uAxle',...buf.ax);p.u('uRight',...r);p.u('uUp',...u);p.u('uLook',...d);p.u('uCenter',...center);
+ p.u('uCinema',buf.cinema?1:0);p.u('uPhysical',pref.quality>=3?1:0);p.u('uAxle',...buf.ax);p.u('uRight',...r);p.u('uUp',...u);p.u('uLook',...d);p.u('uCenter',...center);
  p.u('uDynamics',driver?.rack||0,driver?.lean||0,driver?.heave||0,base.halfWidth);
  p.u('uPitch',driver?bodyPitch(scene.track,driver):0);
  p.u('uMotion',driver?.d||0,heading,driver?(tunnel?2:1):0);
  const track=scene?.track;
  const local=driver&&scene?.probe.available&&pref.quality>0&&!light;
- p.u('uHasLocal',local||studioEnv?1:0);p.u('uStudioHDR',studioHDR?1:0);
+ p.u('uHasLocal',local||studioEnv?1:0);p.u('uStudioHDR',studioHDR?1:0);p.u('uGarageEnvHDR',studioEnv&&pref.quality>=3?1:0);
  if(!driver){
   gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,horizonTexture);gl.activeTexture(gl.TEXTURE0)
  }
@@ -705,17 +735,17 @@ function renderCar(id,r,u,d,center,lens,wheel=0,brake=0,jet=0,night=0,reflection
  if(gl.activeTexture)plates.bind(driver?.livery?.plate||plateDraft||pref.plate);
  let cc=parseInt(hex.slice(1),16);
  p.u('uPaint',(cc>>16)/255,(cc>>8&255)/255,(cc&255)/255);
- gl.drawElements(gl.TRIANGLES,buf.count,gl.UNSIGNED_SHORT,0);
+ gl.drawElements(gl.TRIANGLES,buf.count,buf.indexType||gl.UNSIGNED_SHORT,0);
  // Two earlier samples of the actual rim mesh give the player's fast spokes
  // finite exposure. Fixed calipers, tyres and the rest of the body stay sharp.
  const shutter=driver&&!ai&&!light&&pref.quality!==0?min(dt*.65,1/72)*driver.v/base.ax[2]:0;
- if(shutter>.28&&buf.rimCount){
+ if(shutter>.28&&buf.rimCount&&!buf.cinema){
   gl.enable(gl.BLEND);gl.depthMask(false);
   gl.blendFunc(gl.CONSTANT_ALPHA,gl.ONE_MINUS_CONSTANT_ALPHA);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,buf.rims);
   for(const [offset,alpha] of [[.79,.34],[.37,.25]]){
    gl.blendColor(0,0,0,alpha);p.u('uWheel',phase-offset*shutter,+brake,jet,1);
-   gl.drawElements(gl.TRIANGLES,buf.rimCount,gl.UNSIGNED_SHORT,0)
+   gl.drawElements(gl.TRIANGLES,buf.rimCount,buf.indexType||gl.UNSIGNED_SHORT,0)
   }
   gl.depthMask(true);gl.disable(gl.BLEND)
  }
