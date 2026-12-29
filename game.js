@@ -22,7 +22,7 @@ const icons={
 function svg(key){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">'+icons[key]+'</svg>'}
 for(let [id,n] of Object.entries({trophy:'cup',settings:'option',full:'full',music:'sound',deckicon:'car',flag:'flag',change:'edit',camera:'camera',pause:'pause',boostIcon:'nitro'}))$(id).innerHTML=svg(n);
 const saveKey='tianshi.v1',backupKey='tianshi.v1.backup',saveFileLimit=64*1024;
-const saveDefaults=()=>({car:0,track:0,level:1,mode:0,camera:0,sound:true,quality:1,bests:{},total:0,wins:0,crowns:0,jumps:0,top:0,savedCup:null,help:false,auto:true});
+const saveDefaults=()=>({car:0,track:0,level:1,mode:0,camera:0,sound:true,quality:1,bests:{},total:0,wins:0,crowns:0,jumps:0,top:0,savedCup:null,help:false,auto:true,touchMode:1});
 // Portable saves use the game's original JSON shape. Only these fields cross
 // the file boundary. Session storage and the local music library stay separate.
 function readPortableSave(raw){
@@ -35,7 +35,7 @@ function readPortableSave(raw){
  const file=JSON.parse(raw),save=saveDefaults();
  fields(file,[...Object.keys(save),'plate','paint','fps','bgm','vol']);
  requireValue(Object.hasOwn(file,'car'));
- const ranges={car:lastCar,track:lastTrack,level:2,mode:3,camera:1,quality:4,
+ const ranges={car:lastCar,track:lastTrack,level:2,mode:3,camera:1,quality:4,touchMode:2,
   total:1e9,wins:1e9,crowns:1e9,jumps:1e9,top:10000};
  for(const [key,hi] of Object.entries(ranges)){
   if(Object.hasOwn(file,key))save[key]=number(file[key],hi,true)
@@ -90,6 +90,7 @@ const getSave=()=>{try{return JSON.parse(localStorage.getItem(saveKey))||{}}catc
 let pref=Object.assign(saveDefaults(),getSave());
 if(!Number.isInteger(pref.car)||!carlist[pref.car])pref.car=0;
 if(!Number.isInteger(pref.quality)||pref.quality<0||pref.quality>4)pref.quality=1;
+if(!Number.isInteger(pref.touchMode)||pref.touchMode<0||pref.touchMode>2)pref.touchMode=1;
 pref.plate=cleanPlate(pref.plate)||rollPlate();
 paint=carlist.map(({i})=>{
  const saved=pref.paint?.[i];
@@ -102,6 +103,8 @@ if(pref.savedCup){
  if(!saved.roster)saved.roster=[saved.car,...[0,1,2,3,4].filter(id=>id!==saved.car)];
  saved.drivers=carlist.map(({i})=>saved.drivers[i]||{pts:0,time:0})
 }
+let touchLane=0,tiltBase=null,tiltRaw=null,tiltAxis=0,tiltStamp=-Infinity,touchActive=navigator.maxTouchPoints>0;
+const touchGestures=new Map();
 let sim=null,state='garage',keys={},pressed={},cup=null,passId=0,audioCtx,master,motor,filter,revs,buzz,whine,rush,airVol,toastId=0,last=0,elapsed=0;
 function persist(){try{if($('paintBooth').hidden)pref.paint=paint.slice();localStorage.setItem(saveKey,JSON.stringify(pref))}catch{}}
 function toast(s){$('toast').textContent=s;$('toast').className='show';clearTimeout(toastId);toastId=setTimeout(()=>$('toast').className='',2100)}
@@ -519,8 +522,29 @@ turn.onlostpointercapture=e=>{garagePointers.delete(e.pointerId);drag=garagePoin
 turn.onpointercancel=e=>{garagePointers.delete(e.pointerId);if(!garagePointers.size){drag=null;gyro=0}};
 turn.addEventListener('wheel',e=>{if(!ready)return;e.preventDefault();garageZoom=limit(garageZoom*Math.exp(-e.deltaY*.001),.75,1.30);dirty=true},{passive:false});
 turn.ondblclick=()=>{yaw=.611;garageZoom=1;gyro=0;dirty=true};
+// Keep the same visual background but make it a canvas while racing. WebKit
+// will otherwise offer the CSS background-resource save/copy menu on a hold.
+const bayRaster=$('bayRaster'),bayRasterImage=new Image();
+let bayRasterReady=false;
+function rasterBay(){
+ if(!sim||!bayRasterReady){bay.classList.remove('rasterized');bayRaster.hidden=true;return}
+ const w=bay.clientWidth,h=bay.clientHeight;
+ if(!w||!h)return;
+ const ratio=Math.min(1.5,devicePixelRatio||1);
+ if(bayRaster.width!==Math.round(w*ratio)||bayRaster.height!==Math.round(h*ratio)){
+  bayRaster.width=Math.round(w*ratio);bayRaster.height=Math.round(h*ratio)
+ }
+ const ctx=bayRaster.getContext('2d'),iw=bayRasterImage.naturalWidth,ih=bayRasterImage.naturalHeight;
+ if(w<h){const k=Math.max(w/iw,h/ih),dw=iw*k,dh=ih*k;ctx.clearRect(0,0,bayRaster.width,bayRaster.height);ctx.drawImage(bayRasterImage,(w-dw)*.62*ratio,(h-dh)*.5*ratio,dw*ratio,dh*ratio)}
+ else ctx.drawImage(bayRasterImage,0,0,bayRaster.width,bayRaster.height);
+ bay.classList.add('rasterized');bayRaster.hidden=false
+}
+bayRasterImage.onload=()=>{bayRasterReady=true;rasterBay()};
+const bayBackground=getComputedStyle(bay).backgroundImage;
+const bayUrl=/url\(["']?(.*?)["']?\)/.exec(bayBackground);
+if(bayUrl)bayRasterImage.src=bayUrl[1];
 function clearKeys(){
- pressed={};keys={};document.querySelectorAll('.held').forEach(b=>b.classList.remove('held'))
+ for(const g of touchGestures.values())clearTimeout(g.timer);touchGestures.clear();pressed={};keys={};document.querySelectorAll('.held').forEach(b=>b.classList.remove('held'))
 }
 function closePanel(){$('modal').hidden=true;$('panel').innerHTML='';$('garage').inert=false;$('race').inert=false}
 function dialog(name,html,back=closePanel){
@@ -560,11 +584,13 @@ function gpuInfo(){
 function config(back=closePanel){
  const row=(label,key,opt,n)=>'<div class="row"><span>'+label+'</span>'+switchset(key,opt,n)+'</div>';
  dialog('遊戲設定',(!sim?row('對手','level',['入門','標準','高手'],pref.level):'')+row('畫質','quality',['低','中','高','極高','最高'],pref.quality)+row('視角','cam',['追車','廣角'],pref.camera)+row('音效','snd',['關閉','開啟'],+pref.sound)+
- row('油門','driveStyle',['手動','自動'],+pref.auto)+row('顯示 FPS','perfToggle',['關閉','開啟'],+!!pref.fps)+'<div class="row"><span>背景音樂</span><div class="choices"><button id="radioSettings">車載音樂</button></div></div><p class="device"><b id="resolution"></b><br><span id="renderer"></span></p>'+
- '<p><b>操作</b>　左右方向鍵或 A、D 轉向，按住空白鍵配合轉向甩尾，放開後出彎加速。手動油門用 W 或 ↑，Shift 使用氮氣，S 煞車，C 換視角，Esc 暫停。</p><p><b>觸控</b>　左手轉向，右手按住甩尾或氮氣。藍色晶體補充氮氣，藍色加速帶衝刺，橘色斜坡飛躍。</p><div class="actions">'+(!sim?'<button class="secondary" id="againMovie">重播車剪</button>':'')+'<button class="primary" id="done">完成</button></div>',back);
+ row('油門','driveStyle',['手動','自動'],+pref.auto)+row('觸控模式','touchDriveMode',['TouchDrive','重力感應','點擊轉向'],pref.touchMode)+(pref.touchMode===1?'<div class="row"><span>重力感應校正</span><div class="choices"><button id="tiltCalibration">啟用／校正</button></div></div>':'')+row('顯示 FPS','perfToggle',['關閉','開啟'],+!!pref.fps)+'<div class="row"><span>背景音樂</span><div class="choices"><button id="radioSettings">車載音樂</button></div></div><p class="device"><b id="resolution"></b><br><span id="renderer"></span></p>'+
+ '<p><b>操作</b>　左右方向鍵或 A、D 轉向，按住空白鍵配合轉向甩尾，放開後出彎加速。手動油門用 W 或 ↑，Shift 使用氮氣，S 煞車，C 換視角，Esc 暫停。</p><p><b>觸控</b>　TouchDrive：自動加速與車道輔助，左右滑動選車道。重力感應：傾斜手機轉向，左半屏甩尾、右半屏點擊氮氣。點擊轉向：左／右半屏轉向，另有甩尾與氮氣控制。未允許感應時仍可使用方向鍵。藍色晶體補充氮氣，藍色加速帶衝刺，橘色斜坡飛躍。</p><div class="actions">'+(!sim?'<button class="secondary" id="againMovie">重播車剪</button>':'')+'<button class="primary" id="done">完成</button></div>',back);
  $('renderer').textContent=gpuInfo()+' · '+qualityProfile().label+(pref.quality===4?' · '+ '高階硬體目標':'');$('resolution').textContent='渲染解析度　'+renderSize();
  $('radioSettings').onclick=()=>radio.show(()=>config(back));
  if($('againMovie'))$('againMovie').onclick=()=>{closePanel();introFilm.show(true)};
+ listen('touchDriveMode',i=>{pref.touchMode=i;touchLane=sim?limit(round(sim.me.x/4.5),-1,1):0;clearKeys();if(i===1)requestTilt();else tiltBase=null;applyTouchMode();if(sim){controls();resize();viewRace(sim,0)}persist();config(back)});
+ if($('tiltCalibration'))$('tiltCalibration').onclick=()=>requestTilt();
  listen('driveStyle',i=>{pref.auto=!!i;if(sim){controls();resize();viewRace(sim,0)}persist();config(back)});
  listen('perfToggle',i=>{pref.fps=!!i;fpsStart=0;persist();config(back)});
  if(!sim)listen('level',i=>{pref.level=i;persist();config(back)});
@@ -651,7 +677,7 @@ $('trophy').onclick=()=>showRecords();
 function controls(){
  if(!sim.online)sim.manual=!pref.auto;
  $('race').classList.toggle('manual',sim.manual);
- $('race').classList.toggle('cruise',sim.mode===3);
+ $('race').classList.toggle('cruise',sim.mode===3);applyTouchMode();
  bindings.KeyW=bindings.ArrowUp=sim.manual?'throttle':'nitro';
  $('keyTips').innerHTML='<kbd>A</kbd><kbd>D</kbd> 轉向 '+(sim.manual?'<kbd>W</kbd> 油門 ':'')+'<kbd>S</kbd> 煞車 <kbd>空白鍵</kbd> 甩尾 <kbd>Shift</kbd> 氮氣 <kbd>C</kbd> 鏡頭'
 }
@@ -668,12 +694,12 @@ $('start').onclick=begin;
 function startRace(netRace=null){
  if(!netRace?.online)netRace=null;else cup=null;
  renderScale=1;light=false;lowTime=fastTime=0;fpsStart=0;fpsFrames=0;$('perf').hidden=true;
- closePanel();clearKeys();state='racing';radio.use('race');let t=netRace?.track||tracks[cup?cup.round:pref.track];
+ closePanel();clearKeys();touchLane=0;tiltBase=null;tiltAxis=0;state='racing';radio.use('race');let t=netRace?.track||tracks[cup?cup.round:pref.track];
  sim=netRace||newRace(carlist[pref.car],t,pref.mode,cup?cup.level:pref.level,cup?.roster,livery(carlist[pref.car],paint[pref.car],pref.plate));
  if(!ready){if(netRace)warmPlayers(sim.cars);else warmAngles(sim.cars.map(c=>c.model.i))}
  sim.steadyStart=matchMedia('(prefers-reduced-motion: reduce)').matches;
  controls();if(ready){warmRaceModels(sim.cars);buildWorld(t)}
- $('garage').hidden=true;$('race').hidden=false;document.body.dataset.screen=state;
+ $('garage').hidden=true;$('race').hidden=false;rasterBay();document.body.dataset.screen=state;
  bay.style.filter=['none','brightness(.44) hue-rotate(248deg) saturate(1.65)','hue-rotate(-22deg) brightness(1.08)'][t.index];
  $('stage').innerText=cup?'第 '+(cup.round+1)+' 站':t.name;
  $('keyTips').style.opacity=1;
@@ -682,7 +708,7 @@ function startRace(netRace=null){
  if(!netRace)gridMovie.start(sim);last=performance.now();if(sim.count>0)sfx('tick')
 }
 function garage(){
- gridMovie.stop();closePanel();clearKeys();sim=null;cup=null;state='garage';radio.use('lobby');document.body.dataset.screen=state;bay.style.cssText='';$('garage').hidden=false;$('race').hidden=true;dirty=true;select(pref.car);resize();soundFrame()
+ gridMovie.stop();closePanel();clearKeys();sim=null;cup=null;state='garage';rasterBay();radio.use('lobby');document.body.dataset.screen=state;bay.style.cssText='';$('garage').hidden=false;$('race').hidden=true;dirty=true;select(pref.car);resize();soundFrame()
 }
 function paused(){
  if(sim?.online){online.pause();return}
@@ -774,30 +800,126 @@ const bindings={KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',Key
 function hold(id,act){
  if(act)pressed[id]=act;else delete pressed[id];
  let active=Object.values(pressed);keys={};for(let a of active)keys[a]=true;
- document.querySelectorAll('[data-action],[data-touch-action]').forEach(b=>b.classList.toggle('held',!!keys[b.dataset.action||b.dataset.touchAction]))
+ document.querySelectorAll('[data-action],[data-touch-action]').forEach(b=>b.classList.toggle('held',!!keys[b.dataset.action||b.dataset.driveAction||b.dataset.touchAction]))
 }
 for(let b of document.querySelectorAll('[data-action]')){
  b.innerHTML=svg(b.dataset.action);
- b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);hold(e.pointerId,b.dataset.action)};
+ b.onpointerdown=e=>{e.preventDefault();if(state!=='racing'||!sim)return;if(b.hasAttribute('data-nitro-toggle')){toggleTouchNitro();return}b.setPointerCapture(e.pointerId);hold(e.pointerId,b.dataset.action)};
  b.onpointerup=b.onlostpointercapture=b.onpointercancel=e=>hold(e.pointerId,null)
 }
-// Full-half touch regions; explicit steering/pedal/HUD controls remain above the regions.
-const touchNitroKey='touch:nitro';
+// Three phone schemes share one input state and the authoritative race protocol.
+const touchNitroKey='touch:nitro',touchDisplay=matchMedia('(pointer:coarse),(any-pointer:coarse),(max-width:900px)');
+function toggleTouchNitro(){
+ if(!sim||state!=='racing')return;
+ if(pressed[touchNitroKey])hold(touchNitroKey,null);
+ else if(sim.nitro>.065)hold(touchNitroKey,'nitro')
+}
+function sensorFresh(){return performance.now()-tiltStamp<1300}
+function applyTouchMode(){
+ const race=$('race'),m=pref.touchMode;
+ race.dataset.touchMode=m;
+ race.classList.toggle('tilt-ready',m===1&&sensorFresh());
+ const zones=[...race.querySelectorAll('[data-touch-action]')];
+ for(let i=0;i<zones.length;i++){
+  const zone=zones[i],a=m===2?(i?'right':'left'):(i?'nitro':'drift');
+  zone.dataset.driveAction=a;zone.querySelector('span').innerHTML=svg(a)+(m===2?(i?'按住右轉':'按住左轉'):(i?'點擊氮氣':'按住甩尾'))
+ }
+ const hint=$('driveHint');
+ hint.textContent=m===0?'TouchDrive · 滑動選擇車道':m===1?(sensorFresh()?'傾斜手機轉向':'重力感應未啟用 · 可用方向鍵'):'點擊轉向';
+}
+function updateDriveHint(){
+ const hint=$('driveHint');if(!hint||!sim)return;
+ if(pref.touchMode===0){const label='TouchDrive · '+['左車道','中央車道','右車道'][touchLane+1]+' · 滑動選道';if(hint.textContent!==label)hint.textContent=label}
+ else if(pref.touchMode===1){
+  const active=sensorFresh();$('race').classList.toggle('tilt-ready',active);
+  const label=active?'傾斜手機轉向':'重力感應未啟用 · 可用方向鍵';if(hint.textContent!==label)hint.textContent=label
+ }
+}
+async function requestTilt(){
+ tiltBase=null;tiltAxis=0;
+ try{
+  if(typeof DeviceOrientationEvent==='undefined'){toast('此瀏覽器未提供重力感應，仍可使用方向鍵');return}
+  if(typeof DeviceOrientationEvent.requestPermission==='function'){
+   if(await DeviceOrientationEvent.requestPermission()!=='granted'){toast('未取得重力感應權限，仍可使用方向鍵');return}
+  }
+  toast('請將手機擺正，系統將自動校正')
+ }catch{toast('重力感應不可用，仍可使用方向鍵')}
+}
+addEventListener('orientationchange',()=>{tiltBase=null;tiltAxis=0;tiltStamp=-Infinity});
+addEventListener('deviceorientation',event=>{
+ const a=typeof window.orientation==='number'?window.orientation:(screen.orientation?.angle||0);
+ const landscape=Math.abs(a)%180===90;
+ const raw=landscape?event.beta:event.gamma;
+ if(raw===null||!Number.isFinite(raw))return;
+ tiltRaw=raw;if(tiltBase===null)tiltBase=raw;
+ let delta=((raw-tiltBase+540)%360)-180;
+ if(landscape&&a<0||a===270)delta=-delta;
+ const dead=3,sign=Math.sign(delta);
+ tiltAxis=sign*limit((Math.abs(delta)-dead)/26,0,1);tiltStamp=performance.now()
+},{passive:true});
 for(const zone of document.querySelectorAll('[data-touch-action]')){
- const action=zone.dataset.touchAction;
- zone.querySelector('span').insertAdjacentHTML('afterbegin',svg(action));
+ zone.querySelector('span').insertAdjacentHTML('afterbegin',svg(zone.dataset.touchAction));
  zone.onpointerdown=e=>{
   if(state!=='racing'||!sim||!$('modal').hidden||e.button!==0)return;
-  e.preventDefault();
-  if(action==='nitro'){
-   if(pressed[touchNitroKey])hold(touchNitroKey,null);
-   else if(sim.nitro>.065)hold(touchNitroKey,'nitro');
-   return
-  }
-  zone.setPointerCapture(e.pointerId);hold(e.pointerId,action)
+  e.preventDefault();touchActive=true;zone.setPointerCapture(e.pointerId);
+  const side=zone.dataset.touchAction,mode=pref.touchMode,act=zone.dataset.driveAction||side;
+  if(mode===2){hold(e.pointerId,act);return}
+  if(mode===1){if(side==='nitro')toggleTouchNitro();else hold(e.pointerId,'drift');return}
+  const g={x:e.clientX,y:e.clientY,side,swiped:false,timer:null};
+  touchGestures.set(e.pointerId,g);
+  if(side==='drift')g.timer=setTimeout(()=>{if(touchGestures.get(e.pointerId)===g&&!g.swiped&&state==='racing')hold(e.pointerId,'drift')},90)
  };
- if(action==='drift')zone.onpointerup=zone.onlostpointercapture=zone.onpointercancel=e=>hold(e.pointerId,null)
+ zone.onpointermove=e=>{
+  const g=touchGestures.get(e.pointerId);if(!g||g.swiped)return;
+  const dx=e.clientX-g.x,dy=e.clientY-g.y;
+  if(abs(dx)>=max(28,innerWidth*.045)&&abs(dx)>abs(dy)*1.15){
+   clearTimeout(g.timer);hold(e.pointerId,null);g.swiped=true;touchLane=limit(touchLane+Math.sign(dx),-1,1);updateDriveHint()
+  }
+ };
+ zone.onpointerup=e=>{
+  const g=touchGestures.get(e.pointerId);
+  if(g){clearTimeout(g.timer);touchGestures.delete(e.pointerId);if(!g.swiped&&g.side==='nitro')toggleTouchNitro()}
+  hold(e.pointerId,null)
+ };
+ zone.onlostpointercapture=zone.onpointercancel=e=>{
+  const g=touchGestures.get(e.pointerId);if(g){clearTimeout(g.timer);touchGestures.delete(e.pointerId)}
+  hold(e.pointerId,null)
+ }
 }
+// iOS WebKit may offer the CSS background image on long press. Cancel the
+// gesture on the touch regions (real buttons keep click/accessibility behavior).
+const raceTouch=$('race');
+for(const event of ['touchstart','touchmove','touchend','gesturestart','gesturechange','gestureend']){
+ raceTouch.addEventListener(event,e=>{if(state==='racing'&&!e.target.closest('#pause,#camera')&&e.cancelable)e.preventDefault()},{capture:true,passive:false})
+}
+raceTouch.addEventListener('contextmenu',e=>e.preventDefault(),{capture:true});
+raceTouch.addEventListener('dblclick',e=>e.preventDefault(),{capture:true});
+for(const name of ['gesturestart','gesturechange','gestureend']){
+ document.addEventListener(name,e=>{if(state==='racing'&&e.cancelable)e.preventDefault()},{capture:true,passive:false})
+}
+let lastRaceTap={at:0,x:-1000,y:-1000};
+document.addEventListener('touchend',e=>{
+ if(state!=='racing'||!raceTouch.contains(e.target))return;
+ const now=performance.now(),q=e.changedTouches?.[0];if(!q)return;
+ if(now-lastRaceTap.at<360&&hypot(q.clientX-lastRaceTap.x,q.clientY-lastRaceTap.y)<40&&e.cancelable)e.preventDefault();
+ lastRaceTap={at:now,x:q.clientX,y:q.clientY}
+},{capture:true,passive:false});
+
+function touchInputs(base){
+ if(!touchDisplay.matches||!touchActive||!sim)return base;
+ const m=pref.touchMode;
+ if(m===2)return base;
+ if(m===1){
+  if(!sensorFresh()||base.left||base.right)return base;
+  return {...base,axis:tiltAxis}
+ }
+ if(base.left||base.right)return {...base,throttle:true};
+ const c=sim.me,t=sim.track,target=touchLane*min(4.5,t.width*.45);
+ let axis=limit((target-c.x)*.29-c.lateral*.055,-1,1);
+ if(base.drift&&abs(axis)<.17){const bend=t.view(c.d+26).k;if(abs(bend)>.00035)axis=.18*Math.sign(bend)}
+ return {...base,axis,throttle:true}
+}
+applyTouchMode();
 addEventListener('keydown',e=>{
  let k=e.code;if(!$('film').hidden)return;
  if(!$('plateBooth').hidden){
@@ -829,7 +951,7 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>{if(bindings[e.code])hold(e.code,null)});
 addEventListener('blur',()=>{clearKeys();if(state==='racing'&&!sim?.online)paused()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='racing'){clearKeys();if(!sim?.online)paused()}});
-window.addEventListener('resize',()=>{resize();if((state==='pause'||state==='finish')&&sim)viewRace(sim,0)});
+window.addEventListener('resize',()=>{resize();rasterBay();if((state==='pause'||state==='finish')&&sim)viewRace(sim,0)});
 window.addEventListener('contextmenu',e=>e.preventDefault());
 function loop(now){
  // Match the three seconds to real time even if rendering stalls on a phone.
@@ -843,7 +965,7 @@ function loop(now){
  }
  if(state==='racing'){
   if(pressed[touchNitroKey]&&sim.nitro<=.022)hold(touchNitroKey,null);
-  let inputs=keys;
+  let inputs=touchInputs(keys);updateDriveHint();
   try{
    const pads=navigator.getGamepads?.(),pad=pads&&Array.from(pads).find(c=>c?.connected&&c.mapping==='standard');
    if(pad){

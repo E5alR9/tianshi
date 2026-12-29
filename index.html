@@ -1,5 +1,5 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#101423"><title>天駛</title><meta name="description" content="從 25 款跑車中選一輛，挑戰三站海灣巡迴賽。支援 2 至 8 人線上競速，也能邀好友一起自由巡航。">
-<link rel="icon" href="logo.svg?v=05f14ab13ed4d38a"><link rel="stylesheet" href="style.css?v=9df35713e7b4cb9d"><link rel="stylesheet" href="lounge.css?v=9ef7c767bc4ec87d">
+<!doctype html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1,minimum-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#101423"><title>天駛</title><meta name="description" content="從 25 款跑車中選一輛，挑戰三站海灣巡迴賽。支援 2 至 8 人線上競速，也能邀好友一起自由巡航。">
+<link rel="icon" href="logo.svg?v=05f14ab13ed4d38a"><link rel="stylesheet" href="style.css?v=9e04373673b55be5"><link rel="stylesheet" href="lounge.css?v=9ef7c767bc4ec87d">
 <link rel="preload" as="image" href="bay.webp?v=922170377b69a653">
 </head>
 <body data-screen="garage">
@@ -19,7 +19,7 @@
  </div>
 </section>
 <main id="app" inert>
-<div id="bay"></div><div id="stageShade"></div>
+<div id="bay"><canvas id="bayRaster" hidden aria-hidden="true"></canvas></div><div id="stageShade"></div>
 <div id="plinth"><div id="shadow"></div><img id="hero" src="show0.webp?v=78b107b9e9e8b850" alt=""></div>
 <canvas id="screen" aria-label="天駛 3D 賽車"></canvas><canvas id="effects"></canvas>
 <section id="garage" aria-label="車庫">
@@ -67,9 +67,9 @@
 <div class="hudRight"><button id="camera" aria-label="切換鏡頭" title="切換鏡頭"></button><button id="pause" aria-label="暫停" title="暫停"></button></div>
 <div id="centerMsg" class="slant"></div><div id="feat"></div>
 <div id="speedo"><div id="km"><strong id="gear">1</strong><b id="speed">0</b><span id="unit">KM/H</span></div><div id="tach"><i></i></div><div class="fuel"><span id="boostIcon"></span><div><i id="tank"></i></div></div></div>
-<div class="pads"><div><button data-action="left" aria-label="左轉"></button><button data-action="right" aria-label="右轉"></button></div><div class="pedals"><button data-action="brake" aria-label="煞車"></button><button data-action="throttle" aria-label="油門"></button></div></div>
-<div id="keyTips"><kbd>A</kbd><kbd>D</kbd> 轉向 <kbd>空白鍵</kbd> 甩尾 <kbd>Shift</kbd> 氮氣 <kbd>C</kbd> 鏡頭</div>
+<div class="pads"><div class="steer"><button data-action="left" aria-label="左轉"></button><button data-action="right" aria-label="右轉"></button></div><div class="pedals"><button data-action="brake" aria-label="煞車"></button><button data-action="throttle" aria-label="油門"></button></div></div>
+<div class="tap-actions"><button data-action="drift" aria-label="甩尾"></button><button data-action="nitro" data-nitro-toggle aria-label="氮氣"></button></div><div id="driveHint" aria-hidden="true"></div><div id="keyTips"><kbd>A</kbd><kbd>D</kbd> 轉向 <kbd>空白鍵</kbd> 甩尾 <kbd>Shift</kbd> 氮氣 <kbd>C</kbd> 鏡頭</div>
 </section>
 <div id="modal" hidden><section id="panel" aria-modal="true" role="dialog" aria-label="選單"></section></div>
 <div id="toast" role="status"></div></main>
-<script src="packages.js?v=3182aaf04820a8d6"></script><script src="launch.js?v=45a984a8962c9e7b"></script><script src="track.js?v=e61fc10f73e0ea7d"></script><script src="engine.js?v=5772487b7b63687d"></script><script src="world.js?v=e95172c44a4014b6"></script><script src="game.js?v=5d1dd0c008115891"></script><script src="playlist.js?v=c62db9d5b5ff3b29"></script><script src="radio.js?v=82b42a1b04e63e42"></script><script src="server.js?v=ad140a7e04675da4"></script><script src="online.js?v=6d433f22c1b05e7a"></script><script src="lounge.js?v=b45bb76b706373ad"></script></body></html>
+<script src="packages.js?v=3182aaf04820a8d6"></script><script src="launch.js?v=45a984a8962c9e7b"></script><script src="track.js?v=e61fc10f73e0ea7d"></script><script src="engine.js?v=5772487b7b63687d"></script><script src="world.js?v=e95172c44a4014b6"></script><script src="game.js?v=d940abaa83a6f546"></script><script src="playlist.js?v=c62db9d5b5ff3b29"></script><script src="radio.js?v=2383c4194a1e757d"></script><script src="server.js?v=ad140a7e04675da4"></script><script src="online.js?v=6d433f22c1b05e7a"></script><script src="lounge.js?v=b45bb76b706373ad"></script></body></html>

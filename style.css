@@ -438,3 +438,29 @@ body[data-screen="garage"] #app.astra-studio #shadow{display:none}
  #race .pads .pedals{position:static;right:auto;bottom:auto}
  #race .pads{align-items:flex-end}
 }
+
+/* A real painted hit region prevents the iOS image-save callout from seeing the
+   bay background below it. Blocking callouts does not remove keyboard controls. */
+html,body,#app,#race,#race *{-webkit-touch-callout:none;-webkit-user-drag:none}
+#bay{pointer-events:none;-webkit-touch-callout:none}
+#race:not([hidden]){pointer-events:auto}
+.touch-zones>div{background:rgba(0,0,0,.001)}
+.tap-actions,#driveHint{display:none}
+@media(pointer:coarse),(any-pointer:coarse),(max-width:900px){
+ #driveHint{display:block;left:50%;transform:translateX(-50%);bottom:calc(var(--foot) + 18vmin);white-space:nowrap;color:#e3f3ffb0;font:700 clamp(10px,1.7vmin,13px) Race,'PingFang TC',sans-serif;pointer-events:none;text-shadow:0 1px 4px #03070c}
+ #race[data-touch-mode="0"] .pads .steer,#race[data-touch-mode="0"] .pads button[data-action=throttle],#race[data-touch-mode="1"].tilt-ready .pads .steer,#race[data-touch-mode="2"] .pads .steer{display:none}
+ #race[data-touch-mode="0"] .pads,#race[data-touch-mode="1"].tilt-ready .pads{justify-content:flex-end}
+ #race[data-touch-mode="2"] .pads{justify-content:flex-end;bottom:calc(var(--foot) + 14vmin)}
+ #race[data-touch-mode="2"] .tap-actions{display:flex;justify-content:space-between;left:max(4%,env(safe-area-inset-left));right:max(4%,env(safe-area-inset-right));bottom:var(--foot)}
+ .tap-actions button{display:grid;place-items:center;width:clamp(54px,11vmin,94px);aspect-ratio:1;border-radius:50%;background:#0a18329e;box-shadow:inset 0 0 0 2px #ffffff80;font-size:clamp(24px,5vmin,42px)}
+ .tap-actions button[data-action=nitro]{color:#85fcff;box-shadow:inset 0 0 0 2px #76efff;background:#11347eb8}
+ .tap-actions button.held{background:#ffcf39aa;transform:scale(.94)}
+ #race[data-touch-mode="2"] .touch-zones span{bottom:calc(var(--foot) + 31vmin)}
+ #race[data-touch-mode="2"] #driveHint{bottom:calc(var(--foot) + 20vmin)}
+ #panel [data-key=touchDriveMode] button{padding:6px 8px;white-space:normal}
+}
+
+#bay.rasterized{background-image:none!important}
+#bayRaster{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-touch-callout:none}
+#race:not([hidden]),#race:not([hidden]) *{touch-action:none!important;-webkit-touch-callout:none!important;-webkit-user-select:none!important}
+#race:not([hidden]) #pause,#race:not([hidden]) #camera{touch-action:manipulation!important}
