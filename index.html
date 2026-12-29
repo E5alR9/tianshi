@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1,minimum-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#101423"><title>天駛</title><meta name="description" content="從 25 款跑車中選一輛，挑戰三站海灣巡迴賽。支援 2 至 8 人線上競速，也能邀好友一起自由巡航。">
-<link rel="icon" href="logo.svg?v=05f14ab13ed4d38a"><link rel="stylesheet" href="style.css?v=24b51e1a0bb97812"><link rel="stylesheet" href="lounge.css?v=9ef7c767bc4ec87d">
+<link rel="icon" href="logo.svg?v=05f14ab13ed4d38a"><link rel="stylesheet" href="style.css?v=d504dcf43a5e2fe8"><link rel="stylesheet" href="lounge.css?v=9ef7c767bc4ec87d">
 <link rel="preload" as="image" href="bay.webp?v=922170377b69a653">
 </head>
 <body data-screen="garage">
@@ -26,7 +26,7 @@
 <header><div id="brand"><img alt="" src="logo.svg?v=05f14ab13ed4d38a"><h1>天駛</h1></div><div class="tools"><button id="trophy" aria-label="車手紀錄" title="車手紀錄"></button><button id="radio" title="車載音樂" aria-label="車載音樂"></button><button id="music" title="切換音效" aria-label="切換音效"></button><button id="settings" title="遊戲設定" aria-label="遊戲設定"></button><button id="full" title="全螢幕" aria-label="全螢幕"></button></div></header>
 <div id="spec"><div class="tag"><span id="drive">AWD</span><span id="type"></span><span id="replica" hidden>非官方重製</span></div><h2 id="model" aria-live="polite" aria-atomic="true"></h2><div id="bars"></div>
  <div id="colors"><button type="button" id="openPaint" aria-controls="paintBooth" aria-label="自訂車身烤漆"><i></i>車身烤漆<b id="paintCode"></b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20l4-.7L21 6l-3-3L5 16zM14 7l3 3"/></svg></button>
- <button type="button" id="openPlate" aria-controls="plateBooth" aria-label="自訂車牌">車牌<b id="plateLabel"></b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20l4-.7L21 6l-3-3L5 16zM14 7l3 3"/></svg></button></div>
+ <button type="button" id="openPlate" aria-controls="plateBooth" aria-label="自訂車牌">車牌<b id="plateLabel"></b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20l4-.7L21 6l-3-3L5 16zM14 7l3 3"/></svg></button><button type="button" id="openRims" aria-controls="rimBooth" aria-label="更換輪圈" title="更換輪圈"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke-width="2"/><path d="M12 3v6m-8 0 5 2m-2 8 4-4m6 4-4-4m7-6-5 2" stroke-width="1.5"/></svg><span>輪圈</span><b id="rimLabel">原廠</b></button></div>
 </div>
 <div id="turnArea" aria-label="拖曳旋轉車身"><span id="turn"></span></div>
 <section id="paintBooth" aria-label="自訂車身烤漆" hidden>
@@ -39,6 +39,7 @@
  </div>
  <div class="paintFoot"><button type="button" id="paintCancel">取消</button><button type="button" id="paintSave">完成</button></div>
 </section>
+<section id="rimBooth" aria-label="輪圈工坊" hidden><div class="paintHead"><strong>輪圈工坊</strong><b id="rimModel"></b></div><div id="rimNote"></div><div id="rimChoices" role="group" aria-label="選擇輪圈模型"></div><div class="paintFoot"><button type="button" id="rimCancel">取消</button><button type="button" id="rimSave">儲存輪圈</button></div></section>
 <section id="plateBooth" aria-label="自訂車牌" hidden>
  <div class="paintHead"><strong>自訂車牌</strong><b>全車共用</b></div>
  <label id="plateFrame" for="plateText">
@@ -72,4 +73,4 @@
 </section>
 <div id="modal" hidden><section id="panel" aria-modal="true" role="dialog" aria-label="選單"></section></div>
 <div id="toast" role="status"></div></main>
-<script src="packages.js?v=ccbee03a18ca8cb5"></script><script src="launch.js?v=4a83ef432157ef7c"></script><script src="track.js?v=2028a9a252685d61"></script><script src="engine.js?v=b4370c70adf48e42"></script><script src="world.js?v=f6dc1cf3d31fb816"></script><script src="game.js?v=df3f056bbba9c070"></script><script src="playlist.js?v=2ca8954f78000311"></script><script src="radio.js?v=4fb34b4809ec3282"></script><script src="server.js?v=ad140a7e04675da4"></script><script src="online.js?v=e93a3bc0efa05005"></script><script src="lounge.js?v=b45bb76b706373ad"></script></body></html>
+<script src="packages.js?v=ccbee03a18ca8cb5"></script><script src="launch.js?v=4a83ef432157ef7c"></script><script src="track.js?v=2028a9a252685d61"></script><script src="engine.js?v=d6d85e05bfdba0b0"></script><script src="world.js?v=f6dc1cf3d31fb816"></script><script src="game.js?v=c41562446b41fe1e"></script><script src="playlist.js?v=2ca8954f78000311"></script><script src="radio.js?v=4fb34b4809ec3282"></script><script src="server.js?v=ad140a7e04675da4"></script><script src="online.js?v=e93a3bc0efa05005"></script><script src="lounge.js?v=b45bb76b706373ad"></script></body></html>

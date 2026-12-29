@@ -761,6 +761,173 @@ function rtBind(p,cam,driver){
  for(let i=0;i<4;i++)p.u('rtRoad['+i+']',...rtHybrid.road[i]);
 }
 
+// Guarded actual geometry rim replacement. No simulation, physics, livery or
+// tire/rotor/caliper changes. Pure mesh construction usable in Node tests.
+const CUSTOM_RIM_NAMES=['原廠','五幅鍛造','十幅競技','空力盤'];
+function buildCustomRimGeometry(buffer,id,style,rig){
+ if(!customRimSupported(id)||!Number.isInteger(style)||style<1||style>3||!rig?.wheels)return null;
+ const raw=buffer instanceof ArrayBuffer?buffer:buffer.buffer.slice(buffer.byteOffset,buffer.byteOffset+buffer.byteLength);
+ const view=new DataView(raw),n=view.getUint32(0,true),count=view.getUint32(4,true),wide=raw.byteLength===20+n*12+count*4;
+ if(count%3||!n||(!wide&&raw.byteLength!==20+n*12+count*2))return null;
+ const Index=wide?Uint32Array:Uint16Array,indices=new Index(raw,20+n*12,count),data=new DataView(raw,20,n*12);
+ // Factory fantasy rim materials6/7 plus wheel-only carbon trim and center
+ // cap marks on 1..9. Group3 brake disc/dark barrel, tire10/sidewall5,
+ // group5..8 calipers and every group0 body triangle remain UNCHANGED.
+ const replace=new Set(id<20&&id!==16?[6,7,4,12]:[6,7]);
+ const removed=[],kept=[],meta=[];
+ const point=i=>[data.getInt16(i*12,true)*.0001,data.getInt16(i*12+2,true)*.0001,data.getInt16(i*12+4,true)*.0001];
+ for(let g=1;g<=4;g++){
+  const spec=rig.wheels.find(w=>w.group===g);if(!spec||spec.center?.length!==3||!spec.center.every(Number.isFinite))return null;
+  const c=spec.center,side=Math.sign(c[0]),tire=[],rim=[];
+  for(let i=0;i<n;i++)if(data.getUint8(i*12+10)===g){
+   const m=data.getUint8(i*12+9),p=point(i);if(m===10)tire.push(p);if(replace.has(m))rim.push(p)
+  }
+  if(tire.length<30||rim.length<20||side===0)return null;
+  let lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity],rmax=0;
+  for(const p of tire){for(let a=0;a<3;a++){lo[a]=Math.min(lo[a],p[a]);hi[a]=Math.max(hi[a],p[a])}rmax=Math.max(rmax,Math.hypot(p[1]-c[1],p[2]-c[2]))}
+  const measured=lo.map((a,i)=>(a+hi[i])*.5),width=hi[0]-lo[0];
+  if(Math.hypot(...measured.map((x,i)=>x-c[i]))>.04||width<.14||width>.48||rmax<.24||rmax>.46)return null;
+  const outer= Math.min(width/2+.012,Math.max(...rim.map(p=>(p[0]-c[0])*side)));
+  const R=Math.min(rmax*.88,Math.max(...rim.map(p=>Math.hypot(p[1]-c[1],p[2]-c[2]))));
+  if(R<rmax*.58||R>rmax*.89||outer<width*.28)return null;
+  meta.push({group:g,center:c.slice(),side,width,R,outer,radius:rmax})
+ }
+ for(let i=0;i<count;i+=3){
+  const t=[indices[i],indices[i+1],indices[i+2]];
+  if(t.some(k=>k>=n))return null;
+  const flags=t.map(k=>{const group=data.getUint8(k*12+10);return group>=1&&group<=4&&replace.has(data.getUint8(k*12+9))});
+  // Mixed-material topology is unsupported; never leave half an OEM spoke.
+  if(flags.some(Boolean)&&!flags.every(Boolean))return null;
+  if(flags.every(Boolean)){
+   const g=data.getUint8(t[0]*12+10);if(!t.every(k=>data.getUint8(k*12+10)===g))return null;
+   removed.push(...t)
+  }else kept.push(...t)
+ }
+ if(removed.length<120)return null;
+ const verts=[],ix=[];
+ const V=(p,n,m,g)=>{const q=Math.hypot(...n)||1;const i=verts.length;verts.push([p,n.map(x=>x/q),m,g]);return i};
+ const sub=(a,b)=>a.map((x,i)=>x-b[i]),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+ function face(ps,m,g,want){
+  let n=cross(sub(ps[1],ps[0]),sub(ps[2],ps[0]));if(Math.hypot(...n)<1e-9)return;
+  if(want&&dot(n,want)<0){ps=ps.slice().reverse();n=n.map(x=>-x)}
+  const j=ps.map(p=>V(p,n,m,g));for(let k=1;k<j.length-1;k++)ix.push(j[0],j[k],j[k+1])
+ }
+ for(const w of meta){
+  const [cx,cy,cz]=w.center,side=w.side,R=w.R,outer=w.outer,g=w.group,W=w.width,TAU=Math.PI*2;
+  const pt=(x,r,a)=>[cx+side*x,cy+r*Math.cos(a),cz+r*Math.sin(a)];
+  // Smooth ring profile with axial/radial analytical normals. Full barrel,
+  // polished outer lip, recessed inner surface, independent from brake rotor.
+  function ring(profile,m,segments=72){
+   const base=verts.length;
+   for(let i=0;i<segments;i++){
+    const a=TAU*i/segments;
+    for(let j=0;j<profile.length;j++){
+     const prev=profile[(j+profile.length-1)%profile.length],next=profile[(j+1)%profile.length];
+     const dx=next[0]-prev[0],dr=next[1]-prev[1],n=[-side*dr,dx*Math.cos(a),dx*Math.sin(a)];
+     V(pt(profile[j][0],profile[j][1],a),n,m,g)
+    }
+   }
+   for(let i=0;i<segments;i++)for(let j=0;j<profile.length;j++){
+    const a=base+i*profile.length+j,b=base+((i+1)%segments)*profile.length+j,c=base+((i+1)%segments)*profile.length+(j+1)%profile.length,d=base+i*profile.length+(j+1)%profile.length;
+    const n=cross(sub(verts[b][0],verts[a][0]),sub(verts[c][0],verts[a][0]));
+    if(dot(n,verts[a][1])<0)ix.push(a,c,b,a,d,c);else ix.push(a,b,c,a,c,d)
+   }
+  }
+  // Barrel profile clockwise in x/r plane, plus thin machined external ring.
+  ring([[-W*.43,R*.93],[-W*.43,R*.99],[outer-.012,R],[outer,R*.976],[outer-.006,R*.925],[-W*.35,R*.90]],7);
+  ring([[outer-.009,R*.923],[outer-.003,R*.962],[outer+.001,R*.956],[outer-.002,R*.927]],6);
+  const hubX=outer-.030;
+  ring([[hubX-.025,R*.05],[hubX-.025,R*.20],[hubX+.005,R*.20],[hubX+.009,R*.12],[hubX+.009,R*.05]],7,48);
+  // Broad five-spoke, thin ten-spoke, or turbine-style aero disc with
+  // actual cutout slots. Both front and back faces + side bevels are geometry.
+  function solidStrip(stations,a,mat,thickness){
+   const front=stations.map(([rr,wid,sweep,x])=>[pt(x,rr*R,a+sweep-wid),pt(x,rr*R,a+sweep+wid)]);
+   const back=stations.map(([rr,wid,sweep,x])=>[pt(x-thickness,rr*R,a+sweep-wid),pt(x-thickness,rr*R,a+sweep+wid)]);
+   for(let k=0;k<front.length-1;k++){
+    face([front[k][0],front[k][1],front[k+1][1],front[k+1][0]],mat,g,[side,0,0]);
+    face([back[k][1],back[k][0],back[k+1][0],back[k+1][1]],mat,g,[-side,0,0]);
+    face([front[k][0],front[k+1][0],back[k+1][0],back[k][0]],mat,g);
+    face([front[k][1],back[k][1],back[k+1][1],front[k+1][1]],mat,g)
+   }
+   face([front[0][0],back[0][0],back[0][1],front[0][1]],mat,g);
+   const k=front.length-1;face([front[k][0],front[k][1],back[k][1],back[k][0]],mat,g);
+  }
+  if(style===1){
+   for(let j=0;j<5;j++)solidStrip([[.13,.30,0,hubX],[.34,.21,.025,outer-.024],[.64,.13,.08,outer-.009],[.91,.085,.11,outer-.005],[.97,.10,.11,outer-.005]],j*TAU/5,7,.024);
+  }else if(style===2){
+   for(let j=0;j<10;j++)solidStrip([[.14,.14,0,hubX],[.31,.095,0,outer-.025],[.58,.055,.055,outer-.010],[.94,.048,.095,outer-.006]],j*TAU/10,7,.018)
+  }else{
+   // Ten swept open slots across outer disc: angular sectors with real
+   // empty spaces, not black painted patterns. Solid central disc via ring.
+   ring([[hubX-.012,R*.12],[hubX+.008,R*.12],[outer-.012,R*.51],[outer-.022,R*.51]],7,64);
+   for(let j=0;j<10;j++)solidStrip([[.48,.28,0,outer-.012],[.63,.24,.055,outer-.009],[.82,.22,.10,outer-.006],[.94,.23,.15,outer-.005]],j*TAU/10,7,.020);
+  }
+  // Separate center cap and five modeled lug cylinders, all rotating group.
+  ring([[hubX+.008,R*.016],[hubX+.012,R*.016],[hubX+.012,R*.12],[hubX+.008,R*.12]],6,36);
+  for(let j=0;j<5;j++){
+   const a=j*TAU/5,cc=pt(hubX+.012,R*.145,a),r=R*.027;
+   const pp=[],qq=[];
+   for(let k=0;k<10;k++){const t=TAU*k/10;pp.push([cc[0]+side*.006,cc[1]+r*Math.cos(t),cc[2]+r*Math.sin(t)]);qq.push([cc[0]-side*.006,cc[1]+r*Math.cos(t),cc[2]+r*Math.sin(t)])}
+   face(pp,6,g,[side,0,0]);for(let k=0;k<10;k++)face([pp[k],qq[k],qq[(k+1)%10],pp[(k+1)%10]],6,g,[0,Math.cos(TAU*(k+.5)/10),Math.sin(TAU*(k+.5)/10)])
+  }
+ }
+ if(verts.length>65535)return null;
+ const bytes=new ArrayBuffer(verts.length*12),out=new DataView(bytes);
+ for(let i=0;i<verts.length;i++){
+  const [p,n,m,g]=verts[i];if(!p.every(Number.isFinite)||!n.every(Number.isFinite)||p.some(x=>Math.abs(x)>.0001*32767))return null;
+  for(let j=0;j<3;j++){out.setInt16(i*12+j*2,Math.round(p[j]*10000),true);out.setInt8(i*12+6+j,Math.max(-127,Math.min(127,Math.round(n[j]*127))))}
+  out.setUint8(i*12+9,m);out.setUint8(i*12+10,g)
+ }
+ // Remove zero-area triangles caused by quantization; all stock indices untouched.
+ const clean=[];
+ for(let i=0;i<ix.length;i+=3){const t=ix.slice(i,i+3),p=t.map(k=>[out.getInt16(k*12,true),out.getInt16(k*12+2,true),out.getInt16(k*12+4,true)]),a=cross(sub(p[1],p[0]),sub(p[2],p[0]));if(a.some(x=>x!==0))clean.push(...t)}
+ return {kept:new Index(kept),removed:new Index(removed),vertices:new Uint8Array(bytes),indices:new Uint16Array(clean),meta,style};
+}
+
+
+
+// Runtime caches exactly one selected custom style per live base mesh.
+// Stock path never parses topology or creates additional buffers.
+const customRimCache=new WeakMap(),customRimResources=new Set();
+function clearCustomRim(mesh,release=true){
+ const r=customRimCache.get(mesh);if(!r)return;
+ if(release&&gl&&!gl.isContextLost())for(const b of [r.shell,r.v,r.i])gl.deleteBuffer(b);
+ customRimCache.delete(mesh);customRimResources.delete(r)
+}
+function clearAllCustomRims(release=true){for(const r of [...customRimResources])clearCustomRim(r.mesh,release)}
+function currentCustomRim(id,driver,ai=false){
+ const n=pref.rims?.[id];if(!Number.isInteger(n)||n<1||n>3)return 0;
+ if(ai||!customRimSupported(id)||externalAvailable(id)||driver&&driver!==sim?.me)return 0;return n
+}
+function getRimDraw(buf,id,style){
+ if(!style)return null;
+ const old=customRimCache.get(buf);if(old?.style===style){old.used=performance.now();return old}clearCustomRim(buf);
+ const source=buf.source||buf.rimSource;
+ if(!source)return null;
+ const geo=buildCustomRimGeometry(source,id,style,STUDIO_DATA.cars[id]);
+ if(!geo)return null;
+ const shell=gl.createBuffer(),v=gl.createBuffer(),i=gl.createBuffer();
+ if(!shell||!v||!i){for(const b of [shell,v,i])if(b)gl.deleteBuffer(b);return null}
+ gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,shell);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,geo.kept,gl.STATIC_DRAW);
+ gl.bindBuffer(gl.ARRAY_BUFFER,v);gl.bufferData(gl.ARRAY_BUFFER,geo.vertices,gl.STATIC_DRAW);
+ gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,i);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,geo.indices,gl.STATIC_DRAW);
+ const r={mesh:buf,style,shell,v,i,kept:geo.kept.length,count:geo.indices.length,removed:geo.removed.length,meta:geo.meta,used:performance.now()};
+ customRimCache.set(buf,r);customRimResources.add(r);if(customRimResources.size>4){const stale=[...customRimResources].filter(x=>x!==r).sort((a,b)=>a.used-b.used)[0];if(stale)clearCustomRim(stale.mesh)}return r
+}
+function bindCustomRim(p,r){
+ gl.bindBuffer(gl.ARRAY_BUFFER,r.v);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,r.i);
+ p.a('aPos',3,gl.SHORT,false,12,0);p.a('aNor',3,gl.BYTE,true,12,6);p.a('aMat',2,gl.UNSIGNED_BYTE,false,12,9)
+}
+function drawActualCustomRim(p,source,r){
+ gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,r.shell);
+ gl.drawElements(gl.TRIANGLES,r.kept,source.indexType||gl.UNSIGNED_SHORT,0);
+ bindCustomRim(p,r);gl.drawElements(gl.TRIANGLES,r.count,gl.UNSIGNED_SHORT,0);
+ // Restore base attributes and index buffer for all callers and subsequent draws.
+ gl.bindBuffer(gl.ARRAY_BUFFER,source.v);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,source.i);
+ p.a('aPos',3,gl.SHORT,false,12,0);p.a('aNor',3,gl.BYTE,true,12,6);p.a('aMat',2,gl.UNSIGNED_BYTE,false,12,9)
+}
+
+
 function upload(buf,near=true){
  let [n,count]=new Uint32Array(buf,0,2);
  const wide=buf.byteLength===20+n*12+count*4;
@@ -831,7 +998,7 @@ function wantCinema(id){
   // Any other wide model carries its own geometry, while the original material IDs remain intact.
   entry.cinema=upload(data);entry.cinema.filmMaterials=id===0;entry.cinemaUsedAt=performance.now();dirty=true;
   const stale=fleet.map((item,i)=>({item,i})).filter(x=>x.i!==id&&x.item?.cinema).sort((a,b)=>b.item.cinemaUsedAt-a.item.cinemaUsedAt).slice(1);
-  for(const {item,i} of stale){const b=item.cinema;gl.deleteBuffer(b.v);gl.deleteBuffer(b.i);if(b.rims)gl.deleteBuffer(b.rims);item.cinema=null;meshData.delete('media/cinema'+i+'.bin');}
+  for(const {item,i} of stale){const b=item.cinema;clearCustomRim(b);gl.deleteBuffer(b.v);gl.deleteBuffer(b.i);if(b.rims)gl.deleteBuffer(b.rims);item.cinema=null;meshData.delete('media/cinema'+i+'.bin');}
   if(sim&&state!=='racing')viewRace(sim,0)
  }).catch(e=>{console.warn('Cinema mesh unavailable',e.message);entry.cinemaRetryAt=performance.now()+10000}).finally(()=>{entry.cinemaLoading=false})
 }
@@ -842,7 +1009,7 @@ function vehicleMesh(id,ai=false){
 }
 function warmRaceModels(cars){for(const car of cars)wantNear(car.model.i)}
 async function initGL(advance=()=>{}){
- externalClear(false);const generation=++glGeneration;
+ clearAllCustomRims(false);externalClear(false);const generation=++glGeneration;
  try{
   gl=screenEl.getContext('webgl',{alpha:true,antialias:true,preserveDrawingBuffer:true,premultipliedAlpha:false,powerPreference:'high-performance'});
   if(!gl)throw Error('WebGL unavailable');
@@ -875,13 +1042,13 @@ async function initGL(advance=()=>{}){
  }
 }
 const dentUniformCache=new WeakMap(),damageMeshes=new Map(),damageJobs=new Map();let damageWorker=null,damageJobId=0;
-function releaseDamageMesh(driver){const r=damageMeshes.get(driver);if(!r)return;damageMeshes.delete(driver);damageJobs.delete(r.id);if(r.mesh&&gl){gl.deleteBuffer(r.mesh.v);gl.deleteBuffer(r.mesh.i);if(r.mesh.rims)gl.deleteBuffer(r.mesh.rims)}}
+function releaseDamageMesh(driver){const r=damageMeshes.get(driver);if(!r)return;damageMeshes.delete(driver);damageJobs.delete(r.id);if(r.mesh&&gl){clearCustomRim(r.mesh);gl.deleteBuffer(r.mesh.v);gl.deleteBuffer(r.mesh.i);if(r.mesh.rims)gl.deleteBuffer(r.mesh.rims)}}
 function clearDamageGeometry(){for(const driver of damageMeshes.keys())releaseDamageMesh(driver);damageJobs.clear();if(damageWorker){damageWorker.terminate();damageWorker=null}}
 function getDamageWorker(){
  if(damageWorker)return damageWorker;
  if(typeof Worker==='undefined'||typeof DAMAGE_WORKER_SOURCE==='undefined')return null;
  try{const url=URL.createObjectURL(new Blob([DAMAGE_WORKER_SOURCE],{type:'application/javascript'}));damageWorker=new Worker(url);URL.revokeObjectURL(url);
-  damageWorker.onmessage=({data})=>{const rec=damageJobs.get(data.id);damageJobs.delete(data.id);if(!rec||damageMeshes.get(rec.driver)!==rec||!gl||gl.isContextLost())return;rec.pending=false;if(!data.bytes)return;try{const mesh=upload(data.bytes,false);mesh.cinema=rec.base.cinema;mesh.filmMaterials=rec.base.filmMaterials;mesh.halfWidth=rec.base.halfWidth;rec.mesh=mesh;dirty=true}catch(e){console.warn('Dent mesh fallback',e)}};
+  damageWorker.onmessage=({data})=>{const rec=damageJobs.get(data.id);damageJobs.delete(data.id);if(!rec||damageMeshes.get(rec.driver)!==rec||!gl||gl.isContextLost())return;rec.pending=false;if(!data.bytes)return;try{const mesh=upload(data.bytes,false);if(currentCustomRim(rec.driver.model.i,rec.driver))mesh.rimSource=data.bytes;mesh.cinema=rec.base.cinema;mesh.filmMaterials=rec.base.filmMaterials;mesh.halfWidth=rec.base.halfWidth;rec.mesh=mesh;dirty=true}catch(e){console.warn('Dent mesh fallback',e)}};
   damageWorker.onerror=()=>{damageJobs.clear();damageWorker?.terminate();damageWorker=null};return damageWorker
  }catch{return null}
 }
@@ -940,10 +1107,12 @@ function renderCar(id,r,u,d,center,lens,wheel=0,brake=0,jet=0,night=0,reflection
  const extModel=externalAvailable(id),projected=Math.abs(lens[0])*Math.max(screenEl.width,screenEl.clientWidth||0)*2.6/Math.max(.1,center[2]);
  const distant=ai&&center[2]>(light?15:qualityProfile().lod)&&(!extModel||projected<180);
  const damage=damagedGeometry(distant?entry.far:base,driver,distant,ai),buf=damage.mesh,p=CP;
+ const rimStyle=currentCustomRim(id,driver,ai),customRim=rimStyle?getRimDraw(buf,id,rimStyle):null;
  if(!distant&&!entry.near)wantNear(id);
  p.use();gl.bindBuffer(gl.ARRAY_BUFFER,buf.v);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,buf.i);
  p.a('aPos',3,gl.SHORT,false,12,0);p.a('aNor',3,gl.BYTE,true,12,6);p.a('aMat',2,gl.UNSIGNED_BYTE,false,12,9);
  const ext=externalFor(id,buf,entry,ai,distant);externalBind(p,ext);
+ if(customRim&&!ext){p.u('uExternalRig',1);for(let i=0;i<4;i++)p.u('uExtHub['+i+']',...customRim.meta[i].center)}
  bindDents(p,driver,buf,damage.cap);p.u('uRigid',driver?.phys?1:0);
  if(driver?.phys){
   for(let j=0;j<4;j++){
@@ -980,11 +1149,11 @@ function renderCar(id,r,u,d,center,lens,wheel=0,brake=0,jet=0,night=0,reflection
  if(gl.activeTexture)plates.bind(driver?.livery?.plate||plateDraft||pref.plate);
  let cc=parseInt(hex.slice(1),16);
  p.u('uPaint',(cc>>16)/255,(cc>>8&255)/255,(cc&255)/255);
- if(ext)externalDraw(p,ext,buf,d,reflection);else gl.drawElements(gl.TRIANGLES,buf.count,buf.indexType||gl.UNSIGNED_SHORT,0);
+ if(ext)externalDraw(p,ext,buf,d,reflection);else if(customRim)drawActualCustomRim(p,buf,customRim);else gl.drawElements(gl.TRIANGLES,buf.count,buf.indexType||gl.UNSIGNED_SHORT,0);
  // Two earlier samples of the actual rim mesh give the player's fast spokes
  // finite exposure. Fixed calipers, tyres and the rest of the body stay sharp.
  const shutter=driver&&!ai&&!light&&pref.quality!==0?min(dt*.65,1/72)*driver.v/base.ax[2]:0;
- if(!ext&&shutter>.28&&buf.rimCount&&!buf.cinema&&!driver?.phys){
+ if(!ext&&!customRim&&shutter>.28&&buf.rimCount&&!buf.cinema&&!driver?.phys){
   gl.enable(gl.BLEND);gl.depthMask(false);
   gl.blendFunc(gl.CONSTANT_ALPHA,gl.ONE_MINUS_CONSTANT_ALPHA);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,buf.rims);
@@ -1456,7 +1625,7 @@ function viewRace(s,dt){
  }else fallbackRoad(s,cam,group);
  if(!cam.grid&&!s.rigid)drawEffects(s,cam,group,dt)
 }
-screenEl.addEventListener('webglcontextlost',ev=>{ev.preventDefault();clearDamageGeometry();externalClear(false);glGeneration++;ready=false;screenEl.style.display='none';hero.hidden=false;setFallbackView();dirty=true;showColors();if(sim)warmPlayers(sim.cars);else gridMovie.warm()});
+screenEl.addEventListener('webglcontextlost',ev=>{ev.preventDefault();clearAllCustomRims(false);clearDamageGeometry();externalClear(false);glGeneration++;ready=false;screenEl.style.display='none';hero.hidden=false;setFallbackView();dirty=true;showColors();if(sim)warmPlayers(sim.cars);else gridMovie.warm()});
 screenEl.addEventListener('webglcontextrestored',()=>{screenEl.style.display='';initGL()});
 
 // A parked car may have no animation frames needing a redraw. Retry its

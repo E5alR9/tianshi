@@ -23,7 +23,10 @@ const icons={
 function svg(key){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">'+icons[key]+'</svg>'}
 for(let [id,n] of Object.entries({trophy:'cup',settings:'option',full:'full',music:'sound',deckicon:'car',flag:'flag',change:'edit',camera:'camera',recover:'recover',pause:'pause',boostIcon:'nitro'}))$(id).innerHTML=svg(n);
 const saveKey='tianshi.v1',backupKey='tianshi.v1.backup',saveFileLimit=64*1024;
-const saveDefaults=()=>({car:0,track:0,level:1,mode:0,camera:0,sound:true,quality:1,bests:{},total:0,wins:0,crowns:0,jumps:0,top:0,savedCup:null,help:false,auto:true,touchMode:1,rigidTest:true,rayTrace:false});
+const CUSTOM_RIM_IDS=new Set([1,2,3,4,5,6,7,8,9,10,13,16,17,19,20,21,22,23]);
+function customRimSupported(id){return CUSTOM_RIM_IDS.has(id)}
+function sanitizeRims(value,models){return models.map((c,i)=>customRimSupported(c.i??i)&&Array.isArray(value)&&Number.isInteger(value[i])&&value[i]>=0&&value[i]<=3?value[i]:0)}
+const saveDefaults=()=>({car:0,track:0,level:1,mode:0,camera:0,sound:true,quality:1,bests:{},total:0,wins:0,crowns:0,jumps:0,top:0,savedCup:null,help:false,auto:true,touchMode:1,rigidTest:true,rayTrace:false,rims:[]});
 // Portable saves use the game's original JSON shape. Only these fields cross
 // the file boundary. Session storage and the local music library stay separate.
 function readPortableSave(raw){
@@ -50,6 +53,8 @@ function readPortableSave(raw){
   save.plate=cleanPlate(file.plate)
  }else save.plate=rollPlate();
  if(Object.hasOwn(file,'paint'))requireValue(Array.isArray(file.paint)&&file.paint.length<=carlist.length);
+ if(Object.hasOwn(file,'rims'))requireValue(Array.isArray(file.rims)&&file.rims.length<=carlist.length&&file.rims.every(x=>Number.isInteger(x)&&x>=0&&x<=3));
+ save.rims=sanitizeRims(file.rims,carlist);
  save.paint=carlist.map((car,i)=>{
   if(i>=(file.paint?.length||0))return car.color.toUpperCase();
   const color=file.paint[i];
@@ -91,7 +96,8 @@ const getSave=()=>{try{return JSON.parse(localStorage.getItem(saveKey))||{}}catc
 let pref=Object.assign(saveDefaults(),getSave());
 if(!Number.isInteger(pref.car)||!carlist[pref.car])pref.car=0;
 if(!Number.isInteger(pref.quality)||pref.quality<0||pref.quality>4)pref.quality=1;
-pref.rayTrace=pref.rayTrace===true;
+pref.rayTrace=pref.rayTrace===true;pref.rims=sanitizeRims(pref.rims,carlist);
+ var rimUI;
 if(!Number.isInteger(pref.touchMode)||pref.touchMode<0||pref.touchMode>2)pref.touchMode=1;
 pref.plate=cleanPlate(pref.plate)||rollPlate();
 paint=carlist.map(({i})=>{
@@ -156,7 +162,7 @@ function showColors(){
  const color=paint[pref.car];
  $('colors').hidden=false;
  $('openPaint').style.setProperty('--swatch',color);
- $('paintCode').textContent=color
+ $('paintCode').textContent=color;rimUI?.update()
 }
 // s and v are normalised. Keep the hue when a grey swatch has no hue.
 function fromHex(hex,lastHue=0){
@@ -304,6 +310,41 @@ const plateUI=(()=>{
  trigger.onclick=open;$('plateLabel').textContent=pref.plate;
  return {cancel:()=>close(false)}
 })();
+rimUI=(()=>{
+ const box=$('rimBooth'),button=$('openRims'),choices=$('rimChoices'),note=$('rimNote');
+ let before=0,opened=-1;
+ function icon(style){
+  let inner='';
+  if(style===0)inner='<circle cx="32" cy="32" r="16" fill="#263243"/><circle cx="32" cy="32" r="7"/>';
+  else if(style===1||style===2){
+   const n=style===1?5:10,w=style===1?6:3;
+   for(let i=0;i<n;i++)inner+='<path transform="rotate('+(i*360/n)+' 32 32)" d="M'+(32-w)+' 14 L'+(32+w)+' 14 L35 28 L29 28 Z"/>';
+   inner+='<circle cx="32" cy="32" r="8"/>';
+  }else{inner='<circle cx="32" cy="32" r="21"/>';for(let i=0;i<10;i++)inner+='<path transform="rotate('+(i*36)+' 32 32)" d="M31 10L37 12L35 21L32 20Z" fill="#182232"/>';inner+='<circle cx="32" cy="32" r="7"/>'}
+  return '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#111723"/><circle cx="32" cy="32" r="24" fill="none" stroke-width="3"/>'+inner+'</svg>'
+ }
+ choices.innerHTML=CUSTOM_RIM_NAMES.map((n,i)=>'<button type="button" data-rim="'+i+'" aria-pressed="false">'+icon(i)+'<span>'+n+'</span></button>').join('');
+ function update(){
+  const id=pref.car,n=pref.rims?.[id]||0,supported=customRimSupported(id)&&!externalAvailable(id);
+  button.disabled=!supported||!ready;button.title=!supported?'此車型輪圈尚未通過相容性驗證':!ready?'2D 相容模式使用原廠輪圈':'更換實際輪圈模型';
+  $('rimLabel').textContent=!supported?'未支援':!ready?'僅原廠':CUSTOM_RIM_NAMES[n];
+  for(const b of choices.children){const active=+b.dataset.rim===n;b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active))}
+ }
+ function open(){
+  if(button.disabled||opened!==-1)return;opened=pref.car;before=pref.rims[opened]||0;
+  $('rimModel').textContent=carlist[opened].full;note.textContent='更換實際輪圈模型；保留原廠輪胎、煞車。僅本機 3D 外觀，多人對手與 2D 相容模式維持原廠。';
+  box.hidden=false;$('app').classList.add('painting','rimming');update();dirty=true;choices.querySelector('.on')?.focus()
+ }
+ function close(commit){
+  if(opened===-1)return;if(!commit)pref.rims[opened]=before;
+  opened=-1;box.hidden=true;$('app').classList.remove('painting','rimming');update();dirty=true;if(commit)persist();button.focus({preventScroll:true})
+ }
+ for(const b of choices.children)b.onclick=()=>{if(opened!==pref.car)return;pref.rims[opened]=+b.dataset.rim;update();dirty=true};
+ button.onclick=open;$('rimCancel').onclick=()=>close(false);$('rimSave').onclick=()=>close(true);
+ return {update,cancel:()=>close(false),get open(){return opened!==-1}}
+})();
+
+
 function markSelected(button,selected){
  button.classList.toggle('on',selected);button.setAttribute('aria-pressed',String(selected))
 }
@@ -999,6 +1040,7 @@ addEventListener('keydown',e=>{
   if(k==='Escape'){e.preventDefault();plateUI.cancel()}
   return
  }
+ if(k==='Escape'&&rimUI?.open){e.preventDefault();rimUI.cancel();return}
  if(!$('paintBooth').hidden){
   if(k==='Escape'){e.preventDefault();paintUI.cancel()}
   return
