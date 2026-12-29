@@ -1238,3 +1238,157 @@ select(pref.car);setSound();resize();introFilm.bind(async advance=>{
  requestAnimationFrame(loop)
 });
 
+
+
+/* Astra brand catalogue candidate. Append after the existing game script.
+   Uses real playable carlist, existing select()/dialog()/persist path. */
+;(()=>{
+  const buttonId='brandGarageOpen';
+  let watch=null;
+  const canonical=s=>String(s||'').trim().replace(/\s+/g,' ').toLocaleUpperCase('en-US');
+  const pretty={BMW:'BMW',MCLAREN:'McLaren',NISSAN:'Nissan',MAZDA:'Mazda',PORSCHE:'Porsche',LAMBORGHINI:'Lamborghini',TOYOTA:'Toyota',FERRARI:'Ferrari',BUGATTI:'Bugatti',KOENIGSEGG:'Koenigsegg','W MOTORS':'W Motors',SSC:'SSC',HENNESSEY:'Hennessey'};
+  function modelBrand(c){
+    // New explicit metadata wins. Existing replicas store brand · generation
+    // in style; original car names are fictional brand names, not real labels.
+    const label=String(c.brand||c.manufacturer||(c.replica?String(c.style||'').split('·')[0]:c.name)||'其他').trim();
+    const key=canonical(label);
+    return {key:(c.replica?'replica:':'original:')+key,label:pretty[key]||label};
+  }
+  function variantLabel(c){
+    // Optional future catalog metadata; never invent stock/tuned alternatives.
+    // A playable variant remains its own existing carlist ID; brand groups
+    // naturally collect stock and tuned entries under the same manufacturer.
+    const explicit=typeof c.variantLabel==='string'?c.variantLabel:(typeof c.variant==='string'?c.variant:'');
+    if(explicit.trim())return explicit.trim();
+    return c.variantType==='stock'?'原廠版':c.variantType==='tuned'?'改裝版':'';
+  }
+  function groups(){
+    const list=carlist.filter(c=>c&&Number.isInteger(c.i)&&carlist[c.i]===c);
+    const map=new Map();
+    for(const c of list){
+      const b=modelBrand(c);
+      if(!map.has(b.key))map.set(b.key,{...b,cars:[],original:!c.replica});
+      map.get(b.key).cars.push(c);
+    }
+    const sort=(a,b)=>a.label.localeCompare(b.label,'en',{sensitivity:'base'});
+    return {list,original:list.filter(c=>!c.replica),brands:[...map.values()].filter(b=>!b.original).sort(sort),fiction:[...map.values()].filter(b=>b.original).sort(sort)};
+  }
+  function stopWatch(){watch?.disconnect();watch=null}
+  function node(tag,klass,text){
+    const e=document.createElement(tag);
+    if(klass)e.className=klass;
+    if(text!==undefined)e.textContent=text;
+    return e;
+  }
+  function button(klass,title,fn){
+    const b=node('button',klass,title);b.type='button';b.addEventListener('click',fn);return b;
+  }
+  const launch=()=>document.getElementById(buttonId);
+  function closeCatalogue(){
+    stopWatch();closePanel();launch()?.focus({preventScroll:true});
+  }
+  function appendHeading(container,s){container.append(node('h3','brandCatalogSection',s))}
+  function attachCover(img,c){
+    // Packed thumbnails load on visible catalogue cards, never new meshes.
+    const key='media/card'+c.i+'.webp';
+    const image=()=>{img.loading='eager';img.addEventListener('load',()=>img.closest('.brandCatalogCover')?.classList.add('loaded'),{once:true});if(typeof packed!=='undefined'&&packed.has(key)){packed.image(img,key,true).catch(()=>{img.hidden=true})}
+      else if(typeof assets!=='undefined'&&assets.url){img.src=assets.url(key)}
+      else img.hidden=true};
+    if('IntersectionObserver' in window&&watch){
+      img._brandLoad=image;watch.observe(img);
+    }else image();
+  }
+  function openRoot(restoreKey){
+    stopWatch();
+    if(state!=='garage')return;
+    const data=groups();
+    dialog('品牌車庫','<div id="brandCatalog" class="brandCatalog"></div>',closeCatalogue);
+    const root=document.getElementById('brandCatalog');
+    root.append(node('p','brandCatalogLead','按品牌瀏覽目前已可遊玩的車輛；原本的車庫分頁與選車方式仍保留。'));
+    const quick=node('div','brandCatalogQuick');
+    function groupCard(g,kind){
+      const card=button('brandCatalogBrand '+kind,undefined,()=>openCars(g.key,g.label,g.cars));
+      card.dataset.brandKey=g.key;
+      const main=node('div','brandCatalogName',g.label);
+      const info=node('span','brandCatalogCount',g.cars.length+' 輛');
+      const arrow=node('span','brandCatalogArrow','›');arrow.setAttribute('aria-hidden','true');
+      card.append(main,info,arrow);
+      card.setAttribute('aria-label',g.label+'，'+g.cars.length+' 輛車');
+      return card;
+    }
+    quick.append(groupCard({key:'all',label:'所有車款',cars:data.list},'brandCatalogAll'));
+    if(data.original.length)quick.append(groupCard({key:'original',label:'天駛原創',cars:data.original},'brandCatalogOriginal'));
+    root.append(quick);
+    if(data.brands.length){
+      appendHeading(root,'實際品牌・非官方重製');
+      const grid=node('div','brandCatalogGrid');data.brands.forEach(g=>grid.append(groupCard(g,'brandCatalogReplica')));root.append(grid);
+    }
+    if(data.fiction.length){
+      appendHeading(root,'天駛原創品牌');
+      const grid=node('div','brandCatalogGrid');data.fiction.forEach(g=>grid.append(groupCard(g,'brandCatalogFiction')));root.append(grid);
+    }
+    const choices=[...root.querySelectorAll('button[data-brand-key]')];
+    (choices.find(b=>b.dataset.brandKey===restoreKey)||choices[0])?.focus({preventScroll:true});
+  }
+  function openCars(key,label,cars){
+    stopWatch();
+    if(state!=='garage')return;
+    dialog('品牌車庫','<div id="brandCatalog" class="brandCatalog"></div>',()=>openRoot(key));
+    const root=document.getElementById('brandCatalog');
+    const close=document.querySelector('#panel>.head>.close');
+    if(close)close.setAttribute('aria-label','返回品牌分類');
+    const top=node('div','brandCatalogHeader');
+    const back=button('brandCatalogBack','‹ 返回品牌',()=>openRoot(key));
+    const title=node('h3','brandCatalogTitle',label+' · '+cars.length+' 輛');
+    top.append(back,title);root.append(top);
+    const list=node('div','brandCatalogCars');
+    if('IntersectionObserver' in window)watch=new IntersectionObserver(entries=>{
+      for(const e of entries)if(e.isIntersecting){watch?.unobserve(e.target);e.target._brandLoad?.();delete e.target._brandLoad}
+    },{root:document.getElementById('panel'),rootMargin:'100px'});
+    for(const c of cars){
+      const card=button('brandCatalogCar',undefined,()=>{
+        if(!carlist[c.i]||carlist[c.i]!==c)return;
+        stopWatch();select(c.i);sfx('pick');closePanel();
+        launch()?.focus({preventScroll:true});
+      });
+      card.dataset.catalogCar=String(c.i);card.setAttribute('aria-pressed',String(pref.car===c.i));
+      if(pref.car===c.i)card.classList.add('on');
+      const cover=node('div','brandCatalogCover');
+      const img=node('img','brandCatalogImage');img.alt='';img.decoding='async';img.draggable=false;img.loading='lazy';cover.append(img);attachCover(img,c);
+      const text=node('div','brandCatalogCarText');
+      text.append(node('strong','brandCatalogModel',c.full||[c.name,c.id].filter(Boolean).join(' ')));
+      const stats=node('span','brandCatalogMeta',[c.drive,c.style,c.speed&&c.speed+' km/h'].filter(Boolean).join(' · '));
+      text.append(stats);
+      const variant=variantLabel(c);
+      if(variant)text.append(node('span','brandCatalogVariant',variant));
+      if(pref.car===c.i)text.append(node('span','brandCatalogSelected','目前座駕'));
+      card.append(cover,text);list.append(card);
+    }
+    root.append(list);back.focus({preventScroll:true});
+  }
+  function install(){
+    const title=document.querySelector('#garage .selectionhead .sectiontitle');
+    if(!title||launch())return;
+    const b=button('brandGarageOpen','品牌車庫',()=>{if(state==='garage'&&document.getElementById('modal').hidden)openRoot()});
+    b.id=buttonId;b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-label','開啟品牌車庫');
+    const label=[...title.childNodes].find(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.includes('選擇車輛'));
+    if(label)label.replaceWith(b);else title.insertBefore(b,title.querySelector('.count'));
+    // Range controls remain the original buttons; keep selected range visible
+    // if a larger future fleet needs horizontal scrolling on narrow displays.
+    const tabs=document.getElementById('fleetPages');
+    if(tabs&&'MutationObserver' in window){
+      const reveal=()=>{
+        const selected=tabs.querySelector('button.on,button[aria-pressed="true"]');
+        if(!selected||tabs.scrollWidth<=tabs.clientWidth)return;
+        const outer=tabs.getBoundingClientRect(),inner=selected.getBoundingClientRect();
+        if(inner.left<outer.left)tabs.scrollLeft-=outer.left-inner.left;
+        else if(inner.right>outer.right)tabs.scrollLeft+=inner.right-outer.right;
+      };
+      const observer=new MutationObserver(reveal);
+      observer.observe(tabs,{subtree:true,attributes:true,attributeFilter:['class','aria-pressed'],childList:true});
+      reveal();
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});
+  else install();
+})();

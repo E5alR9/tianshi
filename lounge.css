@@ -322,3 +322,86 @@
 @media(pointer:coarse),(any-pointer:coarse),(max-width:900px){
   #race[data-touch-mode="2"] .touch-zones span{bottom:calc(var(--foot) + max(36vmin,116px))}
 }
+
+
+/* Standalone catalogue CSS; load after existing garage UI. */
+#brandGarageOpen{
+  display:inline-flex;align-items:center;gap:.25em;white-space:nowrap;
+  color:var(--accent);border:1px solid #ffdf6970;border-radius:5px;
+  background:#0d1727d9;font:inherit;letter-spacing:0;padding:.25em .46em;
+  min-height:28px;flex:none;
+}
+#brandGarageOpen::after{content:'›';font-weight:900;font-size:1.28em;line-height:1}
+#brandGarageOpen:focus-visible{outline:2px solid white;outline-offset:2px}
+#panel:has(#brandCatalog){width:min(760px,94vw);max-width:100%;overflow:auto;background:linear-gradient(155deg,#19283c,#0b1523);}
+#brandCatalog{display:grid;gap:12px;min-width:0}
+#panel #brandCatalog .brandCatalogLead{font-size:clamp(12px,1.55vmin,15px);margin:0;color:#bccbdf;line-height:1.45}
+#brandCatalog .brandCatalogSection{font-size:clamp(12px,1.8vmin,15px);letter-spacing:.08em;color:#aebed0;margin:6px 0 0}
+#brandCatalog .brandCatalogQuick,#brandCatalog .brandCatalogGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#brandCatalog .brandCatalogBrand{
+  display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;text-align:left;gap:8px;
+  min-height:52px;padding:10px 12px;min-width:0;border-radius:9px;
+  color:#f6f7fb;background:linear-gradient(135deg,#22344a,#101c2b);
+  border:1px solid #8098b63b;box-shadow:inset 0 1px #ffffff15;
+  touch-action:pan-y;
+}
+#brandCatalog .brandCatalogName{font-size:clamp(13px,2vw,17px);overflow-wrap:anywhere;min-width:0}
+#brandCatalog .brandCatalogCount{font-size:clamp(11px,1.65vmin,14px);font-variant-numeric:tabular-nums;color:#c1d1e3;white-space:nowrap}
+#brandCatalog .brandCatalogArrow{font-size:24px;line-height:1;color:#b5c9e0}
+#brandCatalog .brandCatalogAll,#brandCatalog .brandCatalogOriginal{border-color:#ffda4c96}
+#brandCatalog .brandCatalogAll .brandCatalogName,#brandCatalog .brandCatalogOriginal .brandCatalogName{color:var(--accent)}
+#brandCatalog .brandCatalogHeader{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#brandCatalog .brandCatalogBack{padding:9px 11px;min-height:40px;border-radius:8px;border:1px solid #9eb5d555;background:#1d2f45;font-size:13px}
+#brandCatalog .brandCatalogTitle{color:var(--accent);font-size:clamp(16px,2.3vmin,21px);min-width:0;overflow-wrap:anywhere}
+#brandCatalog .brandCatalogCars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#brandCatalog .brandCatalogCar{
+  display:grid;grid-template-columns:minmax(86px,38%) minmax(0,1fr);align-items:center;gap:8px;text-align:left;min-height:86px;
+  color:#edf3fb;background:linear-gradient(135deg,#1e3045,#101b2a);
+  border-radius:9px;border:1px solid #8ba4c23d;padding:7px;touch-action:pan-y;
+}
+#brandCatalog .brandCatalogCar.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px #ffda4c66}
+#brandCatalog .brandCatalogCover{display:grid;place-items:center;aspect-ratio:1.65;background:#101b2d;border-radius:6px;overflow:hidden;min-width:0}
+#brandCatalog .brandCatalogImage{width:100%;height:100%;object-fit:contain;min-width:0;pointer-events:none}
+#brandCatalog .brandCatalogCarText{display:grid;justify-items:start;gap:4px;min-width:0}
+#brandCatalog .brandCatalogModel{font-size:clamp(13px,1.9vmin,17px);line-height:1.22;overflow-wrap:anywhere}
+#brandCatalog .brandCatalogMeta{font-size:clamp(10px,1.55vmin,12px);line-height:1.34;color:#b9ccde;text-align:left;overflow-wrap:anywhere;max-width:100%}
+#brandCatalog .brandCatalogSelected{justify-content:start;color:var(--accent);font-size:11px}
+#brandCatalog button:focus-visible{outline:2px solid #f8df6e;outline-offset:2px}
+@media(max-width:540px) and (orientation:portrait){
+  #brandGarageOpen{min-height:30px;padding:.22em .35em}
+  #brandCatalog .brandCatalogGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #brandCatalog .brandCatalogQuick{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #brandCatalog .brandCatalogBrand{min-height:50px;grid-template-columns:minmax(0,1fr) auto;gap:3px;padding:8px}
+  #brandCatalog .brandCatalogBrand .brandCatalogArrow{display:none}
+  #brandCatalog .brandCatalogCars{grid-template-columns:minmax(0,1fr)}
+  #brandCatalog .brandCatalogCar{min-height:80px;grid-template-columns:minmax(90px,35%) minmax(0,1fr)}
+  #brandCatalog .brandCatalogMeta{font-size:11px}
+}
+@media(orientation:landscape) and (max-height:500px){
+  #brandGarageOpen{min-height:23px;padding:.15em .3em}
+  #brandCatalog{gap:8px}
+  #brandCatalog .brandCatalogBrand{min-height:44px;padding:7px 9px}
+  #brandCatalog .brandCatalogCar{min-height:65px;padding:5px}
+}
+@media(max-width:350px) and (orientation:portrait){
+  #brandGarageOpen{font-size:10px;min-height:27px;padding:.2em .25em}
+  #brandGarageOpen::after{display:none}
+  #brandCatalog .brandCatalogGrid{gap:5px}
+}
+/* Keep legacy page tabs accessible as the fleet grows past the current 25.
+   Catalogue entry never disappears when 6+ range buttons exceed the row. */
+#garage .selectionhead{min-width:0;gap:clamp(4px,.8vw,12px)}
+#garage .selectionhead .sectiontitle{flex:0 0 auto;min-width:0}
+#garage #fleetPages{min-width:0;flex:0 1 auto;overflow-x:auto;overflow-y:hidden;justify-content:flex-start;scrollbar-width:none;touch-action:pan-x}
+#garage #fleetPages::-webkit-scrollbar{display:none}
+#garage #fleetPages button{flex:0 0 auto;touch-action:pan-x}
+#brandCatalog .brandCatalogCover{position:relative;isolation:isolate}
+#brandCatalog .brandCatalogCover::before{content:'車輛預覽';position:absolute;font-size:10px;color:#8195ab;text-align:center;z-index:-1}
+#brandCatalog .brandCatalogCover.loaded::before{content:none}
+#brandCatalog .brandCatalogImage:not([src]){visibility:hidden}
+@media(max-width:350px) and (orientation:portrait){
+  #brandCatalog .brandCatalogBrand{grid-template-columns:minmax(0,1fr);align-content:center;gap:3px}
+  #brandCatalog .brandCatalogName{font-size:12px;overflow-wrap:normal}
+  #brandCatalog .brandCatalogCount{font-size:10px}
+}
+#brandCatalog .brandCatalogVariant{justify-content:start;color:#e1f2ff;background:#274056;border:1px solid #70b5e24a;border-radius:4px;padding:2px 5px;font-size:10px;white-space:normal;text-align:left}
