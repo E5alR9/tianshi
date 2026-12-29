@@ -500,10 +500,24 @@ function setFallbackView(){
 }
 const turn=$('turnArea');
 turn.onclick=()=>{if(!ready){rearView=!rearView;setFallbackView()}};
-turn.onpointerdown=e=>{if(!ready)return;turn.setPointerCapture(e.pointerId);drag=e.clientX;gyro=0};
-turn.onpointermove=e=>{if(drag===null)return;gyro=(e.clientX-drag)*.009;yaw+=gyro;drag=e.clientX;dirty=true};
-turn.onlostpointercapture=()=>{drag=null;gyro=limit(gyro,-.038,.038)};
-turn.ondblclick=()=>{yaw=.785;gyro=0;dirty=true};
+const garagePointers=new Map();
+const pinchDistance=()=>{const [a,b]=[...garagePointers.values()];return a&&b?Math.hypot(a.x-b.x,a.y-b.y):0};
+turn.onpointerdown=e=>{
+ if(!ready)return;turn.setPointerCapture(e.pointerId);
+ garagePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});drag=e.clientX;gyro=0
+};
+turn.onpointermove=e=>{
+ if(!garagePointers.has(e.pointerId))return;
+ const prev=garagePointers.get(e.pointerId),before=pinchDistance();
+ garagePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(garagePointers.size>1){const after=pinchDistance();if(before>5)garageZoom=limit(garageZoom*after/before,.75,1.30);gyro=0}
+ else{gyro=(e.clientX-prev.x)*.009;yaw+=gyro;drag=e.clientX}
+ dirty=true
+};
+turn.onlostpointercapture=e=>{garagePointers.delete(e.pointerId);drag=garagePointers.size?[...garagePointers.values()][0].x:null;gyro=limit(gyro,-.038,.038)};
+turn.onpointercancel=e=>{garagePointers.delete(e.pointerId);if(!garagePointers.size){drag=null;gyro=0}};
+turn.addEventListener('wheel',e=>{if(!ready)return;e.preventDefault();garageZoom=limit(garageZoom*Math.exp(-e.deltaY*.001),.75,1.30);dirty=true},{passive:false});
+turn.ondblclick=()=>{yaw=.611;garageZoom=1;gyro=0;dirty=true};
 function clearKeys(){
  pressed={};keys={};document.querySelectorAll('.held').forEach(b=>b.classList.remove('held'))
 }
@@ -803,7 +817,12 @@ function loop(now){
  // Match the three seconds to real time even if rendering stalls on a phone.
  let frameTime=max(0,(now-last)*.001);last=now;
  let dt=sim?.count>0?min(frameTime,sim.count+.05):min(.23,frameTime);
- if(state==='garage'&&dirty)garageRender();
+ if(state==='garage'){
+  if(ready&&!dirty&&drag===null&&$('modal').hidden&&!document.hidden&&$('film').hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&now-garageLastOrbit>85){
+   yaw+=.0019;dirty=true;garageLastOrbit=now
+  }
+  if(dirty)garageRender();
+ }
  if(state==='racing'){
   let inputs=keys;
   try{

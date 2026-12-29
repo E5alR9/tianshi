@@ -7,7 +7,7 @@ uniform vec4 uWheel,uProbe,uCamera;
 uniform vec2 uMood;
 uniform sampler2D uStreet,uPlate,uGarageSky;
 uniform samplerCube uLocalEnv;
-uniform float uHasLocal,uPhoto;
+uniform float uHasLocal,uPhoto,uStudioHDR;
 float sat(float x){return clamp(x,0.,1.);}
 float sq(float x){return x*x;}
 float fresnel(float v){float a=1.-v;return a*a*a*a*a;}
@@ -78,6 +78,99 @@ vec3 studioLacquer(vec3 n,vec3 r,float facing,vec3 pigment,vec3 surroundings){
  lacquer+=vec3(1.,.96,.84)*(.15*ceiling+.36*pow(max(dot(r,light),0.),116.));
  return lacquer*(.60+.40*smoothstep(.08,.68,p.z));
 }
+
+// Film stage: finite area lights, directional fill, material-specific roughness,
+// metal response and thin clearcoat. No uniform hemisphere wash over the car.
+float hashStudio(vec3 x){return fract(sin(dot(x,vec3(127.1,311.7,74.7)))*43758.5453);}
+float studioGrain(vec3 x){
+ vec3 a=floor(x),f=fract(x);f=f*f*(3.-2.*f);
+ return mix(mix(mix(hashStudio(a),hashStudio(a+vec3(1,0,0)),f.x),
+   mix(hashStudio(a+vec3(0,1,0)),hashStudio(a+vec3(1,1,0)),f.x),f.y),
+   mix(mix(hashStudio(a+vec3(0,0,1)),hashStudio(a+vec3(1,0,1)),f.x),
+   mix(hashStudio(a+vec3(0,1,1)),hashStudio(a+vec3(1,1,1)),f.x),f.y),f.z);
+}
+vec3 studioWorld(vec3 v){
+ vec3 r=v.x*uRight+v.y*uUp+v.z*uLook;r.z*=uWheel.w;return normalize(r);
+}
+vec3 studioF(vec3 f0,float v){return f0+(1.-f0)*pow(1.-clamp(v,0.,1.),5.);}
+float studioD(float nh,float r){float a=r*r,a2=a*a,d=nh*nh*(a2-1.)+1.;return a2/max(.0001,3.14159*d*d);}
+float studioG(float nv,float nl,float r){float k=(r+1.)*(r+1.)*.125;return nv/(nv*(1.-k)+k)*nl/(nl*(1.-k)+k);}
+vec3 studioFinish(vec3 N,vec3 V,vec3 R,float m,vec3 existing){
+ vec3 n=studioWorld(N),v=studioWorld(V),r=studioWorld(R);
+ float nv=max(.035,dot(n,v)),fine=studioGrain(p*105.),macro=studioGrain(p*8.);
+ float rough=.32,metal=0.;vec3 base=vec3(.023,.028,.033),f0=vec3(.04);
+ bool painted=m==1.||m==12.,glass=m==2.||m==15.||m==22.,rubber=m==10.,metallic=m==6.||m==7.||m==27.;
+ float coat=0.;
+ if(painted){
+  vec3 pigment=m==12.?vec3(.93,.092,.039):uPaint;
+  base=pow(pigment,vec3(2.2))*.80+.008;
+  // A low-frequency orange-peel roughness field and a restrained, clean lower-sill dust film.
+  float lower=(1.-smoothstep(.13,.48,p.z))*smoothstep(.40,.82,abs(p.x));
+  base=mix(base,vec3(.075,.064,.057),lower*(.025+.085*macro));
+  rough=.22+.13*macro+.035*(fine-.5);metal=.58;coat=.70;
+  f0=mix(vec3(.04),base,metal);
+ }else if(glass){
+  base=vec3(.005,.008,.012);rough=.105+.045*macro;metal=0.;coat=.63;
+  f0=vec3(.045,.055,.065);
+ }else if(rubber){
+  float radial=length(local.yz)/max(.05,uAxle.z);
+  float shoulder=smoothstep(.87,.98,radial);
+  float circum=atan(local.z,local.y);
+  float tread=smoothstep(.20,.55,abs(sin(circum*47.+local.x*95.)));
+  base=vec3(.015,.017,.019)*(1.+.22*macro+.09*fine-.18*tread*shoulder);
+  rough=.78+.10*macro;f0=vec3(.021);
+ }else if(metallic){
+  float milling=sin(length(local.yz)*540.+local.x*110.)*.034;
+  base=vec3(.27,.29,.32)*(.70+.39*macro+milling);
+  if(m==7.)base*=.77;
+  rough=.25+.16*macro;metal=.88;f0=mix(vec3(.04),base,metal);
+ }else if(m==11.){
+  base=vec3(.13,.14,.15);rough=.43;metal=.77;f0=mix(vec3(.04),base,metal);
+ }else if(m==8.||m==9.||m==13.){
+  vec3 e=m==8.?vec3(.70,.87,1.):m==13.?vec3(1.,.27,.015):vec3(1.,.035,.019);
+  return e*(m==8.?3.2:m==9.?1.25:1.8)*(.62+.38*nv);
+ }else if(m==20.||m==26.){
+  base=vec3(.55,.58,.63);rough=.27;metal=.8;f0=mix(vec3(.04),base,metal);
+ }else{
+  base=vec3(.018,.022,.028)*(.82+.27*macro+.07*fine);
+  rough=.55+.19*macro;f0=vec3(.04);
+ }
+ vec3 c=base*(.15+.12*max(n.z,0.))*(rubber?.86:1.);
+ vec3 coatF=studioF(vec3(.04),nv);
+ vec3 env=pow(textureCube(uLocalEnv,r,rough*6.).rgb,vec3(2.2))*1.7;
+ vec3 sharp=pow(textureCube(uLocalEnv,r,.45+1.2*macro).rgb,vec3(2.2))*2.0;
+ vec3 F=studioF(f0,nv);
+ // Real geometry is present in the captured environment. Stronger reflected
+ // area-light shapes occur only where the normal reflects those lights.
+ c+=env*F*(.50+.45*metal)*(1.-rough*.38);
+ c+=sharp*coatF*coat*(1.1+.46*(1.-rough));
+ if(glass)c+=sharp*(.13+.29*pow(1.-nv,3.));
+ for(int i=0;i<4;i++){
+  vec3 lp;vec3 rgb;float power,area;
+  if(i==0){lp=vec3(-3.,-1.6,5.9);rgb=vec3(.84,.915,1.);power=2.3;area=6.63;}
+  else if(i==1){lp=vec3(4.4,.2,3.8);rgb=vec3(.8,.91,1.);power=1.9;area=2.98;}
+  else if(i==2){lp=vec3(.1,-5.9,1.76);rgb=vec3(.62,.86,1.);power=1.25;area=1.5;}
+  else{lp=vec3(-1.,5.,2.);rgb=vec3(.20,.46,1.);power=2.8;area=7.8;}
+  vec3 delta=lp-p,l=normalize(delta),h=normalize(v+l);
+  float nl=max(dot(n,l),0.),nh=max(dot(n,h),0.),vh=max(dot(v,h),0.);
+  float att=power*area/(dot(delta,delta)+area);
+  // Finite-source broadening avoids tiny synthetic pinpoint highlights.
+  float ar=max(rough,.18+sqrt(area)*.025);
+  vec3 spec=studioD(nh,ar)*studioG(nv,nl,ar)*studioF(f0,vh)/max(.1,4.*nv*nl);
+  vec3 clear=studioD(nh,max(.16,ar*.72))*studioG(nv,nl,.24)*studioF(vec3(.04),vh)*coat/max(.1,4.*nv*nl);
+  vec3 diffuse=base*(1.-metal)*(.9-.5*coat);
+  c+=rgb*att*nl*(diffuse+spec+clear)*1.3;
+ }
+ if(painted)c*=.985+.036*(fine-.5);
+ if(rubber)c*=.76+.24*smoothstep(.06,.35,p.z);
+ return max(c,vec3(0.));
+}
+vec3 studioTone(vec3 x){
+ x=max(x,vec3(0.))*.88;
+ vec3 y=clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);
+ return mix(y*12.92,1.055*pow(y,vec3(.416667))-.055,step(vec3(.0031308),y));
+}
+
 void main(){
  float m=floor(mat+.5);
  vec3 N=normalize(nrm),V=-normalize(eye);
@@ -98,7 +191,9 @@ void main(){
  float facing=max(0.,dot(V,N)),edge=fresnel(facing);
  if(m==28.){
   vec3 plate=texture2D(uPlate,local.xz).rgb;
-  gl_FragColor=vec4(plate*(.85+.12*facing)*(1.-.12*uMood.x)+.012,uWheel.w<0.?.145:1.);
+  vec3 label=plate*(.85+.12*facing)*(1.-.12*uMood.x)+.012;
+  if(uStudioHDR>.5)label=pow(label,vec3(2.2));
+  gl_FragColor=vec4(label,uWheel.w<0.?.145:1.);
   return;
  }
  vec3 R=reflect(-V,N);
@@ -108,7 +203,15 @@ void main(){
  float night=uMood.x,tunnel=step(1.5,uMotion.z),lit=1.-uMood.y;
  float rough=(m==10.||m==16.||m==19.)?3.3:(m==3.||m==4.||m==7.)?1.65:.36;
  vec3 env=vec3(.23,.26,.33);
- if(!onRoad)env=showroom(R,m==2.);
+ if(!onRoad){
+  env=showroom(R,m==2.);
+  if(uHasLocal>.5){
+   vec3 studioRay=normalize(R.x*uRight+R.y*uUp+R.z*uLook);
+   studioRay.z*=uWheel.w;
+   vec3 room=textureCube(uLocalEnv,studioRay,rough+1.1).rgb;
+   env=mix(env,room,.82);
+  }
+ }
  if(onRoad&&uHasLocal>.5)env=textureCube(uLocalEnv,ray,rough).rgb;
  else if(onRoad&&uProbe.w>.5){
   vec3 r=vec3(R.x*uProbe.x+R.z*uProbe.y,R.y,R.z*uProbe.x-R.x*uProbe.y);
@@ -185,6 +288,12 @@ void main(){
   linearColor=vec3(.016,.020,.024)*irradiance*ao+envLinear*satin*(.53+.55*edge);
   if(m==4.)linearColor+=envLinear*(.040+.042*abs(dot(N,transverse)))*hemi;
   if(m==16.)linearColor*=.58;
+ }
+ if(!onRoad&&uHasLocal>.5){
+  vec3 material=studioFinish(N,V,R,m,linearColor);
+  if(uWheel.w<0.)material*=.76;
+  gl_FragColor=vec4(uStudioHDR>.5?material:studioTone(material),1.);
+  return;
  }
  vec3 c=sqrt(max(linearColor,vec3(0.)));
  if(!onRoad){

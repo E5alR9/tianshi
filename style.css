@@ -418,3 +418,6 @@ body[data-screen=racing] #bay{will-change:transform}
  #garage #fleet{gap:5px}
  #garage .deck{gap:1.5vw}
 }
+
+/* Preserve the legacy fallback; a successful real room owns its contact shadows. */
+body[data-screen="garage"] #app.astra-studio #shadow{display:none}

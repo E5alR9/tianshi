@@ -1,3 +1,409 @@
+// Generated from the supplied Photostage and 25 production meshes by tools/art/garage/export_stage.py.
+const STUDIO_DATA={"source":"VANTA-R9-V3-4K120.blend","scene":"VANTA R9  |  C3GM • 4K 120","up":"z","front":"-y","metresPerUnit":1,"frame":59,"fps":120,"sourceResolution":[2160,3840],"floor":{"name":"Wet slate","positions":[-19.0,-19.0,-0.006,19.0,-19.0,-0.006,19.0,19.0,-0.006,-19.0,19.0,-0.006],"indices":[0,1,2,0,2,3],"material":{"name":"Soundstage  /  Slate","baseColor":[0.013,0.017,0.026],"metallic":0.4,"roughness":0.229,"coat":0.59,"coatRoughness":0.1,"emissionColor":[0.013,0.017,0.026],"emissionStrength":0.0}},"strips":[{"name":"Runway edge","positions":[-2.253,-14.0,0.0,-2.227,-14.0,0.0,-2.227,14.0,0.0,-2.253,14.0,0.0],"indices":[0,1,2,0,2,3],"material":{"name":"Soundstage  /  Runway","baseColor":[0.05,0.423,0.89],"metallic":0.01,"roughness":0.22,"coat":0.0,"coatRoughness":0.1,"emissionColor":[0.072,0.351,0.99],"emissionStrength":3.6}},{"name":"Runway edge.001","positions":[2.227,-14.0,0.0,2.253,-14.0,0.0,2.253,14.0,0.0,2.227,14.0,0.0],"indices":[0,1,2,0,2,3],"material":{"name":"Soundstage  /  Runway","baseColor":[0.05,0.423,0.89],"metallic":0.01,"roughness":0.22,"coat":0.0,"coatRoughness":0.1,"emissionColor":[0.072,0.351,0.99],"emissionStrength":3.6}}],"lights":[{"name":"Key • ceiling","position":[-3.0,-1.6,5.9],"target":[-2.55944,-1.36504,5.03357],"axisU":[0.47059,-0.88235,-0.0],"axisV":[0.7645,0.40773,0.4993],"size":[5.1,1.3],"color":[0.84,0.915,1.0],"power":700.0},{"name":"Strip • cabin","position":[4.4,0.2,3.8],"target":[3.59181,0.16326,3.21223],"axisU":[-0.04541,0.99897,0.0],"axisV":[-0.58717,-0.02669,0.80902],"size":[4.8,0.62],"color":[0.8,0.91,1.0],"power":510.0},{"name":"Strip • face","position":[0.1,-5.9,1.76],"target":[0.08343,-4.92219,1.55118],"axisU":[0.99986,0.01695,0.0],"axisV":[-0.00354,0.20879,0.97795],"size":[6.0,0.25],"color":[0.62,0.86,1.0],"power":208.0},{"name":"R9 • hue","position":[-1.0,5.0,2.0],"target":[-0.81288,4.0644,1.70061],"axisU":[-0.98058,-0.19612,-0.0],"axisV":[0.05872,-0.29358,0.95413],"size":[6.0,1.3],"color":[0.072,0.351,0.99],"power":910.0}],"shots":{"59":{"eye":[-2.6338,-5.34839,1.55223],"right":[0.86704,-0.48504,-0.11391],"up":[0.18161,0.09478,0.97879],"forward":[0.46395,0.86934,-0.17027],"lensMM":43.47121,"sensorMM":[36.0,24.0],"sensorFit":"HORIZONTAL","shift":[-0.00016,-4e-05],"lights":[{"name":"Key • ceiling","position":[-3.0,-1.6,5.9],"target":[-2.55944,-1.36504,5.03357],"axisU":[0.47059,-0.88235,-0.0],"axisV":[0.7645,0.40773,0.4993],"size":[5.1,1.3],"color":[0.84,0.915,1.0],"power":700.0},{"name":"Strip • cabin","position":[4.4,0.2,3.8],"target":[3.59181,0.16326,3.21223],"axisU":[-0.04541,0.99897,0.0],"axisV":[-0.58717,-0.02669,0.80902],"size":[4.8,0.62],"color":[0.8,0.91,1.0],"power":510.0},{"name":"Strip • face","position":[0.1,-5.9,1.76],"target":[0.08343,-4.92219,1.55118],"axisU":[0.99986,0.01695,0.0],"axisV":[-0.00354,0.20879,0.97795],"size":[6.0,0.25],"color":[0.62,0.86,1.0],"power":208.0},{"name":"R9 • hue","position":[-1.0,5.0,2.0],"target":[-0.81288,4.0644,1.70061],"axisU":[-0.98058,-0.19612,-0.0],"axisV":[0.05872,-0.29358,0.95413],"size":[6.0,1.3],"color":[0.072,0.351,0.99],"power":910.0}],"runway":{"name":"Soundstage  /  Runway","baseColor":[0.05,0.423,0.89],"metallic":0.01,"roughness":0.22,"coat":0.0,"coatRoughness":0.1,"emissionColor":[0.072,0.351,0.99],"emissionStrength":3.6}},"399":{"eye":[2.27392,4.59899,1.33055],"right":[-0.85998,0.50802,0.04842],"up":[-0.03922,-0.16041,0.98627],"forward":[-0.50881,-0.84628,-0.15787],"lensMM":37.92318,"sensorMM":[36.0,24.0],"sensorFit":"HORIZONTAL","shift":[-0.0,-0.0],"lights":[{"name":"Key • ceiling","position":[-3.0,-1.6,5.9],"target":[-2.55944,-1.36504,5.03357],"axisU":[0.47059,-0.88235,-0.0],"axisV":[0.7645,0.40773,0.4993],"size":[5.1,1.3],"color":[0.84,0.915,1.0],"power":700.0},{"name":"Strip • cabin","position":[4.4,0.2,3.8],"target":[3.59181,0.16326,3.21223],"axisU":[-0.04541,0.99897,0.0],"axisV":[-0.58717,-0.02669,0.80902],"size":[4.8,0.62],"color":[0.8,0.91,1.0],"power":510.0},{"name":"Strip • face","position":[0.1,-5.9,1.76],"target":[0.08343,-4.92219,1.55118],"axisU":[0.99986,0.01695,0.0],"axisV":[-0.00354,0.20879,0.97795],"size":[6.0,0.25],"color":[0.62,0.86,1.0],"power":208.0},{"name":"R9 • hue","position":[-1.0,5.0,2.0],"target":[-0.81288,4.0644,1.70061],"axisU":[-0.98058,-0.19612,-0.0],"axisV":[0.05872,-0.29358,0.95413],"size":[6.0,1.3],"color":[0.32,0.043,0.022],"power":910.0}],"runway":{"name":"Soundstage  /  Runway","baseColor":[0.05,0.423,0.89],"metallic":0.01,"roughness":0.22,"coat":0.0,"coatRoughness":0.1,"emissionColor":[0.32,0.043,0.022],"emissionStrength":3.6}},"894":{"eye":[-4.08242,-5.12258,2.34241],"right":[0.70363,-0.67318,-0.22746],"up":[0.34792,0.04727,0.93633],"forward":[0.61957,0.73797,-0.26747],"lensMM":48.54583,"sensorMM":[36.0,24.0],"sensorFit":"HORIZONTAL","shift":[-0.00044,-0.00072],"lights":[{"name":"Key • ceiling","position":[-3.0,-1.6,5.9],"target":[-2.55944,-1.36504,5.03357],"axisU":[0.47059,-0.88235,-0.0],"axisV":[0.7645,0.40773,0.4993],"size":[5.1,1.3],"color":[0.84,0.915,1.0],"power":700.0},{"name":"Strip • cabin","position":[4.4,0.2,3.8],"target":[3.59181,0.16326,3.21223],"axisU":[-0.04541,0.99897,0.0],"axisV":[-0.58717,-0.02669,0.80902],"size":[4.8,0.62],"color":[0.8,0.91,1.0],"power":510.0},{"name":"Strip • face","position":[0.1,-5.9,1.76],"target":[0.08343,-4.92219,1.55118],"axisU":[0.99986,0.01695,0.0],"axisV":[-0.00354,0.20879,0.97795],"size":[6.0,0.25],"color":[0.62,0.86,1.0],"power":208.0},{"name":"R9 • hue","position":[-1.0,5.0,2.0],"target":[-0.81288,4.0644,1.70061],"axisU":[-0.98058,-0.19612,-0.0],"axisV":[0.05872,-0.29358,0.95413],"size":[6.0,1.3],"color":[1.0,0.037,0.009],"power":910.0}],"runway":{"name":"Soundstage  /  Runway","baseColor":[0.05,0.423,0.89],"metallic":0.01,"roughness":0.22,"coat":0.0,"coatRoughness":0.1,"emissionColor":[1.0,0.037,0.009],"emissionStrength":3.6}},"1021":{"eye":[-2.572,-1.405,0.364],"right":[0.0,-1.0,0.0],"up":[0.0,0.0,1.0],"forward":[1.0,0.0,0.0],"lensMM":55.29797,"sensorMM":[36.0,24.0],"sensorFit":"HORIZONTAL","shift":[-0.0,-0.0],"lights":[{"name":"Key • ceiling","position":[-3.0,-1.6,5.9],"target":[-2.55944,-1.36504,5.03357],"axisU":[0.47059,-0.88235,-0.0],"axisV":[0.7645,0.40773,0.4993],"size":[5.1,1.3],"color":[0.84,0.915,1.0],"power":700.0},{"name":"Strip • cabin","position":[4.4,0.2,3.8],"target":[3.59181,0.16326,3.21223],"axisU":[-0.04541,0.99897,0.0],"axisV":[-0.58717,-0.02669,0.80902],"size":[4.8,0.62],"color":[0.8,0.91,1.0],"power":510.0},{"name":"Strip • face","position":[0.1,-5.9,1.76],"target":[0.08343,-4.92219,1.55118],"axisU":[0.99986,0.01695,0.0],"axisV":[-0.00354,0.20879,0.97795],"size":[6.0,0.25],"color":[0.62,0.86,1.0],"power":208.0},{"name":"R9 • hue","position":[-1.0,5.0,2.0],"target":[-0.81288,4.0644,1.70061],"axisU":[-0.98058,-0.19612,-0.0],"axisV":[0.05872,-0.29358,0.95413],"size":[6.0,1.3],"color":[0.36,0.71,1.0],"power":910.0}],"runway":{"name":"Soundstage  /  Runway","baseColor":[0.05,0.423,0.89],"metallic":0.01,"roughness":0.22,"coat":0.0,"coatRoughness":0.1,"emissionColor":[0.36,0.71,1.0],"emissionStrength":3.6}}},"cars":[{"bounds":[[-1.176,-2.4179,-0.001],[1.176,2.3454,1.2587]],"axles":[1.405,1.405,0.364],"wheels":[{"group":1,"center":[-0.8605,-1.40535,0.36425],"contact":[-0.864,-1.40025,-0.001],"width":0.285,"radius":0.36525,"patch":[0.124,0.06175]},{"group":2,"center":[0.8605,-1.40535,0.36425],"contact":[0.864,-1.40025,-0.001],"width":0.285,"radius":0.36525,"patch":[0.124,0.06175]},{"group":3,"center":[-0.8975,1.40465,0.36425],"contact":[-0.901,1.40975,-0.001],"width":0.285,"radius":0.36525,"patch":[0.124,0.06175]},{"group":4,"center":[0.8975,1.40465,0.36425],"contact":[0.901,1.40975,-0.001],"width":0.285,"radius":0.36525,"patch":[0.124,0.06175]}]},{"bounds":[[-1.127,-2.403,-0.0009],[1.127,2.359,1.2502]],"axles":[1.315,1.305,0.344],"wheels":[{"group":1,"center":[-0.8371,-1.3153,0.34425],"contact":[-0.8404,-1.31055,-0.0009],"width":0.2694,"radius":0.34515,"patch":[0.1172,0.05835]},{"group":2,"center":[0.8371,-1.3153,0.34425],"contact":[0.8404,-1.31055,-0.0009],"width":0.2694,"radius":0.34515,"patch":[0.1172,0.05835]},{"group":3,"center":[-0.8578,1.3047,0.34425],"contact":[-0.8611,1.30945,-0.0009],"width":0.2694,"radius":0.34515,"patch":[0.1172,0.05835]},{"group":4,"center":[0.8578,1.3047,0.34425],"contact":[0.8611,1.30945,-0.0009],"width":0.2694,"radius":0.34515,"patch":[0.1172,0.05835]}]},{"bounds":[[-1.172,-2.4386,-0.001],[1.172,2.3874,1.338]],"axles":[1.411,1.389,0.374],"wheels":[{"group":1,"center":[-0.8814,-1.4113,0.37425],"contact":[-0.885,-1.4157,-0.001],"width":0.2928,"radius":0.37525,"patch":[0.1274,0.0539]},{"group":2,"center":[0.8814,-1.4113,0.37425],"contact":[0.885,-1.4157,-0.001],"width":0.2928,"radius":0.37525,"patch":[0.1274,0.0539]},{"group":3,"center":[-0.9044,1.3887,0.37425],"contact":[-0.908,1.3843,-0.001],"width":0.2928,"radius":0.37525,"patch":[0.1274,0.0539]},{"group":4,"center":[0.9044,1.3887,0.37425],"contact":[0.908,1.3843,-0.001],"width":0.2928,"radius":0.37525,"patch":[0.1274,0.0539]}]},{"bounds":[[-1.226,-2.47,-0.001],[1.226,2.3373,1.186]],"axles":[1.438,1.385,0.357],"wheels":[{"group":1,"center":[-0.93955,-1.43835,0.35725],"contact":[-0.943,-1.43335,-0.001],"width":0.2795,"radius":0.35825,"patch":[0.1216,0.06055]},{"group":2,"center":[0.93955,-1.43835,0.35725],"contact":[0.943,-1.43335,-0.001],"width":0.2795,"radius":0.35825,"patch":[0.1216,0.06055]},{"group":3,"center":[-0.97055,1.38465,0.35725],"contact":[-0.974,1.38965,-0.001],"width":0.2795,"radius":0.35825,"patch":[0.1216,0.06055]},{"group":4,"center":[0.97055,1.38465,0.35725],"contact":[0.974,1.38965,-0.001],"width":0.2795,"radius":0.35825,"patch":[0.1216,0.06055]}]},{"bounds":[[-1.1302,-2.2071,-0.0009],[1.1329,2.068,1.451]],"axles":[1.285,1.265,0.341],"wheels":[{"group":1,"center":[-0.8197,-1.2853,0.34125],"contact":[-0.823,-1.28055,-0.0009],"width":0.267,"radius":0.34215,"patch":[0.1162,0.05785]},{"group":2,"center":[0.8197,-1.2853,0.34125],"contact":[0.823,-1.28055,-0.0009],"width":0.267,"radius":0.34215,"patch":[0.1162,0.05785]},{"group":3,"center":[-0.8317,1.2647,0.34125],"contact":[-0.835,1.26945,-0.0009],"width":0.267,"radius":0.34215,"patch":[0.1162,0.05785]},{"group":4,"center":[0.8317,1.2647,0.34125],"contact":[0.835,1.26945,-0.0009],"width":0.267,"radius":0.34215,"patch":[0.1162,0.05785]}]},{"bounds":[[-1.157,-2.5146,-0.001],[1.157,2.3314,1.288]],"axles":[1.453,1.315,0.369],"wheels":[{"group":1,"center":[-0.86545,-1.45335,0.36925],"contact":[-0.869,-1.45765,-0.001],"width":0.2889,"radius":0.37025,"patch":[0.1257,0.05315]},{"group":2,"center":[0.86545,-1.45335,0.36925],"contact":[0.869,-1.45765,-0.001],"width":0.2889,"radius":0.37025,"patch":[0.1257,0.05315]},{"group":3,"center":[-0.88945,1.31465,0.36925],"contact":[-0.893,1.31035,-0.001],"width":0.2889,"radius":0.37025,"patch":[0.1257,0.05315]},{"group":4,"center":[0.88945,1.31465,0.36925],"contact":[0.893,1.31035,-0.001],"width":0.2889,"radius":0.37025,"patch":[0.1257,0.05315]}]},{"bounds":[[-1.0399,-2.2839,-0.001],[1.041,2.2314,1.11]],"axles":[1.3,1.29,0.348],"wheels":[{"group":1,"center":[-0.82165,-1.3003,0.3482],"contact":[-0.825,-1.29545,-0.001],"width":0.2725,"radius":0.3492,"patch":[0.1186,0.05905]},{"group":2,"center":[0.82165,-1.3003,0.3482],"contact":[0.825,-1.29545,-0.001],"width":0.2725,"radius":0.3492,"patch":[0.1186,0.05905]},{"group":3,"center":[-0.84165,1.2897,0.3482],"contact":[-0.845,1.29455,-0.001],"width":0.2725,"radius":0.3492,"patch":[0.1186,0.05905]},{"group":4,"center":[0.84165,1.2897,0.3482],"contact":[0.845,1.29455,-0.001],"width":0.2725,"radius":0.3492,"patch":[0.1186,0.05905]}]},{"bounds":[[-1.0302,-2.464,-0.001],[1.0302,2.22,1.256]],"axles":[1.342,1.278,0.346],"wheels":[{"group":1,"center":[-0.84965,-1.3423,0.3462],"contact":[-0.853,-1.3375,-0.001],"width":0.2709,"radius":0.3472,"patch":[0.1179,0.0587]},{"group":2,"center":[0.84965,-1.3423,0.3462],"contact":[0.853,-1.3375,-0.001],"width":0.2709,"radius":0.3472,"patch":[0.1179,0.0587]},{"group":3,"center":[-0.87365,1.2777,0.3462],"contact":[-0.877,1.2825,-0.001],"width":0.2709,"radius":0.3472,"patch":[0.1179,0.0587]},{"group":4,"center":[0.87365,1.2777,0.3462],"contact":[0.877,1.2825,-0.001],"width":0.2709,"radius":0.3472,"patch":[0.1179,0.0587]}]},{"bounds":[[-1.1334,-2.5378,-0.001],[1.136,2.388,1.303]],"axles":[1.465,1.475,0.36],"wheels":[{"group":1,"center":[-0.90155,-1.46535,0.36025],"contact":[-0.905,-1.4603,-0.001],"width":0.2819,"radius":0.36125,"patch":[0.1227,0.0611]},{"group":2,"center":[0.90155,-1.46535,0.36025],"contact":[0.905,-1.4603,-0.001],"width":0.2819,"radius":0.36125,"patch":[0.1227,0.0611]},{"group":3,"center":[-0.90155,1.47465,0.36025],"contact":[-0.905,1.4797,-0.001],"width":0.2819,"radius":0.36125,"patch":[0.1227,0.0611]},{"group":4,"center":[0.90155,1.47465,0.36025],"contact":[0.905,1.4797,-0.001],"width":0.2819,"radius":0.36125,"patch":[0.1227,0.0611]}]},{"bounds":[[-1.22,-2.433,-0.001],[1.22,2.4697,1.24]],"axles":[1.446,1.436,0.372],"wheels":[{"group":1,"center":[-0.92845,-1.4463,0.37225],"contact":[-0.932,-1.4507,-0.001],"width":0.2913,"radius":0.37325,"patch":[0.1267,0.0536]},{"group":2,"center":[0.92845,-1.4463,0.37225],"contact":[0.932,-1.4507,-0.001],"width":0.2913,"radius":0.37325,"patch":[0.1267,0.0536]},{"group":3,"center":[-0.96545,1.4357,0.37225],"contact":[-0.969,1.4313,-0.001],"width":0.2913,"radius":0.37325,"patch":[0.1267,0.0536]},{"group":4,"center":[0.96545,1.4357,0.37225],"contact":[0.969,1.4313,-0.001],"width":0.2913,"radius":0.37325,"patch":[0.1267,0.0536]}]},{"bounds":[[-1.1251,-2.389,-0.001],[1.1278,2.3208,1.3709]],"axles":[1.39,1.39,0.355],"wheels":[{"group":1,"center":[-0.7968,-1.39035,0.35525],"contact":[-0.8,-1.38535,-0.001],"width":0.259,"radius":0.35625,"patch":[0.1127,0.06025]},{"group":2,"center":[0.7968,-1.39035,0.35525],"contact":[0.8,-1.38535,-0.001],"width":0.259,"radius":0.35625,"patch":[0.1127,0.06025]},{"group":3,"center":[-0.7968,1.38965,0.35525],"contact":[-0.8,1.39465,-0.001],"width":0.259,"radius":0.35625,"patch":[0.1127,0.06025]},{"group":4,"center":[0.7968,1.38965,0.35525],"contact":[0.8,1.39465,-0.001],"width":0.259,"radius":0.35625,"patch":[0.1127,0.06025]}]},{"bounds":[[-0.9578,-1.9789,0.0002],[0.9578,2.0127,1.24]],"axles":[1.155,1.155,0.307],"wheels":[{"group":1,"center":[-0.748,-1.15465,0.307],"contact":[-0.748,-1.1652,0.0002],"width":0.205,"radius":0.3068,"patch":[0.0869,0.0409]},{"group":2,"center":[0.748,-1.15465,0.307],"contact":[0.748,-1.1652,0.0002],"width":0.205,"radius":0.3068,"patch":[0.0869,0.0409]},{"group":3,"center":[-0.7515,1.15535,0.307],"contact":[-0.7515,1.1448,0.0002],"width":0.205,"radius":0.3068,"patch":[0.0869,0.0409]},{"group":4,"center":[0.7515,1.15535,0.307],"contact":[0.7515,1.1448,0.0002],"width":0.205,"radius":0.3068,"patch":[0.0869,0.0409]}]},{"bounds":[[-1.0831,-2.264,-0.001],[1.0827,2.306,1.2785]],"axles":[1.2285,1.2285,0.35],"wheels":[{"group":1,"center":[-0.79785,-1.2288,0.3502],"contact":[-0.8005,-1.224,-0.001],"width":0.2171,"radius":0.3512,"patch":[0.0944,0.0594]},{"group":2,"center":[0.79785,-1.2288,0.3502],"contact":[0.8005,-1.224,-0.001],"width":0.2171,"radius":0.3512,"patch":[0.0944,0.0594]},{"group":3,"center":[-0.77335,1.2282,0.3502],"contact":[-0.7765,1.233,-0.001],"width":0.2579,"radius":0.3512,"patch":[0.1122,0.0594]},{"group":4,"center":[0.77335,1.2282,0.3502],"contact":[0.7765,1.233,-0.001],"width":0.2579,"radius":0.3512,"patch":[0.1122,0.0594]}]},{"bounds":[[-1.0672,-2.2707,-0.0009],[1.0672,2.2316,1.165]],"axles":[1.31,1.31,0.34],"wheels":[{"group":1,"center":[-0.8311,-1.3103,0.34025],"contact":[-0.834,-1.3056,-0.0009],"width":0.2362,"radius":0.34115,"patch":[0.1028,0.0577]},{"group":2,"center":[0.8311,-1.3103,0.34025],"contact":[0.834,-1.3056,-0.0009],"width":0.2362,"radius":0.34115,"patch":[0.1028,0.0577]},{"group":3,"center":[-0.8067,1.3097,0.34025],"contact":[-0.81,1.3144,-0.0009],"width":0.2662,"radius":0.34115,"patch":[0.1158,0.0577]},{"group":4,"center":[0.8067,1.3097,0.34025],"contact":[0.81,1.3144,-0.0009],"width":0.2662,"radius":0.34115,"patch":[0.1158,0.0577]}]},{"bounds":[[-1.0263,-2.2291,-0.0009],[1.0263,2.2057,1.2948]],"axles":[1.235,1.235,0.34],"wheels":[{"group":1,"center":[-0.79425,-1.2353,0.34025],"contact":[-0.797,-1.2306,-0.0009],"width":0.2263,"radius":0.34115,"patch":[0.0985,0.0577]},{"group":2,"center":[0.79425,-1.2353,0.34025],"contact":[0.797,-1.2306,-0.0009],"width":0.2263,"radius":0.34115,"patch":[0.0985,0.0577]},{"group":3,"center":[-0.79175,1.2347,0.34025],"contact":[-0.7945,1.2394,-0.0009],"width":0.2263,"radius":0.34115,"patch":[0.0985,0.0577]},{"group":4,"center":[0.79175,1.2347,0.34025],"contact":[0.7945,1.2394,-0.0009],"width":0.2263,"radius":0.34115,"patch":[0.0985,0.0577]}]},{"bounds":[[-1.1096,-2.2934,-0.0009],[1.1125,2.5076,1.3964]],"axles":[1.4285,1.4285,0.344],"wheels":[{"group":1,"center":[-0.80565,-1.4288,0.34425],"contact":[-0.8085,-1.42405,-0.0009],"width":0.2343,"radius":0.34515,"patch":[0.102,0.05835]},{"group":2,"center":[0.80565,-1.4288,0.34425],"contact":[0.8085,-1.42405,-0.0009],"width":0.2343,"radius":0.34515,"patch":[0.102,0.05835]},{"group":3,"center":[-0.79965,1.4282,0.34425],"contact":[-0.8025,1.43295,-0.0009],"width":0.2343,"radius":0.34515,"patch":[0.102,0.05835]},{"group":4,"center":[0.79965,1.4282,0.34425],"contact":[0.8025,1.43295,-0.0009],"width":0.2343,"radius":0.34515,"patch":[0.102,0.05835]}]},{"bounds":[[-1.0335,-2.3369,0.0002],[1.0335,2.1565,1.134]],"axles":[1.225,1.225,0.335],"wheels":[{"group":1,"center":[-0.797,-1.22465,0.335],"contact":[-0.797,-1.2361,0.0002],"width":0.246,"radius":0.3348,"patch":[0.1043,0.0446]},{"group":2,"center":[0.797,-1.22465,0.335],"contact":[0.797,-1.2361,0.0002],"width":0.246,"radius":0.3348,"patch":[0.1043,0.0446]},{"group":3,"center":[-0.803,1.22535,0.335],"contact":[-0.803,1.2139,0.0002],"width":0.332,"radius":0.3348,"patch":[0.1408,0.0446]},{"group":4,"center":[0.803,1.22535,0.335],"contact":[0.803,1.2139,0.0002],"width":0.332,"radius":0.3348,"patch":[0.1408,0.0446]}]},{"bounds":[[-1.105,-2.3841,-0.0009],[1.105,2.283,1.2108]],"axles":[1.325,1.325,0.345],"wheels":[{"group":1,"center":[-0.83645,-1.3253,0.34525],"contact":[-0.8395,-1.32055,-0.0009],"width":0.2469,"radius":0.34615,"patch":[0.1074,0.05855]},{"group":2,"center":[0.83645,-1.3253,0.34525],"contact":[0.8395,-1.32055,-0.0009],"width":0.2469,"radius":0.34615,"patch":[0.1074,0.05855]},{"group":3,"center":[-0.82145,1.3247,0.34525],"contact":[-0.8245,1.32945,-0.0009],"width":0.2469,"radius":0.34615,"patch":[0.1074,0.05855]},{"group":4,"center":[0.82145,1.3247,0.34525],"contact":[0.8245,1.32945,-0.0009],"width":0.2469,"radius":0.34615,"patch":[0.1074,0.05855]}]},{"bounds":[[-1.1172,-2.4813,-0.001],[1.1172,2.4539,1.16]],"axles":[1.3895,1.3895,0.365],"wheels":[{"group":1,"center":[-0.85685,-1.38985,0.36525],"contact":[-0.86,-1.38475,-0.001],"width":0.2535,"radius":0.36625,"patch":[0.1103,0.06195]},{"group":2,"center":[0.85685,-1.38985,0.36525],"contact":[0.86,-1.38475,-0.001],"width":0.2535,"radius":0.36625,"patch":[0.1103,0.06195]},{"group":3,"center":[-0.847,1.38915,0.36525],"contact":[-0.8505,1.39425,-0.001],"width":0.2858,"radius":0.36625,"patch":[0.1244,0.06195]},{"group":4,"center":[0.847,1.38915,0.36525],"contact":[0.8505,1.39425,-0.001],"width":0.2858,"radius":0.36625,"patch":[0.1244,0.06195]}]},{"bounds":[[-1.0737,-2.3386,-0.001],[1.0737,2.245,1.233]],"axles":[1.335,1.335,0.35],"wheels":[{"group":1,"center":[-0.82605,-1.3353,0.3502],"contact":[-0.829,-1.3305,-0.001],"width":0.2431,"radius":0.3512,"patch":[0.1058,0.0594]},{"group":2,"center":[0.82605,-1.3353,0.3502],"contact":[0.829,-1.3305,-0.001],"width":0.2431,"radius":0.3512,"patch":[0.1058,0.0594]},{"group":3,"center":[-0.79865,1.3347,0.3502],"contact":[-0.80205,1.3395,-0.001],"width":0.2741,"radius":0.3512,"patch":[0.11925,0.0594]},{"group":4,"center":[0.79865,1.3347,0.3502],"contact":[0.80205,1.3395,-0.001],"width":0.2741,"radius":0.3512,"patch":[0.11925,0.0594]}]},{"bounds":[[-1.225,-2.5209,-0.0009],[1.225,2.4573,1.3405]],"axles":[1.315,1.305,0.344],"wheels":[{"group":1,"center":[-0.9651,-1.3153,0.34425],"contact":[-0.9684,-1.31055,-0.0009],"width":0.2694,"radius":0.34515,"patch":[0.1172,0.05835]},{"group":2,"center":[0.9651,-1.3153,0.34425],"contact":[0.9684,-1.31055,-0.0009],"width":0.2694,"radius":0.34515,"patch":[0.1172,0.05835]},{"group":3,"center":[-0.9858,1.3047,0.34425],"contact":[-0.9891,1.30945,-0.0009],"width":0.2694,"radius":0.34515,"patch":[0.1172,0.05835]},{"group":4,"center":[0.9858,1.3047,0.34425],"contact":[0.9891,1.30945,-0.0009],"width":0.2694,"radius":0.34515,"patch":[0.1172,0.05835]}]},{"bounds":[[-1.2738,-2.7778,-0.001],[1.2738,2.4912,1.1883]],"axles":[1.411,1.389,0.374],"wheels":[{"group":1,"center":[-1.0424,-1.4113,0.37425],"contact":[-1.046,-1.4157,-0.001],"width":0.2928,"radius":0.37525,"patch":[0.1274,0.0539]},{"group":2,"center":[1.0424,-1.4113,0.37425],"contact":[1.046,-1.4157,-0.001],"width":0.2928,"radius":0.37525,"patch":[0.1274,0.0539]},{"group":3,"center":[-1.0654,1.3887,0.37425],"contact":[-1.069,1.3843,-0.001],"width":0.2928,"radius":0.37525,"patch":[0.1274,0.0539]},{"group":4,"center":[1.0654,1.3887,0.37425],"contact":[1.069,1.3843,-0.001],"width":0.2928,"radius":0.37525,"patch":[0.1274,0.0539]}]},{"bounds":[[-1.1742,-2.14,-0.0009],[1.1769,2.0308,1.6597]],"axles":[1.285,1.265,0.341],"wheels":[{"group":1,"center":[-0.9277,-1.2853,0.34125],"contact":[-0.931,-1.28055,-0.0009],"width":0.267,"radius":0.34215,"patch":[0.1162,0.05785]},{"group":2,"center":[0.9277,-1.2853,0.34125],"contact":[0.931,-1.28055,-0.0009],"width":0.267,"radius":0.34215,"patch":[0.1162,0.05785]},{"group":3,"center":[-0.9397,1.2647,0.34125],"contact":[-0.943,1.26945,-0.0009],"width":0.267,"radius":0.34215,"patch":[0.1162,0.05785]},{"group":4,"center":[0.9397,1.2647,0.34125],"contact":[0.943,1.26945,-0.0009],"width":0.267,"radius":0.34215,"patch":[0.1162,0.05785]}]},{"bounds":[[-1.092,-2.3502,-0.001],[1.092,2.3897,1.0483]],"axles":[1.3,1.29,0.348],"wheels":[{"group":1,"center":[-0.90265,-1.3003,0.3482],"contact":[-0.906,-1.29545,-0.001],"width":0.2725,"radius":0.3492,"patch":[0.1186,0.05905]},{"group":2,"center":[0.90265,-1.3003,0.3482],"contact":[0.906,-1.29545,-0.001],"width":0.2725,"radius":0.3492,"patch":[0.1186,0.05905]},{"group":3,"center":[-0.92265,1.2897,0.3482],"contact":[-0.926,1.29455,-0.001],"width":0.2725,"radius":0.3492,"patch":[0.1186,0.05905]},{"group":4,"center":[0.92265,1.2897,0.3482],"contact":[0.926,1.29455,-0.001],"width":0.2725,"radius":0.3492,"patch":[0.1186,0.05905]}]},{"bounds":[[-1.1758,-2.6856,-0.001],[1.1758,2.9076,1.3191]],"axles":[1.465,1.475,0.36],"wheels":[{"group":1,"center":[-0.98255,-1.46535,0.36025],"contact":[-0.986,-1.4603,-0.001],"width":0.2819,"radius":0.36125,"patch":[0.1227,0.0611]},{"group":2,"center":[0.98255,-1.46535,0.36025],"contact":[0.986,-1.4603,-0.001],"width":0.2819,"radius":0.36125,"patch":[0.1227,0.0611]},{"group":3,"center":[-0.9823,1.47465,0.36025],"contact":[-0.986,1.4797,-0.001],"width":0.2824,"radius":0.36125,"patch":[0.1227,0.0611]},{"group":4,"center":[0.9823,1.47465,0.36025],"contact":[0.986,1.4797,-0.001],"width":0.2824,"radius":0.36125,"patch":[0.1227,0.0611]}]}]};
+
+"use strict";
+// All garage geometry, lamps and cameras use the source film's Z-up metres.
+const garageStage=(()=>{
+ let gpu=null,failedContext=null,active=false;
+ const add=(a,b)=>a.map((v,i)=>v+b[i]),mul=(a,k)=>a.map(v=>v*k),sub=(a,b)=>a.map((v,i)=>v-b[i]);
+ const scalar=(a,b)=>a.reduce((v,n,i)=>v+n*b[i],0);
+ const unit=a=>mul(a,1/(Math.hypot(...a)||1)),cross3=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+ const clamp=(x,lo,hi)=>Math.min(hi,Math.max(lo,x));
+ const shared=`
+precision highp float;
+uniform vec3 eye,right,up,forward;
+uniform vec4 lens;
+`;
+ const stageVertex=shared+`
+attribute vec3 position,normal,colour;
+attribute float material;
+varying vec3 P,N,base;
+varying float mat;
+void main(){
+ P=position;N=normal;base=colour;mat=material;
+ vec3 q=P-eye;vec3 v=vec3(dot(q,right),dot(q,up),dot(q,forward));
+ gl_Position=vec4(v.xy*lens.xy+v.z*lens.zw,.99993*v.z-.18,v.z);
+}`;
+ const transfer=`
+vec3 present(vec3 x){
+ x=max(vec3(0.),x)*exposure;
+ vec3 v=clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);
+ return mix(v*12.92,1.055*pow(v,vec3(.416667))-.055,step(vec3(.0031308),v));
+}
+`;
+ const stageFragment=shared+`
+varying vec3 P,N,base;varying float mat;
+uniform sampler2D stone,mirrorMap,shadowMap;
+uniform vec2 size,mirrorStep;
+uniform vec3 accent,lampPos[4],lampRGB[4],lampU[4],lampV[4];
+uniform vec3 shadowOrigin,shadowX,shadowY,shadowZ;
+uniform vec4 contact[4],vehicleBounds;
+uniform float outputMode,hasMirror,captureOnly,exposure,roomAngle;
+`+transfer+`
+float shadeTap(vec2 uv,float z){vec2 xy=texture2D(shadowMap,uv).rg;return step(xy.x+xy.y/255.+.0036,z);}
+float floorShadow(vec3 p){
+ vec3 r=p-shadowOrigin;
+ vec2 uv=.5+vec2(dot(r,shadowX),dot(r,shadowY))*.109;float z=dot(r,shadowZ)/20.;
+ if(any(lessThan(uv,vec2(0.)))||any(greaterThan(uv,vec2(1.))))return 1.;
+ float w=.005+.008*clamp(length(p.xy)*.42,0.,1.);
+ float blocked=shadeTap(uv,z)*2.;
+ for(int i=0;i<8;i++){float a=float(i)*.785398;blocked+=shadeTap(uv+w*vec2(cos(a),sin(a)),z);}
+ return 1.-blocked*.073;
+}
+vec3 encode(vec3 c){return c;}
+void main(){
+ vec3 n=normalize(N),v=normalize(eye-P);
+ if(dot(n,v)<0.)n=-n;
+ vec3 direct=vec3(.035,.043,.053),spec=vec3(0.);
+ for(int i=0;i<4;i++){
+  vec3 delta=P-lampPos[i],a=lampU[i],b=lampV[i];
+  vec3 lp=lampPos[i]+a*clamp(dot(delta,a)/max(.001,dot(a,a)),-1.,1.)+b*clamp(dot(delta,b)/max(.001,dot(b,b)),-1.,1.);
+  vec3 l=lp-P;float d=max(.3,length(l));l/=d;
+  float area=length(a)*length(b)*4.,solid=area/(d*d+area);
+  float power=solid*(.23+.77*max(0.,dot(n,l)));
+  direct+=lampRGB[i]*power;
+ }
+ vec3 c=base*direct;
+ if(mat<.5){
+  vec2 uv=P.xy;
+  vec4 grain=texture2D(stone,uv*.14);float cloudy=texture2D(stone,uv*.031).b;
+  vec2 slab=vec2(uv.x/2.75+mod(floor(uv.y/1.40),2.)*.5,uv.y/1.40);
+  vec2 edge=min(fract(slab),1.-fract(slab))*vec2(2.75,1.40);
+  float seam=1.-smoothstep(.003,.016,min(edge.x,edge.y));
+  // Local scuff bands, small scratches and irregular polish near the wheel path.
+  float wear=texture2D(stone,uv*vec2(1.3,.081)).r;
+  float scratch=pow(max(0.,sin(uv.x*148.+uv.y*17.+grain.r*4.)),24.)*.015;
+
+  float wet=smoothstep(.22,.78,.60*cloudy+.40*grain.b)*(.78+.22*wear);
+  float grazing=pow(1.-max(.0,dot(n,v)),3.);
+  c=vec3(.013,.017,.023)*(.68+.45*grain.g+.17*cloudy)*direct;
+  c+=vec3(.004,.005,.007)*(1.-seam);
+  c+=vec3(.014,.016,.019)*scratch*(.6+.6*wet);
+  // Head and tail luminaires reflect onto slate at their real ends of the car.
+  float front=P.y<vehicleBounds.x?exp(-pow((abs(P.x)-vehicleBounds.z*.68)/(.28+.15*abs(P.y-vehicleBounds.x)),2.))*exp(-(vehicleBounds.x-P.y)*.65):0.;
+  float tail=P.y>vehicleBounds.y?exp(-pow((abs(P.x)-vehicleBounds.z*.68)/(.3+.12*abs(P.y-vehicleBounds.y)),2.))*exp(-(P.y-vehicleBounds.y)*.8):0.;
+  c+=vec3(.11,.18,.28)*front*(.5+.5*wet)+vec3(.24,.014,.009)*tail*(.5+.5*wet);
+
+  if(hasMirror>.5){
+   vec2 screen=gl_FragCoord.xy/size;
+   float distanceToView=length(eye-P);
+   vec2 shift=(grain.rg-.5)*(.0011+.00008*min(12.,distanceToView))*(1.-wet*.64);
+   float blur=(1.15+3.6*(1.-wet))*clamp(distanceToView*.105,.45,2.8)*(1.-.56*grazing);
+   vec3 reflection=texture2D(mirrorMap,screen+shift).rgb*.24;
+   for(int i=0;i<8;i++){float angle=float(i)*2.39996;vec2 offset=vec2(cos(angle),sin(angle))*sqrt((float(i)+.5)/8.);
+    reflection+=texture2D(mirrorMap,screen+shift+mirrorStep*offset*blur).rgb*.095;}
+   reflection=pow(reflection,vec3(2.2));
+   c+=reflection*(.14+.19*wet+.30*grazing)*(1.-seam*.43);
+  }else c+=vec3(.015,.021,.031)*(.55+.55*wet+grazing);
+  if(captureOnly<.5){
+   float ao=1.;for(int i=0;i<4;i++){vec2 delta=(P.xy-contact[i].xy)/max(vec2(.08),contact[i].zw);ao*=1.-.64*exp(-dot(delta,delta)*.85);}
+   ao*=1.-.43*exp(-dot(P.xy/vec2(.92,2.03),P.xy/vec2(.92,2.03))*1.6);
+   c*=ao*floorShadow(P);
+  }
+ }else if(mat<1.5){
+  float h=max(0.,P.z-.66);
+  float variation=texture2D(stone,vec2(P.x*.07+P.y*.07,P.z*.12)).g;
+  float projected=exp(-h*.92)+.19*exp(-h*.32);
+  float along=.68+.32*cos(P.x*.29-P.y*.22);
+  c=base*(.13+direct*.53)*(.78+.30*variation);
+  float rub=pow(max(0.,1.-abs(P.z-.28)*6.),2.)*texture2D(stone,vec2(P.x*.55+P.y*.55,P.z*7.)).b;
+  c+=accent*projected*along*.17;
+  c*=1.-.12*rub;
+ }else if(mat<2.5)c=base*(.15+direct*.48);
+ else if(mat<3.5)c=base*1.8;
+ else if(mat<4.5)c=accent*(1.55+base.r*.38)+vec3(.038,.047,.065);
+ else if(mat<5.5)c=base*(.11+direct*.36);
+ else if(mat<6.5)c=mix(accent,vec3(.57,.69,.82),.29)*2.2;
+ else c=base*(.7+direct*.60);
+ if(outputMode>1.5){
+  float m=ceil(clamp(max(max(c.r,c.g),c.b)/8.,.00392,1.)*255.)/255.;
+  gl_FragColor=vec4(clamp(c/(m*8.),0.,1.),m);
+ }else gl_FragColor=vec4(outputMode>.5?c:present(c),1.);
+}`;
+ const screenV=`attribute vec2 vertex;varying vec2 uv;void main(){uv=vertex*.5+.5;gl_Position=vec4(vertex,0.,1.);}`;
+ const screenF=`precision highp float;varying vec2 uv;uniform sampler2D image,halo;uniform vec2 texel;uniform float pass,exposure,amount;`+transfer+`
+void main(){
+ if(pass<.5){
+  vec3 v=texture2D(image,uv).rgb*.25;
+  for(int i=0;i<8;i++){float a=float(i)*.785398;v+=texture2D(image,uv+vec2(cos(a),sin(a))*texel*2.1).rgb*.09375;}
+  float peak=max(max(v.r,v.g),v.b);v*=smoothstep(.83,2.5,peak);gl_FragColor=vec4(v,1.);return;
+ }
+ if(pass<1.5){
+  vec3 v=texture2D(image,uv).rgb*.20;
+  for(int i=0;i<8;i++){float a=float(i)*.785398;vec2 r=vec2(cos(a),sin(a))*texel;
+   v+=texture2D(image,uv+r*2.5).rgb*.067+texture2D(image,uv+r*5.2).rgb*.033;}
+  gl_FragColor=vec4(v,1.);return;
+ }
+ vec3 raw=texture2D(image,uv).rgb;
+ vec3 m=present(raw),nw=present(texture2D(image,uv+texel*vec2(-1.,1.)).rgb),ne=present(texture2D(image,uv+texel*vec2(1.,1.)).rgb);
+ vec3 sw=present(texture2D(image,uv+texel*vec2(-1.,-1.)).rgb),se=present(texture2D(image,uv+texel*vec2(1.,-1.)).rgb);
+ const vec3 L=vec3(.299,.587,.114);
+ float lm=dot(m,L),lnw=dot(nw,L),lne=dot(ne,L),lsw=dot(sw,L),lse=dot(se,L);
+ float low=min(lm,min(min(lnw,lne),min(lsw,lse))),high=max(lm,max(max(lnw,lne),max(lsw,lse)));
+ if(high-low>max(.045,high*.15)){
+  vec2 dir=vec2(-((lnw+lne)-(lsw+lse)),(lnw+lsw)-(lne+lse));
+  float reduce=max((lnw+lne+lsw+lse)*.03125,.008);
+  dir=clamp(dir/(min(abs(dir.x),abs(dir.y))+reduce),-6.,6.)*texel;
+  raw=.5*(texture2D(image,uv+dir*(-.16667)).rgb+texture2D(image,uv+dir*.16667).rgb);
+ }
+ gl_FragColor=vec4(present(raw+texture2D(halo,uv).rgb*amount),1.);
+}`;
+ const shadowV=`attribute vec3 position;uniform vec3 center,bx,by,bz;varying float z;void main(){vec3 p=position*.0001-center;
+ z=dot(p,bz)/20.;gl_Position=vec4(dot(p,bx)*.218,dot(p,by)*.218,z*2.-1.,1.);}`;
+ const shadowF=`precision highp float;varying float z;void main(){vec2 y=fract(z*vec2(1.,255.));y.x-=y.y/255.;gl_FragColor=vec4(y,0.,1.);}`;
+
+ function architecture(source){
+  const data=[],floor=source.floor;
+  const wall=[.050,.059,.075],seam=[.024,.032,.042],steel=[.105,.127,.153],roof=[.033,.041,.052];
+  function tri(a,b,c,n,mat,col){for(const p of [a,b,c])data.push(...p,...n,...col,mat)}
+  function quad(a,b,c,d,mat,col){const n=unit(cross3(sub(b,a),sub(d,a)));tri(a,b,c,n,mat,col);tri(a,c,d,n,mat,col)}
+  function mesh(s,mat,col){
+   const pts=s.positions,idx=s.indices;
+   const pt=i=>Array.isArray(pts[0])?pts[i]:pts.slice(i*3,i*3+3);
+   for(let k=0;k<idx.length;k+=3){const a=pt(idx[k]),b=pt(idx[k+1]),c=pt(idx[k+2]);
+    tri(a,b,c,unit(cross3(sub(b,a),sub(c,a))),mat,col)}
+  }
+  function box(p,u,v,w,mat,col){
+   const corner=(x,y,z)=>add(add(add(p,mul(u,x)),mul(v,y)),mul(w,z));
+   const a=corner(-1,-1,-1),b=corner(1,-1,-1),c=corner(1,1,-1),d=corner(-1,1,-1),
+    e=corner(-1,-1,1),f=corner(1,-1,1),g=corner(1,1,1),h=corner(-1,1,1);
+   quad(a,d,c,b,mat,col);quad(e,f,g,h,mat,col);quad(a,b,f,e,mat,col);quad(d,h,g,c,mat,col);
+   quad(a,e,h,d,mat,col);quad(b,c,g,f,mat,col)
+  }
+  mesh(floor,0,[.04,.05,.06]);const floorEnd=data.length/10;
+  for(const s of source.strips)mesh(s,6,[1,1,1]);
+  // Segmented metal liners, service reveals, recessed wall wash channels and
+  // narrow standing ribs continue around the room, including behind the camera.
+  for(let side=0;side<4;side++){
+   const t=[[1,0,0],[0,1,0],[-1,0,0],[0,-1,0]][side],inward=[-t[1],t[0],0];
+   const half=side%2?12.8:10.4,offset=side%2?10.4:12.8;
+   const at=(x,y,z)=>add(add(mul(t,x),mul(inward,-offset+y)),[0,0,z]);
+   const panel=(x,y,z,w,depth,h,mat,col)=>box(at(x,y,z),mul(t,w/2),mul(inward,depth/2),[0,0,h/2],mat,col);
+   panel(0,-.06,2.95,half*2+.15,.16,5.94,1,seam);
+   const count=side%2?13:10,pitch=half*2/count;
+   for(let j=0;j<count;j++){
+    const x=-half+(j+.5)*pitch,k=j+side*13;
+    const tint=wall.map(c=>c*(.88+.18*(.5+.5*Math.sin(2.13*k))));
+    panel(x,.034,2.98,pitch-.021,.085,4.51,1,tint);
+    panel(x,.060,.30,pitch-.026,.14,.57,2,[.091,.102,.106]);
+    panel(x,.070,.72,pitch-.07,.12,.24,2,seam);
+    for(const z of [.680,.763])panel(x,.151,z,pitch-.15,.035,.021,4,[.56,.6,.65]);
+    if(k%4===1||k%7===2){
+     panel(x-pitch*.48,.095,3.06,.080,.22,4.82,2,steel);
+     panel(x-pitch*.48,.223,3.03,.026,.035,4.45,2,seam);
+    }
+    if(k%5===3){
+     panel(x,.091,4.55,pitch*.73,.14,.44,2,seam);
+     for(let l=0;l<5;l++)panel(x,.164,4.38+l*.076,pitch*.69,.03,.026,2,steel);
+    }
+   }
+   for(const z of [5.22,5.46,5.87])panel(0,.075,z,half*2,.24,.12,2,roof);
+  }
+  // The ceiling raft has physical louvres, recessed luminous diffusers, steel
+  // backpans and hanging rails; the reflection therefore moves with the camera.
+  box([0,0,6.23],[10.6,0,0],[0,13,0],[0,0,.10],5,roof);
+  for(let y=-11.8;y<13;y+=2.5){
+   box([0,y,6.02],[10.5,0,0],[0,.065,0],[0,0,.12],2,steel);
+   for(const x of [-8.2,8.2])box([x,y-.35,5.94],[.045,0,0],[0,1.27,0],[0,0,.07],2,seam)
+  }
+  for(const [x,y,len,w] of [[-.95,.40,6.2,3.6],[4.35,-3.15,3.1,1.5],[-5.15,4.68,3.3,1.9]]){
+   box([x,y,5.68],[w*.52,0,0],[0,len*.51,0],[0,0,.09],2,seam);
+   const n=w>2?6:3,pitch=w/n;
+   for(let j=0;j<n;j++){
+    const dx=x-w*.5+(j+.5)*pitch;
+    box([dx,y,5.574],[pitch*.437,0,0],[0,len*.493,0],[0,0,.017],3,[.68,.78,.91]);
+    for(const z of [-1,1])box([dx,y+z*len*.48,5.556],[pitch*.44,0,0],[0,.014,0],[0,0,.008],2,steel)
+   }
+  }
+  return {data:new Float32Array(data),floorEnd,count:data.length/10}
+ }
+ // Runtime for the existing architecture and source photostage data.
+ // Keep the legacy compositor available on low-end or lost WebGL contexts.
+ function makeTexture(w,h,data,filter=gl.LINEAR,wrap=gl.CLAMP_TO_EDGE,type=gl.UNSIGNED_BYTE){
+  const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,filter);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,filter);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,wrap);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,wrap);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,type,data);return t
+ }
+ function target(w,h,type=gl.UNSIGNED_BYTE,filter=gl.LINEAR){
+  const fb=gl.createFramebuffer(),depth=gl.createRenderbuffer(),texture=makeTexture(w,h,null,filter,gl.CLAMP_TO_EDGE,type);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,fb);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,texture,0);
+  gl.bindRenderbuffer(gl.RENDERBUFFER,depth);
+  gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,w,h);
+  gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,depth);
+  if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE){gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.deleteFramebuffer(fb);gl.deleteRenderbuffer(depth);gl.deleteTexture(texture);throw Error('Garage render target incomplete')}
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+  return {fb,depth,texture,w,h}
+ }
+ function dispose(t){if(t){gl.deleteFramebuffer(t.fb);gl.deleteRenderbuffer(t.depth);gl.deleteTexture(t.texture)}}
+ function bind(unit,t){gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t)}
+ function stoneTexture(){
+  const n=128,data=new Uint8Array(n*n*4);
+  let seed=96287;
+  function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+  const points=Array.from({length:16},()=>rand());
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+   const sx=x/n*4,sy=y/n*4,ix=Math.floor(sx),iy=Math.floor(sy);
+   let a=sx-ix,b=sy-iy;a=a*a*(3-2*a);b=b*b*(3-2*b);
+   const p=(X,Y)=>points[(Y&3)*4+(X&3)];
+   const cloud=(p(ix,iy)*(1-a)+p(ix+1,iy)*a)*(1-b)+(p(ix,iy+1)*(1-a)+p(ix+1,iy+1)*a)*b;
+   const i=(y*n+x)*4;data[i]=90+rand()*76;data[i+1]=65+rand()*75+cloud*75;data[i+2]=cloud*255;data[i+3]=255
+  }
+  return makeTexture(n,n,data,gl.LINEAR,gl.REPEAT)
+ }
+ function init(){
+  if(gpu&&gpu.generation===glGeneration)return gpu;
+  const stage=program(stageVertex,stageFragment),sp=program(shadowV,shadowF),post=program(screenV,screenF);
+  const geometry=architecture(STUDIO_DATA),v=gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER,v);gl.bufferData(gl.ARRAY_BUFFER,geometry.data,gl.STATIC_DRAW);
+  gl.activeTexture(gl.TEXTURE0);
+  const stone=stoneTexture(),white=makeTexture(1,1,new Uint8Array([255,255,255,255]));
+  const shadow=target(512,512);
+  const quad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,quad);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const half=gl.getExtension('OES_texture_half_float'),floatColor=gl.getExtension('EXT_color_buffer_half_float');
+  const linear=gl.getExtension('OES_texture_half_float_linear');
+  gpu={generation:glGeneration,stage,sp,post,quad,v,geometry,stone,white,shadow,mirror:null,shadowVehicle:null,
+       half:half&&floatColor?half.HALF_FLOAT_OES:0,filter:linear?gl.LINEAR:gl.NEAREST,hdr:null,bright:null,blur:null};
+
+  return gpu
+ }
+ function camera(right,up,forward,center,lens){
+  const eye=mul(add(add(mul(right,center[0]),mul(up,center[1])),mul(forward,center[2])),-1);
+  return {eye,right,up,forward,lens,center}
+ }
+ function flipped(cam){const f=v=>[v[0],v[1],-v[2]];return {eye:f(cam.eye),right:f(cam.right),up:f(cam.up),forward:f(cam.forward),lens:cam.lens,center:cam.center}}
+ function shadowPass(g,id){
+  const model=buffers[id]?.near||buffers[id]?.far;if(!model)return;
+  if(g.shadowVehicle===model)return;
+  g.shadowVehicle=model;
+  const origin=STUDIO_DATA.lights[0].position,bz=unit(mul(origin,-1)),bx=unit(cross3(bz,[0,0,1])),by=unit(cross3(bx,bz));
+  g.basis={origin,bx,by,bz};
+  gl.bindFramebuffer(gl.FRAMEBUFFER,g.shadow.fb);gl.viewport(0,0,g.shadow.w,g.shadow.h);
+  gl.clearColor(1,1,1,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  g.sp.use();gl.bindBuffer(gl.ARRAY_BUFFER,model.v);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,model.i);
+  g.sp.a('position',3,gl.SHORT,false,12,0);
+  g.sp.u('center',...origin);g.sp.u('bx',...bx);g.sp.u('by',...by);g.sp.u('bz',...bz);
+  gl.drawElements(gl.TRIANGLES,model.count,gl.UNSIGNED_SHORT,0)
+ }
+ function drawRoom(g,cam,id,reflected,mirror,accent,probe=false,hdr=false){
+  const p=g.stage,geom=g.geometry,lit=STUDIO_DATA.lights;
+  p.use();gl.bindBuffer(gl.ARRAY_BUFFER,g.v);
+  p.a('position',3,gl.FLOAT,false,40,0);p.a('normal',3,gl.FLOAT,false,40,12);
+  p.a('colour',3,gl.FLOAT,false,40,24);p.a('material',1,gl.FLOAT,false,40,36);
+  p.u('eye',...cam.eye);p.u('right',...cam.right);p.u('up',...cam.up);p.u('forward',...cam.forward);p.u('lens',...cam.lens);
+  const dim=probe?{w:g.envSize,h:g.envSize}:reflected&&g.mirror?g.mirror:[screenEl.width,screenEl.height];
+  p.u('size',dim.w??dim[0],dim.h??dim[1]);
+  p.u('mirrorStep',1/(g.mirror?.w||1),1/(g.mirror?.h||1));
+  p.u('accent',...accent);p.u('exposure',.88);
+  const bounds=STUDIO_DATA.cars[id]?.bounds;
+  p.u('vehicleBounds',bounds?.[0]?.[1]??-2.3,bounds?.[1]?.[1]??2.3,bounds?.[1]?.[0]??1.0,0);
+  p.u('outputMode',hdr?1:0);p.u('hasMirror',mirror?1:0);p.u('captureOnly',reflected||probe?1:0);p.u('roomAngle',0);
+  for(let i=0;i<4;i++){
+   const l=lit[i];p.u('lampPos['+i+']',...l.position);
+   p.u('lampRGB['+i+']',...l.color.map((x,j)=>x*l.power/485));
+   p.u('lampU['+i+']',...mul(l.axisU,l.size[0]*.5));p.u('lampV['+i+']',...mul(l.axisV,l.size[1]*.5));
+   const wheel=STUDIO_DATA.cars[id]?.wheels[i];
+   p.u('contact['+i+']',...(wheel?[wheel.contact[0],wheel.contact[1],wheel.patch[0]*1.65,wheel.patch[1]*2.3]:[0,0,.1,.1]));
+  }
+  const b=g.basis||{origin:[0,0,8],bx:[1,0,0],by:[0,1,0],bz:[0,0,-1]};
+  p.u('shadowOrigin',...b.origin);p.u('shadowX',...b.bx);p.u('shadowY',...b.by);p.u('shadowZ',...b.bz);
+  bind(0,g.stone);bind(2,mirror?g.mirror.texture:g.white);bind(5,g.basis?g.shadow.texture:g.white);
+  p.unit('stone',0);p.unit('mirrorMap',2);p.unit('shadowMap',5);
+  const start=reflected&&!probe?geom.floorEnd:0;gl.drawArrays(gl.TRIANGLES,start,geom.count-start);
+  gl.activeTexture(gl.TEXTURE0)
+ }
+
+ function captureEnvironment(g,id,accent){
+  if(g.env)return;
+  const n=256,cube=gl.createTexture(),fb=gl.createFramebuffer(),depth=gl.createRenderbuffer();
+  g.envSize=n;
+  gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_CUBE_MAP,cube);
+  for(let i=0;i<6;i++)gl.texImage2D(gl.TEXTURE_CUBE_MAP_POSITIVE_X+i,0,gl.RGBA,n,n,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+  gl.texParameteri(gl.TEXTURE_CUBE_MAP,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_CUBE_MAP,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+  gl.texParameteri(gl.TEXTURE_CUBE_MAP,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_CUBE_MAP,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.bindRenderbuffer(gl.RENDERBUFFER,depth);
+  gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,n,n);
+  gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,depth);
+  const faces=[
+   [[0,0,-1],[0,-1,0],[1,0,0]],[[0,0,1],[0,-1,0],[-1,0,0]],
+   [[1,0,0],[0,0,1],[0,1,0]],[[1,0,0],[0,0,-1],[0,-1,0]],
+   [[1,0,0],[0,-1,0],[0,0,1]],[[-1,0,0],[0,-1,0],[0,0,-1]]
+  ],eye=[0,0,.85];
+  for(let i=0;i<6;i++){
+   const [right,up,forward]=faces[i];
+   gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_CUBE_MAP_POSITIVE_X+i,cube,0);
+   if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('Garage environment capture incomplete');
+   gl.viewport(0,0,n,n);gl.clearColor(.008,.012,.02,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+   drawRoom(g,{eye,right,up,forward,lens:[1,1,0,0]},id,false,false,accent,true)
+  }
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_CUBE_MAP,cube);gl.generateMipmap(gl.TEXTURE_CUBE_MAP);
+  gl.activeTexture(gl.TEXTURE0);gl.deleteFramebuffer(fb);gl.deleteRenderbuffer(depth);g.env=cube
+ }
+ function ensureHDR(g){
+  if(!g.half)return false;
+  let w=screenEl.width,h=screenEl.height;
+  if(g.hdr&&g.hdr.w===w&&g.hdr.h===h)return true;
+  dispose(g.hdr);dispose(g.bright);dispose(g.blur);g.hdr=g.bright=g.blur=null;
+  try{
+   g.hdr=target(w,h,g.half,g.filter);
+   g.bright=target(Math.max(32,Math.round(w*.25)),Math.max(32,Math.round(h*.25)),g.half,g.filter);
+   g.blur=target(g.bright.w,g.bright.h,g.half,g.filter);return true
+  }catch(e){
+   dispose(g.hdr);dispose(g.bright);dispose(g.blur);g.hdr=g.bright=g.blur=null;g.half=0;
+   while(gl.getError()!==gl.NO_ERROR){};return false
+  }
+ }
+ function postPass(g,dest,image,halo,pass,amount){
+  gl.bindFramebuffer(gl.FRAMEBUFFER,dest?.fb||null);
+  gl.viewport(0,0,dest?.w||screenEl.width,dest?.h||screenEl.height);
+  gl.disable(gl.DEPTH_TEST);gl.depthMask(false);gl.disable(gl.BLEND);
+  const p=g.post;p.use();gl.bindBuffer(gl.ARRAY_BUFFER,g.quad);p.a('vertex',2,gl.FLOAT,false,8,0);
+  bind(0,image.texture);bind(2,halo?.texture||g.white);
+  p.unit('image',0);p.unit('halo',2);p.u('texel',1/image.w,1/image.h);p.u('pass',pass);p.u('exposure',.88);p.u('amount',amount);
+  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.activeTexture(gl.TEXTURE0);gl.enable(gl.DEPTH_TEST);gl.depthMask(true)
+ }
+ function draw(id,right,up,forward,center,lens){
+  if(failedContext===glGeneration)return false;
+  if(!buffers[id]||gl.isContextLost())return false;
+  try{
+   const g=init(),cam=camera(right,up,forward,center,lens);
+   // A lower-resolution planar reflection preserves true parallax and paint/plate updates.
+   const scale=pref.quality===0?.48:pref.quality===2?.86:.70;
+   const w=Math.max(64,Math.round(screenEl.width*scale)),h=Math.max(64,Math.round(screenEl.height*scale));
+   if(!g.mirror||g.mirror.w!==w||g.mirror.h!==h){dispose(g.mirror);g.mirror=target(w,h)}
+   gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.BLEND);gl.disable(gl.CULL_FACE);
+   const accent=[.10,.27,.60];captureEnvironment(g,id,accent);
+   shadowPass(g,id);
+   gl.bindFramebuffer(gl.FRAMEBUFFER,g.mirror.fb);gl.viewport(0,0,w,h);
+   gl.clearColor(.015,.02,.035,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+   drawRoom(g,flipped(cam),id,true,false,accent);
+   renderCar(id,right,up,forward,center,lens,0,0,0,0,true,false,null,0,false,0,0,g.env);
+   const hdr=ensureHDR(g);
+   gl.bindFramebuffer(gl.FRAMEBUFFER,hdr?g.hdr.fb:null);gl.viewport(0,0,screenEl.width,screenEl.height);
+   gl.clearColor(.015,.02,.035,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+   drawRoom(g,cam,id,false,true,accent,false,hdr);
+   renderCar(id,right,up,forward,center,lens,0,0,0,0,false,false,null,0,false,0,0,g.env,hdr);
+   if(hdr){
+    postPass(g,g.bright,g.hdr,null,0,0);
+    postPass(g,g.blur,g.bright,null,1,0);
+    postPass(g,null,g.hdr,g.blur,2,pref.quality===0?.12:.19)
+   }
+   gl.clearColor(0,0,0,0);
+   const error=gl.getError();if(error!==gl.NO_ERROR)throw Error('Garage WebGL error '+error);
+   active=true;return true
+  }catch(e){
+   console.warn('3D garage fallback',e);failedContext=glGeneration;active=false;
+   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,screenEl.width,screenEl.height);gl.clearColor(0,0,0,0);
+   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);return false
+  }
+ }
+ return {draw,get active(){return active},get hdr(){return !!gpu?.hdr}}
+})();
+
 "use strict";
 // Directly served web/ uses the original paths. Pages supplies a byte-indexed
 // implementation with the same interface before loading this script.
@@ -247,7 +653,7 @@ async function initGL(advance=()=>{}){
   if(sim)warmPlayers(sim.cars);else await preview;
  }
 }
-function renderCar(id,r,u,d,center,lens,wheel=0,brake=0,jet=0,night=0,reflection=false,ai=false,driver=null,heading=0,tunnel=false,dt=0,cameraPitch=0){
+function renderCar(id,r,u,d,center,lens,wheel=0,brake=0,jet=0,night=0,reflection=false,ai=false,driver=null,heading=0,tunnel=false,dt=0,cameraPitch=0,studioEnv=null,studioHDR=false){
  const entry=buffers[id],base=entry.near||entry.far;
  const distant=ai&&center[2]>(light?15:pref.quality===2?40:24);
  const buf=distant?entry.far:base,p=CP;
@@ -260,13 +666,13 @@ function renderCar(id,r,u,d,center,lens,wheel=0,brake=0,jet=0,night=0,reflection
  p.u('uMotion',driver?.d||0,heading,driver?(tunnel?2:1):0);
  const track=scene?.track;
  const local=driver&&scene?.probe.available&&pref.quality>0&&!light;
- p.u('uHasLocal',local?1:0);
+ p.u('uHasLocal',local||studioEnv?1:0);p.u('uStudioHDR',studioHDR?1:0);
  if(!driver){
   gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,horizonTexture);gl.activeTexture(gl.TEXTURE0)
  }
  p.u('uPhoto',!driver&&horizonTexture?.available?1:0);
- if(local){
-  gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_CUBE_MAP,scene.probe.maps[scene.probe.read]);
+ if(local||studioEnv){
+  gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_CUBE_MAP,studioEnv||scene.probe.maps[scene.probe.read]);
   gl.activeTexture(gl.TEXTURE0)
  }
  p.u('uCamera',sin(heading),cos(heading),sin(cameraPitch),cos(cameraPitch));
@@ -299,7 +705,7 @@ function renderCar(id,r,u,d,center,lens,wheel=0,brake=0,jet=0,night=0,reflection
   gl.depthMask(true);gl.disable(gl.BLEND)
  }
 }
-let yaw=.785,gyro=0,drag=null,garageAnim=0;
+let yaw=.611,gyro=0,drag=null,garageAnim=0,garageZoom=1,garageLastOrbit=0;
 // Front LED centres for the five coachbuilt cars, in vehicle-local metres.
 const fleetHeadlamps=[[.586,-2.339,.497],[.723,-2.613,.578],[.589,-2.008,.634],[.798,-1.935,.679],[.87,-2.362,.648]];
 // Bodywork and endplates extend beyond the wheelbase. Fit their perspective
@@ -309,7 +715,7 @@ const fleetBounds=[[1.23,-2.53,2.46,1.35],[1.28,-2.78,2.50,1.20],
 function garageRender(){
  if(!dirty&&abs(gyro)<.0005)return;
  ctx.clearRect(0,0,W,H);
- if(!ready)return;
+ if(!ready){$("app").classList.remove("astra-studio");return;}
  hero.hidden=true;lacquer2D.off();
  if(!drag){yaw+=gyro;gyro*=.927}
  dirty=abs(gyro)>.0005||!!drag;
@@ -317,7 +723,7 @@ function garageRender(){
  let cx=b.left+w/2;
  let pitch=.137+.028*(1-sin(yaw)*sin(yaw)),q=sin(yaw),s=cos(yaw),a=sin(pitch),c=cos(pitch);
  const height=[.621,.606,.636,.583,.684,.619,.531,.624,.619,.582,.656,.584,.616,.574,.623,.667,.568,.597,.57,.583,.596,.582,.731,.568,.586][pref.car];
- let f=w*1.42*[1,1.024,.968,.962,1.085,.957,1.029,1.056,.943,.954,.98,1.116,1,1.023,1.042,.962,1.029,1,.93,1,.96,.895,1.067,1,.865][pref.car],d=8.14;
+ let f=w*1.42*[1,1.024,.968,.962,1.085,.957,1.029,1.056,.943,.954,.98,1.116,1,1.023,1.042,.962,1.029,1,.93,1,.96,.895,1.067,1,.865][pref.car]*garageZoom,d=8.14;
  if(W<H&&pref.car>=20){
   const [half,nose,tail,roof]=fleetBounds[pref.car-20],pad=max(10,W*.034);
   let left=Infinity,right=-Infinity;
@@ -332,10 +738,14 @@ function garageRender(){
  let shadow=$('shadow');
  shadow.style.width=(40+46*abs(q))+'%';shadow.style.left=(30-23*abs(q))+'%';shadow.style.transform='rotate('+(-8*sin(yaw*2))+'deg)';
  shadow.style.top=(60-abs(s)*5)+'%';
- gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
- renderCar(pref.car,right,up,forward,center,lens,0,0,0,0,true);
- gl.clear(gl.DEPTH_BUFFER_BIT);
- renderCar(pref.car,right,up,forward,center,lens);
+ const staged=garageStage.draw(pref.car,right,up,forward,center,lens);
+ $('app').classList.toggle('astra-studio',staged);
+ if(!staged){
+  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  renderCar(pref.car,right,up,forward,center,lens,0,0,0,0,true);
+  gl.clear(gl.DEPTH_BUFFER_BIT);
+  renderCar(pref.car,right,up,forward,center,lens);
+ }
  if(abs(s)>.23){
   const head=fleetHeadlamps[pref.car-20],rear=rearAnchors[pref.car];
   const [span,y,z]=head?(s>0?head:[rear[1],rear[5],rear[0]]):[.735,s>0?-2.14:2.2,s>0?.61:.69];
