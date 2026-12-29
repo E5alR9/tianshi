@@ -866,7 +866,8 @@ async function startRace(netRace=null,trial=false,environmentOverride=null,repla
    try{
     if(ready){
      const entry=buffers[id];if(!entry?.far)throw Error('NO_FAR_MESH');
-     if(!entry.near){const generation=glGeneration;const bytes=await bounded(mesh(id,true));if(!live())return;if(!ready||generation!==glGeneration)throw Error('CONTEXT_LOST');if(!entry.near)entry.near=upload(bytes);dirty=true}
+     if(!entry.near&&!entry.nearUnsupported){const generation=glGeneration;const bytes=await bounded(mesh(id,true));if(!live())return;if(!ready||generation!==glGeneration)throw Error('CONTEXT_LOST');if(!entry.near){if(canUploadMesh(bytes))entry.near=upload(bytes);else entry.nearUnsupported=true}dirty=true}
+     if(entry.nearUnsupported)degraded++;
      if(id===prepared.me.model.i&&pref.quality>=4&&hasCinema(id)&&gl.getExtension('OES_element_index_uint')){
       wantCinema(id);const pending=meshData.get('media/cinema'+id+'.bin');if(pending)try{await bounded(pending)}catch{degraded++}
      }

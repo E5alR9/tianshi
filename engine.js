@@ -929,10 +929,20 @@ function drawActualCustomRim(p,source,r){
 }
 
 
+// Width is an on-disk storage property, not a quality tier. Drivers without
+// the WebGL1 uint-index extension can still use the guaranteed 16-bit far LOD.
+function packedIndexBytes(buf){
+ if(!(buf instanceof ArrayBuffer)||buf.byteLength<20)throw Error('mesh length');
+ const h=new DataView(buf),n=h.getUint32(0,true),count=h.getUint32(4,true);
+ if(!n||!count||count%3)throw Error('mesh header');
+ const w=(buf.byteLength-20-n*12)/count;
+ if((w!==2&&w!==4)||(w===2&&n>65536))throw Error('mesh length');
+ return w
+}
+function canUploadMesh(buf){return packedIndexBytes(buf)===2||!!gl.getExtension('OES_element_index_uint')}
 function upload(buf,near=true){
  let [n,count]=new Uint32Array(buf,0,2);
- const wide=buf.byteLength===20+n*12+count*4;
- if(!wide&&buf.byteLength!==20+n*12+count*2)throw Error('mesh length');
+ const wide=packedIndexBytes(buf)===4;
  if(wide&&!gl.getExtension('OES_element_index_uint'))throw Error('32-bit mesh indices unavailable');
  let v=gl.createBuffer(),i=gl.createBuffer();
  gl.bindBuffer(gl.ARRAY_BUFFER,v);gl.bufferData(gl.ARRAY_BUFFER,new Uint8Array(buf,20,n*12),gl.STATIC_DRAW);
@@ -971,11 +981,12 @@ function mesh(id,near){
 }
 function wantNear(id){
  const entry=buffers[id];
- if(!ready||!entry||entry.near||entry.loading||entry.retryAt>performance.now())return;
+ if(!ready||!entry||entry.near||entry.nearUnsupported||entry.loading||entry.retryAt>performance.now())return;
  const fleet=buffers;
  entry.loading=true;
  mesh(id,true).then(data=>{
   if(!ready||buffers!==fleet||gl.isContextLost())return;
+  if(!canUploadMesh(data)){entry.nearUnsupported=true;dirty=true;return}
   entry.near=upload(data);dirty=true;
   if(sim&&state!=='racing')viewRace(sim,0)
  }).catch(()=>{
@@ -1029,7 +1040,7 @@ async function initGL(advance=()=>{}){
   for(const [name,unit] of [['surface',0],['lightMap',1],['signMap',2],['skyPlate',4],['streetEnv',5]])WP.unit(name,unit);
   plates.clear();CP.use();CP.unit('uStreet',0);CP.unit('uPlate',1);CP.unit('uLocalEnv',3);CP.unit('uGarageSky',4);
   scene=null;buffers=far.map((data,id)=>{const b=upload(data,false);if(customRimSupported(id)&&!externalAvailable(id))b.rimSource=data;return {far:b}});
-  if(near)buffers[selected].near=upload(near);
+  if(near){if(canUploadMesh(near))buffers[selected].near=upload(near);else buffers[selected].nearUnsupported=true}
   preparePaint();horizonTexture=courseSky();
   gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.clearColor(0,0,0,0);
   ready=true;dirty=true;resize();$('turnArea').classList.remove('fixed');$('turnArea').setAttribute('aria-label','拖曳旋轉車身');
