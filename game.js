@@ -904,7 +904,7 @@ function hud(s){
  $('metres').style.width=progress+'%';$('progress').textContent=floor(progress)+'%';
  let center=!s.over&&s.manual&&m.v<.4&&s.count<=0?(matchMedia('(pointer:coarse),(max-width:900px)').matches?'按住油門':'按 W 起步'):s.over?'FINISH':s.count>0?min(3,Math.ceil(s.count))+'<small>'+s.track.name+'　'+(s.track.L/1000).toFixed(2)+' km</small>':s.elapsed<.64?'GO':'';
  if($('centerMsg').innerHTML!==center)$('centerMsg').innerHTML=center;$('centerMsg').classList.toggle('pedalHint',s.manual&&m.v<.4&&s.count<=0);
- $('feat').textContent=s.over?'':s.timer>0?s.msg:m.drift>.11?'甩尾  '+round(s.combo)+' PT':m.firing?'氮氣加速':m.draft>.33?'尾流蓄氣':'';
+ $('feat').textContent=s.over?'':s.timer>0?s.msg:m.drift>.11?(s.rigid?'甩尾 + 氮氣':'甩尾  '+round(s.combo)+' PT'):m.firing?'氮氣加速':m.draft>.33?'尾流蓄氣':'';
  $('keyTips').style.opacity=s.elapsed>6?0:1;
  drawMap(s)
 }
