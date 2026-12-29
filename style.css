@@ -421,3 +421,5 @@ body[data-screen=racing] #bay{will-change:transform}
 
 /* Preserve the legacy fallback; a successful real room owns its contact shadows. */
 body[data-screen="garage"] #app.astra-studio #shadow{display:none}
+
+#quality{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;flex:1;max-width:340px}#quality button{min-width:0;padding:8px 5px;font-size:clamp(10px,2.6vw,14px);white-space:nowrap}

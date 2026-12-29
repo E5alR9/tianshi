@@ -152,7 +152,10 @@ void main(){
   float tire=band(seat-.94,.20,.42);
   float repair=smoothstep(.38,.71,patch);
   float aggregate=texture2D(surface,info.xy*.87).g;
-  c*=.74+.27*stone.r+.23*patch+.13*aggregate-.12*tire;
+  c*=.68+.27*stone.r+.23*patch+.20*aggregate-.15*tire;
+  // Sparse wandering repairs in the asphalt, not a repeating clean colour block.
+  float oldPatch=smoothstep(.52,.78,texture2D(surface,info.xy*vec2(.18,.08)).b);
+  c*=1.-.09*oldPatch;
   vec2 worldView=normalize(origin-worldPos).xz;
   float sunPath=pow(max(0.,dot(-worldView,normalize(sun.xz))),8.);
   float wet=.32+.68*smoothstep(.27,.73,patch+.18*(stone.r-.5));
@@ -258,6 +261,9 @@ void main(){
   float style=step(2.225,m),aa=clamp(depth*.0004,.016,.24);
   float az=(m-2.-.23*style)*(6.2831853/.19);
   vec3 normal=vec3(sin(az),0.,cos(az));
+  float wallSun=max(0.,dot(normal,normalize(vec3(sun.x,0.,sun.z))));
+  float facadeWeather=texture2D(surface,worldPos.xz*.043+worldPos.y*vec2(.013,.051)).r;
+  c*=mix(.92+.18*facadeWeather,.71+.21*facadeWeather,night)*mix(.57+.43*wallSun,.81,night);
   vec3 facadeRay=reflect(normalize(worldPos-origin),normal);
   facadeRay.y=abs(facadeRay.y)*.82+.014*(room-.5);
   vec3 reflectedSky=skyColor(normalize(facadeRay));
@@ -268,7 +274,7 @@ void main(){
   glass+=vec3(.12,.082,.057)*smoothstep(.45,1.,f.y)*(.53+room)*(1.-night);
   glass+=vec3(.067,.063,.052)*blinds;
   float occupancy=hash(floor(vec2(id.x*.27,id.y*.48)));
-  float on=smoothstep(.55,.72,room*.35+floorLight*.31+occupancy*.34);
+  float on=smoothstep(.57,.76,room*.35+floorLight*.31+occupancy*.34);
   vec3 office=mix(vec3(.98,.72,.46),vec3(.62,.80,.82),step(.74,room));
   float reflectionBand=.5+.5*cos(worldPos.y*.15+uv.x*.42);
   vec3 coolSky=mix(vec3(.18,.29,.34),vec3(.063,.11,.18),night);
@@ -287,9 +293,11 @@ void main(){
   float reveal=smoothstep(.37,.49,corner);
   float inside=(.51+.19*step(.4,floorLight)+.17*f.y)*(1.-.31*reveal);
   inside+=.11*band(f.y-.88,.035,aa)*(1.-reveal);
-  glass=mix(glass,office*inside,on*(.37+.63*night));
+  glass=mix(glass,office*inside,on*(.28+.72*night));
   c=mix(c,glass,sash*(1.-.5*smoothstep(155.,340.,depth)));
-  c*=1.-.17*(1.-smoothstep(.13,.24,f.y))*(1.-smoothstep(90.,240.,depth));
+  c*=1.-.22*(1.-smoothstep(.13,.24,f.y))*(1.-smoothstep(90.,240.,depth));
+  float edgeDirt=1.-smoothstep(.02,.10,min(min(f.x,1.-f.x),min(f.y,1.-f.y)));
+  c*=1.-.07*edgeDirt*(.45+.55*facadeWeather);
  }else if(m>2.5&&m<3.5){
   float q=fract(info.x*.56-abs(info.y-.5)*.68);
   c=mix(vec3(.095,.103,.108),c,step(q,.47));
@@ -1398,7 +1406,7 @@ const cubeViews=[
  [[1,0,0],[0,-1,0],[0,0,1]],[[-1,0,0],[0,-1,0],[0,0,-1]]
 ];
 function makeStreetProbe(){
- const res=64,fbo=gl.createFramebuffer(),depth=gl.createRenderbuffer(),maps=[];
+ const res=qualityProfile().streetProbe,fbo=gl.createFramebuffer(),depth=gl.createRenderbuffer(),maps=[];
  gl.bindRenderbuffer(gl.RENDERBUFFER,depth);
  gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,res,res);
  for(let i=0;i<2;i++){
@@ -1450,6 +1458,11 @@ function mirrorTarget(scene,width,height){
  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.activeTexture(gl.TEXTURE0);return m
 }
 function drawWorld(s,cam,drivers=s.cars){
+ const profile=qualityProfile();
+ if(scene.probe.res!==profile.streetProbe){
+  for(const tex of scene.probe.maps)gl.deleteTexture(tex);gl.deleteFramebuffer(scene.probe.fbo);gl.deleteRenderbuffer(scene.probe.depth);
+  scene.probe=makeStreetProbe()
+ }
  const t=s.track,w=WP,n=t.N,{first,vbo,tile,signs,sun,illumination,probe}=scene;
  w.use();gl.bindBuffer(gl.ARRAY_BUFFER,vbo);
  for(let i=0;i<3;i++)w.a(['pos','shade','uv'][i],3,gl.FLOAT,false,36,12*i);
@@ -1498,7 +1511,7 @@ function drawWorld(s,cam,drivers=s.cars){
  const distance=mod(s.me.d,t.L),stretch=distance/t.L;
  const waterside=elevatedRoad(t,distance)||t.index!==1&&(stretch<.13||stretch>.91||stretch>.41&&stretch<.51);
  if(waterside&&!cam.grid&&!light&&pref.quality>0){
-  const scale=(pref.quality===2?320:192)/max(screenEl.width,screenEl.height);
+  const scale=profile.water/max(screenEl.width,screenEl.height);
   const mirror=mirrorTarget(scene,max(1,round(screenEl.width*scale)),max(1,round(screenEl.height*scale)));
   if(mirror.complete){
    // The camera and basis are reflected across the real water plane. Points
@@ -1509,7 +1522,7 @@ function drawWorld(s,cam,drivers=s.cars){
    w.u('mirrorInfo',-1,scene.seaLevel,0,0);w.u('lightPower',0,0,0,0);
    const flip=axis=>[axis[0],-axis[1],axis[2]];
    camera({x:cam.p.x,y:2*scene.seaLevel-cam.p.y,z:cam.p.z},flip(cam.r),flip(cam.u),flip(cam.f),cam.lens);
-   scenery(floor(distance/4)-10,pref.quality===2?100:80);
+   scenery(floor(distance/4)-10,profile.waterScene);
    gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,screenEl.width,screenEl.height);
    gl.activeTexture(gl.TEXTURE6);gl.bindTexture(gl.TEXTURE_2D,mirror.tex);gl.activeTexture(gl.TEXTURE0);
    w.u('mirrorInfo',1,scene.seaLevel,1/screenEl.width,1/screenEl.height)
@@ -1522,7 +1535,7 @@ function drawWorld(s,cam,drivers=s.cars){
   const y=car?car.y+car.ramp:0,height=fade?((1+y*1.4)/fade-1)/1.4:y;
   w.u('car'+i,car?car.x:100,car?mod(car.d,t.L):0,height,car?.slip||0)
  }
- const len=[69,95,122][pref.quality];
+ const len=profile.road;
  const behind=!cam.grid?7:s.count>2?len-10:s.count>1?floor(len*.5):7;
  scenery(floor(s.me.d/4)-behind,len)
 }
@@ -1778,7 +1791,7 @@ function fallbackRoad(s,c,group){
  const line=(a,b,weight,color)=>{if(!a||!b)return;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.lineWidth=weight;ctx.strokeStyle=color;ctx.stroke()};
  compatibilityBridges(t,c,m.d);
  let surf=slabTexture(night);
- for(let i=start+(light?40:[52,67,95][pref.quality]);i>=start;i--){
+ for(let i=start+(light?40:qualityProfile().compat);i>=start;i--){
   let a=i*4,b=a+4,ia=mod(i,t.N),f=ia/t.N,P=p(a,0,0);
   // The closest four-metre slab frequently crosses the camera. Clip its near
   // edge before projection instead of exposing the background below the HUD.

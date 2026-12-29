@@ -202,6 +202,11 @@ void main(){
  vec3 sun=onRoad?uSun:normalize(vec3(-.63,.67,-.39));
  float night=uMood.x,tunnel=step(1.5,uMotion.z),lit=1.-uMood.y;
  float rough=(m==10.||m==16.||m==19.)?3.3:(m==3.||m==4.||m==7.)?1.65:.36;
+ // Road cars share the same nonuniform finish, with a cheaper stable field
+ // instead of the studio's per-pixel four-area-light integration.
+ float worn=(.5+.5*sin(p.x*13.7+sin(p.y*8.1))*sin(p.z*21.3-p.y*11.7));
+ float fine=(.5+.5*sin(p.x*92.+p.y*43.)*sin(p.z*58.-p.y*67.));
+ if(onRoad)rough+=m==1.||m==12.?.14+.70*worn:m==10.?1.2:.28*worn;
  vec3 env=vec3(.23,.26,.33);
  if(!onRoad){
   env=showroom(R,m==2.);
@@ -222,13 +227,22 @@ void main(){
  vec3 warm=mix(vec3(1.,.87,.71),vec3(.68,.77,.99),night);
  vec3 fill=mix(vec3(.22,.265,.34),vec3(.16,.20,.31),night);
  vec3 irradiance=fill*(1.00+.73*hemi)+warm*direct*mix(.80,.30,night);
- if(tunnel>.5)irradiance=vec3(.22,.29,.34)*(.88+.70*hemi);
+ if(onRoad){
+  fill=mix(vec3(.135,.17,.225),vec3(.095,.13,.20),night);
+  irradiance=fill*(.66+.94*hemi)+warm*direct*mix(.96,.32,night);
+ }
+ if(tunnel>.5)irradiance=vec3(.145,.185,.23)*(.67+.76*hemi);
  float alignment=max(0.,dot(ray,sun));
  vec3 specSun=warm*lit*(1.-tunnel)*mix(1.,.14,night);
  vec3 envLinear=env*env,linearColor;
  if(m==1.||m==12.){
   vec3 pigment=m==12.?vec3(.93,.092,.039):uPaint;
   vec3 base=pigment*pigment;
+  if(onRoad){
+   float dust=(1.-smoothstep(.10,.46,p.z))*smoothstep(.45,.92,abs(p.x));
+   base=mix(base,vec3(.083,.067,.052),dust*(.025+.075*worn));
+   base*=.96+.056*worn+.010*(fine-.5);
+  }
   float coat=.085+.80*pow(1.-facing,3.6);
   vec3 metallic=mix(vec3(.25),pigment,.52);
   linearColor=base*irradiance*ao*(1.-.50*coat);
@@ -265,12 +279,14 @@ void main(){
   float sweep=.5+.5*clamp((p.z/uAxle.z-1.)/max(.16,radial),-1.,1.);
   linearColor=envLinear*metal+vec3(.063,.069,.078)*irradiance*ao+specSun*pow(alignment,95.)*.44;
   linearColor+=vec3(.11,.125,.14)*lathed*(.075+.69*sweep*sweep)*(.37+.63*lit)*(1.-.57*night);
+  if(onRoad)linearColor*=.91+.12*worn+.026*sin(length(local.yz)*405.+local.x*69.);
  }else if(m==10.){
   float radius=length(local.yz)/uAxle.z;
   float side=smoothstep(.35,.86,abs(dot(N,transverse)));
   float shoulder=smoothstep(.88,.97,radius)*(1.-smoothstep(.98,1.015,radius));
   float bead=1.-smoothstep(.010,.030,abs(radius-.791));
-  float rubber=(.018+.010*side+.011*shoulder+.006*bead)*(.46+.82*hemi)*ao;
+  float rubber=(.014+.009*side+.010*shoulder+.004*bead)*(.48+.78*hemi)*ao;
+  if(onRoad){float tread=abs(sin(atan(local.z,local.y)*46.+local.x*93.));rubber*=.92+.12*fine+.09*worn-.12*shoulder*tread;}
   linearColor=vec3(.94,.97,1.)*rubber+envLinear*(.012+.058*edge+.025*shoulder);
  }else if(m==8.||m==9.||m==13.){
   vec3 lamp=m==8.?vec3(.84,.94,1.):m==13.?vec3(1.,.40,.045):mix(vec3(.79,.058,.052),vec3(1.,.19,.095),uWheel.y);

@@ -35,7 +35,7 @@ function readPortableSave(raw){
  const file=JSON.parse(raw),save=saveDefaults();
  fields(file,[...Object.keys(save),'plate','paint','fps','bgm','vol']);
  requireValue(Object.hasOwn(file,'car'));
- const ranges={car:lastCar,track:lastTrack,level:2,mode:3,camera:1,quality:2,
+ const ranges={car:lastCar,track:lastTrack,level:2,mode:3,camera:1,quality:4,
   total:1e9,wins:1e9,crowns:1e9,jumps:1e9,top:10000};
  for(const [key,hi] of Object.entries(ranges)){
   if(Object.hasOwn(file,key))save[key]=number(file[key],hi,true)
@@ -89,6 +89,7 @@ function replacePortableSave(storage,current,next){
 const getSave=()=>{try{return JSON.parse(localStorage.getItem(saveKey))||{}}catch{return {}}};
 let pref=Object.assign(saveDefaults(),getSave());
 if(!Number.isInteger(pref.car)||!carlist[pref.car])pref.car=0;
+if(!Number.isInteger(pref.quality)||pref.quality<0||pref.quality>4)pref.quality=1;
 pref.plate=cleanPlate(pref.plate)||rollPlate();
 paint=carlist.map(({i})=>{
  const saved=pref.paint?.[i];
@@ -558,10 +559,10 @@ function gpuInfo(){
 }
 function config(back=closePanel){
  const row=(label,key,opt,n)=>'<div class="row"><span>'+label+'</span>'+switchset(key,opt,n)+'</div>';
- dialog('遊戲設定',(!sim?row('對手','level',['入門','標準','高手'],pref.level):'')+row('畫質','quality',['流暢','平衡','精細'],pref.quality)+row('視角','cam',['追車','廣角'],pref.camera)+row('音效','snd',['關閉','開啟'],+pref.sound)+
+ dialog('遊戲設定',(!sim?row('對手','level',['入門','標準','高手'],pref.level):'')+row('畫質','quality',['低','中','高','極高','最高'],pref.quality)+row('視角','cam',['追車','廣角'],pref.camera)+row('音效','snd',['關閉','開啟'],+pref.sound)+
  row('油門','driveStyle',['手動','自動'],+pref.auto)+row('顯示 FPS','perfToggle',['關閉','開啟'],+!!pref.fps)+'<div class="row"><span>背景音樂</span><div class="choices"><button id="radioSettings">車載音樂</button></div></div><p class="device"><b id="resolution"></b><br><span id="renderer"></span></p>'+
  '<p><b>操作</b>　左右方向鍵或 A、D 轉向，按住空白鍵配合轉向甩尾，放開後出彎加速。手動油門用 W 或 ↑，Shift 使用氮氣，S 煞車，C 換視角，Esc 暫停。</p><p><b>觸控</b>　左手轉向，右手按住甩尾或氮氣。藍色晶體補充氮氣，藍色加速帶衝刺，橘色斜坡飛躍。</p><div class="actions">'+(!sim?'<button class="secondary" id="againMovie">重播車剪</button>':'')+'<button class="primary" id="done">完成</button></div>',back);
- $('renderer').textContent=gpuInfo();$('resolution').textContent='渲染解析度　'+renderSize();
+ $('renderer').textContent=gpuInfo()+' · '+qualityProfile().label+(pref.quality===4?' · '+ '高階硬體目標':'');$('resolution').textContent='渲染解析度　'+renderSize();
  $('radioSettings').onclick=()=>radio.show(()=>config(back));
  if($('againMovie'))$('againMovie').onclick=()=>{closePanel();introFilm.show(true)};
  listen('driveStyle',i=>{pref.auto=!!i;if(sim){controls();resize();viewRace(sim,0)}persist();config(back)});

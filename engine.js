@@ -261,7 +261,7 @@ void main(){
   gl.bindBuffer(gl.ARRAY_BUFFER,v);gl.bufferData(gl.ARRAY_BUFFER,geometry.data,gl.STATIC_DRAW);
   gl.activeTexture(gl.TEXTURE0);
   const stone=stoneTexture(),white=makeTexture(1,1,new Uint8Array([255,255,255,255]));
-  const shadow=target(512,512);
+  const shadow=target(qualityProfile().shadow,qualityProfile().shadow);
   const quad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,quad);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
   const half=gl.getExtension('OES_texture_half_float'),floatColor=gl.getExtension('EXT_color_buffer_half_float');
   const linear=gl.getExtension('OES_texture_half_float_linear');
@@ -317,8 +317,9 @@ void main(){
  }
 
  function captureEnvironment(g,id,accent){
-  if(g.env)return;
-  const n=256,cube=gl.createTexture(),fb=gl.createFramebuffer(),depth=gl.createRenderbuffer();
+  if(g.env&&g.envSize===qualityProfile().garageProbe)return;
+  if(g.env)gl.deleteTexture(g.env);g.env=null;
+  const n=qualityProfile().garageProbe,cube=gl.createTexture(),fb=gl.createFramebuffer(),depth=gl.createRenderbuffer();
   g.envSize=n;
   gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_CUBE_MAP,cube);
   for(let i=0;i<6;i++)gl.texImage2D(gl.TEXTURE_CUBE_MAP_POSITIVE_X+i,0,gl.RGBA,n,n,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
@@ -344,7 +345,9 @@ void main(){
   gl.activeTexture(gl.TEXTURE0);gl.deleteFramebuffer(fb);gl.deleteRenderbuffer(depth);g.env=cube
  }
  function ensureHDR(g){
-  if(!g.half)return false;
+  if(!qualityProfile().hdr||!g.half){
+   dispose(g.hdr);dispose(g.bright);dispose(g.blur);g.hdr=g.bright=g.blur=null;return false
+  }
   let w=screenEl.width,h=screenEl.height;
   if(g.hdr&&g.hdr.w===w&&g.hdr.h===h)return true;
   dispose(g.hdr);dispose(g.bright);dispose(g.blur);g.hdr=g.bright=g.blur=null;
@@ -372,25 +375,29 @@ void main(){
   try{
    const g=init(),cam=camera(right,up,forward,center,lens);
    // A lower-resolution planar reflection preserves true parallax and paint/plate updates.
-   const scale=pref.quality===0?.48:pref.quality===2?.86:.70;
+   const profile=qualityProfile(),scale=profile.garageMirror;
    const w=Math.max(64,Math.round(screenEl.width*scale)),h=Math.max(64,Math.round(screenEl.height*scale));
-   if(!g.mirror||g.mirror.w!==w||g.mirror.h!==h){dispose(g.mirror);g.mirror=target(w,h)}
+   if(scale>0&&(!g.mirror||g.mirror.w!==w||g.mirror.h!==h)){dispose(g.mirror);g.mirror=target(w,h)}
+   if(scale===0&&g.mirror){dispose(g.mirror);g.mirror=null}
+   if(g.shadow.w!==profile.shadow){dispose(g.shadow);g.shadow=target(profile.shadow,profile.shadow);g.shadowVehicle=null;}
    gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.BLEND);gl.disable(gl.CULL_FACE);
    const accent=[.10,.27,.60];captureEnvironment(g,id,accent);
    shadowPass(g,id);
-   gl.bindFramebuffer(gl.FRAMEBUFFER,g.mirror.fb);gl.viewport(0,0,w,h);
-   gl.clearColor(.015,.02,.035,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-   drawRoom(g,flipped(cam),id,true,false,accent);
-   renderCar(id,right,up,forward,center,lens,0,0,0,0,true,false,null,0,false,0,0,g.env);
+   if(g.mirror){
+    gl.bindFramebuffer(gl.FRAMEBUFFER,g.mirror.fb);gl.viewport(0,0,w,h);
+    gl.clearColor(.015,.02,.035,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    drawRoom(g,flipped(cam),id,true,false,accent);
+    renderCar(id,right,up,forward,center,lens,0,0,0,0,true,false,null,0,false,0,0,g.env);
+   }
    const hdr=ensureHDR(g);
    gl.bindFramebuffer(gl.FRAMEBUFFER,hdr?g.hdr.fb:null);gl.viewport(0,0,screenEl.width,screenEl.height);
    gl.clearColor(.015,.02,.035,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-   drawRoom(g,cam,id,false,true,accent,false,hdr);
+   drawRoom(g,cam,id,false,!!g.mirror,accent,false,hdr);
    renderCar(id,right,up,forward,center,lens,0,0,0,0,false,false,null,0,false,0,0,g.env,hdr);
    if(hdr){
     postPass(g,g.bright,g.hdr,null,0,0);
     postPass(g,g.blur,g.bright,null,1,0);
-    postPass(g,null,g.hdr,g.blur,2,pref.quality===0?.12:.19)
+    postPass(g,null,g.hdr,g.blur,2,profile.bloom)
    }
    gl.clearColor(0,0,0,0);
    const error=gl.getError();if(error!==gl.NO_ERROR)throw Error('Garage WebGL error '+error);
@@ -528,9 +535,17 @@ function preparePaint(){
   pic.src=assets.url('media/probe'+i+'.webp')
  })
 }
+const renderProfiles=Object.freeze([
+ {label:'低',scale:.78,minDpr:.8,pixels:830000,canvas:510000,lod:17,road:69,compat:52,streetProbe:32,water:0,waterScene:65,garageMirror:0,garageProbe:128,shadow:256,hdr:false,bloom:0},
+ {label:'中',scale:1.2,minDpr:.8,pixels:1700000,canvas:940000,lod:28,road:95,compat:67,streetProbe:64,water:192,waterScene:80,garageMirror:.52,garageProbe:256,shadow:512,hdr:true,bloom:.13},
+ {label:'高',scale:1.8,minDpr:1,pixels:3600000,canvas:2200000,lod:40,road:122,compat:95,streetProbe:128,water:320,waterScene:100,garageMirror:.70,garageProbe:256,shadow:512,hdr:true,bloom:.19},
+ {label:'極高',scale:2.25,minDpr:1.25,pixels:5200000,canvas:3000000,lod:58,road:156,compat:112,streetProbe:256,water:512,waterScene:122,garageMirror:.85,garageProbe:512,shadow:1024,hdr:true,bloom:.21},
+ {label:'最高',scale:3,minDpr:1.5,pixels:8294400,canvas:4000000,lod:90,road:192,compat:126,streetProbe:512,water:768,waterScene:150,garageMirror:1,garageProbe:1024,shadow:2048,hdr:true,bloom:.24}
+]);
+function qualityProfile(){return renderProfiles[pref.quality]||renderProfiles[1]}
 let renderScale=1,light=false,lowTime=0,fastTime=0;
 function adaptive(dt){
- if(pref.quality===2||!dt||sim.count>2.45)return;
+ if(pref.quality>=2||!dt||sim.count>2.45)return;
  lowTime=dt>.042?lowTime+dt:max(0,lowTime-dt*.7);
  fastTime=dt<.023?fastTime+dt:max(0,fastTime-dt);
  if(lowTime>1.05&&renderScale>.64){
@@ -546,10 +561,10 @@ function resize(){
   const box=$('speedo').getBoundingClientRect();
   if(box.width&&box.left<W*.63)hudClearance=box.top
  }
- let quality=pref.quality,scale=quality===0?.78:quality===2?1.8:1.2;
- ratio=Math.min(Math.max(.8,devicePixelRatio),scale,Math.sqrt([830000,1700000,3600000][quality]/(W*H)));
+ const profile=qualityProfile(),limitSize=gl?Math.min(gl.getParameter(gl.MAX_RENDERBUFFER_SIZE),gl.getParameter(gl.MAX_TEXTURE_SIZE)):4096;
+ ratio=Math.min(Math.max(profile.minDpr,devicePixelRatio),profile.scale,Math.sqrt(profile.pixels/(W*H)),limitSize/Math.max(W,H));
  if(sim&&ready)ratio*=renderScale;screenEl.width=round(W*ratio);screenEl.height=round(H*ratio);
- let dr=ready?Math.min(1.5,ratio):Math.min(1.35,ratio,Math.sqrt([510000,940000,2200000][quality]/(W*H)))*renderScale;
+ let dr=ready?Math.min(1.5,ratio):Math.min(1.35,ratio,Math.sqrt(profile.canvas/(W*H)))*renderScale;
  layer.width=round(W*dr);layer.height=round(H*dr);ctx.setTransform(dr,0,0,dr,0,0);
  if(gl)gl.viewport(0,0,screenEl.width,screenEl.height);
  dirty=true
@@ -655,7 +670,7 @@ async function initGL(advance=()=>{}){
 }
 function renderCar(id,r,u,d,center,lens,wheel=0,brake=0,jet=0,night=0,reflection=false,ai=false,driver=null,heading=0,tunnel=false,dt=0,cameraPitch=0,studioEnv=null,studioHDR=false){
  const entry=buffers[id],base=entry.near||entry.far;
- const distant=ai&&center[2]>(light?15:pref.quality===2?40:24);
+ const distant=ai&&center[2]>(light?15:qualityProfile().lod);
  const buf=distant?entry.far:base,p=CP;
  if(!distant&&!entry.near)wantNear(id);
  p.use();gl.bindBuffer(gl.ARRAY_BUFFER,buf.v);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,buf.i);
