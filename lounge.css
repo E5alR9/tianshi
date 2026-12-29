@@ -723,3 +723,6 @@
 @media(orientation:portrait) and (max-width:420px){
  #race[data-touch-mode="0"] #driveHint{bottom:calc(var(--foot) + 4px);max-width:min(58vw,220px);font-size:clamp(10px,3.4vw,12px);line-height:1.2;padding:5px 8px;white-space:normal;pointer-events:none}
 }
+
+/* Optional/unavailable catalogue thumbnail is explicit and never shown as an endless load. */
+#brandCatalog .brandCatalogCover.unavailable::before{content:"暫無車圖";color:#cad6e7;font-size:clamp(11px,1.6vmin,14px);z-index:0}

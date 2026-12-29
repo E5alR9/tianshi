@@ -356,7 +356,23 @@ function markSelected(button,selected){
 }
 const fleet=$('fleet'),pages=$('fleetPages'),perPage=5,numPages=Math.ceil(carlist.length/perPage);
 $('totalCars').textContent=pad(carlist.length);
-fleet.innerHTML=carlist.map(c=>'<button class="car'+(c.full.length>9?' longName':'')+'" data-car="'+c.i+'"><img alt="" draggable="false" src="'+assets.url('media/card'+c.i+'.webp')+'"><span>'+c.full+'</span></button>').join('');
+// New model thumbnails may be absent or still decoding; never let an optional image
+// prevent the entire garage from opening. Placeholder is labelled, not another real car.
+const fleetCardPlaceholder='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 144"><rect width="256" height="144" rx="8" fill="#101d2d"/><path d="M60 79l10-22 26-8h51l24 16 23 8v17H60zM84 79a10 10 0 1 0 0 .1m87-.1a10 10 0 1 0 0 .1" fill="none" stroke="#7d91ab" stroke-width="4" stroke-linejoin="round"/><text x="128" y="110" fill="#c5d2e3" font-size="15" font-family="sans-serif" text-anchor="middle">暫無車圖</text></svg>');
+function buildFleetCard(c){
+ const b=document.createElement('button'),img=document.createElement('img'),label=document.createElement('span');
+ b.type='button';b.className='car'+(c.full.length>9?' longName':'');b.dataset.car=String(c.i);
+ img.alt='';img.draggable=false;label.textContent=c.full;b.append(img,label);
+ const key='media/card'+c.i+'.webp';
+ const unavailable=()=>{if(img.dataset.coverMissing)return;img.dataset.coverMissing='true';img.alt='暫無車圖';img.src=fleetCardPlaceholder};
+ img.addEventListener('error',unavailable,{once:true});
+ try{
+  if(typeof packed!=='undefined'&&packed.has(key))packed.image(img,key,true).catch(unavailable);
+  else{const url=assets.url(key);if(url)img.src=url;else unavailable()}
+ }catch{unavailable()}
+ return b
+}
+fleet.replaceChildren(...carlist.map(buildFleetCard));
 pages.innerHTML=Array.from({length:numPages},(_,i)=>{
  const lo=pad(i*perPage+1),hi=pad(min(carlist.length,(i+1)*perPage));
  return '<button aria-controls="fleet" aria-label="車款 '+lo+' 至 '+hi+'">'+lo+'–'+hi+'</button>'
@@ -1354,7 +1370,8 @@ select(pref.car);setSound();resize();introFilm.bind(async advance=>{
   function modelBrand(c){
     // New explicit metadata wins. Existing replicas store brand · generation
     // in style; original car names are fictional brand names, not real labels.
-    const label=String(c.brand||c.manufacturer||(c.replica?String(c.style||'').split('·')[0]:c.name)||'其他').trim();
+    const explicit=[c.brand,c.manufacturer].find(v=>typeof v==='string'&&v.trim());
+    const label=String(explicit||(c.replica?String(c.style||'').split('·')[0]:c.name)||'').trim().replace(/\s+/g,' ')||'其他';
     const key=canonical(label);
     return {key:(c.replica?'replica:':'original:')+key,label:pretty[key]||label};
   }
@@ -1362,8 +1379,8 @@ select(pref.car);setSound();resize();introFilm.bind(async advance=>{
     // Optional future catalog metadata; never invent stock/tuned alternatives.
     // A playable variant remains its own existing carlist ID; brand groups
     // naturally collect stock and tuned entries under the same manufacturer.
-    const explicit=typeof c.variantLabel==='string'?c.variantLabel:(typeof c.variant==='string'?c.variant:'');
-    if(explicit.trim())return explicit.trim();
+    const explicit=[c.variantLabel,c.variant].find(v=>typeof v==='string'&&v.trim());
+    if(explicit)return explicit.trim();
     return c.variantType==='stock'?'原廠版':c.variantType==='tuned'?'改裝版':'';
   }
   function groups(){
@@ -1395,9 +1412,17 @@ select(pref.car);setSound();resize();introFilm.bind(async advance=>{
   function attachCover(img,c){
     // Packed thumbnails load on visible catalogue cards, never new meshes.
     const key='media/card'+c.i+'.webp';
-    const image=()=>{img.loading='eager';img.addEventListener('load',()=>img.closest('.brandCatalogCover')?.classList.add('loaded'),{once:true});if(typeof packed!=='undefined'&&packed.has(key)){packed.image(img,key,true).catch(()=>{img.hidden=true})}
-      else if(typeof assets!=='undefined'&&assets.url){img.src=assets.url(key)}
-      else img.hidden=true};
+    const image=()=>{
+      img.loading='eager';const cover=img.closest('.brandCatalogCover');
+      const unavailable=()=>{img.hidden=true;cover?.classList.remove('loaded');cover?.classList.add('unavailable')};
+      img.addEventListener('load',()=>{if(!img.hidden){cover?.classList.remove('unavailable');cover?.classList.add('loaded')}},{once:true});
+      img.addEventListener('error',unavailable,{once:true});
+      try{
+        if(typeof packed!=='undefined'&&packed.has(key)){packed.image(img,key,true).catch(unavailable)}
+        else if(typeof assets!=='undefined'&&assets.url){const url=assets.url(key);if(url)img.src=url;else unavailable()}
+        else unavailable()
+      }catch{unavailable()}
+    };
     if('IntersectionObserver' in window&&watch){
       img._brandLoad=image;watch.observe(img);
     }else image();
