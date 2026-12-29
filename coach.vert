@@ -1,6 +1,8 @@
 precision highp float;
 attribute vec3 aPos,aNor;
 attribute vec2 aMat;
+attribute vec2 aExtUV;varying vec2 extUV;
+uniform float uExternalRig;uniform vec3 uExtHub[4];
 uniform vec3 uRight,uUp,uLook,uCenter,uAxle;
 uniform vec4 uLens,uWheel;
 varying vec3 eye,nrm,p;
@@ -46,7 +48,7 @@ void plasticDent(inout vec3 v,inout vec3 n){
 void main(){
  p=aPos*.0001;
  vec3 n=aNor;
- mat=aMat.x;local=p;
+ mat=aMat.x;local=p;extUV=aExtUV;
  // Plate corners carry signed texture coordinates in the two spare normal components.
  if(aMat.x==28.){
    local.xz=aNor.xz*.5+.5;
@@ -69,13 +71,16 @@ void main(){
    bool caliper=aMat.y>4.5;
    float group=caliper?aMat.y-4.:aMat.y;
    float y=group<2.5?-uAxle.x:uAxle.y;
+   vec3 hub=vec3(sign(p.x)*uDynamics.w,y,uAxle.z);
+   if(uExternalRig>.5)for(int j=0;j<4;j++)if(abs(group-float(j+1))<.1)hub=uExtHub[j];
+   y=hub.y;
    float spin=caliper?0.:uWheel.x;
    vec2 sc=vec2(sin(spin),cos(spin));
    mat2 w=mat2(sc.y,sc.x,-sc.x,sc.y);
-   p.yz=w*(p.yz-vec2(y,uAxle.z))+vec2(y,uAxle.z);
+   p.yz=w*(p.yz-hub.yz)+hub.yz;
    n.yz=w*n.yz;
-   local.yz-=vec2(y,uAxle.z);
-   float track=sign(p.x)*uDynamics.w;
+   local.yz-=hub.yz;
+   float track=hub.x;
    if(group<2.5){
      float tangent=tan(uDynamics.x);
      float angle=atan(tangent/(1.-track*tangent/(uAxle.x+uAxle.y)));

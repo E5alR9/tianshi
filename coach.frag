@@ -1,6 +1,9 @@
 precision highp float;
 varying vec3 eye,nrm,p,local;
-varying float mat;
+varying float mat;varying vec2 extUV;
+uniform sampler2D uExtTex;uniform vec4 uExtColor,uExtPBR;uniform vec3 uExtEmission;
+uniform float uExternal,uExtSample,uExtPaint,uExtBlend,uExtFast;
+float externalAlpha(){return uExternal>.5&&uExtBlend>.5?uExtColor.a*(uExtSample>.5?texture2D(uExtTex,extUV).a:1.):1.;}
 uniform vec3 uPaint,uMotion,uSun;
 uniform vec3 uRight,uUp,uLook,uAxle;
 uniform vec4 uWheel,uProbe,uCamera;
@@ -98,6 +101,13 @@ float studioG(float nv,float nl,float r){float k=(r+1.)*(r+1.)*.125;return nv/(n
 // Calibrated material properties from the original VANTA Blender project.
 // Colour overrides remain selectable paint; the material itself stays metallic.
 void filmProps(float m,out vec3 base,out float metal,out float rough,out float coat,out vec3 emission){
+ if(uExternal>.5){
+  vec3 factor=uExtPaint>.5?pow(max(uPaint,vec3(.001)),vec3(2.2)):uExtColor.rgb;
+  base=factor*(uExtSample>.5?pow(max(texture2D(uExtTex,extUV).rgb,vec3(0.)),vec3(2.2)):vec3(1.));
+  metal=clamp(uExtPBR.x,0.,1.);rough=clamp(uExtPBR.y,.045,1.);coat=clamp(uExtPBR.z,0.,1.);emission=uExtEmission;
+  if(m==9.)emission*=1.+1.65*uWheel.y;
+  return;
+ }
  base=vec3(.012,.016,.023);metal=.46;rough=.24;coat=.21;emission=vec3(0.);
  if(m==1.){base=pow(max(uPaint,vec3(.001)),vec3(2.2));metal=.68;rough=.21;coat=.48;}
  else if(m==2.){base=vec3(.004,.008,.018);metal=.21;rough=.115;coat=.52;}
@@ -159,8 +169,9 @@ vec3 studioFinish(vec3 N,vec3 V,vec3 R,float m,vec3 existing){
  float nv=max(.035,dot(n,v)),fine=studioGrain(p*105.),macro=studioGrain(p*8.);
  float rough=.32,metal=0.;vec3 base=vec3(.023,.028,.033),f0=vec3(.04);
  bool painted=m==1.||m==12.,glass=m==2.||m==15.||m==22.,rubber=m==10.,metallic=m==6.||m==7.||m==27.;
- float coat=0.;
- if(painted){
+ float coat=0.;vec3 sourceEmission=vec3(0.);
+ if(uExternal>.5){filmProps(m,base,metal,rough,coat,sourceEmission);f0=mix(vec3(.04),base,metal);}
+ else if(painted){
   vec3 pigment=m==12.?vec3(.93,.092,.039):uPaint;
   base=pow(pigment,vec3(2.2))*.80+.008;
   // A low-frequency orange-peel roughness field and a restrained, clean lower-sill dust film.
@@ -195,9 +206,9 @@ vec3 studioFinish(vec3 N,vec3 V,vec3 R,float m,vec3 existing){
   base=vec3(.018,.022,.028)*(.82+.27*macro+.07*fine);
   rough=.55+.19*macro;f0=vec3(.04);
  }
- if(uCinema>.5){vec3 emission;filmProps(m,base,metal,rough,coat,emission);f0=mix(vec3(.04),base,metal);if(m==1.)rough+=.018*(fine-.5);}
+ if(uCinema>.5&&uExternal<.5){vec3 emission;filmProps(m,base,metal,rough,coat,emission);f0=mix(vec3(.04),base,metal);if(m==1.)rough+=.018*(fine-.5);}
  applyLivedSurface(m,livedSurface(m),base,rough,coat);
- if(painted||metallic||uCinema>.5)f0=mix(vec3(.04),base,metal);
+ if(painted||metallic||uCinema>.5||uExternal>.5)f0=mix(vec3(.04),base,metal);
  vec3 c=base*(.15+.12*max(n.z,0.))*(rubber?.86:1.);
  vec3 coatF=studioF(vec3(.04),nv);
  vec4 envTex=textureCube(uLocalEnv,r,rough*6.);
@@ -228,7 +239,7 @@ vec3 studioFinish(vec3 N,vec3 V,vec3 R,float m,vec3 existing){
  }
  if(painted)c*=.985+.036*(fine-.5);
  if(rubber)c*=.76+.24*smoothstep(.06,.35,p.z);
- return max(c,vec3(0.));
+ return max(c+sourceEmission,vec3(0.));
 }
 vec3 studioTone(vec3 x){
  x=max(x,vec3(0.))*.88;
@@ -275,7 +286,7 @@ void main(){
  float worn=(.5+.5*sin(p.x*13.7+sin(p.y*8.1))*sin(p.z*21.3-p.y*11.7));
  float fine=(.5+.5*sin(p.x*92.+p.y*43.)*sin(p.z*58.-p.y*67.));
  vec2 condition=vec2(0.);
- if(onRoad&&uPhysical>.5){vec3 fb,fe;float fm,fr,fc;filmProps(m,fb,fm,fr,fc,fe);condition=livedSurface(m);rough=clamp(fr+condition.y,.085,.95)*6.3;}
+ if(onRoad&&(uPhysical>.5||(uExternal>.5&&uExtFast<.5))){vec3 fb,fe;float fm,fr,fc;filmProps(m,fb,fm,fr,fc,fe);condition=livedSurface(m);rough=clamp(fr+condition.y,.085,.95)*6.3;}
   else if(onRoad)rough+=m==1.||m==12.?.14+.70*worn:m==10.?1.2:.28*worn;
  vec3 env=vec3(.23,.26,.33);
  if(!onRoad){
@@ -378,7 +389,7 @@ void main(){
   // Higher tiers use metallic/roughness GGX and separate coating instead of
   // the low-tier baked colour/specular approximation. The world itself remains
   // real-time WebGL; this is not a path-traced Cycles renderer.
-  if(onRoad&&uPhysical>.5){
+  if(onRoad&&(uPhysical>.5||(uExternal>.5&&uExtFast<.5))){
    vec3 base,emission;float metal,perceptual,coat;
    filmProps(m,base,metal,perceptual,coat,emission);
    applyLivedSurface(m,condition,base,perceptual,coat);
@@ -401,14 +412,15 @@ void main(){
  if(!onRoad&&uHasLocal>.5){
   vec3 material=studioFinish(N,V,R,m,linearColor);
   if(uWheel.w<0.)material*=.76;
-  gl_FragColor=vec4(uStudioHDR>.5?material:studioTone(material),1.);
+  gl_FragColor=vec4(uStudioHDR>.5?material:studioTone(material),externalAlpha());
   return;
  }
-  vec3 c=onRoad&&uPhysical>.5?studioTone(linearColor):sqrt(max(linearColor,vec3(0.)));
+  if(uExternal>.5&&(!onRoad||uExtFast>.5)){vec3 b,e;float mt,rr,cc;filmProps(m,b,mt,rr,cc,e);linearColor=b*(1.-mt)*irradiance*ao+envLinear*studioF(mix(vec3(.04),b,mt),facing)*(1.1-.4*rr)+e;}
+ vec3 c=onRoad&&(uPhysical>.5||(uExternal>.5&&uExtFast<.5))?studioTone(linearColor):sqrt(max(linearColor,vec3(0.)));
  if(!onRoad){
   // Roll off the top of the clearcoat response by luminance while retaining
   // the selected pigment's channel ratios in bright panels.
-  if(m==1.||m==12.){
+  if(uExternal<.5&&(m==1.||m==12.)){
    vec3 base=m==12.?vec3(.93,.092,.039):uPaint;
    c=mix(c,studioLacquer(N,R,facing,base,env),.86);
   }
@@ -423,6 +435,6 @@ void main(){
   if(peak>.87)c*=(.87+.13*(1.-exp(-(peak-.87)/.13)))/peak;
  }
  c+=vec3(.13,.32,.58)*uWheel.z*(1.-smoothstep(.10,.47,p.z))*.39;
- if(uWheel.w<0.)gl_FragColor=vec4(c*.75,.23*max(0.,1.-1.8*p.z));
- else gl_FragColor=vec4(c,1.);
+ if(uWheel.w<0.)gl_FragColor=vec4(c*.75,.23*max(0.,1.-1.8*p.z)*externalAlpha());
+ else gl_FragColor=vec4(c,externalAlpha());
 }

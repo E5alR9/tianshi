@@ -446,7 +446,7 @@ const gridMovie=(()=>{
  function warm(){
   if(!compatMode||ready||state!=='garage')return;
   const cup=pref.mode===2&&pref.savedCup,id=cup?cup.car:pref.car;
-  warmAngles(pref.mode===1||pref.mode===3?[id]:cup?cup.roster:raceGrid(carlist[id]));
+  const roster=pref.mode===1||pref.mode===3?[id]:cup?cup.roster:raceGrid(carlist[id]);warmAngles(roster);if(roster.some(externalAvailable))return;
   if(pref.mode===3||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const route=cup?cup.round:pref.mode===2?0:pref.track;
   gridFinish.warm(route,id);load(src(route,id,pref.mode))
@@ -463,7 +463,7 @@ const gridMovie=(()=>{
  }
  function start(s){
   stop();
-  if(ready||!s.count||s.steadyStart)return;
+  if(ready||!s.count||s.steadyStart||s.cars.some(c=>externalAvailable(c.model.i)))return;
   const clip=load(src(s.track.index,s.me.model.i,s.mode));
   const tint=gridFinish.warm(s.track.index,s.me.model.i);
   run=s;frame=0;painted=-1;stalled=performance.now();
@@ -599,6 +599,7 @@ function config(back=closePanel){
  const r=typeof rtStatus==='function'?rtStatus():null;
  $('rayStatus').textContent='光追　'+(!pref.rayTrace?'已關閉':pref.quality!==4?'需要最高畫質':!sim?'進入賽道後啟用':r?.active?'運算中（'+r.cars+' 台車）':r?.state==='unsupported'?'裝置不支援，使用一般渲染':r?.state==='error'?'載入失敗，使用一般渲染':r?.state==='loading'?'正在載入加速資料':'準備中');
  $('radioSettings').onclick=()=>radio.show(()=>config(back));
+ const credits=document.createElement('button');credits.className='secondary';credits.id='assetCredits';credits.textContent='關於・模型授權';$('done').parentElement.insertBefore(credits,$('done'));credits.onclick=()=>{dialog('模型來源及授權',"<p><b>PULSE LT / LC-LMDH</b><br>原始模型 <a href=\"https://sketchfab.com/3d-models/porsche-963-lmdh-hypercar-d786aa263a804254aa92543dda11dba0\" target=\"_blank\" rel=\"noopener\">Porsche 963 LMDh Hypercar</a>，作者 <a href=\"https://sketchfab.com/kilianhoffmann13\" target=\"_blank\" rel=\"noopener\">kilianhoffmann13</a>。採用 <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0 國際授權</a>。</p><p>LibreCorsa 衍生版本 LC-LMDH：優化、重新塗裝、移除原有塗裝編號與標誌、獨立車輪和轉向組件、移除空氣千斤頂動畫。<a href=\"https://github.com/librecorsa/librecorsa/blob/main/CREDITS.md\" target=\"_blank\" rel=\"noopener\">LibreCorsa 授權來源</a>。</p><p>天馳修改：轉換座標與遊戲網格格式、分級簡化、保留材質 UV、煞車卡鉗與虛構車牌、車輪尺寸對應物理、重新繪製預覽。不代表原作者、Porsche 或 LibreCorsa 贊助或認可本遊戲。</p><div class=\"actions\"><button class=\"primary\" id=\"creditsBack\">返回設定</button></div>",()=>config(back));$('creditsBack').onclick=()=>config(back)};
  if($('againMovie'))$('againMovie').onclick=()=>{closePanel();introFilm.show(true)};
  listen('realPhysics',i=>{pref.rigidTest=!!i;persist();config(back);toast(pref.rigidTest?'下次開始將使用真實物理':'下次開始將回到正式賽事')});
  listen('touchDriveMode',i=>{pref.touchMode=i;touchLane=sim?limit(round(sim.me.x/4.5),-1,1):0;clearKeys();if(i===1)requestTilt();else tiltBase=null;applyTouchMode();if(sim){controls();resize();viewRace(sim,0)}persist();config(back)});
