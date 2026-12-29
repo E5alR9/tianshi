@@ -714,7 +714,7 @@ function startRace(netRace=null){
  const real=!netRace&&pref.rigidTest;
  if(real&&!ready){toast('剛體巡航需要 WebGL 3D 模式');return}
  if(real&&!window.TianshiRigid){const prior=state;toast('正在載入真正物理引擎…',2600);loadRigidRuntime().then(()=>{if(state===prior&&pref.rigidTest)startRace()}).catch(()=>toast('物理引擎載入失敗，請再試一次'));return}
- if(sim?.rigid)sim.rigid.dispose();
+ if(sim?.rigid)sim.rigid.dispose();clearDamageGeometry();
  renderScale=1;light=false;lowTime=fastTime=0;fpsStart=0;fpsFrames=0;$('perf').hidden=true;
  closePanel();clearKeys();touchLane=0;tiltBase=null;tiltAxis=0;state='racing';radio.use('race');let t=netRace?.track||tracks[cup?cup.round:pref.track];
  sim=netRace||newRace(carlist[pref.car],t,real&&pref.mode===3?0:pref.mode,cup?cup.level:pref.level,cup?.roster,livery(carlist[pref.car],paint[pref.car],pref.plate));
@@ -731,7 +731,7 @@ function startRace(netRace=null){
  if(!netRace&&!real)gridMovie.start(sim);last=performance.now();if(sim.count>0)sfx('tick')
 }
 function garage(){
- gridMovie.stop();closePanel();clearKeys();if(sim?.rigid)sim.rigid.dispose();sim=null;cup=null;state='garage';rasterBay();radio.use('lobby');document.body.dataset.screen=state;bay.style.cssText='';$('garage').hidden=false;$('race').hidden=true;dirty=true;select(pref.car);resize();soundFrame()
+ gridMovie.stop();closePanel();clearKeys();if(sim?.rigid)sim.rigid.dispose();clearDamageGeometry();sim=null;cup=null;state='garage';rasterBay();radio.use('lobby');document.body.dataset.screen=state;bay.style.cssText='';$('garage').hidden=false;$('race').hidden=true;dirty=true;select(pref.car);resize();soundFrame()
 }
 function paused(){
  if(sim?.online){online.pause();return}
@@ -1006,7 +1006,7 @@ function loop(now){
   }catch{}
   if(state!=='racing'){requestAnimationFrame(loop);return}
   if(sim.online){online.frame(sim,inputs,dt);adaptive(dt);viewRace(sim,min(dt,.1))}
-  else if(sim.rigid){elapsed+=dt;while(elapsed>=1/120&&!sim.over){sim.rigid.step(inputs,1/120);elapsed-=1/120}adaptive(dt);viewRace(sim,min(dt,.1))}
+  else if(sim.rigid){elapsed+=dt;while(elapsed>=1/120&&!sim.over){sim.rigid.step(inputs,1/120);elapsed-=1/120}sim.rigid.flushDamageShell?.();adaptive(dt);viewRace(sim,min(dt,.1))}
   else{
   dt=gridMovie.tick(sim,now,dt);elapsed+=dt;
   while(elapsed>=1/120&&!sim.over){step(sim,inputs,1/120,sfx);elapsed-=1/120}

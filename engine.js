@@ -422,6 +422,7 @@ void main(){
  return {draw,get active(){return active},get hdr(){return !!gpu?.hdr}}
 })();
 
+const DAMAGE_WORKER_SOURCE="/* Isolated candidate; no production integration. Generated from dent-model and subdivide-contact. */\n(function(global){\n'use strict';\nconst MAX_DENTS=8;\nconst finite=x=>typeof x==='number'&&Number.isFinite(x),clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),dot=(a,b)=>a.reduce((n,x,i)=>n+x*b[i],0),norm=a=>{const len=Math.hypot(...a);return len>1e-8?a.map(x=>x/len):[0,0,1]},add=(a,b)=>a.map((x,i)=>x+b[i]),mul=(a,s)=>a.map(x=>x*s),sub=(a,b)=>a.map((x,i)=>x-b[i]);\nfunction sanitizeDent(e){if(!e||!Array.isArray(e.point)||!Array.isArray(e.normal)||e.point.length!==3||e.normal.length!==3||!e.point.every(finite)||!e.normal.every(finite)||!finite(e.radius)||!finite(e.depth)||Math.hypot(...e.normal)<.01||Math.abs(e.point[0])>5||Math.abs(e.point[1])>5||Math.abs(e.point[2])>5||e.radius<=0||e.depth<=0)return null;const radius=clamp(e.radius,.10,1.30);return {point:e.point.slice(),normal:norm(e.normal),radius,depth:clamp(e.depth,0,radius*.28),energy:finite(e.energy)?e.energy:0,impulse:finite(e.impulse)?e.impulse:0,speed:finite(e.speed)?e.speed:0,age:finite(e.age)?e.age:0}}\nfunction dentUniforms(events){const dents=(Array.isArray(events)?events:[]).map(sanitizeDent).filter(Boolean).slice(0,MAX_DENTS),centerRadius=new Float32Array(MAX_DENTS*4),normalDepth=new Float32Array(MAX_DENTS*4);dents.forEach((d,i)=>{centerRadius.set([...d.point,d.radius],i*4);normalDepth.set([...d.normal,d.depth],i*4)});return {count:dents.length,centerRadius,normalDepth};}\n/** CPU mirror for validation/geometry tests. Original arrays never mutated.\n * Non-chassis group returns exact input values. Actual wheel/caliper transforms\n * remain outside dent math. Each vehicle owns its events list/uniform values. */\nfunction dentVertex(position,normal,group,events){let p=position.slice(),n=normal.slice();if(group!==0)return {position:p,normal:n};for(const e of events.slice(0,MAX_DENTS)){const c=sanitizeDent(e);if(!c)continue;const r=c.radius,nr=Math.max(.12,r*.72),a=c.normal,d=sub(p,c.point),along=dot(d,a),tangent=sub(d,mul(a,along));const radial2=dot(tangent,tangent)/(r*r)+along*along/(nr*nr);if(radial2<1){const t=1-radial2,disp=mul(a,-c.depth),grad=mul(add(mul(tangent,1/(r*r)),mul(a,along/(nr*nr))),-4*t);const denominator=Math.max(.20,1+dot(grad,disp));const nn=sub(n,mul(grad,dot(disp,n)/denominator));if(dot(nn,nn)>1e-5)n=norm(nn);p=add(p,mul(disp,t*t));}}\n const delta=sub(p,position),len=Math.hypot(...delta);if(len>.45)p=add(position,mul(delta,.45/len));return {position:p,normal:n};}\n\n\n// Geometry-only adaptive subdivision. It does NOT move any vertex away from\n// its original triangle surface; the same dent shader produces deformation.\n// Restrict to groups0, homogeneous legacy role. New midpoint normals preserve\n// original smooth shading; plate normals contain encoded UV and are linear.\nfunction subdivideBodyMeshForDamage(input,events,{maxEdge=.25,maxAdded=3000,maxVertices=65535}={}){\n const original=new Uint8Array(input),d=new DataView(original.buffer,original.byteOffset,original.byteLength),n=d.getUint32(0,true),count=d.getUint32(4,true),off=20+n*12,indexBytes=(original.length-off)/count;\n if((indexBytes!==2&&indexBytes!==4)||n>=maxVertices||count%3!==0)return null;\n const dents=events.map(sanitizeDent).filter(Boolean).slice(0,8);if(!dents.length)return null;\n const pos=[],nor=[],roles=[],groups=[],spare=[],indices=[];for(let i=0;i<n;i++){const at=20+i*12;pos.push([d.getInt16(at,true),d.getInt16(at+2,true),d.getInt16(at+4,true)]);nor.push([d.getInt8(at+6),d.getInt8(at+7),d.getInt8(at+8)]);roles.push(d.getUint8(at+9));groups.push(d.getUint8(at+10));spare.push(d.getUint8(at+11));}\n const mids=new Map(),limit=maxEdge*10000,dist=(a,b)=>Math.hypot(...pos[a].map((v,k)=>v-pos[b][k]));\n function midpoint(a,b){let key=a<b?a+':'+b:b+':'+a;if(mids.has(key))return mids.get(key);const i=pos.length;if(i>=maxVertices||i-n>=maxAdded)throw Error('subdivision budget');pos.push(pos[a].map((v,k)=>Math.round((v+pos[b][k])*.5)));const q=nor[a].map((v,k)=>(v+nor[b][k])*.5),l=Math.hypot(...q),uv=roles[a]===28;nor.push(q.map(v=>Math.round(uv?v:l>1e-5?v*127/l:v)));roles.push(roles[a]);groups.push(groups[a]);spare.push(0);mids.set(key,i);return i}\n function eligible(a,b,c){if(groups[a]||groups[b]||groups[c]||roles[a]!==roles[b]||roles[a]!==roles[c])return false;return dents.some(e=>{const r=(e.radius+.18)*10000;return e.point.every((p,k)=>Math.min(pos[a][k],pos[b][k],pos[c][k])<=p*10000+r&&Math.max(pos[a][k],pos[b][k],pos[c][k])>=p*10000-r)})}\n function split(a,b,c,depth=0){if(!eligible(a,b,c)||depth>18){indices.push(a,b,c);return}const lens=[dist(a,b),dist(b,c),dist(c,a)],max=Math.max(...lens);if(max<=limit){indices.push(a,b,c);return}if(lens[0]===max){let m=midpoint(a,b);split(a,m,c,depth+1);split(m,b,c,depth+1)}else if(lens[1]===max){let m=midpoint(b,c);split(a,b,m,depth+1);split(a,m,c,depth+1)}else{let m=midpoint(c,a);split(a,b,m,depth+1);split(m,b,c,depth+1)}}\n const ix=i=>indexBytes===2?d.getUint16(off+i*indexBytes,true):d.getUint32(off+i*indexBytes,true);\n try{for(let i=0;i<count;i+=3)split(ix(i),ix(i+1),ix(i+2));}catch(e){if(e.message==='subdivision budget')return null;throw e}\n if(pos.length===n)return null;const bytes=pos.length>65535?4:indexBytes,out=new Uint8Array(20+12*pos.length+bytes*indices.length),v=new DataView(out.buffer);out.set(original.subarray(0,20+n*12));v.setUint32(0,pos.length,true);v.setUint32(4,indices.length,true);for(let i=n;i<pos.length;i++){let at=20+i*12;for(let k=0;k<3;k++){v.setInt16(at+k*2,pos[i][k],true);v.setInt8(at+6+k,nor[i][k])}v.setUint8(at+9,roles[i]);v.setUint8(at+10,groups[i]);v.setUint8(at+11,spare[i])}const start=20+12*pos.length;indices.forEach((x,i)=>bytes===2?v.setUint16(start+i*2,x,true):v.setUint32(start+i*4,x,true));return {bytes:out,addedVertices:pos.length-n,addedTriangles:(indices.length-count)/3,indexBytes:bytes};\n}\n\nglobal.TianshiDamageMesh=Object.freeze({MAX_DENTS,sanitizeDent,dentUniforms,dentVertex,subdivideBodyMeshForDamage});\n})(globalThis);\n\n\nself.onmessage=({data:m})=>{try{const r=TianshiDamageMesh.subdivideBodyMeshForDamage(m.bytes,m.events,m.options);const bytes=r?.bytes.buffer||null;self.postMessage({id:m.id,bytes},bytes?[bytes]:[])}catch(error){self.postMessage({id:m.id,bytes:null,error:String(error)})}};";
 "use strict";
 // Directly served web/ uses the original paths. Pages supplies a byte-indexed
 // implementation with the same interface before loading this script.
@@ -589,7 +590,7 @@ function program(v,f){
   gl.attachShader(p,a)
  }
  gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
- return {use(){gl.useProgram(p)},unit(name,n){gl.uniform1i(gl.getUniformLocation(p,name),n)},a(name,count,t,n,stride,offset){let i=att[name]??(att[name]=gl.getAttribLocation(p,name));if(i>=0){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,count,t,n,stride,offset)}},u(name,...val){let l=un[name]??(un[name]=gl.getUniformLocation(p,name));gl['uniform'+val.length+'f'](l,...val)}}
+ return {use(){gl.useProgram(p)},unit(name,n){gl.uniform1i(gl.getUniformLocation(p,name),n)},a(name,count,t,n,stride,offset){let i=att[name]??(att[name]=gl.getAttribLocation(p,name));if(i>=0){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,count,t,n,stride,offset)}},u(name,...val){let l=un[name]??(un[name]=gl.getUniformLocation(p,name));gl['uniform'+val.length+'f'](l,...val)},v4(name,val){let l=un[name]??(un[name]=gl.getUniformLocation(p,name));gl.uniform4fv(l,val)}}
 }
 /* Opt-in hybrid rays: actual existing far-LOD triangle BVH, bounded stackless
  traversal on WebGL float textures. No extra CPU or GPU work while disabled. */
@@ -739,7 +740,9 @@ function rtPrepare(){
 function rtScene(s,cam,group){
  const {track:t,me}=s;rtHybrid.active=rtPrepare();
  if(!rtHybrid.active)return false;
- const candidates=[me,...group.filter(c=>c!==me).sort((a,b)=>Math.abs(a.d-me.d)-Math.abs(b.d-me.d))].slice(0,3);
+ // The static triangle BVH atlas stores intact meshes. Do not trace a phantom
+ // undamaged silhouette for a dented car; the deformed car renders normally.
+ const candidates=[me,...group.filter(c=>c!==me).sort((a,b)=>Math.abs(a.d-me.d)-Math.abs(b.d-me.d))].filter(c=>!c.damage?.length).slice(0,3);
  rtHybrid.cars=candidates.map(c=>{
   const pose=carPose(t,c,cam),axes=[[1,0,0],[0,1,0],[0,0,1]].map(a=>pose.mat(a));
   const basis=[0,1,2].map(i=>axes.map(a=>a[i]));
@@ -771,7 +774,7 @@ function upload(buf,near=true){
  for(let j=0;j<n;j++)if(data.getUint8(j*12+10)===1&&data.getUint8(j*12+9)===10){
   const x=data.getInt16(j*12,true)*.0001;left=min(left,x);right=max(right,x)
  }
- const result={v,i,count,indexType:wide?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT,cinema:wide,ax:[...new Float32Array(buf,8,3)],halfWidth:Number.isFinite(left)?abs((right+left)*.5):.84};
+ const result={v,i,count,vertexCount:n,source:near?buf:null,indexType:wide?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT,cinema:wide,ax:[...new Float32Array(buf,8,3)],halfWidth:Number.isFinite(left)?abs((right+left)*.5):.84};
  if(near){
   const rims=[];
   for(let j=0;j<count;j+=3){
@@ -871,14 +874,49 @@ async function initGL(advance=()=>{}){
   if(sim)warmPlayers(sim.cars);else await preview;
  }
 }
+const dentUniformCache=new WeakMap(),damageMeshes=new Map(),damageJobs=new Map();let damageWorker=null,damageJobId=0;
+function releaseDamageMesh(driver){const r=damageMeshes.get(driver);if(!r)return;damageMeshes.delete(driver);damageJobs.delete(r.id);if(r.mesh&&gl){gl.deleteBuffer(r.mesh.v);gl.deleteBuffer(r.mesh.i);if(r.mesh.rims)gl.deleteBuffer(r.mesh.rims)}}
+function clearDamageGeometry(){for(const driver of damageMeshes.keys())releaseDamageMesh(driver);damageJobs.clear();if(damageWorker){damageWorker.terminate();damageWorker=null}}
+function getDamageWorker(){
+ if(damageWorker)return damageWorker;
+ if(typeof Worker==='undefined'||typeof DAMAGE_WORKER_SOURCE==='undefined')return null;
+ try{const url=URL.createObjectURL(new Blob([DAMAGE_WORKER_SOURCE],{type:'application/javascript'}));damageWorker=new Worker(url);URL.revokeObjectURL(url);
+  damageWorker.onmessage=({data})=>{const rec=damageJobs.get(data.id);damageJobs.delete(data.id);if(!rec||damageMeshes.get(rec.driver)!==rec||!gl||gl.isContextLost())return;rec.pending=false;if(!data.bytes)return;try{const mesh=upload(data.bytes,false);mesh.cinema=rec.base.cinema;mesh.filmMaterials=rec.base.filmMaterials;mesh.halfWidth=rec.base.halfWidth;rec.mesh=mesh;dirty=true}catch(e){console.warn('Dent mesh fallback',e)}};
+  damageWorker.onerror=()=>{damageJobs.clear();damageWorker?.terminate();damageWorker=null};return damageWorker
+ }catch{return null}
+}
+function damagedGeometry(base,driver,distant,ai){
+ if(!driver?.damage?.length){if(driver)releaseDamageMesh(driver);return {mesh:base,cap:1}}
+ const nearest=sim?.cars?.filter(c=>c!==sim.me&&c.damage?.length).sort((a,b)=>abs(a.d-sim.me.d)-abs(b.d-sim.me.d))[0];
+ // High-detail film surface already has dense geometry. Keep only player and
+ // nearest damaged rival adaptive buffers to bound mobile memory and CPU.
+ if(distant||ai&&driver!==nearest||!base.source){releaseDamageMesh(driver);return {mesh:base,cap:.07}}
+ if(base.cinema&&base.vertexCount>150000){releaseDamageMesh(driver);return {mesh:base,cap:1}}
+ let rec=damageMeshes.get(driver);if(!rec||rec.base!==base||rec.revision!==driver.damageRevision||rec.events!==driver.damage){
+  releaseDamageMesh(driver);rec={driver,base,revision:driver.damageRevision,events:driver.damage,id:++damageJobId,pending:true,mesh:null};damageMeshes.set(driver,rec);
+  const worker=getDamageWorker();if(worker){const bytes=base.source.slice(0),canWide=!!gl.getExtension('OES_element_index_uint');damageJobs.set(rec.id,rec);try{worker.postMessage({id:rec.id,bytes,events:driver.damage,options:{maxEdge:.25,maxAdded:3000,maxVertices:canWide?base.vertexCount+3000:65535}},[bytes])}catch{damageJobs.delete(rec.id);rec.pending=false}}else rec.pending=false;
+ }
+ return {mesh:rec.mesh||base,cap:rec.mesh?1:.07}
+}
+function bindDents(p,driver,buf,cap=1){
+ const events=driver?.damage,count=Math.min(8,events?.length||0);p.u('uDentCount',count);if(!count)return;
+ let cache=dentUniformCache.get(driver);
+ if(!cache||cache.events!==events||cache.revision!==driver.damageRevision||cache.mesh!==buf||cache.cap!==cap){
+  const centers=new Float32Array(32),normals=new Float32Array(32);
+  for(let i=0;i<count;i++){const e=events[i],k=i*4;centers.set([e.point[0],e.point[1],e.point[2],e.radius],k);normals.set([e.normal[0],e.normal[1],e.normal[2],Math.min(e.depth,cap)],k)}
+  cache={events,revision:driver.damageRevision,mesh:buf,cap,centers,normals};dentUniformCache.set(driver,cache)
+ }
+ // Every draw owns its uniforms, even when identical cars share one buffer.
+ p.v4('uDentCenterRadius[0]',cache.centers);p.v4('uDentNormalDepth[0]',cache.normals)
+}
 function renderCar(id,r,u,d,center,lens,wheel=0,brake=0,jet=0,night=0,reflection=false,ai=false,driver=null,heading=0,tunnel=false,dt=0,cameraPitch=0,studioEnv=null,studioHDR=false){
  const entry=buffers[id],base=vehicleMesh(id,ai);
  const distant=ai&&center[2]>(light?15:qualityProfile().lod);
- const buf=distant?entry.far:base,p=CP;
+ const damage=damagedGeometry(distant?entry.far:base,driver,distant,ai),buf=damage.mesh,p=CP;
  if(!distant&&!entry.near)wantNear(id);
  p.use();gl.bindBuffer(gl.ARRAY_BUFFER,buf.v);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,buf.i);
  p.a('aPos',3,gl.SHORT,false,12,0);p.a('aNor',3,gl.BYTE,true,12,6);p.a('aMat',2,gl.UNSIGNED_BYTE,false,12,9);
- p.u('uRigid',driver?.phys?1:0);
+ bindDents(p,driver,buf,damage.cap);p.u('uRigid',driver?.phys?1:0);
  if(driver?.phys){
   for(let j=0;j<4;j++){
    const w=driver.phys.wheels[j];p.u('uRigidCenter['+j+']',...w.center);p.u('uRigidRest['+j+']',...w.rest);p.u('uRigidRotation['+j+']',...w.rotation);p.u('uRigidKnuckle['+j+']',...w.knuckle)
@@ -1296,7 +1334,7 @@ function viewRace(s,dt){
  }else fallbackRoad(s,cam,group);
  if(!cam.grid&&!s.rigid)drawEffects(s,cam,group,dt)
 }
-screenEl.addEventListener('webglcontextlost',ev=>{ev.preventDefault();glGeneration++;ready=false;screenEl.style.display='none';hero.hidden=false;setFallbackView();dirty=true;showColors();if(sim)warmPlayers(sim.cars);else gridMovie.warm()});
+screenEl.addEventListener('webglcontextlost',ev=>{ev.preventDefault();clearDamageGeometry();glGeneration++;ready=false;screenEl.style.display='none';hero.hidden=false;setFallbackView();dirty=true;showColors();if(sim)warmPlayers(sim.cars);else gridMovie.warm()});
 screenEl.addEventListener('webglcontextrestored',()=>{screenEl.style.display='';initGL()});
 
 // A parked car may have no animation frames needing a redraw. Retry its

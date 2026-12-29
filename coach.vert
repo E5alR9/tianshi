@@ -11,6 +11,38 @@ uniform vec3 uRigidCenter[4],uRigidRest[4];
 uniform vec4 uRigidRotation[4],uRigidKnuckle[4];
 vec3 qrot(vec4 q,vec3 x){return x+2.*cross(q.xyz,cross(q.xyz,x)+q.w*x);}
 varying vec3 local;
+// Eight bounded, plastic contact dents, supplied independently for each car.
+// Centers/radii/depths are meters in original mesh coordinates (x lateral,y
+// longitudinal,z up). Directions point outward. No time animation/pose lock.
+uniform float uDentCount;
+uniform vec4 uDentCenterRadius[8];
+uniform vec4 uDentNormalDepth[8];
+void plasticDent(inout vec3 v,inout vec3 n){
+ vec3 original=v;
+ for(int j=0;j<8;j++){
+  if(float(j)<uDentCount){
+   vec4 cr=uDentCenterRadius[j],nd=uDentNormalDepth[j];
+   float radius=max(.10,cr.w),nr=max(.12,radius*.72);
+   vec3 axis=normalize(nd.xyz),d=v-cr.xyz;
+   float longitudinal=dot(d,axis);vec3 tangent=d-axis*longitudinal;
+   float radial2=dot(tangent,tangent)/(radius*radius)+longitudinal*longitudinal/(nr*nr);
+   if(radial2<1.){
+    float t=1.-radial2,depth=min(max(nd.w,0.),radius*.28);
+    vec3 displacement=-axis*depth;
+    vec3 gradient=-4.*t*(tangent/(radius*radius)+axis*longitudinal/(nr*nr));
+    // Jacobian rank-one inverse transpose for a smooth, displaced surface.
+    // Depth bounded relative to radius prevents individual dent foldover.
+    float denominator=max(.20,1.+dot(gradient,displacement));
+    vec3 nn=n-gradient*(dot(displacement,n)/denominator);
+    if(dot(nn,nn)>.00001)n=normalize(nn);
+    v+=displacement*t*t;
+   }
+  }
+ }
+ vec3 total=v-original;
+ if(dot(total,total)>.2025)v=original+normalize(total)*.45;
+}
+
 void main(){
  p=aPos*.0001;
  vec3 n=aNor;
@@ -20,6 +52,8 @@ void main(){
    local.xz=aNor.xz*.5+.5;
    n=vec3(0.,sign(aNor.y),0.);
  }
+ // Only body group zero; UVs/local preserve the original plate/paint mapping.
+ if(aMat.y<.5&&uDentCount>.5)plasticDent(p,n);
  if(uRigid>.5){
    if(aMat.y>.5){
     bool caliper=aMat.y>4.5;float group=caliper?aMat.y-4.:aMat.y;
