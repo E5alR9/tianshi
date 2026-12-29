@@ -16,6 +16,15 @@ window.TIANSHI_MUSIC={
   {title:'Velocity Fracture',packed:'soundtrack/gemini05.mp3',seconds:65,level:.82},
   {title:'Redline Reactor',packed:'soundtrack/gemini06.mp3',seconds:67,level:.82},
   {title:'Solar Velocity',packed:'soundtrack/gemini08.mp3',seconds:66,level:.82},
-  {title:'Infinite Horizon',packed:'soundtrack/gemini10.mp3',seconds:71,level:.82}
+  {title:'Infinite Horizon',packed:'soundtrack/gemini10.mp3',seconds:71,level:.82},
+  {title:'Garage Ignition',packed:'soundtrack/gemini11.mp3',seconds:96,level:0.86},
+  {title:'Piston Bounce',packed:'soundtrack/gemini12.mp3',seconds:92,level:0.65},
+  {title:'Lowride Launch',packed:'soundtrack/gemini13.mp3',seconds:78,level:0.87},
+  {title:'Midnight Relay',packed:'soundtrack/gemini14.mp3',seconds:61,level:0.87},
+  {title:'Blackline Pursuit',packed:'soundtrack/gemini15.mp3',seconds:78,level:0.92},
+  {title:'Dark Conduit',packed:'soundtrack/gemini16.mp3',seconds:67,level:0.86},
+  {title:'Circuit Overvoltage',packed:'soundtrack/gemini17.mp3',seconds:63,level:0.92},
+  {title:'Chrome Parallax',packed:'soundtrack/gemini18.mp3',seconds:61,level:0.88},
+  {title:'Neon Vortex',packed:'soundtrack/gemini19.mp3',seconds:95,level:0.81}
  ]
 };
