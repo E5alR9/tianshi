@@ -1536,7 +1536,7 @@ function drawWorld(s,cam,drivers=s.cars){
   w.u('car'+i,car?car.x:100,car?mod(car.d,t.L):0,height,car?.slip||0)
  }
  const len=profile.road;
- const behind=!cam.grid?7:s.count>2?len-10:s.count>1?floor(len*.5):7;
+ const behind=s.rigid?floor(len*.50):!cam.grid?7:s.count>2?len-10:s.count>1?floor(len*.5):7;
  scenery(floor(s.me.d/4)-behind,len)
 }
 function poly(a,col){

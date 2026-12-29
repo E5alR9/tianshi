@@ -6,7 +6,10 @@ uniform vec4 uLens,uWheel;
 varying vec3 eye,nrm,p;
 varying float mat;
 uniform vec4 uDynamics;
-uniform float uPitch;
+uniform float uPitch,uRigid;
+uniform vec3 uRigidCenter[4],uRigidRest[4];
+uniform vec4 uRigidRotation[4],uRigidKnuckle[4];
+vec3 qrot(vec4 q,vec3 x){return x+2.*cross(q.xyz,cross(q.xyz,x)+q.w*x);}
 varying vec3 local;
 void main(){
  p=aPos*.0001;
@@ -17,7 +20,17 @@ void main(){
    local.xz=aNor.xz*.5+.5;
    n=vec3(0.,sign(aNor.y),0.);
  }
- if(aMat.y>.5){
+ if(uRigid>.5){
+   if(aMat.y>.5){
+    bool caliper=aMat.y>4.5;float group=caliper?aMat.y-4.:aMat.y;
+    for(int j=0;j<4;j++)if(abs(group-float(j+1))<.1){
+     vec3 d=p-uRigidRest[j],phys=vec3(-d.y,d.z,-d.x);
+     vec4 rotation=caliper?uRigidKnuckle[j]:uRigidRotation[j];
+     vec3 r=qrot(rotation,phys),nn=qrot(rotation,vec3(-n.y,n.z,-n.x));
+     p=uRigidCenter[j]+vec3(-r.z,-r.x,r.y);n=vec3(-nn.z,-nn.x,nn.y);local.yz-=uRigidRest[j].yz;
+    }
+   }
+ }else if(aMat.y>.5){
    // Groups 5–8 are fixed calipers on the same hubs as wheel groups 1–4.
    bool caliper=aMat.y>4.5;
    float group=caliper?aMat.y-4.:aMat.y;

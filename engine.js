@@ -705,6 +705,12 @@ function renderCar(id,r,u,d,center,lens,wheel=0,brake=0,jet=0,night=0,reflection
  if(!distant&&!entry.near)wantNear(id);
  p.use();gl.bindBuffer(gl.ARRAY_BUFFER,buf.v);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,buf.i);
  p.a('aPos',3,gl.SHORT,false,12,0);p.a('aNor',3,gl.BYTE,true,12,6);p.a('aMat',2,gl.UNSIGNED_BYTE,false,12,9);
+ p.u('uRigid',driver?.phys?1:0);
+ if(driver?.phys){
+  for(let j=0;j<4;j++){
+   const w=driver.phys.wheels[j];p.u('uRigidCenter['+j+']',...w.center);p.u('uRigidRest['+j+']',...w.rest);p.u('uRigidRotation['+j+']',...w.rotation);p.u('uRigidKnuckle['+j+']',...w.knuckle)
+  }
+ }
  p.u('uCinema',buf.cinema?1:0);p.u('uPhysical',pref.quality>=3?1:0);p.u('uAxle',...buf.ax);p.u('uRight',...r);p.u('uUp',...u);p.u('uLook',...d);p.u('uCenter',...center);
  p.u('uDynamics',driver?.rack||0,driver?.lean||0,driver?.heave||0,base.halfWidth);
  p.u('uPitch',driver?bodyPitch(scene.track,driver):0);
@@ -739,7 +745,7 @@ function renderCar(id,r,u,d,center,lens,wheel=0,brake=0,jet=0,night=0,reflection
  // Two earlier samples of the actual rim mesh give the player's fast spokes
  // finite exposure. Fixed calipers, tyres and the rest of the body stay sharp.
  const shutter=driver&&!ai&&!light&&pref.quality!==0?min(dt*.65,1/72)*driver.v/base.ax[2]:0;
- if(shutter>.28&&buf.rimCount&&!buf.cinema){
+ if(shutter>.28&&buf.rimCount&&!buf.cinema&&!driver?.phys){
   gl.enable(gl.BLEND);gl.depthMask(false);
   gl.blendFunc(gl.CONSTANT_ALPHA,gl.ONE_MINUS_CONSTANT_ALPHA);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,buf.rims);
@@ -811,6 +817,12 @@ function glow(x,y,r,rgb,amp){
 function chaseCamera(s,film=false,width=W,height=H){
  const W=film?896:width,H=film?504:height;
  const t=s.track,m=s.me,narrow=W<H,factor=film||pref.camera===0?1:1.22;
+ if(s.rigid&&m.phys&&!film){
+  const h=m.phys.heading,far=(narrow?7.5:7.2)*factor,alt=(narrow?3.:2.45)*factor,a=m.phys.origin;
+  const p={x:a.x-sin(h)*far,y:max(a.y+alt,t.view(m.d,m.x).y+1.65),z:a.z-cos(h)*far};
+  const focus=narrow?min(W*1.08,H*.82):min(W*.86,H*.99);
+  return {p,y:h,pitch:atan2(a.y+.55-p.y,far+8),focus,origin:W*.5,horiz:H*(narrow?.52:.50)}
+ }
  const pull=limit(s.elapsed/.86,0,1),shift=pull*pull*(3-2*pull);
  let far=(narrow?6.98-.53*shift:7.75-1.01*shift)*factor,up=(narrow?3.02-.64*shift:2.38-.49*shift)*factor;
 
@@ -903,6 +915,7 @@ function bodyMount(t,c,x,y,z){
  return [cos(c.lean)*x-sin(c.lean)*zp,yp,.48+c.heave+sin(c.lean)*x+cos(c.lean)*zp]
 }
 function carPose(t,c,cam){
+ if(c.phys){const a=c.phys.origin,mat=o=>c.phys.basis.map(axis=>dot(o,axis));return {a,v:cam.view(a),mat,ref:cam.project({...a,y:a.y+.48})}}
  let a=t.view(c.d,c.x,c.y+c.ramp+.009),q=a.h+c.slip,s=sin(q),k=cos(q),pitch=Math.atan(a.g)+wheelPitch(t,c);
  let A=[-k,0,s],B=[-s*cos(pitch),-sin(pitch),-k*cos(pitch)],Z=[-s*sin(pitch),cos(pitch),-k*sin(pitch)];
  let mat=o=>[dot(o,A),dot(o,B),dot(o,Z)];
@@ -1042,6 +1055,7 @@ function drawGridPlate(s,at,g,video){
 // Store fades on this camera only, never on the synchronised driver state.
 function visibleDrivers(s,cam){
  const m=s.me;
+ if(s.rigid)return s.cars.filter(c=>c===m||c.phys&&cam.view(c.phys.origin)[2]>-.5&&cam.view(c.phys.origin)[2]<210).sort((a,b)=>cam.view(b.phys.origin)[2]-cam.view(a.phys.origin)[2]);
  if(!s.online)return s.cars.filter(c=>c===m||(c.d>m.d-(ready?3:1.15)&&c.d<m.d+198)).sort((a,b)=>b.d-a.d);
  const group=[m],near=cam.grid?cam.view(s.track.view(m.d,m.x))[2]:0;
  for(const c of s.cars){
@@ -1088,7 +1102,7 @@ function viewRace(s,dt){
    if(fade)gl.disable(gl.BLEND)
   }
  }else fallbackRoad(s,cam,group);
- if(!cam.grid)drawEffects(s,cam,group,dt)
+ if(!cam.grid&&!s.rigid)drawEffects(s,cam,group,dt)
 }
 screenEl.addEventListener('webglcontextlost',ev=>{ev.preventDefault();glGeneration++;ready=false;screenEl.style.display='none';hero.hidden=false;setFallbackView();dirty=true;showColors();if(sim)warmPlayers(sim.cars);else gridMovie.warm()});
 screenEl.addEventListener('webglcontextrestored',()=>{screenEl.style.display='';initGL()});
