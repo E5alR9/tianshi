@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>VANTA / 光線追蹤實驗室</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;color:#dce5f6;background:#090f19}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 30%,#18263c 0,#090f19 70%);min-height:100vh}
+main{max-width:1440px;margin:auto;padding:clamp(12px,3vw,40px)}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px}h1{font-size:clamp(24px,3vw,46px);margin:0;letter-spacing:-.035em;font-weight:580}h1 small{display:block;color:#869fbf;font-size:11px;letter-spacing:.28em;font-weight:600}p{color:#9daec8;line-height:1.55;margin:8px 0}.tag{font-size:11px;font-weight:600;border:1px solid #34536a;padding:6px 12px;border-radius:99px;color:#a1d9ed;white-space:nowrap}
+.viewer{position:relative;overflow:hidden;border:1px solid #23344e;border-radius:16px;background:#111827;min-height:90px;box-shadow:0 24px 70px #0006}
+canvas{width:100%;height:auto;display:block;touch-action:none;cursor:grab}.viewer .hud{position:absolute;top:12px;left:12px;padding:8px 12px;border:1px solid #54647b55;background:#070b13dc;border-radius:8px;color:#bcd5ef;font:12px ui-monospace,monospace;pointer-events:none}
+.error{display:none;position:absolute;inset:0;align-items:center;justify-content:center;text-align:center;background:#111927f2;padding:28px;line-height:1.7;color:#ffccbd}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:20px 0}
+label{font-size:12px;color:#92a7c0;display:flex;flex-direction:column;gap:5px}select,button{border:1px solid #405472;background:#17263b;color:#e5eefb;border-radius:8px;min-height:40px;font:inherit;padding:8px 14px;font-weight:500}button{cursor:pointer}button:hover{background:#263b55}button.active{background:#164861;border-color:#448eae;color:#c4f7ff}button:disabled{opacity:.45;cursor:default}
+.group{display:flex;gap:6px;align-items:end}.meta{display:grid;grid-template-columns:1fr 1fr;gap:20px;border-top:1px solid #263750;padding-top:14px}.meta h3{font-size:13px;font-weight:650;margin:0 0 4px;color:#a8d3ef}.meta p{font-size:12px}
+progress{width:100%;height:5px;display:block;accent-color:#8fddff}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;color:#849bb8;max-height:74px;overflow:auto}details{margin-top:14px;color:#92a7c0;font-size:12px}
+@media(max-width:580px){.meta{grid-template-columns:1fr}.tag{display:none}header{display:block}}
+</style></head>
+<body><main><header><div><h1><small>VANTA / RENDER RESEARCH</small>光線追蹤實驗室</h1><p>電影級 VANTA 車模 · 以 WebGPU 實際計算光線與三角形交點</p></div><span class="tag">獨立技術預覽 / 非競速遊戲</span></header>
+<section class="viewer"><canvas></canvas><div class="hud" id="hud">正在載入圖形引擎…</div><div class="error" id="error"></div></section><progress id="progress" max="64" value="0"></progress>
+<div class="controls">
+<label>內部解析度<select id="resolution"><option value="640">640 × 360</option><option value="960">960 × 540</option><option value="1280">1280 × 720</option><option value="1920">1920 × 1080</option></select></label>
+<label>每像素光線取樣<select id="samples"><option>1</option><option>8</option><option>24</option><option selected>64</option><option>128</option><option>256</option><option>512</option></select></label>
+<label>車模細節<select id="mesh"><option value="full">完整 427,060 三角形</option><option value="medium">一般 54,745 三角形</option></select></label>
+<label>真實追蹤反射<span class="group"><button id="on" class="active" type="button">開啟</button><button id="off" type="button">關閉</button></span></label>
+<button type="button" id="left">← 旋轉</button><button type="button" id="right">旋轉 →</button><button type="button" id="again">重算</button><button type="button" id="stop">停止</button>
+</div>
+<div class="meta"><div><h3>這不是環境貼圖</h3><p>可見車身、輪胎、地面倒影與陰影來自 BVH 光線三角形交點。反射開關只控制二次反射光線，其他照明及陰影保持一致。</p></div><div><h3>性能與支援</h3><p>GPU 通用運算著色器逐次累積取樣；移動視角時重新累積。不是硬體 RT 核心，也不是完整即時遊戲光追。需支援 WebGPU 的瀏覽器與顯示卡。</p></div></div>
+<details><summary>裝置與測試資料</summary><pre id="status">Initializing…</pre></details></main><script type="module" src="app.js"></script></body></html>
