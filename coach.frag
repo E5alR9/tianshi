@@ -98,6 +98,9 @@ vec3 studioWorld(vec3 v){
 vec3 studioF(vec3 f0,float v){return f0+(1.-f0)*pow(1.-clamp(v,0.,1.),5.);}
 float studioD(float nh,float r){float a=r*r,a2=a*a,d=nh*nh*(a2-1.)+1.;return a2/max(.0001,3.14159*d*d);}
 float studioG(float nv,float nl,float r){float k=(r+1.)*(r+1.)*.125;return nv/(nv*(1.-k)+k)*nl/(nl*(1.-k)+k);}
+// Karis analytic split-sum DFG: roughness-aware Fresnel for prefiltered env.
+vec3 envSpec(vec3 f0,float nv,float r){vec4 q=r*vec4(-1.,-.0275,-.572,.022)+vec4(1.,.0425,1.04,-.04);float x=min(q.x*q.x,exp2(-9.28*nv))*q.x+q.y;vec2 ab=vec2(-1.04,1.04)*x+q.zw;return f0*ab.x+ab.y;}
+float specOcc(float nv,float ao,float r){return clamp(pow(nv+ao,exp2(-16.*r-1.))-1.+ao,0.,1.);}
 // Calibrated material properties from the original VANTA Blender project.
 // Colour overrides remain selectable paint; the material itself stays metallic.
 void filmProps(float m,out vec3 base,out float metal,out float rough,out float coat,out vec3 emission){
@@ -105,6 +108,7 @@ void filmProps(float m,out vec3 base,out float metal,out float rough,out float c
   vec3 factor=uExtPaint>.5?pow(max(uPaint,vec3(.001)),vec3(2.2)):uExtColor.rgb;
   base=factor*(uExtSample>.5?pow(max(texture2D(uExtTex,extUV).rgb,vec3(0.)),vec3(2.2)):vec3(1.));
   metal=clamp(uExtPBR.x,0.,1.);rough=clamp(uExtPBR.y,.045,1.);coat=clamp(uExtPBR.z,0.,1.);emission=uExtEmission;
+  if(uExtPaint>.5&&(uMotion.z<.5||uExtFast<.5)){metal=min(metal,.35);rough=max(rough,.32);coat=max(coat,.9);}
   if(m==9.)emission*=1.+1.65*uWheel.y;
   return;
  }
@@ -218,8 +222,8 @@ vec3 studioFinish(vec3 N,vec3 V,vec3 R,float m,vec3 existing){
  vec3 F=studioF(f0,nv);
  // Real geometry is present in the captured environment. Stronger reflected
  // area-light shapes occur only where the normal reflects those lights.
- c+=env*F*(.50+.45*metal)*(1.-rough*.38);
- c+=sharp*coatF*coat*(1.1+.46*(1.-rough));
+ float Fc=coatF.x*coat;
+ c=c*(1.-Fc)+env*envSpec(f0,nv,rough)*(1.-Fc)+sharp*Fc;
  if(glass)c+=sharp*(.09+.23*pow(1.-nv,3.));
  for(int i=0;i<4;i++){
   vec3 lp;vec3 rgb;float power,area;
@@ -394,20 +398,25 @@ void main(){
    filmProps(m,base,metal,perceptual,coat,emission);
    applyLivedSurface(m,condition,base,perceptual,coat);
    if(m==1.)perceptual+=.015*worn;
-   vec3 f0=mix(vec3(.04),base,metal),F=studioF(f0,facing);
+   vec3 f0=mix(vec3(.04),base,metal);
    vec3 view=worldRay(V),light=normalize(sun),halfway=normalize(view+light);
    float nv=max(.035,facing),nl=max(dot(n,light),0.),nh=max(dot(n,halfway),0.),vh=max(dot(view,halfway),0.);
-   vec3 diffuse=(1.-F)*base*(1.-metal)*irradiance*ao*1.35;
+   // Ground contact: down-facing panels near the road lose sky and bounce.
+   float occ=ao*mix(1.,mix(.28,1.,smoothstep(.02,.42,p.z)),sat(-n.y));
+   float sOcc=specOcc(nv,occ,perceptual);
+   vec3 Fenv=envSpec(f0,nv,perceptual);
+   float coatR=clamp(uExternal>.5?uExtPBR.w:.04,.02,.3);
+   float Fc=(.04+.96*pow(1.-nv,5.))*coat;
+   vec3 diffuse=(1.-Fenv)*base*(1.-metal)*irradiance*occ;
    vec3 reflection=pow(max(env,vec3(0.)),vec3(2.2));
    vec3 clearEnv=reflection;
    if(uHasLocal>.5)clearEnv=pow(max(textureCube(uLocalEnv,ray,.55).rgb,vec3(0.)),vec3(2.2));
-   vec3 clearF=studioF(vec3(.04),facing)*coat;
    vec3 directSpec=studioD(nh,perceptual)*studioG(nv,nl,perceptual)*studioF(f0,vh)/max(.12,4.*nv*nl);
-   vec3 directCoat=studioD(nh,.16)*studioG(nv,nl,.18)*studioF(vec3(.04),vh)*coat/max(.12,4.*nv*nl);
-   linearColor=diffuse+reflection*F*(1.45+.25*metal)+clearEnv*clearF*1.45+specSun*nl*(directSpec+directCoat)*1.15+emission;
+   vec3 directCoat=studioD(nh,max(coatR,.06))*studioG(nv,nl,max(coatR,.06))*studioF(vec3(.04),vh)*coat/max(.12,4.*nv*nl);
+   // Base layer is attenuated by what the clearcoat already reflected.
+   // Calibrate legacy road radiance (garage already has finite area-light intensities).
+   linearColor=(diffuse*1.25+reflection*Fenv*sOcc*1.25+specSun*nl*directSpec)*(1.-Fc)+clearEnv*Fc*sOcc*1.10+specSun*nl*directCoat+emission;
    if(m==10.)linearColor*=.88+.12*worn;
-   // Keep metallic panels luminous near a reflected skyline without applying a flat white fill.
-   if(m==1.||m==6.||m==7.)linearColor+=reflection*(.025+.04*edge);
   }
  if(!onRoad&&uHasLocal>.5){
   vec3 material=studioFinish(N,V,R,m,linearColor);
