@@ -589,8 +589,8 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
   }
  }
  function greet(w,c,a){
-  const {kind,code,track,mode,livery:look}=a,protocol=a.environmentProtocol===1?1:0,loadingProtocol=loadProtocol(a);
-  if(!['create','match','join','resume'].includes(kind))return fail(w,'PROTOCOL',true);
+  const {kind,code,livery:look}=a;let {track,mode}=a;const any=kind==='matchAny',quick=kind==='match'||any,protocol=a.environmentProtocol===1?1:0,loadingProtocol=loadProtocol(a);
+  if(!['create','match','matchAny','join','resume'].includes(kind))return fail(w,'PROTOCOL',true);
   if((kind==='join'||kind==='resume')&&!/^[A-Z0-9]{6}$/.test(code))return fail(w,'NO_ROOM',true);
   let r=rooms.get(code),p;
   if(kind==='resume'){
@@ -606,11 +606,12 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
   }else{
    if(!Number.isInteger(look?.model)||!carlist[look.model]||!cleanPlate(look.plate)||typeof look.paint!=='string'||!/^#[0-9a-fA-F]{6}$/.test(look.paint))return fail(w,'LOOK',true);
    if(kind!=='join'){
+    if(any){const random=crypto.getRandomValues(new Uint32Array(2));track=random[0]%Math.min(3,tracks.length);mode=random[1]%2?3:0;}
     if(!Number.isInteger(track)||!tracks[track]||![0,3].includes(mode))return fail(w,'PROTOCOL',true);
-    r=kind==='match'&&Array.from(rooms.values()).find(q=>q.phase==='lobby'&&q.quick&&(q.environmentProtocol||0)===protocol&&(q.loadingProtocol||0)===loadingProtocol&&q.track===track&&q.mode===mode&&q.players.length<cap&&q.players.every(x=>x.w));
-    const options=kind==='match'?randomOptions():environmentOptions(a.environmentOptions);
+    r=quick&&Array.from(rooms.values()).find(q=>q.phase==='lobby'&&q.quick&&(q.environmentProtocol||0)===protocol&&(q.loadingProtocol||0)===loadingProtocol&&(any?q.track>=0&&q.track<Math.min(3,tracks.length)&&[0,3].includes(q.mode):q.track===track&&q.mode===mode)&&q.players.length>0&&q.players.length<cap&&q.players.every(x=>x.w)&&(!any||!q.queueAt||q.queueAt>now()));
+    const options=quick?randomOptions():environmentOptions(a.environmentOptions);
     if(!options)return fail(w,'ENV',true);
-    if(!r)r=fresh(mode,track,kind==='match',options,protocol,loadingProtocol)
+    if(!r)r=fresh(mode,track,quick,options,protocol,loadingProtocol)
    }
    if(!r)return fail(w,kind==='join'?'NO_ROOM':'FULL',true);
    if(r.phase!=='lobby')return fail(w,'STARTED',true);

@@ -637,7 +637,7 @@ html,body,#app,#race,#race *{-webkit-touch-callout:none;-webkit-user-drag:none}
 }
 /* R2: blend entire title stacking context, not just the nested logo; no white or black card. */
 #film .openingTitle{mix-blend-mode:screen}
-#film .movieStage .filmBackdrop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:0;filter:blur(9px) brightness(.60) saturate(1.16);transform:scale(1.035)}
+#film .movieStage .filmBackdrop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:0;filter:none;image-rendering:auto;transform:scale(1.035)}
 #film.running #opening{z-index:1}
 @media(orientation:landscape){
  #film.running #opening{left:51%;transform:translateX(-10%);box-shadow:0 0 40px #050a1850}

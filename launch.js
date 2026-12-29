@@ -6,30 +6,48 @@ const introFilm=(()=>{
  const level=.26,ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  let filmCtx,filmGain,filmSource;
  let boot,loaded=false,active=false,skip=false,returning=false,seq=0;
- // Wide live backdrop uses the already-decoded video, not a second player.
- // Its small canvas only refreshes at 12fps while a visible landscape intro runs.
- let backdrop,backdropContext,backdropFrame=0,backdropStamp=-Infinity;
- function paintBackdrop(t){
-  backdropFrame=0;
-  if(!active||document.hidden)return;
-  if(matchMedia('(orientation:landscape)').matches&&video.readyState>=2&&t-backdropStamp>=83){
+ // Use the same decoder and the exact newly presented video frame. The
+ // background is deliberately soft/small; keep expensive blur off the full viewport.
+ const landscape=matchMedia('(orientation:landscape)'),nativeFrames=typeof video.requestVideoFrameCallback==='function';
+ let backdrop,backdropContext,backdropFrame=null,backdropMedia=-1,backdropActive=false;
+ function paintBackdrop(t,meta){
+  backdropFrame=null;
+  if(!active||document.hidden||!landscape.matches||!backdropActive)return;
+  const media=meta?.mediaTime??video.currentTime;
+  if(video.readyState>=2&&media!==backdropMedia){
    if(!backdrop){
-    backdrop=document.createElement('canvas');backdrop.className='filmBackdrop';backdrop.width=480;backdrop.height=270;
+    backdrop=document.createElement('canvas');backdrop.className='filmBackdrop';backdrop.width=192;backdrop.height=108;
     backdrop.setAttribute('aria-hidden','true');backdrop.hidden=true;
-    video.parentElement.insertBefore(backdrop,video);backdropContext=backdrop.getContext('2d',{alpha:false})
+    video.parentElement.insertBefore(backdrop,video);backdropContext=backdrop.getContext('2d',{alpha:false});
+    if(backdropContext){backdropContext.imageSmoothingQuality='high';if('filter' in backdropContext)backdropContext.filter='blur(.85px) brightness(.60) saturate(1.16)'}
    }
    if(backdropContext)try{
-    // Crop only the secondary backdrop. The original video remains complete.
     const w=video.videoWidth,h=video.videoHeight,cw=backdrop.width,ch=backdrop.height;
     if(w&&h){const scale=Math.max(cw/w,ch/h),sw=cw/scale,sh=ch/scale;
-     backdropContext.drawImage(video,(w-sw)/2,(h-sh)*.55,sw,sh,0,0,cw,ch);backdrop.hidden=false}
+     backdropContext.drawImage(video,(w-sw)/2,(h-sh)*.55,sw,sh,0,0,cw,ch);
+     // Older Safari lacks Canvas2D filter; shade at the tiny backing resolution.
+     if(!('filter' in backdropContext)){backdropContext.fillStyle='rgba(0,0,0,.40)';backdropContext.fillRect(0,0,cw,ch)}
+     backdropMedia=media;backdrop.hidden=false}
    }catch{backdrop.hidden=true}
-   backdropStamp=t
   }
-  backdropFrame=requestAnimationFrame(paintBackdrop)
+  queueBackdrop()
  }
- function startBackdrop(){if(!backdropFrame&&!document.hidden)backdropFrame=requestAnimationFrame(paintBackdrop)}
- function stopBackdrop(){cancelAnimationFrame(backdropFrame);backdropFrame=0;if(backdrop)backdrop.hidden=true}
+ function queueBackdrop(){
+  if(backdropFrame!==null||!backdropActive||!active||document.hidden||!landscape.matches)return;
+  backdropFrame=nativeFrames?video.requestVideoFrameCallback(paintBackdrop):requestAnimationFrame(paintBackdrop)
+ }
+ function startBackdrop(){
+  if(!active||document.hidden||!landscape.matches)return;
+  backdropActive=true;queueBackdrop()
+ }
+ function stopBackdrop(){
+  backdropActive=false;
+  if(backdropFrame!==null){if(nativeFrames)video.cancelVideoFrameCallback(backdropFrame);else cancelAnimationFrame(backdropFrame);backdropFrame=null}
+  backdropMedia=-1;if(backdrop)backdrop.hidden=true
+ }
+ function rotateBackdrop(){if(landscape.matches)startBackdrop();else stopBackdrop()}
+ if(landscape.addEventListener)landscape.addEventListener('change',rotateBackdrop);
+ else landscape.addListener(rotateBackdrop);
  function levelAudio(off){
   // Safari on iOS can ignore HTMLMediaElement.volume; use a reusable media
   // gain on a trusted input. Other browsers need no extra audio context.

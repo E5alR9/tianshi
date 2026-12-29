@@ -1332,9 +1332,60 @@ function chaseCamera(s,film=false,width=W,height=H){
  let origin=W*.5+sin(s.elapsed*31)*s.shake*W*.009;
  return {p,y,pitch,focus,origin,horiz}
 }
+// Live grid camera uses actual settled chassis positions (or actual classic
+// driver positions). Neither the grid nor race clocks are changed by this view.
+function countdownGridPoses(s){
+ return s.cars.filter(c=>!c.dnf&&Number.isFinite(c.d)&&Number.isFinite(c.x)).map(c=>({c,p:c.phys?.origin||s.track.view(c.d,c.x,(c.y||0)+(c.ramp||0)+.009)})).filter(v=>[v.p.x,v.p.y,v.p.z].every(Number.isFinite));
+}
+function countdownGridSubjects(s,beat){
+ const all=countdownGridPoses(s),player=all.find(v=>v.c===s.me),rivals=all.filter(v=>v.c!==s.me);if(!player||!rivals.length)return all;
+ const L=s.track.L,delta=v=>s.track.sprint?v.c.d-s.me.d:mod(v.c.d-s.me.d+L*.5,L)-L*.5;
+ if(beat===3)return all;
+ if(beat===2){const lead=rivals.slice().sort((a,b)=>delta(b)-delta(a)||a.c.i-b.c.i)[0];return rivals.filter(v=>abs(delta(v)-delta(lead))<5.5).sort((a,b)=>a.c.i-b.c.i).slice(0,2)}
+ const adjacent=rivals.slice().sort((a,b)=>hypot(a.p.x-player.p.x,a.p.z-player.p.z)-hypot(b.p.x-player.p.x,b.p.z-player.p.z)||a.c.i-b.c.i)[0];return [player,adjacent];
+}
+function countdownGridMontage(s,chase,width,height){
+ const t=s.track,beat=limit(Math.ceil(s.count),1,3),u=limit(beat-s.count,0,1),ease=v=>v*v*(3-2*v),k=.62*u+.38*ease(u),tall=width<height;
+ const all=countdownGridPoses(s),subjects=countdownGridSubjects(s,beat);if(all.length<2||!subjects.length)return null;
+ const m=s.me,L=t.L,delta=v=>t.sprint?v.c.d-m.d:mod(v.c.d-m.d+L*.5,L)-L*.5;
+ const center=subjects.reduce((a,v)=>({x:a.x+v.p.x/subjects.length,y:a.y+v.p.y/subjects.length,z:a.z+v.p.z/subjects.length}),{x:0,y:0,z:0});
+ const d=m.d+subjects.reduce((a,v)=>a+delta(v)/subjects.length,0),road=t.view(d),span=max(...subjects.map(delta))-min(...subjects.map(delta)),sideRoom=t.width*.77;
+ const pose=(along,lateral,lift)=>{const pp=t.view(d+along,limit(lateral,-sideRoom,sideRoom));return {x:pp.x,z:pp.z,y:max(pp.y+lift,...subjects.map(v=>v.p.y+lift*.78))}};
+ const target={x:center.x,y:center.y+.70,z:center.z};
+ function aim(p,baseLens,horiz,reserve,subjectsFit=subjects){
+  let yaw=atan2(target.x-p.x,target.z-p.z),pitch=atan2(target.y-p.y,hypot(target.x-p.x,target.z-p.z));
+  const sy=sin(yaw),cy=cos(yaw),sp=sin(pitch),cp=cos(pitch),R=[cy,0,-sy],U=[-sy*sp,cp,-cy*sp],F=[sy*cp,sp,cy*cp];let focus=baseLens;
+  // Fit actual car chassis-sized bounding spheres, leaving room for the world
+  // numeral above and the screen's lower edge. Conservative for all models.
+  for(const v of subjectsFit){const a=[v.p.x-p.x,v.p.y+.66-p.y,v.p.z-p.z],z=max(.8,dot(a,F)-2.6),rx=abs(dot(a,R))+2.6,uy=dot(a,U);focus=min(focus,width*.455*z/rx,(horiz-height*reserve)*z/max(.7,uy+1.50),(height*.95-horiz)*z/max(.7,1.50-uy));}
+  return {p,y:yaw,pitch,focus,origin:width*.5,horiz,sceneD:d,shotMode:beat===3?'grid-lineup':beat===2?'grid-rivals':'grid-player'};
+ }
+ function safe(p){
+  const from={...target,y:max(target.y+1.25,road.y+2.1)};
+  for(let j=0;j<6;j++){const q={...p,y:p.y+j*1.2};const room=all.every(v=>hypot(q.x-v.p.x,q.y-v.p.y-.7,q.z-v.p.z)>3.1);if(room&&(!s.rigid?.cameraClearance||s.rigid.cameraClearance(from,q)>.995))return q}
+  return {...p,y:p.y+7.2};
+ }
+ if(beat===3){
+  const p=safe(pose(span*.5+12+2.4*k,-sideRoom*.88+1.6*k,max(8.2,span*.39)+2.3*k));
+  return aim(p,min(width*.84,height*1.30),height*.635,.36);
+ }
+ if(beat===2){
+  const meanX=subjects.reduce((a,v)=>a+v.c.x/subjects.length,0),side=meanX>0?-1:1;
+  const p=safe(pose(7.5-5.2*k,side*sideRoom,max(3.2,3.7+1.3*k)));
+  return aim(p,min(width*1.12,height*1.22),height*.64,.36);
+ }
+ // Start with the player's nearest real grid neighbour in the rear quarter;
+ // the final 0.72 s converges to the exact existing chase transform and lens.
+ const p=safe(pose(-span*.5-10.7+1.1*k,-sideRoom*.67,5.2-.5*k));
+ const from=aim(p,min(width*.87,height*1.1),height*.64,.36),w=ease(limit((u-.22)/.78,0,1));
+ for(const a of ['x','y','z'])from.p[a]=mix(from.p[a],chase.p[a],w);
+ for(const a of ['pitch','focus','horiz','origin'])from[a]=mix(from[a],chase[a],w);
+ from.y+=ang(chase.y-from.y)*w;from.sceneD=m.d+delta(subjects[subjects.length-1])*.5*(1-w);return from;
+}
 // Stage the three start-line moves in the selected car's road frame. The last
 // one converges on the player's chase lens and position, including the HUD inset.
-function gridCamera(s,chase,width=W,height=H){
+function gridCamera(s,chase,width=W,height=H,live=false){
+ if(live&&s.cars.length>1){const montage=countdownGridMontage(s,chase,width,height);if(montage)return montage}
  const W=width,H=height;
  const beat=Math.ceil(s.count),u=limit(beat-s.count,0,1);
  const ease=v=>v*v*(3-2*v);
@@ -1505,13 +1556,14 @@ function cameraView(s,time,width=W,height=H){
  const cinematic=!film&&s.postFinish&&s.me;
  const chase=cinematic?postFinishCamera(s,W,H):chaseCamera(s,film,W,H);
  const grid=!!s.loadingScene||film||ready&&s.count>0&&!s.steadyStart;
- const {p,y,pitch,focus,origin,horiz}=s.loadingScene&&ready?loadingGridCamera(s,W,H):grid&&!cinematic?gridCamera(film?{...s,count:3-time}:s,chase,W,H):chase;
+ const shot=s.loadingScene&&ready?loadingGridCamera(s,W,H):grid&&!cinematic?gridCamera(film?{...s,count:3-time}:s,chase,W,H,!film&&ready&&!s.steadyStart):chase;
+ const {p,y,pitch,focus,origin,horiz}=shot;
  let sy=sin(y),cy=cos(y),sp=sin(pitch),cp=cos(pitch);
  let r=[cy,0,-sy],u=[-sy*sp,cp,-cy*sp],f=[sy*cp,sp,cy*cp];
  let lens=[2*focus/W,2*focus/H,origin*2/W-1,1-horiz*2/H];
  let view=o=>{let v=[o.x-p.x,o.y-p.y,o.z-p.z];return [dot(v,r),dot(v,u),dot(v,f)]};
  let project=o=>{let [x,y,z]=view(o);if(z<.27)return null;return {x:origin+focus*x/z,y:horiz-focus*y/z,z,k:focus/z}};
- return {p,r,u,f,lens,y,focus,origin,horiz,pitch,view,project,grid,sceneD:chase.sceneD,shotMode:chase.shotMode};
+ return {p,r,u,f,lens,y,focus,origin,horiz,pitch,view,project,grid,sceneD:shot.sceneD??chase.sceneD,shotMode:shot.shotMode??chase.shotMode};
 }
 function wheelPitch(t,c){
  if(c.air)return (c.pitch||0)*limit(c.y/.55,0,1);
@@ -1666,6 +1718,11 @@ function drawGridPlate(s,at,g,video){
 // Store fades on this camera only, never on the synchronised driver state.
 function visibleDrivers(s,cam){
  const m=s.me;
+ if(cam.grid&&cam.shotMode?.startsWith('grid-')){
+  const visible=countdownGridPoses(s).filter(v=>cam.view(v.p)[2]>-.5&&cam.view(v.p)[2]<210).sort((a,b)=>cam.view(b.p)[2]-cam.view(a.p)[2]);
+  if(s.online&&!s.rigid)return visible.filter(v=>{const c=v.c;if(c===m)return true;const lateral=(abs(c.x-m.x)-1.69)/.5,height=abs((c.y||0)+(c.ramp||0)-(m.y||0)-(m.ramp||0));const a=limit(max(lateral,(abs(c.d-m.d)-4.12)/1.05,(height-1.12)/.58),0,1)*(c.netAlpha??1);if(a<=0)return false;if(a<1)(cam.fades??=new Map()).set(c,a);return true}).map(v=>v.c);
+  return visible.map(v=>v.c)
+ }
  if(s.loadingScene)return s.cars.filter(c=>!c.dnf).sort((a,b)=>cam.view(b.phys?.origin||s.track.view(b.d,b.x))[2]-cam.view(a.phys?.origin||s.track.view(a.d,a.x))[2]);
  if(s.rigid)return s.cars.filter(c=>c===m||c.phys&&cam.view(c.phys.origin)[2]>-.5&&cam.view(c.phys.origin)[2]<210).sort((a,b)=>cam.view(b.phys.origin)[2]-cam.view(a.phys.origin)[2]);
  if(!s.online&&Number.isFinite(cam.sceneD))return s.cars.filter(c=>{const o=s.track.view(c.d,c.x,c.y+c.ramp+.009),z=cam.view(o)[2];return z>-.5&&z<230}).sort((a,b)=>cam.view(s.track.view(b.d,b.x))[2]-cam.view(s.track.view(a.d,a.x))[2]);
@@ -1773,15 +1830,21 @@ const countdownWorld=(()=>{
  // and viewport (not camera-attached, not re-oriented each rendered frame).
  function place(s,id){
   const t=s.track,m=s.me,camList=[.015,.24,.49,.74,.985].map(phase=>cameraView({...s,count:id-phase},undefined,W,H)),ref=camList[2],car=m.phys?.origin||t.view(m.d,m.x);
-  const poses=camList.map(cam=>({cam,depth:cam.view(car)[2],roof:cam.project({...car,y:car.y+1.2})?.y??H*.50}));
-  let best=null;const portrait=W<H,close=portrait&&id===1&&!s.steadyStart;
-  for(const d of (close?[-30,-24,-19,-15,-11,-7,-3,-1,0,1,2,4,6,10,15,20,26,33]:[-30,-24,-19,-15,-11,-7,-3,1,6,10,15,20,26,33]))for(const x of (close?[-.89,-.66,-.42,-.19,-.08,0,.08,.19,.42,.66,.89]:[-.89,-.66,-.42,-.19,0,.19,.42,.66,.89]).map(k=>k*t.width)){
-   const ground=t.view(m.d+d,x),dist=hypot(ref.p.x-ground.x,ref.p.z-ground.z);if(dist<(close?3.2:5))continue;
+  const multi=ref.shotMode?.startsWith('grid-'),wide=ref.shotMode==='grid-lineup';
+  const subjects=multi?countdownGridSubjects(s,id):[{c:m,p:car}];
+  const poses=camList.map(cam=>{
+   if(!multi)return {cam,depth:cam.view(car)[2],roof:cam.project({...car,y:car.y+1.2})?.y??H*.50};
+   const visible=subjects.map(v=>({p:v.p,roof:cam.project({...v.p,y:v.p.y+1.5})})).filter(v=>v.roof&&v.roof.x>=-W*.06&&v.roof.x<=W*1.06&&v.roof.y>=-H*.1&&v.roof.y<=H*1.1);
+   const chosen=visible.length?visible:[{p:car,roof:cam.project({...car,y:car.y+1.2})}];return {cam,depth:max(...chosen.map(v=>cam.view(v.p)[2])),roof:min(...chosen.map(v=>v.roof?.y??H*.50))}
+  });
+  let best=null;const portrait=W<H,close=portrait&&id===1&&!s.steadyStart,anchorD=multi?(ref.sceneD??m.d):m.d;
+  for(const d of (wide?[-64,-52,-43,-36,-30,-24,-19,-12,-6,0,6,12,20,30,42,54]:close?[-30,-24,-19,-15,-11,-7,-3,-1,0,1,2,4,6,10,15,20,26,33]:[-30,-24,-19,-15,-11,-7,-3,1,6,10,15,20,26,33]))for(const x of (close?[-.89,-.66,-.42,-.19,-.08,0,.08,.19,.42,.66,.89]:[-.89,-.66,-.42,-.19,0,.19,.42,.66,.89]).map(k=>k*t.width)){
+   const ground=t.view(anchorD+d,x),dist=hypot(ref.p.x-ground.x,ref.p.z-ground.z);if(dist<(close?3.2:5))continue;
    const normal=[(ref.p.x-ground.x)/dist,0,(ref.p.z-ground.z)/dist],side=[-normal[2],0,normal[0]],depth=ref.view(ground)[2];if(depth<(close?3.8:7))continue;
-   for(const scale of close?[1.55,2.0,2.45,2.8,3.6,4.5,5.6,6.8]:[2.8,3.6,4.5,5.6,6.8,8.2]){
-    const aim=H*.245;let lo=ground.y,hi=ground.y+16;
+   for(const scale of wide?[3.6,4.5,5.6,6.8,8.2,10.5,13,16,19,23]:multi&&id===2?[2.8,3.6,4.5,5.6,6.8,8.2,10.5,13,16]:close?[1.55,2.0,2.45,2.8,3.6,4.5,5.6,6.8]:[2.8,3.6,4.5,5.6,6.8,8.2]){
+    const aim=H*(wide?.22:.245);let lo=ground.y,hi=ground.y+(wide?42:multi?26:16);
     for(let j=0;j<12;j++){const y=(lo+hi)*.5,q=ref.project({...ground,y});if(!q||q.y>aim)lo=y;else hi=y}
-    const lift=limit((lo+hi)*.5-ground.y-scale*.5,.35,7.4),base={x:ground.x,y:ground.y+lift,z:ground.z};
+    const lift=limit((lo+hi)*.5-ground.y-scale*.5,.35,wide?25:multi?12:7.4),base={x:ground.x,y:ground.y+lift,z:ground.z};
     const bounds=[];let valid=true,score=0;
     for(const {cam,depth:carDepth,roof} of poses){
      let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity,near=Infinity;
@@ -1793,8 +1856,8 @@ const countdownWorld=(()=>{
      const height=(bottom-top)/H,mid=(left+right)/(2*W),center=(top+bottom)/(2*H),pad=W*.035;
      // Prefer the numeral fully clear of the frame edge and the car's roof.
      const bad=max(0,pad-left)/W+max(0,right-W+pad)/W+max(0,H*.04-top)/H+max(0,bottom-min(H*.53,roof-H*.018))/H;
-     const depthBad=max(0,carDepth+(close?-.4:1.25)-near);
-     score+=bad*80+depthBad*2+abs(height-(close?.22:.31))*3.6+abs(mid-.5)*.44+abs(center-.255)*1.2+max(0,.16-height)*12+max(0,height-.40)*15;
+     const depthBad=max(0,carDepth+(multi?-.15:close?-.4:1.25)-near);
+     score+=bad*(multi?100:80)+depthBad*(multi?.12:2)+abs(height-(wide?(portrait?.21:.28):close?.22:.31))*3.6+abs(mid-.5)*.44+abs(center-.255)*1.2+max(0,.16-height)*12+max(0,height-.40)*15;
      bounds.push([left,top,right,bottom,near])
     }
     if(!valid)continue;

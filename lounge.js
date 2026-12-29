@@ -4,9 +4,10 @@ const lounge=(()=>{
  const entry=document.createElement('div');
  entry.id='playRow';
  $('start').before(entry);
- entry.innerHTML=`<button id="multiPlay">${riders}<span id="netEntryLabel">${online.local?'同機練習':'多人連線'}</span></button>`;
+ entry.innerHTML=`<button id="multiPlay">${riders}<span id="netEntryLabel">${online.local?'內部連線測試':'多人連線'}</span></button><button id="randomPlay" type="button" aria-label="隨機匹配" title="跨賽道、模式尋找公開房間">隨機匹配</button>`;
  entry.append($('start'));
  $('multiPlay').onclick=()=>open();
+ $('randomPlay').onclick=()=>randomMatch();
 
  const banner=document.createElement('div');
  banner.id='netSignal';
@@ -95,22 +96,23 @@ const lounge=(()=>{
    `data-model="${n}" data-paint="${swatch.toUpperCase()}"`;
   return `<img alt="" ${attr}><div class="netCar"><strong>${esc(style.plate)}</strong><small><i style="background:${swatch}"></i>${esc(carlist[n].full)}</small></div>`;
  }
+ function randomMatch(){lastCode='';online.connect({kind:'matchAny'})}
  function open(code=''){
-  $('netEntryLabel').textContent=online.local?'同機練習':'多人連線';
+  $('netEntryLabel').textContent=online.local?'內部連線測試':'多人連線';
   lastCode=clean(code);createEnvironment=randomEnvironmentOptions();
   mode=pref.mode===3?3:0;
   track=tracks[pref.track]?pref.track:0;
   menu();
  }
  function switchButton(){
-  return online.canSwitch?`<button class="netAlternate" id="netSwitch">${online.local?'返回多人連線':'改用同機練習'}</button>`:'';
+  return '';
  }
  function bindSwitch(){
   const button=$('netSwitch');if(button)button.onclick=online.switchMode;
  }
  function menu(){
-  panel(lastCode?'加入房間':online.local?'同機練習':'多人連線',`
-   ${online.local?'<div class="localNote">僅限同一台裝置。用同一瀏覽器開兩個視窗，建立房間後，從另一個視窗輸入房號。</div>':''}
+  panel(lastCode?'加入房間':online.local?'內部連線測試':'多人連線',`
+   ${online.local?'<div class="localNote">內部測試模式，非公開連線。</div>':''}
    <div class="netDriver">${driver({model:pref.car,plate:pref.plate,paint:paint[pref.car]})}<small class="netCapacity">目前座駕<span>2–8 人</span></small></div>
    <form class="netJoin" id="netJoin">
     <input id="netCode" value="${lastCode}" aria-label="輸入六位房號" placeholder="輸入六位房號" maxlength="6" autocomplete="off" autocapitalize="characters" autocorrect="off" enterkeyhint="go" spellcheck="false">
@@ -119,7 +121,7 @@ const lounge=(()=>{
    <div id="netMode" class="tabs">${[0,3].map(m=>`<button data-mode="${m}" aria-pressed="${m===mode}">${modeLabel(m)}</button>`).join('')}</div>
    <div id="netCourses">${tracks.map((t,i)=>`<button data-course="${i}" aria-pressed="${i===track}">${trackIcon(t)}<strong>${esc(t.name)}</strong><small>${(t.L/1000).toFixed(2)} km</small></button>`).join('')}</div>
    ${environmentEditor(createEnvironment)}
-   <div class="actions"><button id="netCreate" class="secondary">建立房間</button><button id="netMatch" class="primary">${riders}快速配對</button></div>${switchButton()}`,closePanel,'menu');
+   <div class="actions"><button id="netCreate" class="secondary">建立房間</button><button id="netMatch" class="primary">${riders}快速配對</button><button id="netRandomMatch" class="secondary" type="button">隨機匹配</button></div>${switchButton()}`,closePanel,'menu');
   bindSwitch();
   const field=$('netCode');
   const sync=()=>{
@@ -149,9 +151,10 @@ const lounge=(()=>{
   bindEnvironment(createEnvironment,e=>createEnvironment=e);
   $('netCreate').onclick=()=>{lastCode='';online.connect({kind:'create',mode,track,environmentOptions:createEnvironment})};
   $('netMatch').onclick=()=>{lastCode='';online.connect({kind:'match',mode,track})};
+  $('netRandomMatch').onclick=randomMatch;
  }
  function busy(message){
-  panel(online.local?'同機練習':'多人連線',`<div class="netWait" role="status"><i></i>${esc(message)}</div><button class="secondary netWide" id="netCancel">取消連線</button>`);
+  panel(online.local?'內部連線測試':'多人連線',`<div class="netWait" role="status"><i></i>${esc(message)}</div><button class="secondary netWide" id="netCancel">取消連線</button>`);
   $('netCancel').onclick=leave;
  }
  function error(message,retry){
@@ -201,7 +204,7 @@ const lounge=(()=>{
    const lit=ended?p.rank===1&&!cruise:p.online&&(p.ready||r.quick||p.id===r.host);
    return `<div role="listitem" class="netDriver${p.id===id?' netSelf':''}">${rank}${driver(p.livery)}${p.id===id?'<em>你</em>':''}<span class="netState${lit?' lit':''}">${state}</span></div>`;
   }
-  const hint=active.length<players.length?'等待離線車手重連，座位保留 30 秒':online.local&&active.length<2?'請在同一瀏覽器的另一個視窗'+(r.quick?'選擇相同賽道配對':'加入房間'):r.quick?(r.queueAt&&active.length>=2?'配對成功，即將自動出發':'配對成功後自動出發'):active.length<2?'等待另一名車手加入':!allReady?'等待所有車手準備就緒':host?'全員就緒，可以出發':'等待房主出發';
+  const hint=active.length<players.length?'等待離線車手重連，座位保留 30 秒':online.local&&active.length<2?'等待測試客戶端':r.quick?(r.queueAt&&active.length>=2?'配對成功，即將自動出發':'配對成功後自動出發'):active.length<2?'等待另一名車手加入':!allReady?'等待所有車手準備就緒':host?'全員就緒，可以出發':'等待房主出發';
   const best=ended&&!cruise?r.leaders?.[0]:null;
   const tied=Number.isFinite(best?.time)&&r.leaders.some(entry=>entry.time===best.time&&entry.plate!==best.plate);
   const record=Number.isFinite(best?.time)?'<div class="netHint">賽道最快單圈　'+(tied?'並列':esc(best.plate))+'　'+fmt(best.time)+'</div>':'';
@@ -210,7 +213,7 @@ const lounge=(()=>{
   const invite=!ended&&!r.quick?`
     <div class="netShare">
      <button id="netCopy" aria-label="複製房號">房號 <strong>${clean(r.code)}</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg></button>
-     <button id="netLink">${online.local?'開啟第二視窗':'複製邀請連結'}</button>
+     <button id="netLink">${online.local?'另開測試視窗':'複製邀請連結'}</button>
     </div><input id="netManualCopy" aria-label="長按複製" readonly hidden>`:'';
   const supportsEnvironment=r.environmentVersion===1;
   const envSettings=r.environmentOptions||randomEnvironmentOptions();

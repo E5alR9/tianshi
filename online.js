@@ -16,7 +16,7 @@ function interpolateChassis(c,a,b,k,lead,dt){
 const online=(()=>{
  const rigidEndpoint=window.TIANSHI_RIGID_SERVER||'';
  const endpoint=rigidEndpoint||window.TIANSHI_SERVER||'';
- let local=!endpoint||new URL(location.href).searchParams.get('practice')==='1';
+ const testAccess=typeof URL==='function'&&typeof location!=='undefined'&&new URL(location.href).searchParams.get('practice')==='1';let local=testAccess;
  const rigidTransport=()=>!!rigidEndpoint&&!local;let rigFrames=[];
  const messages={ENV:'時間或天氣設定不正確，請重新選擇。',NO_ROOM:'找不到這個房號，請確認房號和房主是否在線。',FULL:'房間或伺服器已滿。',WAIT:'還有車手沒準備好。',HOST:'只有房主能開始比賽。',EXPIRED:'連線保留時間已過，請重新加入。',STARTED:'這場比賽已經開始，請等下一場。',SLOW:'傳送過於頻繁，請稍後重試。',LOOK:'請先確認車牌和車色。',PROTOCOL:'遊戲版本不同，請更新網頁。'};
  const sessionKey=()=>'tianshi.room.4.'+(local?'practice':endpoint);
@@ -46,7 +46,7 @@ const online=(()=>{
   leave();lounge.error(msg,options?()=>connect(options):null)
  }
  function switchMode(){
-  if(!endpoint)return;
+  if(!testAccess||!endpoint)return;
   leave();local=!local;
   const url=new URL(location.href);
   url.searchParams.delete('room');
@@ -55,7 +55,7 @@ const online=(()=>{
   lounge.open()
  }
  function practice(){
-  const worker=new SharedWorker('practice-worker.js?v=ccf31764c5cea0ce','tianshi-v5-ccf31764c5cea0ce'),port=worker.port;
+  const worker=new SharedWorker('practice-worker.js?v=22ad4dc60be4be53','tianshi-v5-22ad4dc60be4be53'),port=worker.port;
   const sock={worker,readyState:0,send:s=>port.postMessage(s),close(){port.close();this.readyState=3}};
   worker.onerror=()=>sock.onclose?.({code:4100});
   port.onmessage=({data})=>typeof data==='string'?sock.onmessage({data}):sock.onclose(data);
@@ -72,10 +72,10 @@ const online=(()=>{
  }
  function lost(code){
   forgetSocket(false);
-  if(code===4100)return fail('目前瀏覽器無法開啟同機練習，請使用支援共享背景程式的瀏覽器。');
+  if(code===4100)return fail('目前瀏覽器無法開啟內部連線測試，請使用支援共享背景程式的瀏覽器。');
   if(code===4003)return fail('這個車手已從其他分頁重新連線。');
   if(code===4004||code===4005||code===1013)return fail(messages[code===4004?'EXPIRED':'FULL']);
-  if(!identity)return fail(local?'同機練習無法啟動，請重新整理網頁。':'無法連上賽道伺服器，請稍後再試。',true);
+  if(!identity)return fail(local?'內部連線測試無法啟動，請重新整理網頁。':'無法連上賽道伺服器，請稍後再試。',true);
   if(!until)until=Date.now()+30000;
   if(Date.now()>=until)return fail(messages.EXPIRED);
   if(sim?.online&&(state==='racing'||state==='loading'))note('連線中斷，正在重連…');
@@ -108,9 +108,10 @@ const online=(()=>{
  }
  function connect(options){
   if(state!=='garage')return;
+  if(!local&&!endpoint)return lounge.error('多人伺服器暫未設定。');
   enableSound();until=attempt=0;identity=room=null;timings=[];latency=null;
   handshake={...options,livery:livery(carlist[pref.car],paint[pref.car],pref.plate),manual:!pref.auto};
-  lounge.busy(options.kind==='join'?'加入房間中…':options.kind==='match'?'尋找車手…':'建立房間中…');
+  lounge.busy(options.kind==='join'?'加入房間中…':options.kind==='matchAny'?'搜尋公開房間…':options.kind==='match'?'尋找車手…':'建立房間中…');
   dial()
  }
  // BEGIN shared compact-frame decoder
@@ -423,5 +424,5 @@ const online=(()=>{
     rank,finish,dnf:p.dnf||!!(v&&(s.rigidRemote?v.dnf:v[3])),online:!!p.online&&!(p.id===identity.id&&until)};
   })
  }
- return {playerList,get local(){return local},canSwitch:!!endpoint,switchMode,connect,leave,invite,frame,pause,ready:ready=>send({t:'ready',ready}),environment:environmentOptions=>send({t:'environment',environmentOptions}),start:()=>send({t:'start'}),rematch:()=>send({t:'rematch'})}
+ return {playerList,get local(){return local},canSwitch:testAccess&&!!endpoint,switchMode,connect,leave,invite,frame,pause,ready:ready=>send({t:'ready',ready}),environment:environmentOptions=>send({t:'environment',environmentOptions}),start:()=>send({t:'start'}),rematch:()=>send({t:'rematch'})}
 })();

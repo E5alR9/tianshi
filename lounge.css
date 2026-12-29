@@ -726,3 +726,18 @@
 
 /* Optional/unavailable catalogue thumbnail is explicit and never shown as an endless load. */
 #brandCatalog .brandCatalogCover.unavailable::before{content:"暫無車圖";color:#cad6e7;font-size:clamp(11px,1.6vmin,14px);z-index:0}
+
+/* Random public matchmaking is a separate one-click entry; mapped quick match unchanged. */
+#playRow{grid-template-columns:29fr 29fr 42fr}
+#playRow #start{font-size:clamp(12px,5.8cqw,36px)}
+#playRow #multiPlay,#playRow #randomPlay{font-size:clamp(10px,4.35cqw,22px);gap:.22em;min-width:0;padding-inline:3px;letter-spacing:0}
+#randomPlay{display:flex;align-items:center;justify-content:center;border-radius:8px;background:linear-gradient(120deg,#3a447b,#202d57);border:1px solid #b9baff96;font-weight:900;color:#f3f1ff}
+@container(max-width:360px){#playRow #multiPlay svg,#playRow #flag{display:none}}
+@container(max-width:200px){#playRow{gap:3px;grid-template-columns:30fr 30fr 40fr}#playRow #multiPlay,#playRow #randomPlay{font-size:clamp(9px,4.6cqw,12px)}#playRow #start{font-size:clamp(11px,6cqw,15px)}}
+#panel[data-dialog-layout="net-menu"] .netDialogFooter .actions button{min-width:0;flex:1;padding-inline:5px}
+#panel[data-dialog-layout="net-menu"] .netDialogFooter .actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+@media(orientation:portrait){
+ #panel[data-dialog-layout="net-menu"] .netScrollBody>.netDialogLeft,#panel[data-dialog-layout="net-menu"] .netScrollBody>.netDialogRight{flex:0 0 auto;min-height:min-content}
+ #panel[data-dialog-layout="net-menu"] .netDialogFooter .actions button{font-size:clamp(11px,3.65vw,14px)}
+ #panel[data-dialog-layout="net-menu"] #netMatch svg{display:none}
+}
