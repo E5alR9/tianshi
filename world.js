@@ -141,9 +141,9 @@ float shadow(vec4 car,vec2 coords,float surfaceHeight){
  float inner=exp(-dot(r*vec2(.75,.39),r*vec2(.75,.39)));
   float ao=max(tire*.97,max(chassis,inner*.79))/(1.+h*2.);
  if(state.x>.5)return max(ao,(mastPower.x*mastShadow(rot,delta,mastA,h)+mastPower.y*mastShadow(rot,delta,mastB,h))/(1.+h*.28));
- vec2 footprint=abs(rot*(delta+sunRoad*(.29+h)));
- float outline=length(max(footprint-vec2(.67,1.60),0.));
- float projected=(1.-smoothstep(.02,.69+.40*h,outline))*.35/(1.+h*.28);
+ // Sweep the same footprint from sill to roof along the actual sun direction.
+ // CPU light-map and original night mast shadows remain unchanged.
+ float projected=.44*mastShadow(rot,delta,sunRoad,h)/(1.+h*.28);
  return max(ao,projected);
 }
 float tireContact(){
@@ -237,6 +237,30 @@ void main(){
   // Sparse wandering repairs in the asphalt, not a repeating clean colour block.
   float oldPatch=smoothstep(.52,.78,texture2D(surface,info.xy*vec2(.18,.08)).b);
   c*=1.-.09*oldPatch;
+  if(realism>.5&&worldDetail>.5&&depth<66.&&color.r>.09&&m<.06){
+   // Sparse repaired pavement and non-loop fatigue paths, existing metre tile only.
+   // Antialias by projected footprint and fade before the grain turns into flicker.
+   float close=1.-smoothstep(18.,66.,depth);
+   vec2 plot=vec2(floor(x/4.6+.5),floor(z/38.));
+   float pick=hash(plot+17.),pick2=hash(plot*1.7+5.);
+   vec2 cut=abs(vec2(x-plot.x*4.6-(pick2-.5)*1.5,z-(plot.y+.5)*38.-(pick2-.5)*20.))-vec2(.55+.65*pick2,1.2+2.9*fract(pick*7.));
+   float rim=max(cut.x,cut.y)+.035*(stone.g-.5);
+   float fix=step(.70,pick)*(1.-smoothstep(-aa*.5,aa*.5+.01,rim))*close;
+   float tar=step(.70,pick)*band(rim,.014,aa)*close;
+   vec2 stretch=vec2(plot.x,floor(z/46.));
+   float seedA=hash(stretch*1.3+31.),seedB=hash(stretch+71.);
+   float run=z-(stretch.y+.5)*46.-(seedB-.5)*16.;
+   float path=x-plot.x*4.6-(seedB>.5?1.:-1.)*(.78+.40*seedA)-.13*sin(z*.41+seedA*40.)-.045*sin(z*1.27+seedB*17.)-.075*abs(fract(z*.83+seedA*9.)-.5);
+   float reach=4.+9.*seedA,thin=.002+.007*stone.g*stone.g,soft=.006+aa*.5;
+   float lineA=(1.-smoothstep(thin,thin+soft,abs(path)))*(1.-smoothstep(reach*.55,reach,abs(run)));
+   float bay=floor(z/31.),seedC=hash(vec2(bay,7.)),seedD=hash(vec2(bay,53.));
+   float across=z-(bay+.5)*31.-(seedD-.5)*18.-.13*sin(x*.8+seedC*30.)-.06*abs(fract(x*1.3+seedD)-.5);
+   float lie=.006+.00036*depth*depth,width2=1.2+2.6*seedD;
+   float lineC=min(1.,.030/lie)*(1.-smoothstep(thin,thin+lie,abs(across)))*(1.-smoothstep(width2*.6,width2,abs(x-(seedC-.5)*halfRoad*1.3)));
+   float crack=max(lineA*step(.62,seedA*.5+seedB*.5),lineC*step(.68,seedC))*close*(1.-fix);
+   c*=1.-.18*fix-.34*crack;
+   c=mix(c,c*.56,tar*.62);
+  }
   vec2 worldView=normalize(origin-worldPos).xz;
   float sunPath=pow(max(0.,dot(-worldView,normalize(sun.xz))),8.);
   float wet=.32+.68*smoothstep(.27,.73,patch+.18*(stone.r-.5));
@@ -395,7 +419,28 @@ void main(){
   float reveal=smoothstep(.37,.49,corner);
   float inside=(.51+.19*step(.4,floorLight)+.17*f.y)*(1.-.31*reveal);
   inside+=.11*band(f.y-.88,.035,aa)*(1.-reveal);
-  glass=mix(glass,office*inside,on*(.28+.72*night));
+  vec3 lived=office*inside;
+  if(worldDetail>.5&&on>.02&&depth<120.){
+   // View-dependent room recesses: no new sampler, no geometry, no new light sources.
+   vec2 at=vec2(f.x*1.85,f.y*2.94);
+   vec2 ray=clamp(vec2(dot(eye,vec3(normal.z,0.,-normal.x)),-eye.y)/max(.16,abs(dot(eye,normal))),-6.,6.);
+   vec2 box=mix(-at,vec2(1.85,2.94)-at,step(0.,ray))/(ray+mix(vec2(-.0001),vec2(.0001),step(0.,ray)));
+   float roomDepth=clamp(min(3.6,min(box.x,box.y)),0.,3.6);
+   vec2 hit=at+ray*roomDepth;
+   float back=step(3.599,roomDepth),sideWall=(1.-back)*step(box.x,box.y),flat2=(1.-back)*(1.-sideWall);
+   float ceiling=flat2*step(0.,ray.y);
+   float furniture=step(hit.y,.55+.75*fract(room*91.+floor(hit.x*1.3)*.37))*step(.3,fract(room*13.+floor(hit.x*1.3)*.61));
+   float tone=back*(.70-.30*furniture)+sideWall*.52+ceiling*.80+(flat2-ceiling)*.30;
+   tone+=ceiling*.70*band(fract(roomDepth*.55)-.5,.10,.06)*band(hit.x-.925,.55,.1);
+   tone*=1.-.10*roomDepth;
+   lived=mix(office*tone*(1.-.45*blinds),lived,smoothstep(70.,120.,depth));
+   // Recess casts a short lintel shadow; retain original day/night sun and cloud colours.
+   float facing=dot(normal,sun);
+   vec2 slip=facing>.05?vec2(dot(sun,vec3(-normal.z,0.,normal.x))/1.85,sun.y/2.94)*(.22/max(.18,facing)):vec2(0.,.03);
+   float veil=1.-band(f.x+slip.x-.5,.457,.02)*band(f.y+slip.y-.53,mix(.36,.42,style),.02);
+   glass*=1.-(1.-smoothstep(60.,120.,depth))*veil*mix(.40,.18,night);
+  }
+  glass=mix(glass,lived,on*(.28+.72*night));
   c=mix(c,glass,sash*(1.-.5*smoothstep(155.,340.,depth)));
   c*=1.-.22*(1.-smoothstep(.13,.24,f.y))*(1.-smoothstep(90.,240.,depth));
   float edgeDirt=1.-smoothstep(.02,.10,min(min(f.x,1.-f.x),min(f.y,1.-f.y)));
@@ -541,6 +586,11 @@ void main(){
   float joint=band(mod(uv.y,4.)-2.,.024,.034);
   float anchor=band(mod(uv.y,2.)-1.,.041,.042)*band(uv.x-.53,.04,.027);
   c*=.83+.14*texture2D(surface,uv*.95).g-.16*joint-.27*anchor;
+  if(worldDetail>.5&&depth<95.){
+   float streak=texture2D(surface,vec2(uv.y*.61,.37)).r*.5+texture2D(surface,vec2(uv.y*.083,.61)).g*.5;
+   float runoff=1.-smoothstep(30.,95.,depth);
+   c*=1.-runoff*.22*smoothstep(.47,.66,streak);
+  }
   }
  }
 
@@ -1149,7 +1199,9 @@ function buildWorld(t,visual=raceVisualProfile({track:t})){
   if(night){
    const trim=i%3===0?0xee578e:i%3===1?0x6299e4:0x59c6c6;
    block(d,faceX-side*.06,4.12,.24,.115,length+1.75,trim,trim);
-   lighting.emit(d,faceX-side*.06,7.2,length*.5,.72,i%3===0?2:1);
+   // Shop row is the larger light source; narrow coloured trim tints its edge.
+   lighting.emit(d,faceX-side*1.2,5.2,length*.46,.36,0);
+   lighting.emit(d,faceX-side*.06,6.4,length*.5,i%3===0?.36:.24,i%3===0?2:1);
    if(i%3!==1){
     block(d,faceX-side*1.24,3.45,2.42,.20,length*.78,0x3e464d,dark);
     block(d,faceX-side*2.34,3.43,.10,.055,length*.76,0xc0b49b,0xa6937c)
