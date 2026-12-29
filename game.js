@@ -1173,7 +1173,7 @@ for(const zone of document.querySelectorAll('[data-touch-action]')){
 // gesture on the touch regions (real buttons keep click/accessibility behavior).
 const raceTouch=$('race');
 for(const event of ['touchstart','touchmove','touchend','gesturestart','gesturechange','gestureend']){
- raceTouch.addEventListener(event,e=>{if(state==='racing'&&!e.target.closest('#pause,#camera,#recover')&&e.cancelable)e.preventDefault()},{capture:true,passive:false})
+ raceTouch.addEventListener(event,e=>{if(state==='racing'&&!e.target.closest('#pause,#camera,#recover,#raceRosterToggle')&&e.cancelable)e.preventDefault()},{capture:true,passive:false})
 }
 raceTouch.addEventListener('contextmenu',e=>e.preventDefault(),{capture:true});
 raceTouch.addEventListener('dblclick',e=>e.preventDefault(),{capture:true});
@@ -1182,7 +1182,7 @@ for(const name of ['gesturestart','gesturechange','gestureend']){
 }
 let lastRaceTap={at:0,x:-1000,y:-1000};
 document.addEventListener('touchend',e=>{
- if(state!=='racing'||!raceTouch.contains(e.target))return;
+ if(state!=='racing'||!raceTouch.contains(e.target)||e.target.closest('#raceRosterToggle'))return;
  const now=performance.now(),q=e.changedTouches?.[0];if(!q)return;
  if(now-lastRaceTap.at<360&&hypot(q.clientX-lastRaceTap.x,q.clientY-lastRaceTap.y)<40&&e.cancelable)e.preventDefault();
  lastRaceTap={at:now,x:q.clientX,y:q.clientY}

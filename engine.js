@@ -642,8 +642,10 @@ vec4 rtCars(vec3 o,vec3 d,float tmax,float skip,bool shadow) {
   float end=rootB.w;
   for(int j=0;j<224;j++){
    if(ix>=end)break;
-   vec4 a=rtTex(ix),b=rtTex(ix+1.);
-   if(!rtAabb(p,inv,a.xyz,b.xyz,hit.w)){ix=b.w;continue;}
+   // The first node is the already-read and already-passed root AABB.
+   // All subsequent nodes, leaves, traversal bounds and hit tests are unchanged.
+   vec4 a=j==0?rootA:rtTex(ix),b=j==0?rootB:rtTex(ix+1.);
+   if(j!=0&&!rtAabb(p,inv,a.xyz,b.xyz,hit.w)){ix=b.w;continue;}
    if(a.w<.5){ix+=2.;continue;}
    for(int i=0;i<4;i++){
     if(float(i)>=a.w)break;
@@ -687,7 +689,7 @@ function rtCompile(){
   if(dot(n,sun)>.001&&rtCars(pos,sun,24.,rtSkip,true).w<23.99)rts=.18;
   env=rtEnv;
  }
- float hemi=smoothstep(-.8,.88,n.y),direct=max(dot(n,sun),0.)*lit*rts;`).replace('if(uHasLocal>.5)clearEnv=pow(max(textureCube(uLocalEnv,ray,.55).rgb,vec3(0.)),vec3(2.2));','if(uHasLocal>.5)clearEnv=pow(max(textureCube(uLocalEnv,ray,.55).rgb,vec3(0.)),vec3(2.2)); if(rtEnabled>.5&&onRoad)clearEnv=pow(max(rtEnv,vec3(0.)),vec3(2.2));').replace('specSun=warm*lit*','specSun=warm*lit*rts*');
+ float hemi=smoothstep(-.8,.88,n.y),direct=max(dot(n,sun),0.)*lit*rts;`).replace('if(uHasLocal>.5)clearEnv=pow(max(textureCube(uLocalEnv,ray,.55).rgb,vec3(0.)),vec3(2.2));','if(rtEnabled>.5&&onRoad)clearEnv=pow(max(rtEnv,vec3(0.)),vec3(2.2)); else if(uHasLocal>.5)clearEnv=pow(max(textureCube(uLocalEnv,ray,.55).rgb,vec3(0.)),vec3(2.2));').replace('specSun=warm*lit*','specSun=warm*lit*rts*');
  const world=inject(envF).replace('float shade=driverShadows(info.xy,0.);',`
  float shade=driverShadows(info.xy,0.);
  if(rtEnabled>.5&&depth<36.){

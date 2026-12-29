@@ -249,10 +249,28 @@ const racePlayerList=(()=>{
  const panel=document.createElement('section');
  panel.id='racePlayerList';panel.hidden=true;panel.setAttribute('aria-label','\u73a9\u5bb6\u5217\u8868');
  panel.innerHTML='<header><strong>\u73a9\u5bb6\u5217\u8868</strong><small></small></header><table aria-label="\u53c3\u8cfd\u8eca\u624b"><thead><tr><th>\u540d\u6b21</th><th>\u8eca\u724c</th><th>\u8eca\u578b</th><th>\u72c0\u614b</th><th>\u5b8c\u8cfd\u6642\u9593</th></tr></thead><tbody></tbody></table><footer><kbd>Tab</kbd> \u653e\u958b\u95dc\u9589</footer>';
- $('race').append(panel);const body=panel.querySelector('tbody'),header=panel.querySelector('small');
- let held=false,timer=0,signature='';
- const active=()=>state==='racing'&&!!sim&&!document.hidden&&$('modal').hidden&&$('film').hidden;
- const stop=()=>{held=false;panel.hidden=true;clearTimeout(timer);timer=0;signature=''};
+ const race=$('race');race.append(panel);
+ const body=panel.querySelector('tbody'),header=panel.querySelector('small'),footer=panel.querySelector('footer');
+ // Same live roster for keyboard hold and the phone's explicit toggle. No new roster data.
+ const toggle=document.createElement('button');toggle.type='button';toggle.id='raceRosterToggle';
+ toggle.setAttribute('aria-controls',panel.id);toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-pressed','false');
+ toggle.setAttribute('aria-label','開啟車手列表');toggle.title='車手列表';
+ toggle.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="5" r="1"/><circle cx="5" cy="12" r="1"/><circle cx="5" cy="19" r="1"/><path d="M10 5h11M10 12h11M10 19h11"/></svg><span>車手</span>';
+ race.querySelector('.hudRight').append(toggle);
+ const touch=matchMedia('(pointer:coarse),(any-pointer:coarse),(max-width:900px)');
+ let held=false,touchOpen=false,timer=0,signature='';
+ const showing=()=>held||touchOpen;
+ const active=()=>state==='racing'&&!!sim&&!sim.over&&!race.hidden&&!document.hidden&&$('modal').hidden&&$('film').hidden;
+ function sync(){
+  toggle.setAttribute('aria-expanded',String(showing()));toggle.setAttribute('aria-pressed',String(touchOpen));
+  toggle.setAttribute('aria-label',touchOpen?'關閉車手列表':'開啟車手列表');
+  footer.innerHTML=touchOpen?'再點車手關閉':'<kbd>Tab</kbd> 放開關閉'
+ }
+ const stop=()=>{held=false;touchOpen=false;panel.hidden=true;clearTimeout(timer);timer=0;signature='';sync()};
+ function refresh(){sync();if(!showing()||!active())return stop();if(!timer)paint()}
+ toggle.onclick=e=>{e.stopPropagation();if(!touch.matches||!active())return stop();touchOpen=!touchOpen;refresh()};
+ const touchChange=()=>{if(!touch.matches&&touchOpen){touchOpen=false;refresh()}};
+ if(touch.addEventListener)touch.addEventListener('change',touchChange);else touch.addListener?.(touchChange);
  function rows(s){
   if(s.online)return online.playerList(s);
   const entries=s.rigid?.entries;
@@ -264,7 +282,7 @@ const racePlayerList=(()=>{
   return cars.map((c,i)=>({slot:c.i,rank:i+1,model:c.model?.i,plate:c.livery?.plate,self:c===s.me,ai:c!==s.me,online:true,finish:c.finish,dnf:!!c.dnf}))
  }
  function paint(){
-  if(!held||!active())return stop();
+  timer=0;if(!showing()||!active())return stop();
   const cruise=sim.mode===3&&!sim.track.sprint;
   const data=rows(sim).sort((a,b)=>cruise?(a.slot??Infinity)-(b.slot??Infinity):(a.rank>0?a.rank:Infinity)-(b.rank>0?b.rank:Infinity)||(a.slot??Infinity)-(b.slot??Infinity));
   const text=data.map(p=>{
@@ -295,15 +313,16 @@ const racePlayerList=(()=>{
   // Preserve Ctrl+Tab (browser tabs); ordinary/Shift+Tab during driving
   // does not change focus. A game menu is never in this active condition.
   if(e.ctrlKey||e.altKey||e.metaKey)return;e.preventDefault();
-  if(!held){held=true;paint()}
+  if(!held){held=true;refresh()}
  },true);
- window.addEventListener('keyup',e=>{if(e.code==='Tab'&&held){e.preventDefault();stop()}},true);
+ window.addEventListener('keyup',e=>{if(e.code==='Tab'&&held){e.preventDefault();held=false;refresh()}},true);
  window.addEventListener('blur',stop);window.addEventListener('pagehide',stop);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
  // Observe only actual screen or dialog transitions, not the simulation loop.
- const observer=new MutationObserver(()=>{if(held&&!active())stop()});
+ const observer=new MutationObserver(()=>{if(showing()&&!active())stop()});
  observer.observe(document.body,{attributes:true,attributeFilter:['data-screen']});
  observer.observe($('modal'),{attributes:true,attributeFilter:['hidden']});
  observer.observe($('film'),{attributes:true,attributeFilter:['hidden']});
+ observer.observe(race,{attributes:true,attributeFilter:['hidden']});
  return {hide:stop};
 })();
