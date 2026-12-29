@@ -44,10 +44,14 @@
 .netLocation{padding-bottom:10px;border-bottom:var(--line)}
 .netLocation svg{width:52px;height:39px}
 .netLocation span,.netState{font-size:14px;color:var(--muted)}
+#netScrollNote:not([hidden]){display:block;text-align:right;color:var(--net);font-size:11px}
 .netShare{justify-content:space-between}
 .netShare button{display:flex;align-items:center;gap:8px;min-height:51px;font-size:14px;color:var(--net)}
 .netShare strong{font:24px Dash;letter-spacing:.08em;color:#fff}
-.netList{display:grid;gap:4px;margin-top:8px}
+#panel:has(.netList){display:flex;flex-direction:column;max-height:94dvh}
+.netBody:has(.netList){display:flex;flex-direction:column;min-height:0}
+.netBody:has(.netList)>:not(.netList){flex-shrink:0}
+.netList{display:grid;gap:4px;margin-top:8px;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#58839b #151c28}
 .netSelf{background:linear-gradient(110deg,#1b4a6099,#162b42);box-shadow:inset 3px 0 0 var(--net)}
 .netSelf em{font:700 11px sans-serif;padding:2px 5px;color:#162b42;background:var(--net);border-radius:4px;flex-shrink:0}
 .netState.lit,.netRank{color:var(--accent)}
@@ -60,8 +64,7 @@
 @media(max-width:420px){
  .netDriver,.netLocation,.netShare,.netJoin{gap:7px}
  .netDriver{padding:5px 7px;min-height:57px}
- .netDriver img{width:20%}
- .netList .netDriver img{width:17%}
+ .netDriver img{width:25%;max-width:82px}
  .netDriver strong{font-size:14px}
  .netDriver small,.netLocation small{font-size:11px}
  .netShare button{gap:4px;font-size:12px}
@@ -72,7 +75,8 @@
 @media(max-height:585px) and (orientation:landscape){
  #panel:has(.netBody){width:min(590px,93vw);max-height:96%;padding:10px 19px}
  #panel:has(.netBody) .head{margin-bottom:4px}
- .netBody>.netDriver{display:none}
+ .netBody>.netDriver{min-height:32px;padding:0 8px}
+ .netBody>.netDriver img{height:30px}
  .netJoin{padding-bottom:7px;margin:5px 0 7px}
  #netMode{margin-bottom:7px}
  #netMode button,#panel .netBody input,#netJoin button{height:37px;min-height:0;padding:0 10px}
@@ -90,5 +94,49 @@
 }
 
 .netBody .localNote{font-size:14px;color:#b5e9fb;line-height:1.55;margin-bottom:12px}
+.netCapacity{text-align:right}
+.netCapacity span{display:block;color:#d9e5f2}
+.netFullGrid .netDriver{padding-block:3px;min-height:43px}
+.netFullGrid .netDriver img{height:42px}
+@media(min-width:700px) and (orientation:landscape) and (max-height:585px){
+ #panel:has(.netFullGrid){width:min(780px,95vw)}
+ .netFullGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .netFullGrid .netDriver{min-height:36px;padding-block:1px}
+ .netFullGrid .netDriver img{height:33px}
+ .netCapacity span{display:inline;margin-left:8px}
+}
 .netAlternate{display:block;margin:6px auto 0;min-height:40px;padding:0 12px;color:var(--net);font-size:14px;text-decoration:underline;text-underline-offset:3px}
 @media(max-height:585px) and (orientation:landscape){.netAlternate{min-height:32px;margin-top:2px}}
+
+@media (orientation:landscape) and (max-height:355px){
+ #panel:has(.netBody){max-height:100%;padding:7px 12px}
+ #panel:has(.netBody) .head{margin-bottom:2px}
+ .netBody>.netDriver{min-height:25px;padding:0 4px}
+ #panel:has(.netBody) .head button{width:30px;height:30px}
+ .netBody>.netDriver img{height:25px}
+ .netJoin{margin:3px 0 4px;padding-bottom:4px}
+ #netMode{margin-bottom:4px}
+ #netCourses svg{height:20px}
+ #netCourses small{display:none}
+ .netAlternate{min-height:30px}
+ #netCourses button{padding:2px 0}
+ .netBody .actions{margin-top:5px}
+ .netBody .actions button{height:38px}
+}
+
+@media (orientation:portrait) and (max-width:350px){
+ .netList .netDriver img{width:16%}
+ .netList .netDriver{gap:5px}
+}
+
+@media (orientation:landscape) and (max-width:900px){
+ .netList .netDriver:has(.netRank) .netCar strong{letter-spacing:0}
+}
+@media (orientation:portrait) and (max-width:420px){
+ .netList .netDriver:has(.netRank){gap:4px}
+ .netList .netDriver:has(.netRank) img{width:12%}
+ .netList .netDriver:has(.netRank) .netCar strong{font-size:13px;letter-spacing:0}
+}
+@media (orientation:portrait) and (max-width:350px){
+ .netList .netDriver:has(.netRank) img{display:none}
+}

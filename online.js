@@ -82,7 +82,8 @@ const online=(()=>{
   retry=setTimeout(dial,min(delay,max(0,until-Date.now())))
  }
  function dial(){
-  forgetSocket(false);buffer=[];goal=null;framePeriod=50;
+  forgetSocket(false);
+  if(!identity||!sim?.online){buffer=[];goal=null;framePeriod=50}
   if(until&&Date.now()>=until)return fail(messages.EXPIRED);
   const hello=identity?{kind:'resume',token:identity.token,code:identity.code}:handshake;
   let w;
@@ -173,10 +174,19 @@ const online=(()=>{
   startRace(s)
  }
  const fields={6:'x',7:'v',8:'y',9:'slip',10:'rack',11:'lean',12:'ramp',13:'turbo',14:'drift',15:'heave',16:'climb',21:'burst',22:'lateral',23:'steering',24:'sliding',25:'rpm',26:'shift',27:'hit',28:'air'};
- function other(s,c,a,b,k,lead,dt){
+ function other(s,c,a,b,k,lead,dt,visibility,stamp,expiry){
   a=a||b;b=b||a;if(!b)return;
+  if(c.netStamp!=null&&stamp-c.netStamp>expiry){c.netDistance=null;c.netAlpha=0}
+  c.netStamp=stamp;
+  if(!visibility){c.netAlpha=0;c.netDistance=null;return}
   const L=s.track.L;
   let dist=mix(a[4]*L+a[5],b[4]*L+b[5],k)+(b[2]||b[3]?0:lead*b[7]);
+  if(Number.isFinite(c.netDistance)&&b[2]==null&&!b[3]){
+   const speed=mix(a[7],b[7],k),next=c.netDistance+speed*dt;
+   dist=next+limit((dist-next)*(1-exp(-dt*18)),-max(.5,speed*.8)*dt,max(12,speed*.8)*dt)
+  }
+  c.netDistance=dist=s.mode===3?dist:min(L,dist);
+  c.netAlpha=c.netAlpha===undefined?visibility:min(visibility,c.netAlpha+dt*6);
   if(s.mode===3)dist=s.me.d+mod(dist-s.me.d+L/2,L)-L/2;
   c.d=dist;
   for(const i in fields)c[fields[i]]=mix(a[i],b[i],k);
@@ -191,11 +201,15 @@ const online=(()=>{
   const window=horizon();
   if(s.aligned&&m[2]==null&&at-goal.ts>window)return;
   const age=limit((at-room.startAt)*.001-goal.elapsed,0,window*.001);
-  const target=m[4]*L+m[5]+(m[2]?0:age*m[7]),error=target-(s.laps*L+c.d);
-  const recovery=max(9,c.v*limit(framePeriod*.001+.07,.1,.32));
-  const hard=!s.aligned||abs(error)>recovery||abs(c.x-m[6])>4.8||m[2]!=null;
+  const previous=buffer.at(-2),older=previous?.byId.get(identity.id);
+  const gap=older?goal.elapsed-previous.elapsed:0;
+  const accel=gap>.02&&gap<.65?limit((m[7]-older[7])/gap,-35,30):0;
+  const speed=max(0,m[7]+age*accel);
+  const target=m[4]*L+m[5]+(m[2]!=null?0:age*(m[7]+speed)*.5);
+  const error=target-(s.laps*L+c.d),hard=!s.aligned||m[2]!=null;
   const weight=hard?1:1-exp(-dt*9);
-  const distance=max(0,s.laps*L+c.d+weight*error);
+  const correction=hard?error:limit(weight*error,-max(.8,c.v*.60)*dt,max(8,c.v*.75)*dt);
+  const distance=limit(s.laps*L+c.d+correction,0,s.mode===3?Infinity:L);
   s.laps=s.mode===3?floor(distance/L):0;c.d=distance-s.laps*L;
   if(s.mode===3)s.km=distance/1000;
   if(hard){
@@ -203,9 +217,21 @@ const online=(()=>{
    c.gear=m[20];c.braking=!!m[17];interpolateChassis(c,m,m,1,0,0);
    s.followX=c.x;s.followH=c.y*.78+c.ramp*.70;s.aligned=true
   }else{
-   c.v=mix(c.v,m[7],1-exp(-dt*5));
-   c.x=mix(c.x,m[6]+m[22]*age,weight);
-   if(abs(c.y-m[8])>1.3){c.y=m[8];c.climb=m[16];c.air=m[28]}
+   c.v=mix(c.v,speed,1-exp(-dt*5));
+   const edge=s.track.width-1.25;
+   const lateral=limit(m[6]+m[22]*age,-edge,edge);
+   c.x+=limit((lateral-c.x)*weight,-16*dt,16*dt);
+   // Compare heights at the same instant. A grounded snapshot may precede
+   // our takeoff. In flight the stored climb is relative to world elevation.
+   if(m[28]>0){
+    const ground=s.track.view(m[5]).y-s.track.view(c.d).y;
+    const height=max(0,m[8]+ground+age*(m[16]-.5*gravity*age));
+    if(height>0&&(c.air||height>c.ramp+1.3)){
+     if(!c.air){c.y=c.ramp;c.ramp=0;c.air=m[28]+age}
+     c.y+=limit((height-c.y)*weight,-3*dt,3*dt);
+     c.climb=mix(c.climb,m[16]-gravity*age,weight)
+    }
+   }
   }
   s.nitro=mix(s.nitro,m[18],weight);s.rank=m[1];c.finish=m[2];s.over=c.finish!=null;
   if(s.over){c.v=0;c.rpm=.112;c.firing=false;c.turbo=0}
@@ -226,23 +252,34 @@ const online=(()=>{
   if(!s.over&&!until&&(!lastSent||ts-lastSend>=(sign===lastSent?400:50))){
    send({t:'drive',round:s.round,seq:++seq,...input});lastSend=ts;lastSent=sign
   }
-  if(!goal||until)return;
-  const m=goal.byId.get(identity.id);
-  if(!m)return;
-  if(!s.count&&!s.over&&at-goal.ts<horizon()){
-   const cars=s.cars;s.cars=[s.me];s.rank=1;
+  const m=goal?.byId.get(identity.id);
+  if(!m&&!s.aligned)return;
+  if(!s.count&&!s.over){
+   // Match the hub's release of idle or disconnected controls. The car
+   // continues to roll and brake during a gap, including while resuming.
+   const predicted=!m||until||at-goal.ts>1350?{brake:true}:input;
+   const cars=s.cars,rank=s.rank;s.cars=[s.me];s.rank=1;
    accum+=min(dt,max(0,(at-room.startAt)/1000));
-   while(accum>=1/120&&!s.over){step(s,input,1/120,name=>{if(name!=='win')sfx(name)});accum-=1/120}
-   s.cars=cars
+   while(accum>=1/120&&!s.over){step(s,predicted,1/120,name=>{if(name!=='win')sfx(name)});accum-=1/120}
+   // Hold the finish line while waiting for the official crossing.
+   if(s.over){s.over=false;s.me.finish=null;s.me.d=s.track.L;accum=0}
+   s.cars=cars;s.rank=rank
   }
   s.elapsed=max(0,(at-room.startAt)/1000);
-  sync(s,m,dt,at);
+  if(!m)return;
+  if(!until)sync(s,m,dt,at);
   const renderAt=at-limit(max(65+(latency||0)*.58,framePeriod+25+(latency||0)*.5),70,600);
   let a=buffer[0],b=goal;
   for(const frame of buffer){if(frame.ts<=renderAt)a=frame;else{b=frame;break}}
-  const weight=b.ts>a.ts?limit((renderAt-a.ts)/(b.ts-a.ts),0,1):1,lead=limit((renderAt-b.ts)*.001,0,limit(framePeriod*.0012,.14,.32));
-  for(const c of s.cars)if(c.i)other(s,c,a.byId.get(c.pid),b.byId.get(c.pid),weight,lead,dt);
-  note(at-goal.ts>1700?'等待連線恢復…':s.over?'已完賽 · 等待其他車手 '+max(0,Math.ceil((room.endAt-at)/1000))+' 秒':'')
+  // Rivals have no local input stream. Extrapolate briefly, then hide the
+  // stale position. A fresh sample places a hidden rival before fading in.
+  const expiry=limit(framePeriod*2.5+(latency||0)*.75+240,550,1050);
+  if(b.ts-a.ts>expiry)a=b;
+  const weight=b.ts>a.ts?limit((renderAt-a.ts)/(b.ts-a.ts),0,1):1;
+  const visibility=limit((expiry-(at-goal.ts))/160,0,1);
+  const lead=limit((renderAt-b.ts)*.001,0,expiry*.001);
+  for(const c of s.cars)if(c.i)other(s,c,a.byId.get(c.pid),b.byId.get(c.pid),weight,lead,dt,visibility,goal.ts,expiry);
+  if(!until)note(at-goal.ts>1700?'等待連線恢復…':s.over?'已完賽 · 等待其他車手 '+max(0,Math.ceil((room.endAt-at)/1000))+' 秒':'')
  }
  function pause(){
   if(state!=='racing'||!$('modal').hidden)return;

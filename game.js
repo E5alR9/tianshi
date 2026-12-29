@@ -21,8 +21,73 @@ const icons={
 };
 function svg(key){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">'+icons[key]+'</svg>'}
 for(let [id,n] of Object.entries({trophy:'cup',settings:'option',full:'full',music:'sound',deckicon:'car',flag:'flag',change:'edit',camera:'camera',pause:'pause',boostIcon:'nitro'}))$(id).innerHTML=svg(n);
-const getSave=()=>{try{return JSON.parse(localStorage.getItem('tianshi.v1'))||{}}catch{return {}}};
-let pref=Object.assign({car:0,track:0,level:1,mode:0,camera:0,sound:true,quality:1,bests:{},total:0,wins:0,crowns:0,jumps:0,top:0,savedCup:null,help:false,auto:true},getSave());
+const saveKey='tianshi.v1',backupKey='tianshi.v1.backup',saveFileLimit=64*1024;
+const saveDefaults=()=>({car:0,track:0,level:1,mode:0,camera:0,sound:true,quality:1,bests:{},total:0,wins:0,crowns:0,jumps:0,top:0,savedCup:null,help:false,auto:true});
+// Portable saves use the game's original JSON shape. Only these fields cross
+// the file boundary. Session storage and the local music library stay separate.
+function readPortableSave(raw){
+ const requireValue=ok=>{if(!ok)throw Error('invalid save')};
+ const fields=(obj,allowed)=>requireValue(obj!==null&&typeof obj==='object'&&!Array.isArray(obj)&&Object.keys(obj).every(k=>allowed.includes(k)));
+ const number=(n,hi,whole=false)=>{requireValue(Number.isFinite(n)&&n>=0&&n<=hi&&(!whole||Number.isInteger(n)));return n};
+ const lastCar=carlist.length-1,lastTrack=tracks.length-1;
+ const card=id=>number(id,lastCar,true);
+ requireValue(typeof raw==='string'&&raw.length<=saveFileLimit);
+ const file=JSON.parse(raw),save=saveDefaults();
+ fields(file,[...Object.keys(save),'plate','paint','fps','bgm','vol']);
+ requireValue(Object.hasOwn(file,'car'));
+ const ranges={car:lastCar,track:lastTrack,level:2,mode:3,camera:1,quality:2,
+  total:1e9,wins:1e9,crowns:1e9,jumps:1e9,top:10000};
+ for(const [key,hi] of Object.entries(ranges)){
+  if(Object.hasOwn(file,key))save[key]=number(file[key],hi,true)
+ }
+ for(const key of ['sound','auto','help','fps','bgm']){
+  if(Object.hasOwn(file,key)){requireValue(typeof file[key]==='boolean');save[key]=file[key]}
+ }
+ save.bgm??=true;save.vol=Object.hasOwn(file,'vol')?number(file.vol,1):.48;
+ if(Object.hasOwn(file,'plate')){
+  requireValue(typeof file.plate==='string'&&file.plate.length<=8&&cleanPlate(file.plate));
+  save.plate=cleanPlate(file.plate)
+ }else save.plate=rollPlate();
+ if(Object.hasOwn(file,'paint'))requireValue(Array.isArray(file.paint)&&file.paint.length<=carlist.length);
+ save.paint=carlist.map((car,i)=>{
+  if(i>=(file.paint?.length||0))return car.color.toUpperCase();
+  const color=file.paint[i];
+  if(typeof color==='number')return carlist[card(color)].color.toUpperCase();
+  requireValue(typeof color==='string'&&color.length===7&&/^#[0-9a-f]{6}$/i.test(color));
+  return color.toUpperCase()
+ });
+ if(Object.hasOwn(file,'bests')){
+  fields(file.bests,tracks.map((_,i)=>String(i)));
+  for(const [i,time] of Object.entries(file.bests))save.bests[i]=number(time,1e8)
+ }
+ if(Object.hasOwn(file,'savedCup')&&file.savedCup!==null){
+  const cup=file.savedCup;
+  fields(cup,['round','car','level','roster','drivers']);
+  const car=card(cup.car),round=number(cup.round,lastTrack,true),level=number(cup.level,2,true);
+  let roster=cup.roster;
+  if(!Object.hasOwn(cup,'roster')&&car<5)roster=[car,...[0,1,2,3,4].filter(id=>id!==car)];
+  requireValue(Array.isArray(roster)&&roster.length===5&&roster[0]===car&&new Set(roster).size===5);
+  roster=roster.map(card);
+  requireValue(Array.isArray(cup.drivers)&&cup.drivers.length<=carlist.length&&roster.every(id=>id<cup.drivers.length));
+  const drivers=carlist.map((_,i)=>{
+   if(i>=cup.drivers.length)return {pts:0,time:0};
+   const driver=cup.drivers[i];fields(driver,['pts','time']);
+   return {pts:number(driver.pts,30,true),time:number(driver.time,3e8)}
+  });
+  save.savedCup={car,round,level,roster,drivers}
+ }
+ return save
+}
+function replacePortableSave(storage,current,next){
+ const previous=storage.getItem(backupKey);
+ storage.setItem(backupKey,current);
+ try{storage.setItem(saveKey,next)}catch(error){
+  if(previous===null)storage.removeItem(backupKey);else storage.setItem(backupKey,previous);
+  throw error
+ }
+}
+const getSave=()=>{try{return JSON.parse(localStorage.getItem(saveKey))||{}}catch{return {}}};
+let pref=Object.assign(saveDefaults(),getSave());
 if(!Number.isInteger(pref.car)||!carlist[pref.car])pref.car=0;
 pref.plate=cleanPlate(pref.plate)||rollPlate();
 paint=carlist.map(({i})=>{
@@ -37,7 +102,7 @@ if(pref.savedCup){
  saved.drivers=carlist.map(({i})=>saved.drivers[i]||{pts:0,time:0})
 }
 let sim=null,state='garage',keys={},pressed={},cup=null,passId=0,audioCtx,master,motor,filter,revs,buzz,whine,rush,airVol,toastId=0,last=0,elapsed=0;
-function persist(){try{if($('paintBooth').hidden)pref.paint=paint.slice();localStorage.setItem('tianshi.v1',JSON.stringify(pref))}catch{}}
+function persist(){try{if($('paintBooth').hidden)pref.paint=paint.slice();localStorage.setItem(saveKey,JSON.stringify(pref))}catch{}}
 function toast(s){$('toast').textContent=s;$('toast').className='show';clearTimeout(toastId);toastId=setTimeout(()=>$('toast').className='',2100)}
 function enableSound(){
  if(!pref.sound)return;
@@ -273,7 +338,7 @@ for(const b of fleet.children)b.onclick=e=>{
  if(swiped&&e.detail)return;
  select(+b.dataset.car);sfx('pick')
 };
-function select(n){
+function select(n,save=true){
  const oldPage=floor(pref.car/perPage);
  n=mod(n,carlist.length);pref.car=n;wantNear(n);
  const page=floor(n/perPage);
@@ -293,7 +358,7 @@ function select(n){
  $('bars').innerHTML=[['極速',car.speed,'km/h',car.speed/3.85],['0–100',car.acc.toFixed(1),'秒',101-(car.acc-2.42)*45],['操控',car.grip,'/ 100',car.grip]].map(([t,val,unit,num])=>'<div class="stat"><div><span>'+t+'</span><b>'+val+'<small>'+unit+'</small></b></div><div><i style="width:'+num+'%"></i></div></div>').join('');
  // At initial selection the intro covers the garage. Request its 2D layers
  // once the renderer is known, including when a live context has been lost.
- rearView=false;if(!ready&&glGeneration)setFallbackView();yaw=.785;gyro=0;dirty=true;showColors();persist();eventLabel()
+ rearView=false;if(!ready&&glGeneration)setFallbackView();yaw=.785;gyro=0;dirty=true;showColors();if(save)persist();eventLabel()
 }
 // The compatibility renderer uses short, silent captures of the same GL scene.
 let compatMode=false;
@@ -493,7 +558,80 @@ function config(back=closePanel){
  listen('snd',i=>{pref.sound=!!i;setSound();if(pref.sound)enableSound();persist();config(back)});$('done').onclick=back
 }
 $('settings').onclick=()=>config();
-$('trophy').onclick=()=>{dialog('車手紀錄',[['完賽場次',pref.total],['單場勝利',pref.wins],['巡迴賽冠軍',pref.crowns],['最速紀錄',pref.top+' km/h'],['飛躍次數',pref.jumps]].map(([k,v])=>'<div class="row"><span>'+k+'</span><b class="mono">'+v+'</b></div>').join('')+'<p><b>各賽道最快圈速</b></p>'+tracks.map((t,i)=>'<div class="item">'+trackIcon(t)+'<span>'+t.name+'</span><span class="mono">'+fmt(pref.bests[i])+'</span></div>').join('')+'<p>紀錄保存在目前使用的瀏覽器中。</p>')};
+function showRecords(message=''){
+ dialog('車手紀錄','<div class="driverResults"><div class="driverStats"></div><div class="recordLaps"><p><b>各賽道最快圈速</b></p>'+tracks.map((t,i)=>'<div class="item recordLap">'+trackIcon(t)+'<span>'+t.name+'</span><span class="mono">'+fmt(pref.bests[i])+'</span></div>').join('')+'</div></div>'+
+  '<div class="saveFiles"><div class="choices"><button id="saveExport">匯出存檔</button><button id="saveImport">匯入存檔</button><button id="saveRestore" hidden>復原備份</button></div><input id="saveFile" type="file" accept=".json,application/json" hidden><p id="saveNote" role="status"></p></div>');
+ for(const [label,value] of [['完賽場次',pref.total],['單場勝利',pref.wins],['巡迴賽冠軍',pref.crowns],['最速紀錄',pref.top+' km/h'],['飛躍次數',pref.jumps]]){
+  const row=document.createElement('div'),name=document.createElement('span'),stat=document.createElement('b');
+  row.className='row';name.textContent=label;stat.className='mono';stat.textContent=value;
+  row.append(name,stat);$('panel').querySelector('.driverStats').append(row)
+ }
+ const note=$('saveNote'),input=$('saveFile');
+ note.textContent=message||'可用 JSON 檔在裝置間搬移紀錄與設定。自訂音檔留在原裝置。';
+ try{$('saveRestore').hidden=localStorage.getItem(backupKey)===null}catch{}
+ $('saveExport').onclick=()=>{
+  try{
+   const save=readPortableSave(JSON.stringify({...pref,paint})),link=document.createElement('a');
+   const url=URL.createObjectURL(new Blob([JSON.stringify(save,null,2)],{type:'application/json'}));
+   link.href=url;link.download='天駛-'+save.plate+'.json';
+   document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+   note.textContent='已建立存檔，請將 JSON 檔保存在安全的位置。'
+  }catch{note.textContent='無法匯出目前的存檔。'}
+ };
+ $('saveImport').onclick=()=>input.click();
+ input.onchange=async()=>{
+  const file=input.files[0];input.value='';if(!file)return;
+  if(!file.size||file.size>saveFileLimit){note.textContent='請選擇大小在 64 KB 以內的非空白 JSON 存檔。';return}
+  try{
+   const save=readPortableSave(await file.text());
+   if(input.isConnected)previewSave(save)
+  }catch{note.textContent='無法讀取這份存檔。請確認檔案是《天駛》的 JSON 存檔。'}
+ };
+ $('saveRestore').onclick=()=>{
+  try{
+   const backup=localStorage.getItem(backupKey);
+   previewSave(readPortableSave(backup),backup)
+  }catch{note.textContent='無法讀取本機備份。'}
+ }
+}
+function previewSave(save,backup=null){
+ let original;
+ try{original=localStorage.getItem(saveKey)}catch{$('saveNote').textContent='瀏覽器無法讀取本機存檔。';return}
+ const restoring=backup!==null,action=restoring?'復原':'匯入';
+ const cancel=()=>{showRecords();$(restoring?'saveRestore':'saveImport').focus()};
+ dialog(restoring?'復原備份':'匯入存檔','<dl id="saveSummary"></dl><p id="replaceNote" role="status"></p><div class="actions"><button class="secondary" id="saveCancel">取消</button><button class="primary" id="saveConfirm">確認'+action+'</button></div>',cancel);
+ const cup=save.savedCup,colors=save.paint.filter((color,i)=>color!==carlist[i].color.toUpperCase()).length;
+ for(const [name,value] of [
+  ['車牌',save.plate],['座駕',carlist[save.car].full],['自訂烤漆',colors+' 輛'],
+  ['完賽／勝利',save.total+' 場／'+save.wins+' 場'],['最佳圈速',Object.keys(save.bests).length+' 條賽道'],
+  ['巡迴賽',cup?'第 '+(cup.round+1)+' 站待賽':'無進行中賽事'],
+  ['背景音樂',save.bgm?'開啟 · '+Math.round(save.vol*100)+'%':'關閉']
+ ]){
+  const term=document.createElement('dt'),detail=document.createElement('dd');
+  term.textContent=name;detail.textContent=value;$('saveSummary').append(term,detail)
+ }
+ const note=$('replaceNote');
+ note.textContent=restoring?'確認後，這份備份會取代目前紀錄與設定。':'確認後將取代目前紀錄與設定。本機保留最近一次匯入前的紀錄，可選「復原備份」還原。';
+ $('saveCancel').onclick=cancel;$('saveCancel').focus({preventScroll:true});
+ $('saveConfirm').onclick=()=>{
+  try{
+   if(localStorage.getItem(saveKey)!==original||(restoring&&localStorage.getItem(backupKey)!==backup)){
+    showRecords('本機紀錄已變更。請重新選擇存檔或備份。');return
+   }
+   if(restoring)localStorage.setItem(saveKey,backup);
+   else{
+    const current=original??JSON.stringify({...pref,paint});
+    readPortableSave(current);
+    replacePortableSave(localStorage,current,JSON.stringify(save))
+   }
+  }catch{note.textContent='儲存失敗，目前紀錄仍保留。請確認瀏覽器允許儲存且有足夠空間。';return}
+  pref=save;paint=save.paint.slice();$('plateLabel').textContent=pref.plate;
+  select(pref.car,false);setSound();resize();radio.use('lobby');gridMovie.warm();
+  showRecords(restoring?'已復原本機備份。':'已匯入存檔。選「復原備份」可還原這次匯入前的紀錄。');
+  $('saveRestore').focus({preventScroll:true})
+ }
+}
+$('trophy').onclick=()=>showRecords();
 
 function controls(){
  if(!sim.online)sim.manual=!pref.auto;
@@ -582,8 +720,10 @@ function drawMap(s){
  g.closePath();g.strokeStyle='#050819bb';g.lineWidth=11;g.stroke();g.lineWidth=5;g.strokeStyle='#e0edffde';g.stroke();
  g.fillStyle='white';g.fillRect(t.pts[0].mx-6,t.pts[0].mz-6,12,12);
  for(let i=s.cars.length-1;i>=0;i--){
-  let c=s.cars[i],p=t.view(c.d);if(c.dnf)continue;g.beginPath();g.arc(p.mx,p.mz,i?5.3:8.9,0,TAU);g.fillStyle=i?'#ff4965':'#ffda21';g.strokeStyle='#151829';g.lineWidth=2;g.fill();g.stroke()
+  let c=s.cars[i],p=t.view(c.d);if(c.dnf||c.netAlpha===0)continue;
+  g.globalAlpha=c.netAlpha??1;g.beginPath();g.arc(p.mx,p.mz,i?5.3:8.9,0,TAU);g.fillStyle=i?'#ff4965':'#ffda21';g.strokeStyle='#151829';g.lineWidth=2;g.fill();g.stroke()
  }
+ g.globalAlpha=1
 }
 function hud(s){
  let m=s.me;

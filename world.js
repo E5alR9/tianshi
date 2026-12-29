@@ -2,11 +2,14 @@
 const envV=`precision highp float;
 attribute vec3 pos,shade,uv;
 uniform vec3 origin,rt,up,fw;
-uniform vec4 lens;
+uniform vec4 lens,bodySide,bodyUp,bodyForward;
+varying vec3 localPoint;
 varying vec3 color,info,worldPos;
 varying float depth;
 void main(){
  vec3 v=uv.z>10.5?pos:pos-origin;
+ vec4 point=vec4(pos,1.);
+ localPoint=vec3(dot(bodySide,point),dot(bodyUp,point),dot(bodyForward,point));
  worldPos=pos;depth=dot(v,fw);color=shade;info=uv;
  gl_Position=vec4(vec2(dot(v,rt),dot(v,up))*lens.xy+depth*lens.zw,depth*.99993-.18,depth);
  if(uv.z>10.5)gl_Position.z=depth*.999999;
@@ -17,7 +20,13 @@ varying float depth;
 uniform vec4 state,car0,car1,car2,car3,car4,car5,car6,car7;
 uniform vec3 origin,sun;
 uniform vec2 sunRoad;
-uniform sampler2D surface,lightMap,signMap,skyPlate;
+varying vec3 localPoint;
+uniform vec4 lightPower,lampMount;
+uniform vec4 outlets;
+uniform vec3 wheels;
+uniform vec2 bulbSize;
+uniform sampler2D surface,lightMap,signMap,skyPlate,coastMirror,districtMap;
+uniform vec4 mirrorInfo;
 uniform float size,halfRoad,useStreet,hasSky;
 uniform samplerCube streetEnv;
 float hash(vec2 p){vec3 v=fract(vec3(p.xyx)*.1031);v+=dot(v,v.yzx+33.33);return fract((v.x+v.y)*v.z);}
@@ -27,7 +36,7 @@ vec3 haze(){
 }
 // Use the original bay art for distant clouds and shore only. A continuous
 // angular mapping keeps it fixed to the world as cameras and paint probes turn.
-vec3 skyColor(vec3 ray){
+vec3 skySample(vec3 ray,float blur){
  if(hasSky<.5){
   float high=smoothstep(-.015,.73,ray.y);
   vec3 dusk=mix(vec3(.94,.50,.31),vec3(.17,.22,.39),high);
@@ -36,8 +45,31 @@ vec3 skyColor(vec3 ray){
  }
  float az=atan(ray.x,ray.z);
  float altitude=atan(ray.y,length(ray.xz));
- vec2 uv=vec2(.49+.405*sin(az+.04),2.*clamp(.472-altitude*.59,.01,.48));
- vec3 sky=texture2D(skyPlate,uv).rgb;
+ // Only the sun-facing sector contains the photographed harbour. Linear
+ // azimuth gives it a fixed angular scale even as the racing camera turns.
+ float front=1.-smoothstep(.65,.94,abs(az));
+ // The original panorama ends below the zenith. Fade the last real cloud
+ // band before its edge could stretch into vertical columns on a rising camera.
+ vec3 zenith=vec3(.132,.157,.258)+vec3(.042,.020,.015)*max(0.,dot(ray.xz,normalize(sun.xz)));
+ zenith*=1.-.12*smoothstep(.68,1.55,altitude);
+ vec3 sky;
+ if(front>0.){
+  sky=texture2D(skyPlate,vec2(.506+.395*az,2.*clamp(.472-altitude*.59,.012,.48)),blur).rgb;
+  sky=mix(sky,zenith,smoothstep(.58,.765,altitude));
+ }
+ if(front<1.){
+  // Side and rear skies borrow open clouds only. Their lower atmosphere
+  // meets actual distant land, not foreground palms or a repeated sun.
+  float folded=1.-abs(2.*fract(az/3.141593+.23)-1.);
+  float cloudU=.205+.33*folded;
+  vec3 cloud=texture2D(skyPlate,vec2(cloudU,2.*clamp(.341-altitude*.53,.012,.365)),blur).rgb;
+  float toward=.5+.5*dot(ray.xz,normalize(sun.xz));
+  cloud*=mix(vec3(.76,.82,.98),vec3(.99,.96,.89),toward);
+  vec3 lowSky=mix(vec3(.59,.46,.52),vec3(.96,.60,.43),toward);
+  vec3 side=mix(lowSky,cloud,.21+.79*smoothstep(-.02,.30,altitude));
+  side=mix(side,zenith,smoothstep(.43,.607,altitude));
+  if(front>0.)sky=mix(side,sky,front);else sky=side;
+ }
  float twilight=smoothstep(.18,.9,sky.r);
  vec3 neon=vec3(sky.r*.28+sky.b*.09,sky.g*.16+sky.b*.09,sky.b*.46+sky.r*.36);
  neon+=vec3(.004,.012,.039)+vec3(.07,.015,.069)*twilight;
@@ -45,6 +77,7 @@ vec3 skyColor(vec3 ray){
  vec3 coast=mix(sky*vec3(.89,.92,1.02),vec3(.44,.56,.71),.15);
  return mix(dusk,coast,state.y);
 }
+vec3 skyColor(vec3 ray){return skySample(ray,0.);}
 float shadow(vec4 car,vec2 coords,float surfaceHeight){
  float dz=mod(coords.y-car.y+size*.5,size)-size*.5;
  vec2 delta=vec2(coords.x-car.x,dz);
@@ -62,15 +95,53 @@ float shadow(vec4 car,vec2 coords,float surfaceHeight){
  float projected=(1.-smoothstep(.02,.69+.40*h,outline))*.35/(1.+h*.28);
  return max(ao,projected*(1.-.65*state.x));
 }
+float tireContact(){
+ if(lightPower.w<.5||abs(localPoint.x)>2.1||abs(localPoint.z)>3.4)return 0.;
+ float h=abs(localPoint.y);
+ float fore=min(abs(localPoint.z-wheels.y),abs(localPoint.z+wheels.z));
+ vec2 patch=vec2(abs(abs(localPoint.x)-wheels.x),fore*.73);
+ float contact=1.-smoothstep(.045,.43+.2*h,length(patch));
+ // The unsprung wheel casts a tight contact core and a softer shadow under
+ // the sidewall. An airborne car separates naturally from both footprints.
+ return contact*.99/(1.+h*3.4);
+}
 float driverShadows(vec2 coords,float height){
  float v=max(max(shadow(car0,coords,height),shadow(car1,coords,height)),max(shadow(car2,coords,height),max(shadow(car3,coords,height),shadow(car4,coords,height))));
  if(car5.x<50.)v=max(v,max(shadow(car5,coords,height),max(shadow(car6,coords,height),shadow(car7,coords,height))));
- return v;
+ return max(v,tireContact());
+}
+// Chassis space X points right, Y up and Z forward. Distances are metres.
+vec3 vehicleLight(){
+ if(lightPower.w<.5||localPoint.z>48.||localPoint.z< -12.||abs(localPoint.x)>18.)return vec3(0.);
+ float z=localPoint.z-lampMount.x;
+ if(z>0.&&lightPower.x>.001){
+  float inv=1./max(1.1,z);
+  // The outer reflector spreads across the verge; the horizontal upper
+  // cutoff keeps a bank, wall, or rising/leaning chassis visibly distinct.
+  float slope=(localPoint.y-lampMount.y)*inv;
+  float x=abs(localPoint.x),pan=(x-bulbSize.x)*inv;
+  float edge=1.-smoothstep(.22,.55,abs(pan-.075));
+  float hot=1.-smoothstep(.06,.25,abs(pan-.035));
+  float cutoff=1.-smoothstep(-.021,.006,slope);
+  float vertical=smoothstep(-.59,-.15,slope);
+  float reach=1./(1.+.00155*z*z);
+  return vec3(.305,.336,.355)*lightPower.x*(.38*edge+.62*hot)*vertical*cutoff*reach;
+ }
+ float back=-localPoint.z-lampMount.z,dx=abs(localPoint.x);
+ if(back< -1.2||back>9.)return vec3(0.);
+ float torus=dx-lampMount.w,up=localPoint.y-bulbSize.y;
+ float brakes=lightPower.y/(1.+torus*torus*1.7+up*up*3.1+back*back*.59);
+ float trail=-localPoint.z-outlets.w-.85;
+ float jetX=min(abs(localPoint.x-outlets.x),abs(localPoint.x-outlets.y)),jetY=localPoint.y-outlets.z;
+ float boost=lightPower.z/(1.+jetX*jetX*2.9+jetY*jetY*6.2+trail*trail*.74);
+ float outward=smoothstep(-1.2,.3,back);
+ return outward*(vec3(.48,.029,.011)*brakes+vec3(.024,.35,.68)*boost);
 }
 void main(){
  float m=info.z,night=state.x;
  if(m>10.5){gl_FragColor=vec4(skyColor(normalize(worldPos)),1.);return;}
- vec3 c=color;
+ if(mirrorInfo.x<-.5&&(m>4.5&&m<5.5||worldPos.y<mirrorInfo.y))discard;
+ vec3 c=color;float receiver=.0;
  float fog=1.-exp(-max(0.,depth-48.)*mix(.0021,.0033,night));
  if(m<.5){
   float x=info.x,z=info.y,y=abs(x)/halfRoad;
@@ -102,7 +173,15 @@ void main(){
     +vec3(.26,.15,.078)*sunLobe*(1.-night)*(.6+repair*.5));
   // Expansion joints are confined to the elevated deck. Lane paint wears with the binder.
   float joint=band(mod(z+1.4,28.)-14.,.026,aa);
-  c*=1.-state.y*.33*joint;
+  c*=1.-step(.06,m)*.33*joint;
+  // Thin sealed paving seams wander slowly along the asphalt, disappearing beyond
+  // their pixel footprint. Only the shoulder has the inset storm drains.
+  float near=1.-smoothstep(15.,64.,depth);
+  float seal=band(x-2.36-.049*sin(z*.28)-.022*sin(z*.86),.016,aa);
+  c*=1.-near*.21*seal*(.45+.55*repair);
+  float grateWidth=band(abs(x)-halfRoad+.27,.134,aa);
+  float grate=grateWidth*band(mod(z,24.)-12.,.62,aa)*near;
+  c=mix(c,vec3(.094,.103,.114)+.15*band(mod(z,.17)-.085,.021,aa),grate*.90);
   float dash=band(mod(z+4.,14.)-7.,2.9,aa);
   float paint=max(band(seat,.055,aa)*dash*step(y,.74),band(abs(x)-halfRoad+.52,.058,aa));
   vec3 marking=mix(vec3(.80,.77,.70),vec3(.66,.73,.80),night)*(.80+.17*stone.r);
@@ -111,23 +190,68 @@ void main(){
    float tile=mod(floor((x+14.)/.55)+floor(z/.55),2.);
    c=mix(c,mix(vec3(.12,.13,.14),marking,tile),.81);
   }
-  float occ=texture2D(lightMap,vec2(.5+x/(2.*(halfRoad+4.)),fract(z/size))).r;
+  vec3 baked=texture2D(lightMap,vec2(.5+x/(2.*(halfRoad+mix(14.,4.,state.y))),fract(z/size))).rgb;
+  float occ=baked.r;
   c*=mix(vec3(1.),mix(vec3(.56,.63,.72),vec3(.85,.89,.95),night),occ);
-  float lamp=exp(-.22*abs(abs(x)-(halfRoad-1.6))-.13*abs(mod(z+18.,36.)-18.));
+  // Masts are 44 m apart, staggered by 16 m. Bridge deck reflections
+  // come from these emitters and the discrete inserts in the parapet.
+  if(night>.5)c+=vec3(.28,.14,.063)*baked.g+vec3(.055,.17,.21)*baked.b;
+  float elevated=step(.06,m);
+  float source=mod(z-16.*step(0.,x)+22.,44.)-22.;
+  float lateral=abs(x)-(halfRoad-1.9);
+  float lamp=1./(1.+.030*lateral*lateral+.032*source*source);
   float streak=.52+.32*patch+.16*stone.g;
-  c+=night*lamp*mix(vec3(.11,.32,.49),vec3(.44,.085,.23),step(0.,x))*streak;
-  float lightPath=pow(max(0.,1.-abs(abs(x)-halfRoad+2.7)*.35),2.);
-  c+=night*lightPath*wet*(.18+.32*stone.g)*mix(vec3(.22,.40,.79),vec3(.70,.16,.47),step(0.,x));
   float tunnel=step(color.r,.09);
-  c+=tunnel*vec3(.025,.045,.075)*(.72+.24*cos(z*.52));
+  vec3 shopLight=mix(vec3(.11,.32,.49),vec3(.44,.085,.23),step(0.,x));
+  c+=night*(1.-tunnel)*lamp*mix(shopLight,vec3(.30,.245,.15),elevated)*streak;
+  float lightPath=pow(max(0.,1.-abs(abs(x)-halfRoad+2.7)*.35),2.);
+  c+=night*(1.-tunnel)*(1.-.79*elevated)*lightPath*wet*(.18+.32*stone.g)*mix(vec3(.22,.40,.79),vec3(.70,.16,.47),step(0.,x));
+  if(tunnel>.5){
+   float row=mod(z+10.,20.)-10.,side=abs(x)-halfRoad*.77;
+   float pool=1./(1.+.031*row*row+.041*side*side);
+   c=mix(c*.77+vec3(.007,.01,.017),c+.19*vec3(.84,.83,.72)*streak,pool);
+  }
   float shade=driverShadows(info.xy,0.);
   c*=1.-shade*.91;
-  vec2 d=vec2(x-car0.x,mod(z-car0.y+size*.5,size)-size*.5);
-  float tail=exp(-2.3*abs(abs(d.x)-.67)-1.42*abs(d.y+2.5));
-  c+=vec3(.17,.013,.008)*tail*(.39+night*.72)/(1.+car0.z);
-  c+=vec3(.14,.17,.23)*smoothstep(3.,7.,d.y)*(1.-smoothstep(13.,34.,d.y))
-    *(1.-smoothstep(.3,2.7,abs(abs(d.x)-1.4)))*max(night,tunnel);
-  c+=vec3(.014,.23,.51)*state.w*exp(-1.8*abs(abs(d.x)-.64)-.5*abs(d.y+3.))/(1.+car0.z);
+  receiver=(.85+.23*patch+.13*stone.g)*(1.-.86*shade);
+ }else if(m>1.45&&m<1.5){
+  // Atmospheric colour is already baked into these distant, world-space
+  // silhouettes. Normal track fog would turn the coast into a bright wall.
+  fog=0.;
+  if(m<1.465){
+   vec2 rock=worldPos.xz*.064+vec2(.09,.044)*worldPos.y;
+   float relief=texture2D(surface,rock*vec2(.71,1.83)).b;
+   float bedding=texture2D(surface,vec2(rock.x+rock.y,worldPos.y*.14)).g;
+   c*=.68+.47*relief+.31*bedding;
+   float wet=smoothstep(.15,1.55,worldPos.y-mirrorInfo.y);
+   c*=mix(vec3(.73,.76,.81),vec3(1.),wet);
+   vec3 air=mix(vec3(.39,.34,.36),vec3(.13,.14,.21),night);
+   c=mix(c,air,.31*smoothstep(160.,800.,depth));
+  }else if(m>1.48){
+   vec2 pane=fract(info.xy);
+   float room=hash(floor(info.xy));
+   float lit=band(pane.x-.50,.20,.10)*band(pane.y-.59,.18,.12)*smoothstep(.72,.87,room);
+   c+=mix(vec3(.10,.077,.064),vec3(.27,.20,.15),night)*lit;
+  }else{
+   float relief=texture2D(surface,worldPos.xz*vec2(.0019,.0042)+worldPos.y*.0009).b;
+   c*=.87+.26*relief;
+  }
+ }else if(m>1.12&&m<1.45){
+  // Three recessed storefronts share the sign atlas and existing geometry.
+  float kind=floor((m-1.149)*10.);
+  float heading=(m-1.15-.1*kind)*(6.2831853/.074);
+  vec3 faceNormal=vec3(sin(heading),0.,cos(heading)),eye=normalize(origin-worldPos);
+  float shift=dot(eye,vec3(faceNormal.z,0.,-faceNormal.x))/max(.30,abs(dot(eye,faceNormal)));
+  vec2 panel=vec2(fract(info.x),1.-info.y);
+  float pane=smoothstep(.24,.27,panel.y)*(1.-smoothstep(.79,.82,panel.y));
+  float u=clamp(panel.x+.033*clamp(shift,-1.6,1.6)*pane,.006,.994);
+  float business=mod(kind+floor(info.x),3.);
+  c=texture2D(signMap,vec2((business+u)*.25,.75+.25*clamp(panel.y,.006,.994))).rgb;
+  float mullion=band(fract(panel.x*5.)-.5,.017,.025);
+  float edge=1.-smoothstep(.018,.033,min(panel.x,1.-panel.x));
+  c=mix(c,vec3(.095,.124,.14),pane*max(mullion,edge)*.78);
+  c+=vec3(.045,.056,.085)*pane*(.40+.60*min(1.,abs(shift)));
+  c*=mix(vec3(.91,.87,.83),vec3(.93,.89,.91),night);
  }else if(m>1.5&&m<2.5){
   vec2 uv=info.xy,f=fract(uv),id=floor(uv);
   float room=hash(id),floorLight=hash(vec2(floor(id.x*.34),id.y));
@@ -143,7 +267,8 @@ void main(){
   vec3 glass=mix(vec3(.17,.25,.29),vec3(.46,.47,.46),reflection)*mix(1.,.49,night);
   glass+=vec3(.12,.082,.057)*smoothstep(.45,1.,f.y)*(.53+room)*(1.-night);
   glass+=vec3(.067,.063,.052)*blinds;
-  float on=smoothstep(.65,.79,room*.54+floorLight*.46);
+  float occupancy=hash(floor(vec2(id.x*.27,id.y*.48)));
+  float on=smoothstep(.55,.72,room*.35+floorLight*.31+occupancy*.34);
   vec3 office=mix(vec3(.98,.72,.46),vec3(.62,.80,.82),step(.74,room));
   float reflectionBand=.5+.5*cos(worldPos.y*.15+uv.x*.42);
   vec3 coolSky=mix(vec3(.18,.29,.34),vec3(.063,.11,.18),night);
@@ -155,7 +280,13 @@ void main(){
   glass*=1.-.16*transom;
   float split=band(f.x-.51,.006,aa*.22)*(1.-smoothstep(50.,140.,depth));
   glass*=1.-.16*split;
-  float inside=.60+.30*step(.4,floorLight)+.09*smoothstep(.2,.65,f.x);
+  // Reveal one side of the recess as the viewing angle changes.
+  vec3 eye=normalize(origin-worldPos);
+  float shift=clamp(dot(eye,vec3(normal.z,0.,-normal.x))/max(.25,abs(dot(eye,normal))),-1.8,1.8);
+  float corner=abs(f.x-.5+.16*shift);
+  float reveal=smoothstep(.37,.49,corner);
+  float inside=(.51+.19*step(.4,floorLight)+.17*f.y)*(1.-.31*reveal);
+  inside+=.11*band(f.y-.88,.035,aa)*(1.-reveal);
   glass=mix(glass,office*inside,on*(.37+.63*night));
   c=mix(c,glass,sash*(1.-.5*smoothstep(155.,340.,depth)));
   c*=1.-.17*(1.-smoothstep(.13,.24,f.y))*(1.-smoothstep(90.,240.,depth));
@@ -179,35 +310,96 @@ void main(){
   if(shoulder>.443)c=mix(vec3(.26,.29,.30),vec3(.83,.72,.49),band(shoulder-.472,.009,.007));
   if(shoulder>.463&&shoulder<.486&&mod(z,2.4)<.74)c=mix(c,vec3(1.,.73,.35),.78);
   float level=(m-4.)*100.;
-  c*=1.-.93*driverShadows(info.xy,level);
+  float shade=driverShadows(info.xy,level);c*=1.-.93*shade;receiver=.80*(1.-.86*shade);
  }else if(m>4.5&&m<5.5){
-  vec2 p=worldPos.xz;
-  float swell=.67*(texture2D(surface,p*vec2(.017,.064)).g-.5)+.70*(texture2D(surface,p*vec2(.004,.018)).g-.5);
-  float ripple=texture2D(surface,p*vec2(.044,.18)).g-.5;
-  vec3 n=normalize(vec3(.09*swell+.022*ripple,1.,.16*swell+.052*ripple));
+  vec2 p=worldPos.xz,wind=vec2(.82,.57);
+  float along=dot(p,wind),across=dot(p,vec2(-wind.y,wind.x)),time=state.z;
+  float d=length(origin-worldPos);
+  float fine=1.-smoothstep(48.,260.,d);
+  float chop=texture2D(surface,vec2(along*.029-time*.010,across*.062+time*.004)).g-.5;
+  float cell=texture2D(surface,vec2(along*.007+time*.002,across*.014)).b-.5;
+  float fineRip=texture2D(surface,vec2(along*.061+time*.011,across*.18-time*.020)).g-.5;
+  float swell=sin(along*.20+4.*cell-time*.61)*.08+cell;
+  vec3 n=normalize(vec3(.068*swell+.067*chop+.056*fineRip*fine,1.,.061*swell-.073*chop+.049*fineRip*fine));
   vec3 v=normalize(origin-worldPos),r=reflect(-v,n);
-  float fresnel=pow(1.-max(0.,dot(v,n)),2.);
-  vec3 waterRay=normalize(vec3(r.x,abs(r.y)*.89+.015,r.z));
-  vec3 sky=(skyColor(waterRay)+skyColor(normalize(waterRay+vec3(.009,.009,.006))))*.5;
-  c=mix(vec3(.06,.16,.19),sky*vec3(.71,.73,.77),.38+.52*fresnel);
-  float sunPath=pow(max(dot(r,sun),0.),64.)*smoothstep(.24,.65,.51+swell+.74*ripple);
-  c+=vec3(.65,.37,.15)*sunPath*(1.-night);
-  fog*=.062;
+  float fresnel=pow(1.-max(0.,dot(v,n)),3.);
+  vec3 waterRay=normalize(vec3(r.x,max(.015,r.y)*.72+.035,r.z));
+  vec3 sky=skySample(waterRay,3.6);
+  float az=atan(r.x,r.z);
+  float shore=1.-smoothstep(-.061,.087+.014*sin(az*5.),r.y);
+  vec3 banks=mix(vec3(.31,.24,.28),vec3(.061,.072,.117),night);
+  sky=mix(sky,banks,shore*.80);
+  if(mirrorInfo.x>.5){
+   vec2 facing=normalize(v.xz),side=vec2(facing.y,-facing.x);
+   vec2 drift=vec2(dot(n.xz,side)*.14,dot(n.xz,facing)*.23);
+   vec2 uv=clamp(gl_FragCoord.xy*mirrorInfo.zw+drift,vec2(.002),vec2(.998));
+   vec2 blur=vec2(.0016,.0036);
+   vec3 reflected=texture2D(coastMirror,uv).rgb*.5+
+     (texture2D(coastMirror,uv-blur).rgb+texture2D(coastMirror,uv+blur).rgb)*.25;
+   sky=mix(sky,reflected,.61);
+  }
+  vec3 deep=mix(vec3(.069,.134,.15),vec3(.031,.041,.074),night);
+  c=mix(deep,sky,.31+.50*fresnel);
+  c+=vec3(.092,.084,.073)*(chop+.53*fineRip*fine)*(.34+.66*fresnel);
+  float sunPath=pow(max(dot(r,sun),0.),69.)*clamp(.42+.39*chop+.25*fineRip,0.,1.);
+  c+=vec3(.33,.181,.076)*sunPath*(1.-night);
+  float wharf=pow(.5+.5*cos(az*201.+2.*chop),12.)*pow(.5+.5*cos(az*21.+.66),6.);
+  c+=night*shore*wharf*vec3(.095,.059,.032);
+  fog*=.050;
  }else if(m>5.5&&m<6.5){
   float h=info.x,z=info.y;
   vec2 tile=fract(vec2(z*.47,h*1.1));
   c=mix(vec3(.17,.19,.22),vec3(.31,.35,.39),smoothstep(.4,7.8,h));
   c*=.89+.10*texture2D(surface,vec2(h,z)*.5).r;
-  c*=1.-.20*(band(tile.x-.5,.0,.018)+band(tile.y-.5,.0,.026));
-  c+=vec3(.058,.096,.15)*pow(max(0.,cos(z*.52)),4.);
+  float distanceFade=1.-smoothstep(20.,78.,depth);
+  c*=1.-.17*distanceFade*(band(tile.x-.5,.0,.026)+band(tile.y-.5,.0,.035));
+  float dz=mod(z+10.,20.)-10.;
+  float lit=1./(1.+.071*dz*dz+.11*(8.-h)*(8.-h));
+  c*=.71+.29*lit;
+  c+=vec3(.27,.26,.205)*lit;
+  // A continuous rub strip and concrete plinth hug the lower tunnel wall.
+  float strip=band(h-1.26,.102,.024),edge=band(h-1.38,.023,.014);
+  c=mix(c,vec3(.082,.096,.102),strip*.74);
+  c+=edge*vec3(.15,.14,.107);
+  receiver=.91;
  }else if(m>6.5&&m<7.5){
   float leaf=texture2D(surface,worldPos.xy*vec2(.40,.68)+worldPos.z*.23).g;
   c*=.77+leaf*.42;
  }else if(m>7.5&&m<8.5){
+  float z=info.y,span=abs(info.x);
+  float dv=span-halfRoad*.77,dz=mod(z+10.,20.)-10.;
+  float light=1./(1.+.15*dv*dv+.12*dz*dz);
+  c=c*(.63+.25*light)+vec3(.195,.198,.175)*light;
   c+=.022*texture2D(surface,worldPos.xz*.47).g;
+ }else if(m>9.51&&m<9.70){
+  vec2 st=info.xy*vec2(2.8,6.2);
+  float variation=texture2D(surface,st*.125).g;
+  float aa=clamp(depth*.0009,.015,.18),line=0.;
+  if(m<9.56){
+   st.x+=.50*mod(floor(st.y),2.);
+   line=band(fract(st.x)-.5,.47,aa)*band(fract(st.y)-.5,.45,aa);
+   c*=.77+.24*variation+.12*line;
+  }else{
+   float rib=band(fract(st.x*2.)-.5,.08,aa);
+   c*=.85+.21*variation-.09*rib;
+  }
+ }else if(m>9.805&&m<9.90){
+  float az=(m-9.81)*(6.2831853/.074);
+  vec3 n=vec3(sin(az),0.,cos(az)),eye=normalize(origin-worldPos);
+  float view=max(.15,abs(dot(n,eye)));
+  float shift=clamp(dot(eye,vec3(n.z,0.,-n.x))/view,-1.7,1.7);
+  vec2 uv=info.xy;float within=fract(uv.x*2.);
+  uv.x+=(clamp(within+.035*shift,.006,.994)-within)*.5;
+  vec3 inside=texture2D(districtMap,uv).rgb;
+  vec3 reflection=skyColor(normalize(reflect(-eye,n)));
+  c=mix(inside,reflection,.07+.13*pow(1.-view,2.));
+  c+=vec3(.016,.014,.011)*night;
+ }else if(m>9.7&&m<9.8){
+  c=texture2D(districtMap,info.xy).rgb*mix(.92,1.05,night);
  }else if(m>9.5&&m<10.5){
   c=texture2D(signMap,info.xy).rgb*(.90+.10*night);
  }else if(m>8.5&&m<9.5){
+  receiver=.84;
   if(m>9.05){
    vec2 paving=worldPos.xz;
    float grit=texture2D(surface,paving*.44).g;
@@ -217,6 +409,11 @@ void main(){
    }else{
     float seam=band(mod(info.x,1.16)-.58,.012,.022)+band(mod(info.y,1.6)-.8,.012,.022);
     c*=.91+.11*grit-.075*seam;
+    if(state.y<.5){
+     vec3 street=texture2D(lightMap,vec2(.5+info.x/(2.*(halfRoad+14.)),fract(info.y/size))).rgb;
+     c*=1.-mix(.29,.13,night)*street.r;
+     c+=night*(vec3(.34,.18,.078)*street.g+vec3(.059,.22,.25)*street.b);
+    }
    }
   }else{
   vec2 uv=info.xy;
@@ -226,6 +423,7 @@ void main(){
   }
  }
 
+ if(receiver>.0)c+=receiver*vehicleLight();
  gl_FragColor=vec4(mix(c,haze(),min(.90,fog)),1.);
 }`;
 
@@ -261,8 +459,8 @@ function courseSun(index){
 // Project static scenery into a wrapped, metre-scaled light map once per course.
 // One filtered lookup then shades both the asphalt and the body passing over it.
 function roadLighting(t,sun){
- const cvs=document.createElement('canvas'),w=cvs.width=128,h=cvs.height=min(4096,gl.getParameter(gl.MAX_TEXTURE_SIZE));
- const g=cvs.getContext('2d',{willReadFrequently:true}),extent=t.width+4,sx=w/(2*extent),sy=h/t.L;
+ const cvs=document.createElement('canvas'),w=cvs.width=t.index<2?256:128,h=cvs.height=min(4096,gl.getParameter(gl.MAX_TEXTURE_SIZE));
+ const g=cvs.getContext('2d',{willReadFrequently:true}),extent=t.width+(t.index<2?14:4),sx=w/(2*extent),sy=h/t.L;
  g.fillStyle='#000';g.fillRect(0,0,w,h);g.fillStyle='#fff';
  function silhouette(d,points){
   if(points.every(p=>p[0]>extent)||points.every(p=>p[0]<-extent))return;
@@ -290,11 +488,30 @@ function roadLighting(t,sun){
    points.push([x+dx-lx*level/slope,dz-lz*level/slope]);
   silhouette(d,points)
  }
+ // Night shop and canopy spill are calculated once at the physical frontage.
+ // Green and blue channels store warm and cool illumination beside the shadow mask.
+ let spills=null;
+ function frontage(d,x,strength,cool){
+  if(!spills){const el=document.createElement('canvas');el.width=w;el.height=h;spills=el.getContext('2d',{willReadFrequently:true})}
+  const col=cool?'0,0,255':'0,255,0';
+  for(const wrap of [0,...(d<24?[t.L]:d>t.L-24?[-t.L]:[])]){
+   spills.save();spills.translate((x+extent)*sx,(d+wrap)*sy);spills.scale(11*sx,13*sy);
+   const fall=spills.createRadialGradient(0,0,0,0,0,1);
+   fall.addColorStop(0,'rgba('+col+','+strength+')');fall.addColorStop(.4,'rgba('+col+','+strength*.50+')');
+   fall.addColorStop(1,'rgba('+col+',0)');spills.fillStyle=fall;spills.fillRect(-1,-1,2,2);spills.restore()
+  }
+ }
  function finish(){
   const tex=gl.createTexture(),raw=g.getImageData(0,0,w,h).data,mask=new Uint8Array(w*h);
   for(let i=0;i<mask.length;i++)mask[i]=raw[4*i];
   gl.bindTexture(gl.TEXTURE_2D,tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
-  gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,w,h,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,mask);
+  if(spills){
+   const rgb=new Uint8Array(mask.length*3),tints=spills.getImageData(0,0,w,h).data;
+   for(let i=0;i<mask.length;i++){
+    rgb[i*3]=mask[i];const alpha=tints[i*4+3]/255;rgb[i*3+1]=tints[i*4+1]*alpha;rgb[i*3+2]=tints[i*4+2]*alpha
+   }
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,w,h,0,gl.RGB,gl.UNSIGNED_BYTE,rgb)
+  }else gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,w,h,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,mask);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.generateMipmap(gl.TEXTURE_2D);
   return {tex,at(x,d){
@@ -303,7 +520,7 @@ function roadLighting(t,sun){
    return mix(mix(read(a,b),read(a+1,b),col-a),mix(read(a,b+1),read(a+1,b+1),col-a),row-b)
   }}
  }
- return {box,finish}
+ return {box,frontage,finish}
 }
 function courseSky(){
  const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
@@ -323,12 +540,101 @@ function courseSky(){
  };
  img.src=source.slice(source.indexOf('(')+1,-1).replace(/^["']|["']$/g,'');return tex
 }
+function districtSigns(){
+ const atlas=document.createElement('canvas');atlas.width=512;atlas.height=512;
+ const g=atlas.getContext('2d');
+ const panels=[
+  ['潮汐船具','SAIL LOFT','#29494d','#f0dca1'],['魚市','WHARF MARKET','#35534d','#eee0af'],
+  ['渡輪碼頭','FERRY PIER','#405863','#dae3d2'],['海濱旅社','HARBOUR HOTEL','#724f44','#f2cf90'],
+  ['流光戲院','LUMEN CINEMA','#392e43','#f4afc5'],['港夜食堂','HARBOUR KITCHEN','#793e39','#ffcd7e'],
+  ['港城電車','HARBOUR TRAM','#1e525b','#9de6da'],['潮間音像','SHORE SOUND','#3e425a','#c7b6ea']
+ ];
+ panels.forEach(([title,latin,bg,ink],i)=>{
+  const x=(i%2)*192,y=floor(i/2)*64;
+  g.save();g.translate(x,y);g.fillStyle=bg;g.fillRect(0,0,192,64);
+  g.strokeStyle=ink;g.lineWidth=1.5;g.strokeRect(4,4,184,56);g.fillStyle=ink;
+  g.font='bold 24px sans-serif';g.fillText(title,15,34);g.font='bold 12px Arial';g.fillText(latin,16,51);
+  g.fillRect(158,14,15,2);g.fillRect(164,20,9,2);g.fillRect(169,26,4,2);g.restore()
+ });
+ for(const [slot,id] of [3,4,5,6].entries()){
+  const [title,,bg,ink]=panels[id],x=384+slot*32;
+  g.fillStyle=bg;g.fillRect(x,0,32,256);g.fillStyle=ink;
+  g.fillRect(x+2,4,1,248);g.fillRect(x+29,4,1,248);g.textAlign='center';g.font='bold 23px sans-serif';
+  [...title].forEach((ch,j)=>g.fillText(ch,x+16,50+j*51));
+ }
+ // Eight small window interiors are painted into the same atlas as the signs.
+ // Their rear wall, oblique side reveals, floor and front mullions sit on different planes.
+ panels.forEach(([title,latin,bg,ink],id)=>{
+  g.save();g.translate((id%2)*256,256+floor(id/2)*64);g.beginPath();g.rect(0,0,256,64);g.clip();
+  const warm=['#ceae7d','#d3b684','#b3b9aa','#d9a66a','#cca88b','#e5ad68','#9fbdbe','#c4a59b'][id];
+  const rear=g.createLinearGradient(0,0,0,64);rear.addColorStop(0,'#3b3939');rear.addColorStop(.3,warm);rear.addColorStop(.8,bg);rear.addColorStop(1,'#37363a');
+  g.fillStyle=rear;g.fillRect(0,0,256,64);
+  function shape(points,fill){g.fillStyle=fill;g.beginPath();for(const xy of points)g.lineTo(...xy);g.closePath();g.fill()}
+  shape([[0,0],[256,0],[233,12],[18,12]],'#5a5049');shape([[0,64],[256,64],[230,49],[19,49]],'#7d7163');
+  shape([[0,0],[18,12],[19,49],[0,64]],'#6f6258');shape([[256,0],[233,12],[230,49],[256,64]],'#473e3c');
+  for(const x of [36,120,202]){
+   g.fillStyle='#4b423f';g.fillRect(x,4,1,10);shape([[x-6,17],[x-3,12],[x+3,12],[x+7,17]],'#6b6257');
+   g.fillStyle='#ffe3a1';g.fillRect(x-5,17,10,1.7)
+  }
+  if(id<2){
+   for(let j=0;j<4;j++){
+    const x=22+j*54;g.fillStyle='#665442';g.fillRect(x,28,45,2);g.fillRect(x+1,29,1,15);g.fillRect(x+43,29,1,15);
+    for(let k=0;k<7;k++){
+     const xx=x+3+k*5.5,yy=20+rnd(j*9+k)*5;g.fillStyle=['#757e6b','#a67655','#a89872','#73675a'][floor(rnd(j*k+8)*4)];g.fillRect(xx,yy,4.4,28-yy)
+    }
+    shape([[x-2,43],[x+39,40],[x+47,44],[x+5,49]],'#ceac78');g.fillStyle='#927752';g.fillRect(x+4,46,38,5)
+   }
+  }else if(id===2||id===6){
+   g.fillStyle='#4c6164';g.fillRect(23,19,53,20);g.fillStyle='#d0dbca';g.fillRect(25,21,49,16);
+   g.strokeStyle='#728b83';g.lineWidth=1.1;g.beginPath();g.moveTo(29,33);g.lineTo(40,26);g.lineTo(47,30);g.lineTo(62,24);g.stroke();
+   for(let k=0;k<8;k++){
+    const x=89+k*16;g.fillStyle=k%4===0?'#788c84':'#7d6560';g.fillRect(x,32,14,8);g.fillRect(x,41,14,2);g.fillStyle='#423f3b';g.fillRect(x+2,43,2,6)
+   }
+   g.fillStyle='#dae1d2';g.beginPath();g.arc(215,25,6,0,TAU);g.fill();g.strokeStyle='#4a4a48';g.beginPath();g.moveTo(215,20);g.lineTo(215,25);g.lineTo(219,26);g.stroke()
+  }else if(id===4||id===7){
+   for(let j=0;j<4;j++){
+    const x=25+j*52;g.fillStyle='#322e34';g.fillRect(x-2,16,37,32);g.fillStyle=['#8c4755','#63726e','#c2996f','#6f6685'][j];g.fillRect(x,18,33,27);
+    const poster=g.createLinearGradient(x,18,x+32,45);
+    const shades=[['#584461','#d1947b'],['#385460','#c4b48f'],['#976b50','#e3c291'],['#51455a','#ac8289']];
+    poster.addColorStop(0,shades[j][0]);poster.addColorStop(1,shades[j][1]);g.fillStyle=poster;g.fillRect(x,18,33,27);
+    g.fillStyle=j%2?'#b7c5b3':'#f1d7a1';g.beginPath();g.arc(x+23,24,3.4,0,TAU);g.fill();
+    if(j%2===0){
+     g.fillStyle='#3d3745';for(let k=0;k<7;k++){const hh=3+rnd(k+j)*6;g.fillRect(x+k*4.7,38-hh,4.5,hh)}
+     g.fillStyle='#34343f';g.beginPath();g.arc(x+12,28,2.1,0,TAU);g.fill();
+     shape([[x+8,32],[x+12,30],[x+15,31],[x+17,40],[x+7,40]],'#3a3740')
+    }else{
+     g.strokeStyle='#d8c9b5';g.lineWidth=.7;g.beginPath();g.moveTo(x,35);g.quadraticCurveTo(x+14,23,x+33,33);g.stroke();
+     shape([[x+6,38],[x+17,27],[x+16,38]],'#d9c9aa');shape([[x+5,39],[x+25,39],[x+20,42],[x+9,42]],'#40484e')
+    }
+    g.fillStyle='#efe6c8';g.fillRect(x+3,42,16,1);g.fillRect(x+3,44,8,.6)
+   }
+  }else{
+   for(let j=0;j<3;j++){
+    const x=28+j*58;g.fillStyle='#57433b';g.fillRect(x,37,34,3);g.fillRect(x+16,40,2,11);
+    g.fillStyle='#795f4f';g.fillRect(x-3,30,7,17);g.fillRect(x+31,29,7,18);g.fillStyle='#d8c8a7';g.fillRect(x+8,35,5,2)
+   }
+   g.fillStyle='#79604d';g.fillRect(188,34,48,15);g.fillStyle='#ceb999';g.fillRect(186,32,52,3)
+  }
+  g.fillStyle='#3e4446';g.fillRect(0,0,256,3);g.fillRect(0,59,256,5);
+  g.fillStyle='#bcc0b4';g.fillRect(0,8,256,1);g.restore()
+ });
+
+ const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,atlas);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+ const anisotropic=gl.getExtension('EXT_texture_filter_anisotropic');
+ if(anisotropic)gl.texParameterf(gl.TEXTURE_2D,anisotropic.TEXTURE_MAX_ANISOTROPY_EXT,min(4,gl.getParameter(anisotropic.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+ gl.generateMipmap(gl.TEXTURE_2D);
+ return tex
+}
+
 function courseSigns(){
  const c=document.createElement('canvas');c.width=1024;c.height=512;
  const g=c.getContext('2d'),rows=[
   ['SUNSET BAY','MARINA  /  WATERFRONT', '#245957'],['NIGHT LOOP','CENTRAL  /  EAST DOCKS','#27364c'],
   ['SKYBRIDGE','NORTH SPAN  /  COAST ROAD','#305367'],['TIANSHI','CIRCUIT  /  START - FINISH','#21252c']
  ];
+ g.save();g.scale(1,.75);
  rows.forEach(([title,sub,bg],i)=>{
   let x=0,y=i*128;
   g.fillStyle=bg;g.fillRect(x,y,1024,128);g.strokeStyle='#bdc6bb';g.lineWidth=3;
@@ -342,18 +648,80 @@ function courseSigns(){
   if(i===3)return;
   g.fillRect(898,y+34,12,59);g.beginPath();g.moveTo(875,y+54);g.lineTo(904,y+24);g.lineTo(933,y+54);g.lineTo(923,y+63);g.lineTo(904,y+44);g.lineTo(885,y+63);g.fill()
  });
+ g.restore();
+ // The lower strip occupies the unused part of the original 1024 × 512 atlas.
+ const shops=[
+  ['潮 汐 書 房','TIDE BOOKS','#38494f','#c5b38d','#a78561'],
+  ['夜 航 珈 琲','NIGHT COFFEE','#463a38','#d3b28c','#a67650'],
+  ['城 南 工 房','SOUTH STUDIO','#33494a','#b1c7b8','#798e84']
+ ];
+ shops.forEach(([title,english,band,letter,interior],i)=>{
+  g.save();g.translate(256*i,384);
+  g.fillStyle=band;g.fillRect(0,0,256,128);
+  g.fillStyle=letter;g.font='bold 16px sans-serif';g.fillText(title,13,21);
+  g.font='bold 9px Arial';g.fillText(english,159,19);
+  g.fillStyle='#171e25';g.fillRect(0,27,256,4);
+  const gradient=g.createLinearGradient(0,31,0,111);
+  gradient.addColorStop(0,interior);gradient.addColorStop(.48,letter);gradient.addColorStop(1,band);
+  g.fillStyle=gradient;g.fillRect(4,31,248,81);
+  if(i===0){
+   for(let y=54;y<98;y+=16){
+    for(let k=0;k<31;k++){
+     const x=14+k*7.4,h=7+rnd(y+k)*6;
+     g.fillStyle=['#584c49','#667a76','#ab8c69','#b5a99a'][Math.floor(rnd(k*y)*4)];
+     g.fillRect(x,y-h,4+rnd(k-y)*1.4,h)
+    }
+    g.fillStyle='#554d46';g.fillRect(11,y,233,2)
+   }
+  }else if(i===1){
+   for(const x of [32,91,149,205]){
+    g.fillStyle='#473e36';g.fillRect(x,31,1,13);
+    g.beginPath();g.moveTo(x-8,49);g.lineTo(x-2,43);g.lineTo(x+2,43);g.lineTo(x+8,49);g.fill();
+    g.fillStyle='#f1d596';g.fillRect(x-8,49,16,1);
+    g.fillStyle='#625446';g.fillRect(x-10,86,20,2);g.fillRect(x-1,88,2,12)
+   }
+   g.fillStyle='#735442';g.fillRect(118,79,127,21);g.fillStyle='#bdab87';g.fillRect(116,76,130,3)
+  }else{
+   for(const x of [24,78,169,205]){
+    g.fillStyle='#4c625b';g.fillRect(x,51,16,29);g.fillStyle='#bcb394';g.fillRect(x+2,53,12,25);
+    g.strokeStyle='#6c8175';g.strokeRect(x+4,57,8,15)
+   }
+   g.fillStyle='#5e625c';g.fillRect(12,90,231,10);g.fillStyle=letter;g.fillRect(11,88,233,2)
+  }
+  g.fillStyle=band;g.fillRect(0,102,256,26);g.fillStyle='#242a2c';g.fillRect(0,103,256,4);
+  g.fillRect(104,31,3,72);g.fillRect(139,31,3,72);g.fillStyle='#d3ccb6';g.fillRect(135,70,1.5,12);
+  g.restore()
+ });
+ g.save();g.translate(768,384);
+ g.fillStyle='#1c614f';g.fillRect(0,0,256,128);g.strokeStyle='#c5dfcf';g.lineWidth=3;g.strokeRect(6,6,244,116);
+ g.fillStyle='#d8e9d7';g.font='bold 26px sans-serif';g.fillText('安全出口',108,52);
+ g.font='bold 19px Arial';g.fillText('EXIT   120 m',108,83);
+ g.fillRect(18,27,6,72);g.fillRect(18,27,37,5);g.fillRect(18,95,39,5);
+ g.lineWidth=7;g.lineCap='round';g.strokeStyle='#d8e9d7';g.beginPath();
+ g.moveTo(73,47);g.lineTo(60,65);g.lineTo(78,76);g.lineTo(86,91);
+ g.moveTo(62,64);g.lineTo(51,82);g.lineTo(35,86);
+ g.moveTo(77,46);g.lineTo(86,62);g.lineTo(97,61);g.moveTo(73,47);g.lineTo(60,45);g.lineTo(51,53);g.stroke();
+ g.beginPath();g.arc(78,33,7,0,TAU);g.fill();g.restore();
  const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
  gl.generateMipmap(gl.TEXTURE_2D);return tex
+}
+function elevatedRoad(t,d){
+ const f=mod(d,t.L)/t.L;
+ return !isTunnel(t,d)&&(t.index===2?(f<.28||f>.84||f>.46&&f<.66):f>.734&&f<.85)
 }
 function buildWorld(t){
  if(!ready||scene?.track===t)return;
  if(scene){
   gl.deleteBuffer(scene.vbo);gl.deleteTexture(scene.illumination.tex);
   for(const tex of scene.probe.maps)gl.deleteTexture(tex);
-  gl.deleteFramebuffer(scene.probe.fbo);gl.deleteRenderbuffer(scene.probe.depth)
+  gl.deleteFramebuffer(scene.probe.fbo);gl.deleteRenderbuffer(scene.probe.depth);
+  if(scene.mirror){gl.deleteFramebuffer(scene.mirror.fbo);gl.deleteRenderbuffer(scene.mirror.depth);gl.deleteTexture(scene.mirror.tex)}
  }
+ // Beach objects and bridge foundations all share one absolute water plane.
+ const seaLevel=min(-16.5,t.pts.reduce((low,p)=>min(low,p.y),Infinity)-8);
+ const waterOffset=d=>seaLevel-t.view(d).y;
  const Wd=t.width,night=t.index===1,bridge=t.index===2,sun=courseSun(t.index),lighting=roadLighting(t,sun);
  let verts=new Float32Array(t.N*9*450),ptr=0,first=[],road=night?0x232c38:bridge?0x494c4e:0x494749;
  const steel=night?0x424c57:0x697477,line=night?0x6bb4c0:0xcaa773,accent=night?0xd57989:0xd3b366;
@@ -377,9 +745,15 @@ function buildWorld(t){
   const Q=(f,g,l)=>[X+a*f*p.c+b*g*p.s,Y+l,Z-a*f*p.s+b*g*p.c];
   let A=Q(-1,-1,0),B=Q(1,-1,0),C=Q(1,1,0),D=Q(-1,1,0),E=Q(-1,-1,h),F=Q(1,-1,h),G=Q(1,1,h),J=Q(-1,1,h);
   const lit=(c,x,z)=>tint(c,.79+.26*max(0,x*(sun[0]*p.c-sun[2]*p.s)+z*(sun[0]*p.s+sun[2]*p.c)));
-  const facade=(x,z)=>mode<1.5?mode:2+(mode>2.05?.23:0)+.19*mod(atan2(x*p.c+z*p.s,z*p.c-x*p.s)/TAU,1);
-  face(A,B,F,E,lit(col,0,-1),facade(0,-1),w*.54,h*.34);face(B,C,G,F,lit(shade,1,0),facade(1,0),len*.54,h*.34);
-  face(D,A,E,J,lit(shade,-1,0),facade(-1,0),len*.54,h*.34);face(C,D,J,G,lit(col,0,1),facade(0,1),w*.54,h*.34);
+  const shop=mode>1.12&&mode<1.45;
+  function facade(x,z){
+   const az=mod(atan2(x*p.c+z*p.s,z*p.c-x*p.s)/TAU,1);
+   if(mode>9.51)return mode;
+   return shop?mode+.074*az:mode<1.5?mode:2+(mode>2.05?.23:0)+.19*az
+  }
+  const uprights=shop?1:h*.34,front=shop?max(1,round(w/10)):w*.54,flank=shop?max(1,round(len/10)):len*.54;
+  face(A,B,F,E,lit(col,0,-1),facade(0,-1),front,uprights);face(B,C,G,F,lit(shade,1,0),facade(1,0),flank,uprights);
+  face(D,A,E,J,lit(shade,-1,0),facade(-1,0),flank,uprights);face(C,D,J,G,lit(col,0,1),facade(0,1),front,uprights);
   face(E,F,G,J,top||col);
   if(len>.5&&(w>.4||h>4)&&y+h>1.1)lighting.box(at,x,y,w,h,len)
  }
@@ -418,7 +792,7 @@ function buildWorld(t){
  }
  function sign(d,x,y,width,height,row){
   const a=P(d,x-width/2,y),b=P(d,x+width/2,y),c=P(d,x+width/2,y+height),e=P(d,x-width/2,y+height);
-  face(a,b,c,e,0xffffff,10,1,row*.25+.002,0,(row+1)*.25-.002)
+  face(a,b,c,e,0xffffff,10,1,row*.1875+.002,0,(row+1)*.1875-.002)
  }
  function gantry(d,start){
   const dark=night?0x3e495b:0x59656a,lit=night?0x86949d:0xa9adb0;
@@ -449,13 +823,13 @@ function buildWorld(t){
   if(start)for(let k=-2;k<=2;k++)block(d-.69,k*.61,6.46,.25,.155,.10,0x89ccb3,dark)
  }
  function piers(d,side){
-  const x=-Wd-6,deck=-15.85-t.view(d).y;
+  const x=-Wd-6,deck=waterOffset(d)+.65;
   block(d,x-8,deck,16,.34,2.5,0x9e886e,0x615c57);
   block(d,x-16,deck,2.6,.32,23,0xaa987e,0x635c51);
   for(let z of [-9,0,9])block(d+z,x-16,deck-2,.42,2.8,.44,0x786d59,0x5b5751);
  }
  function sailing(d,x,scale){
-  const wy=-16.5-t.view(d).y,span=7.1*scale;
+  const wy=waterOffset(d),span=7.1*scale;
   const keel=P(d,x,wy),mast=P(d,x,wy+span*1.6),bow=P(d+span*.62,x,wy+.85),stern=P(d-span*.5,x,wy+.64);
   for(let side of [-1,1]){
    const shoulder=P(d-.1,x+side*1.4*scale,wy+1.04);
@@ -468,9 +842,51 @@ function buildWorld(t){
   V(P(d+.13,x,wy+span*1.32),0xede0c5);V(bow,0xd8c4ac);V(P(d+.25,x+.64,wy+1.4),0xf1d7aa)
  }
  function countryside(){
-  // The water stays in world space. The original horizon plate supplies the distant shore.
+  // The actual shoreline is centred on the course, giving side views parallax.
   const cx=t.pts.reduce((s,p)=>s+p.x,0)/t.N,cz=t.pts.reduce((s,p)=>s+p.z,0)/t.N;
-  const r=5200;face([cx-r,-16.5,cz-r],[cx+r,-16.5,cz-r],[cx+r,-16.5,cz+r],[cx-r,-16.5,cz+r],0x647272,5);
+  const r=5200;face([cx-r,seaLevel,cz-r],[cx+r,seaLevel,cz-r],[cx+r,seaLevel,cz+r],[cx-r,seaLevel,cz+r],0x647272,5);
+  const radius=t.pts.reduce((outer,p)=>max(outer,hypot(p.x-cx,p.z-cz)),0);
+  const shore=radius+565;
+  const bank=(a,r,y)=>[cx+sin(a)*r,y,cz+cos(a)*r];
+  const landWeight=a=>{
+   const f=limit((abs(ang(a))-.80)/.75,0,1);return f*f*(3-2*f)
+  };
+  const reach=(a,layer)=>shore+layer*360+73*sin(a*3.1+.2)*sin(a*.5)+36*cos(7*a-.8);
+  const crest=(a,layer)=>layer===0?12+15*sin(a*3+.8)**2+5*cos(a*11)+2*sin(a*36):
+    57+43*sin(a*2-.73)**2+18*cos(a*7)+13*sin(a*13+.8)+8*cos(a*29)+4*sin(a*48);
+  for(let layer=1;layer>=0;layer--){
+   const soil=night?(layer?0x302d47:0x202433):(layer?0x806472:0x4d4a50);
+   const flanks=night?(layer?0x302d46:0x28283b):(layer?0x906f78:0x65555c);
+   const segments=256;
+   function section(a){
+    const at=reach(a,layer),weight=landWeight(a),h=weight*(crest(a,layer)-seaLevel);
+    return [bank(a,at-11,seaLevel-1),bank(a,at+28+11*sin(a*19),seaLevel+h*.29),bank(a,at+97,h+seaLevel)]
+
+   }
+   for(let i=0;i<segments;i++){
+    const a=i*TAU/segments,b=(i+1)*TAU/segments,A=section(a),B=section(b);
+    for(let j=0;j<2;j++){
+     const base=j?flanks:soil;
+     const hue=(angle,k)=>tint(base,.83+.08*cos(angle-.35)+.08*k+.065*sin(angle*11+k)+.059*cos(angle*23));
+     V(A[j],hue(a,j),0,0,1.47);V(B[j],hue(b,j),1,0,1.47);V(B[j+1],hue(b,j+1),1,1,1.47);
+     V(A[j],hue(a,j),0,0,1.47);V(B[j+1],hue(b,j+1),1,1,1.47);V(A[j+1],hue(a,j+1),0,1,1.47);
+    }
+   }
+  }
+  // Housing and harbour blocks stand at the water line in small districts.
+  for(let i=0;i<216;i++){
+   const a=i*TAU/216,cluster=.47*cos(a*3-.8)+.31*sin(a*5)+.22*cos(a*8+.4);
+   if(landWeight(a)<.41||cluster<-.05||rnd(i+12)>.58+.31*cluster)continue;
+   const distance=reach(a,0)+1+rnd(i+31)*18;
+   const x=cx+distance*sin(a),z=cz+distance*cos(a),w=4+rnd(i+6)*7,l=3+rnd(i+7)*7;
+   const h=2+max(0,cluster)*27+rnd(i+9)*13+(rnd(i+29)>.89?27:0);
+   const wall=night?0x232238:0x665459,b=night?0x2c2a40:0x796464;
+   const base=seaLevel-.4,A=[x-w,base,z-l],B=[x+w,base,z-l],C=[x+w,base,z+l],D=[x-w,base,z+l];
+   const top=base+(h+12)*landWeight(a),roof=o=>[o[0],top,o[2]],E=roof(A),F=roof(B),G=roof(C),J=roof(D),floors=(top-base)*.28;
+   face(A,B,F,E,wall,1.49,w*.65,floors);face(B,C,G,F,b,1.49,l*.65,floors);
+   face(C,D,J,G,b,1.49,w*.65,floors);face(D,A,E,J,wall,1.49,l*.65,floors);
+   face(E,F,G,J,b,1.47)
+  }
   const q=2300;
   for(const [a,b,c,d] of [
    [[-q,-q,q],[q,-q,q],[q,q,q],[-q,q,q]],[[q,-q,q],[q,-q,-q],[q,q,-q],[q,q,q]],
@@ -535,13 +951,18 @@ function buildWorld(t){
   const width=12+rnd(seed)*10,length=16+rnd(seed+27)*18;
   const tower=night||i%4===0,h=night?24+floor(rnd(seed+8)*23)*3.2:9+floor(rnd(seed+8)*6)*3.25;
   const body=night?[0x424763,0x393b48,0x55404f][i%3]:[0xb2a799,0xa6aaa5,0x998d89][i%3];
-  block(d,x,-.65,width+2,4.45,length+2,base,base,2.11);
+  const frontage=1.15+.10*floor(rnd(seed+31)*3);
+  block(d,x,-.65,width+2,4.45,length+2,base,base,frontage);
   block(d,x,3.67,width+3.2,.33,length+3.2,dark,base);
   block(d,x,4.0,width,h-4,length,body,body,tower?2.12:2.0);
   const faceX=x-side*(width*.5+.04);
   if(night){
    const trim=i%3===0?0xee578e:i%3===1?0x6299e4:0x59c6c6;
    block(d,faceX-side*.06,4.12,.24,.115,length+1.75,trim,trim);
+   if(i%3!==1){
+    block(d,faceX-side*1.24,3.45,2.42,.20,length*.78,0x3e464d,dark);
+    block(d,faceX-side*2.34,3.43,.10,.055,length*.76,0xc0b49b,0xa6937c)
+   }
    if(i%3!==1)block(d+length*.43,faceX-side*.04,6,.20,h-8,.16,trim,trim);
    if(i%4===2)block(d,x,h-.22,width+.46,.20,length+.46,trim,trim);
   }
@@ -577,11 +998,209 @@ function buildWorld(t){
    block(d+16,bx,rearH-2,width*.78,3.15,length*.69,dark,dark)
   }
  }
+ // Signs and pavement structures share the original static geometry batch.
+ function districtPanel(A,B,C,D,id,vertical=false){
+  // Preserve the actual lettering proportions. A wide wall or narrow shelter
+  // still has a natural-sized nameplate with space at its ends.
+  const aspect=vertical?.125:3;
+  const length=hypot(...A.map((v,i)=>B[i]-v)),height=hypot(...A.map((v,i)=>D[i]-v));
+  const inset=(a,b,t)=>a.map((v,i)=>mix(v,b[i],t));
+  if(length>height*aspect){
+   const trim=(1-height*aspect/length)*.5;
+   [A,B,C,D]=[inset(A,B,trim),inset(B,A,trim),inset(C,D,trim),inset(D,C,trim)]
+  }else if(height>length/aspect){
+   const trim=(1-length/(aspect*height))*.5;
+   [A,B,C,D]=[inset(A,D,trim),inset(B,C,trim),inset(C,B,trim),inset(D,A,trim)]
+  }
+  const x=vertical?384+(id-3)*32:(id%2)*192,y=vertical?0:floor(id/2)*64;
+  const w=vertical?32:192,h=vertical?256:64;
+  face(A,B,C,D,0xffffff,9.75,(x+w-1)/512,(y+1)/512,(x+1)/512,(y+h-1)/512)
+ }
+ function streetFurniture(d,x,side){
+  block(d,x,.10,.70,.31,3.1,0x514b42,0x3e4341);
+  block(d,x,.41,.75,.13,3.36,0x9a7960,0x6c5a4d);
+  for(const offset of [-1.08,1.08])block(d+offset,x+side*.26,.51,.09,.43,.09,0x515551,0x41494a);
+  block(d,x+side*.27,.76,.10,.18,3.30,0x92745c,0x66574d)
+ }
+ // A small street tree grows out of an actual tree pit. Individual clumps
+ // catch evening light and keep the canopy open above the driver sightline.
+ function streetTree(d,x,height,side){
+  const foot=P(d,x,.10),fork=P(d+.16,x+side*.10,height*.51);
+  const pit=night?0x555457:0xa39985;
+  block(d,x,-.12,2.12,.35,2.48,pit,0x6b675c);
+  block(d,x,.23,1.75,.025,2.05,0x56544a,0x4c4d40);
+  beam(foot,fork,.12,0x726453,0x584f46);
+  for(let j=0;j<3;j++){
+   const angle=j*TAU/3+.32*sin(d),radius=j===2?.42:1.08;
+   const cx=x+cos(angle)*radius,cd=d+sin(angle)*radius,h=height*(j===2?.91:.75);
+   const branch=P(cd,cx,h-.28);beam(fork,branch,.075,0x73664e,0x51483d);
+   const center=P(cd,cx,h),r=height*(j===2?.255:.30),rings=[];
+   const leaf=night?0x496353:0x788556;
+   for(const [level,width] of [[-.56,.61],[-.02,1],[.52,.73]]){
+    const ring=[];
+    for(let k=0;k<7;k++){
+     const a=angle+k*TAU/7,rough=.90+.18*rnd(k+j*7+d);
+     const normalLight=.73+.25*max(0,width*(cos(a)*sun[0]+sin(a)*sun[2])+.75*level);
+     ring.push([[center[0]+cos(a)*r*rough*width,center[1]+r*(level+.09*sin(3*a)),center[2]+sin(a)*r*rough*width],
+      tint(leaf,normalLight*(.91+.19*level))])
+    }
+    rings.push(ring)
+   }
+   const peak=[center[0]-.13*r,center[1]+.78*r,center[2]],low=[center[0],center[1]-.72*r,center[2]];
+   const emit=v=>V(v[0],v[1],0,0,7);
+   for(let k=0;k<7;k++){
+    const n=(k+1)%7;
+    for(let layer=0;layer<2;layer++){
+     const a=rings[layer],b=rings[layer+1];emit(a[k]);emit(a[n]);emit(b[n]);emit(a[k]);emit(b[n]);emit(b[k])
+    }
+    emit(rings[2][k]);V(peak,tint(leaf,1.08),0,0,7);emit(rings[2][n]);
+    emit(rings[0][n]);V(low,tint(leaf,.54),0,0,7);emit(rings[0][k])
+   }
+  }
+  lighting.box(d,x,height*.50,2.6,height*.48,2.6)
+ }
+
+ function districtLot(i,d,side,originalX){
+  const lot=floor((i-(side<0?6:2))/8);
+  const kind=mod(lot+(side<0?1:3)+2*floor(lot/7),7),seed=i+side*31;
+  const front=(Wd+5.9+rnd(seed)*2.1)*side,depth=10.7+2*rnd(seed+9),length=21+7*rnd(seed-3);
+  const x=front+side*depth*.5,end=length*.5;
+  const origin=P(d,front,0),guide=t.view(d);
+  const point=(z,offset,y)=>[origin[0]+guide.s*z+guide.c*offset*side,origin[1]+y,origin[2]+guide.c*z-guide.s*offset*side];
+  function pane(A,B,C,D,id,normal,slot=-1){
+   const col=(id%2)*256,row=256+floor(id/2)*64;
+   const start=slot<0?0:[0,.48,.16,.30][slot%4],span=slot<0?1:.52;
+   face(A,B,C,D,0xffffff,9.81+.074*mod(normal/TAU,1),(col+1+254*(start+span))/512,(row+1)/512,(col+1+254*start)/512,(row+63)/512)
+  }
+  function wallSign(z,left,right,y,height,id){
+   // The face toward the approaching driver can be read from the road.
+   const lo=min(left,right),hi=max(left,right);
+   districtPanel(point(z,(lo-front)*side,y),point(z,(hi-front)*side,y),point(z,(hi-front)*side,y+height),point(z,(lo-front)*side,y+height),id)
+  }
+  function blade(z,y,id){
+   const anchor=front-side*.28;
+   block(d+z,anchor,y+.34,.17,4.1,.18,0x585951,0x494846);
+   block(d+z,anchor-side*.52,y+4.21,1.25,.13,.18,0x67655a,0x46453e);
+   const left=min(anchor-side*.21,anchor-side*1.07),right=max(anchor-side*.21,anchor-side*1.07);
+   block(d+z,(left+right)*.5,y,right-left,4,.15,0x5a534f,0x454442);
+   districtPanel(P(d+z-.081,left,y),P(d+z-.081,right,y),P(d+z-.081,right,y+4),P(d+z-.081,left,y+4),id,true);
+   districtPanel(P(d+z+.081,right,y),P(d+z+.081,left,y),P(d+z+.081,left,y+4),P(d+z+.081,right,y+4),id,true)
+  }
+  if(kind===1||kind===4||kind===6){
+   // Offsets and varied gaps let the street turn reveal a second row of buildings.
+   architecture(i,d+1.8*sin(seed),originalX+side*(2.0+3.1*rnd(seed+19)),side);
+   const verge=(Wd+3.2)*side;
+   if(kind===4){streetFurniture(d-5,verge,side);streetFurniture(d+2.0,verge,side)}
+   if(kind!==1){
+    streetTree(d+8.6,verge,night?4.8:5.3,side)
+   }
+   return
+  }
+  if(kind===3||kind===5)streetTree(d+end*.69,(Wd+2.61)*side,night?4.6:5.4,side);
+  const hall=!night&&(kind===0||kind===3),theatre=night&&(kind===0||kind===3);
+  const cream=night?0xb7aa9e:0xcaba9e,wood=night?0x60464a:0x8e715e;
+  const trim=hall?0x57776c:theatre?0x9b6781:night?0x537978:0x776856;
+  const id=hall?(kind===0?1:0):theatre?4:night?(kind===2?5:6):kind===2?2:3;
+  const h=hall?5.7:theatre?9.8:night?6.4:5.1;
+  // The plinth is buried beneath the sloping sidewalk; a shallow platform
+  // meets the lower end of the lot on the curve.
+  block(d,x,-1.1,depth+.54,1.47,length+.74,0x8d8375,0x756d61);
+  block(d,x,.30,depth,h-.30,length,hall?0xc3b091:theatre?0x886d78:cream,wood,hall?9.59:9.54);
+  const glass=.12,frame=night?0x383c48:0x566362;
+  const bays=hall?4:3,bayWidth=(length-1.4)/bays;
+  for(let j=0;j<bays;j++){
+   const z=-end+.70+(j+.5)*bayWidth,half=bayWidth*.448,y=hall?.62:.46,top=hall?3.85:3.42;
+   const A=point(z-half,-glass,y),B=point(z+half,-glass,y),C=point(z+half,-glass,top),D=point(z-half,-glass,top);
+   // Rooms have their own window and mullions; shop names are on separate signs.
+   if(side<0)pane(A,B,C,D,id,guide.h-side*PI*.5,j);
+   else pane(B,A,D,C,id,guide.h-side*PI*.5,j);
+   block(d+z,front-side*.16,y-.13,.16,.16,2*half+.25,frame,frame);
+   block(d+z,front-side*.165,y,.12,top-y,.074,frame,frame)
+  }
+  // A continuous fascia faces the pavement, with one readable name per lot.
+  function fascia(z,offset,y,half,height){
+   const left=z+half*side,right=z-half*side;
+   districtPanel(point(left,offset,y),point(right,offset,y),point(right,offset,y+height),point(left,offset,y+height),id)
+  }
+  if(hall){
+   fascia(0,-.26,4.01,length*.31,1.39);
+  }else if(theatre){
+   fascia(0,-3.01,3.76,length*.33,.68);
+   fascia(0,-.81,6.96,length*.24,1.88)
+  }else fascia(0,-.22,3.91,length*.36,1.30);
+  // The approach elevation has openings as well as a return onto the street.
+  for(const z of [-end-.04,end+.04]){
+   for(let k=0;k<2;k++){
+    const lo=.55+k*depth*.47,hi=lo+depth*.40;
+    pane(point(z,lo,.63),point(z,hi,.63),point(z,hi,3.19),point(z,lo,3.19),id,guide.h+(z<0?PI:0));
+   }
+  }
+  if(hall){
+   // A pitched market roof with a glazed clerestory stands low against the apartments.
+   const steel=0x657d78,roof=0x8b9690;
+   face(point(-end-.65,-.64,h),point(end+.65,-.64,h),point(end+.65,depth*.56,h+2.25),point(-end-.65,depth*.56,h+2.25),roof);
+   face(point(-end-.65,depth*.56,h+2.25),point(end+.65,depth*.56,h+2.25),point(end+.65,depth+.5,h),point(-end-.65,depth+.5,h),steel);
+   for(const z of [-end,end]){
+    V(point(z,0,h),cream);V(point(z,depth*.56,h+2.25),cream);V(point(z,depth,h),trim)
+   }
+   block(d,front-side*.42,h-.62,1.1,.35,length+.78,steel,trim);
+   for(const z of [-end+1,-end+length*.33,-end+length*.66,end-1]){
+    block(d+z,front-side*1.84,.10,.14,2.98,.16,0x645b4b,wood);
+    beam(point(z,-1.85,2.7),point(z,-.14,3.55),.055,wood)
+   }
+   for(let j=0;j<9;j++){
+    const a=-end+length*j/9,b=-end+length*(j+1)/9;
+    face(point(a,-.15,3.59),point(b,-.15,3.59),point(b,-2.20,3.03),point(a,-2.20,3.03),j%2?0xc4b899:0x759886)
+   }
+   for(const z of [-end*.53,end*.52]){
+    const stall=front-side*1.25;
+    block(d+z,stall,.12,.82,.75,2.18,0x927557,0x6e5947);
+    block(d+z,stall,.86,.94,.10,2.35,0xb0946c,0x8c7758);
+    for(let k=0;k<3;k++){
+     const dz=z+(k-1)*.69;block(d+dz,stall,.96,.64,.21,.59,0xa88f68,0x806744);
+     block(d+dz,stall,1.17,.53,.13,.47,[0xa98d55,0x7d8a58,0xa47951][k],0x7b714f)
+    }
+   }
+   wallSign(-end-.035,front+side*1.2,front+side*(depth-1.2),3.75,1.50,id);
+   block(d-end+2.3,front-side*.8,.12,1.2,.54,2.24,0xa78558,0x775f46);
+   block(d-end+3.1,front-side*.85,.65,.76,.42,.8,0x8d784d,0x6f614a)
+  }else if(theatre){
+   // Stepped crown, shallow marquee and a double-sided vertical cinema sign.
+   for(let k=0;k<3;k++)block(d+end*.1,x,h+k*.49,depth-.9*k,.51,length*(.77-.13*k),0x887785,0x624f60);
+   block(d,front-side*1.38,3.66,3.15,.78,length*.78,0x725461,0x6a4d53);
+   block(d,front-side*2.89,3.80,.105,.24,length*.80,0xeac4a1,0xd5aa92);
+   for(const z of [-end*.36,0,end*.36]){
+    block(d+z,front-side*.41,5.17,.64,4.28,.23,0xb2a2a0,0x816669);
+    block(d+z,front-side*.73,5.49,.035,3.39,.07,0xe6c7a6,0x976b67)
+   }
+   blade(-end*.73,4.51,4);
+   for(const off of [-.33,-.16,0,.16,.33])block(d+length*off,front-side*2.69,3.60,.18,.07,.29,0xf0dba6,0x93877a);wallSign(-end*.39-.06,front-side*2.84,front-side*.13,3.73,.58,4)
+  }else{
+   block(d,front-side*1.20,3.55,2.78,.23,length*.86,night?0x50636a:0x968777,trim);
+   for(const z of [-end*.74,end*.74])block(d+z,front-side*2.25,.11,.20,3.45,.20,trim,trim);
+   block(d,front-side*.16,h-.33,.42,.28,length+.28,trim,trim);
+   wallSign(-end-.04,front+side*.6,front+side*(depth-.9),3.7,1.24,id);
+   blade(-end*.55,3.18,night?(id===5?5:6):3);
+   streetFurniture(d+end*.52,front-side*1.40,side)
+  }
+  // An offset upper building preserves skyline density without covering the low frontage.
+  const rearX=x+side*(depth*.5+10.7),rearH=night?20+rnd(seed+8)*48:11+rnd(seed)*14;
+  const back=night?0x414355:0xb0a398;
+  block(d+6,rearX,-.9,14,rearH,length*.81,back,back,night?2.15:2);
+  block(d+7,rearX,rearH-.9,10.7,night?2.6:1.15,length*.55,trim,trim);
+  if(!night&&kind===0)block(d+4,rearX,rearH*.65,14.45,.36,length*.83,0xaa9986,0x908772);
+  // Step and reveal at the doors give the illuminated business a grounded threshold.
+  block(d-end*.48,front-side*.47,.12,.94,.16,1.98,night?0x777477:0x9f9889,0x706b63);
+  if(night)lighting.frontage(d,front-side*.6,theatre?1:.72,id===6);
+ }
+
  function bridgeTower(d){
   const color=bridge?0xb56e52:0x9a9185,dark=bridge?0x874e42:0x6e6862;
   for(const side of [-1,1]){
    const at=x=>(Wd+x)*side;
-   block(d,at(1.65),-16,2.8,18,4.8,0x938e82,0x7c776e);
+   const bed=waterOffset(d)-1.3;
+   block(d,at(1.65),bed,2.8,2-bed,4.8,0x938e82,0x7c776e,1.065);
+   block(d,at(1.65),bed+.85,3.4,.92,5.4,0x888780,0x737673);
    // Closed, tapered sections retain thickness when seen along the deck.
    const rings=[[at(1.60),.5,1.08,1.51],[at(3.0),13.5,.88,1.36],[at(-4.6),40.5,.57,1.02]];
    for(let n=0;n<2;n++){
@@ -604,11 +1223,20 @@ function buildWorld(t){
   const x=Wd*side;
   if(tunnel){
    face(P(d,x+.57*side,.66),P(d,x+.57*side,10),P(d+4,x+.57*side,10),P(d+4,x+.57*side,.66),0x40454f,6,10,d+4,.66,d);
+   if(i%15===(side>0?2:9)){
+    const wall=x+side*.49,near=d+side*1.10,far=d-side*1.10;
+    block(d,wall,1.71,.115,1.09,2.29,0x354740,0x39473e);
+    const mount=wall-side*.075;
+    face(P(near,mount,1.75),P(far,mount,1.75),P(far,mount,2.75),P(near,mount,2.75),
+      0xffffff,10,.997,.753,.753,.997)
+   }
    span(d,d+4,x,0,9,9,0x353c45,8);
-   span(d,d+4,x+side*.48,x*.74,6.9,9.01,0x48545d);
+   span(d,d+4,x+side*.48,x*.74,6.9,9.01,0x48545d,8);
+   span(d,d+4,x+side*.46,x+side*.40,5.25,5.35,0x515455);
+   span(d,d+4,x+side*.46,x+side*.40,5.41,5.48,0x424747);
    if(i%5===0){
     block(d,x*.77,8.67,.44,.12,2.26,0xe5e3cf,0xa3aaa6);
-    block(d,x*.98,2.4,.19,1.48,1.07,0x417067,0x31473d)
+    block(d,x*.77,8.79,.52,.14,2.42,0x3f474a,0x323b3d)
    }
   }else if(i%11===(side>0?4:0)){
    const y=7.1,post=x+side*1.0;
@@ -650,10 +1278,13 @@ function buildWorld(t){
  for(let i=0;i<t.N;i++){
   first[i]=ptr/9;ci=i;const a=i*4,b=a+4,n=i/t.N;
   const tunnel=isTunnel(t,a+.01),town=n<.174||n>.896||(n>.51&&n<.69);
-  const elevated=!tunnel&&(bridge?(n<.28||n>.84||n>.46&&n<.66):n>.734&&n<.85);
-  span(a,b,-Wd,Wd,0,0,tunnel?0x161d25:road,0);
+  const elevated=elevatedRoad(t,a+.01);
+  span(a,b,-Wd,Wd,0,0,tunnel?0x161d25:road,elevated?.10:0);
   if(!bridge&&(i===36||i===floor(t.N*.63)))observation(a,i===36?-1:1);
-  if(elevated&&i%46===20)bridgeTower(a);
+  if(elevated){
+   span(a,b,-Wd-.52,Wd+.52,-1.28,-1.28,0x716e70,1.055);
+   if(i%46===20)bridgeTower(a);
+  }
   if(i===0||i===15||i===floor(t.N*.50)||i===floor(t.N*.11))gantry(a,i===0||i===15);
   for(let side of [-1,1]){
    const x=Wd*side,coast=side===1&&n>.188&&n<.314||!town&&side<0&&n>.4&&n<.49;
@@ -662,14 +1293,48 @@ function buildWorld(t){
    if(tunnel)continue;
    if(elevated){
     span(a,b,x+.52*side,x+.52*side,.02,-1.28,0x847c71);
-    if(i%14===0)block(a,x*.69,-22,1.3,21.3,1.68,0x8e8d84,0x797b75);
+    if(i%14===0){
+     const bed=waterOffset(a)-1.2;
+     block(a,x*.69,bed,1.3,-.74-bed,1.68,0x8e8d84,0x797b75,1.065);
+     block(a,x*.69,-1.12,3.38,.53,2.11,0x8d8883,0x716f70)
+    }
    }else{
     const far=waterfront?6.0:coast?13:160;
     const walk=min(far,6.4);
+    // Land has a sloping side and an end face at each bridge approach. Their
+    // toes are below the shared sea plane even on a raised mountain section.
+    const shoreEarth=night?0x343943:0x645e50,shoreToe=night?0x292e3b:0x524c45;
+    if(!waterfront){
+     const rim=x+far*side;
+     function profile(d){
+      const width=21+5*sin(d*.031)+3*cos(d*.057);
+      const low=waterOffset(d)-1.2;
+      return [P(d,rim,-.38),P(d,rim+side*width*.52,low*.51+1.6*sin(d*.17)),P(d,rim+side*width,low)]
+     }
+     const A=profile(a),B=profile(b);
+     face(A[0],B[0],B[1],A[1],shoreEarth,1.46);
+     face(A[1],B[1],B[2],A[2],shoreToe,1.46)
+    }
+    for(const dir of [-1,1]){
+     const top=dir<0?a:b;
+     if(!elevatedRoad(t,top+.1*dir))continue;
+     const extent=Wd+far,steps=Math.ceil(extent/8);
+     function approach(radial){
+      const toe=top+dir*limit((t.view(top).y-seaLevel)*1.7+8*sin(radial*.089)+4*sin(radial*.27),22,83);
+      const middle=mix(top,toe,.51),y=radial<=Wd?-1.28:mix(.1,-.38,limit((radial-Wd)/far,0,1));
+      return [P(top,radial*side,y),P(middle,radial*side,mix(y,waterOffset(middle),.48)+1.25*sin(radial*.12)),
+       P(toe,radial*side,waterOffset(toe)-1.2)]
+     }
+     let A=approach(0);
+     for(let k=1;k<=steps;k++){
+      const B=approach(extent*k/steps);
+      face(A[0],B[0],B[1],A[1],shoreEarth,1.46);face(A[1],B[1],B[2],A[2],shoreToe,1.46);A=B
+     }
+    }
     span(a,b,x+.29*side,x+walk*side,.11,.12,town||waterfront?(night?0x4c4c52:0xa59c8b):0x787767,9.12);
     if(far>walk){
      span(a,b,x+walk*side,x+far*side,.09,-.38,night?0x393c44:town?0x74715f:0x61694e,9.28);
-     if(!night&&i%3===0){
+     if(!night&&i%3===0&&(!town||bridge)){
       const verge=x+(walk+3.1+rnd(i+side)*3.0)*side;
       block(a,verge,.11,1.85,.36,3.5,0x9b917e,0x847c6e);
       cedar(a,verge,2.1+rnd(i+side)*1.45,.44)
@@ -677,13 +1342,21 @@ function buildWorld(t){
      if(!night&&town&&i%5===0)cedar(a+2,x+side*(49+rnd(i)*29),6+rnd(i+2)*6,.12)
     }
     if(waterfront){
-     span(a,b,x+far*side,x+far*side,.12,-23,0x92846e,9);
+     const edge=x+far*side;
+     face(P(a,edge,.12),P(a,edge,waterOffset(a)-.8),P(b,edge,waterOffset(b)-.8),P(b,edge,.12),0x92846e,9,1,b,0,a);
      if(i%31===6){piers(a,side);sailing(a+8,x-23,1.43);sailing(a-5,x-41,1.18)}
-     if(i%12===3)palm(a,x+side*3.45,7.0+rnd(i)*3.3)
+     if(!bridge&&i%51===12){
+      const at=x+side*3.77;
+      streetFurniture(a,at,side);
+      for(const dz of [-3.45,3.45])block(a+dz,at+side*.87,.10,.13,2.76,.16,0x566c6a,0x455b59);
+      block(a,at,2.85,2.25,.18,8.16,0xb5b9ad,0x697b78);
+      const l=min(at-.96,at+.96),r=max(at-.96,at+.96);
+      districtPanel(P(a-4.12,l,2.34),P(a-4.12,r,2.34),P(a-4.12,r,2.94),P(a-4.12,l,2.94),2)
+     }else if(i%12===3)palm(a,x+side*3.45,7.0+rnd(i)*3.3)
     }else if(!town&&!night&&coast)hillside(a,b,side,Wd);
     else if((town||night)&&i%8===(side<0?6:2)){
      const near=Wd+15.6+rnd(i+side)*6.9;
-     architecture(i,a,side*near,side);
+     if(bridge)architecture(i,a,side*near,side);else districtLot(i,a,side,side*near);
      if(!night&&i%3===0)palm(a+6,x+side*4.42,5.8+rnd(i)*3.7);
     }else if(!night&&!town&&i%5===1)cedar(a,x+side*(12.6+rnd(i)*13),5.9+rnd(i-5)*8,.1);
    }
@@ -713,7 +1386,9 @@ function buildWorld(t){
  let vbo=gl.createBuffer();
  gl.bindBuffer(gl.ARRAY_BUFFER,vbo);gl.bufferData(gl.ARRAY_BUFFER,verts.subarray(0,ptr),gl.STATIC_DRAW);
  const tile=scene?.tile||surfaceTexture(),signs=scene?.signs||courseSigns();
- scene={first,vbo,track:t,distantEnd,tile,signs,sun,sky:horizonTexture,illumination:lighting.finish(),probe:makeStreetProbe()}
+ const district=scene?.district||(t.index<2?districtSigns():null);
+ WP.use();WP.unit('coastMirror',6);WP.unit('districtMap',7);
+ scene={first,vbo,track:t,seaLevel,distantEnd,tile,signs,district,sun,sky:horizonTexture,illumination:lighting.finish(),probe:makeStreetProbe()}
 }
 // Capture only the static course. Complete all six faces at one origin before
 // exposing them to a car. No texture is read while attached for drawing.
@@ -736,11 +1411,49 @@ function makeStreetProbe(){
  }
  return {res,fbo,depth,maps,read:0,face:0,tick:0,available:false,at:-1e5,enabled:true}
 }
+// Inverse of the same rigid transform used for the visible car and its exhaust.
+function vehicleLamps(w,s,cam){
+ const car=s.me,t=s.track,pose=carPose(t,car,cam);
+ const axes=[[1,0,0],[0,1,0],[0,0,1]].map(axis=>pose.mat(axis));
+ const transform=(x,y,z)=>{
+  const mounted=bodyMount(t,car,x,y,z);
+  return axes.map(axis=>dot(mounted,axis))
+ };
+ const base=transform(0,0,0),center=[pose.a.x+base[0],pose.a.y+base[1],pose.a.z+base[2]];
+ for(const [name,point] of [['bodySide',[-1,0,0]],['bodyUp',[0,0,1]],['bodyForward',[0,-1,0]]]){
+  const axis=transform(...point).map((v,i)=>v-base[i]);
+  w.u(name,...axis,-dot(axis,center))
+ }
+ const id=car.model.i,rear=rearAnchors[id],front=plateMounts[id],led=fleetHeadlamps[id-20];
+ const mesh=buffers[id].near||buffers[id].far;
+ w.u('lampMount',led?-led[1]:-front[0]-.16,led?led[2]:front[1]+.32,rear[5]??(rear[2]-.082),rear[1]);
+ w.u('bulbSize',led?led[0]:.735,rear[0]);
+ w.u('outlets',Math.min(...rear[4]),Math.max(...rear[4]),rear[3],rear[2]);
+ w.u('wheels',mesh.halfWidth,mesh.ax[0],mesh.ax[1]);
+ const night=t.index===1||isTunnel(t,car.d);
+ w.u('lightPower',night?1:0,(car.braking||car.drift>.05?1:.13)*(night?1:.68),car.turbo*(night?1:.72),1)
+}
+// Colour and depth are capped at 192 / 320 pixels on the longest side.
+function mirrorTarget(scene,width,height){
+ let m=scene.mirror;
+ if(!m)m=scene.mirror={tex:gl.createTexture(),depth:gl.createRenderbuffer(),fbo:gl.createFramebuffer()};
+ if(m.width===width&&m.height===height)return m;
+ m.width=width;m.height=height;gl.activeTexture(gl.TEXTURE6);gl.bindTexture(gl.TEXTURE_2D,m.tex);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,width,height,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,m.fbo);gl.bindRenderbuffer(gl.RENDERBUFFER,m.depth);
+ gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,width,height);
+ gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,m.tex,0);
+ gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,m.depth);
+ m.complete=gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE;
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.activeTexture(gl.TEXTURE0);return m
+}
 function drawWorld(s,cam,drivers=s.cars){
  const t=s.track,w=WP,n=t.N,{first,vbo,tile,signs,sun,illumination,probe}=scene;
  w.use();gl.bindBuffer(gl.ARRAY_BUFFER,vbo);
  for(let i=0;i<3;i++)w.a(['pos','shade','uv'][i],3,gl.FLOAT,false,36,12*i);
- for(const [unit,texture] of [[0,tile],[1,illumination.tex],[2,signs],[4,scene.sky]]){
+ for(const [unit,texture] of [[0,tile],[1,illumination.tex],[2,signs],[4,scene.sky],[7,scene.district||signs]]){
   gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,texture)
  }
  gl.activeTexture(gl.TEXTURE0);
@@ -748,8 +1461,9 @@ function drawWorld(s,cam,drivers=s.cars){
  gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_CUBE_MAP,probe.maps[probe.read]);
  gl.activeTexture(gl.TEXTURE0);w.u('useStreet',0);
  w.u('sun',...sun);w.u('sunRoad',(sun[0]*frame.c-sun[2]*frame.s)/sun[1],(sun[0]*frame.s+sun[2]*frame.c)/sun[1]);
- w.u('state',+(t.index===1),+(t.index===2),cam.y,s.me.turbo);w.u('hasSky',scene.sky?.available?1:0);
- w.u('halfRoad',t.width);w.u('size',t.L);
+ w.u('state',+(t.index===1),+(t.index===2),s.elapsed,s.me.turbo);w.u('hasSky',scene.sky?.available?1:0);
+ w.u('halfRoad',t.width);w.u('size',t.L);w.u('mirrorInfo',0,scene.seaLevel,0,0);
+ gl.activeTexture(gl.TEXTURE6);gl.bindTexture(gl.TEXTURE_2D,signs);gl.activeTexture(gl.TEXTURE0);
  function camera(p,r,u,f,lens){
   w.u('origin',p.x,p.y,p.z);w.u('rt',...r);w.u('up',...u);w.u('fw',...f);w.u('lens',...lens)
  }
@@ -770,7 +1484,7 @@ function drawWorld(s,cam,drivers=s.cars){
   if(probe.enabled){
    gl.viewport(0,0,probe.res,probe.res);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
    for(let i=0;i<8;i++)w.u('car'+i,100,0,0,0);
-   camera(probe.p,...cubeViews[probe.face],[1,1,0,0]);
+   w.u('lightPower',0,0,0,0);camera(probe.p,...cubeViews[probe.face],[1,1,0,0]);
    scenery(floor(probe.at/4)-28,56);
    if(++probe.face===6){
     probe.face=0;probe.read=1-probe.read;gl.bindTexture(gl.TEXTURE_CUBE_MAP,probe.maps[probe.read]);
@@ -780,8 +1494,29 @@ function drawWorld(s,cam,drivers=s.cars){
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,screenEl.width,screenEl.height)
  }
  gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_CUBE_MAP,probe.maps[probe.read]);
- gl.activeTexture(gl.TEXTURE0);w.u('useStreet',probe.available&&pref.quality>0&&!light?1:0);
- camera(cam.p,cam.r,cam.u,cam.f,cam.lens);
+ gl.activeTexture(gl.TEXTURE0);
+ const distance=mod(s.me.d,t.L),stretch=distance/t.L;
+ const waterside=elevatedRoad(t,distance)||t.index!==1&&(stretch<.13||stretch>.91||stretch>.41&&stretch<.51);
+ if(waterside&&!cam.grid&&!light&&pref.quality>0){
+  const scale=(pref.quality===2?320:192)/max(screenEl.width,screenEl.height);
+  const mirror=mirrorTarget(scene,max(1,round(screenEl.width*scale)),max(1,round(screenEl.height*scale)));
+  if(mirror.complete){
+   // The camera and basis are reflected across the real water plane. Points
+   // on that plane share screen coordinates in both views, including in bends.
+   gl.activeTexture(gl.TEXTURE6);gl.bindTexture(gl.TEXTURE_2D,signs);gl.activeTexture(gl.TEXTURE0);
+   gl.bindFramebuffer(gl.FRAMEBUFFER,mirror.fbo);gl.viewport(0,0,mirror.width,mirror.height);
+   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+   w.u('mirrorInfo',-1,scene.seaLevel,0,0);w.u('lightPower',0,0,0,0);
+   const flip=axis=>[axis[0],-axis[1],axis[2]];
+   camera({x:cam.p.x,y:2*scene.seaLevel-cam.p.y,z:cam.p.z},flip(cam.r),flip(cam.u),flip(cam.f),cam.lens);
+   scenery(floor(distance/4)-10,pref.quality===2?100:80);
+   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,screenEl.width,screenEl.height);
+   gl.activeTexture(gl.TEXTURE6);gl.bindTexture(gl.TEXTURE_2D,mirror.tex);gl.activeTexture(gl.TEXTURE0);
+   w.u('mirrorInfo',1,scene.seaLevel,1/screenEl.width,1/screenEl.height)
+  }
+ }
+ w.u('useStreet',probe.available&&pref.quality>0&&!light?1:0);
+ vehicleLamps(w,s,cam);camera(cam.p,cam.r,cam.u,cam.f,cam.lens);
  for(let i=0;i<8;i++){
   const car=drivers[i],fade=cam.fades?.get(car);
   const y=car?car.y+car.ramp:0,height=fade?((1+y*1.4)/fade-1)/1.4:y;
@@ -809,8 +1544,101 @@ function warmAngles(ids){
   if(id===pref.car)lacquer2D.warm(id,k,img)
  }
 }
+// A race can outlive both the GPU context and the network. Draw a temporary
+// rear view from the small mesh already resident in RAM, using the same lens
+// and plate mounts as the normal compatibility photographs.
+const rescueTails=(()=>{
+ let race=null,entries=new Map(),queue=Promise.resolve();
+ const key=car=>car.model.i+'/'+car.livery.paint.toUpperCase();
+ function clear(){race=null;entries=new Map();queue=Promise.resolve()}
+ screenEl.addEventListener('webglcontextrestored',clear);
+ function shade(colors,j,id,pigment,nx,ny,nz,z){
+  const light=.48+.32*Math.max(0,.36*nx+.66*ny+.65*nz)+.21*Math.max(0,nz);
+  const horizon=Math.max(0,1-Math.abs(2*nz*ny-.22)*5);
+  if(id===1||id===12){
+   const base=id===1?pigment:caliper,glint=8+20*horizon+12*Math.max(0,nz);
+   const shadow=.74+.26*Math.min(1,z*1.8);
+   for(let n=0;n<3;n++)colors[j+n]=Math.min(255,base[n]*light+glint)*shadow;
+  }else if(id===8||id===9||id===13){
+   colors[j]=id===8?216:id===9?224:252;colors[j+1]=id===8?236:id===9?28+15*light:132;
+   colors[j+2]=id===8?255:id===9?32:34
+  }else{
+   const tone=id===10?20:id===28?15:id===2||id===15||id===22?26+24*horizon:
+    id===6||id===7||id===27?72+80*horizon:id===20||id===26?172:31;
+   colors[j]=tone*light;colors[j+1]=tone*light+2;colors[j+2]=tone*light+(id===2?11:5)
+  }
+ }
+ const caliper=[219,38,21];
+ async function draw(buf,entry,needed){
+  const w=entry.own?320:192,h=Math.round(w*488/640),screen=plates.projection('tail',w,h,entry.id);
+  const [vertices,indexCount]=new Uint32Array(buf,0,2),v=new DataView(buf,20,vertices*12);
+  const indices=new Uint16Array(buf,20+vertices*12,indexCount);
+  const pos=new Float32Array(vertices*3),colors=new Uint8ClampedArray(vertices*3);
+  const rgb=parseInt(entry.paint.slice(1),16),pigment=[rgb>>>16,(rgb>>>8)&255,rgb&255];
+  const pixels=new ImageData(w,h),out=new Uint32Array(pixels.data.buffer),depth=new Float32Array(w*h);
+  // Recheck the clock only between batches. One active bake yields to input,
+  // animation and decoding, even when several drivers lose their sprites.
+  let deadline=performance.now()+3;
+  async function breathe(){
+   if(globalThis.scheduler?.yield)await globalThis.scheduler.yield();
+   else await new Promise(done=>setTimeout(done,0));
+   deadline=performance.now()+3
+  }
+  for(let i=0;i<vertices;i++){
+   if(!(i%256)&&performance.now()>=deadline){await breathe();if(!needed())return}
+   const at=i*12,x=v.getInt16(at,true)*.0001,y=v.getInt16(at+2,true)*.0001,z=v.getInt16(at+4,true)*.0001;
+   const xy=screen(x,y,z),j=i*3;pos[j]=xy[0];pos[j+1]=xy[1];
+   // At the tail lens the horizontal scale is proportional to inverse depth.
+   // Interpolate it in screen space so large triangles cannot pierce the body.
+   pos[j+2]=abs(x)>.0001?(w*.5-xy[0])/x:w*.5-screen(1,y,z)[0];
+   let nx=v.getInt8(at+6)/127,ny=v.getInt8(at+7)/127,nz=v.getInt8(at+8)/127;
+   if(ny*.9842+nz*.1771<0){nx=-nx;ny=-ny;nz=-nz}
+   shade(colors,j,v.getUint8(at+9),pigment,nx,ny,nz,z)
+  }
+  for(let i=0;i<indexCount;i+=3){
+   if(!(i%384)&&performance.now()>=deadline){await breathe();if(!needed())return}
+   const a=indices[i]*3,b=indices[i+1]*3,c=indices[i+2]*3;
+   const x=pos[a],y=pos[a+1],bx=pos[b]-x,by=pos[b+1]-y,cx=pos[c]-x,cy=pos[c+1]-y;
+   const det=bx*cy-by*cx;if(Math.abs(det)<.006)continue;
+   const x0=Math.max(0,Math.ceil(Math.min(x,pos[b],pos[c])-.5)),x1=Math.min(w-1,Math.floor(Math.max(x,pos[b],pos[c])-.5));
+   const y0=Math.max(0,Math.ceil(Math.min(y,pos[b+1],pos[c+1])-.5)),y1=Math.min(h-1,Math.floor(Math.max(y,pos[b+1],pos[c+1])-.5));
+   const zb=pos[b+2]-pos[a+2],zc=pos[c+2]-pos[a+2];
+   for(let row=y0;row<=y1;row++){
+    let u=((x0+.5-x)*cy-(row+.5-y)*cx)/det,vv=((row+.5-y)*bx-(x0+.5-x)*by)/det;
+    for(let col=x0;col<=x1;col++,u+=cy/det,vv-=by/det){
+     if(u<0||vv<0||u+vv>1)continue;
+     const at=row*w+col,z=pos[a+2]+u*zb+vv*zc;if(z<depth[at])continue;
+     const r=colors[a]+(colors[b]-colors[a])*u+(colors[c]-colors[a])*vv;
+     const g=colors[a+1]+(colors[b+1]-colors[a+1])*u+(colors[c+1]-colors[a+1])*vv;
+     const blue=colors[a+2]+(colors[b+2]-colors[a+2])*u+(colors[c+2]-colors[a+2])*vv;
+     depth[at]=z;out[at]=0xff000000|((blue+.5)<<16)|((g+.5)<<8)|(r+.5)
+    }
+   }
+  }
+  if(!needed())return;
+  const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
+  canvas.getContext('2d').putImageData(pixels,0,0);entry.image=canvas
+ }
+ function warm(cars){
+  if(!sim)return;
+  if(race!==sim){clear();race=sim}
+  if(!meshData.size)return;
+  const batch=entries;
+  for(const car of [sim.me,...cars.filter(c=>c!==sim.me&&!c.dnf)]){
+   const id=car.model.i,k=key(car),mesh=meshData.get('media/far'+id+'.bin');
+   if(!mesh||entries.has(k))continue;
+   const entry={id,paint:car.livery.paint,own:car===sim.me,image:null};entries.set(k,entry);
+   const needed=()=>!ready&&entries===batch&&sim===race&&!(tails[id].naturalWidth&&
+    (carlist[id].color.toLowerCase()===entry.paint.toLowerCase()||lacquer2D.frame(id,2,entry.paint)));
+   queue=queue.then(async()=>{if(needed())await draw(await mesh,entry,needed)}).catch(()=>{})
+  }
+ }
+ return {warm,frame:car=>entries.get(key(car))?.image,ensure:s=>{if(race!==s)warm(s.cars)}}
+})();
+
 function warmPlayers(cars){
  if(ready)return;
+ rescueTails.warm(cars);
  for(const k of [2,1,3,0,4])for(const car of cars){
   if(car.dnf)continue;
   const id=car.model.i;
@@ -822,11 +1650,18 @@ function slabTexture(night){
  let key=night?'road1':'road0';
  if(aux[key])return aux[key];
  let el=document.createElement('canvas');el.width=512;el.height=512;let g=el.getContext('2d'),px=g.createImageData(512,512),d=px.data;
- for(let y=0;y<512;y++)for(let x=0;x<512;x++){
-  let i=4*(x+y*512),u=abs(x/128-floor(x/128)-.5);
-  let a=(rnd(i+3)-.5)*8+sin(x*.437)*.64+sin(x*2.816)*.32+(u>.136&&u<.268?-1.8:.9);
-  let l=4*cos(x*.036)+2*cos(x*.137)+9;
-  d[i]=a+(night?27+l*.3:52+.84*l);d[i+1]=a+(night?32+l*.3:54+.66*l);d[i+2]=a+(night?49+l*.5:61+.48*l);d[i+3]=255
+ // Longitudinal wear is constant within a texel column. Evaluate its
+ // periodic terms once per column on a cold switch to the 2D renderer.
+ const shade=new Float64Array(512*3);
+ for(let x=0;x<512;x++){
+  const u=abs(x/128-floor(x/128)-.5),wear=sin(x*.437)*.64+sin(x*2.816)*.32+(u>.136&&u<.268?-1.8:.9);
+  const l=4*cos(x*.036)+2*cos(x*.137)+9;
+  shade[x*3]=wear+(night?27+l*.3:52+.84*l);
+  shade[x*3+1]=wear+(night?32+l*.3:54+.66*l);shade[x*3+2]=wear+(night?49+l*.5:61+.48*l)
+ }
+ for(let i=0;i<d.length;i+=4){
+  const grain=(rnd(i+3)-.5)*8,x=((i>>>2)&511)*3;
+  d[i]=grain+shade[x];d[i+1]=grain+shade[x+1];d[i+2]=grain+shade[x+2];d[i+3]=255
  }
  g.putImageData(px,0,0);return aux[key]=el
 }
@@ -851,20 +1686,97 @@ function compatibilityCar(s,c,car){
  const a=limit(round((car.slip+ang(t.view(car.d).h-c.y)+atan2(q.x-c.origin,c.focus))/.218),-2,2);
  let which=2-a,img=angles[which][car.model.i];
  if(!img.naturalWidth){img=tails[car.model.i];which=2}
+ const tinted=lacquer2D.frame(car.model.i,which,car.livery.paint);
+ const standard=car.livery.paint.toLowerCase()===car.model.color.toLowerCase();
+ let frame=tinted||(img.naturalWidth&&standard?img:null);
+ if(!frame){
+  const spare=rescueTails.frame(car);
+  if(spare){frame=spare;which=2;img=tails[car.model.i]}
+  else if(img.naturalWidth)frame=img
+ }
  const w=q.k*(s.online&&car!==s.me?.83:1)*(which===2?3.72:abs(which-2)===2?5.01:4.65);
  const h=w*(img.naturalHeight||488)/(img.naturalWidth||640);
- return {a,q,which,img,w,h}
+ return {a,q,which,frame,w,h}
+}
+// Place only the original sky and distant shore at the camera horizon. A
+// changing chase pitch must never reveal the garage deck below the source crop.
+function compatibilitySky(index,c,horizon){
+ if(horizon<=0)return;
+ if(!aux.bayImage){
+  const img=aux.bayImage=new Image,source=getComputedStyle(bay).backgroundImage;
+  img.src=source.slice(source.indexOf('(')+1,-1).replace(/^["']|["']$/g,'')
+ }
+ const img=aux.bayImage,night=index===1;
+ if(!img.naturalWidth){
+  const ramp=ctx.createLinearGradient(0,0,0,horizon);
+  ramp.addColorStop(0,night?'#191932':'#24293e');ramp.addColorStop(1,night?'#604260':'#dc9177');
+  ctx.fillStyle=ramp;ctx.fillRect(0,0,W,horizon+1);return
+ }
+ let sky=aux.baySky?.index===index?aux.baySky.image:null;
+ if(!sky){
+  sky=document.createElement('canvas');sky.width=1200;sky.height=410;
+  const g=sky.getContext('2d');
+  g.fillStyle=night?'#161d31':'#4a3a4b';g.fillRect(0,0,sky.width,sky.height);
+  if(night)g.filter='brightness(.47) hue-rotate(248deg) saturate(1.35)';
+  else if(index===2)g.filter='hue-rotate(-12deg) brightness(1.04)';
+  g.drawImage(img,img.naturalWidth*.075,0,img.naturalWidth*.85,img.naturalHeight*.484,0,0,sky.width,376);
+  // Reflect the distant waterfront for the first few metres before it blends
+  // into the procedural sea. The garage portion of the photograph is unused.
+  g.filter='none';g.save();g.translate(0,752);g.scale(1,-1);
+  g.drawImage(sky,0,342,sky.width,34,0,342,sky.width,34);g.restore();
+  const fade=g.createLinearGradient(0,376,0,410);fade.addColorStop(0,'transparent');fade.addColorStop(1,'black');
+  g.globalCompositeOperation='destination-out';g.fillStyle=fade;g.fillRect(0,376,sky.width,34);
+  aux.baySky={index,image:sky}
+ }
+ const scale=max((W+2)/sky.width,(horizon+2)/376,c.focus*2.5/sky.width);
+ const width=sky.width*scale,height=sky.height*scale;
+ ctx.drawImage(sky,-1+(W+2-width)*(.5+.23*sin(c.y)),horizon-376*scale,width,height+1)
+}
+
+// Cables reach both sides of a tower. Draw this distant structure before the
+// road, including stays whose tower is behind the camera but whose anchor is
+// ahead. Clip line endpoints against the camera plane prior to projection.
+function compatibilityBridges(t,c,metres){
+ const point=(d,x,h)=>c.view(t.view(d,x,h)),w=t.width,paint=t.index===2?'#a76752':'#918285';
+ const project=v=>({x:c.origin+c.focus*v[0]/v[2],y:c.horiz-c.focus*v[1]/v[2],k:c.focus/v[2]});
+ function member(a,b,diameter,color){
+  const near=.8;
+  if(a[2]<near&&b[2]<near)return;
+  if(a[2]<near||b[2]<near){
+   const u=(near-a[2])/(b[2]-a[2]),cut=[mix(a[0],b[0],u),mix(a[1],b[1],u),near];
+   if(a[2]<near)a=cut;else b=cut
+  }
+  const A=project(a),B=project(b),dx=B.x-A.x,dy=B.y-A.y,length=hypot(dx,dy);if(length<.1)return;
+  const nx=-dy/length,ny=dx/length,wa=max(.38,diameter*A.k*.5),wb=max(.38,diameter*B.k*.5);
+  poly([{x:A.x+nx*wa,y:A.y+ny*wa},{x:B.x+nx*wb,y:B.y+ny*wb},
+   {x:B.x-nx*wb,y:B.y-ny*wb},{x:A.x-nx*wa,y:A.y-ny*wa}],color)
+ }
+ const end=floor((metres+(light?190:260))/4),begin=floor((metres-70)/4);
+ for(let i=end;i>=begin;i--){
+  const id=mod(i,t.N),d=i*4;if(id%46!==20||!elevatedRoad(t,d+.01))continue;
+  for(const q of [-1,1]){
+   const at=o=>(w+o)*q,base=point(d,at(1.6),.5),elbow=point(d,at(3),13.5);
+   member(base,elbow,1.80,paint);member(elbow,point(d,at(-4.6),40.5),1.24,paint);
+   for(let j=1;j<=7;j++)for(const dir of [-1,1]){
+    member(point(d,at(-1.8-j*.38),30.4+j*1.24),point(d+dir*(10+8*j),at(.22),1),.11,'#d1bcad')
+   }
+  }
+  member(point(d,-7,35.4),point(d,7,35.4),1.17,paint)
+ }
 }
 function fallbackRoad(s,c,group){
  const t=s.track,w=t.width,m=s.me,night=t.index===1;
+ rescueTails.ensure(s);
  const p=(d,x,h)=>c.project(t.view(d,x,h));
  let start=floor(m.d/4)-4;
  let cloud=c.horiz+c.focus*c.pitch,sky=max(0,cloud-3);
  let water=ctx.createLinearGradient(0,sky,0,H);
  water.addColorStop(0,night?'#482659':'#d58471');water.addColorStop(.07,night?'#252043':'#67506a');water.addColorStop(1,'#192132');
  ctx.fillStyle=water;ctx.fillRect(0,sky,W,H);
+ compatibilitySky(t.index,c,sky);
  for(let i=0;i<58;i++){ctx.fillStyle='#ffca8333';ctx.fillRect((i*137.11)%W,sky+rnd(i)*.26*H,W*.035,1)}
  const line=(a,b,weight,color)=>{if(!a||!b)return;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.lineWidth=weight;ctx.strokeStyle=color;ctx.stroke()};
+ compatibilityBridges(t,c,m.d);
  let surf=slabTexture(night);
  for(let i=start+(light?40:[52,67,95][pref.quality]);i>=start;i--){
   let a=i*4,b=a+4,ia=mod(i,t.N),f=ia/t.N,P=p(a,0,0);
@@ -877,9 +1789,9 @@ function fallbackRoad(s,c,group){
    for(let j=0;j<8;j++){const mid=(lo+hi)*.5;if(visible(mid))hi=mid;else lo=mid}
    a=hi;P=p(a,0,0)
   }
-  let bridge=t.index===2?(f>.176&&f<.51||f>.71&&f<.895):f>.714&&f<.868;
+  const segment=i*4+.01,bridge=elevatedRoad(t,segment);
   let city=!bridge&&(f<.176||f>.895||night||f>.51&&f<.71);
-  let tunnel=isTunnel(t,a);
+  const tunnel=isTunnel(t,segment);
   ctx.globalAlpha=limit(1.34-P.z*.0042,.29,1);
   function slab(x,X,y,Y,col){poly([p(a,x,y),p(a,X,Y),p(b,X,Y),p(b,x,y)],col)}
   for(let q of [-1,1]){
@@ -898,8 +1810,21 @@ function fallbackRoad(s,c,group){
      }
     }
    }
-   if(!tunnel&&!city&&!night&&q>0&&(f<.315||f>.41&&f<.51)){
-    slab(15,47,-4,19+4*sin(a*.07),'#384745');
+   if(!bridge&&!tunnel&&!city&&!night&&q>0&&(f<.315||f>.41&&f<.51)){
+    // Both edges use the height at their own distance. Adjacent four-metre
+    // sections then meet, including when viewed from above on a jump.
+    const ridge=d=>[p(d,w+.04,-.65),p(d,16,.3+.42*sin(d*.035)),
+     p(d,29,7.1+1.4*sin(d*.026)+.64*cos(d*.064)),p(d,47,19+3.2*sin(d*.024)+1.6*cos(d*.047))];
+    const near=ridge(a),far=ridge(b),opacity=ctx.globalAlpha;
+    ctx.globalAlpha=1;
+    const haze=limit((P.z-50)/185,0,1),light=3.5*sin(a*.034);
+    for(let k=0;k<3;k++){
+     const l=light+10*haze+3*k;
+     const earth='rgb('+round(63+l+12*haze)+','+round(68+l)+','+round(64+l+7*haze)+')';
+     poly([near[k],near[k+1],far[k+1],far[k]],earth);
+     if(near[k]&&near[k+1])line(near[k],near[k+1],2.8,earth)
+    }
+    ctx.globalAlpha=opacity;
     if(ia%2===1){
      const h=7+rnd(ia)*9;
      for(let g of [0,1,2]){
@@ -972,11 +1897,6 @@ function fallbackRoad(s,c,group){
     line(k,v,max(1,k.k*.12),'#202039');line(v,lamp,max(1,k.k*.133),'#383750');ctx.fillStyle=night?'#bafaff':'#fff2bb';ctx.fillRect(lamp.x-k.k*.4,lamp.y,k.k*.83,k.k*.198);
     glow(lamp.x,lamp.y,max(2,k.k*.91),'255,212,133',.49)
    }
-   if(!tunnel&&bridge&&i%20===0){
-    let tip=p(a,x,24),far=p(a,-x,24);
-    line(k,tip,k.k*.9,'#5f4661');line(tip,far,k.k*.9,'#926c7d');
-    for(let j=1;j<=6;j++)line(tip,p(a+j*6,x,1),max(1,k.k*.046),'#ffe3c1')
-   }
    if(i%3===0&&q*t.view(a+15).k<-.0034){
     let A=p(a,x,2.74);if(A){
      let r=k.k;ctx.fillStyle='#171e32';ctx.fillRect(A.x-r,A.y-r*.67,r*2,r*1.6);
@@ -999,17 +1919,17 @@ function fallbackRoad(s,c,group){
    }
   }
  }
- ctx.globalAlpha=1;
+ ctx.globalAlpha=1;tyreContactFX.draw(s,c);
  for(let car of group){
   const view=compatibilityCar(s,c,car);if(!view)continue;
-  const {a,q,which,img,w,h}=view;
+  const {a,q,which,frame,w,h}=view;
   ctx.save();ctx.translate(q.x,q.y);
   ctx.globalAlpha=c.fades?.get(car)??1;
   let ground=q.k*(.7+car.y),grad=ctx.createRadialGradient(0,0,0,0,0,1);
   grad.addColorStop(0,'#070911fa');grad.addColorStop(.69,'#090914e6');grad.addColorStop(1,'#08081900');
   ctx.save();ctx.translate(0,ground);ctx.scale(q.k*(1.6+abs(a)*.22),q.k*.46);ctx.fillStyle=grad;ctx.fillRect(-1,-1,2,2);ctx.restore();
-  ctx.rotate(car.lean*.66);if(img.naturalWidth)ctx.drawImage(lacquer2D.frame(car.model.i,which,car.livery.paint)||img,-w*.5,-h*.566,w,h);
-  if(img.naturalWidth&&w>58){
+  ctx.rotate(car.lean*.66);if(frame)ctx.drawImage(frame,-w*.5,-h*.566,w,h);
+  if(frame&&w>58){
    ctx.translate(-w*.5,-h*.566);
    plates.sprite(ctx,car.model.i,viewNames[which],car.livery.plate,w,h)
   }
@@ -1051,6 +1971,138 @@ function messageBounds(){
 function coversMessage(boxes,x,y,w,h){
  return boxes.some(rect=>x<rect.right+5&&x+w>rect.left-5&&y<rect.bottom+4&&y+h>rect.top-4)
 }
+// Loaded rear axle offset, half track and tread width (m), measured from the
+// rear tyre groups in each car*.bin. These also serve the sprite renderer.
+const rearContactRig=[
+ [1.405,.897,.285],[1.305,.858,.269],[1.389,.904,.293],[1.385,.971,.279],[1.265,.832,.267],
+ [1.315,.889,.289],[1.290,.842,.272],[1.278,.874,.271],[1.475,.902,.282],[1.436,.965,.291],
+ [1.390,.797,.259],[1.155,.752,.205],[1.229,.773,.258],[1.310,.807,.266],[1.235,.792,.226],
+ [1.429,.800,.234],[1.225,.803,.332],[1.325,.821,.247],[1.390,.847,.286],[1.335,.799,.274],
+ [1.305,.986,.269],[1.389,1.065,.293],[1.265,.940,.267],[1.290,.923,.272],[1.475,.982,.282]
+];
+const tyreContactFX=(()=>{
+ const capacity=64,points=Array.from({length:capacity},()=>({born:-100})),last=[null,null];
+ const data=new Float32Array(capacity*12*8),quad=[0,1,2,2,1,3];
+ const uploads=Array.from({length:capacity*2+1},(_,n)=>data.subarray(0,n*48));
+ let owner,previousTime=-1,previousD=0,previousX=0,previousSlip=0,wasAir=false,landUntil=0;
+ let tick=0,head=0,count=0,generation=-1,material,stream,tiles=[];
+ function update(s){
+  const m=s.me,now=s.elapsed,air=m.air>0||m.y>.02;
+  const span=now-previousTime,delta=m.d-previousD,cheap=!ready||light||pref.quality===0;
+  if(owner!==s||span<0||span>.20||abs(delta)>max(2,m.v*span*2+1)){
+   for(const p of points)p.born=-100;
+   last.fill(null);landUntil=0;head=0;tick=now;wasAir=air;
+   previousTime=now;previousD=m.d;previousX=m.x;previousSlip=m.slip;owner=s
+  }
+  if(now===previousTime)return;
+  if(wasAir&&!air&&m.v>8)landUntil=now+.10;
+  const contact=!air&&!m.ramp;
+  const slipSpeed=abs(sin(m.slip)*m.v-m.lateral*cos(m.slip));
+  const slide=limit((slipSpeed-1.25)/10,0,1)*m.sliding;
+  const landing=limit((landUntil-now)*10,0,1)*limit(-m.damper+.22,0,1);
+  const level=max(slide,landing*.8);
+  if(!contact||level<.045||m.v<6){last.fill(null);tick=now}
+  else{
+   const [axle,track,width]=rearContactRig[m.model.i],period=cheap?1/18:1/36;
+   if(wasAir)tick=now;
+   for(;tick<=now+1e-8;tick+=period){
+    const k=limit((tick-previousTime)/span,0,1),yaw=mix(previousSlip,m.slip,k);
+    const d=mix(previousD,m.d,k),x=mix(previousX,m.x,k);
+    for(let i=0;i<2;i++){
+     const off=(2*i-1)*track,at=d-axle*cos(yaw)-off*sin(yaw),lane=x-axle*sin(yaw)+off*cos(yaw);
+     const road=s.track.view(at,lane),p=points[head];head=(head+1)%capacity;
+     const old=last[i];
+     p.mark=!!old&&!cheap&&slide>.10&&tick-old.born<period*1.6;
+     if(p.mark){p.ax=old.x;p.ay=old.y;p.az=old.z}
+     p.x=road.x;p.y=road.y+.018;p.z=road.z;p.at=at;p.lane=lane;
+     p.vx=road.s*m.v*.64+road.c*(m.lateral*.46+off*1.5);
+     p.vz=road.c*m.v*.64-road.s*(m.lateral*.46+off*1.5);
+     p.vy=m.v*.64*road.g;p.width=width;p.power=level;p.born=tick;
+     last[i]=p
+    }
+   }
+  }
+  previousTime=now;previousD=m.d;previousX=m.x;previousSlip=m.slip;wasAir=air
+ }
+ function prepare(){
+  if(generation===glGeneration)return;
+  generation=glGeneration;stream=null;material=null;
+  try{
+  material=program(`precision highp float;attribute vec4 point,shape;uniform vec4 lens;
+   uniform vec3 origin,rt,up,fw,lampL,lampR;uniform float lampPower;
+   varying mediump vec4 st;varying mediump float intensity,lit;
+   void main(){vec3 v=point.xyz-origin;float z=dot(v,fw);st=shape;intensity=point.w;
+   vec3 dl=point.xyz-lampL,dr=point.xyz-lampR;lit=lampPower/(1.+min(dot(dl,dl),dot(dr,dr)));
+   gl_Position=vec4(vec2(dot(v,rt),dot(v,up))*lens.xy+z*lens.zw,z*.99993-.18,z);}`,
+   `precision mediump float;varying mediump vec4 st;varying mediump float intensity,lit;uniform float night;uniform sampler2D asphalt;
+   void main(){float wet=smoothstep(.27,.73,texture2D(asphalt,st.zw*vec2(.095,.037)).g);
+   if(intensity<0.){gl_FragColor=vec4(.044,.039,.044,-intensity*(1.-smoothstep(.32,1.,abs(st.x)))*(.48+.44*texture2D(asphalt,st.zw*.87).g)*(1.-.68*wet));}
+   else{vec2 p=st.xy; p.y+=.15*sin(p.x*4.+st.z*2.);
+   float a=1.-smoothstep(.08,1.,dot(p,p));
+   vec3 tint=mix(vec3(.70,.69,.66),vec3(.68,.72,.78),wet);
+   tint=mix(tint,vec3(.78,.45,.46),night*lit*.8);
+   gl_FragColor=vec4(tint,intensity*a*(.75+.25*sin(p.x*3.+p.y*2.+st.z))*(1.-.27*wet));}}`);
+   stream=gl.createBuffer();if(!stream)throw Error("tyre buffer unavailable");
+   gl.bindBuffer(gl.ARRAY_BUFFER,stream);gl.bufferData(gl.ARRAY_BUFFER,data.byteLength,gl.DYNAMIC_DRAW)
+  }catch(error){material=null;console.warn("Tyre effects unavailable",error)}
+ }
+ function vertex(x,y,z,p,u,v,alpha){
+  data[count++]=x;data[count++]=y;data[count++]=z;data[count++]=alpha;
+  data[count++]=u;data[count++]=v;data[count++]=p.lane;data[count++]=p.at
+ }
+ function tile(night){
+  if(tiles[+night])return tiles[+night];
+  const tile=document.createElement('canvas');tile.width=tile.height=64;
+  const g=tile.getContext('2d'),grad=g.createRadialGradient(30,35,2,32,32,31);
+  const rgb=night?'161,141,148':'180,182,184';
+  grad.addColorStop(0,'rgba('+rgb+',.95)');grad.addColorStop(.48,'rgba('+rgb+',.55)');grad.addColorStop(1,'rgba('+rgb+',0)');
+  g.fillStyle=grad;g.fillRect(0,0,64,64);tiles[+night]=tile;return tile
+ }
+ function draw(s,cam){
+  if(cam.grid||s.count>0||ready&&!material)return;
+  update(s);count=0;
+  const now=s.elapsed,night=s.track.index===1,cheap=!ready||light||pref.quality===0;
+  for(let i=0;i<capacity;i++){
+   const p=points[(head+i)%capacity],age=now-p.born;
+   if(age<0||age>.62)continue;
+   if(p.mark&&!cheap){
+    const dx=p.x-p.ax,dz=p.z-p.az,w=p.width*.5/max(.02,hypot(dx,dz));
+    for(const j of quad){
+     const u=j%2?1:-1,end=j>1;
+     vertex((end?p.x:p.ax)+dz*w*u,end?p.y:p.ay,(end?p.z:p.az)-dx*w*u,p,u,end?1:-1,-.36*p.power*(1-age/.62))
+    }
+   }
+   if(age>.36)continue;
+   const drift=age/(1+age*2),x=p.x+p.vx*drift,y=p.y+.13+p.vy*drift+age*1.8,z=p.z+p.vz*drift;
+   const radius=.25+age*(2.9+p.power*.9),alpha=(cheap?.43:.34)*p.power*(1-age/.36);
+   if(ready){
+    for(const j of quad){
+     const u=j%2?1:-1,v=j>1?1:-1,side=u*radius*1.23,h=v*radius*.72;
+     vertex(x+cam.r[0]*side+cam.u[0]*h,y+cam.u[1]*h,z+cam.r[2]*side+cam.u[2]*h,p,u,v,alpha)
+    }
+   }else{
+    const q=cam.project({x,y,z});if(!q||q.z<1.2)continue;
+    const w=q.k*radius*1.23,h=q.k*radius*.72;
+    ctx.globalAlpha=alpha;ctx.drawImage(tile(night),q.x-w,q.y-h,w*2,h*2)
+   }
+  }
+  if(!ready){ctx.globalAlpha=1;return}
+  if(!count)return;
+  const g=material;g.use();gl.bindBuffer(gl.ARRAY_BUFFER,stream);
+  gl.bufferSubData(gl.ARRAY_BUFFER,0,uploads[count/48]);
+  g.a('point',4,gl.FLOAT,false,32,0);g.a('shape',4,gl.FLOAT,false,32,16);
+  g.u('origin',cam.p.x,cam.p.y,cam.p.z);g.u('rt',...cam.r);g.u('up',...cam.u);g.u('fw',...cam.f);g.u('lens',...cam.lens);
+  const car=s.me,road=s.track.view(car.d,car.x),mark=rearAnchors[car.model.i],heading=road.h+car.slip;
+  const sn=sin(heading),cs=cos(heading),rear=mark[5]??mark[2]-.082;
+  const lx=road.x-sn*rear,lz=road.z-cs*rear,ly=road.y-road.g*rear+car.y+car.ramp+mark[0];
+  g.u('lampL',lx-cs*mark[1],ly,lz+sn*mark[1]);g.u('lampR',lx+cs*mark[1],ly,lz-sn*mark[1]);
+  g.u('lampPower',car.braking||car.drift?.86:.26);
+  g.u('night',+night);g.unit('asphalt',0);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,scene.tile);
+  gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ZERO,gl.ONE);gl.depthMask(false);
+  gl.drawArrays(gl.TRIANGLES,0,count/8);gl.depthMask(true);gl.disable(gl.BLEND)
+ }
+ return {draw,prepare}
+})();
 function drawEffects(s,c,group,dt){
  let m=s.me,t=s.track,now=s.elapsed;
  ctx.save();ctx.globalCompositeOperation='lighter';
@@ -1095,13 +2147,8 @@ function drawEffects(s,c,group,dt){
    let p=loc(side*mark[1],mark[0],-(mark[5]??(mark[2]-.082)));
    if(!p||p.z<2.4)continue;
    if(ready||car.drift||car.braking)glow(p.x,p.y,p.k*(car.drift||car.braking?.63:.378),'255,19,18',car.drift||car.braking?.68:.237);
-   if(own&&car.drift>0&&s.sparks.length<78&&dt>0){
-    let a=loc(side*.94,.142,-1.52);if(a)s.sparks.push({x:a.x,y:a.y,vx:side*115-car.slip*411,vy:175+Math.random()*153,life:.43,r:15+Math.random()*19})
-   }
   }
  }
- for(let v of s.sparks){v.life-=dt;v.x+=v.vx*dt;v.y+=dt*v.vy;v.r+=dt*132;glow(v.x,v.y,v.r,'175,198,246',max(0,v.life*.36))}
- s.sparks=s.sparks.filter(v=>v.life>0);
  if(m.turbo>.04||m.v>72){
   ctx.save();ctx.translate(W/2,H*.42);ctx.scale(W,H);
   for(let i=0;i<44;i++){

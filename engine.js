@@ -229,7 +229,7 @@ async function initGL(advance=()=>{}){
    progress(mesh(selected,true).catch(()=>null)),...carlist.map(c=>progress(mesh(c.i,false)))
   ]);
   if(generation!==glGeneration||gl.isContextLost())return;
-  CP=program(v,f);WP=program(envV,envF);
+  CP=program(v,f);WP=program(envV,envF);tyreContactFX.prepare();
   WP.use();
   for(const [name,unit] of [['surface',0],['lightMap',1],['signMap',2],['skyPlate',4],['streetEnv',5]])WP.unit(name,unit);
   plates.clear();CP.use();CP.unit('uStreet',0);CP.unit('uPlate',1);CP.unit('uLocalEnv',3);CP.unit('uGarageSky',4);
@@ -601,6 +601,7 @@ function visibleDrivers(s,cam){
    if(z<near+1.2)alpha=min(alpha,max(0,(abs(x)-1.85)/.68));
    alpha=min(alpha,max(0,(z-2.72)/1.25))
   }else alpha=min(alpha,(d+2.5)/1.35);
+  alpha*=c.netAlpha??1;
   if(alpha<=0)continue;
   if(alpha<1)(cam.fades??=new Map()).set(c,alpha);
   group.push(c)
@@ -617,6 +618,7 @@ function viewRace(s,dt){
  if(ready){
   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   drawWorld(s,cam,s.online?[m,...group.filter(c=>c!==m)]:s.cars);
+  tyreContactFX.draw(s,cam);
   // Draw opaque surfaces first so a passing driver cannot erase the player.
   const order=cam.fades?group.filter(c=>!cam.fades.has(c)).concat([...cam.fades.keys()]):group;
   for(let c of order){
@@ -718,5 +720,5 @@ const lacquer2D=(()=>{
  function frame(id,k,col=paint[id]){
   return typeof col==='string'?frames.get(viewNames[k]+id+col.toUpperCase())?.canvas:null
  }
- return {showroom,warm,off,frame}
+ return {showroom,warm,off,frame,layers}
 })();
