@@ -423,3 +423,18 @@ body[data-screen=racing] #bay{will-change:transform}
 body[data-screen="garage"] #app.astra-studio #shadow{display:none}
 
 #quality{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;flex:1;max-width:340px}#quality button{min-width:0;padding:8px 5px;font-size:clamp(10px,2.6vw,14px);white-space:nowrap}
+
+/* Asphalt-inspired phone input. These are half-screen hit regions, not small action buttons.
+   Steering, pedals, camera and pause are later/higher interactive elements. */
+.touch-zones{display:none;inset:0;pointer-events:none}
+.touch-zones>div{position:absolute;inset:0 50% 0 0;pointer-events:auto;touch-action:none;user-select:none}
+.touch-zones>div[data-touch-action=nitro]{inset:0 0 0 50%}
+.touch-zones span{position:absolute;left:max(4vw,env(safe-area-inset-left));bottom:calc(var(--foot) + 17vmin);display:flex;align-items:center;gap:6px;color:#eaf1ffb0;font:700 clamp(11px,1.9vmin,16px) Race,'PingFang TC',sans-serif;text-shadow:0 1px 4px #03070c;pointer-events:none}
+.touch-zones [data-touch-action=nitro] span{left:auto;right:max(4vw,env(safe-area-inset-right));color:#8deaffc9}
+.touch-zones .held span{color:#fff;filter:drop-shadow(0 0 6px #d9a934)}
+.touch-zones [data-touch-action=nitro].held span{color:#98ffff;filter:drop-shadow(0 0 7px #40deff)}
+@media(pointer:coarse),(any-pointer:coarse),(max-width:900px){
+ .touch-zones{display:block}
+ #race .pads .pedals{position:static;right:auto;bottom:auto}
+ #race .pads{align-items:flex-end}
+}

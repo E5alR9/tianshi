@@ -774,12 +774,29 @@ const bindings={KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',Key
 function hold(id,act){
  if(act)pressed[id]=act;else delete pressed[id];
  let active=Object.values(pressed);keys={};for(let a of active)keys[a]=true;
- document.querySelectorAll('[data-action]').forEach(b=>b.classList.toggle('held',!!keys[b.dataset.action]))
+ document.querySelectorAll('[data-action],[data-touch-action]').forEach(b=>b.classList.toggle('held',!!keys[b.dataset.action||b.dataset.touchAction]))
 }
 for(let b of document.querySelectorAll('[data-action]')){
  b.innerHTML=svg(b.dataset.action);
  b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);hold(e.pointerId,b.dataset.action)};
  b.onpointerup=b.onlostpointercapture=b.onpointercancel=e=>hold(e.pointerId,null)
+}
+// Full-half touch regions; explicit steering/pedal/HUD controls remain above the regions.
+const touchNitroKey='touch:nitro';
+for(const zone of document.querySelectorAll('[data-touch-action]')){
+ const action=zone.dataset.touchAction;
+ zone.querySelector('span').insertAdjacentHTML('afterbegin',svg(action));
+ zone.onpointerdown=e=>{
+  if(state!=='racing'||!sim||!$('modal').hidden||e.button!==0)return;
+  e.preventDefault();
+  if(action==='nitro'){
+   if(pressed[touchNitroKey])hold(touchNitroKey,null);
+   else if(sim.nitro>.065)hold(touchNitroKey,'nitro');
+   return
+  }
+  zone.setPointerCapture(e.pointerId);hold(e.pointerId,action)
+ };
+ if(action==='drift')zone.onpointerup=zone.onlostpointercapture=zone.onpointercancel=e=>hold(e.pointerId,null)
 }
 addEventListener('keydown',e=>{
  let k=e.code;if(!$('film').hidden)return;
@@ -825,6 +842,7 @@ function loop(now){
   if(dirty)garageRender();
  }
  if(state==='racing'){
+  if(pressed[touchNitroKey]&&sim.nitro<=.022)hold(touchNitroKey,null);
   let inputs=keys;
   try{
    const pads=navigator.getGamepads?.(),pad=pads&&Array.from(pads).find(c=>c?.connected&&c.mapping==='standard');
