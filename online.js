@@ -14,8 +14,10 @@ function interpolateChassis(c,a,b,k,lead,dt){
 }
 // Two transports, one wire protocol. Practice is explicitly confined to this browser.
 const online=(()=>{
- const endpoint=window.TIANSHI_SERVER||'';
+ const rigidEndpoint=window.TIANSHI_RIGID_SERVER||'';
+ const endpoint=rigidEndpoint||window.TIANSHI_SERVER||'';
  let local=!endpoint||new URL(location.href).searchParams.get('practice')==='1';
+ const rigidTransport=()=>!!rigidEndpoint&&!local;let rigFrames=[];
  const messages={NO_ROOM:'找不到這個房號，請確認房號和房主是否在線。',FULL:'房間或伺服器已滿。',WAIT:'還有車手沒準備好。',HOST:'只有房主能開始比賽。',EXPIRED:'連線保留時間已過，請重新加入。',STARTED:'這場比賽已經開始，請等下一場。',SLOW:'傳送過於頻繁，請稍後重試。',LOOK:'請先確認車牌和車色。',PROTOCOL:'遊戲版本不同，請更新網頁。'};
  const sessionKey=()=>'tianshi.room.4.'+(local?'practice':endpoint);
  let wire,identity,room,handshake,alive=0,attempt=0,until=0,timer,retry,handTimer;
@@ -83,7 +85,7 @@ const online=(()=>{
  }
  function dial(){
   forgetSocket(false);
-  if(!identity||!sim?.online){buffer=[];goal=null;framePeriod=50}
+  if(!identity||!sim?.online){buffer=[];rigFrames=[];goal=null;framePeriod=50}
   if(until&&Date.now()>=until)return fail(messages.EXPIRED);
   const hello=identity?{kind:'resume',token:identity.token,code:identity.code}:handshake;
   let w;
@@ -91,10 +93,10 @@ const online=(()=>{
   handTimer=setTimeout(()=>{if(wire===w)lost(0)},until?min(7000,max(1,until-Date.now())):7000);
   w.onopen=()=>{
    if(w!==wire)return;
-   send({...hello,t:'hello'});alive=Date.now();send({t:'ping',at:alive});
+   send({...hello,t:'hello'});alive=Date.now();send({t:'ping',at:alive,ts:alive});
    timer=setInterval(()=>{
     if(Date.now()-alive>9500)return lost(0);
-    send({t:'ping',at:Date.now()});remember()
+    const stamp=Date.now();send({t:'ping',at:stamp,ts:stamp});remember()
    },2500)
   };
   w.onmessage=e=>{
@@ -119,9 +121,9 @@ const online=(()=>{
    offset=d.ts-Date.now();timings=[];lastSent='';return
   }
   if(d.t==='pong'){
-   const rtt=Date.now()-d.at;
-   if(rtt<0||rtt>3000)return;
-   latency=round(rtt);timings.push({rtt,delta:d.ts-d.at-rtt/2});
+   const sent=d.at??d.ts,serverStamp=d.serverTs??d.ts;const rtt=Date.now()-sent;
+   if(!Number.isFinite(rtt)||rtt<0||rtt>3000||!Number.isFinite(serverStamp))return;
+   latency=round(rtt);timings.push({rtt,delta:serverStamp-sent-rtt/2});
    if(timings.length>6)timings.shift();
    offset=timings.reduce((a,b)=>a.rtt<b.rtt?a:b).delta;return
   }
@@ -151,6 +153,13 @@ const online=(()=>{
     note('');lounge.results(d,id)
    }
   }
+  if(d.t==='frame'&&sim?.online&&sim.rigidRemote&&d.round===sim.round&&state==='racing'&&Array.isArray(d.players)){
+   const last=rigFrames.at(-1);
+   if(last&&d.tick<last.tick)return;
+   if(last&&d.ts>last.ts)framePeriod=mix(framePeriod,limit(d.ts-last.ts,20,300),.17);
+   d.byId=new Map(d.players.map(p=>[p.id,p]));rigFrames.push(d);if(rigFrames.length>12)rigFrames.shift();room.endAt=d.endAt??room.endAt;
+   return
+  }
   if(d.t==='frame'&&sim?.online&&d.round===sim.round&&state==='racing'){
    if(goal){
     if(d.ts<=goal.ts)return;
@@ -164,13 +173,14 @@ const online=(()=>{
  function enter(d,me){
   const t=tracks[d.track],n=d.players.length;
   const spawn=p=>newRace(carlist[p.livery.model],t,d.mode===3?3:1,1,undefined,p.livery);
-  const s=spawn(me);s.mode=d.mode;s.online=true;s.local=local;s.round=d.round;s.manual=me.manual;
+  const s=spawn(me);s.mode=d.mode;s.online=true;s.local=local;s.round=d.round;s.manual=typeof me.manual==='boolean'?me.manual:!pref.auto;
+  if(rigidTransport()){s.rigidRemote=true;s.rigid={remote:true,dispose(){},assist(lane){const c=s.me,look=t.view(c.d+max(10,c.v*.65));const err=ang(look.h-(c.phys?.heading??look.h));return limit(err*2.35+(lane*4.5-c.x)*.16,-1,1)}}}
   s.cars=[me,...d.players.filter(p=>p!==me)].map((p,i)=>{
    const c=i?spawn(p).me:s.me;
-   c.i=i;c.pid=p.id;c.offline=!p.online;c.dnf=p.dnf;c.x=(p.slot-(n-1)/2)*min(3.82,15.5/(n-1));return c
+   c.i=i;c.pid=p.id;c.offline=!p.online;c.dnf=p.dnf;c.x=(p.slot-(n-1)/2)*min(3.82,15.5/(n-1));if(s.rigidRemote){c.d=32-floor(p.slot/2)*8;c.x=(p.slot%2?1:-1)*2.5}return c
   });
   s.followX=s.me.x;s.count=limit((d.startAt-now())*.001,0,3);s.rank=me.rank;
-  seq=lastSend=accum=0;lastSent='';buffer=[];goal=null;
+  seq=lastSend=accum=0;lastSent='';buffer=[];rigFrames=[];goal=null;
   startRace(s)
  }
  const fields={6:'x',7:'v',8:'y',9:'slip',10:'rack',11:'lean',12:'ramp',13:'turbo',14:'drift',15:'heave',16:'climb',21:'burst',22:'lateral',23:'steering',24:'sliding',25:'rpm',26:'shift',27:'hit',28:'air'};
@@ -236,7 +246,67 @@ const online=(()=>{
   s.nitro=mix(s.nitro,m[18],weight);s.rank=m[1];c.finish=m[2];s.over=c.finish!=null;
   if(s.over){c.v=0;c.rpm=.112;c.firing=false;c.turbo=0}
  }
+ const qmul=(a,b)=>[a[3]*b[0]+a[0]*b[3]+a[1]*b[2]-a[2]*b[1],a[3]*b[1]-a[0]*b[2]+a[1]*b[3]+a[2]*b[0],a[3]*b[2]+a[0]*b[1]-a[1]*b[0]+a[2]*b[3],a[3]*b[3]-a[0]*b[0]-a[1]*b[1]-a[2]*b[2]];
+ const qinv=q=>[-q[0],-q[1],-q[2],q[3]],qrot=(q,v)=>qmul(qmul(q,[...v,0]),qinv(q)).slice(0,3),engine=v=>[v[2],v[1],v[0]];
+ const sub3=(a,b)=>a.map((x,i)=>x-b[i]),mix3=(a,b,k)=>a.map((x,i)=>mix(x,b[i],k));
+ function qslerp(a,b,k){
+  let d=a.reduce((n,x,i)=>n+x*b[i],0);if(d<0){b=b.map(x=>-x);d=-d}
+  if(d>.9995){const q=mix3(a,b,k),l=hypot(...q)||1;return q.map(x=>x/l)}
+  const th=Math.acos(limit(d,-1,1)),s=sin(th);return a.map((x,i)=>(sin((1-k)*th)*x+sin(k*th)*b[i])/s)
+ }
+ function projectRoad(t,c,x,z){
+  const n=t.pts.length,g=floor(c.d/4),start=g-54,end=g+54;
+  function scan(lo,hi){let best={error:Infinity,d:c.d,x:c.x};for(let j=lo;j<=hi;j++){
+   const i=mod(j,n),a=t.pts[i],b=t.pts[(i+1)%n],dx=b.x-a.x,dz=b.z-a.z,l=dx*dx+dz*dz||1,k=limit(((x-a.x)*dx+(z-a.z)*dz)/l,0,1);
+   const ex=x-a.x-dx*k,ez=z-a.z-dz*k,e=ex*ex+ez*ez;
+   if(e<best.error){const h=atan2(dx,dz);best={error:e,d:mod((i+k)*4,t.L),x:ex*cos(h)-ez*sin(h)}}
+  }return best}
+  const best=scan(start,end);return best.error>1200?scan(0,n-1):best
+ }
+ function applyRigidPose(s,c,a,b,k){
+  if(!a||!b||!Array.isArray(a.position)||!Array.isArray(b.wheels)||b.wheels.length!==4)return;
+  const position=mix3(a.position,b.position,k),q=qslerp(a.rotation,b.rotation,k),iq=qinv(q),view=engine(position);
+  const spec=STUDIO_DATA.cars[c.model.i],height=spec.bounds[1][2]-spec.bounds[0][2],h=limit(height*.63,.72,.96);
+  const forward=qrot(q,[1,0,0]),heading=hypot(forward[0],forward[2])>.2?atan2(forward[2],forward[0]):c.phys?.heading??0;
+  const center=engine(sub3(position,qrot(q,[0,h,0]))),basis=[engine(qrot(q,[0,0,-1])),engine(qrot(q,[-1,0,0])),engine(qrot(q,[0,1,0]))];
+  const wheels=b.wheels.map((w,i)=>{
+   const prev=a.wheels[i]||w,p=mix3(prev.position,w.position,k),relative=qrot(iq,sub3(p,position)),rest=spec.wheels[i].center;
+   const rot=qslerp(prev.rotation,w.rotation,k),knuckle=qslerp(prev.knuckle||prev.rotation,w.knuckle||w.rotation,k);
+   return {center:[-relative[2],-relative[0],relative[1]+h],rest,rotation:qmul(iq,rot),knuckle:qmul(iq,knuckle)}
+  });
+  c.phys={origin:{x:center[0],y:center[1],z:center[2]},position:{x:view[0],y:view[1],z:view[2]},basis,heading,wheels,contacts:b.contactCount};
+  const road=projectRoad(s.track,c,view[0],view[2]);c.d=road.d;c.x=road.x;c.y=max(0,center[1]-s.track.view(c.d,c.x).y);c.ramp=0;c.slip=ang(heading-s.track.view(c.d).h);c.lean=c.pitch=c.heave=0;
+  c.v=mix(a.speed,b.speed,k);c.air=b.contactCount===0?.1:0;c.finish=b.finish;c.dnf=b.dnf;c.gear=limit(1+floor(c.v*3.6/c.model.speed*6),1,7);c.rpm=limit(.15+c.v*3.6/c.model.speed,.15,1);
+  if(c.i===0){s.rank=b.rank;s.laps=b.lap;s.nitro=limit(b.nitro/100,0,1);s.top=max(s.top,c.v);
+   if(s.rigid.lastPosition){const delta=hypot(...sub3(view,s.rigid.lastPosition));if(delta<4)s.km+=delta/1000}s.rigid.lastPosition=view.slice();
+  }
+ }
+ function rigidFrame(s,keys,delta){
+  if(!room||!identity)return;
+  const at=now(),newest=rigFrames.at(-1);
+  s.ping=latency;
+  const k=$('modal').hidden&&!document.hidden?keys:{brake:true},axis=round(limit(Number(!!k.right)-Number(!!k.left)+(k.axis||0),-1,1)*100)/100;
+  // Brake-to-reverse at low speed, equivalent to the offline test control.
+  s.rigid.brakeHold=k.brake&&s.me.v<.45?(s.rigid.brakeHold||0)+delta:!k.brake?0:s.rigid.brakeHold||0;
+  if(!k.brake)s.rigid.reverse=false;if(s.rigid.brakeHold>.50)s.rigid.reverse=true;
+  const reverse=!!k.reverse||s.rigid.reverse;
+  const input={axis,brake:k.brake&&!reverse?1:0,nitro:!!k.nitro,throttle:!k.brake&&(!s.manual||k.throttle)?1:0,drift:!!k.drift,reverse:!!reverse};
+  const sign=JSON.stringify(input),ts=performance.now();
+  if(!until&&!s.over&&(!lastSent||ts-lastSend>=(sign===lastSent?100:33))){send({t:'drive',round:s.round,seq:++seq,...input});lastSend=ts;lastSent=sign}
+  if(!newest){s.count=max(0,(room.startAt-at)/1000);return}
+  const displayAt=at-limit(framePeriod*1.7+(latency||0)*.35,65,220);
+  let a=rigFrames[0],b=newest;
+  for(const f of rigFrames){if(f.ts<=displayAt)a=f;else{b=f;break}}
+  if(b.ts<a.ts)b=a;const blend=b.ts>a.ts?limit((displayAt-a.ts)/(b.ts-a.ts),0,1):1;
+  for(const c of s.cars){const x=a.byId.get(c.pid),y=b.byId.get(c.pid);if(x&&y)applyRigidPose(s,c,x,y,blend)}
+  const old=s.count;s.count=max(0,mix(a.countdown||0,b.countdown||0,blend));if(ceilSafe(old)>ceilSafe(s.count))sfx(s.count?'tick':'go');
+  s.elapsed=max(0,mix(a.elapsed,b.elapsed,blend));s.over=s.me.finish!=null;s.aligned=true;
+  const self=newest.byId.get(identity.id);if(self&&Number.isInteger(self.ack))seq=max(seq,self.ack);
+  if(!until)note(at-newest.ts>1500?'等待物理伺服器快照…':s.over?'已完賽 · 等待其他車手':'')
+ }
+ function ceilSafe(v){return Math.ceil(v||0)}
  function frame(s,keys,delta){
+  if(s.rigidRemote){rigidFrame(s,keys,delta);return}
   if(!room||!identity)return;
   const at=now(),dt=min(.12,delta);
   const oldCount=s.count;
