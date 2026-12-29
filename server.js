@@ -1,0 +1,1 @@
+window.TIANSHI_SERVER='';

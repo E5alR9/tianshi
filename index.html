@@ -1,0 +1,75 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#101423"><title>天駛</title><meta name="description" content="從二十款跑車中選一輛，挑戰三站海灣巡迴賽。甩尾集氣，抓住直線開氮氣。">
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css?v=fleet4"><link rel="stylesheet" href="lounge.css?v=4">
+<link rel="preload" as="image" href="bay.webp">
+</head>
+<body data-screen="garage">
+<section id="film" aria-label="天駛片頭">
+ <div class="movieStage"><video id="opening" src="vanta-r9-av.mp4" poster="launch.webp" playsinline webkit-playsinline preload="metadata" disablepictureinpicture></video></div>
+ <div class="openingTitle"><div class="filmMark"><img src="logo.svg" alt="">天駛</div>
+  <div class="cinematic"><i></i> VANTA <b>R9</b></div></div>
+ <div class="filmLine"><i id="lengthBar"></i></div>
+ <button type="button" id="filmMute" aria-label="片頭靜音" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M11 4L5.8 9H2v6h3.8l5.2 5Z"/><path class="waves" d="M15 8a5.5 5.5 0 0 1 0 8m3-11a9.5 9.5 0 0 1 0 14"/><path class="cross" d="m16 9 6 6m-6 0 6-6"/>
+  </svg>
+ </button>
+ <div class="filmActions">
+ <span id="loadTip" role="status" hidden></span>
+ <button id="enter" disabled type="button"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M2 2h2v20H2zM5 2h16v12H5z" /><path fill="#ffda37" d="M5 2h4v4H5zM13 2h4v4h-4zM9 6h4v4H9zM17 6h4v4h-4zM5 10h4v4H5zM13 10h4v4h-4z"/></svg><span>進入遊戲</span></button>
+ </div>
+</section>
+<main id="app" inert>
+<div id="bay"></div><div id="stageShade"></div>
+<div id="plinth"><div id="shadow"></div><img id="hero" src="show0.webp?v=fleet4" alt=""></div>
+<canvas id="screen" aria-label="天駛 3D 賽車"></canvas><canvas id="effects"></canvas>
+<section id="garage" aria-label="車庫">
+<header><div id="brand"><img alt="" src="logo.svg"><h1>天駛</h1></div><div class="tools"><button id="trophy" aria-label="車手紀錄" title="車手紀錄"></button><button id="radio" title="車載音樂" aria-label="車載音樂"></button><button id="music" title="切換音效" aria-label="切換音效"></button><button id="settings" title="遊戲設定" aria-label="遊戲設定"></button><button id="full" title="全螢幕" aria-label="全螢幕"></button></div></header>
+<div id="spec"><div class="tag"><span id="drive">AWD</span><span id="type"></span><span id="replica" hidden>非官方重製</span></div><h2 id="model" aria-live="polite" aria-atomic="true"></h2><div id="bars"></div>
+ <div id="colors"><button type="button" id="openPaint" aria-controls="paintBooth" aria-label="自訂車身烤漆"><i></i>車身烤漆<b id="paintCode"></b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20l4-.7L21 6l-3-3L5 16zM14 7l3 3"/></svg></button>
+ <button type="button" id="openPlate" aria-controls="plateBooth" aria-label="自訂車牌">車牌<b id="plateLabel"></b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20l4-.7L21 6l-3-3L5 16zM14 7l3 3"/></svg></button></div>
+</div>
+<div id="turnArea" aria-label="拖曳旋轉車身"><span id="turn"></span></div>
+<section id="paintBooth" aria-label="自訂車身烤漆" hidden>
+ <div class="paintHead"><strong>車身烤漆</strong><b id="paintModel"></b></div>
+ <div id="paintField" role="group" aria-label="飽和度與明度，左右調整飽和度，上下調整明度" tabindex="0"><i id="paintDot"></i></div>
+ <div id="hueBar" role="slider" aria-label="色相" aria-valuemin="0" aria-valuemax="360" tabindex="0"><i id="hueDot"></i></div>
+ <div class="paintEntry">
+  <label><i aria-hidden="true"></i><input id="paintHex" maxlength="7" value="#FFB109" spellcheck="false" autocapitalize="characters" autocomplete="off" autocorrect="off" enterkeyhint="done" aria-label="HEX 色碼" placeholder="#RRGGBB"></label>
+  <button type="button" id="paintReset">恢復原色</button>
+ </div>
+ <div class="paintFoot"><button type="button" id="paintCancel">取消</button><button type="button" id="paintSave">完成</button></div>
+</section>
+<section id="plateBooth" aria-label="自訂車牌" hidden>
+ <div class="paintHead"><strong>自訂車牌</strong><b>全車共用</b></div>
+ <label id="plateFrame" for="plateText">
+  <span>TIANSHI</span>
+  <input id="plateText" aria-label="車牌號碼" maxlength="8" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" placeholder="輸入車牌" aria-describedby="plateNote">
+ </label>
+ <div id="plateNote">輸入 1 至 8 碼英數字，可加連字號。</div>
+ <button type="button" id="plateRoll" aria-label="隨機產生車牌"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3c1.6 0 2.5-1.4 3.3-2.7m5.3-6.6C16 6.7 17 6 18 6h3m-3-3 3 3-3 3"/></svg>隨機號碼</button>
+ <div class="paintFoot"><button type="button" id="plateCancel">取消</button><button type="button" id="plateSave">儲存車牌</button></div>
+</section>
+<div class="deck">
+<div class="selection">
+ <div class="selectionhead">
+  <div class="sectiontitle"><span id="deckicon"></span>選擇車輛<div class="count"><b id="seq">01</b> / <span id="totalCars">20</span></div></div>
+  <div id="fleetPages" role="group" aria-label="車庫分頁"></div>
+ </div>
+ <div id="fleet" role="group" aria-label="車款"></div>
+</div>
+<div id="entry"><button id="event"><span id="plan"></span><span class="detail"><small id="mode"></small><strong id="route"></strong></span><span id="change"></span></button><button id="start" class="primary"><span id="flag"></span><span id="startText">開始競速</span></button></div></div>
+</section>
+<div id="gridCompat" hidden aria-hidden="true"><video id="gridVideo" muted playsinline webkit-playsinline preload="none" disablepictureinpicture></video><canvas id="gridDecal" width="896" height="504"></canvas></div>
+<section id="race" hidden aria-label="比賽">
+<div id="filters"></div><div id="perf" hidden></div>
+<div class="hudLeft"><div id="placing"></div><div id="timer"></div><div id="record"></div><canvas id="map" width="356" height="292"></canvas></div>
+<div id="rProgress"><label><span id="stage"></span><b id="progress"></b></label><div><i id="metres"></i></div></div>
+<div class="hudRight"><button id="camera" aria-label="切換鏡頭" title="切換鏡頭"></button><button id="pause" aria-label="暫停" title="暫停"></button></div>
+<div id="centerMsg" class="slant"></div><div id="feat"></div>
+<div id="speedo"><div id="km"><strong id="gear">1</strong><b id="speed">0</b><span id="unit">KM/H</span></div><div id="tach"><i></i></div><div class="fuel"><span id="boostIcon"></span><div><i id="tank"></i></div></div></div>
+<div class="pads"><div><button data-action="left" aria-label="左轉"></button><button data-action="right" aria-label="右轉"></button></div><div class="pedals"><button data-action="brake" aria-label="煞車"></button><button data-action="throttle" aria-label="油門"></button></div><div><button data-action="drift" aria-label="甩尾"></button><button data-action="nitro" aria-label="氮氣"></button></div></div>
+<div id="keyTips"><kbd>A</kbd><kbd>D</kbd> 轉向 <kbd>空白鍵</kbd> 甩尾 <kbd>Shift</kbd> 氮氣 <kbd>C</kbd> 鏡頭</div>
+</section>
+<div id="modal" hidden><section id="panel" aria-modal="true" role="dialog" aria-label="選單"></section></div>
+<div id="toast" role="status"></div></main>
+<script src="packages.js?v=4"></script><script src="launch.js?v=start6"></script><script src="track.js?v=fleet4"></script><script src="engine.js?v=fleet4"></script><script src="world.js?v=fleet4"></script><script src="game.js?v=fleet4"></script><script src="playlist.js?v=run2"></script><script src="radio.js?v=start6"></script><script src="server.js?v=4"></script><script src="online.js?v=4"></script><script src="lounge.js?v=4"></script></body></html>

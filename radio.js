@@ -1,0 +1,218 @@
+"use strict";
+// Each scene has its own permutation and remembers its last pick across scene changes.
+class ShuffleBag{
+ constructor(){this.rest=[];this.last=null}
+ choose(all){
+  this.rest=this.rest.filter(x=>all.includes(x));
+  if(!all.length)return null;
+  if(!this.rest.length){
+   this.rest=all.slice();
+   for(let n=this.rest.length-1;n>0;n--){
+    const i=Math.floor(Math.random()*(n+1));[this.rest[n],this.rest[i]]=[this.rest[i],this.rest[n]]
+   }
+   const end=this.rest.length-1;
+   if(end>0&&this.rest[end]===this.last){
+    const i=Math.floor(Math.random()*end);[this.rest[end],this.rest[i]]=[this.rest[i],this.rest[end]]
+   }
+  }
+  this.last=this.rest.pop();return this.last
+ }
+ add(track){
+  if(this.rest.length)this.rest.splice(Math.floor(Math.random()*(this.rest.length+1)),0,track)
+ }
+}
+const radio=(()=>{
+ const modes=['lobby','race'],shelf=window.TIANSHI_MUSIC,bags={lobby:new ShuffleBag,race:new ShuffleBag};
+ const inFilm=()=>$('film')?.hidden===false, fading=new Set();
+ const labels={lobby:'大廳',race:'比賽'};
+ let active='lobby',playing=null,sceneMusic='lobby',blocked=false,gesture=false,ac,db,memoryOnly=false;
+ pref.bgm??=true;pref.vol??=.48;
+ const timestamp=t=>Number.isFinite(t)?Math.floor(Math.round(t)/60)+':'+String(Math.round(t)%60).padStart(2,'0'):'–:––';
+ function showTime(){
+  const b=$('audioTime'),deck=playing;if(!b)return;
+  b.textContent=deck?timestamp(deck.audio.currentTime||0)+' / '+timestamp(deck.audio.duration):'';
+  $('tuneProgress').value=deck&&deck.audio.duration?(deck.audio.currentTime||0)/deck.audio.duration:0
+ }
+ const ui=()=>{
+  const activeTrack=playing?.item;
+  $('radio').classList.toggle('playing',!!playing&&!blocked);
+  $('radio').title=activeTrack?'車載音樂 · '+activeTrack.title:'車載音樂';
+  if(!$('nowSong'))return;
+  showTime();
+  $('nowSong').textContent=(!pref.bgm?'音樂已關閉':blocked?'點一下繼續播放':playing?playing.item.title:labels[active]+'暫無音樂');
+  $('nowWhere').textContent=labels[active]+(active===sceneMusic?'　隨機播放':'　試聽')+(playing?.item?.src?'　/　Gemini':'');
+  $('nextSong').disabled=!pref.bgm||!available().length;
+  $('bgSwitch').textContent=pref.bgm?'開啟':'關閉';$('bgSwitch').classList.toggle('on',pref.bgm);
+  document.querySelectorAll('#songList .song').forEach(b=>b.classList.toggle('now',b.track===playing?.item))
+ };
+ function available(){return shelf[active].filter(x=>!x.failed)}
+ function gain(deck,level,d=.52){
+  if(!deck)return;
+  level*=deck.item.level??1;
+  if(deck.node){
+   const g=deck.node.gain,t=ac.currentTime;
+   g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(level,t+d)
+  }else{
+   clearInterval(deck.fader);
+   let from=deck.audio.volume,t0=performance.now();
+   deck.fader=setInterval(()=>{let s=Math.min(1,(performance.now()-t0)/(d*1000));deck.audio.volume=from*(1-s)+level*s;if(s>=1)clearInterval(deck.fader)},25)
+  }
+ }
+ function volume(){return pref.vol*(state==='pause'?.33:state==='finish'?.75:1)}
+ function fade(){
+  const prev=playing;if(!prev)return;playing=null;
+  prev.audio.onended=prev.audio.onerror=prev.audio.ontimeupdate=prev.audio.onloadedmetadata=prev.audio.onplaying=null;
+  fading.add(prev);gain(prev,0,.44);setTimeout(()=>{
+   fading.delete(prev);
+   clearInterval(prev.fader);prev.audio.pause();prev.audio.removeAttribute('src');prev.audio.load();
+   if(prev.url)URL.revokeObjectURL(prev.url);
+   prev.source?.disconnect();prev.node?.disconnect()
+  },540)
+ }
+ function fail(deck){
+  if(playing!==deck)return;
+  deck.item.failed=true;toast('此音檔無法播放，已跳過');next()
+ }
+ function play(deck){
+  blocked=false;
+  ac?.resume().catch(()=>{});
+  try{
+   deck.audio.play()?.catch(e=>{
+    if(playing!==deck||document.hidden||e.name==='AbortError')return;
+    if(e.name==='NotAllowedError'){blocked=true;ui()}else fail(deck)
+   });
+  }catch{fail(deck)}
+ }
+ function next(pick=null,reuse=false){
+  let previous=reuse?playing:null;
+  if(previous){
+   if(previous.url)URL.revokeObjectURL(previous.url);
+   previous.url=null;playing=null
+  }else fade();
+  blocked=false;
+  if(inFilm()||!pref.bgm||!gesture||document.hidden){ui();return}
+  const bag=bags[active],item=pick||bag.choose(available());if(!item){ui();return}
+  if(pick){
+   if(!bag.rest.length){
+    bag.rest=available();
+    for(let k=bag.rest.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[bag.rest[k],bag.rest[j]]=[bag.rest[j],bag.rest[k]]}
+   }
+   bag.rest=bag.rest.filter(x=>x!==pick);bag.last=pick
+  }
+  const audio=previous?.audio||new Audio(),deck=playing=previous||{item,audio};
+  deck.item=item;audio.playsInline=true;
+  audio.preload='auto';
+  if(!previous)try{
+   ac??=new (window.AudioContext||window.webkitAudioContext)();
+   let src=ac.createMediaElementSource(audio),gn=ac.createGain();
+   gn.gain.value=0;src.connect(gn);gn.connect(ac.destination);deck.source=src;deck.node=gn
+  }catch{audio.volume=0}
+  audio.ontimeupdate=audio.onloadedmetadata=()=>{if(playing===deck)showTime()};
+  audio.onplaying=()=>{if(playing===deck){blocked=false;ui()}};
+  audio.onended=()=>{if(playing===deck)next(null,true)};audio.onerror=()=>fail(deck);
+  const fallback=item.alt&&audio.canPlayType&&!audio.canPlayType('audio/mp4; codecs="mp4a.40.2"');
+  audio.src=item.file?(deck.url=URL.createObjectURL(item.file)):(fallback?item.alt:item.src);
+  play(deck);gain(deck,volume());ui()
+ }
+ function touch(){
+  if(inFilm())return;
+  gesture=true;
+  if(!pref.bgm||document.hidden)return;
+  if(!playing&&available().length)next();
+  else if(playing&&(blocked||playing.audio.paused)){play(playing);ui()}
+  else if(ac&&ac.state!=='running')ac.resume().catch(()=>{})
+ }
+ function use(kind){active=sceneMusic=kind;next()}
+ function dim(){gain(playing,volume(),.22)}
+ // Pause every active deck, including a track that is still fading out.
+ document.addEventListener('intro-start',()=>{
+  if(pref.bgm)try{ac??=new (window.AudioContext||window.webkitAudioContext)();ac.resume().catch(()=>{})}catch{}
+  playing?.audio.pause();
+  for(const deck of fading)deck.audio.pause()
+ });
+ document.addEventListener('intro-end',touch);
+ document.addEventListener('pointerdown',e=>{if(e?.pointerType!=='touch')touch()},{passive:true});
+ document.addEventListener('pointerup',touch,{passive:true});
+ document.addEventListener('click',touch,{passive:true});
+ document.addEventListener('keydown',touch);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)playing?.audio.pause();else if(gesture)touch()});
+ function write(op,data){
+  return new Promise((resolve,reject)=>{
+   if(!db)return reject();
+   const tx=db.transaction('songs','readwrite');tx.oncomplete=resolve;tx.onabort=tx.onerror=reject;
+   tx.objectStore('songs')[op](data)
+  })
+ }
+ function storeSongs(){
+  if(!window.indexedDB){memoryOnly=true;return}
+  let req=indexedDB.open('tianshi.music',1);
+  req.onupgradeneeded=()=>req.result.createObjectStore('songs',{keyPath:'key'});
+  req.onerror=()=>{memoryOnly=true};
+  req.onsuccess=()=>{
+   db=req.result;
+   const q=db.transaction('songs').objectStore('songs').getAll();
+   q.onsuccess=()=>{
+    for(let track of q.result){
+     let {kind,key}=track;if(modes.includes(kind)&&!shelf[kind].some(t=>t.key===key)){shelf[kind].push(track);bags[kind].add(track)}
+    }
+    if(gesture&&!playing)next();if($('songList'))list()
+   }
+  }
+ }
+ try{storeSongs()}catch{memoryOnly=true}
+ let pane='lobby',close;
+ function list(){
+  let ul=$('songList');if(!ul)return;ul.replaceChildren();
+  let all=shelf[pane];
+  if(!all.length)ul.textContent='加入音檔，建立你的'+labels[pane]+'歌單。';
+  all.forEach((t,i)=>{
+   const row=document.createElement('div');row.className='song';row.track=t;
+   const name=document.createElement('button');name.className='songPick';
+   name.textContent=pad(i+1)+'　'+t.title+(t.failed?' · 重試':'');
+   name.setAttribute('aria-label','播放 '+t.title);
+   name.onclick=()=>{
+    if(playing?.item===t&&!blocked)return;
+    pref.bgm=true;persist();t.failed=false;active=pane;next(t);list()
+   };
+   row.append(name);
+   if(t.src){const len=document.createElement('small');len.textContent=timestamp(t.seconds);row.append(len)}
+   if(t.key){
+    const x=document.createElement('button');x.innerHTML=svg('close');x.setAttribute('aria-label','移除 '+t.title);x.onclick=async()=>{
+     if(!confirm('從'+labels[pane]+'歌單移除「'+t.title+'」？'))return;
+     if(!t.temp)try{await write('delete',t.key)}catch{toast('無法移除音檔');return}
+     all.splice(all.indexOf(t),1);if(playing?.item===t)next();list()
+    };row.append(x)
+   }
+   ul.append(row)
+  });
+  $('fileNote').textContent=(memoryOnly?'這次加入的曲目只保留到關閉網頁。':'加入的音樂只存在這台裝置的瀏覽器。')+'點歌名試聽。大廳和比賽分開洗牌，每輪播完再重排。';
+  ui()
+ }
+ async function addFiles(input){
+  const kind=pane,files=Array.from(input.files||[]);if(!files.length)return;
+  let count=0;
+  for(let file of files){
+   const key=JSON.stringify([kind,file.name,file.size,file.lastModified]);
+   if(!file.size||shelf[kind].some(t=>t.key===key))continue;
+   const t={kind,key,title:file.name.replace(/\.[^.]+$/,''),file};
+   try{await write('put',t)}catch{t.temp=true;memoryOnly=true}
+   shelf[kind].push(t);bags[kind].add(t);count++
+  }
+  input.value='';toast(count?'已加入 '+count+' 首至'+labels[kind]:'沒有新曲目');
+  if(!playing&&count)next();list()
+ }
+ function show(back=closePanel,kind=active){
+  pane=kind;
+  close=()=>{if(sceneMusic!==active){active=sceneMusic;next()}back()};
+  dialog('車載音樂','<div class="radioTop"><div><small id="nowWhere"></small><strong id="nowSong"></strong><div class="audioBar"><progress id="tuneProgress" max="1" value="0"></progress><span id="audioTime"></span></div></div><button id="nextSong" aria-label="下一首" title="下一首"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4v16l12-8zM17 4h3v16h-3z"/></svg></button></div><div class="row radioVol"><span>音量</span><input type="range" min="0" max="100" id="vol" aria-label="音樂音量" value="'+round(pref.vol*100)+'"><div class="choices"><button id="bgSwitch"></button></div></div>'+switchset('playlistTab',['大廳','比賽'],modes.indexOf(pane),'tabs')+'<div id="songList"></div><p id="fileNote"></p><div class="actions"><button class="secondary" id="closeList">完成</button><button class="primary" id="pickSong">加入音檔</button></div><input id="audioFiles" type="file" accept="audio/*,.mp3,.m4a,.ogg,.wav,.aac,.flac" multiple hidden>',close);
+  listen('playlistTab',i=>show(back,modes[i]));
+  $('pickSong').onclick=()=>$('audioFiles').click();
+  $('audioFiles').onchange=e=>addFiles(e.target);
+  $('nextSong').onclick=()=>next();$('closeList').onclick=close;
+  $('vol').oninput=e=>{pref.vol=+e.target.value*.01;gain(playing,volume(),.03);persist()};
+  $('bgSwitch').onclick=()=>{pref.bgm=!pref.bgm;persist();next()};list()
+ }
+ icons.note='<path d="M9 17V5l12-3v14M9 9l12-3"/><ellipse cx="5.5" cy="18.5" rx="3.5" ry="2.5"/><ellipse cx="17.5" cy="17" rx="3.5" ry="2.5"/>';
+ $('radio').innerHTML=svg('note');$('radio').onclick=()=>show();
+ return {use,dim,show}
+})();

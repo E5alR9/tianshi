@@ -1,0 +1,662 @@
+"use strict";
+const $=id=>document.getElementById(id);
+const icons={
+ throttle:'<path d="M6 20V4h12v16zM10 7v10m4-10v10"/>',
+ brake:'<path d="M4 6h16v12H4zM8 9v6m4-6v6m4-6v6"/>',
+ sound:'<path d="M11 4 5.6 9H2v6h3.6l5.4 5zM15 8a5.7 5.7 0 0 1 0 8m3-11a9.4 9.4 0 0 1 0 14"/>',
+ quiet:'<path d="M11 4 5.6 9H2v6h3.6l5.4 5zM16 9l6 6m0-6-6 6"/>',
+ full:'<path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/>',
+ cup:'<path d="M6 3h12v6a6 6 0 0 1-12 0zM6 5H2q0 7 5.5 7M18 5h4q0 7-5.5 7M12 15v4m-5 2h10m-8 0 1-2h4l1 2"/>',
+ option:'<path d="M10 2h4l.7 2.6L17 6l2.6-.7 2 3.5-1.9 1.9v2.6l1.9 1.9-2 3.5L17 18l-2.3 1.4L14 22h-4l-.7-2.6L7 18l-2.6.7-2-3.5 1.9-1.9v-2.6L2.4 8.8l2-3.5L7 6l2.3-1.4z"/><circle cx="12" cy="12" r="3.3"/>',
+ camera:'<path d="M3 6h4l2-3h6l2 3h4v14H3z"/><circle cx="12" cy="13" r="4"/>',
+ pause:'<path d="M6 4h4v16H6zm8 0h4v16h-4z" fill="currentColor" stroke="none"/>',
+ close:'<path d="m5 5 14 14M5 19 19 5"/>',
+ turn:'<path d="M7 5C1 6-1 11 5 13s15 2 17-2-1-5-5-6"/><path d="m4 10 2 4-4 1"/><path d="M11 3h2v7h-2z"/>',
+ edit:'<path d="M3 6h7m4 0h7M3 18h3m4 0h11M3 12h12m4 0h2"/><circle cx="12" cy="6" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="8" cy="18" r="2"/>',
+ car:'<path d="m2 11 3-6h14l3 6v7H2zM3 11h18M5 14h3m8 0h3M4 18v2m16-2v2"/>',
+ flag:'<path d="M4 21V3h16v12H4"/><path fill="currentColor" stroke="none" d="M4 3h4v4H4zm8 0h4v4h-4zM8 7h4v4H8zm8 0h4v4h-4zM4 11h4v4H4zm8 0h4v4h-4z"/>',
+ nitro:'<path d="m14 2-10 12h7l-1 8 10-13h-7z" fill="currentColor"/>',
+ drift:'<path d="M4 21q-3-4 1-6m6 7q-2-3 1-5M10 4l6-1 4 4 2 7-10 3-4-6zm0 6 10-3m-7 6h1m4-2h1"/>',
+ left:'<path d="M18 4 8 12l10 8" stroke-width="3.4"/>',right:'<path d="m6 4 10 8-10 8" stroke-width="3.4"/>'
+};
+function svg(key){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">'+icons[key]+'</svg>'}
+for(let [id,n] of Object.entries({trophy:'cup',settings:'option',full:'full',music:'sound',deckicon:'car',flag:'flag',change:'edit',camera:'camera',pause:'pause',boostIcon:'nitro'}))$(id).innerHTML=svg(n);
+const getSave=()=>{try{return JSON.parse(localStorage.getItem('tianshi.v1'))||{}}catch{return {}}};
+let pref=Object.assign({car:0,track:0,level:1,mode:0,camera:0,sound:true,quality:1,bests:{},total:0,wins:0,crowns:0,jumps:0,top:0,savedCup:null,help:false,auto:true},getSave());
+if(!Number.isInteger(pref.car)||!carlist[pref.car])pref.car=0;
+pref.plate=cleanPlate(pref.plate)||rollPlate();
+paint=carlist.map(({i})=>{
+ const saved=pref.paint?.[i];
+ if(typeof saved==='string'&&/^#[0-9a-f]{6}$/i.test(saved))return saved.toUpperCase();
+ return carlist[Number.isInteger(saved)&&carlist[saved]?saved:i].color.toUpperCase()
+});
+// Original five-car saves stored results by model ID but no starting order.
+if(pref.savedCup){
+ const saved=pref.savedCup;
+ if(!saved.roster)saved.roster=[saved.car,...[0,1,2,3,4].filter(id=>id!==saved.car)];
+ saved.drivers=carlist.map(({i})=>saved.drivers[i]||{pts:0,time:0})
+}
+let sim=null,state='garage',keys={},pressed={},cup=null,passId=0,audioCtx,master,motor,filter,revs,buzz,whine,rush,airVol,toastId=0,last=0,elapsed=0;
+function persist(){try{if($('paintBooth').hidden)pref.paint=paint.slice();localStorage.setItem('tianshi.v1',JSON.stringify(pref))}catch{}}
+function toast(s){$('toast').textContent=s;$('toast').className='show';clearTimeout(toastId);toastId=setTimeout(()=>$('toast').className='',2100)}
+function enableSound(){
+ if(!pref.sound)return;
+ try{
+  if(!audioCtx){
+   let a=audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+   master=a.createGain();master.gain.value=.26;master.connect(a.destination);
+   motor=a.createGain();motor.gain.value=0;motor.connect(master);
+   filter=a.createBiquadFilter();filter.type='lowpass';filter.frequency.value=380;filter.connect(motor);
+   revs=['sawtooth','triangle','sawtooth'].map(type=>{let o=a.createOscillator();o.type=type;o.connect(filter);o.start();return o});
+   let buffer=a.createBuffer(1,a.sampleRate*2,a.sampleRate),d=buffer.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+   rush=a.createBufferSource();rush.buffer=buffer;rush.loop=true;whine=a.createBiquadFilter();whine.type='bandpass';airVol=a.createGain();airVol.gain.value=0;rush.connect(whine);whine.connect(airVol);airVol.connect(master);rush.start()
+  }
+  audioCtx.resume().catch(()=>{});master.gain.value=.26;
+ }catch{}
+}
+function sfx(type){
+ if(!audioCtx||!pref.sound)return;
+ let a=audioCtx,o=a.createOscillator(),g=a.createGain(),t=a.currentTime;
+ const [start,end,dur,gain,wave]=({gear:[111,46,.084,.112,'triangle'],tap:[92,38,.13,.34],tick:[690,612,.12,.4],go:[1450,1270,.32,.43],jet:[158,829,.45,.2],crash:[140,27,.25,.53,'sawtooth'],land:[98,34,.22,.47],pickup:[580,1430,.19,.22],win:[323,1280,.93,.27],click:[460,302,.061,.21]})[type]||[170,76,.15,.19];
+ o.type=wave||'sine';o.frequency.value=start;o.frequency.exponentialRampToValueAtTime(end,t+dur);g.gain.setValueAtTime(gain,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ o.connect(g);g.connect(master);o.start();o.stop(t+dur)
+}
+function soundFrame(){
+ if(!audioCtx)return;
+ let t=audioCtx.currentTime,c=sim?.me,live=state==='racing'&&pref.sound;
+ if(!live){motor.gain.setTargetAtTime(0,t,.035);airVol.gain.setTargetAtTime(0,t,.035);return}
+ let v=c.v,gear=c.gear,rpm=c.rpm,base=(28+rpm*85+sin(t*52)*.51)*c.model.pitch;
+ let tunnel=isTunnel(sim.track,c.d),load=(c.braking?.26:c.shift>.04?.48:sim.manual&&!keys.throttle&&!c.firing?.45:1);
+ filter.Q.setTargetAtTime(tunnel?3:.74,t,.12);
+ for(let i=0;i<3;i++)revs[i].frequency.setTargetAtTime(base*[1,2.006,2.998][i],t,.035);
+ motor.gain.setTargetAtTime((.058+min(.067,v/1200))*load*(tunnel?1.33:1),t,.03);filter.frequency.setTargetAtTime(121+v*2.8+rpm*319,t,.037);
+ whine.frequency.setTargetAtTime(c.drift?2130:475+v*4+c.turbo*1430,t,.02);whine.Q.value=c.drift?4.6:.82;airVol.gain.setTargetAtTime(.002+v*.00176+c.turbo*.32+(c.drift?.5:0),t,.035);
+}
+function setSound(){
+ $('music').innerHTML=svg(pref.sound?'sound':'quiet');
+ $('music').setAttribute('aria-pressed',String(pref.sound));
+ if(!pref.sound&&master)master.gain.value=0;
+}
+document.addEventListener('pointerdown',e=>{if(!$('film').hidden)return;if(pref.sound&&!audioCtx)enableSound();if(e.target.closest('button')&&!e.target.closest('.pads'))sfx('click')},{passive:true});
+$('music').onclick=()=>{pref.sound=!pref.sound;setSound();if(pref.sound){enableSound();sfx('tick')}persist()};
+$('full').onclick=()=>{let f=document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.();if(f)f.catch(()=>toast('目前瀏覽器無法切換全螢幕'));else toast('此瀏覽器可用橫向模式遊玩')};
+if(!document.documentElement.requestFullscreen)$('full').hidden=true;
+function showColors(){
+ const color=paint[pref.car];
+ $('colors').hidden=false;
+ $('openPaint').style.setProperty('--swatch',color);
+ $('paintCode').textContent=color
+}
+// s and v are normalised. Keep the hue when a grey swatch has no hue.
+function fromHex(hex,lastHue=0){
+ const n=parseInt(hex.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255;
+ const hi=max(r,g,b),lo=min(r,g,b),span=hi-lo;
+ const h=!span?lastHue:60*mod(hi===r?(g-b)/span:hi===g?(b-r)/span+2:(r-g)/span+4,6);
+ return {h,s:hi?span/hi:0,v:hi/255}
+}
+function toHex({h,s,v}){
+ const channel=offset=>{
+  const k=(offset+h/60)%6;
+  return round(255*v*(1-s*limit(min(k,4-k),0,1))).toString(16).padStart(2,'0')
+ };
+ return ('#'+channel(5)+channel(3)+channel(1)).toUpperCase()
+}
+const paintUI=(()=>{
+ const box=$('paintBooth'),field=$('paintField'),hue=$('hueBar'),input=$('paintHex'),save=$('paintSave');
+ let hsv,last,pending=0,activePointer=null;
+ function refresh(){
+  pending=0;dirty=true;
+  if(!ready)setFallbackView()
+ }
+ function preview(typing=false){
+  const color=toHex(hsv);
+  box.style.setProperty('--pigment','hsl('+hsv.h+' 100% 50%)');
+  box.style.setProperty('--swatch',color);
+  $('paintDot').style.left=(100*hsv.s)+'%';$('paintDot').style.top=(100-100*hsv.v)+'%';
+  $('hueDot').style.left=(hsv.h/3.6)+'%';
+  hue.setAttribute('aria-valuenow',round(hsv.h));
+  field.setAttribute('aria-label','飽和度 '+round(hsv.s*100)+'%，明度 '+round(hsv.v*100)+'%。左右調整飽和度，上下調整明度');
+  if(!typing)input.value=color;
+  save.disabled=false;input.setAttribute('aria-invalid','false');
+  paint[pref.car]=color;
+  if(!pending)pending=requestAnimationFrame(refresh)
+ }
+ function open(){
+  if(!box.hidden||state!=='garage')return;
+  last=paint[pref.car];hsv=fromHex(last);
+  const car=carlist[pref.car];
+  $('paintModel').textContent=car.full+(car.replica?' · 非官方重製':'');
+  box.hidden=false;$('app').classList.add('painting');preview();
+  field.focus({preventScroll:true})
+ }
+ function close(commit){
+  if(box.hidden||commit&&save.disabled)return;
+  activePointer=null;
+  if(!commit)paint[pref.car]=last;
+  box.hidden=true;$('app').classList.remove('painting');
+  if(pending)cancelAnimationFrame(pending);
+  refresh();showColors();if(commit){persist();gridMovie.warm()}
+  $('openPaint').focus({preventScroll:true})
+ }
+ function bindPicker(el,useHue){
+  function pick(e){
+   const rect=el.getBoundingClientRect(),x=limit((e.clientX-rect.left)/rect.width,0,1);
+   if(useHue)hsv.h=x*360;
+   else{hsv.s=x;hsv.v=1-limit((e.clientY-rect.top)/rect.height,0,1)}
+   preview()
+  }
+  el.onpointerdown=e=>{
+   if(e.button!==0||activePointer!==null)return;
+   e.preventDefault();input.blur();activePointer=e.pointerId;el.setPointerCapture(e.pointerId);pick(e)
+  };
+  el.onpointermove=e=>{if(e.pointerId===activePointer)pick(e)};
+  el.onpointerup=e=>{if(e.pointerId===activePointer){pick(e);activePointer=null}};
+  el.onpointercancel=el.onlostpointercapture=e=>{if(e.pointerId===activePointer)activePointer=null};
+  el.onkeydown=e=>{
+   const dx=(e.key==='ArrowRight')-(e.key==='ArrowLeft'),dy=(e.key==='ArrowUp')-(e.key==='ArrowDown');
+   if(!dx&&!dy)return;
+   e.preventDefault();
+   const step=e.shiftKey?10:1;
+   if(useHue)hsv.h=mod(hsv.h+(dx+dy)*step,360);
+   else{hsv.s=limit(hsv.s+dx*step/100,0,1);hsv.v=limit(hsv.v+dy*step/100,0,1)}
+   preview()
+  }
+ }
+ bindPicker(field,false);bindPicker(hue,true);
+ input.onfocus=()=>input.select();
+ input.oninput=()=>{
+  const raw=input.value.trim().replace(/^#/,'');
+  if(!/^(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(raw)){
+   input.setAttribute('aria-invalid','true');save.disabled=true;return
+  }
+  hsv=fromHex('#'+(raw.length===3?raw.replace(/./g,c=>c+c):raw),hsv.h);preview(true)
+ };
+ input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(!save.disabled){input.value=toHex(hsv);input.blur()}}};
+ $('openPaint').onclick=open;
+ $('paintReset').onclick=()=>{hsv=fromHex(carlist[pref.car].color);preview()};
+ $('paintCancel').onclick=()=>close(false);
+ save.onclick=()=>close(true);
+ return {cancel(){close(false)}}
+})();
+const plateUI=(()=>{
+ const box=$('plateBooth'),field=$('plateText'),save=$('plateSave'),trigger=$('openPlate');
+ let prior,raf=0;
+ function render(){
+  raf=0;dirty=true;
+  if(!ready)setFallbackView()
+ }
+ function preview(){
+  const v=cleanPlate(field.value);
+  save.disabled=!v;field.setAttribute('aria-invalid',String(!v));
+  $('plateNote').textContent=v?'輸入 1 至 8 碼英數字，可加連字號。':'限英數字，連字號請放在兩個字元之間。';
+  $('plateNote').classList.toggle('invalid',!v);
+  plateDraft=v||pref.plate;
+  if(!raf)raf=requestAnimationFrame(render)
+ }
+ function open(){
+  if(!box.hidden||state!=='garage')return;
+  prior={rearView,yaw};gyro=0;yaw=PI-.12;rearView=true;
+  $('app').classList.add('painting','plating');
+  box.hidden=false;field.value=pref.plate;fitKeyboard();preview();
+  field.focus({preventScroll:true});field.select()
+ }
+ function close(commit){
+  const value=cleanPlate(field.value);
+  if(box.hidden||commit&&!value)return;
+  if(commit){pref.plate=value;$('plateLabel').textContent=value;persist()}
+  plateDraft=null;box.hidden=true;$('app').classList.remove('plating','painting');
+  field.blur();gyro=0;rearView=prior.rearView;yaw=prior.yaw;
+  if(raf)cancelAnimationFrame(raf);
+  render();trigger.focus({preventScroll:true})
+ }
+ const viewport=window.visualViewport;
+ function fitKeyboard(){
+  if(box.hidden)return;
+  const raised=viewport&&viewport.height<innerHeight*.8;
+  box.classList.toggle('keyboard',!!raised);
+  if(raised){
+   box.style.setProperty('--visibleY',viewport.offsetTop+viewport.height*.5+'px');
+   box.style.setProperty('--visibleH',viewport.height+'px')
+  }
+ }
+ viewport?.addEventListener('resize',fitKeyboard);
+ viewport?.addEventListener('scroll',fitKeyboard);
+ field.oninput=e=>{if(!e.isComposing)preview()};
+ field.oncompositionend=preview;
+ field.onkeydown=e=>{
+  if(e.key==='Enter'&&!e.isComposing){e.preventDefault();e.stopPropagation();close(true)}
+ };
+ field.onfocus=()=>{field.select()};
+ $('plateRoll').onclick=()=>{field.value=rollPlate();preview()};
+ $('plateCancel').onclick=()=>close(false);
+ save.onclick=()=>close(true);
+ trigger.onclick=open;$('plateLabel').textContent=pref.plate;
+ return {cancel:()=>close(false)}
+})();
+function markSelected(button,selected){
+ button.classList.toggle('on',selected);button.setAttribute('aria-pressed',String(selected))
+}
+const fleet=$('fleet'),pages=$('fleetPages'),perPage=5,numPages=Math.ceil(carlist.length/perPage);
+$('totalCars').textContent=pad(carlist.length);
+fleet.innerHTML=carlist.map(c=>'<button class="car'+(c.full.length>9?' longName':'')+'" data-car="'+c.i+'"><img alt="" draggable="false" src="card'+c.i+'.webp?v=fleet312"><span>'+c.full+'</span></button>').join('');
+pages.innerHTML=Array.from({length:numPages},(_,i)=>{
+ const lo=pad(i*perPage+1),hi=pad(min(carlist.length,(i+1)*perPage));
+ return '<button aria-controls="fleet" aria-label="車款 '+lo+' 至 '+hi+'">'+lo+'–'+hi+'</button>'
+}).join('');
+function pageTo(i){
+ const page=mod(i,numPages);
+ if(page!==floor(pref.car/perPage)){select(page*perPage);sfx('pick')}
+}
+[...pages.children].forEach((b,i)=>b.onclick=()=>pageTo(i));
+let swipe=null,swiped=false;
+fleet.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return;
+ swiped=false;
+ swipe={id:e.pointerId,x:e.clientX,y:e.clientY};
+ (e.target.closest('button')||fleet).setPointerCapture(e.pointerId)
+};
+fleet.onpointercancel=fleet.onlostpointercapture=e=>{if(swipe?.id===e.pointerId)swipe=null};
+fleet.onpointerup=e=>{
+ if(swipe?.id!==e.pointerId)return;
+ const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;swipe=null;
+ if(abs(dx)>32&&abs(dx)>1.3*abs(dy)){
+  swiped=true;pageTo(floor(pref.car/perPage)+(dx<0?1:-1))
+ }
+};
+for(const b of fleet.children)b.onclick=e=>{
+ if(swiped&&e.detail)return;
+ select(+b.dataset.car);sfx('pick')
+};
+function select(n){
+ const oldPage=floor(pref.car/perPage);
+ n=mod(n,carlist.length);pref.car=n;
+ const page=floor(n/perPage);
+ [...pages.children].forEach((b,i)=>markSelected(b,i===page));
+ [...fleet.children].forEach((b,i)=>{
+  b.hidden=floor(i/perPage)!==page;
+  markSelected(b,n===i)
+ });
+ if(page!==oldPage&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  fleet.animate?.([{transform:'translateX('+(page>oldPage?18:-18)+'px)',opacity:.5},{transform:'translateX(0)',opacity:1}],{duration:180,easing:'ease-out'})
+ }
+ let car=carlist[n];
+ $('replica').hidden=!car.replica;
+ $('spec').classList.toggle('longModel',car.full.length>9);
+ $('seq').innerText=pad(n+1);$('drive').innerText=car.drive;$('type').innerText=car.style;
+ $('model').innerHTML=car.name+' <em>'+car.id+'</em>';
+ $('bars').innerHTML=[['極速',car.speed,'km/h',car.speed/3.85],['0–100',car.acc.toFixed(1),'秒',101-(car.acc-2.42)*45],['操控',car.grip,'/ 100',car.grip]].map(([t,val,unit,num])=>'<div class="stat"><div><span>'+t+'</span><b>'+val+'<small>'+unit+'</small></b></div><div><i style="width:'+num+'%"></i></div></div>').join('');
+ rearView=false;if(!ready)setFallbackView();yaw=.785;gyro=0;dirty=true;showColors();persist();eventLabel()
+}
+// The compatibility renderer uses short, silent captures of the same GL scene.
+let compatMode=false;
+const gridMovie=(()=>{
+ const el=$('gridVideo'),box=$('gridCompat'),decal=$('gridDecal').getContext('2d');
+ let run=null,url='',stalled=0,frame=0,callback=0,painted=-1;
+ function present(s,time){
+  const n=limit(round(time*30),0,89);
+  if(n===painted||el.readyState<2)return;
+  drawGridPlate(s,n/30,decal,el);painted=n
+ }
+ function schedule(s){
+  if(!el.requestVideoFrameCallback)return;
+  callback=el.requestVideoFrameCallback((now,meta)=>{
+   if(run!==s)return;
+   present(s,meta.mediaTime);schedule(s)
+  })
+ }
+ const src=(route,id,mode)=>'media/grid/'+route+id+(mode===1?'s':'')+'.mp4?v=fleet312';
+ // The first two seconds of each single-car film are byte-for-byte the
+ // same H.264 picture data. The small companion file keeps its own header,
+ // timing and final shot, where the four opponents are absent.
+ let asset=null,objURL='',ticket=0;
+ async function soloFilm(base,delta){
+  const bytes=await Promise.all([base,delta].map(async file=>{
+   const q=await packed.read(file);
+   return new Uint8Array(await q.arrayBuffer())
+  }));
+  const [common,solo]=bytes,view=new DataView(solo.buffer);
+  let index=0;
+  function word(){const n=view.getUint32(index,true);index+=4;return n}
+  const count=word(),out=[];
+  if(count>4)throw Error('Bad grid clip');
+  for(let i=0;i<count;i++){
+   const unique=word(),start=word(),size=word();
+   if(index+unique>solo.length||start+size>common.length)throw Error('Bad grid section');
+   out.push(solo.subarray(index,index+unique),common.subarray(start,start+size));
+   index+=unique
+  }
+  out.push(solo.subarray(index));
+  return new Blob(out,{type:'video/mp4'})
+ }
+ function load(path){
+  if(url===path&&!el.error)return asset;
+  const request=++ticket;
+  url=path;el.preload='auto';el.muted=true;
+  if(objURL){URL.revokeObjectURL(objURL);objURL=''}
+  asset=null;
+  
+  el.removeAttribute('src');el.load();
+  asset=(path.includes('s.mp4?')?soloFilm(path.replace('s.mp4?','.mp4?'),path.replace('s.mp4?','s.bin?')):packed.read(path)).then(file=>{
+   if(request===ticket){objURL=URL.createObjectURL(file);el.src=objURL}
+  }).catch(()=>{if(request===ticket){url='';stop()}});
+  return asset
+ }
+ function warm(){
+  if(!compatMode||ready||state!=='garage')return;
+  const cup=pref.mode===2&&pref.savedCup,id=cup?cup.car:pref.car;
+  warmAngles(pref.mode===1||pref.mode===3?[id]:cup?cup.roster:raceGrid(carlist[id]));
+  if(pref.mode===3||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const route=cup?cup.round:pref.mode===2?0:pref.track;
+  gridFinish.warm(route,id);load(src(route,id,pref.mode))
+ }
+ function stop(){
+  if(!run)return;
+  if(callback)el.cancelVideoFrameCallback?.(callback);
+  callback=0;run=null;box.hidden=true;el.pause()
+ }
+ function resume(){
+  if(!run)return;
+  const s=run;stalled=performance.now();
+  el.play().catch(e=>{if(run===s&&state==='racing'&&e.name!=='AbortError')stop()})
+ }
+ function start(s){
+  stop();
+  if(ready||!s.count||s.steadyStart)return;
+  const clip=load(src(s.track.index,s.me.model.i,s.mode));
+  const tint=gridFinish.warm(s.track.index,s.me.model.i);
+  run=s;frame=0;painted=-1;stalled=performance.now();
+  if(el.readyState>=1)el.currentTime=0;
+  el.muted=true;box.style.opacity=1;
+  if(tint||clip)Promise.all([clip,tint&&Promise.race([tint,new Promise(done=>setTimeout(done,480))])]).then(()=>{
+   if(run===s){schedule(s);if(state==='racing')resume()}
+  });
+  else{schedule(s);resume()}
+ }
+ function tick(s,now,dt){
+  if(run!==s)return dt;
+  if(ready||el.error||now-stalled>1550){stop();return dt}
+  let time=el.ended?3:el.currentTime;
+  if(time>frame+.001){stalled=now;frame=time}
+  if(el.readyState>=2&&time>0){if(!callback||painted<0)present(s,time);box.hidden=false;box.style.opacity=limit((3-time)/.107,0,1)}
+  const step=max(0,time-(3-s.count)-elapsed+1e-7);
+  if(time>=2.9999){stop();return s.count+1e-6}
+  return step
+ }
+ return {warm,start,tick,stop,resume,pause(){if(run)el.pause()},covering(){return run&&!box.hidden&&frame<2.8}}
+})();
+function eventLabel(){
+ gridMovie.warm();
+ const t=tracks[pref.mode===2?0:pref.track];
+ $('mode').textContent=modes[pref.mode]+'  ·  '+(pref.mode===3?'不限圈數':pref.mode===2?'三站積分制':(t.L/1000).toFixed(2)+' km');
+ $('route').textContent=pref.mode===2?'天駛巡迴盃':t.name;
+ $('plan').innerHTML=trackIcon(t);$('startText').textContent=pref.mode===3?'出發巡航':pref.mode===2&&pref.savedCup?'繼續巡迴賽':'開始競速'
+}
+let rearView=false;
+function setFallbackView(){
+  $('turnArea').classList.add('fixed');
+ lacquer2D.showroom(pref.car,rearView?'aft':'show');
+ $('turn').innerHTML=svg('turn')+(rearView?'檢視車頭':'檢視車尾');
+ $('shadow').style.cssText=rearView?'transform:rotate(7deg)':'';
+ $('turnArea').setAttribute('aria-label',rearView?'檢視車頭':'檢視車尾')
+}
+const turn=$('turnArea');
+turn.onclick=()=>{if(!ready){rearView=!rearView;setFallbackView()}};
+turn.onpointerdown=e=>{if(!ready)return;turn.setPointerCapture(e.pointerId);drag=e.clientX;gyro=0};
+turn.onpointermove=e=>{if(drag===null)return;gyro=(e.clientX-drag)*.009;yaw+=gyro;drag=e.clientX;dirty=true};
+turn.onlostpointercapture=()=>{drag=null;gyro=limit(gyro,-.038,.038)};
+turn.ondblclick=()=>{yaw=.785;gyro=0;dirty=true};
+function clearKeys(){
+ pressed={};keys={};document.querySelectorAll('.held').forEach(b=>b.classList.remove('held'))
+}
+function closePanel(){$('modal').hidden=true;$('panel').innerHTML='';$('garage').inert=false;$('race').inert=false}
+function dialog(name,html,back=closePanel){
+ clearKeys();$('modal').hidden=false;$('garage').inert=true;$('race').inert=true;let p=$('panel');
+ p.innerHTML='<div class="head"><h2>'+name+'</h2>'+(back?'<button aria-label="關閉" class="close">'+svg('close')+'</button>':'')+'</div>'+html;
+ if(back)p.querySelector('.close').onclick=back;
+ p.scrollTop=0
+}
+function switchset(tag,opts,num,cls='choices'){
+ return '<div class="'+cls+'" id="'+tag+'">'+opts.map((v,i)=>'<button data-opt="'+i+'" class="'+(num===i?'on':'')+'">'+v+'</button>').join('')+'</div>'
+}
+function listen(id,fn){[...$(id).children].forEach((v,i)=>v.onclick=()=>fn(i))}
+function openTracks(){
+ let mode=pref.mode;
+ dialog('選擇賽事',switchset('typePick',modes,mode,'tabs')+'<p>'+['和四名車手跑一圈，率先衝過終點。','獨自挑戰單圈紀錄，找出每個彎的最佳路線。','跑完三站，依名次取得 10、7、5、3、1 分。總分相同時，比較三站總用時。','不限圈數，沒有對手。沿途衝過測速區、練習甩尾或探索海岸，暫停就能回車庫。'][mode]+'</p><div id="locations">'+tracks.map((t,i)=>'<button class="item '+(mode!==2&&pref.track===i?'on':'')+'">'+trackIcon(t)+'<span class="detail"><strong>'+t.name+'</strong><small>'+t.weather+' · '+(t.L/1000).toFixed(2)+' km</small></span><span class="mono">'+(mode===2?'第 '+(i+1)+' 站':fmt(pref.bests[i]))+'</span></button>').join('')+'</div><div class="actions">'+(mode===2&&pref.savedCup?'<button class="secondary" id="newcup">重新開賽</button>':'')+'<button class="primary" id="accept">確定</button></div>');
+ listen('typePick',i=>{pref.mode=i;persist();eventLabel();openTracks()});
+ listen('locations',i=>{if(mode===2){toast('巡迴賽依三站順序進行');return}pref.track=i;persist();eventLabel();closePanel()});
+ $('accept').onclick=closePanel;
+ if($('newcup'))$('newcup').onclick=()=>{dialog('重新開賽','<p>要清除尚未結束的巡迴賽進度嗎？個人紀錄會保留。</p><div class="actions"><button class="secondary" id="cancel">取消</button><button class="primary" id="confirm">重新開賽</button></div>',openTracks);$('cancel').onclick=openTracks;$('confirm').onclick=()=>{pref.savedCup=null;persist();eventLabel();closePanel()}}
+}
+$('event').onclick=openTracks;
+let fpsStart=0,fpsFrames=0,fpsRead=0;
+function drawStats(now){
+ const box=$('perf');box.hidden=!pref.fps;
+ if(!pref.fps)return;
+ if(!fpsStart){fpsStart=now;fpsFrames=0;box.textContent='… FPS'}
+ else if(++fpsFrames&&now-fpsStart>=600){fpsRead=round(1000*fpsFrames/(now-fpsStart));fpsStart=now;fpsFrames=0;
+  box.textContent=fpsRead+' FPS   ·   '+(ready?'WebGL':'2D')+'   '+renderSize()}
+}
+function renderSize(){let el=ready?screenEl:layer;return el.width+' × '+el.height}
+function gpuInfo(){
+ if(!ready)return '2D 相容模式';
+ try{let ext=gl.getExtension('WEBGL_debug_renderer_info');if(ext)return 'WebGL  ·  '+String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)).replace(/ANGLE \(([^,]*),/,'').replace(/Direct3D.*/,'')}
+ catch{}
+ return 'WebGL  ·  裝置未提供顯卡名稱'
+}
+function config(back=closePanel){
+ const row=(label,key,opt,n)=>'<div class="row"><span>'+label+'</span>'+switchset(key,opt,n)+'</div>';
+ dialog('遊戲設定',(!sim?row('對手','level',['入門','標準','高手'],pref.level):'')+row('畫質','quality',['流暢','平衡','精細'],pref.quality)+row('視角','cam',['追車','廣角'],pref.camera)+row('音效','snd',['關閉','開啟'],+pref.sound)+
+ row('油門','driveStyle',['手動','自動'],+pref.auto)+row('顯示 FPS','perfToggle',['關閉','開啟'],+!!pref.fps)+'<div class="row"><span>背景音樂</span><div class="choices"><button id="radioSettings">車載音樂</button></div></div><p class="device"><b id="resolution"></b><br><span id="renderer"></span></p>'+
+ '<p><b>操作</b>　左右方向鍵或 A、D 轉向，按住空白鍵配合轉向甩尾，放開後出彎加速。手動油門用 W 或 ↑，Shift 使用氮氣，S 煞車，C 換視角，Esc 暫停。</p><p><b>觸控</b>　左手轉向，右手按住甩尾或氮氣。藍色晶體補充氮氣，藍色加速帶衝刺，橘色斜坡飛躍。</p><div class="actions">'+(!sim?'<button class="secondary" id="againMovie">重播車剪</button>':'')+'<button class="primary" id="done">完成</button></div>',back);
+ $('renderer').textContent=gpuInfo();$('resolution').textContent='渲染解析度　'+renderSize();
+ $('radioSettings').onclick=()=>radio.show(()=>config(back));
+ if($('againMovie'))$('againMovie').onclick=()=>{closePanel();introFilm.show(true)};
+ listen('driveStyle',i=>{pref.auto=!!i;if(sim){controls();resize();viewRace(sim,0)}persist();config(back)});
+ listen('perfToggle',i=>{pref.fps=!!i;fpsStart=0;persist();config(back)});
+ if(!sim)listen('level',i=>{pref.level=i;persist();config(back)});
+ listen('quality',i=>{pref.quality=i;renderScale=1;lowTime=fastTime=0;light=false;persist();resize();if(sim)viewRace(sim,0);config(back)});
+ listen('cam',i=>{pref.camera=i;persist();config(back)});
+ listen('snd',i=>{pref.sound=!!i;setSound();if(pref.sound)enableSound();persist();config(back)});$('done').onclick=back
+}
+$('settings').onclick=()=>config();
+$('trophy').onclick=()=>{dialog('車手紀錄',[['完賽場次',pref.total],['單場勝利',pref.wins],['巡迴賽冠軍',pref.crowns],['最速紀錄',pref.top+' km/h'],['飛躍次數',pref.jumps]].map(([k,v])=>'<div class="row"><span>'+k+'</span><b class="mono">'+v+'</b></div>').join('')+'<p><b>各賽道最快圈速</b></p>'+tracks.map((t,i)=>'<div class="item">'+trackIcon(t)+'<span>'+t.name+'</span><span class="mono">'+fmt(pref.bests[i])+'</span></div>').join('')+'<p>紀錄保存在目前使用的瀏覽器中。</p>')};
+
+function controls(){
+ if(!sim.online)sim.manual=!pref.auto;
+ $('race').classList.toggle('manual',sim.manual);
+ $('race').classList.toggle('cruise',sim.mode===3);
+ bindings.KeyW=bindings.ArrowUp=sim.manual?'throttle':'nitro';
+ $('keyTips').innerHTML='<kbd>A</kbd><kbd>D</kbd> 轉向 '+(sim.manual?'<kbd>W</kbd> 油門 ':'')+'<kbd>S</kbd> 煞車 <kbd>空白鍵</kbd> 甩尾 <kbd>Shift</kbd> 氮氣 <kbd>C</kbd> 鏡頭'
+}
+function begin(){
+ if(typeof radio==='undefined')return;
+ enableSound();
+ if(pref.mode===2){
+  cup=pref.savedCup||{round:0,car:pref.car,level:pref.level,roster:raceGrid(carlist[pref.car]),drivers:carlist.map(()=>({pts:0,time:0}))};
+  if(pref.car!==cup.car){select(cup.car);toast('巡迴賽沿用 '+carlist[cup.car].full)}
+ }else cup=null;
+ startRace()
+}
+$('start').onclick=begin;
+function startRace(netRace=null){
+ if(!netRace?.online)netRace=null;else cup=null;
+ renderScale=1;light=false;lowTime=fastTime=0;fpsStart=0;fpsFrames=0;$('perf').hidden=true;
+ closePanel();clearKeys();state='racing';radio.use('race');let t=netRace?.track||tracks[cup?cup.round:pref.track];
+ sim=netRace||newRace(carlist[pref.car],t,pref.mode,cup?cup.level:pref.level,cup?.roster,livery(carlist[pref.car],paint[pref.car],pref.plate));
+ if(!ready){if(netRace)warmPlayers(sim.cars);else warmAngles(sim.cars.map(c=>c.model.i))}
+ sim.steadyStart=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ controls();if(ready)buildWorld(t);
+ $('garage').hidden=true;$('race').hidden=false;document.body.dataset.screen=state;
+ bay.style.filter=['none','brightness(.44) hue-rotate(248deg) saturate(1.65)','hue-rotate(-22deg) brightness(1.08)'][t.index];
+ $('stage').innerText=cup?'第 '+(cup.round+1)+' 站':t.name;
+ $('keyTips').style.opacity=1;
+ $('record').innerText=pref.mode===3?'自由巡航':pref.bests[t.index]?'PB  '+fmt(pref.bests[t.index]):'';
+ elapsed=0;resize();hud(sim);viewRace(sim,0);
+ if(!netRace)gridMovie.start(sim);last=performance.now();if(sim.count>0)sfx('tick')
+}
+function garage(){
+ gridMovie.stop();closePanel();clearKeys();sim=null;cup=null;state='garage';radio.use('lobby');document.body.dataset.screen=state;bay.style.cssText='';$('garage').hidden=false;$('race').hidden=true;dirty=true;select(pref.car);resize();soundFrame()
+}
+function paused(){
+ if(sim?.online){online.pause();return}
+ if(!sim||sim.over)return;
+ state='pause';gridMovie.pause();soundFrame();radio.dim();dialog('暫停','<p>'+sim.track.name+'　·　'+modes[sim.mode]+'　·　'+fmt(sim.elapsed)+'</p><div class="actions"><button class="primary" id="continue">'+(sim.mode===3?'繼續巡航':'繼續比賽')+'</button></div><div class="actions"><button class="secondary" id="retry">重新開始</button><button class="secondary" id="tune">設定</button><button class="secondary" id="home">回車庫</button></div>',resume);
+ $('continue').onclick=resume;$('tune').onclick=()=>config(paused);$('home').onclick=garage;$('retry').onclick=startRace
+}
+function resume(){if(!sim||sim.over)return;closePanel();clearKeys();state='racing';gridMovie.resume();radio.dim();enableSound();fpsStart=0;last=performance.now();elapsed=0}
+$('pause').onclick=paused;
+function changeCamera(){pref.camera=1-pref.camera;persist();toast(pref.camera?'廣角視角':'追車視角')}
+$('camera').onclick=changeCamera;
+function endRace(s){
+ state='finish';radio.dim();soundFrame();clearKeys();
+ let mine=s.me;
+ const results=s.cars.map(c=>({...c}));
+ // Simulate remaining competitors to the finish line without changing the podium shot.
+ if(results.some(c=>c.finish===null)){
+  const finishers={...s,cars:results,me:results[0],over:false,rundown:true};
+  for(let i=0;i<5200&&results.some(c=>c.finish===null);i++)step(finishers,{},1/60)
+ }
+ results.sort((a,b)=>(a.finish??Infinity)-(b.finish??Infinity));
+ const rank=results.findIndex(c=>!c.i)+1,t=s.track,old=pref.bests[t.index]??Infinity;
+ pref.top=max(pref.top,round(s.top*3.6));pref.jumps+=s.jumps;pref.total++;
+ if(rank===1&&s.mode!==1)pref.wins++;
+ if(mine.finish<old)pref.bests[t.index]=mine.finish;
+ let final=false,standings=[];
+ if(cup){
+  results.forEach((c,i)=>{let a=cup.drivers[c.model.i];a.pts+=points[i];a.time+=c.finish||1e3});
+  standings=cup.roster.map(id=>({...cup.drivers[id],id})).sort((a,b)=>b.pts-a.pts||a.time-b.time);
+  cup.round++;final=cup.round===3;pref.savedCup=final?null:cup;
+  if(final&&standings[0].id===pref.car)pref.crowns++
+ }
+ persist();
+ let text=mine.finish<old?'個人新紀錄':'完成比賽',isSolo=s.mode===1;
+ let title=final?'巡迴賽總排名':isSolo?text:(rank===1?'奪得冠軍':'第 '+rank+' 名');
+ let html='<p><b>'+t.name+'</b>　'+fmt(mine.finish)+(mine.finish<old&&!isSolo?'　個人新紀錄':'')+'</p>';
+ const entry=(id,i,t,pts)=>'<div class="score '+(id===pref.car?'me':'')+'"><span class="mono">'+pad(i+1)+'</span><strong>'+carlist[id].full+(id===pref.car?' · 你':'')+'</strong><b>'+fmt(t)+'</b>'+(cup?'<small>'+pts+' 分</small>':'')+'</div>';
+ if(final)html+='<p>三站總積分　·　同分按總用時排名</p>'+standings.map((a,i)=>entry(a.id,i,a.time,a.pts)).join('');
+ else if(!isSolo)html+=results.map((c,i)=>entry(c.model.i,i,c.finish,cup?cup.drivers[c.model.i].pts:0)).join('');
+ else html+='<div class="row">最佳圈速<b class="mono">'+fmt(pref.bests[t.index])+'</b></div><div class="row">上次最佳<b class="mono">'+fmt(old)+'</b></div>';
+ html+='<p>極速 '+round(s.top*3.6)+' km/h　甩尾 '+floor(s.drift)+' m　飛躍 '+s.jumps+' 次</p><div class="actions"><button class="secondary" id="home">返回車庫</button><button class="primary" id="again">'+(cup&&!final?'下一站':'再跑一次')+'</button></div>';
+ let token=++passId;setTimeout(()=>{if(token!==passId||sim!==s)return;dialog(title,html,null);$('home').onclick=garage;$('again').onclick=begin},710)
+}
+let lastMap=-10;
+function drawMap(s){
+ if(s.elapsed>lastMap&&s.elapsed-lastMap<.047)return;lastMap=s.elapsed;
+ const el=$('map'),g=el.getContext('2d'),t=s.track;
+ g.setTransform(1.3,0,0,1.3,10,13);g.clearRect(-12,-14,300,270);g.beginPath();
+ for(let k=0;k<t.N;k+=4){let p=t.pts[k];g.lineTo(p.mx,p.mz)}
+ g.closePath();g.strokeStyle='#050819bb';g.lineWidth=11;g.stroke();g.lineWidth=5;g.strokeStyle='#e0edffde';g.stroke();
+ g.fillStyle='white';g.fillRect(t.pts[0].mx-6,t.pts[0].mz-6,12,12);
+ for(let i=s.cars.length-1;i>=0;i--){
+  let c=s.cars[i],p=t.view(c.d);if(c.dnf)continue;g.beginPath();g.arc(p.mx,p.mz,i?5.3:8.9,0,TAU);g.fillStyle=i?'#ff4965':'#ffda21';g.strokeStyle='#151829';g.lineWidth=2;g.fill();g.stroke()
+ }
+}
+function hud(s){
+ let m=s.me;
+ const shot=s.count>0?Math.ceil(s.count):0;
+ const cinematic=shot>0&&!s.steadyStart;
+ $('race').classList.toggle('gridShots',cinematic);
+ if(cinematic){
+  if(s.lastShot!==shot){
+   s.lastShot=shot;
+   $('centerMsg').classList.remove('pedalHint');
+   $('centerMsg').innerHTML='<b>'+shot+'</b><small>'+s.track.name+'　'+(s.track.L/1000).toFixed(2)+' km</small>'
+  }
+  return
+ }
+ $('gear').textContent=m.gear;
+ $('tach').firstElementChild.style.transform='scaleX('+m.rpm+')';
+ $('speedo').classList.toggle('upshift',m.rpm>.902);
+ let info=s.mode===3?'第 '+(s.laps+1)+' 圈':(pref.bests[s.track.index]?'PB '+fmt(pref.bests[s.track.index]):'');
+ if(s.online)info=(s.mode===3?'第 '+(s.laps+1)+' 圈 · ':'')+(s.local?'同機練習':(s.ping??'–')+' ms');
+ else if(s.points>0||s.combo>0)info+='  '+round(s.points+s.combo)+' PT';
+ if($('record').textContent!==info)$('record').textContent=info;
+ let rank=s.mode===3?'<b>'+s.km.toFixed(s.km<10?2:s.km<100?1:0)+'</b> KM':s.mode===1?'<b>1</b> / 1':'<b>'+s.rank+'</b> / '+s.cars.length;if($('placing').innerHTML!==rank)$('placing').innerHTML=rank;
+ $('speed').textContent=round(m.v*3.6);$('timer').textContent=fmt(m.finish??s.elapsed);
+ $('tank').style.width=s.nitro*100+'%';let progress=limit(m.d/s.track.L*100,0,100);
+ $('metres').style.width=progress+'%';$('progress').textContent=floor(progress)+'%';
+ let center=!s.over&&s.manual&&m.v<.4&&s.count<=0?(matchMedia('(pointer:coarse),(max-width:900px)').matches?'按住油門':'按 W 起步'):s.over?'FINISH':s.count>0?min(3,Math.ceil(s.count))+'<small>'+s.track.name+'　'+(s.track.L/1000).toFixed(2)+' km</small>':s.elapsed<.64?'GO':'';
+ if($('centerMsg').innerHTML!==center)$('centerMsg').innerHTML=center;$('centerMsg').classList.toggle('pedalHint',s.manual&&m.v<.4&&s.count<=0);
+ $('feat').textContent=s.over?'':s.timer>0?s.msg:m.drift>.11?'甩尾  '+round(s.combo)+' PT':m.firing?'氮氣加速':m.draft>.33?'尾流蓄氣':'';
+ $('keyTips').style.opacity=s.elapsed>6?0:1;
+ drawMap(s)
+}
+const bindings={KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',KeyS:'brake',ArrowDown:'brake',Space:'drift',ShiftLeft:'nitro',ShiftRight:'nitro',ArrowUp:'nitro',KeyW:'nitro'};
+function hold(id,act){
+ if(act)pressed[id]=act;else delete pressed[id];
+ let active=Object.values(pressed);keys={};for(let a of active)keys[a]=true;
+ document.querySelectorAll('[data-action]').forEach(b=>b.classList.toggle('held',!!keys[b.dataset.action]))
+}
+for(let b of document.querySelectorAll('[data-action]')){
+ b.innerHTML=svg(b.dataset.action);
+ b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);hold(e.pointerId,b.dataset.action)};
+ b.onpointerup=b.onlostpointercapture=b.onpointercancel=e=>hold(e.pointerId,null)
+}
+addEventListener('keydown',e=>{
+ let k=e.code;if(!$('film').hidden)return;
+ if(!$('plateBooth').hidden){
+  if(k==='Escape'){e.preventDefault();plateUI.cancel()}
+  return
+ }
+ if(!$('paintBooth').hidden){
+  if(k==='Escape'){e.preventDefault();paintUI.cancel()}
+  return
+ }
+ if(k==='Escape'||k==='KeyP'){
+  if(e.repeat)return;e.preventDefault();
+  if(!$('modal').hidden){$('panel').querySelector('.close')?.click();return}
+  if(state==='racing')paused();return
+ }
+ if(!$('modal').hidden)return;
+ if(state==='garage'){
+  if(k==='ArrowLeft'||k==='ArrowRight'||k==='KeyA'||k==='KeyD'){
+   e.preventDefault();
+   select(pref.car+(k==='ArrowLeft'||k==='KeyA'?-1:1))
+  }
+  if(k==='PageUp'||k==='PageDown'){e.preventDefault();if(!e.repeat)pageTo(floor(pref.car/perPage)+(k==='PageDown'?1:-1))}
+  if(k==='Enter'&&!e.repeat&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();begin()}
+ }else if(state==='racing'){
+  if(bindings[k]){e.preventDefault();if(!e.repeat)hold(k,bindings[k])}
+  if(k==='KeyC'&&!e.repeat)changeCamera()
+ }
+});
+addEventListener('keyup',e=>{if(bindings[e.code])hold(e.code,null)});
+addEventListener('blur',()=>{clearKeys();if(state==='racing'&&!sim?.online)paused()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='racing'){clearKeys();if(!sim?.online)paused()}});
+window.addEventListener('resize',()=>{resize();if((state==='pause'||state==='finish')&&sim)viewRace(sim,0)});
+window.addEventListener('contextmenu',e=>e.preventDefault());
+function loop(now){
+ // Match the three seconds to real time even if rendering stalls on a phone.
+ let frameTime=max(0,(now-last)*.001);last=now;
+ let dt=sim?.count>0?min(frameTime,sim.count+.05):min(.23,frameTime);
+ if(state==='garage'&&dirty)garageRender();
+ if(state==='racing'){
+  let inputs=keys;
+  try{
+   const pads=navigator.getGamepads?.(),pad=pads&&Array.from(pads).find(c=>c?.connected&&c.mapping==='standard');
+   if(pad){
+    const axis=pad.axes[0];inputs={...keys,axis:Math.sign(axis)*max(0,abs(axis)-.11)/.89};
+    for(const [k,i] of [['throttle',7],['brake',6],['drift',1],['nitro',0]])if(pad.buttons[i]?.pressed)inputs[k]=true;
+    if(pad.buttons[9]?.pressed&&!sim.padPause){sim.padPause=true;paused()}
+    if(!pad.buttons[9]?.pressed)sim.padPause=false
+   }
+  }catch{}
+  if(state!=='racing'){requestAnimationFrame(loop);return}
+  if(sim.online){online.frame(sim,inputs,dt);adaptive(dt);viewRace(sim,min(dt,.1))}
+  else{
+  dt=gridMovie.tick(sim,now,dt);elapsed+=dt;
+  while(elapsed>=1/120&&!sim.over){step(sim,inputs,1/120,sfx);elapsed-=1/120}
+  if(!gridMovie.covering()){adaptive(dt);viewRace(sim,dt)}
+  }
+  drawStats(now);hud(sim);soundFrame();
+  if(sim.over&&!sim.online)endRace(sim)
+ }
+ requestAnimationFrame(loop)
+}
+select(pref.car);setSound();resize();introFilm.bind(async advance=>{
+ if(pref.sound)enableSound();
+ await initGL(advance);compatMode=!ready;gridMovie.warm();dirty=true;
+ if(!ready&&hero.decode)await Promise.race([packed.decoded(hero).catch(()=>{}),new Promise(ok=>setTimeout(ok,1400))]);
+ requestAnimationFrame(loop)
+});
+

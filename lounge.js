@@ -1,0 +1,147 @@
+"use strict";
+const lounge=(()=>{
+ const riders=`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v1M16 5a3.5 3.5 0 0 1 0 6.5M18 14a5 5 0 0 1 4 5v1"/></svg>`;
+ const entry=document.createElement('div');
+ entry.id='playRow';
+ $('start').before(entry);
+ entry.innerHTML=`<button id="multiPlay">${riders}${online.local?'同機練習':'多人連線'}</button>`;
+ entry.append($('start'));
+ $('multiPlay').onclick=()=>open();
+
+ const banner=document.createElement('div');
+ banner.id='netSignal';
+ banner.setAttribute('role','status');
+ $('app').append(banner);
+ function connection(message){
+  banner.textContent=message||'';
+  banner.hidden=!message;
+ }
+ connection('');
+ const leave=()=>online.leave();
+ const esc=value=>String(value??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+ const clean=value=>String(value).replace(/[^a-zA-Z0-9]/g,'').toUpperCase().slice(0,6);
+ const modeLabel=mode=>mode===3?'自由巡航':'單圈競速';
+ let mode,track,lastCode='';
+ function panel(title,html,back=null){
+  connection('');
+  dialog(title,`<div class="netBody">${html}</div>`,back);
+ }
+ function driver(style){
+  const n=Number.isInteger(style.model)&&carlist[style.model]?style.model:0;
+  const swatch=/^#[0-9a-f]{6}$/i.test(style.paint)?style.paint:carlist[n].color;
+  const image=fleet.children[n].querySelector('img').src;
+  return `<img alt="" src="${esc(image)}"><div class="netCar"><strong>${esc(style.plate)}</strong><small><i style="background:${swatch}"></i>${esc(carlist[n].full)}</small></div>`;
+ }
+ function open(code=''){
+  lastCode=clean(code);
+  mode=pref.mode===3?3:0;
+  track=tracks[pref.track]?pref.track:0;
+  menu();
+ }
+ function menu(){
+  panel(lastCode?'加入房間':online.local?'同機練習':'多人連線',`
+   ${online.local?'<div class="localNote">僅限同一台裝置。用同一瀏覽器開兩個視窗，建立房間後，從另一個視窗輸入房號。</div>':''}
+   <div class="netDriver">${driver({model:pref.car,plate:pref.plate,paint:paint[pref.car]})}<small>目前座駕</small></div>
+   <form class="netJoin" id="netJoin">
+    <input id="netCode" value="${lastCode}" aria-label="輸入六位房號" placeholder="輸入六位房號" maxlength="6" autocomplete="off" autocapitalize="characters" autocorrect="off" enterkeyhint="go" spellcheck="false">
+    <button id="netEnter" class="${lastCode?'primary':'secondary'}">加入房間</button>
+   </form>
+   <div id="netMode" class="tabs">${[0,3].map(m=>`<button data-mode="${m}" aria-pressed="${m===mode}">${modeLabel(m)}</button>`).join('')}</div>
+   <div id="netCourses">${tracks.map((t,i)=>`<button data-course="${i}" aria-pressed="${i===track}">${trackIcon(t)}<strong>${esc(t.name)}</strong><small>${(t.L/1000).toFixed(2)} km</small></button>`).join('')}</div>
+   <div class="actions"><button id="netCreate" class="secondary">建立房間</button><button id="netMatch" class="primary">${riders}快速配對</button></div>`,closePanel);
+  const field=$('netCode');
+  const sync=()=>{
+   field.value=clean(field.value);
+   $('netEnter').disabled=field.value.length!==6;
+  };
+  sync();
+  field.oninput=sync;
+  field.onkeydown=e=>{if(e.key!=='Escape')e.stopPropagation()};
+  $('netJoin').onsubmit=e=>{
+   e.preventDefault();
+   sync();
+   if(field.value.length!==6)return;
+   lastCode=field.value;
+   field.blur();
+   online.connect({kind:'join',code:lastCode,mode,track});
+  };
+  const pick=(group,key,change)=>{
+   const buttons=$(group).querySelectorAll('button');
+   buttons.forEach(b=>b.onclick=()=>{
+    change(Number(b.dataset[key]));
+    buttons.forEach(el=>el.setAttribute('aria-pressed',String(el===b)));
+   });
+  };
+  pick('netMode','mode',m=>mode=m);
+  pick('netCourses','course',i=>track=i);
+  $('netCreate').onclick=()=>{lastCode='';online.connect({kind:'create',mode,track})};
+  $('netMatch').onclick=()=>{lastCode='';online.connect({kind:'match',mode,track})};
+ }
+ function busy(message){
+  panel(online.local?'同機練習':'多人連線',`<div class="netWait" role="status"><i></i>${esc(message)}</div><button class="secondary netWide" id="netCancel">取消連線</button>`);
+  $('netCancel').onclick=leave;
+ }
+ function error(message){
+  panel('連線提示',`<p role="alert">${esc(message)}</p><div class="actions"><button class="secondary" id="netBack">回車庫</button><button class="primary" id="netRetry">重新選擇</button></div>`);
+  $('netBack').onclick=leave;
+  $('netRetry').onclick=()=>{leave();menu()};
+ }
+ async function copy(value,label){
+  const field=$('netManualCopy');
+  try{
+   await navigator.clipboard.writeText(value);
+   toast(`已複製${label}`);
+  }catch{
+   if(!field.isConnected)return;
+   field.hidden=false;
+   field.value=value;
+   field.focus();
+   field.select();
+   field.setSelectionRange(0,value.length);
+   toast('請長按文字複製');
+  }
+ }
+ function room(r,id){renderRoom(r,id,false)}
+ function results(r,id){renderRoom(r,id,true)}
+ function renderRoom(r,id,ended){
+  const me=r.players.find(p=>p.id===id);
+  const host=r.host===id;
+  const trackInfo=tracks[r.track];
+  const cruise=r.mode===3;
+  const players=[...r.players];
+  const active=players.filter(p=>p.online);
+  const allReady=active.length>=2&&players.every(p=>p.online&&(p.ready||p.id===r.host));
+  if(ended&&!cruise)players.sort((a,b)=>(a.rank||Infinity)-(b.rank||Infinity)||(a.finish??Infinity)-(b.finish??Infinity));
+  function row(p){
+   const rank=ended&&!cruise?`<b class="netRank">${Number.isInteger(p.rank)&&p.rank>0?p.rank:'–'}</b>`:'';
+   const state=ended?(cruise?(p.dnf?'已離開':'已結束'):(p.dnf||p.finish==null?'未完賽':fmt(p.finish))):
+    !p.online?'離線':r.quick?'已加入':p.id===r.host?'房主':p.ready?'已準備':'準備中';
+   const lit=ended?p.rank===1&&!cruise:p.online&&(p.ready||r.quick||p.id===r.host);
+   return `<div class="netDriver${p.id===id?' netSelf':''}">${rank}${driver(p.livery)}${p.id===id?'<em>你</em>':''}<span class="netState${lit?' lit':''}">${state}</span></div>`;
+  }
+  const hint=online.local&&active.length<2?'請在同一瀏覽器的另一個視窗'+(r.quick?'選擇相同賽道配對':'加入房間'):r.quick?(r.queueAt&&active.length>=2?'配對成功，即將自動出發':'配對成功後自動出發'):active.length<2?'等待另一名車手加入':!allReady?'等待所有車手準備就緒':host?'全員就緒，可以出發':'等待房主出發';
+  const best=ended&&!cruise?r.leaders?.[0]:null;
+  const record=Number.isFinite(best?.time)?'<div class="netHint">賽道最快單圈　'+esc(best.plate)+'　'+fmt(best.time)+'</div>':'';
+  const action=ended?'再來一場':host?(cruise?'出發巡航':'開始競速'):me?.ready?'取消準備':'準備就緒';
+  const actionButton=!ended&&r.quick?'':`<button class="primary" id="netGo" ${!ended&&host&&!allReady?'disabled':''}>${action}</button>`;
+  const invite=!ended&&!r.quick?`
+    <div class="netShare">
+     <button id="netCopy" aria-label="複製房號">房號 <strong>${clean(r.code)}</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg></button>
+     <button id="netLink">${online.local?'開啟第二視窗':'複製邀請連結'}</button>
+    </div><input id="netManualCopy" aria-label="長按複製" readonly hidden>`:'';
+  panel(ended?(cruise?'巡航結束':'比賽成績'):r.quick?'快速配對':online.local?'練習房間':'好友房間',`
+    <div class="netLocation">${trackIcon(trackInfo)}<strong>${esc(trackInfo.name)}</strong><small>${modeLabel(r.mode)}</small><span>${ended?players.length:active.length} 人</span></div>
+    ${invite}
+    <div class="netList">${players.map(row).join('')}</div>
+    ${ended?record:`<div class="netHint" role="status">${hint}</div>`}
+    <div class="actions"><button class="secondary" id="netLeave">${!ended&&r.quick?'取消配對':'離開房間'}</button>${actionButton}</div>`);
+  if(invite){
+   $('netCopy').onclick=()=>copy(clean(r.code),'房號');
+   $('netLink').onclick=()=>online.local?window.open(online.invite(),'_blank','noopener'):copy(online.invite(),'邀請連結');
+  }
+  $('netLeave').onclick=leave;
+  if(actionButton)$('netGo').onclick=()=>ended?online.rematch():host?online.start():online.ready(!me?.ready);
+ }
+ return {open,busy,error,room,results,connection};
+})();
+
