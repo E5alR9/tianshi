@@ -22,7 +22,7 @@ const icons={
 function svg(key){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">'+icons[key]+'</svg>'}
 for(let [id,n] of Object.entries({trophy:'cup',settings:'option',full:'full',music:'sound',deckicon:'car',flag:'flag',change:'edit',camera:'camera',pause:'pause',boostIcon:'nitro'}))$(id).innerHTML=svg(n);
 const saveKey='tianshi.v1',backupKey='tianshi.v1.backup',saveFileLimit=64*1024;
-const saveDefaults=()=>({car:0,track:0,level:1,mode:0,camera:0,sound:true,quality:1,bests:{},total:0,wins:0,crowns:0,jumps:0,top:0,savedCup:null,help:false,auto:true,touchMode:1,rigidTest:true});
+const saveDefaults=()=>({car:0,track:0,level:1,mode:0,camera:0,sound:true,quality:1,bests:{},total:0,wins:0,crowns:0,jumps:0,top:0,savedCup:null,help:false,auto:true,touchMode:1,rigidTest:true,rayTrace:false});
 // Portable saves use the game's original JSON shape. Only these fields cross
 // the file boundary. Session storage and the local music library stay separate.
 function readPortableSave(raw){
@@ -40,7 +40,7 @@ function readPortableSave(raw){
  for(const [key,hi] of Object.entries(ranges)){
   if(Object.hasOwn(file,key))save[key]=number(file[key],hi,true)
  }
- for(const key of ['sound','auto','help','fps','bgm','rigidTest']){
+ for(const key of ['sound','auto','help','fps','bgm','rigidTest','rayTrace']){
   if(Object.hasOwn(file,key)){requireValue(typeof file[key]==='boolean');save[key]=file[key]}
  }
  save.bgm??=true;save.vol=Object.hasOwn(file,'vol')?number(file.vol,1):.48;
@@ -90,6 +90,7 @@ const getSave=()=>{try{return JSON.parse(localStorage.getItem(saveKey))||{}}catc
 let pref=Object.assign(saveDefaults(),getSave());
 if(!Number.isInteger(pref.car)||!carlist[pref.car])pref.car=0;
 if(!Number.isInteger(pref.quality)||pref.quality<0||pref.quality>4)pref.quality=1;
+pref.rayTrace=pref.rayTrace===true;
 if(!Number.isInteger(pref.touchMode)||pref.touchMode<0||pref.touchMode>2)pref.touchMode=1;
 pref.plate=cleanPlate(pref.plate)||rollPlate();
 paint=carlist.map(({i})=>{
@@ -583,10 +584,12 @@ function gpuInfo(){
 }
 function config(back=closePanel){
  const row=(label,key,opt,n)=>'<div class="row"><span>'+label+'</span>'+switchset(key,opt,n)+'</div>';
- dialog('遊戲設定',(!sim?row('對手','level',['入門','標準','高手'],pref.level):'')+row('畫質','quality',['低','中','高','極高','最高'],pref.quality)+row('視角','cam',['追車','廣角'],pref.camera)+row('音效','snd',['關閉','開啟'],+pref.sound)+
- row('真實物理（測試）','realPhysics',['關閉','開啟'],+!!pref.rigidTest)+row('油門','driveStyle',['手動','自動'],+pref.auto)+row('觸控模式','touchDriveMode',['TouchDrive','重力感應','點擊轉向'],pref.touchMode)+(pref.touchMode===1?'<div class="row"><span>重力感應校正</span><div class="choices"><button id="tiltCalibration">啟用／校正</button></div></div>':'')+row('顯示 FPS','perfToggle',['關閉','開啟'],+!!pref.fps)+'<div class="row"><span>背景音樂</span><div class="choices"><button id="radioSettings">車載音樂</button></div></div><p class="device"><b id="resolution"></b><br><span id="renderer"></span></p>'+
- '<p><b>剛體巡航</b>　開啟後以實際物理引擎進行全部離線賽事，自由掉頭、倒車與真實碰撞。多人連線仍使用原本伺服器，直至新版驗證完成。<br></p><p><b>操作</b>　左右方向鍵或 A、D 轉向，按住空白鍵配合轉向甩尾，放開後出彎加速。手動油門用 W 或 ↑，Shift 使用氮氣，S 煞車，C 換視角，Esc 暫停。</p><p><b>觸控</b>　TouchDrive：自動加速與車道輔助，左右滑動選車道。重力感應：傾斜手機轉向，左半屏甩尾、右半屏點擊氮氣。點擊轉向：左／右半屏轉向，另有甩尾與氮氣控制。未允許感應時仍可使用方向鍵。藍色晶體補充氮氣，藍色加速帶衝刺，橘色斜坡飛躍。</p><div class="actions">'+(!sim?'<button class="secondary" id="againMovie">重播車剪</button>':'')+'<button class="primary" id="done">完成</button></div>',back);
+ dialog('遊戲設定',(!sim?row('對手','level',['入門','標準','高手'],pref.level):'')+row('畫質','quality',['低','中','高','極高','最高'],pref.quality)+row('行駛光追（最高畫質）','rayTraceToggle',['關閉','開啟'],+(pref.rayTrace&&pref.quality===4))+row('視角','cam',['追車','廣角'],pref.camera)+row('音效','snd',['關閉','開啟'],+pref.sound)+
+ row('真實物理（測試）','realPhysics',['關閉','開啟'],+!!pref.rigidTest)+row('油門','driveStyle',['手動','自動'],+pref.auto)+row('觸控模式','touchDriveMode',['TouchDrive','重力感應','點擊轉向'],pref.touchMode)+(pref.touchMode===1?'<div class="row"><span>重力感應校正</span><div class="choices"><button id="tiltCalibration">啟用／校正</button></div></div>':'')+row('顯示 FPS','perfToggle',['關閉','開啟'],+!!pref.fps)+'<div class="row"><span>背景音樂</span><div class="choices"><button id="radioSettings">車載音樂</button></div></div><p class="device"><b id="resolution"></b><br><span id="renderer"></span><br><span id="rayStatus"></span></p>'+
+ '<p><b>行駛光追（實驗）</b>　對鄰近車輛的三角形和局部路面運算光線交點，改善車身反射、路面反射與動態陰影；其餘環境仍使用一般渲染。不相容時自動回退。<br><a href="lab/raytrace/?w=640&amp;mesh=medium&amp;spp=24" target="_blank" rel="noopener" style="color:inherit">獨立 WebGPU 車庫光追展示</a></p><p><b>真實物理</b>　開啟後以實際物理引擎進行全部離線賽事，自由掉頭、倒車與真實碰撞。多人連線仍使用原本伺服器，直至新版驗證完成。<br></p><p><b>操作</b>　左右方向鍵或 A、D 轉向，按住空白鍵配合轉向甩尾，放開後出彎加速。手動油門用 W 或 ↑，Shift 使用氮氣，S 煞車，C 換視角，Esc 暫停。</p><p><b>觸控</b>　TouchDrive：自動加速與車道輔助，左右滑動選車道。重力感應：傾斜手機轉向，左半屏甩尾、右半屏點擊氮氣。點擊轉向：左／右半屏轉向，另有甩尾與氮氣控制。未允許感應時仍可使用方向鍵。藍色晶體補充氮氣，藍色加速帶衝刺，橘色斜坡飛躍。</p><div class="actions">'+(!sim?'<button class="secondary" id="againMovie">重播車剪</button>':'')+'<button class="primary" id="done">完成</button></div>',back);
  $('renderer').textContent=gpuInfo()+' · '+qualityProfile().label+(pref.quality===4?' · '+ '高階硬體目標':'');$('resolution').textContent='渲染解析度　'+renderSize();
+ const r=typeof rtStatus==='function'?rtStatus():null;
+ $('rayStatus').textContent='光追　'+(!pref.rayTrace?'已關閉':pref.quality!==4?'需要最高畫質':!sim?'進入賽道後啟用':r?.active?'運算中（'+r.cars+' 台車）':r?.state==='unsupported'?'裝置不支援，使用一般渲染':r?.state==='error'?'載入失敗，使用一般渲染':r?.state==='loading'?'正在載入加速資料':'準備中');
  $('radioSettings').onclick=()=>radio.show(()=>config(back));
  if($('againMovie'))$('againMovie').onclick=()=>{closePanel();introFilm.show(true)};
  listen('realPhysics',i=>{pref.rigidTest=!!i;persist();config(back);toast(pref.rigidTest?'下次開始將使用真實物理':'下次開始將回到正式賽事')});
@@ -595,6 +598,7 @@ function config(back=closePanel){
  listen('driveStyle',i=>{pref.auto=!!i;if(sim){controls();resize();viewRace(sim,0)}persist();config(back)});
  listen('perfToggle',i=>{pref.fps=!!i;fpsStart=0;persist();config(back)});
  if(!sim)listen('level',i=>{pref.level=i;persist();config(back)});
+ listen('rayTraceToggle',i=>{pref.rayTrace=!!i;if(i)pref.quality=4;renderScale=1;lowTime=fastTime=0;light=false;persist();resize();if(sim)viewRace(sim,0);config(back)});
  listen('quality',i=>{pref.quality=i;renderScale=1;lowTime=fastTime=0;light=false;persist();resize();if(sim)viewRace(sim,0);config(back)});
  listen('cam',i=>{pref.camera=i;persist();config(back)});
  listen('snd',i=>{pref.sound=!!i;setSound();if(pref.sound)enableSound();persist();config(back)});$('done').onclick=back

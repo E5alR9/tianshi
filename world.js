@@ -1464,7 +1464,7 @@ function drawWorld(s,cam,drivers=s.cars){
   scene.probe=makeStreetProbe()
  }
  const t=s.track,w=WP,n=t.N,{first,vbo,tile,signs,sun,illumination,probe}=scene;
- w.use();gl.bindBuffer(gl.ARRAY_BUFFER,vbo);
+ w.use();if(rtHybrid.active&&w===rtHybrid.programs?.world)w.u('rtEnabled',0);gl.bindBuffer(gl.ARRAY_BUFFER,vbo);
  for(let i=0;i<3;i++)w.a(['pos','shade','uv'][i],3,gl.FLOAT,false,36,12*i);
  for(const [unit,texture] of [[0,tile],[1,illumination.tex],[2,signs],[4,scene.sky],[7,scene.district||signs]]){
   gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,texture)
@@ -1537,6 +1537,7 @@ function drawWorld(s,cam,drivers=s.cars){
  }
  const len=profile.road;
  const behind=s.rigid?floor(len*.50):!cam.grid?7:s.count>2?len-10:s.count>1?floor(len*.5):7;
+ if(rtHybrid.active&&w===rtHybrid.programs?.world)rtBind(w,cam,null);
  scenery(floor(s.me.d/4)-behind,len)
 }
 function poly(a,col){

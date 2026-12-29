@@ -591,6 +591,173 @@ function program(v,f){
  gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
  return {use(){gl.useProgram(p)},unit(name,n){gl.uniform1i(gl.getUniformLocation(p,name),n)},a(name,count,t,n,stride,offset){let i=att[name]??(att[name]=gl.getAttribLocation(p,name));if(i>=0){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,count,t,n,stride,offset)}},u(name,...val){let l=un[name]??(un[name]=gl.getUniformLocation(p,name));gl['uniform'+val.length+'f'](l,...val)}}
 }
+/* Opt-in hybrid rays: actual existing far-LOD triangle BVH, bounded stackless
+ traversal on WebGL float textures. No extra CPU or GPU work while disabled. */
+const rtGLSL=`
+uniform sampler2D rtAtlas;
+uniform vec2 rtAtlasSize;
+uniform float rtEnabled,rtSkip;
+uniform vec4 rtCar[3],rtAxisX[3],rtAxisY[3],rtAxisZ[3],rtColor[3];
+uniform vec3 rtEye;
+uniform vec3 rtRoad[4];
+vec4 rtTex(float ix){return texture2D(rtAtlas,(vec2(mod(ix,rtAtlasSize.x),floor(ix/rtAtlasSize.x))+.5)/rtAtlasSize);}
+bool rtAabb(vec3 o,vec3 r,vec3 l,vec3 h,float tmax){
+ vec3 a=(l-o)*r,b=(h-o)*r,lo=min(a,b),hi=max(a,b);
+ return max(max(lo.x,lo.y),max(lo.z,.002))<=min(min(hi.x,hi.y),min(hi.z,tmax));
+}
+float rtTriangle(vec3 o,vec3 d,vec3 a,vec3 b,vec3 c,float best){
+ vec3 ab=b-a,ac=c-a,p=cross(d,ac);float det=dot(ab,p);
+ if(abs(det)<.0000001)return best;
+ vec3 s=o-a;float u=dot(s,p)/det;if(u<0.||u>1.)return best;
+ vec3 q=cross(s,ab);float v=dot(d,q)/det;if(v<0.||u+v>1.)return best;
+ float t=dot(ac,q)/det;return t>.012&&t<best?t:best;
+}
+vec3 rtMaterial(float m,vec3 paint) {
+ if(m<1.5)return paint;
+ if(m<2.5)return vec3(.055,.08,.12);
+ if(m==6.||m==7.)return vec3(.44,.48,.53);
+ if(m==8.)return vec3(.82,.93,1.);
+ if(m==9.||m==12.)return vec3(.85,.035,.025);
+ if(m==10.||m==17.)return vec3(.04,.047,.055);
+ return vec3(.095,.11,.13);
+}
+// Return actual hit colour and t, or tmax on miss. Geometric normal lights hits.
+vec4 rtCars(vec3 o,vec3 d,float tmax,float skip,bool shadow) {
+ vec4 hit=vec4(0.,0.,0.,tmax);
+ for(int k=0;k<3;k++){
+  vec4 ca=rtCar[k];if(ca.w<0.||abs(float(k)-skip)<.1)continue;
+  vec3 rel=o-ca.xyz;
+  if(dot(rel,rel)>36.*36.)continue;
+  vec3 x=rtAxisX[k].xyz,y=rtAxisY[k].xyz,z=rtAxisZ[k].xyz;
+  vec3 p=vec3(dot(rel,x),dot(rel,y),dot(rel,z));
+  vec3 v=vec3(dot(d,x),dot(d,y),dot(d,z));
+  vec3 inv=1./(v+vec3(.00000001));
+  float ix=ca.w;
+  vec4 rootA=rtTex(ix),rootB=rtTex(ix+1.);
+  if(!rtAabb(p,inv,rootA.xyz,rootB.xyz,hit.w))continue;
+  float end=rootB.w;
+  for(int j=0;j<224;j++){
+   if(ix>=end)break;
+   vec4 a=rtTex(ix),b=rtTex(ix+1.);
+   if(!rtAabb(p,inv,a.xyz,b.xyz,hit.w)){ix=b.w;continue;}
+   if(a.w<.5){ix+=2.;continue;}
+   for(int i=0;i<4;i++){
+    if(float(i)>=a.w)break;
+    float q=ix+2.+float(i)*3.;
+    vec4 t0=rtTex(q),t1=rtTex(q+1.),t2=rtTex(q+2.);
+    float t=rtTriangle(p,v,t0.xyz,t1.xyz,t2.xyz,hit.w);
+    if(t<hit.w){
+     if(shadow)return vec4(0.,0.,0.,t);
+     vec3 n=normalize(cross(t1.xyz-t0.xyz,t2.xyz-t0.xyz));
+     vec3 normal=x*n.x+y*n.y+z*n.z;
+     hit=vec4(rtMaterial(t0.w,rtColor[k].rgb)*(.45+.55*abs(normal.y)),t);
+    }
+   }
+   ix=b.w;
+  }
+ }
+ return hit;
+}
+vec4 rtReflect(vec3 o,vec3 d,float skip,vec3 fallback){
+ vec4 h=rtCars(o,d,32.,skip,false);
+ // Actual centreline/edge road samples make a local two-triangle road patch.
+ float ground=rtTriangle(o,d,rtRoad[0],rtRoad[1],rtRoad[2],h.w);
+ ground=rtTriangle(o,d,rtRoad[0],rtRoad[2],rtRoad[3],ground);
+ if(ground<h.w)return vec4(vec3(.11,.125,.15),ground);
+ if(h.w<31.99)return h;
+ return vec4(fallback,32.);
+}
+`;
+const rtHybrid={context:null,sources:null,phase:'off',detail:'',texture:null,programs:null,offsets:null,size:null,cars:[],road:[],active:false,load:null};
+function rtStatus(){return {requested:!!pref.rayTrace,eligible:pref.quality===4,active:!!sim&&!!pref.rayTrace&&pref.quality===4&&!!rtHybrid.active,state:!pref.rayTrace?'off':pref.quality!==4?'quality':rtHybrid.phase,detail:rtHybrid.detail,cars:rtHybrid.active?rtHybrid.cars.length:0}}
+function rtInit(v,f){Object.assign(rtHybrid,{context:gl,sources:[v,f],phase:'off',detail:'',texture:null,programs:null,offsets:null,size:null,cars:[],road:[],active:false,load:null})}
+function rtCompile(){
+ const [v,f]=rtHybrid.sources;
+ const inject=fragment=>fragment.replace('void main(){',rtGLSL+'\nvoid main(){');
+ const car=inject(f).replace('float hemi=smoothstep(-.8,.88,n.y),direct=max(dot(n,sun),0.)*lit;',`
+ float rts=1.;vec3 rtEnv=env;
+ if(rtEnabled>.5&&onRoad&&(m==1.||m==2.||m==6.||m==7.||m==12.)){
+  vec3 pos=rtEye+worldRay(eye)+n*.028;
+  vec4 h=rtReflect(pos,ray,rtSkip,env);
+  if(h.w<31.99)rtEnv=mix(env,h.rgb,.86);
+  if(dot(n,sun)>.001&&rtCars(pos,sun,24.,rtSkip,true).w<23.99)rts=.18;
+  env=rtEnv;
+ }
+ float hemi=smoothstep(-.8,.88,n.y),direct=max(dot(n,sun),0.)*lit*rts;`).replace('if(uHasLocal>.5)clearEnv=pow(max(textureCube(uLocalEnv,ray,.55).rgb,vec3(0.)),vec3(2.2));','if(uHasLocal>.5)clearEnv=pow(max(textureCube(uLocalEnv,ray,.55).rgb,vec3(0.)),vec3(2.2)); if(rtEnabled>.5&&onRoad)clearEnv=pow(max(rtEnv,vec3(0.)),vec3(2.2));').replace('specSun=warm*lit*','specSun=warm*lit*rts*');
+ const world=inject(envF).replace('float shade=driverShadows(info.xy,0.);',`
+ float shade=driverShadows(info.xy,0.);
+ if(rtEnabled>.5&&depth<36.){
+   vec3 ro=worldPos+vec3(0.,.025,0.);
+   // Asphalt is rough; only visibly damp patches retain coherent vehicle reflections.
+   float damp=smoothstep(.40,.94,wet);
+   float fres=.04+.96*pow(1.-max(view.y,0.),5.);
+   float spread=mix(.11,.024,damp);
+   vec3 side=normalize(cross(reflected,vec3(0.,1.,0.))+vec3(.00001,0.,0.)),forward=cross(side,reflected);
+   vec3 refl=vec3(0.);float coverage=0.;
+   for(int k=0;k<3;k++){
+     float a=float(k)*2.094395;vec3 ray=normalize(reflected+spread*(cos(a)*side+sin(a)*forward));
+     if(k==0)ray=reflected;
+     vec4 h=rtCars(ro,ray,24.,-1.,false);
+     if(h.w<23.99){float weight=1.-smoothstep(9.,24.,h.w);refl+=h.rgb*weight;coverage+=weight;}
+   }
+   float gloss=(.025+.19*damp)*(.35+.65*fres);
+   if(coverage>.0001)c=mix(c,refl/coverage,gloss*(coverage/3.));
+   // Finite solar disk approximated with deterministic angular samples.
+   if(night<.5){
+    vec3 l=normalize(sun),a=normalize(cross(l,vec3(0.,1.,0.))),b=cross(l,a);
+    float umbra=0.;
+    for(int k=0;k<3;k++){
+      float angle=float(k)*2.094395;vec3 dir=normalize(l+.031*(a*cos(angle)+b*sin(angle)));
+      if(rtCars(ro,dir,24.,-1.,true).w<23.99)umbra+=1./3.;
+    }
+    shade=max(shade*.78,.48*umbra);
+   }
+ }`);
+ const programs={car:program(v,car),world:program(envV,world)};
+ programs.car.use();for(const [n,u] of [['uStreet',0],['uPlate',1],['uLocalEnv',3],['uGarageSky',4],['rtAtlas',8]])programs.car.unit(n,u);
+ programs.world.use();for(const [n,u] of [['surface',0],['lightMap',1],['signMap',2],['skyPlate',4],['streetEnv',5],['coastMirror',6],['districtMap',7],['rtAtlas',8]])programs.world.unit(n,u);
+ return programs;
+}
+function rtPrepare(){
+ if(!pref.rayTrace||pref.quality!==4||!ready||!rtHybrid.sources)return false;
+ if(rtHybrid.phase==='ready')return true;
+ if(rtHybrid.load||rtHybrid.phase==='unsupported'||rtHybrid.phase==='error')return false;
+ if(!gl.getExtension('OES_texture_float')||gl.getParameter(gl.MAX_TEXTURE_IMAGE_UNITS)<9||gl.getParameter(gl.MAX_FRAGMENT_UNIFORM_VECTORS)<64||!globalThis.DecompressionStream){rtHybrid.phase='unsupported';rtHybrid.detail='Float-texture ray traversal unavailable';return false}
+ const context=gl;rtHybrid.phase='loading';rtHybrid.detail='Loading triangle acceleration data';
+ rtHybrid.load=assets.read('media/rtfleet.bin',true).then(async blob=>new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()).then(data=>{
+  if(gl!==context||gl.isContextLost())return;
+  const meta=new Uint32Array(data,0,27),width=meta[0],height=meta[1];
+  if(Math.max(width,height)>gl.getParameter(gl.MAX_TEXTURE_SIZE))throw Error('Ray atlas exceeds texture capacity');
+  const tex=gl.createTexture();gl.activeTexture(gl.TEXTURE8);gl.bindTexture(gl.TEXTURE_2D,tex);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,width,height,0,gl.RGBA,gl.FLOAT,new Float32Array(data,108));gl.activeTexture(gl.TEXTURE0);
+  if(gl.getError()!==gl.NO_ERROR)throw Error('Ray texture upload failed');
+  rtHybrid.programs=rtCompile();rtHybrid.texture=tex;rtHybrid.size=[width,height];rtHybrid.offsets=[...meta.slice(2)];rtHybrid.phase='ready';rtHybrid.detail='Triangle rays: nearest 3 car LODs and local road patch';dirty=true;
+ }).catch(e=>{if(gl!==context)return;rtHybrid.phase='error';rtHybrid.detail=e.message;console.warn('Ray tracing fallback',e)}).finally(()=>{if(gl===context)rtHybrid.load=null});
+ return false;
+}
+function rtScene(s,cam,group){
+ const {track:t,me}=s;rtHybrid.active=rtPrepare();
+ if(!rtHybrid.active)return false;
+ const candidates=[me,...group.filter(c=>c!==me).sort((a,b)=>Math.abs(a.d-me.d)-Math.abs(b.d-me.d))].slice(0,3);
+ rtHybrid.cars=candidates.map(c=>{
+  const pose=carPose(t,c,cam),axes=[[1,0,0],[0,1,0],[0,0,1]].map(a=>pose.mat(a));
+  const basis=[0,1,2].map(i=>axes.map(a=>a[i]));
+  const id=c.model.i,selected=paint[id],hex=c.livery?.paint||(c===me?(typeof selected==='string'?selected:carlist[selected]?.color):null)||carlist[id].color;
+  const col=parseInt(hex.slice(1),16);return {c,center:[pose.a.x,pose.a.y,pose.a.z,rtHybrid.offsets[id]],basis,color:[(col>>16)/255,(col>>8&255)/255,(col&255)/255,1]};
+ });
+ rtHybrid.road=[[-12,-t.width],[-12,t.width],[12,t.width],[12,-t.width]].map(([d,x])=>{let q=t.view(me.d+d,x,0);return [q.x,q.y,q.z]});
+ return true;
+}
+function rtBind(p,cam,driver){
+ const enabled=rtHybrid.active&&rtHybrid.programs&&p&&(p===rtHybrid.programs.world||p===rtHybrid.programs.car);
+ if(!enabled)return;
+ gl.activeTexture(gl.TEXTURE8);gl.bindTexture(gl.TEXTURE_2D,rtHybrid.texture);gl.activeTexture(gl.TEXTURE0);
+ p.u('rtEnabled',1);p.u('rtAtlasSize',...rtHybrid.size);p.u('rtSkip',rtHybrid.cars.findIndex(x=>x.c===driver));p.u('rtEye',cam.p.x,cam.p.y,cam.p.z);
+ for(let i=0;i<3;i++){const c=rtHybrid.cars[i];p.u('rtCar['+i+']',...(c?.center||[0,0,0,-1]));if(c){for(let j=0;j<3;j++)p.u('rtAxis'+['X','Y','Z'][j]+'['+i+']',...c.basis[j],0);p.u('rtColor['+i+']',...c.color);}}
+ for(let i=0;i<4;i++)p.u('rtRoad['+i+']',...rtHybrid.road[i]);
+}
+
 function upload(buf,near=true){
  let [n,count]=new Uint32Array(buf,0,2);
  const wide=buf.byteLength===20+n*12+count*4;
@@ -680,7 +847,7 @@ async function initGL(advance=()=>{}){
    progress(mesh(selected,true).catch(()=>null)),...carlist.map(c=>progress(mesh(c.i,false)))
   ]);
   if(generation!==glGeneration||gl.isContextLost())return;
-  CP=program(v,f);WP=program(envV,envF);tyreContactFX.prepare();
+  CP=program(v,f);WP=program(envV,envF);rtInit(v,f);tyreContactFX.prepare();
   WP.use();
   for(const [name,unit] of [['surface',0],['lightMap',1],['signMap',2],['skyPlate',4],['streetEnv',5]])WP.unit(name,unit);
   plates.clear();CP.use();CP.unit('uStreet',0);CP.unit('uPlate',1);CP.unit('uLocalEnv',3);CP.unit('uGarageSky',4);
@@ -1086,6 +1253,8 @@ function viewRace(s,dt){
  const group=visibleDrivers(s,cam);
  if(ready){
   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  const baseCP=CP,baseWP=WP;const rt=rtScene(s,cam,group);if(rt){CP=rtHybrid.programs.car;WP=rtHybrid.programs.world;}
+  try{
   drawWorld(s,cam,s.online?[m,...group.filter(c=>c!==m)]:s.cars);
   tyreContactFX.draw(s,cam);
   // Draw opaque surfaces first so a passing driver cannot erase the player.
@@ -1098,9 +1267,11 @@ function viewRace(s,dt){
     gl.enable(gl.BLEND);gl.blendColor(0,0,0,fade);
     gl.blendFunc(gl.CONSTANT_ALPHA,gl.ONE_MINUS_CONSTANT_ALPHA)
    }
+   if(rt){CP.use();rtBind(CP,cam,c)}
    renderCar(c.model.i,mat(cam.r),mat(cam.u),mat(cam.f),v,cam.lens,c.spin,c.drift>0||c.braking,c.turbo,t.index===1?1:0,false,c!==m,c,cam.y,isTunnel(t,c.d),dt,cam.pitch);
    if(fade)gl.disable(gl.BLEND)
   }
+  }finally{CP=baseCP;WP=baseWP;}
  }else fallbackRoad(s,cam,group);
  if(!cam.grid&&!s.rigid)drawEffects(s,cam,group,dt)
 }
