@@ -1392,3 +1392,114 @@ select(pref.car);setSound();resize();introFilm.bind(async advance=>{
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});
   else install();
 })();
+
+/* Astra garage customization hub. Append after game.js, independently of brand catalogue.
+   Retains every underlying control and its actual original handlers. */
+;(()=>{
+  const hubId='customizeCarOpen';
+  let activeSource=null;
+  const ids=[
+    {key:'paint',trigger:'openPaint',booth:'paintBooth',cancel:'paintCancel',title:'車身烤漆',detail:'顏色、飽和度與亮度'},
+    {key:'rim',trigger:'openRims',booth:'rimBooth',cancel:'rimCancel',title:'輪圈工坊',detail:'選擇已支援的實體輪圈款式'},
+    {key:'plate',trigger:'openPlate',booth:'plateBooth',cancel:'plateCancel',title:'自訂車牌',detail:'全車共用的車牌號碼'}
+  ];
+  const q=id=>document.getElementById(id);
+  const node=(t,k,s)=>{let e=document.createElement(t);if(k)e.className=k;if(s!==undefined)e.textContent=s;return e};
+  function btn(k,s,f){const b=node('button',k,s);b.type='button';b.addEventListener('click',f);return b}
+  function focusHub(){q(hubId)?.focus({preventScroll:true})}
+  function closeHub(){closePanel();focusHub()}
+  function boothOpen(){return ids.some(x=>q(x.booth)&&!q(x.booth).hidden)}
+  function openHub(restoreKey){
+    if(state!=='garage'||boothOpen()||!q('modal').hidden)return;
+    rimUI?.update();
+    dialog('自訂車輛','<div id="customizeCarPage" class="customizeCarPage"></div>',closeHub);
+    const page=q('customizeCarPage');
+    const car=carlist[pref.car];
+    const summary=node('div','customizeCarSummary');
+    summary.append(node('small','customizeCarEyebrow','目前座駕'),node('strong','customizeCarModel',car?.full||'目前車輛'));
+    page.append(summary,node('p','customizeCarHint','選擇要調整的項目。原有烤漆、輪圈和車牌工坊會開啟；變更仍由原工坊儲存。'));
+    const list=node('div','customizeCarList');
+    for(const def of ids){
+      const original=q(def.trigger);
+      if(!original||!q(def.booth))continue;
+      const disabled=original.disabled;
+      const card=btn('customizeCategory',undefined,()=>{
+        if(original.disabled)return;
+        closePanel();activeSource=def.key;original.click();
+        // Keep the original opening path authoritative; if it refuses,
+        // return to this category page without fabricating success.
+        if(q(def.booth).hidden){activeSource=null;openHub(def.key)}
+      });
+      card.dataset.customizeCategory=def.key;card.disabled=disabled;
+      card.setAttribute('aria-controls',def.booth);
+      let value='';
+      const icon=node('span','customizeCategoryIcon');
+      icon.setAttribute('aria-hidden','true');
+      if(def.key==='paint'){
+        value=paint[pref.car]||q('paintCode')?.textContent||'';
+        icon.classList.add('customizeSwatch');
+        if(/^#[0-9a-f]{6}$/i.test(value))icon.style.setProperty('--customize-swatch',value);
+      }else if(def.key==='rim'){
+        value=q('rimLabel')?.textContent||'';
+        if(original.querySelector('svg'))icon.append(original.querySelector('svg').cloneNode(true));
+        else icon.textContent='◉';
+      }else{
+        value=pref.plate||q('plateLabel')?.textContent||'';
+        icon.classList.add('customizePlateIcon');icon.textContent='REG';
+      }
+      const middle=node('div','customizeCategoryText');
+      middle.append(node('strong','customizeCategoryTitle',def.title),node('small','customizeCategoryDetail',disabled?(original.title||'目前車型不支援此功能'):def.detail));
+      const tail=node('span','customizeCategoryValue',value||'');
+      const arrow=node('span','customizeCategoryArrow',disabled?'—':'›');arrow.setAttribute('aria-hidden','true');
+      card.append(icon,middle,tail,arrow);
+      if(disabled)card.setAttribute('aria-label',def.title+'，'+(original.title||'目前不支援'));
+      list.append(card);
+    }
+    page.append(list);
+    const exit=btn('customizeExit','返回車庫',closeHub);page.append(exit);
+    const choices=[...list.querySelectorAll('button:not(:disabled)')];
+    (choices.find(b=>b.dataset.customizeCategory===restoreKey)||choices[0]||exit).focus({preventScroll:true});
+  }
+  function install(){
+    const colors=q('colors');
+    if(!colors||q(hubId))return;
+    const triggers=ids.filter(d=>q(d.trigger)&&q(d.booth)&&q(d.cancel));
+    if(!triggers.length)return;
+    const open=btn('customizeCarOpen','自訂車輛',()=>openHub());
+    open.id=hubId;open.setAttribute('aria-haspopup','dialog');open.setAttribute('aria-label','開啟自訂車輛分類');
+    const icon=node('span','customizeOpenIcon','＋');icon.setAttribute('aria-hidden','true');open.prepend(icon);
+    const arrow=node('span','customizeOpenArrow','›');arrow.setAttribute('aria-hidden','true');open.append(arrow);
+    colors.prepend(open);
+    for(const d of triggers){
+      // The old nodes stay in the DOM (hooks, disabled state, labels and
+      // onclick handlers remain intact); the hub is their only visible entry.
+      const trigger=q(d.trigger);trigger.hidden=true;
+      const booth=q(d.booth),header=booth.querySelector('.paintHead');
+      if(header&&!header.querySelector('.customizeBackToHub')){
+        const back=btn('customizeBackToHub','‹ 自訂分類',()=>{
+          q(d.cancel).click();
+          if(booth.hidden)openHub(d.key);
+        });
+        back.title='取消未儲存的變更並返回自訂分類';
+        back.setAttribute('aria-label','取消未儲存的變更並返回自訂分類');
+        header.append(back);
+      }
+    }
+    // The original Save/Cancel and Escape preserve their original garage
+    // return behaviour. Restore focus to the now-visible single entry.
+    if('MutationObserver' in window){
+      let wasOpen=boothOpen();
+      const obs=new MutationObserver(()=>{
+        const now=boothOpen();
+        if(!now&&activeSource){
+          const key=activeSource;activeSource=null;
+          if(q('modal')?.hidden&&state==='garage')openHub(key);
+        }else if(wasOpen&&!now&&q('modal')?.hidden&&state==='garage')focusHub();
+        wasOpen=now;
+      });
+      triggers.forEach(d=>obs.observe(q(d.booth),{attributes:true,attributeFilter:['hidden']}));
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});
+  else install();
+})();

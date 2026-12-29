@@ -405,3 +405,64 @@
   #brandCatalog .brandCatalogCount{font-size:10px}
 }
 #brandCatalog .brandCatalogVariant{justify-content:start;color:#e1f2ff;background:#274056;border:1px solid #70b5e24a;border-radius:4px;padding:2px 5px;font-size:10px;white-space:normal;text-align:left}
+
+/* Standalone UI styles; append after existing lounge and catalogue styles. */
+#colors:has(#customizeCarOpen){gap:0}
+#customizeCarOpen{display:inline-flex;align-items:center;justify-content:center;gap:.55em;white-space:nowrap;
+  height:clamp(39px,5.7vh,56px);padding:0 .95em;min-width:0;font-size:clamp(13px,1.1vw,19px);
+  letter-spacing:.07em;border-radius:8px;background:linear-gradient(125deg,#25374deb,#0c1a2ceb);
+  box-shadow:inset 0 0 0 1px #92abca70,0 4px 12px #09122144;color:#fff
+}
+#customizeCarOpen .customizeOpenIcon{color:var(--accent);font-size:1.22em;line-height:1;font-weight:900}
+#customizeCarOpen .customizeOpenArrow{margin-left:.2em;color:#c0d3e7;font-size:1.34em;line-height:1}
+#customizeCarOpen:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#panel:has(#customizeCarPage){width:min(540px,94vw);max-width:100%;background:linear-gradient(150deg,#19283c,#0d1624);overflow:auto}
+#customizeCarPage{display:grid;gap:13px;min-width:0}
+#customizeCarPage .customizeCarSummary{display:grid;gap:4px;padding:12px;border-radius:9px;background:#22354b;border:1px solid #96b0cc40;min-width:0}
+#customizeCarPage .customizeCarEyebrow{font-size:11px;color:#aebfd4;letter-spacing:.1em}
+#customizeCarPage .customizeCarModel{font-size:clamp(18px,2.5vmin,26px);line-height:1.2;color:#ffdf65;overflow-wrap:anywhere}
+#panel #customizeCarPage .customizeCarHint{margin:0;line-height:1.45;color:#cbdcee;font-size:clamp(12px,1.8vmin,14px)}
+#customizeCarPage .customizeCarList{display:grid;gap:8px;min-width:0}
+#customizeCarPage .customizeCategory{
+  display:grid;grid-template-columns:38px minmax(0,1fr) auto 15px;gap:10px;align-items:center;text-align:left;
+  min-height:70px;padding:10px;background:linear-gradient(135deg,#25394f,#142133);border:1px solid #8aa6c648;
+  border-radius:9px;color:#fff;min-width:0;touch-action:pan-y
+}
+#customizeCarPage .customizeCategory:disabled{opacity:.67;cursor:not-allowed;border-style:dashed;background:#141e2c}
+#customizeCarPage .customizeCategoryIcon{width:36px;height:36px;display:grid;place-items:center;border-radius:7px;
+  background:#0d1929;border:1px solid #8ca9c54f;color:#b8d5ef;font-weight:900;
+}
+#customizeCarPage .customizeCategoryIcon svg{width:27px;height:27px;stroke:#ffd83f;fill:none}
+#customizeCarPage .customizeSwatch{background:linear-gradient(135deg,#fff5,transparent 70%),var(--customize-swatch,#243348);border-color:#e1eef8aa}
+#customizeCarPage .customizePlateIcon{letter-spacing:.02em;font-size:12px;font-family:ui-monospace,monospace}
+#customizeCarPage .customizeCategoryText{display:grid;gap:4px;min-width:0}
+#customizeCarPage .customizeCategoryTitle{font-size:clamp(15px,2.15vmin,19px);color:#f7fbff;line-height:1.25;overflow-wrap:anywhere}
+#customizeCarPage .customizeCategoryDetail{font-size:clamp(11px,1.65vmin,13px);line-height:1.35;text-align:left;color:#b8cbe0;overflow-wrap:anywhere}
+#customizeCarPage .customizeCategoryValue{font:700 clamp(11px,1.75vmin,14px)/1.3 Race,system-ui,sans-serif;text-align:right;color:#f9e5a0;overflow-wrap:anywhere;max-width:100%}
+#customizeCarPage .customizeCategoryArrow{font-size:24px;font-weight:800;color:#b8cde6}
+#customizeCarPage .customizeCategory:disabled .customizeCategoryValue{color:#c5ccda}
+#customizeCarPage .customizeExit{min-height:43px;border-radius:8px;background:#23364b;border:1px solid #8daac947;font-size:14px}
+#customizeCarPage button:focus-visible,.customizeBackToHub:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#paintBooth .paintHead:has(.customizeBackToHub),#rimBooth .paintHead:has(.customizeBackToHub),#plateBooth .paintHead:has(.customizeBackToHub){flex-wrap:wrap;gap:5px}
+.paintHead .customizeBackToHub{margin-left:auto;padding:5px 8px;border-radius:6px;color:#f8e08a;background:#182a40;border:1px solid #eac95d65;font-size:clamp(10px,1.55vmin,13px);white-space:nowrap;min-height:30px;touch-action:manipulation}
+@media(orientation:portrait){
+  #customizeCarOpen{height:clamp(34px,4.75vh,46px);font-size:clamp(12px,3.25vw,16px);padding:0 .82em}
+  #garage:has(#turnArea.fixed) #colors:has(#customizeCarOpen){left:50%}
+  #customizeCarPage{gap:10px}
+  #customizeCarPage .customizeCategory{min-height:66px;gap:7px;padding:8px;grid-template-columns:33px minmax(0,1fr) minmax(0,78px) 11px}
+  #customizeCarPage .customizeCategoryIcon{height:32px;width:32px}
+}
+@media(max-width:350px) and (orientation:portrait){
+  #customizeCarPage .customizeCategory{grid-template-columns:30px minmax(0,1fr) 10px;gap:6px}
+  #customizeCarPage .customizeCategoryIcon{height:28px;width:28px;grid-row:span 2}
+  #customizeCarPage .customizeCategoryValue{grid-column:2;text-align:left;justify-content:start}
+  #customizeCarPage .customizeCategoryArrow{grid-row:1;grid-column:3}
+}
+@media(orientation:landscape) and (max-height:500px){
+  #customizeCarOpen{height:clamp(30px,8.9vh,40px);font-size:12px;gap:.45em}
+  #customizeCarPage{gap:8px}
+  #customizeCarPage .customizeCategory{min-height:51px;padding:6px 9px}
+  #customizeCarPage .customizeCarSummary{padding:7px 10px}
+  #customizeCarPage .customizeExit{min-height:36px}
+  .paintHead .customizeBackToHub{min-height:24px;padding:3px 5px}
+}
