@@ -510,17 +510,17 @@ const garagePointers=new Map();
 const pinchDistance=()=>{const [a,b]=[...garagePointers.values()];return a&&b?Math.hypot(a.x-b.x,a.y-b.y):0};
 turn.onpointerdown=e=>{
  if(!ready)return;turn.setPointerCapture(e.pointerId);
- garagePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});drag=e.clientX;gyro=0
+ garagePointers.set(e.pointerId,{x:e.clientX,y:e.clientY,time:e.timeStamp});drag=e.clientX;gyro=0
 };
 turn.onpointermove=e=>{
  if(!garagePointers.has(e.pointerId))return;
  const prev=garagePointers.get(e.pointerId),before=pinchDistance();
- garagePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ garagePointers.set(e.pointerId,{x:e.clientX,y:e.clientY,time:e.timeStamp});
  if(garagePointers.size>1){const after=pinchDistance();if(before>5)garageZoom=limit(garageZoom*after/before,.75,1.30);gyro=0}
- else{gyro=(e.clientX-prev.x)*.009;yaw+=gyro;drag=e.clientX}
+ else{const delta=(e.clientX-prev.x)*.009,ms=limit(e.timeStamp-prev.time,8,80);yaw+=delta;gyro=mix(gyro,limit(delta*16.6667/ms,-.038,.038),.72);drag=e.clientX}
  dirty=true
 };
-turn.onlostpointercapture=e=>{garagePointers.delete(e.pointerId);drag=garagePointers.size?[...garagePointers.values()][0].x:null;gyro=limit(gyro,-.038,.038)};
+turn.onlostpointercapture=e=>{const prev=garagePointers.get(e.pointerId);garagePointers.delete(e.pointerId);drag=garagePointers.size?[...garagePointers.values()][0].x:null;gyro=prev&&e.timeStamp-prev.time<120?limit(gyro,-.038,.038):0;dirty=true};
 turn.onpointercancel=e=>{garagePointers.delete(e.pointerId);if(!garagePointers.size){drag=null;gyro=0}};
 turn.addEventListener('wheel',e=>{if(!ready)return;e.preventDefault();garageZoom=limit(garageZoom*Math.exp(-e.deltaY*.001),.75,1.30);dirty=true},{passive:false});
 turn.ondblclick=()=>{yaw=.611;garageZoom=1;gyro=0;dirty=true};
@@ -1032,10 +1032,17 @@ function loop(now){
  let frameTime=max(0,(now-last)*.001);last=now;
  let dt=sim?.count>0?min(frameTime,sim.count+.05):min(.23,frameTime);
  if(state==='garage'){
-  if(ready&&!dirty&&drag===null&&$('modal').hidden&&!document.hidden&&$('film').hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&now-garageLastOrbit>85){
-   yaw+=.0019;dirty=true;garageLastOrbit=now
-  }
-  if(dirty)garageRender();
+  // Respond on every available animation frame, not a fixed 85ms timer.
+  // Preserve the original idle angular speed independent of actual display Hz.
+  const active=ready&&$('modal').hidden&&!document.hidden&&$('film').hidden;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const orbitDt=min(frameTime,.067);
+  if(active&&drag===null&&!reduced&&orbitDt>0){
+   if(abs(gyro)>.0005){const decay=Math.pow(.927,orbitDt*60);yaw+=gyro*(1-decay)/(1-.927);gyro*=decay}
+   else{gyro=0;yaw+=orbitDt*(.0019/.085)}
+   dirty=true;
+  }else if(!active||reduced){if(drag===null)gyro=0}
+  if(dirty&&!document.hidden)garageRender();
  }
  if(state==='racing'){
   if(pressed[touchNitroKey]&&sim.nitro<=.022)hold(touchNitroKey,null);

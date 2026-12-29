@@ -995,7 +995,7 @@ function renderCar(id,r,u,d,center,lens,wheel=0,brake=0,jet=0,night=0,reflection
   gl.depthMask(true);gl.disable(gl.BLEND)
  }
 }
-let yaw=.611,gyro=0,drag=null,garageAnim=0,garageZoom=1,garageLastOrbit=0;
+let yaw=.611,gyro=0,drag=null,garageAnim=0,garageZoom=1;
 // Front LED centres for the five coachbuilt cars, in vehicle-local metres.
 const fleetHeadlamps=[[.586,-2.339,.497],[.723,-2.613,.578],[.589,-2.008,.634],[.798,-1.935,.679],[.655,-2.392,.400]];
 // Bodywork and endplates extend beyond the wheelbase. Fit their perspective
@@ -1003,12 +1003,12 @@ const fleetHeadlamps=[[.586,-2.339,.497],[.723,-2.613,.578],[.589,-2.008,.634],[
 const fleetBounds=[[1.23,-2.53,2.46,1.35],[1.28,-2.78,2.50,1.20],
  [1.18,-2.15,2.04,1.66],[1.10,-2.36,2.40,1.05],[1.014,-2.705,2.407,1.363]];
 function garageRender(){
- if(!dirty&&abs(gyro)<.0005)return;
+ if(!dirty)return;
  ctx.clearRect(0,0,W,H);
- if(!ready){$("app").classList.remove("astra-studio");return;}
+ if(!ready){$("app").classList.remove("astra-studio");dirty=false;return;}
  hero.hidden=true;lacquer2D.off();
- if(!drag){yaw+=gyro;gyro*=.927}
- dirty=abs(gyro)>.0005||!!drag;
+ // Camera state is advanced by the rAF clock, not by the renderer.
+ dirty=false;
  const b=plinth.getBoundingClientRect(),w=b.width,cy=b.top+b.height/2;
  let cx=b.left+w/2;
  let pitch=.137+.028*(1-sin(yaw)*sin(yaw)),q=sin(yaw),s=cos(yaw),a=sin(pitch),c=cos(pitch);
