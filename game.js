@@ -966,6 +966,17 @@ async function startRace(netRace=null,trial=false,environmentOverride=null,repla
  try{
   if(real&&!window.TianshiRigid)await bounded(loadRigidRuntime());
   if(!live())return null;
+  // Paired physical model only with exact near AND far geometry from the same release.
+  if(real&&ids.includes(1)){
+   const pair='kairo-tuck-b5m-0190f621-f2485b9b';
+   if(window.TianshiRigid.kairoPairRevision!==pair||!globalThis.crypto?.subtle)throw Error('KAIRO_PAIR_REQUIRED');
+   const bytes=await bounded(Promise.all([mesh(1,true),mesh(1,false)]));
+   if(!live())return null;
+   const hashes=await bounded(Promise.all(bytes.map(async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),v=>v.toString(16).padStart(2,'0')).join(''))));
+   if(!live())return null;
+   if(hashes[0]!=='0190f6215db380dcf599ce96e9143d11bf993662f088c391d589c33cfdef059d'||hashes[1]!=='f2485b9b3ab807654ecae152166b4a00be7806173eb578ac58ab75e41bd77b7a')throw Error('KAIRO_PAIR_MISMATCH');
+   prepared.kairoSuspensionRevision=pair;
+  }
  if(real){try{if(trial===true||pref.mode===3&&!trial?.sprint||trial?.longRoute&&sim.mode===3){sim.mode=3;sim.count=trial===true?0:3}sim.rigid=window.TianshiRigid.mode(sim)}catch(e){throw e}}
 
   finish('物理已準備');controls();
