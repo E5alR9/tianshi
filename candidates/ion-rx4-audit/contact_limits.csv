@@ -1,0 +1,17 @@
+lod,wheel,rack_rad,wheel_angle_deg,first_any_contact_mm,first_paint_contact_mm
+near,FR,-0.52,-35.87,0,0
+near,FR,0,0.0,0,78
+near,FR,0.52,25.35,0,70
+near,FL,-0.52,-25.35,0,70
+near,FL,0,0.0,0,78
+near,FL,0.52,35.87,0,0
+near,RR,0.0,0.0,0,78
+near,RL,0.0,0.0,0,78
+far,FR,-0.52,-35.87,0,0
+far,FR,0,0.0,0,82
+far,FR,0.52,25.35,0,78
+far,FL,-0.52,-25.35,0,78
+far,FL,0,0.0,0,82
+far,FL,0.52,35.87,0,0
+far,RR,0.0,0.0,0,80
+far,RL,0.0,0.0,0,80

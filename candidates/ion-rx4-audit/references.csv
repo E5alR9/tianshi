@@ -1,0 +1,9 @@
+vehicle,item,value,category,source
+ION RX4,輪拱間隙,無官方值,原創虛構車,media/physics0.bin source=fictional
+Toyota GR Corolla (Japan),長×寬×高,4410×1850×1480 mm,同級車官方規格,https://toyotagazooracing.com/gr/corolla/specs/
+Toyota GR Corolla (Japan),軸距,2640 mm,同級車官方規格,https://toyotagazooracing.com/gr/corolla/specs/
+Toyota GR Corolla (Japan),前／後輪距,1590/1620 mm,同級車官方規格,https://toyotagazooracing.com/gr/corolla/specs/
+Toyota GR Corolla (Japan),輪胎,235/40R18,同級車官方規格,https://toyotagazooracing.com/gr/corolla/specs/
+Toyota GR Corolla (Japan),推算輪胎直徑,645.2 mm,由官方輪胎尺寸計算,18×25.4 + 2×235×0.40
+越野拉力式掀背車,靜態可見輪拱頂間隙,約 50–100 mm,工程估計，非官方或實測,本稽核粗估；官方頁未公布輪拱間隙
+ION RX4,模型長×寬×高,4170.8×2351.1×1660.6 mm,遊戲模型量測,media/car22.bin

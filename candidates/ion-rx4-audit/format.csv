@@ -1,0 +1,79 @@
+lod,metric,value
+near,bytes,856460
+near,sha256,fd880193858558a24be2cd876854e5585346839c9d220fa0fd8529372b5ee3b4
+near,vertices,44219
+near,indices,162906
+near,triangles,54302
+near,index_bytes,2
+near,index_min,0
+near,index_max,44218
+near,unique_positions,31010
+near,unique_records,44213
+near,used_unique_positions,31010
+near,unused_vertices,0
+near,header_ax_front_m,1.285
+near,header_ax_rear_m,1.265
+near,header_radius_m,0.341
+near,groups,"[0, 1, 2, 3, 4, 5, 6, 7, 8]"
+near,plate_vertices,8
+near,plate_triangles,4
+near,plate_groups,[0]
+near,role12_vertices,1362
+near,role12_triangles,2228
+near,bad_index_triangles,0
+near,bad_index_count,0
+near,zero_normals,38
+near,zero_normals_excluding_plate,38
+near,zero_normals_plate,0
+near,degenerate_triangles,326
+near,mixed_triangles,0
+near,spare_values,[0]
+near,bounds_min_m,"[-1.1742, -2.14, -0.0009]"
+near,bounds_max_m,"[1.1769, 2.0308, 1.6597]"
+near,size_m,"[2.3511, 4.1708, 1.6606]"
+near,plate_front,"{""vertices"": 4, ""min_m"": [-0.202, -2.0941, 0.3255], ""max_m"": [0.202, -2.0941, 0.4405]}"
+near,plate_rear,"{""vertices"": 4, ""min_m"": [-0.202, 1.9727, 0.4925], ""max_m"": [0.202, 1.9727, 0.6075]}"
+near,role8_y_range_m,"[-2.0841, 1.968]"
+near,role9_y_range_m,"[1.6632, 1.9864]"
+far,bytes,226376
+far,sha256,544a5f61930f3ca37b1b1287a71ee3c079d5f8fad49c17ea6df777010c387a98
+far,vertices,10203
+far,indices,51960
+far,triangles,17320
+far,index_bytes,2
+far,index_min,0
+far,index_max,10202
+far,unique_positions,10129
+far,unique_records,10203
+far,used_unique_positions,10129
+far,unused_vertices,0
+far,header_ax_front_m,1.285
+far,header_ax_rear_m,1.265
+far,header_radius_m,0.341
+far,groups,"[0, 1, 2, 3, 4, 5, 6, 7, 8]"
+far,plate_vertices,8
+far,plate_triangles,4
+far,plate_groups,[0]
+far,role12_vertices,267
+far,role12_triangles,371
+far,bad_index_triangles,0
+far,bad_index_count,0
+far,zero_normals,63
+far,zero_normals_excluding_plate,63
+far,zero_normals_plate,0
+far,degenerate_triangles,2
+far,mixed_triangles,0
+far,spare_values,[0]
+far,bounds_min_m,"[-1.1673, -2.1353, 0.0014]"
+far,bounds_max_m,"[1.1716, 2.0308, 1.6597]"
+far,size_m,"[2.3389, 4.1661, 1.6583]"
+far,plate_front,"{""vertices"": 4, ""min_m"": [-0.202, -2.0941, 0.3255], ""max_m"": [0.202, -2.0941, 0.4405]}"
+far,plate_rear,"{""vertices"": 4, ""min_m"": [-0.202, 1.9727, 0.4925], ""max_m"": [0.202, 1.9727, 0.6075]}"
+far,role8_y_range_m,"[-2.0841, -1.7819]"
+far,role9_y_range_m,"[1.6635, 1.975]"
+far-near,bbox_min_x_mm,6.9
+far-near,bbox_max_x_mm,-5.3
+far-near,bbox_min_y_mm,4.7
+far-near,bbox_max_y_mm,0.0
+far-near,bbox_min_z_mm,2.3
+far-near,bbox_max_z_mm,0.0

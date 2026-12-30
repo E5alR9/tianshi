@@ -1,0 +1,5 @@
+lod,wheel,pivot_halfwidth_m,rest_tyre_body_pairs,min_radial_clearance_mm
+far_only,FR,0.92455,26,-237.45
+far_only,FL,0.92455,37,-237.45
+far_only,RR,0.92455,65,-240.78
+far_only,RL,0.92455,63,-240.78
