@@ -1,0 +1,452 @@
+{
+  "rosters": [
+    {
+      "file": "track.js",
+      "line": 22,
+      "carId": 15,
+      "fleetSize": 26,
+      "values": {
+        "name": "M4",
+        "trim": "COMP",
+        "style": "BMW · G82",
+        "drive": "RWD",
+        "speed": 328,
+        "acc": 3.1,
+        "grip": 88,
+        "color": "#c6dd32",
+        "radius": 0.344,
+        "driftBias": 1.175,
+        "pitch": 0.945,
+        "paintName": "聖保羅黃",
+        "replica": true
+      }
+    },
+    {
+      "file": "practice-worker.js",
+      "line": 22,
+      "carId": 15,
+      "fleetSize": 26,
+      "values": {
+        "name": "M4",
+        "trim": "COMP",
+        "style": "BMW · G82",
+        "drive": "RWD",
+        "speed": 328,
+        "acc": 3.1,
+        "grip": 88,
+        "color": "#c6dd32",
+        "radius": 0.344,
+        "driftBias": 1.175,
+        "pitch": 0.945,
+        "paintName": "聖保羅黃",
+        "replica": true
+      }
+    }
+  ],
+  "physics": {
+    "container": [
+      "Start-00.bin",
+      6066402,
+      6452541
+    ],
+    "line": 1,
+    "column": 4501278,
+    "id": 15,
+    "name": "M4 COMP G82",
+    "mass": 1725,
+    "drive": "RWD",
+    "powerKW": 375,
+    "topSpeedKmh": 328,
+    "frontWeight": 0.52,
+    "cgHeight": 0.55,
+    "frontFrequency": 1.63,
+    "rearFrequency": 1.68,
+    "cdA": 0.7786,
+    "clA": 0.35,
+    "originHeight": 0.8802989999999999,
+    "length": 4.801,
+    "width": 2.2221,
+    "height": 1.3973,
+    "wheels": [
+      {
+        "x": 1.4288,
+        "z": 0.80565,
+        "y": -0.53605,
+        "radius": 0.34515,
+        "width": 0.2343,
+        "wheelMass": 25.32
+      },
+      {
+        "x": 1.4288,
+        "z": -0.80565,
+        "y": -0.53605,
+        "radius": 0.34515,
+        "width": 0.2343,
+        "wheelMass": 25.32
+      },
+      {
+        "x": -1.4282,
+        "z": 0.79965,
+        "y": -0.53605,
+        "radius": 0.34515,
+        "width": 0.2343,
+        "wheelMass": 25.32
+      },
+      {
+        "x": -1.4282,
+        "z": -0.79965,
+        "y": -0.53605,
+        "radius": 0.34515,
+        "width": 0.2343,
+        "wheelMass": 25.32
+      }
+    ],
+    "source": "BMW 2021 DIN unladen",
+    "hulls": [
+      {
+        "vertices": 277,
+        "minM": [
+          -2.508,
+          -0.756,
+          -0.948
+        ],
+        "maxM": [
+          -0.768,
+          0.468,
+          0.948
+        ]
+      },
+      {
+        "vertices": 189,
+        "minM": [
+          -1.152,
+          -0.756,
+          -1.116
+        ],
+        "maxM": [
+          1.152,
+          0.516,
+          1.104
+        ]
+      },
+      {
+        "vertices": 193,
+        "minM": [
+          0.768,
+          -0.756,
+          -0.948
+        ],
+        "maxM": [
+          2.292,
+          0.24,
+          0.948
+        ]
+      }
+    ]
+  },
+  "physicsM4Names": [
+    "M4 COMP G82"
+  ],
+  "meshes": {
+    "media/car15.bin": {
+      "package": [
+        "Start-15.bin",
+        0,
+        1238600
+      ],
+      "decodedBytes": 1238600,
+      "sha256": "0b356f246c041f186ab385f8079c9aa1076df2c08e33d7233769790f29561ee1",
+      "vertices": 64440,
+      "triangles": 77550,
+      "axlesMm": [
+        1428.5,
+        1428.5,
+        344.0
+      ],
+      "sizeLWHmm": [
+        4801.0,
+        2222.1,
+        1397.5
+      ],
+      "boundsMm": [
+        [
+          -1109.6,
+          -2293.4,
+          -1.1
+        ],
+        [
+          1112.5,
+          2507.6,
+          1396.4
+        ]
+      ],
+      "role12Vertices": 884,
+      "wheels": {
+        "1": {
+          "centerMm": [
+            -808.5,
+            -1428.5,
+            344.0
+          ],
+          "radiusMm": 345.58,
+          "widthMm": 240.0
+        },
+        "2": {
+          "centerMm": [
+            808.5,
+            -1428.5,
+            344.0
+          ],
+          "radiusMm": 345.58,
+          "widthMm": 240.0
+        },
+        "3": {
+          "centerMm": [
+            -802.5,
+            1428.5,
+            344.0
+          ],
+          "radiusMm": 345.58,
+          "widthMm": 240.0
+        },
+        "4": {
+          "centerMm": [
+            802.5,
+            1428.5,
+            344.0
+          ],
+          "radiusMm": 345.58,
+          "widthMm": 240.0
+        }
+      }
+    },
+    "media/far15.bin": {
+      "package": [
+        "Mesh-3.bin",
+        0,
+        143299
+      ],
+      "decodedBytes": 244334,
+      "sha256": "bf034a96a0b968982cff928a55c9b8d759d561d9ef03cbf828aaf4c32c4d34d4",
+      "vertices": 11160,
+      "triangles": 18399,
+      "axlesMm": [
+        1428.5,
+        1428.5,
+        344.0
+      ],
+      "sizeLWHmm": [
+        4796.0,
+        2194.8,
+        1392.9
+      ],
+      "boundsMm": [
+        [
+          -1096.5,
+          -2293.4,
+          3.5
+        ],
+        [
+          1098.3,
+          2502.6,
+          1396.4
+        ]
+      ],
+      "role12Vertices": 84,
+      "wheels": {
+        "1": {
+          "centerMm": [
+            -807.1,
+            -1428.6,
+            344.0
+          ],
+          "radiusMm": 343.52,
+          "widthMm": 237.2
+        },
+        "2": {
+          "centerMm": [
+            807.1,
+            -1428.6,
+            344.0
+          ],
+          "radiusMm": 343.49,
+          "widthMm": 237.2
+        },
+        "3": {
+          "centerMm": [
+            -801.1,
+            1428.2,
+            344.0
+          ],
+          "radiusMm": 343.8,
+          "widthMm": 237.2
+        },
+        "4": {
+          "centerMm": [
+            801.1,
+            1428.2,
+            344.0
+          ],
+          "radiusMm": 343.78,
+          "widthMm": 237.2
+        }
+      }
+    }
+  },
+  "media": {
+    "media/aft15.webp": [
+      "Garage-3.bin",
+      215592,
+      75948
+    ],
+    "media/car15.bin": [
+      "Start-15.bin",
+      0,
+      1238600
+    ],
+    "media/dl15.webp": [
+      "Garage-3.bin",
+      361364,
+      26064
+    ],
+    "media/dr15.webp": [
+      "Garage-3.bin",
+      455630,
+      24038
+    ],
+    "media/far15.bin": [
+      "Mesh-3.bin",
+      0,
+      143299
+    ],
+    "media/finish/015.webp": [
+      "Start-15.bin",
+      1238600,
+      140896
+    ],
+    "media/finish/115.webp": [
+      "Start-15.bin",
+      1379496,
+      143266
+    ],
+    "media/finish/15.webp": [
+      "Start-05.bin",
+      902530,
+      157656
+    ],
+    "media/finish/215.webp": [
+      "Start-15.bin",
+      1522762,
+      141248
+    ],
+    "media/grid/015.mp4": [
+      "Start-15.bin",
+      1664010,
+      462163
+    ],
+    "media/grid/015s.bin": [
+      "Start-15.bin",
+      2126173,
+      194383
+    ],
+    "media/grid/115.mp4": [
+      "Start-15.bin",
+      2320556,
+      464654
+    ],
+    "media/grid/115s.bin": [
+      "Start-15.bin",
+      2785210,
+      189604
+    ],
+    "media/grid/15.mp4": [
+      "Start-05.bin",
+      1874087,
+      460568
+    ],
+    "media/grid/15s.bin": [
+      "Start-05.bin",
+      2334655,
+      189431
+    ],
+    "media/grid/215.mp4": [
+      "Start-15.bin",
+      2974814,
+      461180
+    ],
+    "media/grid/215s.bin": [
+      "Start-15.bin",
+      3435994,
+      191624
+    ],
+    "media/show15.webp": [
+      "Garage-3.bin",
+      704382,
+      81604
+    ],
+    "media/tail15.webp": [
+      "Garage-3.bin",
+      856358,
+      24014
+    ],
+    "media/tint/aft15.webp": [
+      "Garage-3.bin",
+      938836,
+      18462
+    ],
+    "media/tint/dl15.webp": [
+      "Garage-3.bin",
+      979822,
+      7518
+    ],
+    "media/tint/dr15.webp": [
+      "Garage-3.bin",
+      1009346,
+      7026
+    ],
+    "media/tint/show15.webp": [
+      "Garage-3.bin",
+      1080422,
+      21104
+    ],
+    "media/tint/tail15.webp": [
+      "Garage-3.bin",
+      1124252,
+      6730
+    ],
+    "media/tint/tl15.webp": [
+      "Garage-3.bin",
+      1147472,
+      5492
+    ],
+    "media/tint/tr15.webp": [
+      "Garage-3.bin",
+      1169576,
+      5258
+    ],
+    "media/tl15.webp": [
+      "Garage-3.bin",
+      1226692,
+      18952
+    ],
+    "media/tr15.webp": [
+      "Garage-3.bin",
+      1297656,
+      19002
+    ]
+  },
+  "references": [
+    {
+      "file": "practice-worker.js",
+      "line": 22,
+      "column": 16,
+      "context": " ['M4','COMP','BMW · G82','RWD',328,3.1,88,'#c6dd32',.344,1.175,.945,'聖保羅黃',true],"
+    },
+    {
+      "file": "track.js",
+      "line": 22,
+      "column": 16,
+      "context": " ['M4','COMP','BMW · G82','RWD',328,3.1,88,'#c6dd32',.344,1.175,.945,'聖保羅黃',true],"
+    }
+  ]
+}
