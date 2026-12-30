@@ -18,9 +18,9 @@ VIEWS = [
     # Passenger side (-X) looking toward +X driver cockpit: shows driver door card (no body paint!), M wheel, square shifter, carbon bucket seat
     ('interior_passenger', (-0.34,  0.14, 0.96), ( 0.28, -0.26, 0.80), 21),
     # Driver side (+X) looking across toward -X passenger side & center console: shows square M Steptronic shifter, carbon seat shell/cushions, passenger door card
-    ('interior_driver',    ( 0.26,  0.56, 1.02), (-0.18, -0.18, 0.78), 22),
+    ('interior_driver',    ( 0.32,  0.10, 0.96), (-0.26, -0.22, 0.78), 21),
     ('tail',               (-0.92,  4.48, 0.96), (-0.34,  2.35, 0.72), 68),
-    ('air_curtain_arch',   (-1.90, -3.55, 0.56), (-0.82, -2.05, 0.38), 58),
+    ('air_curtain_arch',   (-1.68, -3.15, 0.44), (-0.78, -1.96, 0.36), 54),
     ('wheel',              (-2.15, -1.54, 0.40), (-0.86, -1.54, 0.35), 62),
     ('rear_34',            (-3.45,  4.65, 1.52), ( 0.00,  0.05, 0.58), 42),
 ]

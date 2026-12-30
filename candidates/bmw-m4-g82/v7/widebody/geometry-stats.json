@@ -1,0 +1,23 @@
+{
+  "variant": "widebody",
+  "cinemaVertices": 227770,
+  "cinemaTriangles": 375712,
+  "nearVertices": 64766,
+  "nearTriangles": 119550,
+  "farVertices": 14326,
+  "farTriangles": 25034,
+  "nearSha256": "a0ff603a25fb6caee5948b54caff4fa3cfe4fe098644c2ec424145845ee7569c",
+  "farSha256": "1546a2974aea39c75bf1008cc69b50cac280eca4a219aa5b20b30f185018889b",
+  "bounds": [
+    [
+      -1.0683579444885254,
+      -2.441999912261963,
+      0.0
+    ],
+    [
+      1.0683579444885254,
+      2.4109749794006348,
+      1.398237943649292
+    ]
+  ]
+}

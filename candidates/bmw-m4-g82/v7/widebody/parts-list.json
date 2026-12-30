@@ -1,0 +1,434 @@
+[
+  {
+    "name": "Original G82 M4 Competition widebody",
+    "type": "EMPTY",
+    "parent": null
+  },
+  {
+    "name": "BMW front and rear roundels / M4 rear emblem",
+    "type": "MESH",
+    "parent": "Original G82 M4 Competition widebody",
+    "gameGroup": 0,
+    "vertices": 1332,
+    "triangles": 1336,
+    "materials": [
+      "High-gloss black trim",
+      "Bright machined metal / chrome",
+      "Dark gunmetal wheel / trim",
+      "Brake caliper",
+      "Orange-red caliper",
+      "Optical projector",
+      "Reverse lamp"
+    ]
+  },
+  {
+    "name": "Carbon roof / Hofmeister kink glazing / M twin-stalk mirrors",
+    "type": "MESH",
+    "parent": "Original G82 M4 Competition widebody",
+    "gameGroup": 0,
+    "vertices": 24636,
+    "triangles": 46776,
+    "materials": [
+      "Original widebody red",
+      "Tinted glass",
+      "High-gloss black trim",
+      "Carbon fiber (roof, aero, bucket shell)",
+      "Shadowline LED",
+      "Optical projector"
+    ]
+  },
+  {
+    "name": "Front recessed air-curtain duct FL",
+    "type": "MESH",
+    "parent": "Original G82 M4 Competition widebody",
+    "gameGroup": 0,
+    "vertices": 2457,
+    "triangles": 1692,
+    "materials": [
+      "Original widebody red",
+      "High-gloss black trim",
+      "Carbon fiber (roof, aero, bucket shell)",
+      "Matte black leather / rubber / liner",
+      "Bright machined metal / chrome",
+      "Dark gunmetal wheel / trim",
+      "Inlet mesh"
+    ]
+  },
+  {
+    "name": "Front recessed air-curtain duct FR",
+    "type": "MESH",
+    "parent": "Original G82 M4 Competition widebody",
+    "gameGroup": 0,
+    "vertices": 2457,
+    "triangles": 1692,
+    "materials": [
+      "Original widebody red",
+      "High-gloss black trim",
+      "Carbon fiber (roof, aero, bucket shell)",
+      "Matte black leather / rubber / liner",
+      "Bright machined metal / chrome",
+      "Dark gunmetal wheel / trim",
+      "Inlet mesh"
+    ]
+  },
+  {
+    "name": "G82 beveled kidney / layered headlamps / air-curtain apron",
+    "type": "MESH",
+    "parent": "Original G82 M4 Competition widebody",
+    "gameGroup": 0,
+    "vertices": 77325,
+    "triangles": 55374,
+    "materials": [
+      "Original widebody red",
+      "High-gloss black trim",
+      "Carbon fiber (roof, aero, bucket shell)",
+      "Dark gunmetal wheel / trim",
+      "Shadowline LED",
+      "Amber lens",
+      "Lamp housing",
+      "Optical projector",
+      "Inlet mesh",
+      "Plate frame"
+    ]
+  },
+  {
+    "name": "G82 panel shell / creased bonnet / door / flared haunch",
+    "type": "MESH",
+    "parent": "Original G82 M4 Competition widebody",
+    "gameGroup": 0,
+    "vertices": 51720,
+    "triangles": 95068,
+    "materials": [
+      "Original widebody red",
+      "High-gloss black trim",
+      "Inlet mesh"
+    ]
+  },
+  {
+    "name": "G82 sculpted rear fascia / L tails / diffuser / quad exhaust",
+    "type": "MESH",
+    "parent": "Original G82 M4 Competition widebody",
+    "gameGroup": 0,
+    "vertices": 53672,
+    "triangles": 43772,
+    "materials": [
+      "Original widebody red",
+      "Tinted glass",
+      "High-gloss black trim",
+      "Carbon fiber (roof, aero, bucket shell)",
+      "Tail LED",
+      "Lamp housing",
+      "Inlet mesh",
+      "Black diffuser",
+      "Reverse lamp",
+      "Plate frame"
+    ]
+  },
+  {
+    "name": "Hub suspension FL",
+    "type": "EMPTY",
+    "parent": "Original G82 M4 Competition widebody"
+  },
+  {
+    "name": "Steer knuckle FL",
+    "type": "EMPTY",
+    "parent": "Hub suspension FL"
+  },
+  {
+    "name": "Nonspinning caliper FL",
+    "type": "MESH",
+    "parent": "Steer knuckle FL",
+    "gameGroup": 6,
+    "vertices": 4743,
+    "triangles": 8640,
+    "materials": [
+      "Orange-red caliper"
+    ]
+  },
+  {
+    "name": "Spin FL",
+    "type": "EMPTY",
+    "parent": "Steer knuckle FL"
+  },
+  {
+    "name": "Bi-color CNC chamfered concave rim FL",
+    "type": "MESH",
+    "parent": "Spin FL",
+    "gameGroup": 2,
+    "vertices": 3280,
+    "triangles": 5964,
+    "materials": [
+      "High-gloss black trim",
+      "Bright machined metal / chrome",
+      "Dark gunmetal wheel / trim"
+    ]
+  },
+  {
+    "name": "Compound ventilated rotor FL",
+    "type": "MESH",
+    "parent": "Spin FL",
+    "gameGroup": 2,
+    "vertices": 4096,
+    "triangles": 6288,
+    "materials": [
+      "High-gloss black trim",
+      "Bright machined metal / chrome"
+    ]
+  },
+  {
+    "name": "Tyre FL",
+    "type": "MESH",
+    "parent": "Spin FL",
+    "gameGroup": 2,
+    "vertices": 3632,
+    "triangles": 6384,
+    "materials": [
+      "Matte black leather / rubber / liner",
+      "Tire"
+    ]
+  },
+  {
+    "name": "Hub suspension FR",
+    "type": "EMPTY",
+    "parent": "Original G82 M4 Competition widebody"
+  },
+  {
+    "name": "Steer knuckle FR",
+    "type": "EMPTY",
+    "parent": "Hub suspension FR"
+  },
+  {
+    "name": "Nonspinning caliper FR",
+    "type": "MESH",
+    "parent": "Steer knuckle FR",
+    "gameGroup": 5,
+    "vertices": 4743,
+    "triangles": 8640,
+    "materials": [
+      "Orange-red caliper"
+    ]
+  },
+  {
+    "name": "Spin FR",
+    "type": "EMPTY",
+    "parent": "Steer knuckle FR"
+  },
+  {
+    "name": "Bi-color CNC chamfered concave rim FR",
+    "type": "MESH",
+    "parent": "Spin FR",
+    "gameGroup": 1,
+    "vertices": 3280,
+    "triangles": 5964,
+    "materials": [
+      "High-gloss black trim",
+      "Bright machined metal / chrome",
+      "Dark gunmetal wheel / trim"
+    ]
+  },
+  {
+    "name": "Compound ventilated rotor FR",
+    "type": "MESH",
+    "parent": "Spin FR",
+    "gameGroup": 1,
+    "vertices": 4096,
+    "triangles": 6288,
+    "materials": [
+      "High-gloss black trim",
+      "Bright machined metal / chrome"
+    ]
+  },
+  {
+    "name": "Tyre FR",
+    "type": "MESH",
+    "parent": "Spin FR",
+    "gameGroup": 1,
+    "vertices": 3632,
+    "triangles": 6384,
+    "materials": [
+      "Matte black leather / rubber / liner",
+      "Tire"
+    ]
+  },
+  {
+    "name": "Hub suspension RL",
+    "type": "EMPTY",
+    "parent": "Original G82 M4 Competition widebody"
+  },
+  {
+    "name": "Steer knuckle RL",
+    "type": "EMPTY",
+    "parent": "Hub suspension RL"
+  },
+  {
+    "name": "Nonspinning caliper RL",
+    "type": "MESH",
+    "parent": "Steer knuckle RL",
+    "gameGroup": 8,
+    "vertices": 1581,
+    "triangles": 2880,
+    "materials": [
+      "Orange-red caliper"
+    ]
+  },
+  {
+    "name": "Spin RL",
+    "type": "EMPTY",
+    "parent": "Steer knuckle RL"
+  },
+  {
+    "name": "Bi-color CNC chamfered concave rim RL",
+    "type": "MESH",
+    "parent": "Spin RL",
+    "gameGroup": 4,
+    "vertices": 3280,
+    "triangles": 5964,
+    "materials": [
+      "High-gloss black trim",
+      "Bright machined metal / chrome",
+      "Dark gunmetal wheel / trim"
+    ]
+  },
+  {
+    "name": "Compound ventilated rotor RL",
+    "type": "MESH",
+    "parent": "Spin RL",
+    "gameGroup": 4,
+    "vertices": 4096,
+    "triangles": 6288,
+    "materials": [
+      "High-gloss black trim",
+      "Bright machined metal / chrome"
+    ]
+  },
+  {
+    "name": "Tyre RL",
+    "type": "MESH",
+    "parent": "Spin RL",
+    "gameGroup": 4,
+    "vertices": 3632,
+    "triangles": 6384,
+    "materials": [
+      "Matte black leather / rubber / liner",
+      "Tire"
+    ]
+  },
+  {
+    "name": "Hub suspension RR",
+    "type": "EMPTY",
+    "parent": "Original G82 M4 Competition widebody"
+  },
+  {
+    "name": "Steer knuckle RR",
+    "type": "EMPTY",
+    "parent": "Hub suspension RR"
+  },
+  {
+    "name": "Nonspinning caliper RR",
+    "type": "MESH",
+    "parent": "Steer knuckle RR",
+    "gameGroup": 7,
+    "vertices": 1581,
+    "triangles": 2880,
+    "materials": [
+      "Orange-red caliper"
+    ]
+  },
+  {
+    "name": "Spin RR",
+    "type": "EMPTY",
+    "parent": "Steer knuckle RR"
+  },
+  {
+    "name": "Bi-color CNC chamfered concave rim RR",
+    "type": "MESH",
+    "parent": "Spin RR",
+    "gameGroup": 3,
+    "vertices": 3280,
+    "triangles": 5964,
+    "materials": [
+      "High-gloss black trim",
+      "Bright machined metal / chrome",
+      "Dark gunmetal wheel / trim"
+    ]
+  },
+  {
+    "name": "Compound ventilated rotor RR",
+    "type": "MESH",
+    "parent": "Spin RR",
+    "gameGroup": 3,
+    "vertices": 4096,
+    "triangles": 6288,
+    "materials": [
+      "High-gloss black trim",
+      "Bright machined metal / chrome"
+    ]
+  },
+  {
+    "name": "Tyre RR",
+    "type": "MESH",
+    "parent": "Spin RR",
+    "gameGroup": 3,
+    "vertices": 3632,
+    "triangles": 6384,
+    "materials": [
+      "Matte black leather / rubber / liner",
+      "Tire"
+    ]
+  },
+  {
+    "name": "M Carbon bucket seats / Dark cabin liner / Curved Display / M wheel M1-M2 / Square M Steptronic",
+    "type": "MESH",
+    "parent": "Original G82 M4 Competition widebody",
+    "gameGroup": 0,
+    "vertices": 11306,
+    "triangles": 19224,
+    "materials": [
+      "High-gloss black trim",
+      "Carbon fiber (roof, aero, bucket shell)",
+      "Matte black leather / rubber / liner",
+      "Bright machined metal / chrome",
+      "Shadowline LED",
+      "Brake caliper",
+      "Orange-red caliper",
+      "Optical projector",
+      "Black diffuser"
+    ]
+  },
+  {
+    "name": "Original widebody panel kit / fasteners / carbon sill",
+    "type": "MESH",
+    "parent": "Original G82 M4 Competition widebody",
+    "gameGroup": 0,
+    "vertices": 10284,
+    "triangles": 18356,
+    "materials": [
+      "Original widebody red",
+      "High-gloss black trim",
+      "Carbon fiber (roof, aero, bucket shell)",
+      "Bright machined metal / chrome"
+    ]
+  },
+  {
+    "name": "Registration",
+    "type": "MESH",
+    "parent": "Original G82 M4 Competition widebody",
+    "gameGroup": 0,
+    "vertices": 8,
+    "triangles": 4,
+    "materials": [
+      "Registration"
+    ]
+  },
+  {
+    "name": "Undertray genuine swept-tire notches",
+    "type": "MESH",
+    "parent": "Original G82 M4 Competition widebody",
+    "gameGroup": 0,
+    "vertices": 2093,
+    "triangles": 3960,
+    "materials": [
+      "Black diffuser"
+    ]
+  }
+]

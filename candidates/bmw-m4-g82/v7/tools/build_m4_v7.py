@@ -40,8 +40,8 @@ M = {
     1: ('Original widebody red' if WIDE else 'Deep metallic green', (.24, .028, .04) if WIDE else (.025, .16, .079), .42, .30),
     2: ('Tinted glass', (.030, .050, .071), .12, .16),
     3: ('High-gloss black trim', (.013, .016, .019), .25, .27),
-    4: ('Carbon fiber (roof, aero, bucket shell)', (.048, .054, .062), .36, .24),
-    5: ('Matte black leather / rubber / liner', (.012, .013, .015), 0.0, .66),
+    4: ('Carbon fiber (roof, aero, bucket shell)', (.032, .036, .042), .34, .24),
+    5: ('Matte black leather / rubber / liner', (.010, .011, .013), 0.0, .72),
     6: ('Bright machined metal / chrome', (.64, .68, .72), .94, .16),
     7: ('Dark gunmetal wheel / trim', (.20, .22, .25) if WIDE else (.16, .18, .21), .88, .26),
     8: ('Shadowline LED', (.74, .86, .96), .15, .18),
@@ -781,7 +781,7 @@ for sg in [-1, 1]:
     # Inner door cards & rear quarter interior panels covering y = -0.64..1.44, z = 0.21..beltZ(y)
     # Positioned cleanly inside lowerX(y) so zero exterior body paint is visible from inside the cabin.
     def door_inner(u, v):
-        y = -.64 + 2.08 * u
+        y = -.68 + 2.12 * u
         z0 = .215
         z1 = beltZ(y) + .004
         z = z0 + (z1 - z0) * v
@@ -811,7 +811,7 @@ for sg in [-1, 1]:
     def cabin_in(y, t):
         cx_, cy_, cz_ = cabin(y, t)
         return (cx_ - sg * .018, cy_, cz_ - .008)
-    for y0, y1 in [(-.63, -.475), (.300, .365)]:
+    for y0, y1 in [(-.68, -.470), (.300, .365)]:
         I.grid(lambda u, v, a=y0, b=y1: cabin_in(a + (b - a) * u, v), 8, 12, 5, (-sg, 0, 0), True)
     I.grid(lambda u, v: cabin_in(y_kink(v) + (1.52 - y_kink(v)) * u, v), 10, 12, 5, (-sg, 0, 0), True)
     # Windshield inner A-pillar header bar
@@ -887,10 +887,8 @@ for x in [-.355, .355]:
         # High thigh bolster: matte black leather inner (role 5) + exposed carbon fiber outer wing (role 4)
         I.ellipse((x + .172 * k, .075, .605), (.050, .222, .075), 5, 16, 8)
         I.ellipse((x + .202 * k, .082, .595), (.030, .215, .072), 4, 16, 8)
-    # Exposed M Carbon fiber structural backrest shell (role 4) with sculpted twin vertical structural ribs
+    # Exposed M Carbon fiber structural backrest shell (role 4) — clean sculpted monocoque shell
     I.ellipse((x, .358, .832), (.214, .078, .292), 4, 22, 12)
-    for k in [-1, 1]:
-        I.tube([(x + k * .095, .422 - .015 * t, .62 + .38 * t) for t in np.linspace(0, 1, 10)], .014, 4, 6)
     # Matte black leather backrest center cushion (role 5)
     I.ellipse((x, .306, .820), (.154, .066, .258), 5, 20, 10)
     # High lateral torso & shoulder bolsters: matte black inner (role 5) + exposed glossy carbon outer shell (role 4)
@@ -933,8 +931,9 @@ for sgn in [-1, 1]:
 I.prism([(.002, -.112, .818), (.017, -.112, .818), (.017, -.096, .818), (.002, -.096, .818)], (0, 0, 1), .006, 6)
 # Drivelogic rocker switch bar on top-rear of shifter head (role 6)
 I.prism([(-.014, -.090, .818), (-.002, -.090, .818), (-.002, -.078, .818), (-.014, -.078, .818)], (0, 0, 1), .005, 6)
-# Side unlock trigger button on +X driver-facing left flank of the shifter head (role 6)
-I.prism([(.026, -.106, .782), (.026, -.084, .782), (.026, -.087, .804), (.026, -.109, .804)], (1, 0, 0), .0065, 6)
+# Side unlock trigger button on +X driver-facing left flank of the shifter head (dark bezel + bright trigger role 6)
+I.prism([(.025, -.110, .778), (.025, -.080, .778), (.025, -.084, .808), (.025, -.114, .808)], (1, 0, 0), .0035, 3)
+I.prism([(.028, -.106, .782), (.028, -.084, .782), (.028, -.087, .804), (.028, -.109, .804)], (1, 0, 0), .0065, 6)
 # Red M Start/Stop button on center console (role 12) + iDrive rotary controller (role 6)
 I.ellipse((.048, -.155, .726), (.011, .011, .005), 12, 12, 6)
 I.ellipse((-.032, .015, .726), (.026, .026, .008), 6, 16, 6)
@@ -1135,17 +1134,19 @@ for sg in [-1, 1]:
         x = .266 + .556 * u
         z = tailLo(x) + (tailHi(x) - tailLo(x)) * v
         return sg * x, rb(sg * x, z) + off, z
-    # Deep smoked inner reflector cavity (recessed -8 mm behind fascia plane)
-    T.grid(lambda u, v: lens(u, v, -.008), 52, 12, 16, (0, 1, 0))
-    # Stepped smoked dark-glass (role 2) upper & lower optical shrouds framing the laser chamber
-    T.grid(lambda u, v: lens(u, .84 + .16 * v, -.002 + .007 * v), 44, 4, 2, (0, 1, 0))
-    T.grid(lambda u, v: lens(u, .00 + .12 * v, .004 - .006 * v), 44, 4, 2, (0, 1, 0))
-    # Outer & inner smoked dark-glass (role 2) side cowls
-    T.grid(lambda u, v: lens(.92 + .08 * u, v, -.002 + .007 * u), 4, 10, 2, (0, 1, 0))
-    T.grid(lambda u, v: lens(.00 + .05 * u, v, .004 - .006 * u), 4, 10, 2, (0, 1, 0))
-    # Recessed smoked dark-glass (role 2) horizontal optical divider fins behind the floating laser filaments
-    for v_fin in (.35, .52, .70):
-        T.grid(lambda u, v, vf=v_fin: lens(.05 + .85 * u, vf + .022 * v, -.004 + .004 * v), 36, 2, 2, (0, 1, 0))
+    # Deep smoked inner reflector cavity (recessed -14 mm behind fascia plane)
+    T.grid(lambda u, v: lens(u, v, -.014), 52, 12, 16, (0, 1, 0))
+    # Glossy smoked dark-glass (role 2) recessed optical back-plate behind the floating laser blades
+    T.grid(lambda u, v: lens(.03 + .94 * u, .05 + .90 * v, -.006), 44, 10, 2, (0, 1, 0))
+    # Prominent stepped smoked dark-glass (role 2) upper & lower overhanging optical cowls (+9 mm proud at rim)
+    T.grid(lambda u, v: lens(u, .80 + .20 * v, -.005 + .014 * v), 44, 5, 2, (0, 1, 0))
+    T.grid(lambda u, v: lens(u, .00 + .16 * v, .009 - .014 * v), 44, 5, 2, (0, 1, 0))
+    # Outer & inner beveled smoked dark-glass (role 2) side cowls
+    T.grid(lambda u, v: lens(.90 + .10 * u, v, -.005 + .014 * u), 5, 10, 2, (0, 1, 0))
+    T.grid(lambda u, v: lens(.00 + .07 * u, v, .009 - .014 * u), 5, 10, 2, (0, 1, 0))
+    # Stepped smoked dark-glass (role 2) horizontal optical divider shelves between the floating laser filaments
+    for v_fin in (.34, .52, .70):
+        T.grid(lambda u, v, vf=v_fin: lens(.04 + .88 * u, vf + .028 * v, -.006 + .008 * v), 36, 3, 2, (0, 1, 0))
     # Crisp Shadowline gloss-black perimeter housing frame (role 3)
     frame_pts = ([lens(u, 0.0, .005) for u in np.linspace(0, 1, 20)]
                  + [lens(1.0, v, .005) for v in np.linspace(0, 1, 8)]
