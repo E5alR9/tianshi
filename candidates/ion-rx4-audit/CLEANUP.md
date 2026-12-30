@@ -38,3 +38,15 @@ Start-22.bin 內 RX4 之後的 9 個資產，以及其他 Mesh-4.bin 資產，�
 packages.js 必須更新 RX4 的長度、far 解壓長度與校驗值，以及兩個封包的快取版本；index.html 只更新 packages.js 的快取版本。未更新這些設定時，遊戲無法正確載入修改後的模型。
 
 以原本的 format_rx4.py 檢查重新從封包解出的模型，兩級的退化面與零法線皆為 0。本次未執行完整驗收或渲染。
+
+
+## 補充：8a594b5 對共用檔的修改與後續交付方式
+
+commit 8a594b5a17739373cc17dace40c630a5827b4ab8 修改了以下共用檔，本次保留這些既有修改，不退回：
+
+- **Start-22.bin**：寫入清理後的 ION RX4 near 網格。起始偏移仍為 0，長度由 856,460 減為 854,504 bytes；原區段尾端補 1,956 bytes 零資料。後方其他資產未變。
+- **Mesh-4.bin**：寫入重新壓縮的 ION RX4 far 網格。起始偏移仍為 224,117，壓縮長度由 132,765 減為 123,848 bytes，解碼長度由 226,376 減為 226,364 bytes；原區段尾端補 8,917 bytes 零資料。far20、far21、far23、far24 的內容與偏移未變。
+- **packages.js**：更新上述兩個 RX4 資產的 manifest 長度、media/far22.bin 的 meshRecords（解碼長度與 FNV-1a，校驗值由 3526669225 改為 4048415371），以及兩個封包的快取版本：Start-22.bin 由 2a9f8d863054ef91 改為 c33f3490dbf78cb3；Mesh-4.bin 由 52099aba72005432 改為 cd3f67db47cf358b。
+- **index.html**：packages.js 的引用快取版本由 dea3153f078af55f 改為 ae679527c74befd3。
+
+今後不再於候選分支修改上述共用檔。修正後的 RX4 網格以獨立資產檔放在 candidates/ion-rx4-audit/，並在同目錄的 INTEGRATION.md 列出寫回位置、長度、校驗值與快取版本，由 Dot 整合。
