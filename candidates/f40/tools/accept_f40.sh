@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# F40 候選模型驗收：重建並比對交付檔。單執行緒、低優先權。
+# F40 候選模型驗收：從基準 6f4e82f 重建並比對交付檔與遊戲封裝。單執行緒、低優先權。
 set -euo pipefail
 cd "$(dirname "$0")/../../.."
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
@@ -15,6 +15,7 @@ for name in car16.bin far16.bin; do
  sha256sum "candidates/f40/media/$name"
 done
 nice -n 10 /usr/bin/python3 candidates/f40/tools/check_fix.py
+nice -n 10 /usr/bin/python3 candidates/f40/tools/package_fix.py --check
 nice -n 10 /usr/bin/python3 candidates/f40/tools/qa.py
 nice -n 10 /usr/bin/python3 candidates/f40/tools/acceptance.py
 nice -n 10 /usr/bin/python3 candidates/f40/tools/render.py

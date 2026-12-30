@@ -1,18 +1,22 @@
 {
   "near": {
-    "changedRoleVertices": 564,
-    "changedRoleTriangles": 500,
+    "changedRoleVertices": 0,
+    "changedRoleTriangles": 0,
+    "retainedRole12Vertices": 564,
+    "retainedRole12Triangles": 500,
     "originalVertices": 64665,
     "vertices": 64665,
     "addedVertices": 0,
     "repairs": [],
     "sourceSha256": "c19f11ccfbc2c2091338caf124b4c1ebd69a683446b6ea2a3524dca906c254ab",
-    "sha256": "9b3edbc93d1768f77974017e1af592e2091085edd388337a663ac857278fc62f",
+    "sha256": "c19f11ccfbc2c2091338caf124b4c1ebd69a683446b6ea2a3524dca906c254ab",
     "bytes": 1343288
   },
   "far": {
-    "changedRoleVertices": 50,
-    "changedRoleTriangles": 44,
+    "changedRoleVertices": 0,
+    "changedRoleTriangles": 0,
+    "retainedRole12Vertices": 50,
+    "retainedRole12Triangles": 44,
     "originalVertices": 11508,
     "vertices": 11510,
     "addedVertices": 2,
@@ -239,7 +243,7 @@
       }
     ],
     "sourceSha256": "6a4485ef4f61d709f2cce1cb4386653e15abe7a4e541412768f12e8fa2f263f2",
-    "sha256": "57df7b10aea2608ee2ab71b26cb53a192a1ac02e790d753663b7a9cc39c72d03",
+    "sha256": "1340a5ed0d02c647b5c2e2e9ad57a456a40d6e4ea2c9f885aba571494fae320f",
     "bytes": 260192
   }
 }

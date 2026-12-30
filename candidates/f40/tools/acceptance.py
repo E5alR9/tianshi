@@ -32,10 +32,9 @@ with tempfile.TemporaryDirectory(prefix='f40-rebuild-') as td:
   (ROOT/'extracted'/(lod+'.bin')).write_bytes(rebuilt)
   delivered=(ROOT/'media'/NAMES[lod]).read_bytes()
   rec=D['extract']['meshes'][lod]
-  # Compare the input package with the fixed original main tree.
+  # 來源封裝由 extract.mjs 從固定基準讀取。
   pkg=rec['package']
-  original=subprocess.check_output(['git','-C',str(REPO),'show',f'{BASE}:{pkg}'])
-  assert hashlib.sha256(original).digest()==hashlib.sha256((REPO/pkg).read_bytes()).digest(),pkg
+  # 重建來源固定為 BASE；現在的遊戲封裝另由 package_fix.py --check 驗證。
   A['rebuild'][lod]=dict(rebuiltSha256=sha(rebuilt),deliveredSha256=sha(delivered),
     identical=rebuilt==delivered,bytes=len(raw),sourcePackage=pkg,sourceMatchesMain=True)
 
@@ -66,9 +65,10 @@ for lod in ['near','far']:
   bboxDeltaMm=qa.mm(bboxdelta),role12Triangles=role12,
   unusedVertices=int(len(p)-len(np.unique(I))))
  f['role12Vertices']=int((M['m']==12).sum())
- f['pass']=bool(f['role12Vertices']==0 and (f['uniqueVertexRecords']<=65535 or lod!='far') and f['headerOk'] and f['groups']==list(range(9)) and f['plateTriangles']==4 and
+ f['rotatingRole12Vertices']=int(((M['m']==12)&np.isin(M['g'],[1,2,3,4])).sum())
+ f['pass']=bool(f['rotatingRole12Vertices']==0 and (f['uniqueVertexRecords']<=65535 or lod!='far') and f['headerOk'] and f['groups']==list(range(9)) and f['plateTriangles']==4 and
    f['plateUsedVertices']==8 and (lod!='far' or (len(p)<=65535 and M['width']==2)) and
-   f['zeroNormals']==0 and f['degenerateTriangles']==0 and f['badIndices']==0 and not role12 and bboxdelta==0)
+   f['zeroNormals']==0 and f['degenerateTriangles']==0 and f['badIndices']==0 and np.array_equal(M['raw'][:len(orig['raw']),9:11],orig['raw'][:,9:11]) and bboxdelta==0)
  A['format'][lod]=f
 
  L=float(sum(M['ax'][:2]))
@@ -169,7 +169,8 @@ A['appearance']=dict(geometryChanged=False,
 
 changed=set(git('diff','--name-only',BASE).splitlines())
 changed.update(git('ls-files','--others','--exclude-standard').splitlines())
-outside=sorted(x for x in changed if x and x!='PROGRESS.md' and not x.startswith('candidates/f40/'))
+allowed={'PROGRESS.md','REPORT.md','Start-16.bin','Mesh-3.bin','packages.js','index.html'}
+outside=sorted(x for x in changed if x and x not in allowed and not x.startswith('candidates/f40/'))
 branch=git('branch','--show-current')
 remote=''
 A['scope']=dict(branch=branch,changedFilesOutsideF40=outside,

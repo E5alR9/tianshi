@@ -2,13 +2,21 @@
 // Based on the Orbit Z extractor; reads packages.js manifest only.
 import vmMod from 'vm';
 import fs from 'fs';
+import {execFileSync} from 'child_process';
 import path from 'path';
 import crypto from 'crypto';
 import {fileURLToPath} from 'url';
 const here=path.dirname(fileURLToPath(import.meta.url));
 const repo=path.resolve(process.argv[2]||path.join(here,'../../..'));
+const BASE='6f4e82f95481a1f1e4507478b2afa3917fc6cd7a';
+const current=process.argv[4]==='--current';
+// 預設從來源基準重建，避免把已修正的封裝當成原始輸入。
+function source(name){
+ return current?fs.readFileSync(path.join(repo,name)):
+  execFileSync('git',['-C',repo,'show',BASE+':'+name],{maxBuffer:128*1024*1024});
+}
 const outdir=path.resolve(process.argv[3]||path.join(here,'../extracted'));
-const track=fs.readFileSync(path.join(repo,'track.js'),'utf8');
+const track=source('track.js').toString('utf8');
 const start=track.indexOf('const carlist=[');
 const arr=track.slice(track.indexOf('[',start),track.indexOf('].map(',start)+1);
 const vm=vmMod;
@@ -16,7 +24,7 @@ const cars=vm.runInNewContext(arr);
 const ids=cars.flatMap((c,i)=>c[0]==='F40'&&c[2]==='FERRARI'?[i]:[]);
 if(ids.length!==1)throw Error('Cannot uniquely identify F40');
 const id=ids[0];
-const s=fs.readFileSync(repo+'/packages.js','utf8');
+const s=source('packages.js').toString('utf8');
 function obj(name){const a=s.indexOf('const '+name+'=')+name.length+7; let depth=0;
 for(let i=a;i<s.length;i++){const c=s[i]; if(c==='{')depth++; else if(c==='}'){depth--; if(!depth)return JSON.parse(s.slice(a,i+1))}}}
 const manifest=obj('manifest'), meshRecords=obj('meshRecords');
@@ -58,7 +66,7 @@ const records={car:id,definition:cars[id],meshes:{}};
 for (const k of Object.keys(manifest)) {
  if(k!=='media/car'+id+'.bin'&&k!=='media/far'+id+'.bin')continue;
  const [f,o,n]=manifest[k];
- let data=new Uint8Array(fs.readFileSync(repo+'/'+f)).subarray(o,o+n);
+ let data=new Uint8Array(source(f)).subarray(o,o+n);
  if(meshRecords[k]) data=unpackMesh(data,...meshRecords[k]);
  const lod=k.includes('/car')?'near':'far';
  fs.writeFileSync(path.join(outdir,lod+'.bin'),data);

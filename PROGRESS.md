@@ -7,8 +7,14 @@
 - 本階段只做低運算 QA 與量測，不建模；重度建模需等待名額通知。
 - 更新需求：掃掠使用轉向 0.52 rad（內輪 Ackermann）、懸吊行程上限 0.22 m；產出 REPORT.md 與 CSV。
 - 座標：+X＝駕駛者左、前方 −Y、z 朝上；不使用 role 12，深色用 role 3。
-- $(date '+%Y-%m-%d %H:%M')（台北時間）：已完成未修改 near/far 的 ACCEPTANCE 2–5 基準量測，資料在 candidates/f40/data/；CPU 預覽在 candidates/f40/renders/。第 2–4 項有未通過項，車模未改。官方規格已查證：Ferrari Classiche 列明乾重 1100 kg。下一步：真車照片比對與 REPORT.md。
+- 2026-12-30（台北時間）：已完成未修改 near/far 的 ACCEPTANCE 2–5 基準量測，資料在 candidates/f40/data/；CPU 預覽在 candidates/f40/renders/。第 2–4 項有未通過項，車模未改。官方規格已查證：Ferrari Classiche 列明乾重 1100 kg。下一步：真車照片比對與 REPORT.md。
 - 2026-12-30 14:00（台北時間）：基準調查完成，報告為 REPORT.md，CSV 為 candidates/f40/data/*.csv。第 2、3、4 項未通過，第 5 項已記錄官方規格與工程估計。
 - 下一步：等待 Grok Bot 通知建模名額。第一大段建議為輪拱、前後保險桿、四輪組，同時修正中央底板與 role 12；目前未建模。
 - 一鍵重跑：candidates/f40/tools/accept_f40.sh。game_test.cjs 已改成 F40 參數，但本階段未執行瀏覽器測試。
 - 2026-12-30 14:03（台北時間）：完成輕量修正。candidates/f40/tools/build_fix.py 重建 candidates/f40/media/car16.bin、far16.bin；near 500 面與 far 44 面由 role 12 改 role 3，far 10 個零法線已修復。輕量確認 role 12、零法線、壞索引均為 0。未改幾何、輪拱、尺寸、1240 kg 質量或物理。REPORT.md 已補質量說明與後續建模約束。本次未跑驗收、未出圖；候選檔尚未寫回遊戲封裝。下一步仍等待建模名額。
+- 2026-12-30 14:11（台北時間）：依 ACCEPTANCE.md 的 role 12 更正規則收回全改 role 3。原版 role 12 全部位於固定件，已全部保留；far 法線修正保留。far 已寫回 candidate 分支的 Mesh-3.bin，重建檢查通過。待完成車庫截圖與質量、懸吊報告。
+
+- 2026-12-30 14:17（台北時間）：role 12 更正完成。near 500 面、far 44 面全部保留原材質與分組；旋轉件 group 1–4 沒有 role 12。far 10 個零法線修正保留。重建結果與交付檔、遊戲封裝一致。
+- 隔離版車庫測試通過，截圖為 candidates/f40/renders/garage_{near,far}_{original,blue_rotated}.png；卡鉗不隨車漆變色、不隨輪組旋轉。far 車身破面在原版 6f4e82f 已存在，留待建模修正。
+- REPORT.md 第 9–12 節已記錄材質判斷、質量、懸吊行程與建模順序。practice-worker.js 的 1240 kg 與共用物理未改。
+- 現行規則：固定橘紅件保留 role 12；真正深色件才使用 role 3。下一步依 REPORT.md 第 12 節順序建模，仍等待 Grok Bot 通知建模名額。

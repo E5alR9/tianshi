@@ -1,0 +1,119 @@
+{
+  "errors": [],
+  "warnings": [
+    "測試略過影片：/vanta-r9-low.mp4"
+  ],
+  "blocked": [],
+  "websockets": [],
+  "httpErrors": [],
+  "loaded": [
+    {
+      "url": "/Start-16.bin?v=e5a58770fabf981b",
+      "status": 200
+    },
+    {
+      "url": "/Mesh-3.bin?v=d3216047f5ecae8b",
+      "status": 200
+    }
+  ],
+  "draws": {},
+  "screenshots": [
+    {
+      "lod": "near",
+      "state": "original",
+      "file": "candidates/f40/renders/garage_near_original.png",
+      "car": 16,
+      "name": "F40",
+      "ready": true,
+      "yaw": 1.3,
+      "garageZoom": 1,
+      "paint": "#F20F14",
+      "spin": 0,
+      "spinWrites": 1,
+      "actualWheel": 0,
+      "introHidden": true,
+      "nearDraws": 1,
+      "farDraws": 0
+    },
+    {
+      "lod": "near",
+      "state": "blue_rotated",
+      "file": "candidates/f40/renders/garage_near_blue_rotated.png",
+      "car": 16,
+      "name": "F40",
+      "ready": true,
+      "yaw": 1.3,
+      "garageZoom": 1,
+      "paint": "#0878ff",
+      "spin": 0.85,
+      "spinWrites": 2,
+      "actualWheel": 0.85,
+      "introHidden": true,
+      "nearDraws": 1,
+      "farDraws": 0
+    },
+    {
+      "lod": "far",
+      "state": "original",
+      "file": "candidates/f40/renders/garage_far_original.png",
+      "car": 16,
+      "name": "F40",
+      "ready": true,
+      "yaw": 1.3,
+      "garageZoom": 1,
+      "paint": "#F20F14",
+      "spin": 0,
+      "spinWrites": 3,
+      "actualWheel": 0,
+      "introHidden": true,
+      "nearDraws": 0,
+      "farDraws": 2
+    },
+    {
+      "lod": "far",
+      "state": "blue_rotated",
+      "file": "candidates/f40/renders/garage_far_blue_rotated.png",
+      "car": 16,
+      "name": "F40",
+      "ready": true,
+      "yaw": 1.3,
+      "garageZoom": 1,
+      "paint": "#0878ff",
+      "spin": 0.85,
+      "spinWrites": 4,
+      "actualWheel": 0.85,
+      "introHidden": true,
+      "nearDraws": 0,
+      "farDraws": 1
+    }
+  ],
+  "loadedAssets": {
+    "near": {
+      "sha256": "c19f11ccfbc2c2091338caf124b4c1ebd69a683446b6ea2a3524dca906c254ab",
+      "vertices": 64665,
+      "role12VerticesByGroup": {
+        "0": 240,
+        "5": 81,
+        "6": 81,
+        "7": 81,
+        "8": 81
+      },
+      "matchesCandidate": true
+    },
+    "far": {
+      "sha256": "1340a5ed0d02c647b5c2e2e9ad57a456a40d6e4ea2c9f885aba571494fae320f",
+      "vertices": 11510,
+      "role12VerticesByGroup": {
+        "0": 22,
+        "5": 7,
+        "6": 7,
+        "7": 7,
+        "8": 7
+      },
+      "matchesCandidate": true
+    }
+  },
+  "browserBlocked": [],
+  "blockSelfTest": true,
+  "pass": true
+}

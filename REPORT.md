@@ -2,7 +2,7 @@
 
 日期：2026-12-30（台北時間，UTC+8）
 分支：`candidate/f40-grok`，基底 `origin/main` = `6f4e82f95481a1f1e4507478b2afa3917fc6cd7a`。
-本階段只建立工具、量測未修改的模型並輸出輕量預覽；未建模、未改遊戲資產或共用物理。
+> 目前版本以第 9–12 節為準。第 1–8 節保留基準量測紀錄；其中依舊規則將 role 12 視為錯誤的判定已失效。本次未建模，未改共用物理。
 
 ## 1. 車輛識別與資產
 
@@ -94,6 +94,8 @@
 - near 64,665 個頂點，距 uint16 的 65,535 只剩 **870**；之後增加細節需減面、合併頂點，或改用需 `OES_element_index_uint` 的 uint32 並提供不支援時的回退。far 在 uint16 限制內。
 
 ### 第 3 項：輪胎對車身
+
+**註：±220 mm 只是通用掃掠範圍，不是真實懸吊行程。** 真實行程估計見第 11 節。
 
 掃掠條件：前輪 rack = −0.52～+0.52 rad，共 9 段；依 `coach.vert` 的 `angle=atan(tan(rack)/(1−x·tan(rack)/L))`，內輪 **35.131°**、外輪 **25.765°**；後輪不轉向。懸吊壓縮至 **+220 mm**，每 20 mm 取樣，並加入舊物理推算的前後軸極限（前 +210.52／−158.78 mm；後 +191.45／−178.79 mm）。回彈測至 **−220 mm**，其中超過舊物理範圍的部分是保守壓力測試。每組行程加上 0°、72° 兩個轉動角，共 1520 姿態。
 
@@ -203,25 +205,117 @@ near 每個輪內還有 8 個固定在 body 的 role 7 小面，左前輪約在 
 
 ## 8. 建議的第一個大段建模
 
+後續建模順序與尺寸以第 12 節為準。
+
 等待建模名額後，一次完成 **輪拱＋前後保險桿＋四輪組**：封閉輪拱內襯並保留現有合理拱線；收窄或切開中央底板以避免穿入輪胎；重做圓弧前保桿、後保桿與擴散區並修正車長；重做 17 吋五星輪、校正前胎直徑及煞車配置；同步處理 role 12。完成整段後再統一跑驗收。控制 near 頂點數。
 
-## 9. 輕量修正與後續建模約束（2026-12-30，台北時間）
+## 9. role 12 更正與遠景法線修正（2026-12-30，台北時間）
 
-### 輕量修正
+依 ACCEPTANCE.md 最後一段「role 12 規則」，收回 commit `6175095` 將全部 role 12 改成 role 3 的做法。正式版 `6f4e82f` 的 role 12 是固定橘紅金屬漆／清漆。本次從該版本逐組重新判斷。
 
-- 使用 `/usr/bin/python3 -B candidates/f40/tools/build_fix.py --extracted candidates/f40/extracted`，從原始遊戲封裝重建候選檔 `candidates/f40/media/car16.bin` 與 `candidates/f40/media/far16.bin`。
-- role 12 全部改為 role 3：near 500 面、far 44 面。
-- far 的 10 個零法線依相鄰面重新計算。其中頂點 5676、5790 由正反兩面共用，因此各複製一個同位置頂點，使兩側都有正確法線；far 頂點數由 11,508 變為 11,510，仍為 uint16。
-- 輕量確認：兩個 LOD 的 role 12、零法線、壞索引皆為 0。所有三角形的頂點位置、輪拱與尺寸均未改變。建置明細見 `candidates/f40/fix/build.json`。
-- 修正後的檔案目前是候選交付檔，尚未寫回遊戲的 Start-16.bin／Mesh-3.bin 封裝，因此遊戲封裝仍是原始內容。
-- 前文與 `candidates/f40/data/` 保留未修改模型的基準紀錄。之後 `candidates/f40/tools/accept_f40.sh` 會從原始封裝重建修正版、與交付檔逐位元比對，並把新驗收結果寫到 `candidates/f40/candidate-data/`。本次未執行完整驗收，也未出圖。
+| 原版 group | 部件與位置 | near 面數 | far 面數 | 處置 |
+|---|---|---:|---:|---|
+| 0 | 車尾黑色面板左右內側圓形尾燈中心：\|x\| 0.570–0.656、y 2.130–2.139、z 0.561–0.647 m | 184（每側 92） | 8 | 保留 role 12、group 0 |
+| 0 | 後保桿左右矩形反光件的中央細條：\|x\| 0.639–0.818、y 2.071–2.099、z 0.308–0.318 m | 144（每側 72） | 10 | 保留 role 12、group 0；位置差異留待車尾建模 |
+| 1–4 | 旋轉的輪圈、輪心、輪桶 | 0 | 0 | 原版沒有誤用，不需修改 |
+| 5 | 右前卡鉗 | 43 | 8 | 保留 role 12、group 5 |
+| 6 | 左前卡鉗 | 43 | 8 | 保留 role 12、group 6 |
+| 7 | 右後卡鉗 | 43 | 5 | 保留 role 12、group 7 |
+| 8 | 左後卡鉗 | 43 | 5 | 保留 role 12、group 8 |
+| 合計 | | **500** | **44** | 全部保留，未移動分組 |
 
-### 質量
+**照片判斷依據**
 
-practice-worker.js 的碰撞質量 **1240 kg** 與 Ferrari 官方乾重 **1100 kg** 不同，依指示**不修改**。所有物理參數維持原樣。
+- 卡鉗：前側照片 [Ferrari F40 (8716133845)](https://commons.wikimedia.org/wiki/File:Ferrari_F40_(8716133845)_(cropped).jpg) 及 [1991 Ferrari F40 車尾照片](https://commons.wikimedia.org/wiki/File:1991_Ferrari_F40_rear,_concours_6.1.19.jpg) 都可看到紅色卡鉗。shader 中 role 12 使用固定顏料，role 1 主車漆才跟隨 `uPaint`（`coach.frag` 第 354 行）。因此卡鉗不應變成深色，也不應隨自訂車漆變色。四個卡鉗的座標原本就分別對應右前、左前、右後、左後，位於固定 group 5–8；`coach.vert` 對卡鉗設定 `spin=caliper?0.:uWheel.x`，卡鉗只隨轉向與懸吊移動。
+- 上方 184 面：真車尾部黑色面板每側有兩個圓燈，靠近車牌的內側是紅色，外側是琥珀色。模型這兩組面是內側圓燈的圓形中心，外圍是發光紅燈 role 9 與深色 role 14；外側琥珀色燈沒有使用 role 12。紅色方向正確。內側中心實際是透光燈罩，材質與 role 12 金屬漆不完全相同，但現有顏色和不受換漆影響的特性合適，故保留。
+- 下方 144 面：模型中它是左右兩個矩形紅色件（role 9）中間的水平細條，依位置判定為後保險桿反光片細節。兩張真車車尾照片都沒有在後保險桿正面看到這對矩形反光片；1991 年車款照片的後輪後方側角有一個小矩形側標。因此**紅色作為後反光件的顏色合理，但這個位置與所看的真車照片不完全一致**，無法從現有照片確認它對應哪個特定變體。本次不刪幾何、不改色，保留 role 12；後續修車尾時依選定的量產變體調整或移除。此處不能改成會隨主車漆變色的 role 1。
+- 車身 group 0 共 near 328 面、far 18 面。沒有新增或修改全域材質。
+
+**建置與封裝**
+
+- `/usr/bin/python3 -B candidates/f40/tools/build_fix.py` 固定從 `6f4e82f` 重建；加 `--package` 會同時寫回 candidate 分支的遊戲封裝。`candidates/f40/tools/accept_f40.sh` 重新建置、逐位元比對交付檔，並以 `package_fix.py --check` 檢查遊戲封裝。
+- far 的 10 個零法線修正保留：依相鄰面重算法線；頂點 5676、5790 由正反兩面共用，因此各複製一個同位置頂點。far 頂點數 11,508 → 11,510，仍為 uint16。所有三角形位置不變。
+- near SHA256：`c19f11ccfbc2c2091338caf124b4c1ebd69a683446b6ea2a3524dca906c254ab`，與原版完全相同。
+- far SHA256：`1340a5ed0d02c647b5c2e2e9ad57a456a40d6e4ea2c9f885aba571494fae320f`。
+- 為讓實際遊戲載入候選檔，本次依指示僅在 `candidate/f40-grok` 更新 `Mesh-3.bin`、`packages.js` 與 `index.html` 的快取版本。Start-16.bin 因 near 與原版相同而未改。Mesh-3.bin 內 far15、far17、far18、far19 的內容逐位元不變。這是共用驗收清單第 8 項「共用打包檔由 Dot 整合」的本次例外，合併前仍可由整合者處理。
+
+### 隔離版車庫驗證
+
+使用 `node candidates/f40/tools/garage_role12.cjs`，只提供本機遊戲，封鎖所有外部請求與 WebSocket；封鎖測試確認 `wss://tianshi-race-service.qiwai.chatgpt.site/ws` 無法建立連線。測試器主動略過開頭影片，紀錄為一般警告。結果通過，載入錯誤 0；遊戲讀取的 near、far 資產 SHA256 均與候選檔一致。紀錄見 `candidates/f40/fix/garage_role12.json`。
+
+四張圖皆為同一角度 yaw = 1.30 rad、garageZoom = 1。每個 LOD 各拍原廠紅漆、車輪 0 rad，以及藍色車漆 `#0878ff`、車輪 0.85 rad。遊戲的普通車庫原本顯示 near；far 是在測試期間把遊戲載入的 far 緩衝區指定給車庫顯示。
+
+| LOD | 原廠紅漆、車輪未轉 | 藍色車漆、車輪轉動 |
+|---|---|---|
+| near | `candidates/f40/renders/garage_near_original.png` | `candidates/f40/renders/garage_near_blue_rotated.png` |
+| far | `candidates/f40/renders/garage_far_original.png` | `candidates/f40/renders/garage_far_blue_rotated.png` |
+
+兩個 LOD 的輪圈都轉動了，卡鉗仍留在輪內右方原位置；車身變藍後，卡鉗仍是橘紅色。
+
+**仍存在的外觀問題：** far 在車庫中可見車門、車頂與車尾後角有明顯破面及鋸齒輪廓。以相同方式載入原始 `6f4e82f` 封裝也出現相同破面，因此是原版 far 就有的問題，並非本次封裝造成；後續建模時需修復 far。本次只做低運算重建與車庫驗證，未重跑完整碰撞掃掠；基準報告中的底板與卡鉗干涉仍未解決。
 
 ### 後續建模約束
 
 - near 可以使用 uint32 索引，但**必須提供 fallback**（例如不支援 uint32 時改用 uint16 版本）。
 - far **一律使用 uint16**。
 - **總長、車身側面、前胎直徑**要對齊 [Ferrari Classiche F40 官方尺寸](http://www.ferrari.com/English/GT_Sport%20Cars/Classiche/All_Models/Pages/F40.aspx)：總長 4358 mm；車身側面依官方車寬 1970 mm、高度 1124 mm、軸距 2450 mm 等尺寸對齊；前胎 245/40 ZR 17，依標示計算的名目直徑為 627.8 mm（17 × 25.4 + 2 × 245 × 0.40）。
+
+## 10. 質量
+
+以 1987–1992 年公路量產 F40 為主，不混用 F40 LM、Competizione 或改裝車。下列「乾重」是原廠列出的不含油液重量；「整備重」是加滿燃油及其他油液、可以行駛的車輛重量。標準整備重量的定義通常不含駕駛；部分法規空車重會另含 75 kg 駕駛，所引用的各頁都沒有明確寫出各自稱重定義，因此表中標為「未註明」，不自行斷定。
+
+| 類別 | 變體 | 數值 | 駕駛與量測性質 | 來源 |
+|---|---|---:|---|---|
+| 原廠乾重 | Ferrari Classiche F40（基準量產規格） | 1100 kg | 原廠標示 dry；乾重本身不含駕駛 | [Ferrari Classiche F40](http://www.ferrari.com/English/GT_Sport%20Cars/Classiche/All_Models/Pages/F40.aspx) |
+| 整備重 | 歐規 | 1235 kg | 二手資料所稱「ordine di marcia」（可行駛狀態）；未註明駕駛 | [Automoto.it](https://www.automoto.it/news/ferrari-f40-un-icona-di-ingegneria-e-prestazioni-la-guida-definitiva.html) |
+| 整備重 | 歐規 | 1254 kg | 德語汽車雜誌列出的車重；Wikipedia 以此為歐規整備重來源。該段未註明油量與駕駛 | [auto motor und sport，2016](https://www.auto-motor-und-sport.de/test/ferrari-488-gtb-im-test-plus-treffen-mit-ferrari-f40/)、[Wikipedia](https://en.wikipedia.org/wiki/Ferrari_F40) |
+| 整備重 | 歐規 | 1250 kg | 汽車俱樂部資料表標示為原廠資料；最大允許總重 1430 kg，允許載重 180 kg | [ADAC](https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ferrari/f40/1generation/260875/) |
+| 整備重 | 美規 1991 | 3018 lb = **1369 kg** | 雜誌測試車規格的 curb weight；該頁未寫明駕駛與油量 | [Car and Driver，Tested: 1991 Ferrari F40](https://www.caranddriver.com/reviews/a32983963/tested-1991-ferrari-f40/) |
+| 整備重（估計） | Road & Track 對比文章中的 F40 | 2980 lb ≈ **1352 kg** | 原文為估計整備重，不是實測 | [Road & Track](https://www.roadandtrack.com/new-cars/car-comparison-tests/reviews/a18686/extreme-machines-ferrari-f40/) |
+| 滿油 | 歐規 | 1260 kg，前 40%／後 60% | 車主論壇使用者轉述的滿油資料，非雜誌實測，未註明駕駛 | [FerrariChat](https://www.ferrarichat.com/forum/threads/f40-some-suspension-analysis-done-and-questions-remaining.686133/) |
+
+前後分配：Ferrari Classiche 頁面未列百分比。[Automoto.it](https://www.automoto.it/news/ferrari-f40-un-icona-di-ingegneria-e-prestazioni-la-guida-definitiva.html) 列前 41.5%／後 58.5%；[Macchina.de](https://macchina.de/fahrzeugdaten/4-f40) 列 39.23%／60.77%，但未說明量測條件。本次未找到 Ferrari 公布或附有逐輪秤重紀錄的雜誌分配數據。
+
+滿油換算：Ferrari 油箱 120 L；汽油密度取約 0.75 kg/L，滿箱約 **90 kg**，半箱約 **45 kg**（工程換算）。
+
+**工程配置建議（僅建議，未套用）**
+
+| 使用情境 | 建議質量 | 前／後 |
+|---|---:|---|
+| 歐規預設，不含駕駛、滿油整備狀態 | **1255 kg**（前 521 kg／後 734 kg） | 41.5%／58.5% |
+| 歐規賽道預設，含一名 75 kg 駕駛、半箱油 | **1290 kg**（前 542 kg／後 748 kg） | 42%／58% |
+| 美規，不含駕駛 | **1369 kg**（前 568 kg／後 801 kg） | 暫同用 41.5%／58.5% |
+
+建議預設採用歐規，與官方 1100 kg 乾重資料對應。歐規整備重集中在 1235–1260 kg，取 1255 kg。動態遊戲若包含駕駛，建議 **1290 kg、前 42%／後 58%**：1255 kg 減去 45 kg 半箱燃油，再加 75 kg 駕駛，為 1285 kg，取整為 1290 kg。駕駛坐在車艙內，位置比中置引擎偏前；減少部分燃油並加入駕駛後，估計前軸比例略升至 42%，此為工程估計。若同一套物理已包含或排除駕駛，應統一使用其中一種，避免重複加計。美規因額外配備而較重，宜獨立設定；美規分配沒有找到可靠實測值，暫沿用歐規。
+
+現行 `practice-worker.js` 的 **1240 kg**（碰撞用質量）保持不變，它介於歐規幾筆整備重之間。所有共用物理同樣未改。
+
+## 11. 懸吊行程
+
+第 3 節使用的 **±220 mm 只是通用碰撞掃掠範圍，不是 F40 真實行程**。先前舊物理推算的前後軸極限也只是遊戲參數。
+
+**官方資料**
+
+- [Ferrari Classiche F40](http://www.ferrari.com/English/GT_Sport%20Cars/Classiche/All_Models/Pages/F40.aspx)：前、後皆為獨立不等長雙 A 臂、螺旋彈簧同軸筒式避震器及防傾桿。未公布壓縮或回彈行程。
+
+**其他參考資料與工程估計（輪心相對靜態位置）**
+
+- 非官方參考：[FerrariChat 使用者依使用手冊圖面做的 CAD 估算](https://www.ferrarichat.com/forum/threads/f40-some-suspension-analysis-done-and-questions-remaining.686133/) 最後修正為：接觸緩衝橡膠前，前輪約可壓縮 33 mm、後輪約 30 mm。作者說明圖面與實際安裝可能不同。這不是官方數值。
+
+| 軸 | 壓縮（向上） | 回彈（向下） | 估計總行程 |
+|---|---:|---:|---:|
+| 前 | 約 50 mm（約 33 mm 開始接觸緩衝橡膠） | 約 60 mm | 約 110 mm |
+| 後 | 約 50 mm（約 30 mm 開始接觸緩衝橡膠） | 約 65 mm | 約 115 mm |
+
+上表是本次的工程估計：在接觸緩衝橡膠後再留約 15–20 mm 的緩衝變形；回彈沒有可引用的量測值，考量原廠低車高（約 100–125 mm）與偏硬的跑車設定，取 60–65 mm。實際值取決於車高設定、輪胎負載與避震器。建議後續以輪心位移 **前 +50／−60 mm、後 +50／−65 mm** 作為真實行程的碰撞檢查，另保留 ±220 mm 作為獨立的極端壓力測試。
+
+## 12. 後續建模順序
+
+1. **輪胎尺寸**：前 245/40 ZR 17（名目直徑 627.8 mm）、後 335/35 ZR 17（名目直徑 666.3 mm）。
+2. **輪距與輪心**：軸距 2450 mm，前輪距 1594 mm、後輪距 1606 mm，依前後不同胎徑設定輪心高度。
+3. **底板局部**：修正與輪胎干涉的局部底板。
+4. **輪罩**：依官方尺寸與真車照片修整輪拱及內襯，不為測試而開高拱口。
+5. **卡鉗與分件**：卡鉗留在固定 group 5–8，保留原設計的 role 12。
+6. **車頭、車尾和進氣口輪廓**：包含核對後保桿反光片。
+
+車身依 [Ferrari 官方尺寸](https://www.ferrari.com/en-EN/auto/f40)（長 4358、寬 1970、高 1124 mm）及選定的正確量產變體（歐規或美規）修正。歐規與美規的保險桿等細節須分別參照；不論採用何種重量，都不因重量差而縮小車身。仍等待建模名額。

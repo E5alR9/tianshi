@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""從原始遊戲封裝重建 F40：role 12 改為 role 3，修補零法線。不改幾何。"""
+"""從原始遊戲封裝重建 F40：保留正確的 role 12，修補零法線。不改幾何。"""
 import argparse, hashlib, json, shutil, struct, subprocess, tempfile
 from pathlib import Path
 import numpy as np
@@ -34,9 +34,13 @@ def fix(b,lod):
  v,idx,stride=decode(b)
  original=v.copy();original_idx=idx.copy()
  if idx.min()<0 or idx.max()>=len(v):raise ValueError('原始索引損壞')
+ # 2026-12-30 更正：原版 role 12 是固定橘紅金屬漆／清漆。
+ # F40 原版只有車身固定尾燈細節、後反光片細節，以及 group 5–8 卡鉗使用此材質。
+ # 全部保留；若來源出現旋轉件上的 role 12，停止建置，交由人工判斷。
  role=v[:,9]==12
- role_faces=int(np.count_nonzero(role[idx[:,0]]))
- v[role,9]=3
+ role_faces=0
+ rotating=role&np.isin(v[:,10],[1,2,3,4])
+ if np.any(rotating):raise ValueError('旋轉件上發現 role 12，需逐件判斷')
  zero=np.flatnonzero(np.all(v[:,6:9]==0,axis=1))
  p=positions(v)
  added=[]
@@ -86,12 +90,14 @@ def fix(b,lod):
  if not np.array_equal(v[idx,:6],original[original_idx,:6]):raise ValueError('三角形幾何改變')
  if not np.array_equal(v[:len(original),[0,1,2,3,4,5,10,11]],original[:,[0,1,2,3,4,5,10,11]]):raise ValueError('頂點位置或分組改變')
  if bytes(header[4:])!=b[4:20]:raise ValueError('header 軸距或尺寸改變')
- return out,dict(changedRoleVertices=int(role.sum()),changedRoleTriangles=role_faces,
+ return out,dict(changedRoleVertices=0,changedRoleTriangles=role_faces,
+   retainedRole12Vertices=int(role.sum()),retainedRole12Triangles=int(np.count_nonzero(v[idx[:,0],9]==12)),
    originalVertices=len(original),vertices=len(v),addedVertices=len(added),repairs=repairs)
 
 def main():
  ap=argparse.ArgumentParser()
  ap.add_argument('--out',type=Path,default=ROOT/'media')
+ ap.add_argument('--package',action='store_true',help='同時寫回 candidate 分支的遊戲封裝')
  ap.add_argument('--extracted',type=Path,help='另存為 QA 使用的 near.bin／far.bin')
  args=ap.parse_args()
  args.out.mkdir(parents=True,exist_ok=True)
@@ -117,6 +123,9 @@ def main():
  if args.out.resolve()==(ROOT/'media').resolve():
   (ROOT/'fix').mkdir(exist_ok=True)
   (ROOT/'fix/build.json').write_text(json.dumps(log,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+
+ if args.package:
+  subprocess.run(['/usr/bin/python3','-B',str(ROOT/'tools/package_fix.py')],check=True)
 
 if __name__=='__main__':
  main()
