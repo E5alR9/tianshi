@@ -1,5 +1,5 @@
 {
-  "hubRole": 9,
+  "hubMaterial": "most common rim role in each wheel group",
   "lods": {
     "near": {
       "before": {
@@ -25,10 +25,60 @@
         "zeroNormals": 0
       },
       "changedHubVertices": 168,
+      "hubSelection": {
+        "1": {
+          "role": 7,
+          "counts": {
+            "3": 688,
+            "4": 48,
+            "5": 512,
+            "6": 563,
+            "7": 1069,
+            "16": 160
+          },
+          "changedFaces": 80
+        },
+        "2": {
+          "role": 7,
+          "counts": {
+            "3": 688,
+            "4": 48,
+            "5": 512,
+            "6": 563,
+            "7": 1069,
+            "16": 160
+          },
+          "changedFaces": 80
+        },
+        "3": {
+          "role": 7,
+          "counts": {
+            "3": 688,
+            "4": 48,
+            "5": 512,
+            "6": 563,
+            "7": 1069,
+            "16": 160
+          },
+          "changedFaces": 80
+        },
+        "4": {
+          "role": 7,
+          "counts": {
+            "3": 688,
+            "4": 48,
+            "5": 512,
+            "6": 563,
+            "7": 1069,
+            "16": 160
+          },
+          "changedFaces": 80
+        }
+      },
       "addedVertices": 0,
       "normalRepairs": [],
       "sourceSha256": "24007ba4e549887a5d917784186aa3e17240d1f50c08fe219ccc6057743bf6d9",
-      "sha256": "9995a27a9df5bf9fb46a389f116c4d61dd191c79b250d3af790a8d06b4cbbbfd",
+      "sha256": "00fb9246e27e58de24ec38aea80de6dbc69e9d62ecabe51f9ea52ec9150e4418",
       "bytes": 985382
     },
     "far": {
@@ -55,6 +105,54 @@
         "zeroNormals": 0
       },
       "changedHubVertices": 36,
+      "hubSelection": {
+        "1": {
+          "role": 7,
+          "counts": {
+            "3": 137,
+            "5": 70,
+            "6": 86,
+            "7": 250,
+            "16": 2
+          },
+          "changedFaces": 20
+        },
+        "2": {
+          "role": 7,
+          "counts": {
+            "3": 137,
+            "5": 70,
+            "6": 86,
+            "7": 250,
+            "16": 2
+          },
+          "changedFaces": 20
+        },
+        "3": {
+          "role": 7,
+          "counts": {
+            "3": 108,
+            "4": 1,
+            "5": 68,
+            "6": 45,
+            "7": 182,
+            "16": 5
+          },
+          "changedFaces": 4
+        },
+        "4": {
+          "role": 7,
+          "counts": {
+            "3": 108,
+            "4": 1,
+            "5": 68,
+            "6": 45,
+            "7": 182,
+            "16": 5
+          },
+          "changedFaces": 4
+        }
+      },
       "addedVertices": 12,
       "normalRepairs": [
         {
@@ -426,7 +524,7 @@
         }
       ],
       "sourceSha256": "15ade9a79fc0ca132f8cf69a7dfd758822d67b5c0c84de98a34057bc8f8c8542",
-      "sha256": "163cad805916f9610fd3d0f064105bc7fd51b3d279d6c7ef802fe839858e005c",
+      "sha256": "1ef245203ed59e546df497ab6d5816ae2b9bf155941c822e2e084187d1890ce0",
       "bytes": 206384
     }
   }

@@ -6,7 +6,6 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO = ROOT.parent.parent
-HUB_ROLE = 9
 EXPECTED_HUB_FACES = {"near": 320, "far": 48}
 
 def sha(b):
@@ -47,7 +46,21 @@ def build(b, lod):
     hub = (v[:, 9] == 12) & (v[:, 10] >= 1) & (v[:, 10] <= 4)
     assert before["role12Wheels"] == EXPECTED_HUB_FACES[lod]
     assert not np.any(hub[idx] & (v[idx, 9] != 12)) 
-    v[hub, 9] = HUB_ROLE
+    hub_selection = {}
+    faces_role = v[idx[:, 0], 9]
+    faces_group = v[idx[:, 0], 10]
+    for g in range(1, 5):
+        # Exclude tyre (10), original hub trim (12), and emissive lamp roles.
+        mask = (faces_group == g) & ~np.isin(faces_role, [8, 9, 10, 12, 13, 26])
+        values, counts = np.unique(faces_role[mask], return_counts=True)
+        assert len(values), f"no rim material in group {g}"
+        chosen = int(values[int(np.argmax(counts))])
+        v[(v[:, 9] == 12) & (v[:, 10] == g), 9] = chosen
+        hub_selection[str(g)] = {
+            "role": chosen,
+            "counts": {str(int(k)): int(c) for k, c in zip(values, counts)},
+            "changedFaces": int(((faces_group == g) & (faces_role == 12)).sum()),
+        }
 
     normals = v[:, 6:9].copy().view(np.int8).astype(float)
     t = p[idx]
@@ -132,7 +145,7 @@ def build(b, lod):
     for mask in [(ov[:, 10] >= 5) & (ov[:, 10] <= 8)]:
         assert np.array_equal(ov[mask], nv[:len(ov)][mask]), "calipers changed"
     assert after["role12Calipers"] == before["role12Calipers"]
-    return out, {"before": before, "after": after, "changedHubVertices": int(hub.sum()),
+    return out, {"before": before, "after": after, "changedHubVertices": int(hub.sum()), "hubSelection": hub_selection,
                  "addedVertices": len(extra), "normalRepairs": repairs,
                  "sourceSha256": sha(b), "sha256": sha(out), "bytes": len(out)}
 
@@ -142,7 +155,7 @@ def main():
     outdir = ROOT/"output"
     outdir.mkdir(exist_ok=True)
     check = "--check" in sys.argv
-    report = {"hubRole": HUB_ROLE, "lods": {}}
+    report = {"hubMaterial": "most common rim role in each wheel group", "lods": {}}
     for lod in ["near", "far"]:
         source = (ex/f"{lod}.bin").read_bytes()
         baseline = (ROOT/"baseline"/f"p1_{lod}.bin").read_bytes()
