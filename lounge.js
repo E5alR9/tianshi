@@ -193,6 +193,13 @@ const lounge=(()=>{
   list.tabIndex=clipped?0:-1
  }
  addEventListener('resize',scrollHint);
+ function refreshQueueClock(){
+  const q=document.getElementById('netQueueClock');if(!q||q.closest('[hidden]'))return;
+  const left=Math.max(0,Math.ceil((Number(q.dataset.until)-online.serverNow())/1000));
+  const text=left?'還有 '+left+' 秒收集車手':'等待伺服器確認出發';
+  if(q.textContent!==text)q.textContent=text
+ }
+ setInterval(refreshQueueClock,250);
  function renderRoom(r,id,ended){
   const me=r.players.find(p=>p.id===id);
   const host=r.host===id;
@@ -209,7 +216,10 @@ const lounge=(()=>{
    const lit=ended?p.rank===1&&!cruise:p.online&&(p.ready||r.quick||p.id===r.host);
    return `<div role="listitem" class="netDriver${p.id===id?' netSelf':''}">${rank}${driver(p.livery)}${p.id===id?'<em>你</em>':''}<span class="netState${lit?' lit':''}">${state}</span></div>`;
   }
-  const hint=active.length<players.length?'等待離線車手重連，座位保留 30 秒':online.local&&active.length<2?'等待測試客戶端':r.quick?(r.queueAt&&active.length>=2?'配對成功，即將自動出發':'配對成功後自動出發'):active.length<2?'等待另一名車手加入':!allReady?'等待所有車手準備就緒':host?'全員就緒，可以出發':'等待房主出發';
+  const collecting=!ended&&r.quick&&r.mode===0&&r.queueVersion===1&&r.phase==='lobby';
+  const target=collecting&&Number.isInteger(r.queueTarget)?r.queueTarget:8;
+  const collectingHint=active.length<players.length?'等待離線車手重連，座位保留 30 秒':active.length<2?'等待至少兩位車手加入；滿 '+target+' 人即可提早出發':active.length>=target?'已滿 '+target+' 人，等待伺服器確認出發':Number.isFinite(r.queueAt)&&r.queueAt>0?'已加入 '+active.length+' / '+target+' 人；':'等待伺服器準備配對';
+  const hint=collecting?collectingHint:active.length<players.length?'等待離線車手重連，座位保留 30 秒':online.local&&active.length<2?'等待測試客戶端':r.quick?(r.queueAt&&active.length>=2?'配對成功，即將自動出發':'配對成功後自動出發'):active.length<2?'等待另一名車手加入':!allReady?'等待所有車手準備就緒':host?'全員就緒，可以出發':'等待房主出發';
   const best=ended&&!cruise?r.leaders?.[0]:null;
   const tied=Number.isFinite(best?.time)&&r.leaders.some(entry=>entry.time===best.time&&entry.plate!==best.plate);
   const record=Number.isFinite(best?.time)?'<div class="netHint">賽道最快單圈　'+(tied?'並列':esc(best.plate))+'　'+fmt(best.time)+'</div>':'';
@@ -235,11 +245,11 @@ const lounge=(()=>{
     ${invite}
     ${envBlock}
     <div class="netList${players.length>4?' netFullGrid':''}" data-code="${clean(r.code)}" role="list" aria-label="車手名單">${players.map(row).join('')}</div>
-    ${ended?(pending?'<div class="netHint">其他車手仍在比賽，實際通過終點才更新成績。</div>':record):`<div class="netHint" role="status">${hint}</div>`}
+    ${ended?(pending?'<div class="netHint">其他車手仍在比賽，實際通過終點才更新成績。</div>':record):`<div class="netHint" role="status">${esc(hint)}${collecting&&active.length===players.length&&active.length>=2&&active.length<target&&Number.isFinite(r.queueAt)&&r.queueAt>0?'<span id="netQueueClock" data-until="'+r.queueAt+'"></span>':''}</div>`}
     <div class="actions"><button class="secondary" id="netLeave">${!ended&&r.quick?'取消配對':'離開房間'}</button>${actionButton}</div>`,null,ended?'':'room');
   $('panel').querySelector('.netList').scrollTop=scroll;
   const body=$('panel').querySelector('.netScrollBody');if(body)body.scrollTop=bodyScroll;
-  scrollHint();
+  scrollHint();refreshQueueClock();
   if(invite){
    $('netCopy').onclick=()=>copy(clean(r.code),'房號');
    $('netLink').onclick=()=>online.local?window.open(online.invite(),'_blank','noopener'):copy(online.invite(),'邀請連結');

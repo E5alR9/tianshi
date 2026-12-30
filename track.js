@@ -439,8 +439,9 @@ function step(sim,keys,dt,sfx=()=>{}){
     // Drift exit is regrip, not a synthetic automatic boost. Physical track pads still boost.
     c.drift=0;
    }
-   // TouchDrive is steering plus full accelerator; no scripted corner speed target.
-   if(keys.touchDrive!==true&&going&&c.y<.12)goal*=1-min(.3,k*(sliding?4:13)+(steer?(.029+(1-grip)*.092):0));
+   // Automatic forward pedal never uses a scripted corner speed target.
+   // Preserve the old manual compatibility curve and all AI behavior.
+   if(sim.manual&&keys.touchDrive!==true&&going&&c.y<.12)goal*=1-min(.3,k*(sliding?4:13)+(steer?(.029+(1-grip)*.092):0));
    if(c.draft>.4)goal+=4
   }
   c.firing=!!gas;c.nitroTier=gas?(own?requestedNitroTier(keys):1):0;

@@ -55,7 +55,7 @@ const online=(()=>{
   lounge.open()
  }
  function practice(){
-  const worker=new SharedWorker('practice-worker.js?v=07afafa16d89cb20','tianshi-v5-07afafa16d89cb20'),port=worker.port;
+  const worker=new SharedWorker('practice-worker.js?v=ca32c3779b35ff12','tianshi-v5-ca32c3779b35ff12'),port=worker.port;
   const sock={worker,readyState:0,send:s=>port.postMessage(s),close(){port.close();this.readyState=3}};
   worker.onerror=()=>sock.onclose?.({code:4100});
   port.onmessage=({data})=>typeof data==='string'?sock.onmessage({data}):sock.onclose(data);
@@ -506,5 +506,5 @@ const online=(()=>{
     pingMs:p.online&&!(p.id===identity.id&&until)&&!local&&Number.isInteger(p.pingMs)&&p.pingMs>=0&&p.pingMs<=10000&&Number.isFinite(p.pingAt)&&p.pingAt>0&&Date.now()+offset-p.pingAt<=12000&&Date.now()+offset-p.pingAt>=-1500?p.pingMs:null,rank,finish,dnf:p.dnf||!!(v&&(s.rigidRemote?v.dnf:v[3])),online:!!p.online&&!(p.id===identity.id&&until)};
   })
  }
- return {playerList,get local(){return local},canSwitch:testAccess&&!!endpoint,switchMode,connect,leave,invite,frame,nitroEdge,pause,ready:ready=>send({t:'ready',ready}),environment:environmentOptions=>send({t:'environment',environmentOptions}),start:()=>send({t:'start'}),rematch:()=>send({t:'rematch'})}
+ return {serverNow:now,playerList,get local(){return local},canSwitch:testAccess&&!!endpoint,switchMode,connect,leave,invite,frame,nitroEdge,pause,ready:ready=>send({t:'ready',ready}),environment:environmentOptions=>send({t:'environment',environmentOptions}),start:()=>send({t:'start'}),rematch:()=>send({t:'rematch'})}
 })();

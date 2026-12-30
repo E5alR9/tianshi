@@ -439,8 +439,9 @@ function step(sim,keys,dt,sfx=()=>{}){
     // Drift exit is regrip, not a synthetic automatic boost. Physical track pads still boost.
     c.drift=0;
    }
-   // TouchDrive is steering plus full accelerator; no scripted corner speed target.
-   if(keys.touchDrive!==true&&going&&c.y<.12)goal*=1-min(.3,k*(sliding?4:13)+(steer?(.029+(1-grip)*.092):0));
+   // Automatic forward pedal never uses a scripted corner speed target.
+   // Preserve the old manual compatibility curve and all AI behavior.
+   if(sim.manual&&keys.touchDrive!==true&&going&&c.y<.12)goal*=1-min(.3,k*(sliding?4:13)+(steer?(.029+(1-grip)*.092):0));
    if(c.draft>.4)goal+=4
   }
   c.firing=!!gas;c.nitroTier=gas?(own?requestedNitroTier(keys):1):0;
@@ -683,13 +684,21 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
  const tell=(r,data)=>{const raw=JSON.stringify(data);for(const p of r.players)if(p.w)try{p.w.send(raw)}catch{}};
  function status(r){
   return {t:'room',ts:now(),code:r.code,mode:r.mode,track:r.track,lapVersion:1,lapsTarget:r.lapsTarget||1,nitroVersion:1,quick:r.quick,host:r.host,phase:r.phase,
-   queueAt:r.queueAt,startAt:r.startAt,round:r.round,endAt:r.endAt,environmentVersion:1,environmentCompatible:compatible(r),environmentOptions:r.quick?randomOptions():(environmentOptions(r.environmentOptions)||randomOptions()),raceEnvironment:r.raceEnvironment??null,loadingVersion:1,loadingCompatible:loadCompatible(r),postFinishVersion:1,contactVersion:1,loadingDeadline:r.loadingDeadline||0,loadingError:r.loadingError||null,leaders:r.phase==='results'&&!r.mode&&(r.lapsTarget||1)===1?records[r.track]:[],
+   queueAt:r.queueAt,queueVersion:1,queueTarget:r.quick&&r.mode===0?cap:2,queueWaitMs:r.quick&&r.mode===0?30000:2600,startAt:r.startAt,round:r.round,endAt:r.endAt,environmentVersion:1,environmentCompatible:compatible(r),environmentOptions:r.quick?randomOptions():(environmentOptions(r.environmentOptions)||randomOptions()),raceEnvironment:r.raceEnvironment??null,loadingVersion:1,loadingCompatible:loadCompatible(r),postFinishVersion:1,contactVersion:1,loadingDeadline:r.loadingDeadline||0,loadingError:r.loadingError||null,leaders:r.phase==='results'&&!r.mode&&(r.lapsTarget||1)===1?records[r.track]:[],
    players:r.players.map(p=>({id:p.id,livery:p.look,online:!!p.w,manual:p.manual,ready:p.ready,loaded:!!p.loaded,slot:p.slot,dnf:p.dnf,finish:p.finish,rank:p.rank,lap:p.finish!=null?(r.lapsTarget||1):p.s?.laps||0,lapTimes:p.lapTimes||[],pingMs:p.w&&Number.isInteger(p.pingMs)?p.pingMs:null,pingAt:p.w&&p.pingAt||0}))}
  }
  function announce(r){tell(r,status(r))}
  function fail(w,error,fatal=false){
   send(w,{t:'error',error,fatal});
   if(fatal){detach(w);try{w.close(4001,error)}catch{}}
+ }
+ // Competitive public matchmaking waits for the real connected/ready roster.
+ function queueReady(r){return r.quick&&r.players.length>=2&&r.players.every(p=>p.w&&p.ready&&!p.quit)}
+ // A previously persisted v17 lobby may still contain a 2.6s deadline.
+ // Rebase only competitive lobbies; never disturb active/loading races.
+ function ensureQueuePolicy(r){
+  if(!r.quick||r.mode!==0||r.phase!=='lobby'||r.queuePolicy===1)return false;
+  r.queuePolicy=1;r.queueAt=queueReady(r)?now()+(r.players.length>=cap?0:30000):0;return true
  }
  function govern(r){
   if(!r.players.length){rooms.delete(r.code);return}
@@ -698,8 +707,12 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
    if(next){r.host=next.id;next.ready=true}
   }
   if(r.phase==='lobby'){
-   if(r.quick&&r.players.length>=2&&r.players.every(p=>p.w)){
-    if(!r.queueAt)r.queueAt=now()+2600
+   ensureQueuePolicy(r);
+   if(queueReady(r)){
+    // Preserve the original quick-cruise timing. Competitive rooms collect
+    // eight humans or wait thirty seconds from the second ready participant.
+    if(r.mode===0&&r.players.length>=cap)r.queueAt=now();
+    else if(!r.queueAt)r.queueAt=now()+(r.mode===0?30000:2600)
    }else r.queueAt=0
   }
   announce(r)
@@ -860,6 +873,10 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
   if(a.t==='ready'&&!r.quick&&p.id!==r.host){p.ready=!!a.ready;announce(r)}
   if(a.t==='start'){
    if(r.host!==p.id)return fail(w,'HOST');
+   if(r.quick&&r.mode===0){
+    if(ensureQueuePolicy(r))announce(r);
+    if(!queueReady(r)||!r.queueAt||r.queueAt>at)return fail(w,'WAIT');
+   }
    if(r.players.length<2||!r.players.every(q=>q.w&&q.ready))return fail(w,'WAIT');
    begin(r)
   }
@@ -966,7 +983,8 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
     if(r.phase==='lobby'||r.mode===3)r.players=r.players.filter(p=>!p.quit);
     govern(r)
    }
-   if(r.queueAt&&r.queueAt<=t&&r.phase==='lobby')begin(r);
+   if(ensureQueuePolicy(r))announce(r);
+   if(r.queueAt&&r.queueAt<=t&&r.phase==='lobby'){if(queueReady(r))begin(r);else govern(r)}
    if(r.phase==='race')run(r,t);
    else if(postRunning(r)){const from=r.postAt??r.done??t,n=Math.min(60,Math.max(0,floor((t-from)/1000/dt)));for(let i=0;i<n;i++){for(const p of r.players)if(p.finish!=null&&!p.dnf)stepPost(p);onlineContactStep(r,dt);}r.postAt=from+n*dt*1000;if(t-r.postAt>500)r.postAt=t;if(n&&!storage?.manualFrames)tell(r,frame(r));}
   }
