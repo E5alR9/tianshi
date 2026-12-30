@@ -7,3 +7,7 @@
 - 已寫入並驗證 candidates/p1/tools/extract.mjs；far 確認位於 Mesh-3.bin（Mesh-1.bin 只有 far5–far9）。
 - 已寫入 candidates/p1/tools/qa.py 與 geom.c；輪胎圓柱間隙已和 arch-report 原工具交叉比對一致。開始完整低算力量測。
 - 完整量測已完成（約 9 秒）並存於 candidates/p1/data/qa.json；已產生 CPU 預覽。下一步：真車對照、報告、CSV。
+- 2026-12-30 14:05（台北時間）：第一階段 QA 完成，報告見 candidates/p1/REPORT.md，重跑指令 bash candidates/p1/accept_p1.sh。
+- 驗收結果：1、6、7（現況紀錄）、8 通過；2、3、4、5 未通過，原因皆為現有車模問題。
+- 完整驗收時第 6 項瀏覽器逾時；其後改用減少動態效果停用車庫自動旋轉，單獨重跑第 6 項，前、側、後三張截圖已在同一次執行完成，0 錯誤。
+- 本輪未修改車模。下一階段需協調後修正輪胎穿模、卡鉗位置、role 12 與 far 零法線。

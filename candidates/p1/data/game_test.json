@@ -1,0 +1,87 @@
+{
+  "stages": [
+    {
+      "stage": "garage",
+      "at": "2026-12-30T06:03:37.474Z"
+    },
+    {
+      "stage": "p1 loaded",
+      "at": "2026-12-30T06:03:38.539Z"
+    },
+    {
+      "stage": "front",
+      "at": "2026-12-30T06:03:43.337Z"
+    },
+    {
+      "stage": "side",
+      "at": "2026-12-30T06:03:45.511Z"
+    },
+    {
+      "stage": "rear",
+      "at": "2026-12-30T06:03:47.680Z"
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "blocked": [],
+  "websockets": [],
+  "httpErrors": [],
+  "loaded": [
+    {
+      "url": "/Mesh-3.bin?v=918428f66d155c59",
+      "status": 200
+    },
+    {
+      "url": "/Start-19.bin?v=7b493399de5c2fd1",
+      "status": 200
+    }
+  ],
+  "draws": {
+    "near": 7,
+    "far": 0
+  },
+  "screenshots": [
+    {
+      "view": "front",
+      "file": "candidates/p1/renders/ingame_front.png",
+      "car": 19,
+      "name": "P1",
+      "make": "McLAREN",
+      "ready": true,
+      "near": true,
+      "far": true,
+      "introHidden": true,
+      "newDraws": 3,
+      "state": "garage"
+    },
+    {
+      "view": "side",
+      "file": "candidates/p1/renders/ingame_side.png",
+      "car": 19,
+      "name": "P1",
+      "make": "McLAREN",
+      "ready": true,
+      "near": true,
+      "far": true,
+      "introHidden": true,
+      "newDraws": 2,
+      "state": "garage"
+    },
+    {
+      "view": "rear",
+      "file": "candidates/p1/renders/ingame_rear.png",
+      "car": 19,
+      "name": "P1",
+      "make": "McLAREN",
+      "ready": true,
+      "near": true,
+      "far": true,
+      "introHidden": true,
+      "newDraws": 2,
+      "state": "garage"
+    }
+  ],
+  "browserBlocked": [],
+  "blockSelfTest": true,
+  "pass": true
+}

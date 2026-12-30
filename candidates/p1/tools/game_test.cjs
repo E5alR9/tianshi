@@ -20,8 +20,8 @@ const server=http.createServer((req,res)=>{
 (async()=>{
  let browser,page;
  for(const n of ['front','side','rear','failure'])fs.rmSync(path.join(ROOT,'renders','ingame_'+n+'.png'),{force:true});
- log.stages=[];
- const log={errors:[],warnings:[],blocked:[],websockets:[],httpErrors:[],loaded:[],draws:{},screenshots:[]};
+
+ const log={stages:[],errors:[],warnings:[],blocked:[],websockets:[],httpErrors:[],loaded:[],draws:{},screenshots:[]};
  try{
   await new Promise(r=>server.listen(0,'127.0.0.1',r));
   const port=server.address().port;
