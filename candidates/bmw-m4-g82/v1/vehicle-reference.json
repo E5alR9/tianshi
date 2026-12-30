@@ -1,0 +1,15 @@
+{
+  "reference": {
+    "year": 2020,
+    "model": "BMW M4 Competition Coup\u00e9",
+    "drive": "RWD",
+    "source": "https://www.press.bmwgroup.com/france/article/attachment/T0317563FR/461206"
+  },
+  "stock": {
+    "carId": 15
+  },
+  "widebody": {
+    "carId": null,
+    "status": "pending GPT decision"
+  }
+}

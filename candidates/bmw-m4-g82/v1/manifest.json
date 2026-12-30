@@ -1,0 +1,222 @@
+{
+  "stock": {
+    "near": {
+      "sha256": "13863e88ef98d323ad122935ad7144bac1ac38be74dd55bd4e8faad8e9af9680",
+      "bytes": 1283300,
+      "vertices": 55063,
+      "triangles": 103754,
+      "plateVertices": 8,
+      "plateFaces": 4,
+      "frontPlateVertices": 4,
+      "rearPlateVertices": 4,
+      "plateWindingY": [
+        1,
+        1,
+        -1,
+        -1
+      ],
+      "zeroNormals": 0,
+      "repairedNormals": {
+        "5669": [
+          21,
+          0,
+          -125
+        ],
+        "50228": [
+          21,
+          0,
+          -125
+        ]
+      },
+      "role12": 0,
+      "existingPositionsUnchanged": true,
+      "existingFacesUnchanged": true,
+      "headerAxlesUnchanged": true,
+      "changedOriginalVerticesOnlyNormals": true,
+      "boundsBeforeM": [
+        [
+          -1.0358,
+          -2.3975,
+          0.0
+        ],
+        [
+          1.0361,
+          2.4109,
+          1.3933
+        ]
+      ],
+      "boundsAfterM": [
+        [
+          -1.0358,
+          -2.4,
+          0.0
+        ],
+        [
+          1.0361,
+          2.4109,
+          1.3933
+        ]
+      ]
+    },
+    "far": {
+      "sha256": "00bbf56a9a6a58a500dae7f6fcc98773b75b213921fd61877c8e83a37d222158",
+      "bytes": 251438,
+      "vertices": 11022,
+      "triangles": 19859,
+      "plateVertices": 8,
+      "plateFaces": 4,
+      "frontPlateVertices": 4,
+      "rearPlateVertices": 4,
+      "plateWindingY": [
+        1,
+        1,
+        -1,
+        -1
+      ],
+      "zeroNormals": 0,
+      "repairedNormals": {},
+      "role12": 0,
+      "existingPositionsUnchanged": true,
+      "existingFacesUnchanged": true,
+      "headerAxlesUnchanged": true,
+      "changedOriginalVerticesOnlyNormals": true,
+      "boundsBeforeM": [
+        [
+          -1.019,
+          -2.3967,
+          0.0004
+        ],
+        [
+          1.0189,
+          2.4109,
+          1.3913
+        ]
+      ],
+      "boundsAfterM": [
+        [
+          -1.019,
+          -2.4,
+          0.0004
+        ],
+        [
+          1.0189,
+          2.4109,
+          1.3913
+        ]
+      ]
+    },
+    "rig": {
+      "sha256": "f58744f606ec9993dbc5c61f973306d800fb8d0abeb00126aad0b10917a84398"
+    }
+  },
+  "widebody": {
+    "near": {
+      "sha256": "dd5397ae38ae80edee55ed34d71c7836038a5b0fe7b1bb3786a23f13b81c7b23",
+      "bytes": 1365008,
+      "vertices": 58299,
+      "triangles": 110900,
+      "plateVertices": 8,
+      "plateFaces": 4,
+      "frontPlateVertices": 4,
+      "rearPlateVertices": 4,
+      "plateWindingY": [
+        1,
+        1,
+        -1,
+        -1
+      ],
+      "zeroNormals": 0,
+      "repairedNormals": {
+        "3875": [
+          16,
+          0,
+          -126
+        ],
+        "54801": [
+          16,
+          0,
+          -126
+        ]
+      },
+      "role12": 0,
+      "existingPositionsUnchanged": true,
+      "existingFacesUnchanged": true,
+      "headerAxlesUnchanged": true,
+      "changedOriginalVerticesOnlyNormals": true,
+      "boundsBeforeM": [
+        [
+          -1.0647,
+          -2.442,
+          0.0
+        ],
+        [
+          1.0647,
+          2.4109,
+          1.3933
+        ]
+      ],
+      "boundsAfterM": [
+        [
+          -1.0647,
+          -2.442,
+          0.0
+        ],
+        [
+          1.0647,
+          2.4109,
+          1.3933
+        ]
+      ]
+    },
+    "far": {
+      "sha256": "9f381f5925ad30018c45239c7a76fa0aaf2bffa6aa2362c45842ea2326f5430f",
+      "bytes": 260798,
+      "vertices": 11424,
+      "triangles": 20615,
+      "plateVertices": 8,
+      "plateFaces": 4,
+      "frontPlateVertices": 4,
+      "rearPlateVertices": 4,
+      "plateWindingY": [
+        1,
+        1,
+        -1,
+        -1
+      ],
+      "zeroNormals": 0,
+      "repairedNormals": {},
+      "role12": 0,
+      "existingPositionsUnchanged": true,
+      "existingFacesUnchanged": true,
+      "headerAxlesUnchanged": true,
+      "changedOriginalVerticesOnlyNormals": true,
+      "boundsBeforeM": [
+        [
+          -1.0618,
+          -2.4101,
+          0.0004
+        ],
+        [
+          1.0618,
+          2.4109,
+          1.3913
+        ]
+      ],
+      "boundsAfterM": [
+        [
+          -1.0618,
+          -2.4101,
+          0.0004
+        ],
+        [
+          1.0618,
+          2.4109,
+          1.3913
+        ]
+      ]
+    },
+    "rig": {
+      "sha256": "458a22d8f25a427b53affd21421f463a562a7d46bd05dd1e9a5421d5b333c051"
+    }
+  }
+}
