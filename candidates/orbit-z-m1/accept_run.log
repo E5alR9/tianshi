@@ -1,15 +1,15 @@
 == sources (from git objects) ==
-c5ae6fb58f1acb161261def9627b4d2b015218496445ac8a666b796535a42592  /tmp/tmp.w9GMIRa8XR/near_src.bin
-7ba1edd295f5822ae511866045ed90fa25c8fd3dc1d24b21583bc70f194ef449  /tmp/tmp.w9GMIRa8XR/far_src.bin
+c5ae6fb58f1acb161261def9627b4d2b015218496445ac8a666b796535a42592  /tmp/tmp.OrGqwXlvTe/near_src.bin
+7ba1edd295f5822ae511866045ed90fa25c8fd3dc1d24b21583bc70f194ef449  /tmp/tmp.OrGqwXlvTe/far_src.bin
 NEAR_SOURCE_SHA_OK
 FAR_SOURCE_SHA_OK
 == 1. rebuild near ==
 NEAR_REBUILD_IDENTICAL
-7015c1e39f0bcea3f0e357a9485fef81dab3238095a489b8f3eeae10403305fd  /tmp/tmp.w9GMIRa8XR/rebuilt_near.bin
+7015c1e39f0bcea3f0e357a9485fef81dab3238095a489b8f3eeae10403305fd  /tmp/tmp.OrGqwXlvTe/rebuilt_near.bin
 7015c1e39f0bcea3f0e357a9485fef81dab3238095a489b8f3eeae10403305fd  /workspace/tianshi/orbit-z/wt-v10/candidates/orbit-z-m1/car9_m1_near.bin
 == 1b. GLB export near ==
 NEAR_GLB_IDENTICAL
-c83bc88fab2b0a358a4089bcff31230b55a7a49af64084dca64f9c11321c2ada  /tmp/tmp.w9GMIRa8XR/rebuilt_near.glb
+c83bc88fab2b0a358a4089bcff31230b55a7a49af64084dca64f9c11321c2ada  /tmp/tmp.OrGqwXlvTe/rebuilt_near.glb
 c83bc88fab2b0a358a4089bcff31230b55a7a49af64084dca64f9c11321c2ada  /workspace/tianshi/orbit-z/wt-v10/candidates/orbit-z-m1/orbit-z_m1_near.glb
 == open .blend near ==
 BLEND_OPEN_OK mesh_objects=48 wheel_m12_objects=0 caliper_m12_objects=4
@@ -18,11 +18,11 @@ BLEND_OPEN_OK mesh_objects=48 wheel_m12_objects=0 caliper_m12_objects=4
 check_near.json matches stored
 == 1. rebuild far ==
 FAR_REBUILD_IDENTICAL
-00b60c9c746761d97b556f27c7ed11075c8b84b0151f757f138c279b1b0b8201  /tmp/tmp.w9GMIRa8XR/rebuilt_far.bin
+00b60c9c746761d97b556f27c7ed11075c8b84b0151f757f138c279b1b0b8201  /tmp/tmp.OrGqwXlvTe/rebuilt_far.bin
 00b60c9c746761d97b556f27c7ed11075c8b84b0151f757f138c279b1b0b8201  /workspace/tianshi/orbit-z/wt-v10/candidates/orbit-z-m1/far9_m1_far.bin
 == 1b. GLB export far ==
 FAR_GLB_IDENTICAL
-ee9b8b473a7c3b76739ef3faa5a5a5ac2c2be19a86c2109c9d21bb5e1928553e  /tmp/tmp.w9GMIRa8XR/rebuilt_far.glb
+ee9b8b473a7c3b76739ef3faa5a5a5ac2c2be19a86c2109c9d21bb5e1928553e  /tmp/tmp.OrGqwXlvTe/rebuilt_far.glb
 ee9b8b473a7c3b76739ef3faa5a5a5ac2c2be19a86c2109c9d21bb5e1928553e  /workspace/tianshi/orbit-z/wt-v10/candidates/orbit-z-m1/orbit-z_m1_far.glb
 == open .blend far ==
 BLEND_OPEN_OK mesh_objects=44 wheel_m12_objects=0 caliper_m12_objects=4
@@ -30,7 +30,7 @@ BLEND_OPEN_OK mesh_objects=44 wheel_m12_objects=0 caliper_m12_objects=4
 {"ax":true,"groups":"0,1,2,3,4,5,6,7,8","plate":{"verts":8,"faces":4,"identicalToBefore":true,"ok":true},"bboxDeltaPct":[0,0,0],"verts":16255,"tris":18378,"index":"uint16","maxIndex":16254,"zeroNormals":0,"degenerate":0,"badIndices":0,"diff":{"sameLength":true,"changedBytes":24,"changedBytesOutsideMaterialByte":0,"verticesWithNonMaterialChange":0,"materialChanges":{"g1: m12->m7":8,"g3: m12->m7":4,"g2: m12->m7":8,"g4: m12->m7":4}},"role12":{"g5":4,"g7":8,"g6":4,"g8":8},"role12ok":true,"pass":true}
 check_far.json matches stored
 == role 12 audit: earlier committed far 614631d (superseded by v10b), read-only ==
-2bafbc278338820088d78f6e2e07c58eaa47e760b5cff61a2e2e8f3fadc1be49  /tmp/tmp.w9GMIRa8XR/far_old.bin
+2bafbc278338820088d78f6e2e07c58eaa47e760b5cff61a2e2e8f3fadc1be49  /tmp/tmp.OrGqwXlvTe/far_old.bin
 g1 role12 verts 8 tris 12 | rotating wheel group: role 12 misuse (hub centre cap) -> should become m7
 g2 role12 verts 8 tris 12 | rotating wheel group: role 12 misuse (hub centre cap) -> should become m7
 g3 role12 verts 4 tris 2 | rotating wheel group: role 12 misuse (hub centre cap) -> should become m7
@@ -40,5 +40,90 @@ g6 role12 verts 4 tris 4 | fixed caliper group: role 12 legitimate, keep
 g7 role12 verts 8 tris 12 | fixed caliper group: role 12 legitimate, keep
 g8 role12 verts 8 tris 12 | fixed caliper group: role 12 legitimate, keep
 == 8. scope: files changed by commits since d0e2a6f ==
+  candidates/orbit-z-m1/PARTS.md
+  candidates/orbit-z-m1/README.md
+  candidates/orbit-z-m1/accept_m1.sh
+  candidates/orbit-z-m1/accept_run.log
+  candidates/orbit-z-m1/audit_far_committed.json
+  candidates/orbit-z-m1/audit_far_v10b.json
+  candidates/orbit-z-m1/audit_near_v10.json
+  candidates/orbit-z-m1/car9_m1_near.bin
+  candidates/orbit-z-m1/check_far.json
+  candidates/orbit-z-m1/check_near.json
+  candidates/orbit-z-m1/far9_m1_far.bin
+  candidates/orbit-z-m1/fix_report.json
+  candidates/orbit-z-m1/fix_report_far.json
+  candidates/orbit-z-m1/orbit-z_m1_far.blend
+  candidates/orbit-z-m1/orbit-z_m1_far.glb
+  candidates/orbit-z-m1/orbit-z_m1_near.blend
+  candidates/orbit-z-m1/orbit-z_m1_near.glb
+  candidates/orbit-z-m1/renders/after_far_front34.png
+  candidates/orbit-z-m1/renders/after_far_hub_front.png
+  candidates/orbit-z-m1/renders/after_far_hubaxial_FL.png
+  candidates/orbit-z-m1/renders/after_far_hubaxial_FR.png
+  candidates/orbit-z-m1/renders/after_far_hubaxial_RL.png
+  candidates/orbit-z-m1/renders/after_far_rear34.png
+  candidates/orbit-z-m1/renders/after_far_side.png
+  candidates/orbit-z-m1/renders/after_far_wheel_front.png
+  candidates/orbit-z-m1/renders/after_far_wheel_front_left.png
+  candidates/orbit-z-m1/renders/after_far_wheel_rear.png
+  candidates/orbit-z-m1/renders/after_front34.png
+  candidates/orbit-z-m1/renders/after_hub_front.png
+  candidates/orbit-z-m1/renders/after_hubaxial_FL.png
+  candidates/orbit-z-m1/renders/after_hubaxial_FR.png
+  candidates/orbit-z-m1/renders/after_hubaxial_RL.png
+  candidates/orbit-z-m1/renders/after_rear34.png
+  candidates/orbit-z-m1/renders/after_side.png
+  candidates/orbit-z-m1/renders/after_wheel_front.png
+  candidates/orbit-z-m1/renders/after_wheel_front_left.png
+  candidates/orbit-z-m1/renders/after_wheel_rear.png
+  candidates/orbit-z-m1/renders/before_far_front34.png
+  candidates/orbit-z-m1/renders/before_far_hub_front.png
+  candidates/orbit-z-m1/renders/before_far_hubaxial_FL.png
+  candidates/orbit-z-m1/renders/before_far_hubaxial_FR.png
+  candidates/orbit-z-m1/renders/before_far_hubaxial_RL.png
+  candidates/orbit-z-m1/renders/before_far_rear34.png
+  candidates/orbit-z-m1/renders/before_far_side.png
+  candidates/orbit-z-m1/renders/before_far_wheel_front.png
+  candidates/orbit-z-m1/renders/before_far_wheel_front_left.png
+  candidates/orbit-z-m1/renders/before_far_wheel_rear.png
+  candidates/orbit-z-m1/renders/before_front34.png
+  candidates/orbit-z-m1/renders/before_hub_front.png
+  candidates/orbit-z-m1/renders/before_hubaxial_FL.png
+  candidates/orbit-z-m1/renders/before_hubaxial_FR.png
+  candidates/orbit-z-m1/renders/before_hubaxial_RL.png
+  candidates/orbit-z-m1/renders/before_rear34.png
+  candidates/orbit-z-m1/renders/before_side.png
+  candidates/orbit-z-m1/renders/before_wheel_front.png
+  candidates/orbit-z-m1/renders/before_wheel_front_left.png
+  candidates/orbit-z-m1/renders/before_wheel_rear.png
+  candidates/orbit-z-m1/renders/compare_far_front34.png
+  candidates/orbit-z-m1/renders/compare_far_hub_front.png
+  candidates/orbit-z-m1/renders/compare_far_hubaxial_FL.png
+  candidates/orbit-z-m1/renders/compare_far_hubaxial_FR.png
+  candidates/orbit-z-m1/renders/compare_far_hubaxial_RL.png
+  candidates/orbit-z-m1/renders/compare_far_rear34.png
+  candidates/orbit-z-m1/renders/compare_far_side.png
+  candidates/orbit-z-m1/renders/compare_far_wheel_front.png
+  candidates/orbit-z-m1/renders/compare_far_wheel_front_left.png
+  candidates/orbit-z-m1/renders/compare_far_wheel_rear.png
+  candidates/orbit-z-m1/renders/compare_front34.png
+  candidates/orbit-z-m1/renders/compare_hub_front.png
+  candidates/orbit-z-m1/renders/compare_hubaxial_FL.png
+  candidates/orbit-z-m1/renders/compare_hubaxial_FR.png
+  candidates/orbit-z-m1/renders/compare_hubaxial_RL.png
+  candidates/orbit-z-m1/renders/compare_rear34.png
+  candidates/orbit-z-m1/renders/compare_side.png
+  candidates/orbit-z-m1/renders/compare_wheel_front.png
+  candidates/orbit-z-m1/renders/compare_wheel_front_left.png
+  candidates/orbit-z-m1/renders/compare_wheel_rear.png
+  candidates/orbit-z-m1/tools/audit_role12.mjs
+  candidates/orbit-z-m1/tools/bin2glb.mjs
+  candidates/orbit-z-m1/tools/check_m1.mjs
+  candidates/orbit-z-m1/tools/fix_role12_near.py
+  candidates/orbit-z-m1/tools/glb2blend.py
+  candidates/orbit-z-m1/tools/render_hub_far.py
+  candidates/orbit-z-m1/tools/render_m1.py
+  candidates/orbit-z-m1/tools/stats.mjs
 SCOPE_OK_COMMITS
 branch: candidate/orbit-z-grok
