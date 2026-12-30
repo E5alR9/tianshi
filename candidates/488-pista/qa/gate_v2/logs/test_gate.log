@@ -1,0 +1,16 @@
+test_bad_index (test_gate.Tests.test_bad_index) ... ok
+test_capacity (test_gate.Tests.test_capacity) ... ok
+test_format (test_gate.Tests.test_format) ... ok
+test_glb_bad (test_gate.Tests.test_glb_bad) ... ok
+test_missing_component_detector_cannot_waive (test_gate.Tests.test_missing_component_detector_cannot_waive) ... ok
+test_no_sweep (test_gate.Tests.test_no_sweep) ... ok
+test_side_single_vertex (test_gate.Tests.test_side_single_vertex) ... ok
+test_unverified_provenance (test_gate.Tests.test_unverified_provenance) ... ok
+test_wrong_hash (test_gate.Tests.test_wrong_hash) ... ok
+test_wrong_sweep_hash (test_gate.Tests.test_wrong_sweep_hash) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.007s
+
+OK
+test exit=0

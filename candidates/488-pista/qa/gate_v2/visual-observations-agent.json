@@ -1,0 +1,6 @@
+{
+  "reviewer": "天駛 488 Pista（來源端 AI，非正式人工審查）",
+  "baseline_sha256": "1efe3de2806d035e392cbe015d16170b05720cc6aa425ff4fe9247995a558bd0",
+  "candidate_sha256": "7c9c6626417ea217ecccf18405bc455e289132d93c54a6871570be7c73a2d2b1",
+  "observations": "已檢視同鏡頭前、側、後 near 與補充 far 截圖。候選車頭較短、前分流器突出、輪圈改為五組雙幅，紅色卡鉗保持固定側別；頭燈與環形尾燈可見。未見大片新黑面。Far 在原版與候選版皆有較粗糙的輪廓與著色斑塊。正式人工審查未進行，因此未將此筆記放入 manifest.visual_review。"
+}

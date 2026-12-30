@@ -1,0 +1,5313 @@
+{
+  "schema_version": 1,
+  "scope": "body-only",
+  "result": "FAIL",
+  "release_ready": false,
+  "required_scope_checks": [
+    "near_integrity",
+    "damage_reserve",
+    "near_format",
+    "side_axle_mapping",
+    "header_plate",
+    "topology_regression",
+    "normal_regression",
+    "far",
+    "glb",
+    "dynamic_near",
+    "mechanical_nonregression",
+    "runtime",
+    "visual_review",
+    "preserved_rig"
+  ],
+  "checks": {
+    "near_integrity": {
+      "status": "PASS",
+      "detail": "actual bytes hash and uint16 layout validated"
+    },
+    "damage_reserve": {
+      "status": "PASS",
+      "detail": "near + 3000 <= 65535",
+      "vertices": 55614,
+      "remaining": 9921,
+      "limit": 62535
+    },
+    "near_format": {
+      "status": "PASS",
+      "detail": "format/roles; group0 role12 not blanket banned, baseline and intended accent evidence required",
+      "body_role12_before": 1242,
+      "body_role12_after": 1258
+    },
+    "side_axle_mapping": {
+      "status": "PASS",
+      "detail": "per vertex wheel and fixed caliper side/axle versus old reference",
+      "errors": [],
+      "groups": {
+        "1": {
+          "expected_x_sign": -1,
+          "wrong_side_vertices": 0,
+          "wrong_axle_vertices": 0
+        },
+        "2": {
+          "expected_x_sign": 1,
+          "wrong_side_vertices": 0,
+          "wrong_axle_vertices": 0
+        },
+        "3": {
+          "expected_x_sign": -1,
+          "wrong_side_vertices": 0,
+          "wrong_axle_vertices": 0
+        },
+        "4": {
+          "expected_x_sign": 1,
+          "wrong_side_vertices": 0,
+          "wrong_axle_vertices": 0
+        },
+        "5": {
+          "expected_x_sign": -1,
+          "wrong_side_vertices": 0,
+          "wrong_axle_vertices": 0
+        },
+        "6": {
+          "expected_x_sign": 1,
+          "wrong_side_vertices": 0,
+          "wrong_axle_vertices": 0
+        },
+        "7": {
+          "expected_x_sign": -1,
+          "wrong_side_vertices": 0,
+          "wrong_axle_vertices": 0
+        },
+        "8": {
+          "expected_x_sign": 1,
+          "wrong_side_vertices": 0,
+          "wrong_axle_vertices": 0
+        }
+      }
+    },
+    "header_plate": {
+      "status": "PASS",
+      "detail": "header and oriented plate 12-byte records unchanged"
+    },
+    "preserved_rig": {
+      "status": "FAIL",
+      "detail": "exact oriented nonbody 12-byte geometry, incl. rotors and calipers",
+      "exact": false
+    },
+    "topology_regression": {
+      "status": "PASS",
+      "detail": "position-welded boundary diagnostics; boundary edges may reflect deliberate separate parts",
+      "baseline": {
+        "paint": {
+          "tris": 30892,
+          "boundary": 2306,
+          "nonmanifold": 2,
+          "duplicate": 0
+        },
+        "glass": {
+          "tris": 3808,
+          "boundary": 374,
+          "nonmanifold": 0,
+          "duplicate": 0
+        },
+        "body": {
+          "tris": 68708,
+          "boundary": 7832,
+          "nonmanifold": 2,
+          "duplicate": 0
+        }
+      },
+      "candidate": {
+        "paint": {
+          "tris": 30892,
+          "boundary": 2306,
+          "nonmanifold": 2,
+          "duplicate": 0
+        },
+        "glass": {
+          "tris": 3808,
+          "boundary": 374,
+          "nonmanifold": 0,
+          "duplicate": 0
+        },
+        "body": {
+          "tris": 69172,
+          "boundary": 7836,
+          "nonmanifold": 2,
+          "duplicate": 0
+        }
+      }
+    },
+    "normal_regression": {
+      "status": "FAIL",
+      "detail": "opposed average normal count; severe separately reported, threshold changes require visual review",
+      "baseline": 30,
+      "candidate": 51,
+      "severe_baseline": 30,
+      "severe_candidate": 39
+    },
+    "panels_closed": {
+      "status": "FAIL",
+      "detail": "named panel local mesh position-welded topology (0.1mm), not whole-car watertight expectation",
+      "errors": [
+        "488Pista_Near_Panel_Door_L: not closed manifold",
+        "488Pista_Near_Panel_Door_R: not closed manifold",
+        "488Pista_Near_Panel_Hood: not closed manifold",
+        "488Pista_Near_Panel_EngineDeck: not closed manifold",
+        "488Pista_Near_Panel_FrontBumper: not closed manifold",
+        "488Pista_Near_Panel_RearBumper: not closed manifold"
+      ],
+      "components": {
+        "488Pista_Near_Panel_Door_L": {
+          "boundary": 0,
+          "nonmanifold": 332,
+          "same_direction_twice": 26,
+          "degenerate": 0,
+          "faces": 7656
+        },
+        "488Pista_Near_Panel_Door_R": {
+          "boundary": 0,
+          "nonmanifold": 332,
+          "same_direction_twice": 26,
+          "degenerate": 0,
+          "faces": 7660
+        },
+        "488Pista_Near_Panel_Hood": {
+          "boundary": 0,
+          "nonmanifold": 423,
+          "same_direction_twice": 234,
+          "degenerate": 0,
+          "faces": 9600
+        },
+        "488Pista_Near_Panel_EngineDeck": {
+          "boundary": 0,
+          "nonmanifold": 627,
+          "same_direction_twice": 0,
+          "degenerate": 0,
+          "faces": 21684
+        },
+        "488Pista_Near_Panel_FrontBumper": {
+          "boundary": 0,
+          "nonmanifold": 3187,
+          "same_direction_twice": 2,
+          "degenerate": 4,
+          "faces": 43032
+        },
+        "488Pista_Near_Panel_RearBumper": {
+          "boundary": 0,
+          "nonmanifold": 2954,
+          "same_direction_twice": 0,
+          "degenerate": 0,
+          "faces": 40692
+        }
+      }
+    },
+    "far": {
+      "status": "FAIL",
+      "detail": "body-only uses exact old far; full far format/ratio not runtime performance",
+      "same_far": false
+    },
+    "glb": {
+      "status": "FAIL",
+      "detail": "actual GLB package contract and exact raw coordinate comparison",
+      "errors": [
+        "vehicle id",
+        "wheel radius metadata",
+        "expected current 10-child package rig",
+        "GLB index count != raw",
+        "wheel-caliper transform FL",
+        "wheel-caliper transform FR",
+        "wheel-caliper transform RL",
+        "wheel-caliper transform RR",
+        "registration UV"
+      ],
+      "index_count": 490659,
+      "exact_ordered_coordinates": false,
+      "verified_triangles": 0
+    },
+    "dynamic_near": {
+      "status": "FAIL",
+      "detail": "sampled triangle-BVH pair non-regression, not penetration depth/continuous proof",
+      "poses": 144,
+      "new_contact_poses": 0,
+      "increased_poses": 66,
+      "regressions": [
+        {
+          "pose": [
+            1,
+            0.04,
+            -0.4,
+            1.5707963267948966
+          ],
+          "increases": {
+            "rolePairs:1:10": [
+              68,
+              71
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.08,
+            -0.665,
+            0
+          ],
+          "increases": {
+            "rolePairs:1:10": [
+              164,
+              169
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.08,
+            -0.665,
+            1.5707963267948966
+          ],
+          "increases": {
+            "rolePairs:1:10": [
+              163,
+              169
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.08,
+            0,
+            0
+          ],
+          "increases": {
+            "rolePairs:1:10": [
+              293,
+              302
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.08,
+            0,
+            1.5707963267948966
+          ],
+          "increases": {
+            "rolePairs:1:10": [
+              296,
+              302
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.12,
+            -0.665,
+            0
+          ],
+          "increases": {
+            "rolePairs:4:10": [
+              101,
+              105
+            ],
+            "rolePairs:4:7": [
+              10,
+              26
+            ],
+            "rolePairs:5:7": [
+              9,
+              21
+            ],
+            "rolePairs:1:7": [
+              9,
+              39
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.12,
+            -0.665,
+            1.5707963267948966
+          ],
+          "increases": {
+            "rolePairs:4:10": [
+              101,
+              105
+            ],
+            "rolePairs:4:7": [
+              7,
+              30
+            ],
+            "rolePairs:5:7": [
+              9,
+              19
+            ],
+            "rolePairs:1:7": [
+              19,
+              23
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.12,
+            -0.4,
+            0
+          ],
+          "increases": {
+            "rolePairs:4:7": [
+              7,
+              16
+            ],
+            "rolePairs:5:7": [
+              11,
+              17
+            ],
+            "rolePairs:1:7": [
+              20,
+              39
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.12,
+            -0.4,
+            1.5707963267948966
+          ],
+          "increases": {
+            "rolePairs:4:7": [
+              5,
+              29
+            ],
+            "rolePairs:5:7": [
+              6,
+              20
+            ],
+            "rolePairs:1:7": [
+              23,
+              29
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.12,
+            0,
+            0
+          ],
+          "increases": {
+            "bodyTire": [
+              607,
+              608
+            ],
+            "rolePairs:4:10": [
+              91,
+              102
+            ],
+            "rolePairs:5:10": [
+              72,
+              85
+            ],
+            "rolePairs:5:7": [
+              0,
+              5
+            ],
+            "rolePairs:1:7": [
+              0,
+              45
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.12,
+            0,
+            1.5707963267948966
+          ],
+          "increases": {
+            "rolePairs:4:10": [
+              92,
+              102
+            ],
+            "rolePairs:5:10": [
+              74,
+              85
+            ],
+            "rolePairs:5:7": [
+              0,
+              10
+            ],
+            "rolePairs:1:7": [
+              0,
+              48
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.12,
+            0.4,
+            0
+          ],
+          "increases": {
+            "rolePairs:4:7": [
+              8,
+              18
+            ],
+            "rolePairs:5:7": [
+              7,
+              21
+            ],
+            "rolePairs:1:7": [
+              11,
+              37
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.12,
+            0.4,
+            1.5707963267948966
+          ],
+          "increases": {
+            "rolePairs:4:7": [
+              4,
+              26
+            ],
+            "rolePairs:5:10": [
+              108,
+              110
+            ],
+            "rolePairs:5:7": [
+              3,
+              22
+            ],
+            "rolePairs:1:7": [
+              11,
+              27
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.12,
+            0.665,
+            0
+          ],
+          "increases": {
+            "rolePairs:4:10": [
+              102,
+              105
+            ],
+            "rolePairs:4:7": [
+              8,
+              24
+            ],
+            "rolePairs:5:7": [
+              7,
+              19
+            ],
+            "rolePairs:1:7": [
+              9,
+              46
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.12,
+            0.665,
+            1.5707963267948966
+          ],
+          "increases": {
+            "rolePairs:4:7": [
+              3,
+              33
+            ],
+            "rolePairs:5:7": [
+              3,
+              23
+            ],
+            "rolePairs:1:7": [
+              9,
+              25
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.15,
+            -0.665,
+            0
+          ],
+          "increases": {
+            "rolePairs:4:7": [
+              7,
+              35
+            ],
+            "rolePairs:5:7": [
+              7,
+              28
+            ],
+            "rolePairs:14:10": [
+              26,
+              27
+            ],
+            "rolePairs:1:7": [
+              7,
+              34
+            ],
+            "bodyRoleCounts:14": [
+              26,
+              27
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.15,
+            -0.665,
+            1.5707963267948966
+          ],
+          "increases": {
+            "rolePairs:4:7": [
+              5,
+              21
+            ],
+            "rolePairs:5:7": [
+              6,
+              20
+            ],
+            "rolePairs:1:7": [
+              12,
+              50
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.15,
+            -0.4,
+            0
+          ],
+          "increases": {
+            "rolePairs:5:7": [
+              7,
+              27
+            ],
+            "rolePairs:1:7": [
+              12,
+              60
+            ],
+            "rolePairs:4:7": [
+              6,
+              23
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.15,
+            -0.4,
+            1.5707963267948966
+          ],
+          "increases": {
+            "rolePairs:4:10": [
+              103,
+              107
+            ],
+            "rolePairs:4:7": [
+              4,
+              19
+            ],
+            "rolePairs:5:7": [
+              4,
+              17
+            ],
+            "rolePairs:1:7": [
+              32,
+              54
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.15,
+            0,
+            0
+          ],
+          "increases": {
+            "bodyTire": [
+              564,
+              565
+            ],
+            "rolePairs:4:10": [
+              61,
+              108
+            ],
+            "rolePairs:4:3": [
+              27,
+              34
+            ],
+            "rolePairs:5:3": [
+              29,
+              36
+            ],
+            "rolePairs:5:7": [
+              0,
+              9
+            ],
+            "rolePairs:1:7": [
+              4,
+              221
+            ],
+            "bodyRoleCounts:4": [
+              101,
+              142
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.15,
+            0,
+            1.5707963267948966
+          ],
+          "increases": {
+            "rolePairs:4:10": [
+              60,
+              108
+            ],
+            "rolePairs:4:3": [
+              27,
+              34
+            ],
+            "rolePairs:5:3": [
+              25,
+              36
+            ],
+            "rolePairs:5:7": [
+              0,
+              8
+            ],
+            "rolePairs:1:7": [
+              4,
+              234
+            ],
+            "bodyRoleCounts:4": [
+              99,
+              142
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.15,
+            0.4,
+            0
+          ],
+          "increases": {
+            "rolePairs:5:7": [
+              6,
+              24
+            ],
+            "rolePairs:4:7": [
+              7,
+              16
+            ],
+            "rolePairs:1:7": [
+              4,
+              63
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.15,
+            0.4,
+            1.5707963267948966
+          ],
+          "increases": {
+            "rolePairs:4:10": [
+              105,
+              107
+            ],
+            "rolePairs:4:7": [
+              7,
+              16
+            ],
+            "rolePairs:5:7": [
+              6,
+              16
+            ],
+            "rolePairs:1:7": [
+              4,
+              60
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.15,
+            0.665,
+            0
+          ],
+          "increases": {
+            "rolePairs:5:7": [
+              6,
+              26
+            ],
+            "rolePairs:4:7": [
+              7,
+              28
+            ],
+            "rolePairs:1:7": [
+              5,
+              48
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.15,
+            0.665,
+            1.5707963267948966
+          ],
+          "increases": {
+            "rolePairs:4:7": [
+              8,
+              22
+            ],
+            "rolePairs:5:7": [
+              7,
+              20
+            ],
+            "rolePairs:1:7": [
+              10,
+              52
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.04,
+            0.4,
+            1.5707963267948966
+          ],
+          "increases": {
+            "rolePairs:1:10": [
+              68,
+              71
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.08,
+            0,
+            0
+          ],
+          "increases": {
+            "rolePairs:1:10": [
+              293,
+              302
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.08,
+            0,
+            1.5707963267948966
+          ],
+          "increases": {
+            "rolePairs:1:10": [
+              296,
+              302
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.08,
+            0.665,
+            0
+          ],
+          "increases": {
+            "rolePairs:1:10": [
+              164,
+              169
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.08,
+            0.665,
+            1.5707963267948966
+          ],
+          "increases": {
+            "rolePairs:1:10": [
+              163,
+              169
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.12,
+            -0.665,
+            0
+          ],
+          "increases": {
+            "rolePairs:1:7": [
+              9,
+              46
+            ],
+            "rolePairs:4:10": [
+              102,
+              105
+            ],
+            "rolePairs:5:7": [
+              7,
+              19
+            ],
+            "rolePairs:4:7": [
+              8,
+              25
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.12,
+            -0.665,
+            1.5707963267948966
+          ],
+          "increases": {
+            "rolePairs:1:7": [
+              9,
+              25
+            ],
+            "rolePairs:5:7": [
+              3,
+              23
+            ],
+            "rolePairs:4:7": [
+              3,
+              33
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.12,
+            -0.4,
+            0
+          ],
+          "increases": {
+            "rolePairs:1:7": [
+              11,
+              37
+            ],
+            "rolePairs:5:7": [
+              7,
+              21
+            ],
+            "rolePairs:4:7": [
+              8,
+              18
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.12,
+            -0.4,
+            1.5707963267948966
+          ],
+          "increases": {
+            "rolePairs:1:7": [
+              11,
+              27
+            ],
+            "rolePairs:5:10": [
+              108,
+              110
+            ],
+            "rolePairs:5:7": [
+              3,
+              22
+            ],
+            "rolePairs:4:7": [
+              4,
+              27
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.12,
+            0,
+            0
+          ],
+          "increases": {
+            "bodyTire": [
+              607,
+              608
+            ],
+            "rolePairs:1:7": [
+              0,
+              45
+            ],
+            "rolePairs:5:10": [
+              72,
+              85
+            ],
+            "rolePairs:5:7": [
+              0,
+              5
+            ],
+            "rolePairs:4:10": [
+              91,
+              102
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.12,
+            0,
+            1.5707963267948966
+          ],
+          "increases": {
+            "rolePairs:1:7": [
+              0,
+              48
+            ],
+            "rolePairs:5:10": [
+              74,
+              85
+            ],
+            "rolePairs:5:7": [
+              0,
+              10
+            ],
+            "rolePairs:4:10": [
+              92,
+              102
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.12,
+            0.4,
+            0
+          ],
+          "increases": {
+            "rolePairs:1:7": [
+              20,
+              39
+            ],
+            "rolePairs:5:7": [
+              11,
+              17
+            ],
+            "rolePairs:4:7": [
+              7,
+              16
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.12,
+            0.4,
+            1.5707963267948966
+          ],
+          "increases": {
+            "rolePairs:1:7": [
+              23,
+              29
+            ],
+            "rolePairs:5:7": [
+              6,
+              20
+            ],
+            "rolePairs:4:7": [
+              5,
+              28
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.12,
+            0.665,
+            0
+          ],
+          "increases": {
+            "rolePairs:1:7": [
+              9,
+              39
+            ],
+            "rolePairs:5:7": [
+              9,
+              21
+            ],
+            "rolePairs:4:10": [
+              101,
+              105
+            ],
+            "rolePairs:4:7": [
+              10,
+              26
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.12,
+            0.665,
+            1.5707963267948966
+          ],
+          "increases": {
+            "rolePairs:1:7": [
+              19,
+              23
+            ],
+            "rolePairs:5:7": [
+              9,
+              19
+            ],
+            "rolePairs:4:10": [
+              101,
+              105
+            ],
+            "rolePairs:4:7": [
+              7,
+              30
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.15,
+            -0.665,
+            0
+          ],
+          "increases": {
+            "rolePairs:1:7": [
+              5,
+              47
+            ],
+            "rolePairs:5:7": [
+              6,
+              26
+            ],
+            "rolePairs:4:7": [
+              7,
+              30
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.15,
+            -0.665,
+            1.5707963267948966
+          ],
+          "increases": {
+            "rolePairs:1:7": [
+              10,
+              53
+            ],
+            "rolePairs:5:7": [
+              7,
+              20
+            ],
+            "rolePairs:4:7": [
+              8,
+              22
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.15,
+            -0.4,
+            0
+          ],
+          "increases": {
+            "rolePairs:1:7": [
+              4,
+              64
+            ],
+            "rolePairs:5:7": [
+              6,
+              23
+            ],
+            "rolePairs:4:7": [
+              7,
+              16
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.15,
+            -0.4,
+            1.5707963267948966
+          ],
+          "increases": {
+            "rolePairs:1:7": [
+              4,
+              59
+            ],
+            "rolePairs:4:10": [
+              105,
+              107
+            ],
+            "rolePairs:5:7": [
+              6,
+              16
+            ],
+            "rolePairs:4:7": [
+              7,
+              16
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.15,
+            0,
+            0
+          ],
+          "increases": {
+            "bodyTire": [
+              564,
+              565
+            ],
+            "rolePairs:1:7": [
+              4,
+              222
+            ],
+            "rolePairs:5:3": [
+              29,
+              36
+            ],
+            "rolePairs:5:7": [
+              0,
+              9
+            ],
+            "rolePairs:4:10": [
+              61,
+              108
+            ],
+            "rolePairs:4:3": [
+              27,
+              34
+            ],
+            "bodyRoleCounts:4": [
+              101,
+              142
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.15,
+            0,
+            1.5707963267948966
+          ],
+          "increases": {
+            "rolePairs:1:7": [
+              4,
+              234
+            ],
+            "rolePairs:5:3": [
+              25,
+              36
+            ],
+            "rolePairs:5:7": [
+              0,
+              8
+            ],
+            "rolePairs:4:3": [
+              27,
+              34
+            ],
+            "rolePairs:4:10": [
+              60,
+              108
+            ],
+            "bodyRoleCounts:4": [
+              99,
+              142
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.15,
+            0.4,
+            0
+          ],
+          "increases": {
+            "rolePairs:1:7": [
+              12,
+              60
+            ],
+            "rolePairs:5:7": [
+              7,
+              27
+            ],
+            "rolePairs:4:7": [
+              6,
+              23
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.15,
+            0.4,
+            1.5707963267948966
+          ],
+          "increases": {
+            "rolePairs:1:7": [
+              32,
+              55
+            ],
+            "rolePairs:5:7": [
+              4,
+              17
+            ],
+            "rolePairs:4:10": [
+              103,
+              107
+            ],
+            "rolePairs:4:7": [
+              4,
+              19
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.15,
+            0.665,
+            0
+          ],
+          "increases": {
+            "rolePairs:1:7": [
+              7,
+              35
+            ],
+            "rolePairs:5:7": [
+              7,
+              28
+            ],
+            "rolePairs:4:7": [
+              7,
+              34
+            ],
+            "rolePairs:14:10": [
+              26,
+              27
+            ],
+            "bodyRoleCounts:14": [
+              26,
+              27
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.15,
+            0.665,
+            1.5707963267948966
+          ],
+          "increases": {
+            "rolePairs:1:7": [
+              12,
+              49
+            ],
+            "rolePairs:5:7": [
+              6,
+              20
+            ],
+            "rolePairs:4:7": [
+              5,
+              21
+            ]
+          }
+        },
+        {
+          "pose": [
+            3,
+            0.04,
+            0,
+            0
+          ],
+          "increases": {
+            "rolePairs:1:10": [
+              0,
+              116
+            ],
+            "bodyRoleCounts:1": [
+              3,
+              116
+            ]
+          }
+        },
+        {
+          "pose": [
+            3,
+            0.04,
+            0,
+            1.5707963267948966
+          ],
+          "increases": {
+            "rolePairs:1:10": [
+              0,
+              116
+            ],
+            "bodyRoleCounts:1": [
+              4,
+              116
+            ]
+          }
+        },
+        {
+          "pose": [
+            3,
+            0.08,
+            0,
+            0
+          ],
+          "increases": {
+            "rolePairs:1:10": [
+              35,
+              175
+            ],
+            "rolePairs:3:10": [
+              0,
+              20
+            ],
+            "bodyRoleCounts:1": [
+              52,
+              175
+            ],
+            "bodyRoleCounts:3": [
+              0,
+              20
+            ]
+          }
+        },
+        {
+          "pose": [
+            3,
+            0.08,
+            0,
+            1.5707963267948966
+          ],
+          "increases": {
+            "rolePairs:1:10": [
+              41,
+              175
+            ],
+            "rolePairs:3:10": [
+              0,
+              20
+            ],
+            "bodyRoleCounts:1": [
+              60,
+              175
+            ],
+            "bodyRoleCounts:3": [
+              0,
+              20
+            ]
+          }
+        },
+        {
+          "pose": [
+            3,
+            0.12,
+            0,
+            0
+          ],
+          "increases": {
+            "bodyTire": [
+              361,
+              411
+            ],
+            "rolePairs:5:7": [
+              12,
+              16
+            ],
+            "rolePairs:1:10": [
+              53,
+              197
+            ],
+            "rolePairs:3:10": [
+              0,
+              26
+            ],
+            "rolePairs:1:3": [
+              3,
+              25
+            ],
+            "rolePairs:1:7": [
+              4,
+              47
+            ],
+            "bodyRoleCounts:1": [
+              85,
+              269
+            ],
+            "bodyRoleCounts:3": [
+              0,
+              26
+            ]
+          }
+        },
+        {
+          "pose": [
+            3,
+            0.12,
+            0,
+            1.5707963267948966
+          ],
+          "increases": {
+            "bodyTire": [
+              359,
+              411
+            ],
+            "rolePairs:5:7": [
+              16,
+              23
+            ],
+            "rolePairs:1:10": [
+              54,
+              197
+            ],
+            "rolePairs:3:10": [
+              0,
+              26
+            ],
+            "rolePairs:1:7": [
+              8,
+              57
+            ],
+            "rolePairs:1:3": [
+              12,
+              25
+            ],
+            "bodyRoleCounts:1": [
+              102,
+              279
+            ],
+            "bodyRoleCounts:3": [
+              0,
+              26
+            ]
+          }
+        },
+        {
+          "pose": [
+            3,
+            0.15,
+            0,
+            0
+          ],
+          "increases": {
+            "bodyTire": [
+              282,
+              448
+            ],
+            "rolePairs:5:7": [
+              15,
+              21
+            ],
+            "rolePairs:1:10": [
+              50,
+              210
+            ],
+            "rolePairs:3:10": [
+              0,
+              30
+            ],
+            "rolePairs:1:7": [
+              26,
+              53
+            ],
+            "bodyRoleCounts:1": [
+              240,
+              311
+            ],
+            "bodyRoleCounts:3": [
+              0,
+              30
+            ]
+          }
+        },
+        {
+          "pose": [
+            3,
+            0.15,
+            0,
+            1.5707963267948966
+          ],
+          "increases": {
+            "bodyTire": [
+              283,
+              448
+            ],
+            "rolePairs:5:7": [
+              11,
+              18
+            ],
+            "rolePairs:1:10": [
+              49,
+              210
+            ],
+            "rolePairs:3:10": [
+              0,
+              30
+            ],
+            "rolePairs:1:7": [
+              21,
+              38
+            ],
+            "bodyRoleCounts:1": [
+              222,
+              296
+            ],
+            "bodyRoleCounts:3": [
+              0,
+              30
+            ]
+          }
+        },
+        {
+          "pose": [
+            4,
+            0.04,
+            0,
+            0
+          ],
+          "increases": {
+            "rolePairs:1:10": [
+              0,
+              116
+            ],
+            "bodyRoleCounts:1": [
+              4,
+              116
+            ]
+          }
+        },
+        {
+          "pose": [
+            4,
+            0.04,
+            0,
+            1.5707963267948966
+          ],
+          "increases": {
+            "rolePairs:1:10": [
+              0,
+              116
+            ],
+            "bodyRoleCounts:1": [
+              4,
+              116
+            ]
+          }
+        },
+        {
+          "pose": [
+            4,
+            0.08,
+            0,
+            0
+          ],
+          "increases": {
+            "rolePairs:1:10": [
+              35,
+              175
+            ],
+            "bodyRoleCounts:1": [
+              53,
+              175
+            ]
+          }
+        },
+        {
+          "pose": [
+            4,
+            0.08,
+            0,
+            1.5707963267948966
+          ],
+          "increases": {
+            "rolePairs:1:10": [
+              41,
+              175
+            ],
+            "bodyRoleCounts:1": [
+              62,
+              175
+            ]
+          }
+        },
+        {
+          "pose": [
+            4,
+            0.12,
+            0,
+            0
+          ],
+          "increases": {
+            "bodyTire": [
+              361,
+              385
+            ],
+            "rolePairs:1:10": [
+              53,
+              197
+            ],
+            "rolePairs:5:7": [
+              12,
+              17
+            ],
+            "rolePairs:1:7": [
+              4,
+              47
+            ],
+            "rolePairs:1:3": [
+              3,
+              25
+            ],
+            "bodyRoleCounts:1": [
+              87,
+              269
+            ]
+          }
+        },
+        {
+          "pose": [
+            4,
+            0.12,
+            0,
+            1.5707963267948966
+          ],
+          "increases": {
+            "bodyTire": [
+              359,
+              385
+            ],
+            "rolePairs:1:10": [
+              54,
+              197
+            ],
+            "rolePairs:5:7": [
+              16,
+              23
+            ],
+            "rolePairs:1:7": [
+              8,
+              57
+            ],
+            "rolePairs:1:3": [
+              12,
+              25
+            ],
+            "bodyRoleCounts:1": [
+              104,
+              279
+            ]
+          }
+        },
+        {
+          "pose": [
+            4,
+            0.15,
+            0,
+            0
+          ],
+          "increases": {
+            "bodyTire": [
+              282,
+              418
+            ],
+            "rolePairs:1:10": [
+              50,
+              210
+            ],
+            "rolePairs:5:7": [
+              15,
+              21
+            ],
+            "rolePairs:1:7": [
+              26,
+              52
+            ],
+            "bodyRoleCounts:1": [
+              242,
+              310
+            ]
+          }
+        },
+        {
+          "pose": [
+            4,
+            0.15,
+            0,
+            1.5707963267948966
+          ],
+          "increases": {
+            "bodyTire": [
+              283,
+              418
+            ],
+            "rolePairs:1:10": [
+              49,
+              210
+            ],
+            "rolePairs:5:7": [
+              11,
+              18
+            ],
+            "rolePairs:1:7": [
+              21,
+              38
+            ],
+            "bodyRoleCounts:1": [
+              224,
+              296
+            ]
+          }
+        }
+      ],
+      "absolute_hit_poses": {
+        "bodyWheel": 96,
+        "bodyTire": 96,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0
+      },
+      "exact_pose_records": 0
+    },
+    "mechanical_nonregression": {
+      "status": "PASS",
+      "detail": "sampled fixed/rotating role-pair comparison",
+      "poses": 144,
+      "regressions": [],
+      "absolute_hit_poses": 0
+    },
+    "absolute_clearance": {
+      "status": "FAIL",
+      "detail": "unresolved triangle intersection counts; no intentional contact exception",
+      "hit_poses": {
+        "bodyWheel": 96,
+        "bodyTire": 96,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0
+      }
+    },
+    "dynamic_far": {
+      "status": "FAIL",
+      "detail": "sampled triangle-BVH pair non-regression, not penetration depth/continuous proof",
+      "poses": 144,
+      "new_contact_poses": 0,
+      "increased_poses": 74,
+      "regressions": [
+        {
+          "pose": [
+            1,
+            0.04,
+            -0.665,
+            0
+          ],
+          "increases": {
+            "rolePairs:5:10": [
+              71,
+              72
+            ],
+            "rolePairs:4:10": [
+              60,
+              65
+            ],
+            "bodyRoleCounts:5": [
+              71,
+              72
+            ],
+            "bodyRoleCounts:4": [
+              60,
+              65
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.08,
+            -0.665,
+            0
+          ],
+          "increases": {
+            "bodyWheel": [
+              207,
+              243
+            ],
+            "bodyTire": [
+              203,
+              243
+            ],
+            "rolePairs:4:10": [
+              63,
+              74
+            ],
+            "rolePairs:1:10": [
+              66,
+              95
+            ],
+            "bodyRoleCounts:4": [
+              63,
+              74
+            ],
+            "bodyRoleCounts:1": [
+              66,
+              95
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.08,
+            -0.665,
+            1.5707963267948966
+          ],
+          "increases": {
+            "bodyWheel": [
+              201,
+              233
+            ],
+            "bodyTire": [
+              201,
+              233
+            ],
+            "rolePairs:4:10": [
+              66,
+              72
+            ],
+            "rolePairs:1:10": [
+              61,
+              88
+            ],
+            "bodyRoleCounts:4": [
+              66,
+              72
+            ],
+            "bodyRoleCounts:1": [
+              61,
+              88
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.08,
+            -0.4,
+            0
+          ],
+          "increases": {
+            "rolePairs:1:10": [
+              77,
+              79
+            ],
+            "bodyRoleCounts:1": [
+              77,
+              79
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.08,
+            -0.4,
+            1.5707963267948966
+          ],
+          "increases": {
+            "bodyWheel": [
+              253,
+              256
+            ],
+            "bodyTire": [
+              253,
+              256
+            ],
+            "rolePairs:4:10": [
+              91,
+              92
+            ],
+            "rolePairs:1:10": [
+              69,
+              75
+            ],
+            "bodyRoleCounts:4": [
+              91,
+              92
+            ],
+            "bodyRoleCounts:1": [
+              69,
+              75
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.08,
+            0,
+            0
+          ],
+          "increases": {
+            "bodyWheel": [
+              263,
+              302
+            ],
+            "bodyTire": [
+              263,
+              302
+            ],
+            "rolePairs:4:10": [
+              64,
+              65
+            ],
+            "rolePairs:5:10": [
+              57,
+              63
+            ],
+            "rolePairs:1:10": [
+              142,
+              174
+            ],
+            "bodyRoleCounts:4": [
+              64,
+              65
+            ],
+            "bodyRoleCounts:5": [
+              57,
+              63
+            ],
+            "bodyRoleCounts:1": [
+              142,
+              174
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.08,
+            0,
+            1.5707963267948966
+          ],
+          "increases": {
+            "bodyWheel": [
+              293,
+              296
+            ],
+            "bodyTire": [
+              293,
+              296
+            ],
+            "rolePairs:5:10": [
+              62,
+              64
+            ],
+            "rolePairs:1:10": [
+              161,
+              166
+            ],
+            "bodyRoleCounts:5": [
+              62,
+              64
+            ],
+            "bodyRoleCounts:1": [
+              161,
+              166
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.08,
+            0.4,
+            0
+          ],
+          "increases": {
+            "bodyWheel": [
+              251,
+              253
+            ],
+            "bodyTire": [
+              251,
+              253
+            ],
+            "rolePairs:4:10": [
+              90,
+              91
+            ],
+            "rolePairs:1:10": [
+              66,
+              70
+            ],
+            "bodyRoleCounts:4": [
+              90,
+              91
+            ],
+            "bodyRoleCounts:1": [
+              66,
+              70
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.08,
+            0.665,
+            0
+          ],
+          "increases": {
+            "rolePairs:4:10": [
+              67,
+              70
+            ],
+            "bodyRoleCounts:4": [
+              67,
+              70
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.12,
+            -0.665,
+            0
+          ],
+          "increases": {
+            "bodyTire": [
+              196,
+              229
+            ],
+            "rolePairs:4:10": [
+              56,
+              70
+            ],
+            "rolePairs:5:10": [
+              48,
+              67
+            ],
+            "rolePairs:4:7": [
+              0,
+              2
+            ],
+            "rolePairs:5:7": [
+              1,
+              2
+            ],
+            "rolePairs:1:7": [
+              0,
+              2
+            ],
+            "bodyRoleCounts:1": [
+              95,
+              96
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.12,
+            -0.665,
+            1.5707963267948966
+          ],
+          "increases": {
+            "bodyTire": [
+              187,
+              236
+            ],
+            "rolePairs:4:10": [
+              52,
+              72
+            ],
+            "rolePairs:5:10": [
+              56,
+              72
+            ],
+            "rolePairs:4:7": [
+              0,
+              4
+            ],
+            "rolePairs:1:10": [
+              79,
+              92
+            ],
+            "rolePairs:1:7": [
+              0,
+              2
+            ],
+            "rolePairs:1:3": [
+              0,
+              2
+            ],
+            "bodyRoleCounts:1": [
+              89,
+              96
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.12,
+            -0.4,
+            0
+          ],
+          "increases": {
+            "bodyTire": [
+              236,
+              289
+            ],
+            "rolePairs:4:10": [
+              88,
+              100
+            ],
+            "rolePairs:5:10": [
+              65,
+              91
+            ],
+            "rolePairs:4:7": [
+              0,
+              5
+            ],
+            "rolePairs:1:10": [
+              83,
+              98
+            ],
+            "rolePairs:1:7": [
+              0,
+              5
+            ],
+            "bodyRoleCounts:1": [
+              88,
+              106
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.12,
+            -0.4,
+            1.5707963267948966
+          ],
+          "increases": {
+            "bodyWheel": [
+              307,
+              308
+            ],
+            "bodyTire": [
+              219,
+              284
+            ],
+            "rolePairs:4:10": [
+              74,
+              100
+            ],
+            "rolePairs:5:10": [
+              70,
+              91
+            ],
+            "rolePairs:1:10": [
+              75,
+              93
+            ],
+            "rolePairs:1:7": [
+              0,
+              5
+            ],
+            "rolePairs:1:3": [
+              0,
+              3
+            ],
+            "bodyRoleCounts:1": [
+              84,
+              101
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.12,
+            0,
+            0
+          ],
+          "increases": {
+            "bodyWheel": [
+              310,
+              356
+            ],
+            "bodyTire": [
+              269,
+              336
+            ],
+            "rolePairs:4:10": [
+              46,
+              77
+            ],
+            "rolePairs:5:10": [
+              41,
+              68
+            ],
+            "rolePairs:1:10": [
+              182,
+              191
+            ],
+            "bodyRoleCounts:4": [
+              54,
+              77
+            ],
+            "bodyRoleCounts:5": [
+              67,
+              82
+            ],
+            "bodyRoleCounts:1": [
+              189,
+              197
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.12,
+            0,
+            1.5707963267948966
+          ],
+          "increases": {
+            "bodyTire": [
+              326,
+              335
+            ],
+            "rolePairs:4:10": [
+              43,
+              76
+            ],
+            "rolePairs:5:10": [
+              41,
+              67
+            ],
+            "rolePairs:1:3": [
+              0,
+              6
+            ],
+            "bodyRoleCounts:4": [
+              53,
+              76
+            ],
+            "bodyRoleCounts:5": [
+              60,
+              81
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.12,
+            0.4,
+            0
+          ],
+          "increases": {
+            "bodyTire": [
+              221,
+              252
+            ],
+            "rolePairs:4:10": [
+              70,
+              95
+            ],
+            "rolePairs:5:10": [
+              66,
+              83
+            ],
+            "rolePairs:1:7": [
+              0,
+              7
+            ],
+            "bodyRoleCounts:4": [
+              95,
+              101
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.12,
+            0.4,
+            1.5707963267948966
+          ],
+          "increases": {
+            "bodyTire": [
+              237,
+              259
+            ],
+            "rolePairs:4:10": [
+              73,
+              98
+            ],
+            "rolePairs:5:10": [
+              67,
+              88
+            ],
+            "rolePairs:1:7": [
+              0,
+              7
+            ],
+            "bodyRoleCounts:4": [
+              102,
+              104
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.12,
+            0.665,
+            0
+          ],
+          "increases": {
+            "bodyTire": [
+              171,
+              218
+            ],
+            "rolePairs:4:10": [
+              48,
+              76
+            ],
+            "rolePairs:5:10": [
+              44,
+              71
+            ],
+            "rolePairs:5:7": [
+              0,
+              2
+            ],
+            "rolePairs:4:7": [
+              0,
+              1
+            ],
+            "rolePairs:1:7": [
+              0,
+              3
+            ],
+            "bodyRoleCounts:5": [
+              83,
+              84
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.12,
+            0.665,
+            1.5707963267948966
+          ],
+          "increases": {
+            "bodyTire": [
+              198,
+              216
+            ],
+            "rolePairs:4:10": [
+              58,
+              76
+            ],
+            "rolePairs:5:10": [
+              57,
+              70
+            ],
+            "rolePairs:5:7": [
+              0,
+              2
+            ],
+            "rolePairs:4:7": [
+              0,
+              2
+            ],
+            "rolePairs:1:3": [
+              0,
+              2
+            ],
+            "rolePairs:1:7": [
+              0,
+              3
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.15,
+            -0.665,
+            0
+          ],
+          "increases": {
+            "bodyWheel": [
+              284,
+              301
+            ],
+            "bodyTire": [
+              166,
+              206
+            ],
+            "rolePairs:4:10": [
+              41,
+              55
+            ],
+            "rolePairs:5:10": [
+              45,
+              56
+            ],
+            "rolePairs:1:10": [
+              77,
+              93
+            ],
+            "rolePairs:1:7": [
+              0,
+              5
+            ],
+            "bodyRoleCounts:4": [
+              82,
+              92
+            ],
+            "bodyRoleCounts:1": [
+              106,
+              117
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.15,
+            -0.665,
+            1.5707963267948966
+          ],
+          "increases": {
+            "bodyWheel": [
+              287,
+              301
+            ],
+            "bodyTire": [
+              169,
+              203
+            ],
+            "rolePairs:4:10": [
+              41,
+              56
+            ],
+            "rolePairs:5:10": [
+              48,
+              57
+            ],
+            "rolePairs:4:3": [
+              38,
+              39
+            ],
+            "rolePairs:1:10": [
+              77,
+              90
+            ],
+            "rolePairs:1:7": [
+              2,
+              5
+            ],
+            "bodyRoleCounts:4": [
+              79,
+              95
+            ],
+            "bodyRoleCounts:5": [
+              90,
+              92
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.15,
+            -0.4,
+            0
+          ],
+          "increases": {
+            "bodyWheel": [
+              321,
+              352
+            ],
+            "bodyTire": [
+              207,
+              252
+            ],
+            "rolePairs:4:10": [
+              59,
+              80
+            ],
+            "rolePairs:5:10": [
+              59,
+              81
+            ],
+            "rolePairs:14:10": [
+              2,
+              4
+            ],
+            "rolePairs:1:7": [
+              0,
+              11
+            ],
+            "bodyRoleCounts:4": [
+              101,
+              118
+            ],
+            "bodyRoleCounts:5": [
+              104,
+              113
+            ],
+            "bodyRoleCounts:1": [
+              114,
+              117
+            ],
+            "bodyRoleCounts:14": [
+              2,
+              4
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.15,
+            -0.4,
+            1.5707963267948966
+          ],
+          "increases": {
+            "bodyWheel": [
+              320,
+              351
+            ],
+            "bodyTire": [
+              198,
+              249
+            ],
+            "rolePairs:4:10": [
+              54,
+              82
+            ],
+            "rolePairs:5:10": [
+              56,
+              79
+            ],
+            "rolePairs:4:3": [
+              31,
+              38
+            ],
+            "rolePairs:5:7": [
+              0,
+              2
+            ],
+            "rolePairs:1:10": [
+              82,
+              85
+            ],
+            "rolePairs:1:7": [
+              0,
+              11
+            ],
+            "bodyRoleCounts:4": [
+              85,
+              120
+            ],
+            "bodyRoleCounts:5": [
+              89,
+              113
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.15,
+            0,
+            0
+          ],
+          "increases": {
+            "bodyWheel": [
+              376,
+              410
+            ],
+            "bodyTire": [
+              267,
+              302
+            ],
+            "rolePairs:4:10": [
+              36,
+              80
+            ],
+            "rolePairs:5:10": [
+              34,
+              73
+            ],
+            "rolePairs:5:3": [
+              18,
+              31
+            ],
+            "rolePairs:4:3": [
+              15,
+              26
+            ],
+            "rolePairs:1:7": [
+              0,
+              23
+            ],
+            "bodyRoleCounts:4": [
+              51,
+              106
+            ],
+            "bodyRoleCounts:5": [
+              52,
+              104
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.15,
+            0,
+            1.5707963267948966
+          ],
+          "increases": {
+            "bodyWheel": [
+              396,
+              420
+            ],
+            "bodyTire": [
+              259,
+              313
+            ],
+            "rolePairs:4:10": [
+              36,
+              84
+            ],
+            "rolePairs:5:10": [
+              30,
+              75
+            ],
+            "rolePairs:5:3": [
+              18,
+              34
+            ],
+            "rolePairs:4:3": [
+              15,
+              26
+            ],
+            "rolePairs:1:7": [
+              0,
+              23
+            ],
+            "bodyRoleCounts:4": [
+              51,
+              110
+            ],
+            "bodyRoleCounts:5": [
+              48,
+              109
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.15,
+            0.4,
+            0
+          ],
+          "increases": {
+            "bodyWheel": [
+              308,
+              344
+            ],
+            "bodyTire": [
+              219,
+              239
+            ],
+            "rolePairs:4:10": [
+              64,
+              82
+            ],
+            "rolePairs:5:10": [
+              58,
+              72
+            ],
+            "rolePairs:4:3": [
+              30,
+              34
+            ],
+            "rolePairs:4:7": [
+              0,
+              4
+            ],
+            "rolePairs:5:7": [
+              0,
+              3
+            ],
+            "rolePairs:1:7": [
+              0,
+              9
+            ],
+            "bodyRoleCounts:4": [
+              95,
+              120
+            ],
+            "bodyRoleCounts:5": [
+              92,
+              108
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.15,
+            0.4,
+            1.5707963267948966
+          ],
+          "increases": {
+            "bodyWheel": [
+              342,
+              351
+            ],
+            "bodyTire": [
+              198,
+              247
+            ],
+            "rolePairs:4:10": [
+              55,
+              85
+            ],
+            "rolePairs:5:10": [
+              52,
+              77
+            ],
+            "rolePairs:1:7": [
+              0,
+              16
+            ],
+            "bodyRoleCounts:4": [
+              95,
+              121
+            ],
+            "bodyRoleCounts:5": [
+              97,
+              112
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.15,
+            0.665,
+            0
+          ],
+          "increases": {
+            "bodyWheel": [
+              264,
+              283
+            ],
+            "bodyTire": [
+              176,
+              192
+            ],
+            "rolePairs:4:10": [
+              43,
+              53
+            ],
+            "rolePairs:5:10": [
+              44,
+              49
+            ],
+            "rolePairs:1:10": [
+              83,
+              86
+            ],
+            "rolePairs:4:7": [
+              0,
+              3
+            ],
+            "rolePairs:5:7": [
+              0,
+              3
+            ],
+            "rolePairs:1:7": [
+              0,
+              7
+            ],
+            "bodyRoleCounts:4": [
+              78,
+              90
+            ],
+            "bodyRoleCounts:5": [
+              80,
+              85
+            ],
+            "bodyRoleCounts:1": [
+              100,
+              104
+            ]
+          }
+        },
+        {
+          "pose": [
+            1,
+            0.15,
+            0.665,
+            1.5707963267948966
+          ],
+          "increases": {
+            "bodyTire": [
+              179,
+              187
+            ],
+            "rolePairs:4:10": [
+              41,
+              52
+            ],
+            "rolePairs:5:10": [
+              41,
+              48
+            ],
+            "rolePairs:14:10": [
+              3,
+              4
+            ],
+            "rolePairs:1:7": [
+              2,
+              7
+            ],
+            "bodyRoleCounts:4": [
+              90,
+              92
+            ],
+            "bodyRoleCounts:14": [
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.04,
+            0.665,
+            0
+          ],
+          "increases": {
+            "rolePairs:5:10": [
+              71,
+              72
+            ],
+            "rolePairs:4:10": [
+              60,
+              65
+            ],
+            "bodyRoleCounts:5": [
+              71,
+              72
+            ],
+            "bodyRoleCounts:4": [
+              60,
+              65
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.08,
+            -0.665,
+            0
+          ],
+          "increases": {
+            "rolePairs:4:10": [
+              67,
+              70
+            ],
+            "bodyRoleCounts:4": [
+              67,
+              70
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.08,
+            -0.4,
+            0
+          ],
+          "increases": {
+            "bodyWheel": [
+              251,
+              253
+            ],
+            "bodyTire": [
+              251,
+              253
+            ],
+            "rolePairs:1:10": [
+              66,
+              70
+            ],
+            "rolePairs:4:10": [
+              90,
+              91
+            ],
+            "bodyRoleCounts:1": [
+              66,
+              70
+            ],
+            "bodyRoleCounts:4": [
+              90,
+              91
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.08,
+            0,
+            0
+          ],
+          "increases": {
+            "bodyWheel": [
+              263,
+              302
+            ],
+            "bodyTire": [
+              263,
+              302
+            ],
+            "rolePairs:1:10": [
+              142,
+              174
+            ],
+            "rolePairs:5:10": [
+              57,
+              63
+            ],
+            "rolePairs:4:10": [
+              64,
+              65
+            ],
+            "bodyRoleCounts:1": [
+              142,
+              174
+            ],
+            "bodyRoleCounts:5": [
+              57,
+              63
+            ],
+            "bodyRoleCounts:4": [
+              64,
+              65
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.08,
+            0,
+            1.5707963267948966
+          ],
+          "increases": {
+            "bodyWheel": [
+              293,
+              296
+            ],
+            "bodyTire": [
+              293,
+              296
+            ],
+            "rolePairs:1:10": [
+              161,
+              166
+            ],
+            "rolePairs:5:10": [
+              62,
+              64
+            ],
+            "bodyRoleCounts:1": [
+              161,
+              166
+            ],
+            "bodyRoleCounts:5": [
+              62,
+              64
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.08,
+            0.4,
+            0
+          ],
+          "increases": {
+            "rolePairs:1:10": [
+              77,
+              79
+            ],
+            "bodyRoleCounts:1": [
+              77,
+              79
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.08,
+            0.4,
+            1.5707963267948966
+          ],
+          "increases": {
+            "bodyWheel": [
+              253,
+              256
+            ],
+            "bodyTire": [
+              253,
+              256
+            ],
+            "rolePairs:1:10": [
+              69,
+              75
+            ],
+            "rolePairs:4:10": [
+              91,
+              92
+            ],
+            "bodyRoleCounts:1": [
+              69,
+              75
+            ],
+            "bodyRoleCounts:4": [
+              91,
+              92
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.08,
+            0.665,
+            0
+          ],
+          "increases": {
+            "bodyWheel": [
+              207,
+              243
+            ],
+            "bodyTire": [
+              203,
+              243
+            ],
+            "rolePairs:1:10": [
+              66,
+              95
+            ],
+            "rolePairs:4:10": [
+              63,
+              74
+            ],
+            "bodyRoleCounts:1": [
+              66,
+              95
+            ],
+            "bodyRoleCounts:4": [
+              63,
+              74
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.08,
+            0.665,
+            1.5707963267948966
+          ],
+          "increases": {
+            "bodyWheel": [
+              201,
+              233
+            ],
+            "bodyTire": [
+              201,
+              233
+            ],
+            "rolePairs:1:10": [
+              61,
+              88
+            ],
+            "rolePairs:4:10": [
+              66,
+              72
+            ],
+            "bodyRoleCounts:1": [
+              61,
+              88
+            ],
+            "bodyRoleCounts:4": [
+              66,
+              72
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.12,
+            -0.665,
+            0
+          ],
+          "increases": {
+            "bodyTire": [
+              171,
+              218
+            ],
+            "rolePairs:1:7": [
+              0,
+              3
+            ],
+            "rolePairs:5:10": [
+              44,
+              71
+            ],
+            "rolePairs:5:7": [
+              0,
+              2
+            ],
+            "rolePairs:4:10": [
+              48,
+              76
+            ],
+            "rolePairs:4:7": [
+              0,
+              1
+            ],
+            "bodyRoleCounts:5": [
+              83,
+              84
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.12,
+            -0.665,
+            1.5707963267948966
+          ],
+          "increases": {
+            "bodyTire": [
+              198,
+              216
+            ],
+            "rolePairs:1:3": [
+              0,
+              2
+            ],
+            "rolePairs:1:7": [
+              0,
+              3
+            ],
+            "rolePairs:5:10": [
+              57,
+              70
+            ],
+            "rolePairs:5:7": [
+              0,
+              2
+            ],
+            "rolePairs:4:10": [
+              58,
+              76
+            ],
+            "rolePairs:4:7": [
+              0,
+              2
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.12,
+            -0.4,
+            0
+          ],
+          "increases": {
+            "bodyTire": [
+              221,
+              252
+            ],
+            "rolePairs:1:7": [
+              0,
+              7
+            ],
+            "rolePairs:5:10": [
+              66,
+              83
+            ],
+            "rolePairs:4:10": [
+              70,
+              95
+            ],
+            "bodyRoleCounts:4": [
+              95,
+              101
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.12,
+            -0.4,
+            1.5707963267948966
+          ],
+          "increases": {
+            "bodyTire": [
+              237,
+              259
+            ],
+            "rolePairs:1:7": [
+              0,
+              7
+            ],
+            "rolePairs:5:10": [
+              67,
+              88
+            ],
+            "rolePairs:4:10": [
+              73,
+              98
+            ],
+            "bodyRoleCounts:4": [
+              102,
+              104
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.12,
+            0,
+            0
+          ],
+          "increases": {
+            "bodyWheel": [
+              310,
+              356
+            ],
+            "bodyTire": [
+              269,
+              336
+            ],
+            "rolePairs:1:10": [
+              182,
+              191
+            ],
+            "rolePairs:5:10": [
+              41,
+              68
+            ],
+            "rolePairs:4:10": [
+              46,
+              77
+            ],
+            "bodyRoleCounts:1": [
+              189,
+              197
+            ],
+            "bodyRoleCounts:5": [
+              67,
+              82
+            ],
+            "bodyRoleCounts:4": [
+              54,
+              77
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.12,
+            0,
+            1.5707963267948966
+          ],
+          "increases": {
+            "bodyTire": [
+              326,
+              335
+            ],
+            "rolePairs:1:3": [
+              0,
+              6
+            ],
+            "rolePairs:5:10": [
+              41,
+              67
+            ],
+            "rolePairs:4:10": [
+              43,
+              76
+            ],
+            "bodyRoleCounts:5": [
+              60,
+              81
+            ],
+            "bodyRoleCounts:4": [
+              53,
+              76
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.12,
+            0.4,
+            0
+          ],
+          "increases": {
+            "bodyTire": [
+              236,
+              289
+            ],
+            "rolePairs:1:7": [
+              0,
+              5
+            ],
+            "rolePairs:1:10": [
+              83,
+              98
+            ],
+            "rolePairs:5:10": [
+              65,
+              91
+            ],
+            "rolePairs:4:10": [
+              88,
+              100
+            ],
+            "rolePairs:4:7": [
+              0,
+              5
+            ],
+            "bodyRoleCounts:1": [
+              88,
+              106
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.12,
+            0.4,
+            1.5707963267948966
+          ],
+          "increases": {
+            "bodyWheel": [
+              307,
+              308
+            ],
+            "bodyTire": [
+              219,
+              284
+            ],
+            "rolePairs:1:7": [
+              0,
+              5
+            ],
+            "rolePairs:1:3": [
+              0,
+              3
+            ],
+            "rolePairs:1:10": [
+              75,
+              93
+            ],
+            "rolePairs:5:10": [
+              70,
+              91
+            ],
+            "rolePairs:4:10": [
+              74,
+              100
+            ],
+            "bodyRoleCounts:1": [
+              84,
+              101
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.12,
+            0.665,
+            0
+          ],
+          "increases": {
+            "bodyTire": [
+              196,
+              229
+            ],
+            "rolePairs:1:7": [
+              0,
+              2
+            ],
+            "rolePairs:5:10": [
+              48,
+              67
+            ],
+            "rolePairs:5:7": [
+              1,
+              2
+            ],
+            "rolePairs:4:10": [
+              56,
+              70
+            ],
+            "rolePairs:4:7": [
+              0,
+              2
+            ],
+            "bodyRoleCounts:1": [
+              95,
+              96
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.12,
+            0.665,
+            1.5707963267948966
+          ],
+          "increases": {
+            "bodyTire": [
+              187,
+              236
+            ],
+            "rolePairs:1:10": [
+              79,
+              92
+            ],
+            "rolePairs:1:7": [
+              0,
+              2
+            ],
+            "rolePairs:1:3": [
+              0,
+              2
+            ],
+            "rolePairs:5:10": [
+              56,
+              72
+            ],
+            "rolePairs:4:10": [
+              52,
+              72
+            ],
+            "rolePairs:4:7": [
+              0,
+              4
+            ],
+            "bodyRoleCounts:1": [
+              89,
+              96
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.15,
+            -0.665,
+            0
+          ],
+          "increases": {
+            "bodyWheel": [
+              264,
+              283
+            ],
+            "bodyTire": [
+              176,
+              192
+            ],
+            "rolePairs:1:10": [
+              83,
+              86
+            ],
+            "rolePairs:1:7": [
+              0,
+              7
+            ],
+            "rolePairs:5:10": [
+              44,
+              49
+            ],
+            "rolePairs:5:7": [
+              0,
+              3
+            ],
+            "rolePairs:4:10": [
+              43,
+              53
+            ],
+            "rolePairs:4:7": [
+              0,
+              3
+            ],
+            "bodyRoleCounts:1": [
+              100,
+              104
+            ],
+            "bodyRoleCounts:5": [
+              80,
+              85
+            ],
+            "bodyRoleCounts:4": [
+              78,
+              90
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.15,
+            -0.665,
+            1.5707963267948966
+          ],
+          "increases": {
+            "bodyTire": [
+              179,
+              187
+            ],
+            "rolePairs:1:7": [
+              2,
+              7
+            ],
+            "rolePairs:5:10": [
+              41,
+              48
+            ],
+            "rolePairs:4:10": [
+              41,
+              52
+            ],
+            "rolePairs:14:10": [
+              3,
+              4
+            ],
+            "bodyRoleCounts:4": [
+              90,
+              92
+            ],
+            "bodyRoleCounts:14": [
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.15,
+            -0.4,
+            0
+          ],
+          "increases": {
+            "bodyWheel": [
+              308,
+              344
+            ],
+            "bodyTire": [
+              219,
+              239
+            ],
+            "rolePairs:1:7": [
+              0,
+              9
+            ],
+            "rolePairs:5:10": [
+              58,
+              72
+            ],
+            "rolePairs:5:7": [
+              0,
+              3
+            ],
+            "rolePairs:4:10": [
+              64,
+              82
+            ],
+            "rolePairs:4:3": [
+              30,
+              34
+            ],
+            "rolePairs:4:7": [
+              0,
+              4
+            ],
+            "bodyRoleCounts:5": [
+              92,
+              108
+            ],
+            "bodyRoleCounts:4": [
+              95,
+              120
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.15,
+            -0.4,
+            1.5707963267948966
+          ],
+          "increases": {
+            "bodyWheel": [
+              342,
+              351
+            ],
+            "bodyTire": [
+              198,
+              247
+            ],
+            "rolePairs:1:7": [
+              0,
+              16
+            ],
+            "rolePairs:5:10": [
+              52,
+              77
+            ],
+            "rolePairs:4:10": [
+              55,
+              85
+            ],
+            "bodyRoleCounts:5": [
+              97,
+              112
+            ],
+            "bodyRoleCounts:4": [
+              95,
+              121
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.15,
+            0,
+            0
+          ],
+          "increases": {
+            "bodyWheel": [
+              376,
+              410
+            ],
+            "bodyTire": [
+              267,
+              302
+            ],
+            "rolePairs:1:7": [
+              0,
+              23
+            ],
+            "rolePairs:5:10": [
+              34,
+              73
+            ],
+            "rolePairs:5:3": [
+              18,
+              31
+            ],
+            "rolePairs:4:10": [
+              36,
+              80
+            ],
+            "rolePairs:4:3": [
+              15,
+              26
+            ],
+            "bodyRoleCounts:5": [
+              52,
+              104
+            ],
+            "bodyRoleCounts:4": [
+              51,
+              106
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.15,
+            0,
+            1.5707963267948966
+          ],
+          "increases": {
+            "bodyWheel": [
+              396,
+              420
+            ],
+            "bodyTire": [
+              259,
+              313
+            ],
+            "rolePairs:1:7": [
+              0,
+              23
+            ],
+            "rolePairs:5:10": [
+              30,
+              75
+            ],
+            "rolePairs:5:3": [
+              18,
+              34
+            ],
+            "rolePairs:4:10": [
+              36,
+              84
+            ],
+            "rolePairs:4:3": [
+              15,
+              26
+            ],
+            "bodyRoleCounts:5": [
+              48,
+              109
+            ],
+            "bodyRoleCounts:4": [
+              51,
+              110
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.15,
+            0.4,
+            0
+          ],
+          "increases": {
+            "bodyWheel": [
+              321,
+              347
+            ],
+            "bodyTire": [
+              207,
+              247
+            ],
+            "rolePairs:1:7": [
+              0,
+              11
+            ],
+            "rolePairs:5:10": [
+              59,
+              76
+            ],
+            "rolePairs:4:10": [
+              59,
+              80
+            ],
+            "rolePairs:14:10": [
+              2,
+              4
+            ],
+            "bodyRoleCounts:1": [
+              114,
+              117
+            ],
+            "bodyRoleCounts:5": [
+              104,
+              108
+            ],
+            "bodyRoleCounts:4": [
+              101,
+              118
+            ],
+            "bodyRoleCounts:14": [
+              2,
+              4
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.15,
+            0.4,
+            1.5707963267948966
+          ],
+          "increases": {
+            "bodyWheel": [
+              320,
+              348
+            ],
+            "bodyTire": [
+              198,
+              246
+            ],
+            "rolePairs:1:7": [
+              0,
+              11
+            ],
+            "rolePairs:1:10": [
+              82,
+              85
+            ],
+            "rolePairs:5:10": [
+              56,
+              76
+            ],
+            "rolePairs:5:7": [
+              0,
+              2
+            ],
+            "rolePairs:4:10": [
+              54,
+              82
+            ],
+            "rolePairs:4:3": [
+              31,
+              38
+            ],
+            "bodyRoleCounts:5": [
+              89,
+              110
+            ],
+            "bodyRoleCounts:4": [
+              85,
+              120
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.15,
+            0.665,
+            0
+          ],
+          "increases": {
+            "bodyWheel": [
+              284,
+              301
+            ],
+            "bodyTire": [
+              166,
+              206
+            ],
+            "rolePairs:1:7": [
+              0,
+              5
+            ],
+            "rolePairs:1:10": [
+              77,
+              93
+            ],
+            "rolePairs:5:10": [
+              45,
+              56
+            ],
+            "rolePairs:4:10": [
+              41,
+              55
+            ],
+            "bodyRoleCounts:1": [
+              106,
+              117
+            ],
+            "bodyRoleCounts:4": [
+              82,
+              92
+            ]
+          }
+        },
+        {
+          "pose": [
+            2,
+            0.15,
+            0.665,
+            1.5707963267948966
+          ],
+          "increases": {
+            "bodyWheel": [
+              287,
+              301
+            ],
+            "bodyTire": [
+              169,
+              203
+            ],
+            "rolePairs:1:10": [
+              77,
+              90
+            ],
+            "rolePairs:1:7": [
+              2,
+              5
+            ],
+            "rolePairs:5:10": [
+              48,
+              57
+            ],
+            "rolePairs:4:10": [
+              41,
+              56
+            ],
+            "rolePairs:4:3": [
+              38,
+              39
+            ],
+            "bodyRoleCounts:5": [
+              90,
+              92
+            ],
+            "bodyRoleCounts:4": [
+              79,
+              95
+            ]
+          }
+        },
+        {
+          "pose": [
+            3,
+            0.04,
+            0,
+            0
+          ],
+          "increases": {
+            "rolePairs:1:10": [
+              0,
+              60
+            ],
+            "bodyRoleCounts:1": [
+              0,
+              60
+            ]
+          }
+        },
+        {
+          "pose": [
+            3,
+            0.04,
+            0,
+            1.5707963267948966
+          ],
+          "increases": {
+            "rolePairs:1:10": [
+              0,
+              44
+            ],
+            "bodyRoleCounts:1": [
+              0,
+              44
+            ]
+          }
+        },
+        {
+          "pose": [
+            3,
+            0.08,
+            0,
+            0
+          ],
+          "increases": {
+            "bodyWheel": [
+              201,
+              241
+            ],
+            "bodyTire": [
+              201,
+              241
+            ],
+            "rolePairs:1:10": [
+              0,
+              119
+            ],
+            "bodyRoleCounts:1": [
+              0,
+              119
+            ]
+          }
+        },
+        {
+          "pose": [
+            3,
+            0.08,
+            0,
+            1.5707963267948966
+          ],
+          "increases": {
+            "bodyWheel": [
+              247,
+              253
+            ],
+            "bodyTire": [
+              247,
+              253
+            ],
+            "rolePairs:1:10": [
+              0,
+              129
+            ],
+            "bodyRoleCounts:1": [
+              0,
+              129
+            ]
+          }
+        },
+        {
+          "pose": [
+            3,
+            0.12,
+            0,
+            0
+          ],
+          "increases": {
+            "bodyWheel": [
+              264,
+              317
+            ],
+            "bodyTire": [
+              171,
+              284
+            ],
+            "rolePairs:5:7": [
+              0,
+              7
+            ],
+            "rolePairs:1:10": [
+              0,
+              135
+            ],
+            "rolePairs:3:10": [
+              0,
+              2
+            ],
+            "bodyRoleCounts:1": [
+              0,
+              135
+            ],
+            "bodyRoleCounts:3": [
+              0,
+              2
+            ]
+          }
+        },
+        {
+          "pose": [
+            3,
+            0.12,
+            0,
+            1.5707963267948966
+          ],
+          "increases": {
+            "bodyTire": [
+              184,
+              287
+            ],
+            "rolePairs:5:7": [
+              0,
+              2
+            ],
+            "rolePairs:1:10": [
+              0,
+              142
+            ],
+            "rolePairs:3:10": [
+              0,
+              1
+            ],
+            "bodyRoleCounts:1": [
+              0,
+              142
+            ],
+            "bodyRoleCounts:3": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "pose": [
+            3,
+            0.15,
+            0,
+            0
+          ],
+          "increases": {
+            "bodyWheel": [
+              244,
+              406
+            ],
+            "bodyTire": [
+              126,
+              280
+            ],
+            "rolePairs:4:10": [
+              57,
+              79
+            ],
+            "rolePairs:5:10": [
+              69,
+              76
+            ],
+            "rolePairs:5:7": [
+              1,
+              12
+            ],
+            "rolePairs:1:10": [
+              0,
+              124
+            ],
+            "rolePairs:1:3": [
+              16,
+              35
+            ],
+            "rolePairs:1:7": [
+              0,
+              28
+            ],
+            "rolePairs:3:10": [
+              0,
+              1
+            ],
+            "bodyRoleCounts:4": [
+              97,
+              99
+            ],
+            "bodyRoleCounts:1": [
+              22,
+              187
+            ],
+            "bodyRoleCounts:3": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "pose": [
+            3,
+            0.15,
+            0,
+            1.5707963267948966
+          ],
+          "increases": {
+            "bodyWheel": [
+              239,
+              384
+            ],
+            "bodyTire": [
+              138,
+              286
+            ],
+            "rolePairs:4:10": [
+              69,
+              80
+            ],
+            "rolePairs:5:10": [
+              69,
+              77
+            ],
+            "rolePairs:5:7": [
+              1,
+              3
+            ],
+            "rolePairs:1:10": [
+              0,
+              128
+            ],
+            "rolePairs:1:3": [
+              10,
+              30
+            ],
+            "rolePairs:1:7": [
+              0,
+              6
+            ],
+            "rolePairs:3:10": [
+              0,
+              1
+            ],
+            "bodyRoleCounts:4": [
+              100,
+              105
+            ],
+            "bodyRoleCounts:1": [
+              18,
+              164
+            ],
+            "bodyRoleCounts:3": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "pose": [
+            4,
+            0.04,
+            0,
+            0
+          ],
+          "increases": {
+            "rolePairs:1:10": [
+              0,
+              60
+            ],
+            "bodyRoleCounts:1": [
+              0,
+              60
+            ]
+          }
+        },
+        {
+          "pose": [
+            4,
+            0.04,
+            0,
+            1.5707963267948966
+          ],
+          "increases": {
+            "rolePairs:1:10": [
+              0,
+              44
+            ],
+            "bodyRoleCounts:1": [
+              0,
+              44
+            ]
+          }
+        },
+        {
+          "pose": [
+            4,
+            0.08,
+            0,
+            0
+          ],
+          "increases": {
+            "bodyWheel": [
+              201,
+              241
+            ],
+            "bodyTire": [
+              201,
+              241
+            ],
+            "rolePairs:1:10": [
+              0,
+              119
+            ],
+            "bodyRoleCounts:1": [
+              0,
+              119
+            ]
+          }
+        },
+        {
+          "pose": [
+            4,
+            0.08,
+            0,
+            1.5707963267948966
+          ],
+          "increases": {
+            "bodyWheel": [
+              247,
+              253
+            ],
+            "bodyTire": [
+              247,
+              253
+            ],
+            "rolePairs:1:10": [
+              0,
+              129
+            ],
+            "bodyRoleCounts:1": [
+              0,
+              129
+            ]
+          }
+        },
+        {
+          "pose": [
+            4,
+            0.12,
+            0,
+            0
+          ],
+          "increases": {
+            "bodyWheel": [
+              264,
+              316
+            ],
+            "bodyTire": [
+              171,
+              282
+            ],
+            "rolePairs:5:7": [
+              0,
+              8
+            ],
+            "rolePairs:1:10": [
+              0,
+              135
+            ],
+            "bodyRoleCounts:1": [
+              0,
+              135
+            ]
+          }
+        },
+        {
+          "pose": [
+            4,
+            0.12,
+            0,
+            1.5707963267948966
+          ],
+          "increases": {
+            "bodyTire": [
+              184,
+              286
+            ],
+            "rolePairs:1:10": [
+              0,
+              142
+            ],
+            "rolePairs:5:7": [
+              0,
+              2
+            ],
+            "bodyRoleCounts:1": [
+              0,
+              142
+            ]
+          }
+        },
+        {
+          "pose": [
+            4,
+            0.15,
+            0,
+            0
+          ],
+          "increases": {
+            "bodyWheel": [
+              244,
+              405
+            ],
+            "bodyTire": [
+              126,
+              279
+            ],
+            "rolePairs:1:10": [
+              0,
+              124
+            ],
+            "rolePairs:5:10": [
+              69,
+              76
+            ],
+            "rolePairs:5:7": [
+              1,
+              12
+            ],
+            "rolePairs:4:10": [
+              57,
+              79
+            ],
+            "rolePairs:1:7": [
+              0,
+              28
+            ],
+            "rolePairs:1:3": [
+              16,
+              35
+            ],
+            "bodyRoleCounts:1": [
+              22,
+              187
+            ],
+            "bodyRoleCounts:4": [
+              97,
+              99
+            ]
+          }
+        },
+        {
+          "pose": [
+            4,
+            0.15,
+            0,
+            1.5707963267948966
+          ],
+          "increases": {
+            "bodyWheel": [
+              239,
+              383
+            ],
+            "bodyTire": [
+              138,
+              285
+            ],
+            "rolePairs:1:10": [
+              0,
+              128
+            ],
+            "rolePairs:5:10": [
+              69,
+              77
+            ],
+            "rolePairs:4:10": [
+              69,
+              80
+            ],
+            "rolePairs:5:7": [
+              1,
+              3
+            ],
+            "rolePairs:1:7": [
+              0,
+              6
+            ],
+            "rolePairs:1:3": [
+              10,
+              30
+            ],
+            "bodyRoleCounts:1": [
+              18,
+              164
+            ],
+            "bodyRoleCounts:4": [
+              100,
+              105
+            ]
+          }
+        }
+      ],
+      "absolute_hit_poses": {
+        "bodyWheel": 96,
+        "bodyTire": 96,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0
+      },
+      "exact_pose_records": 40
+    },
+    "absolute_far_clearance": {
+      "status": "FAIL",
+      "detail": "unresolved triangle intersection counts; no intentional contact exception",
+      "hit_poses": {
+        "bodyWheel": 96,
+        "bodyTire": 96,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0
+      }
+    },
+    "lod_performance": {
+      "status": "PASS",
+      "detail": "p95 sample comparison <=5% regression; not universal GPU performance",
+      "baseline_p95_ms": 562.5799999993294,
+      "candidate_p95_ms": 568.3899999987333,
+      "device": "Linux box, headless Google Chrome, no dedicated GPU"
+    },
+    "absolute_mechanical_clearance": {
+      "status": "PASS",
+      "detail": "unresolved fixed/rotating intersection pairs",
+      "hit_poses": 0
+    },
+    "runtime": {
+      "status": "PASS",
+      "detail": "matched runtime byte-bound render evidence; visual semantic approval separate",
+      "errors": [],
+      "checked": {
+        "baseline": {
+          "binding": "captured_response",
+          "views": [
+            "front",
+            "rear",
+            "side"
+          ],
+          "count": 251760,
+          "raw_sha256": "1efe3de2806d035e392cbe015d16170b05720cc6aa425ff4fe9247995a558bd0"
+        },
+        "candidate": {
+          "binding": "captured_response",
+          "views": [
+            "front",
+            "rear",
+            "side"
+          ],
+          "count": 229404,
+          "raw_sha256": "7c9c6626417ea217ecccf18405bc455e289132d93c54a6871570be7c73a2d2b1"
+        }
+      }
+    },
+    "optics": {
+      "status": "NOT_RUN",
+      "detail": "evidence not supplied"
+    },
+    "provenance": {
+      "status": "NOT_RUN",
+      "detail": "source rights not granted"
+    },
+    "visual_review": {
+      "status": "NOT_RUN",
+      "detail": "requires human reviewer to inspect matched images and state accept/reject; image hash only proves identity"
+    }
+  },
+  "metrics": {
+    "baseline_near": {
+      "sha256": "1efe3de2806d035e392cbe015d16170b05720cc6aa425ff4fe9247995a558bd0",
+      "vertices": 64172,
+      "indices": 251760,
+      "triangles": 83920,
+      "header": [
+        1.3250000476837158,
+        1.3250000476837158,
+        0.3449999988079071
+      ],
+      "bbox_mm": [
+        [
+          -1105.0,
+          -2384.1,
+          -0.9
+        ],
+        [
+          1105.0,
+          2283.0,
+          1210.8
+        ]
+      ],
+      "groups": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "mixed_group": 0,
+      "mixed_role": 0,
+      "degenerate": 0,
+      "zero_normals": 0,
+      "opposed": 30,
+      "severe_opposed": 30,
+      "role12_rotating": 0,
+      "role12_body": 1242,
+      "plate_v": 8,
+      "plate_t": 4,
+      "wheel": {
+        "1": {
+          "x_center_mm": -836.45,
+          "radius_mm": 346.57330413543565,
+          "width_mm": 246.89999999999998,
+          "zmin_mm": -0.9,
+          "zmax_mm": 691.4,
+          "roles": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            10,
+            11,
+            16
+          ]
+        },
+        "2": {
+          "x_center_mm": 836.45,
+          "radius_mm": 346.57330413543565,
+          "width_mm": 246.89999999999998,
+          "zmin_mm": -0.9,
+          "zmax_mm": 691.4,
+          "roles": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            10,
+            11,
+            16
+          ]
+        },
+        "3": {
+          "x_center_mm": -821.45,
+          "radius_mm": 346.5733017717041,
+          "width_mm": 246.89999999999998,
+          "zmin_mm": -0.9,
+          "zmax_mm": 691.4,
+          "roles": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            10,
+            11,
+            16
+          ]
+        },
+        "4": {
+          "x_center_mm": 821.45,
+          "radius_mm": 346.5733017717041,
+          "width_mm": 246.89999999999998,
+          "zmin_mm": -0.9,
+          "zmax_mm": 691.4,
+          "roles": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            10,
+            11,
+            16
+          ]
+        },
+        "5": {
+          "x_center_mm": -929.5,
+          "radius_mm": 207.28306019966655,
+          "width_mm": 26.0,
+          "zmin_mm": 235.5,
+          "zmax_mm": 454.5,
+          "roles": [
+            12
+          ]
+        },
+        "6": {
+          "x_center_mm": 929.5,
+          "radius_mm": 207.28306019966655,
+          "width_mm": 26.0,
+          "zmin_mm": 235.5,
+          "zmax_mm": 454.5,
+          "roles": [
+            12
+          ]
+        },
+        "7": {
+          "x_center_mm": -914.5,
+          "radius_mm": 207.28297922502622,
+          "width_mm": 26.0,
+          "zmin_mm": 235.5,
+          "zmax_mm": 454.5,
+          "roles": [
+            12
+          ]
+        },
+        "8": {
+          "x_center_mm": 914.5,
+          "radius_mm": 207.28297922502622,
+          "width_mm": 26.0,
+          "zmin_mm": 235.5,
+          "zmax_mm": 454.5,
+          "roles": [
+            12
+          ]
+        }
+      }
+    },
+    "candidate_near": {
+      "sha256": "7c9c6626417ea217ecccf18405bc455e289132d93c54a6871570be7c73a2d2b1",
+      "vertices": 55614,
+      "indices": 229404,
+      "triangles": 76468,
+      "header": [
+        1.3250000476837158,
+        1.3250000476837158,
+        0.3449999988079071
+      ],
+      "bbox_mm": [
+        [
+          -1105.0,
+          -2344.0,
+          0.0
+        ],
+        [
+          1105.0,
+          2271.0,
+          1210.8
+        ]
+      ],
+      "groups": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "mixed_group": 0,
+      "mixed_role": 0,
+      "degenerate": 0,
+      "zero_normals": 0,
+      "opposed": 51,
+      "severe_opposed": 39,
+      "role12_rotating": 0,
+      "role12_body": 1258,
+      "plate_v": 8,
+      "plate_t": 4,
+      "wheel": {
+        "1": {
+          "x_center_mm": -836.5,
+          "radius_mm": 345.0000476837158,
+          "width_mm": 245.0,
+          "zmin_mm": 0.0,
+          "zmax_mm": 689.9,
+          "roles": [
+            3,
+            6,
+            7,
+            10,
+            11
+          ]
+        },
+        "2": {
+          "x_center_mm": 836.5,
+          "radius_mm": 345.0000476837158,
+          "width_mm": 245.0,
+          "zmin_mm": 0.0,
+          "zmax_mm": 689.9,
+          "roles": [
+            3,
+            6,
+            7,
+            10,
+            11
+          ]
+        },
+        "3": {
+          "x_center_mm": -821.5,
+          "radius_mm": 345.0000476837158,
+          "width_mm": 305.0,
+          "zmin_mm": 0.0,
+          "zmax_mm": 689.9,
+          "roles": [
+            3,
+            6,
+            7,
+            10,
+            11
+          ]
+        },
+        "4": {
+          "x_center_mm": 821.5,
+          "radius_mm": 345.0000476837158,
+          "width_mm": 305.0,
+          "zmin_mm": 0.0,
+          "zmax_mm": 689.9,
+          "roles": [
+            3,
+            6,
+            7,
+            10,
+            11
+          ]
+        },
+        "5": {
+          "x_center_mm": -890.0,
+          "radius_mm": 217.04227668885966,
+          "width_mm": 80.0,
+          "zmin_mm": 246.7,
+          "zmax_mm": 462.1,
+          "roles": [
+            12
+          ]
+        },
+        "6": {
+          "x_center_mm": 890.0,
+          "radius_mm": 217.04227668885966,
+          "width_mm": 80.0,
+          "zmin_mm": 246.7,
+          "zmax_mm": 462.1,
+          "roles": [
+            12
+          ]
+        },
+        "7": {
+          "x_center_mm": -893.0,
+          "radius_mm": 198.05393615325514,
+          "width_mm": 80.0,
+          "zmin_mm": 279.0,
+          "zmax_mm": 446.8,
+          "roles": [
+            12
+          ]
+        },
+        "8": {
+          "x_center_mm": 893.0,
+          "radius_mm": 198.05393615325514,
+          "width_mm": 80.0,
+          "zmin_mm": 279.0,
+          "zmax_mm": 446.8,
+          "roles": [
+            12
+          ]
+        }
+      }
+    },
+    "topology": {
+      "baseline": {
+        "paint": {
+          "tris": 30892,
+          "boundary": 2306,
+          "nonmanifold": 2,
+          "duplicate": 0
+        },
+        "glass": {
+          "tris": 3808,
+          "boundary": 374,
+          "nonmanifold": 0,
+          "duplicate": 0
+        },
+        "body": {
+          "tris": 68708,
+          "boundary": 7832,
+          "nonmanifold": 2,
+          "duplicate": 0
+        }
+      },
+      "candidate": {
+        "paint": {
+          "tris": 30892,
+          "boundary": 2306,
+          "nonmanifold": 2,
+          "duplicate": 0
+        },
+        "glass": {
+          "tris": 3808,
+          "boundary": 374,
+          "nonmanifold": 0,
+          "duplicate": 0
+        },
+        "body": {
+          "tris": 69172,
+          "boundary": 7836,
+          "nonmanifold": 2,
+          "duplicate": 0
+        }
+      }
+    },
+    "candidate_far": {
+      "sha256": "4ed335499159e1299798f4f5dfc0091cb100f97ab2702c1aa00b47becbe852a3",
+      "vertices": 12223,
+      "indices": 62745,
+      "triangles": 20915,
+      "header": [
+        1.3250000476837158,
+        1.3250000476837158,
+        0.3449999988079071
+      ],
+      "bbox_mm": [
+        [
+          -1096.8,
+          -2341.9,
+          0.0
+        ],
+        [
+          1098.4,
+          2269.9,
+          1210.4
+        ]
+      ],
+      "groups": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "mixed_group": 0,
+      "mixed_role": 0,
+      "degenerate": 0,
+      "zero_normals": 0,
+      "opposed": 941,
+      "severe_opposed": 618,
+      "role12_rotating": 0,
+      "role12_body": 84,
+      "plate_v": 8,
+      "plate_t": 4,
+      "wheel": {
+        "1": {
+          "x_center_mm": -836.5,
+          "radius_mm": 345.0000476837158,
+          "width_mm": 245.0,
+          "zmin_mm": 0.0,
+          "zmax_mm": 689.9,
+          "roles": [
+            3,
+            7,
+            10,
+            11
+          ]
+        },
+        "2": {
+          "x_center_mm": 836.5,
+          "radius_mm": 345.0000476837158,
+          "width_mm": 245.0,
+          "zmin_mm": 0.0,
+          "zmax_mm": 689.9,
+          "roles": [
+            3,
+            7,
+            10,
+            11
+          ]
+        },
+        "3": {
+          "x_center_mm": -821.5,
+          "radius_mm": 344.91271709142126,
+          "width_mm": 305.0,
+          "zmin_mm": 1.5,
+          "zmax_mm": 688.4,
+          "roles": [
+            3,
+            7,
+            10,
+            11
+          ]
+        },
+        "4": {
+          "x_center_mm": 821.5,
+          "radius_mm": 344.91271709142126,
+          "width_mm": 305.0,
+          "zmin_mm": 1.5,
+          "zmax_mm": 688.4,
+          "roles": [
+            3,
+            7,
+            10,
+            11
+          ]
+        },
+        "5": {
+          "x_center_mm": -890.0,
+          "radius_mm": 217.04227668885966,
+          "width_mm": 80.0,
+          "zmin_mm": 246.7,
+          "zmax_mm": 462.1,
+          "roles": [
+            12
+          ]
+        },
+        "6": {
+          "x_center_mm": 890.0,
+          "radius_mm": 217.04227668885966,
+          "width_mm": 80.0,
+          "zmin_mm": 246.7,
+          "zmax_mm": 462.1,
+          "roles": [
+            12
+          ]
+        },
+        "7": {
+          "x_center_mm": -893.0,
+          "radius_mm": 198.05393615325514,
+          "width_mm": 80.0,
+          "zmin_mm": 279.0,
+          "zmax_mm": 446.8,
+          "roles": [
+            12
+          ]
+        },
+        "8": {
+          "x_center_mm": 893.0,
+          "radius_mm": 198.05393615325514,
+          "width_mm": 80.0,
+          "zmin_mm": 279.0,
+          "zmax_mm": 446.8,
+          "roles": [
+            12
+          ]
+        }
+      }
+    },
+    "baseline_far": {
+      "sha256": "06099ceac9e4c2f2507421ed8f4bb18a5ec2ed406297cd271e547ef8a432387b",
+      "vertices": 10474,
+      "indices": 53244,
+      "triangles": 17748,
+      "header": [
+        1.3250000476837158,
+        1.3250000476837158,
+        0.3449999988079071
+      ],
+      "bbox_mm": [
+        [
+          -1096.8,
+          -2380.8,
+          7.3
+        ],
+        [
+          1098.1,
+          2278.9,
+          1210.5
+        ]
+      ],
+      "groups": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "mixed_group": 0,
+      "mixed_role": 0,
+      "degenerate": 0,
+      "zero_normals": 1,
+      "opposed": 1264,
+      "severe_opposed": 765,
+      "role12_rotating": 0,
+      "role12_body": 214,
+      "plate_v": 8,
+      "plate_t": 4,
+      "wheel": {
+        "1": {
+          "x_center_mm": -836.45,
+          "radius_mm": 346.54152632421653,
+          "width_mm": 246.89999999999998,
+          "zmin_mm": 9.5,
+          "zmax_mm": 687.3,
+          "roles": [
+            3,
+            6,
+            7,
+            10,
+            11,
+            16
+          ]
+        },
+        "2": {
+          "x_center_mm": 836.45,
+          "radius_mm": 346.54152632421653,
+          "width_mm": 246.89999999999998,
+          "zmin_mm": 9.5,
+          "zmax_mm": 687.3,
+          "roles": [
+            3,
+            6,
+            7,
+            10,
+            11,
+            16
+          ]
+        },
+        "3": {
+          "x_center_mm": -819.95,
+          "radius_mm": 346.54152632421653,
+          "width_mm": 243.89999999999998,
+          "zmin_mm": 7.3,
+          "zmax_mm": 688.5,
+          "roles": [
+            3,
+            4,
+            6,
+            7,
+            10,
+            11,
+            16
+          ]
+        },
+        "4": {
+          "x_center_mm": 819.95,
+          "radius_mm": 346.54152632421653,
+          "width_mm": 243.89999999999998,
+          "zmin_mm": 7.3,
+          "zmax_mm": 688.5,
+          "roles": [
+            3,
+            4,
+            6,
+            7,
+            10,
+            11,
+            16
+          ]
+        },
+        "5": {
+          "x_center_mm": -929.5,
+          "radius_mm": 207.28306019966655,
+          "width_mm": 0.0,
+          "zmin_mm": 235.5,
+          "zmax_mm": 454.5,
+          "roles": [
+            12
+          ]
+        },
+        "6": {
+          "x_center_mm": 929.5,
+          "radius_mm": 207.28306019966655,
+          "width_mm": 0.0,
+          "zmin_mm": 235.5,
+          "zmax_mm": 454.5,
+          "roles": [
+            12
+          ]
+        },
+        "7": {
+          "x_center_mm": -914.5,
+          "radius_mm": 207.28297922502622,
+          "width_mm": 0.0,
+          "zmin_mm": 235.5,
+          "zmax_mm": 454.5,
+          "roles": [
+            12
+          ]
+        },
+        "8": {
+          "x_center_mm": 914.5,
+          "radius_mm": 207.28297922502622,
+          "width_mm": 0.0,
+          "zmin_mm": 235.5,
+          "zmax_mm": 454.5,
+          "roles": [
+            12
+          ]
+        }
+      }
+    }
+  },
+  "warning": "PASS body-only is sampled non-regression / appearance handoff, not collision-free or release approval. No automatic publish."
+}

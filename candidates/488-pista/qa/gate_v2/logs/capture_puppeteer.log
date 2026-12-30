@@ -1,0 +1,7 @@
+baseline browser requests [{"url":"http://127.0.0.1:39191/baseline/Start-17.bin?v=23a52b523e037816","status":206}] errors []
+baseline capture source: local server bytes transmitted to browser
+baseline {"vertices":64172,"far_vertices":10474,"far_match":true,"glErrors":[],"errors":[]}
+candidate browser requests [{"url":"http://127.0.0.1:39191/candidate/Start-17.bin?v=23a52b523e037816","status":206}] errors []
+candidate capture source: local server bytes transmitted to browser
+candidate {"vertices":55614,"far_vertices":12223,"far_match":true,"glErrors":[],"errors":[]}
+exit=0

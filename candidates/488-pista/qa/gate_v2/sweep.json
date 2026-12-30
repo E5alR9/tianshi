@@ -1,0 +1,6685 @@
+[
+  {
+    "sha256": "1efe3de2806d035e392cbe015d16170b05720cc6aa425ff4fe9247995a558bd0",
+    "header": [
+      1.3250000476837158,
+      1.3250000476837158,
+      0.3449999988079071
+    ],
+    "centers": {
+      "1": [
+        -0.8364500105381012,
+        -1.3250000476837158,
+        0.3449999988079071
+      ],
+      "2": [
+        0.8364500105381012,
+        -1.3250000476837158,
+        0.3449999988079071
+      ],
+      "3": [
+        -0.8214499950408936,
+        1.3250000476837158,
+        0.3449999988079071
+      ],
+      "4": [
+        0.8214499950408936,
+        1.3250000476837158,
+        0.3449999988079071
+      ]
+    },
+    "poses": [
+      {
+        "wheel": 1,
+        "jounce": -0.06,
+        "steer": -0.665,
+        "spin": 0,
+        "bodyWheel": 32,
+        "bodyTire": 26,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 115,
+        "bodyRoleCounts": {
+          "5": 32
+        },
+        "rolePairs": {
+          "5:10": 26,
+          "5:5": 6
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": -0.06,
+        "steer": -0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 26,
+        "bodyTire": 22,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 63,
+        "bodyRoleCounts": {
+          "5": 26
+        },
+        "rolePairs": {
+          "5:10": 22,
+          "5:5": 4
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": -0.06,
+        "steer": -0.4,
+        "spin": 0,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 115,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 1,
+        "jounce": -0.06,
+        "steer": -0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 63,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 1,
+        "jounce": -0.06,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 115,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 1,
+        "jounce": -0.06,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 63,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 1,
+        "jounce": -0.06,
+        "steer": 0.4,
+        "spin": 0,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 115,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 1,
+        "jounce": -0.06,
+        "steer": 0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 63,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 1,
+        "jounce": -0.06,
+        "steer": 0.665,
+        "spin": 0,
+        "bodyWheel": 33,
+        "bodyTire": 27,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 115,
+        "bodyRoleCounts": {
+          "5": 33
+        },
+        "rolePairs": {
+          "5:10": 27,
+          "5:5": 6
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": -0.06,
+        "steer": 0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 29,
+        "bodyTire": 25,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 63,
+        "bodyRoleCounts": {
+          "5": 29
+        },
+        "rolePairs": {
+          "5:10": 25,
+          "5:5": 4
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0,
+        "steer": -0.665,
+        "spin": 0,
+        "bodyWheel": 31,
+        "bodyTire": 19,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 115,
+        "bodyRoleCounts": {
+          "5": 31
+        },
+        "rolePairs": {
+          "5:5": 12,
+          "5:10": 19
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0,
+        "steer": -0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 27,
+        "bodyTire": 16,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 63,
+        "bodyRoleCounts": {
+          "5": 27
+        },
+        "rolePairs": {
+          "5:5": 11,
+          "5:10": 16
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0,
+        "steer": -0.4,
+        "spin": 0,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 115,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 1,
+        "jounce": 0,
+        "steer": -0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 63,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 1,
+        "jounce": 0,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 115,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 1,
+        "jounce": 0,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 63,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 1,
+        "jounce": 0,
+        "steer": 0.4,
+        "spin": 0,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 115,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 1,
+        "jounce": 0,
+        "steer": 0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 63,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 1,
+        "jounce": 0,
+        "steer": 0.665,
+        "spin": 0,
+        "bodyWheel": 27,
+        "bodyTire": 16,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 115,
+        "bodyRoleCounts": {
+          "5": 27
+        },
+        "rolePairs": {
+          "5:5": 11,
+          "5:10": 16
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0,
+        "steer": 0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 27,
+        "bodyTire": 16,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 63,
+        "bodyRoleCounts": {
+          "5": 27
+        },
+        "rolePairs": {
+          "5:5": 11,
+          "5:10": 16
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.04,
+        "steer": -0.665,
+        "spin": 0,
+        "bodyWheel": 391,
+        "bodyTire": 337,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 115,
+        "bodyRoleCounts": {
+          "4": 158,
+          "5": 129,
+          "1": 104
+        },
+        "rolePairs": {
+          "4:10": 143,
+          "4:5": 15,
+          "5:10": 110,
+          "5:5": 19,
+          "1:10": 84,
+          "1:5": 20
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.04,
+        "steer": -0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 395,
+        "bodyTire": 338,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 63,
+        "bodyRoleCounts": {
+          "4": 153,
+          "5": 131,
+          "1": 111
+        },
+        "rolePairs": {
+          "4:10": 138,
+          "4:5": 15,
+          "5:10": 112,
+          "5:5": 19,
+          "1:10": 88,
+          "1:5": 23
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.04,
+        "steer": -0.4,
+        "spin": 0,
+        "bodyWheel": 427,
+        "bodyTire": 378,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 115,
+        "bodyRoleCounts": {
+          "4": 180,
+          "5": 159,
+          "1": 88
+        },
+        "rolePairs": {
+          "4:10": 160,
+          "4:5": 20,
+          "5:10": 145,
+          "5:5": 14,
+          "1:10": 73,
+          "1:5": 15
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.04,
+        "steer": -0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 427,
+        "bodyTire": 378,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 63,
+        "bodyRoleCounts": {
+          "4": 182,
+          "5": 163,
+          "1": 82
+        },
+        "rolePairs": {
+          "4:10": 162,
+          "4:5": 20,
+          "5:10": 148,
+          "5:5": 15,
+          "1:10": 68,
+          "1:5": 14
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.04,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 362,
+        "bodyTire": 303,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 115,
+        "bodyRoleCounts": {
+          "4": 99,
+          "5": 88,
+          "1": 175
+        },
+        "rolePairs": {
+          "4:10": 84,
+          "4:5": 15,
+          "5:10": 76,
+          "1:10": 143,
+          "1:5": 32,
+          "5:5": 12
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.04,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 363,
+        "bodyTire": 305,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 63,
+        "bodyRoleCounts": {
+          "4": 95,
+          "5": 90,
+          "1": 178
+        },
+        "rolePairs": {
+          "4:10": 82,
+          "4:5": 13,
+          "5:10": 76,
+          "1:10": 147,
+          "1:5": 31,
+          "5:5": 14
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.04,
+        "steer": 0.4,
+        "spin": 0,
+        "bodyWheel": 434,
+        "bodyTire": 376,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 115,
+        "bodyRoleCounts": {
+          "4": 185,
+          "5": 159,
+          "1": 90
+        },
+        "rolePairs": {
+          "4:10": 162,
+          "4:5": 23,
+          "5:10": 141,
+          "5:5": 18,
+          "1:10": 73,
+          "1:5": 17
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.04,
+        "steer": 0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 431,
+        "bodyTire": 381,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 63,
+        "bodyRoleCounts": {
+          "4": 178,
+          "5": 163,
+          "1": 90
+        },
+        "rolePairs": {
+          "4:10": 161,
+          "4:5": 17,
+          "5:10": 145,
+          "5:5": 18,
+          "1:10": 75,
+          "1:5": 15
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.04,
+        "steer": 0.665,
+        "spin": 0,
+        "bodyWheel": 373,
+        "bodyTire": 316,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 115,
+        "bodyRoleCounts": {
+          "4": 154,
+          "5": 103,
+          "1": 116
+        },
+        "rolePairs": {
+          "4:10": 132,
+          "4:5": 22,
+          "5:10": 92,
+          "5:5": 11,
+          "1:10": 92,
+          "1:5": 24
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.04,
+        "steer": 0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 375,
+        "bodyTire": 323,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 63,
+        "bodyRoleCounts": {
+          "4": 153,
+          "5": 105,
+          "1": 117
+        },
+        "rolePairs": {
+          "4:10": 137,
+          "4:5": 16,
+          "5:10": 92,
+          "5:5": 13,
+          "1:10": 94,
+          "1:5": 23
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.08,
+        "steer": -0.665,
+        "spin": 0,
+        "bodyWheel": 499,
+        "bodyTire": 408,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 115,
+        "bodyRoleCounts": {
+          "4": 159,
+          "5": 148,
+          "1": 192
+        },
+        "rolePairs": {
+          "4:10": 130,
+          "5:10": 114,
+          "5:7": 3,
+          "5:3": 4,
+          "1:10": 164,
+          "1:5": 23,
+          "1:3": 3,
+          "1:7": 2,
+          "4:3": 9,
+          "4:5": 12,
+          "5:6": 15,
+          "4:4": 8,
+          "5:5": 9,
+          "5:4": 3
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.08,
+        "steer": -0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 500,
+        "bodyTire": 410,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 63,
+        "bodyRoleCounts": {
+          "4": 162,
+          "5": 148,
+          "1": 190
+        },
+        "rolePairs": {
+          "4:10": 133,
+          "5:10": 114,
+          "5:7": 3,
+          "5:3": 4,
+          "1:10": 163,
+          "1:5": 22,
+          "1:3": 3,
+          "1:7": 2,
+          "4:3": 9,
+          "4:5": 12,
+          "5:6": 15,
+          "4:4": 8,
+          "5:5": 9,
+          "5:4": 3
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.08,
+        "steer": -0.4,
+        "spin": 0,
+        "bodyWheel": 551,
+        "bodyTire": 482,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 115,
+        "bodyRoleCounts": {
+          "4": 179,
+          "5": 172,
+          "1": 200
+        },
+        "rolePairs": {
+          "4:10": 165,
+          "5:10": 145,
+          "5:3": 7,
+          "1:10": 172,
+          "1:5": 20,
+          "1:3": 6,
+          "5:5": 14,
+          "4:5": 11,
+          "5:4": 6,
+          "4:4": 3,
+          "1:4": 2
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.08,
+        "steer": -0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 554,
+        "bodyTire": 487,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 63,
+        "bodyRoleCounts": {
+          "4": 178,
+          "5": 176,
+          "1": 200
+        },
+        "rolePairs": {
+          "4:10": 164,
+          "5:10": 149,
+          "5:3": 7,
+          "1:10": 174,
+          "1:5": 18,
+          "1:3": 6,
+          "5:5": 14,
+          "4:5": 11,
+          "5:4": 6,
+          "4:4": 3,
+          "1:4": 2
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.08,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 577,
+        "bodyTire": 486,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 115,
+        "bodyRoleCounts": {
+          "4": 116,
+          "5": 101,
+          "1": 360
+        },
+        "rolePairs": {
+          "4:10": 104,
+          "5:10": 89,
+          "1:10": 293,
+          "1:5": 67,
+          "4:5": 12,
+          "5:5": 12
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.08,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 572,
+        "bodyTire": 491,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 63,
+        "bodyRoleCounts": {
+          "4": 117,
+          "5": 104,
+          "1": 351
+        },
+        "rolePairs": {
+          "4:10": 104,
+          "5:10": 91,
+          "1:10": 296,
+          "1:5": 55,
+          "4:5": 13,
+          "5:5": 13
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.08,
+        "steer": 0.4,
+        "spin": 0,
+        "bodyWheel": 530,
+        "bodyTire": 464,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 115,
+        "bodyRoleCounts": {
+          "4": 171,
+          "5": 164,
+          "1": 195
+        },
+        "rolePairs": {
+          "4:10": 154,
+          "4:5": 13,
+          "4:4": 4,
+          "5:10": 142,
+          "5:3": 4,
+          "5:4": 6,
+          "5:5": 12,
+          "1:10": 168,
+          "1:3": 5,
+          "1:5": 20,
+          "1:4": 2
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.08,
+        "steer": 0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 539,
+        "bodyTire": 469,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 63,
+        "bodyRoleCounts": {
+          "4": 177,
+          "5": 163,
+          "1": 199
+        },
+        "rolePairs": {
+          "4:10": 159,
+          "4:5": 14,
+          "4:4": 4,
+          "5:10": 139,
+          "5:3": 4,
+          "5:4": 6,
+          "5:5": 14,
+          "1:10": 171,
+          "1:3": 5,
+          "1:5": 21,
+          "1:4": 2
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.08,
+        "steer": 0.665,
+        "spin": 0,
+        "bodyWheel": 497,
+        "bodyTire": 400,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 115,
+        "bodyRoleCounts": {
+          "4": 158,
+          "5": 146,
+          "1": 193
+        },
+        "rolePairs": {
+          "4:10": 126,
+          "4:3": 10,
+          "4:5": 15,
+          "4:4": 7,
+          "5:10": 110,
+          "5:3": 5,
+          "5:7": 4,
+          "5:6": 14,
+          "5:5": 11,
+          "5:4": 2,
+          "1:10": 164,
+          "1:5": 22,
+          "1:3": 4,
+          "1:7": 3
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.08,
+        "steer": 0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 503,
+        "bodyTire": 403,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 63,
+        "bodyRoleCounts": {
+          "4": 160,
+          "5": 153,
+          "1": 190
+        },
+        "rolePairs": {
+          "4:10": 132,
+          "4:3": 10,
+          "4:5": 11,
+          "4:4": 7,
+          "5:10": 115,
+          "5:3": 5,
+          "5:7": 4,
+          "5:6": 14,
+          "5:5": 13,
+          "5:4": 2,
+          "1:10": 156,
+          "1:5": 27,
+          "1:3": 4,
+          "1:7": 3
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.12,
+        "steer": -0.665,
+        "spin": 0,
+        "bodyWheel": 727,
+        "bodyTire": 356,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 115,
+        "bodyRoleCounts": {
+          "4": 241,
+          "5": 229,
+          "1": 257
+        },
+        "rolePairs": {
+          "4:3": 99,
+          "4:10": 101,
+          "5:3": 98,
+          "5:10": 90,
+          "1:10": 165,
+          "1:5": 26,
+          "5:5": 16,
+          "1:6": 23,
+          "1:3": 34,
+          "1:7": 9,
+          "4:6": 20,
+          "4:7": 10,
+          "4:5": 9,
+          "5:6": 14,
+          "5:7": 9,
+          "4:4": 2,
+          "5:4": 2
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.12,
+        "steer": -0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 726,
+        "bodyTire": 363,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 63,
+        "bodyRoleCounts": {
+          "4": 230,
+          "5": 223,
+          "1": 273
+        },
+        "rolePairs": {
+          "4:3": 97,
+          "4:10": 101,
+          "5:3": 88,
+          "5:10": 93,
+          "1:10": 169,
+          "1:5": 22,
+          "5:5": 16,
+          "1:6": 29,
+          "1:3": 34,
+          "1:7": 19,
+          "5:7": 9,
+          "5:6": 15,
+          "4:6": 14,
+          "4:7": 7,
+          "4:5": 9,
+          "4:4": 2,
+          "5:4": 2
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.12,
+        "steer": -0.4,
+        "spin": 0,
+        "bodyWheel": 786,
+        "bodyTire": 408,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 115,
+        "bodyRoleCounts": {
+          "4": 255,
+          "5": 250,
+          "1": 281
+        },
+        "rolePairs": {
+          "4:10": 134,
+          "4:3": 82,
+          "5:3": 96,
+          "5:10": 109,
+          "1:10": 165,
+          "1:5": 17,
+          "1:6": 43,
+          "1:3": 36,
+          "1:7": 20,
+          "4:5": 10,
+          "5:5": 13,
+          "4:6": 20,
+          "4:7": 7,
+          "5:6": 19,
+          "5:7": 11,
+          "4:4": 2,
+          "5:4": 2
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.12,
+        "steer": -0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 838,
+        "bodyTire": 427,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 63,
+        "bodyRoleCounts": {
+          "4": 254,
+          "5": 244,
+          "1": 340
+        },
+        "rolePairs": {
+          "4:10": 140,
+          "4:3": 79,
+          "5:3": 97,
+          "5:10": 113,
+          "1:10": 174,
+          "1:5": 18,
+          "1:3": 83,
+          "1:6": 42,
+          "1:7": 23,
+          "4:5": 10,
+          "5:5": 13,
+          "4:6": 18,
+          "4:7": 5,
+          "5:6": 13,
+          "5:7": 6,
+          "4:4": 2,
+          "5:4": 2
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.12,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 885,
+        "bodyTire": 607,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 115,
+        "bodyRoleCounts": {
+          "4": 142,
+          "5": 125,
+          "1": 618
+        },
+        "rolePairs": {
+          "4:10": 91,
+          "4:3": 39,
+          "5:3": 41,
+          "5:10": 72,
+          "1:10": 444,
+          "1:5": 56,
+          "1:3": 71,
+          "1:4": 21,
+          "1:6": 26,
+          "4:5": 12,
+          "5:5": 12
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.12,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 913,
+        "bodyTire": 624,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 63,
+        "bodyRoleCounts": {
+          "4": 143,
+          "5": 132,
+          "1": 638
+        },
+        "rolePairs": {
+          "4:10": 92,
+          "4:3": 39,
+          "5:3": 46,
+          "5:10": 74,
+          "1:10": 458,
+          "1:5": 52,
+          "1:3": 81,
+          "1:4": 21,
+          "1:6": 26,
+          "4:5": 12,
+          "5:5": 12
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.12,
+        "steer": 0.4,
+        "spin": 0,
+        "bodyWheel": 757,
+        "bodyTire": 419,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 115,
+        "bodyRoleCounts": {
+          "4": 245,
+          "5": 231,
+          "1": 281
+        },
+        "rolePairs": {
+          "4:10": 137,
+          "4:3": 69,
+          "4:6": 16,
+          "4:7": 8,
+          "4:5": 13,
+          "4:4": 2,
+          "5:3": 80,
+          "5:10": 113,
+          "5:7": 7,
+          "5:6": 14,
+          "5:5": 14,
+          "5:4": 3,
+          "1:10": 169,
+          "1:5": 24,
+          "1:3": 44,
+          "1:6": 33,
+          "1:7": 11
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.12,
+        "steer": 0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 717,
+        "bodyTire": 420,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 63,
+        "bodyRoleCounts": {
+          "4": 236,
+          "5": 199,
+          "1": 282
+        },
+        "rolePairs": {
+          "4:10": 140,
+          "4:6": 14,
+          "4:3": 63,
+          "4:7": 4,
+          "4:5": 13,
+          "4:4": 2,
+          "5:3": 63,
+          "5:10": 108,
+          "5:6": 8,
+          "5:5": 14,
+          "5:7": 3,
+          "5:4": 3,
+          "1:10": 172,
+          "1:5": 19,
+          "1:3": 47,
+          "1:6": 33,
+          "1:7": 11
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.12,
+        "steer": 0.665,
+        "spin": 0,
+        "bodyWheel": 719,
+        "bodyTire": 371,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 115,
+        "bodyRoleCounts": {
+          "4": 224,
+          "5": 232,
+          "1": 261,
+          "14": 2
+        },
+        "rolePairs": {
+          "4:10": 102,
+          "4:3": 83,
+          "4:6": 19,
+          "4:7": 8,
+          "4:5": 11,
+          "4:4": 1,
+          "5:3": 96,
+          "5:10": 99,
+          "5:5": 11,
+          "5:6": 16,
+          "5:7": 7,
+          "5:4": 3,
+          "1:10": 168,
+          "1:5": 21,
+          "1:3": 34,
+          "1:6": 29,
+          "14:10": 2,
+          "1:7": 9
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.12,
+        "steer": 0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 666,
+        "bodyTire": 366,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 63,
+        "bodyRoleCounts": {
+          "4": 198,
+          "5": 201,
+          "1": 265,
+          "14": 2
+        },
+        "rolePairs": {
+          "4:10": 106,
+          "4:3": 67,
+          "4:6": 10,
+          "4:7": 3,
+          "4:5": 11,
+          "4:4": 1,
+          "5:3": 77,
+          "5:10": 93,
+          "5:5": 17,
+          "5:6": 8,
+          "5:7": 3,
+          "5:4": 3,
+          "1:10": 165,
+          "1:5": 23,
+          "1:3": 39,
+          "1:6": 29,
+          "14:10": 2,
+          "1:7": 9
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.15,
+        "steer": -0.665,
+        "spin": 0,
+        "bodyWheel": 733,
+        "bodyTire": 378,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 115,
+        "bodyRoleCounts": {
+          "4": 205,
+          "5": 220,
+          "1": 282,
+          "14": 26
+        },
+        "rolePairs": {
+          "4:3": 90,
+          "4:10": 85,
+          "5:3": 81,
+          "5:10": 106,
+          "1:10": 161,
+          "1:5": 23,
+          "14:10": 26,
+          "1:3": 70,
+          "1:6": 21,
+          "1:7": 7,
+          "4:5": 10,
+          "4:7": 7,
+          "4:6": 13,
+          "5:7": 7,
+          "5:5": 9,
+          "5:6": 15,
+          "5:4": 2
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.15,
+        "steer": -0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 764,
+        "bodyTire": 385,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 63,
+        "bodyRoleCounts": {
+          "4": 207,
+          "5": 222,
+          "1": 308,
+          "14": 27
+        },
+        "rolePairs": {
+          "4:3": 91,
+          "4:10": 90,
+          "5:3": 81,
+          "5:10": 109,
+          "1:10": 159,
+          "1:5": 23,
+          "14:10": 27,
+          "1:3": 88,
+          "1:6": 26,
+          "1:7": 12,
+          "5:6": 15,
+          "5:7": 6,
+          "4:5": 10,
+          "4:6": 11,
+          "4:7": 5,
+          "5:5": 9,
+          "5:4": 2
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.15,
+        "steer": -0.4,
+        "spin": 0,
+        "bodyWheel": 823,
+        "bodyTire": 427,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 115,
+        "bodyRoleCounts": {
+          "4": 229,
+          "5": 248,
+          "1": 313,
+          "14": 33
+        },
+        "rolePairs": {
+          "4:3": 93,
+          "4:10": 108,
+          "5:3": 75,
+          "5:10": 129,
+          "1:10": 163,
+          "1:5": 17,
+          "5:5": 19,
+          "14:10": 27,
+          "14:5": 6,
+          "1:4": 2,
+          "1:3": 90,
+          "1:6": 29,
+          "1:7": 12,
+          "4:5": 10,
+          "4:6": 10,
+          "4:7": 6,
+          "5:7": 7,
+          "5:6": 15,
+          "4:4": 2,
+          "5:4": 3
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.15,
+        "steer": -0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 864,
+        "bodyTire": 419,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 63,
+        "bodyRoleCounts": {
+          "4": 206,
+          "5": 235,
+          "1": 392,
+          "14": 31
+        },
+        "rolePairs": {
+          "4:3": 79,
+          "4:10": 103,
+          "5:3": 74,
+          "5:10": 123,
+          "1:10": 168,
+          "1:5": 19,
+          "5:5": 18,
+          "14:10": 25,
+          "14:5": 6,
+          "1:3": 130,
+          "1:4": 2,
+          "1:6": 41,
+          "1:7": 32,
+          "4:5": 10,
+          "5:7": 4,
+          "5:6": 13,
+          "4:4": 2,
+          "4:7": 4,
+          "4:6": 8,
+          "5:4": 3
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.15,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 1045,
+        "bodyTire": 564,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 115,
+        "bodyRoleCounts": {
+          "4": 101,
+          "5": 143,
+          "1": 773,
+          "14": 28
+        },
+        "rolePairs": {
+          "4:3": 27,
+          "4:10": 61,
+          "5:3": 29,
+          "5:10": 92,
+          "1:10": 388,
+          "1:5": 58,
+          "5:5": 22,
+          "14:10": 23,
+          "14:5": 5,
+          "1:3": 260,
+          "1:6": 61,
+          "1:4": 2,
+          "1:7": 4,
+          "4:5": 13
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.15,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 1084,
+        "bodyTire": 583,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 63,
+        "bodyRoleCounts": {
+          "4": 99,
+          "5": 141,
+          "1": 816,
+          "14": 28
+        },
+        "rolePairs": {
+          "4:3": 27,
+          "4:10": 60,
+          "5:3": 25,
+          "5:10": 94,
+          "1:10": 406,
+          "1:5": 53,
+          "5:5": 22,
+          "14:10": 23,
+          "14:5": 5,
+          "1:3": 290,
+          "1:6": 61,
+          "1:4": 2,
+          "1:7": 4,
+          "4:5": 12
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.15,
+        "steer": 0.4,
+        "spin": 0,
+        "bodyWheel": 760,
+        "bodyTire": 428,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 115,
+        "bodyRoleCounts": {
+          "4": 220,
+          "5": 228,
+          "1": 283,
+          "14": 29
+        },
+        "rolePairs": {
+          "4:10": 107,
+          "4:3": 82,
+          "4:6": 13,
+          "4:7": 7,
+          "4:5": 11,
+          "5:10": 122,
+          "5:3": 74,
+          "5:6": 12,
+          "5:7": 6,
+          "5:5": 11,
+          "1:10": 174,
+          "1:5": 21,
+          "14:10": 25,
+          "14:5": 4,
+          "1:3": 64,
+          "1:6": 20,
+          "1:7": 4,
+          "5:4": 3
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.15,
+        "steer": 0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 845,
+        "bodyTire": 424,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 63,
+        "bodyRoleCounts": {
+          "4": 213,
+          "5": 234,
+          "1": 367,
+          "14": 31
+        },
+        "rolePairs": {
+          "4:10": 105,
+          "4:3": 75,
+          "4:6": 15,
+          "4:7": 7,
+          "4:5": 11,
+          "5:3": 75,
+          "5:10": 120,
+          "5:6": 13,
+          "5:7": 6,
+          "5:5": 17,
+          "1:10": 173,
+          "1:5": 25,
+          "14:10": 26,
+          "14:5": 5,
+          "1:3": 145,
+          "1:6": 20,
+          "1:7": 4,
+          "5:4": 3
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.15,
+        "steer": 0.665,
+        "spin": 0,
+        "bodyWheel": 711,
+        "bodyTire": 386,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 115,
+        "bodyRoleCounts": {
+          "4": 195,
+          "5": 215,
+          "1": 265,
+          "14": 30,
+          "8": 6
+        },
+        "rolePairs": {
+          "4:3": 81,
+          "4:10": 83,
+          "4:6": 13,
+          "4:7": 7,
+          "4:5": 11,
+          "5:10": 113,
+          "5:3": 75,
+          "5:7": 6,
+          "5:6": 12,
+          "5:5": 9,
+          "1:10": 163,
+          "1:5": 18,
+          "14:10": 27,
+          "14:5": 3,
+          "8:5": 6,
+          "1:3": 58,
+          "1:6": 19,
+          "1:7": 5,
+          "1:4": 2
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.15,
+        "steer": 0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 828,
+        "bodyTire": 388,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 63,
+        "bodyRoleCounts": {
+          "4": 197,
+          "5": 222,
+          "1": 373,
+          "14": 30,
+          "8": 6
+        },
+        "rolePairs": {
+          "4:3": 77,
+          "4:10": 85,
+          "4:6": 14,
+          "4:7": 8,
+          "4:5": 13,
+          "5:10": 109,
+          "5:3": 82,
+          "5:5": 9,
+          "5:6": 15,
+          "5:7": 7,
+          "1:10": 167,
+          "1:5": 15,
+          "14:10": 27,
+          "14:5": 3,
+          "8:5": 6,
+          "1:3": 146,
+          "1:6": 33,
+          "1:7": 10,
+          "1:4": 2
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": -0.06,
+        "steer": -0.665,
+        "spin": 0,
+        "bodyWheel": 33,
+        "bodyTire": 27,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 67,
+        "bodyRoleCounts": {
+          "5": 33
+        },
+        "rolePairs": {
+          "5:10": 27,
+          "5:5": 6
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": -0.06,
+        "steer": -0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 29,
+        "bodyTire": 25,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 65,
+        "bodyRoleCounts": {
+          "5": 29
+        },
+        "rolePairs": {
+          "5:10": 25,
+          "5:5": 4
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": -0.06,
+        "steer": -0.4,
+        "spin": 0,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 67,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 2,
+        "jounce": -0.06,
+        "steer": -0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 65,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 2,
+        "jounce": -0.06,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 67,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 2,
+        "jounce": -0.06,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 65,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 2,
+        "jounce": -0.06,
+        "steer": 0.4,
+        "spin": 0,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 67,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 2,
+        "jounce": -0.06,
+        "steer": 0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 65,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 2,
+        "jounce": -0.06,
+        "steer": 0.665,
+        "spin": 0,
+        "bodyWheel": 32,
+        "bodyTire": 26,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 67,
+        "bodyRoleCounts": {
+          "5": 32
+        },
+        "rolePairs": {
+          "5:10": 26,
+          "5:5": 6
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": -0.06,
+        "steer": 0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 26,
+        "bodyTire": 22,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 65,
+        "bodyRoleCounts": {
+          "5": 26
+        },
+        "rolePairs": {
+          "5:10": 22,
+          "5:5": 4
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0,
+        "steer": -0.665,
+        "spin": 0,
+        "bodyWheel": 27,
+        "bodyTire": 16,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 67,
+        "bodyRoleCounts": {
+          "5": 27
+        },
+        "rolePairs": {
+          "5:5": 11,
+          "5:10": 16
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0,
+        "steer": -0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 27,
+        "bodyTire": 16,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 65,
+        "bodyRoleCounts": {
+          "5": 27
+        },
+        "rolePairs": {
+          "5:5": 11,
+          "5:10": 16
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0,
+        "steer": -0.4,
+        "spin": 0,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 67,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 2,
+        "jounce": 0,
+        "steer": -0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 65,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 2,
+        "jounce": 0,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 67,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 2,
+        "jounce": 0,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 65,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 2,
+        "jounce": 0,
+        "steer": 0.4,
+        "spin": 0,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 67,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 2,
+        "jounce": 0,
+        "steer": 0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 65,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 2,
+        "jounce": 0,
+        "steer": 0.665,
+        "spin": 0,
+        "bodyWheel": 31,
+        "bodyTire": 19,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 67,
+        "bodyRoleCounts": {
+          "5": 31
+        },
+        "rolePairs": {
+          "5:5": 12,
+          "5:10": 19
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0,
+        "steer": 0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 27,
+        "bodyTire": 16,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 65,
+        "bodyRoleCounts": {
+          "5": 27
+        },
+        "rolePairs": {
+          "5:5": 11,
+          "5:10": 16
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.04,
+        "steer": -0.665,
+        "spin": 0,
+        "bodyWheel": 363,
+        "bodyTire": 316,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 67,
+        "bodyRoleCounts": {
+          "1": 112,
+          "5": 103,
+          "4": 148
+        },
+        "rolePairs": {
+          "1:10": 92,
+          "1:5": 20,
+          "5:10": 92,
+          "5:5": 11,
+          "4:10": 132,
+          "4:5": 16
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.04,
+        "steer": -0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 373,
+        "bodyTire": 323,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 65,
+        "bodyRoleCounts": {
+          "1": 117,
+          "5": 103,
+          "4": 153
+        },
+        "rolePairs": {
+          "1:10": 94,
+          "1:5": 23,
+          "5:10": 92,
+          "5:5": 11,
+          "4:10": 137,
+          "4:5": 16
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.04,
+        "steer": -0.4,
+        "spin": 0,
+        "bodyWheel": 426,
+        "bodyTire": 376,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 67,
+        "bodyRoleCounts": {
+          "1": 88,
+          "5": 157,
+          "4": 181
+        },
+        "rolePairs": {
+          "1:10": 73,
+          "1:5": 15,
+          "5:10": 141,
+          "5:5": 16,
+          "4:10": 162,
+          "4:5": 19
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.04,
+        "steer": -0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 425,
+        "bodyTire": 381,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 65,
+        "bodyRoleCounts": {
+          "1": 88,
+          "5": 161,
+          "4": 176
+        },
+        "rolePairs": {
+          "1:10": 75,
+          "1:5": 13,
+          "5:10": 145,
+          "5:5": 16,
+          "4:10": 161,
+          "4:5": 15
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.04,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 356,
+        "bodyTire": 303,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 67,
+        "bodyRoleCounts": {
+          "1": 171,
+          "5": 88,
+          "4": 97
+        },
+        "rolePairs": {
+          "1:10": 143,
+          "1:5": 28,
+          "5:10": 76,
+          "5:5": 12,
+          "4:10": 84,
+          "4:5": 13
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.04,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 359,
+        "bodyTire": 305,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 65,
+        "bodyRoleCounts": {
+          "1": 176,
+          "5": 88,
+          "4": 95
+        },
+        "rolePairs": {
+          "1:5": 29,
+          "1:10": 147,
+          "5:10": 76,
+          "5:5": 12,
+          "4:10": 82,
+          "4:5": 13
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.04,
+        "steer": 0.4,
+        "spin": 0,
+        "bodyWheel": 441,
+        "bodyTire": 378,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 67,
+        "bodyRoleCounts": {
+          "1": 94,
+          "5": 161,
+          "4": 186
+        },
+        "rolePairs": {
+          "1:10": 73,
+          "1:5": 21,
+          "5:10": 145,
+          "5:5": 16,
+          "4:10": 160,
+          "4:5": 26
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.04,
+        "steer": 0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 433,
+        "bodyTire": 378,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 65,
+        "bodyRoleCounts": {
+          "1": 84,
+          "5": 165,
+          "4": 184
+        },
+        "rolePairs": {
+          "1:10": 68,
+          "1:5": 16,
+          "5:10": 148,
+          "5:5": 17,
+          "4:10": 162,
+          "4:5": 22
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.04,
+        "steer": 0.665,
+        "spin": 0,
+        "bodyWheel": 399,
+        "bodyTire": 337,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 67,
+        "bodyRoleCounts": {
+          "1": 106,
+          "5": 129,
+          "4": 164
+        },
+        "rolePairs": {
+          "1:10": 84,
+          "1:5": 22,
+          "5:10": 110,
+          "5:5": 19,
+          "4:10": 143,
+          "4:5": 21
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.04,
+        "steer": 0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 405,
+        "bodyTire": 338,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 65,
+        "bodyRoleCounts": {
+          "1": 117,
+          "5": 135,
+          "4": 153
+        },
+        "rolePairs": {
+          "1:10": 88,
+          "1:5": 29,
+          "5:10": 112,
+          "5:5": 23,
+          "4:10": 138,
+          "4:5": 15
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.08,
+        "steer": -0.665,
+        "spin": 0,
+        "bodyWheel": 489,
+        "bodyTire": 400,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 67,
+        "bodyRoleCounts": {
+          "1": 189,
+          "5": 146,
+          "4": 154
+        },
+        "rolePairs": {
+          "1:10": 164,
+          "1:5": 18,
+          "1:3": 4,
+          "1:7": 3,
+          "5:10": 110,
+          "5:3": 5,
+          "5:7": 4,
+          "5:6": 14,
+          "5:5": 11,
+          "5:4": 2,
+          "4:10": 126,
+          "4:3": 10,
+          "4:5": 11,
+          "4:4": 7
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.08,
+        "steer": -0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 493,
+        "bodyTire": 403,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 65,
+        "bodyRoleCounts": {
+          "1": 182,
+          "5": 151,
+          "4": 160
+        },
+        "rolePairs": {
+          "1:10": 156,
+          "1:5": 19,
+          "1:3": 4,
+          "1:7": 3,
+          "5:10": 115,
+          "5:3": 5,
+          "5:7": 4,
+          "5:6": 14,
+          "5:5": 11,
+          "5:4": 2,
+          "4:10": 132,
+          "4:3": 10,
+          "4:5": 11,
+          "4:4": 7
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.08,
+        "steer": -0.4,
+        "spin": 0,
+        "bodyWheel": 524,
+        "bodyTire": 464,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 67,
+        "bodyRoleCounts": {
+          "1": 191,
+          "5": 162,
+          "4": 171
+        },
+        "rolePairs": {
+          "1:10": 168,
+          "1:3": 5,
+          "1:4": 2,
+          "5:10": 142,
+          "5:3": 4,
+          "5:4": 6,
+          "5:5": 10,
+          "4:10": 154,
+          "4:4": 4,
+          "1:5": 16,
+          "4:5": 13
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.08,
+        "steer": -0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 529,
+        "bodyTire": 469,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 65,
+        "bodyRoleCounts": {
+          "1": 195,
+          "5": 159,
+          "4": 175
+        },
+        "rolePairs": {
+          "1:10": 171,
+          "1:3": 5,
+          "1:4": 2,
+          "5:10": 139,
+          "5:3": 4,
+          "5:4": 6,
+          "5:5": 10,
+          "4:10": 159,
+          "4:4": 4,
+          "1:5": 17,
+          "4:5": 12
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.08,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 575,
+        "bodyTire": 486,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 67,
+        "bodyRoleCounts": {
+          "1": 358,
+          "5": 101,
+          "4": 116
+        },
+        "rolePairs": {
+          "1:10": 293,
+          "1:5": 65,
+          "5:10": 89,
+          "4:10": 104,
+          "5:5": 12,
+          "4:5": 12
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.08,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 574,
+        "bodyTire": 491,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 65,
+        "bodyRoleCounts": {
+          "1": 353,
+          "5": 104,
+          "4": 117
+        },
+        "rolePairs": {
+          "1:10": 296,
+          "1:5": 57,
+          "5:10": 91,
+          "4:10": 104,
+          "5:5": 13,
+          "4:5": 13
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.08,
+        "steer": 0.4,
+        "spin": 0,
+        "bodyWheel": 559,
+        "bodyTire": 482,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 67,
+        "bodyRoleCounts": {
+          "1": 206,
+          "5": 174,
+          "4": 179
+        },
+        "rolePairs": {
+          "1:10": 172,
+          "1:5": 26,
+          "1:3": 6,
+          "5:10": 145,
+          "5:3": 7,
+          "5:5": 16,
+          "4:10": 165,
+          "4:5": 11,
+          "1:4": 2,
+          "5:4": 6,
+          "4:4": 3
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.08,
+        "steer": 0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 560,
+        "bodyTire": 487,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 65,
+        "bodyRoleCounts": {
+          "1": 200,
+          "5": 180,
+          "4": 180
+        },
+        "rolePairs": {
+          "1:10": 174,
+          "1:5": 18,
+          "1:3": 6,
+          "5:10": 149,
+          "5:3": 7,
+          "5:5": 18,
+          "4:10": 164,
+          "4:5": 13,
+          "1:4": 2,
+          "5:4": 6,
+          "4:4": 3
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.08,
+        "steer": 0.665,
+        "spin": 0,
+        "bodyWheel": 501,
+        "bodyTire": 408,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 67,
+        "bodyRoleCounts": {
+          "1": 192,
+          "5": 148,
+          "4": 161
+        },
+        "rolePairs": {
+          "1:10": 164,
+          "1:5": 23,
+          "1:3": 3,
+          "1:7": 2,
+          "5:10": 114,
+          "5:7": 3,
+          "5:3": 4,
+          "4:10": 130,
+          "5:6": 15,
+          "5:5": 9,
+          "5:4": 3,
+          "4:5": 14,
+          "4:3": 9,
+          "4:4": 8
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.08,
+        "steer": 0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 510,
+        "bodyTire": 410,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 65,
+        "bodyRoleCounts": {
+          "1": 198,
+          "5": 150,
+          "4": 162
+        },
+        "rolePairs": {
+          "1:10": 163,
+          "1:5": 30,
+          "1:7": 2,
+          "1:3": 3,
+          "5:10": 114,
+          "5:7": 3,
+          "5:3": 4,
+          "4:10": 133,
+          "5:6": 15,
+          "5:5": 11,
+          "5:4": 3,
+          "4:5": 12,
+          "4:3": 9,
+          "4:4": 8
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.12,
+        "steer": -0.665,
+        "spin": 0,
+        "bodyWheel": 715,
+        "bodyTire": 371,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 67,
+        "bodyRoleCounts": {
+          "1": 259,
+          "5": 232,
+          "4": 222,
+          "14": 2
+        },
+        "rolePairs": {
+          "1:10": 168,
+          "1:3": 34,
+          "1:6": 29,
+          "1:7": 9,
+          "5:3": 96,
+          "5:10": 99,
+          "5:5": 11,
+          "5:6": 16,
+          "5:7": 7,
+          "5:4": 3,
+          "4:10": 102,
+          "4:3": 83,
+          "4:5": 9,
+          "4:6": 19,
+          "4:7": 8,
+          "4:4": 1,
+          "1:5": 19,
+          "14:10": 2
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.12,
+        "steer": -0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 656,
+        "bodyTire": 368,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 65,
+        "bodyRoleCounts": {
+          "1": 261,
+          "5": 197,
+          "4": 196,
+          "14": 2
+        },
+        "rolePairs": {
+          "1:10": 165,
+          "1:3": 39,
+          "1:6": 29,
+          "1:7": 9,
+          "5:3": 77,
+          "5:10": 95,
+          "5:5": 11,
+          "5:6": 8,
+          "5:7": 3,
+          "5:4": 3,
+          "4:10": 106,
+          "4:3": 67,
+          "4:5": 9,
+          "4:6": 10,
+          "4:7": 3,
+          "4:4": 1,
+          "1:5": 19,
+          "14:10": 2
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.12,
+        "steer": -0.4,
+        "spin": 0,
+        "bodyWheel": 749,
+        "bodyTire": 419,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 67,
+        "bodyRoleCounts": {
+          "1": 277,
+          "5": 229,
+          "4": 243
+        },
+        "rolePairs": {
+          "1:10": 169,
+          "1:3": 44,
+          "1:6": 33,
+          "1:7": 11,
+          "5:3": 80,
+          "5:10": 113,
+          "5:6": 14,
+          "5:7": 7,
+          "5:5": 12,
+          "5:4": 3,
+          "4:10": 137,
+          "4:3": 69,
+          "4:6": 16,
+          "1:5": 20,
+          "4:7": 8,
+          "4:5": 11,
+          "4:4": 2
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.12,
+        "steer": -0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 715,
+        "bodyTire": 420,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 65,
+        "bodyRoleCounts": {
+          "1": 284,
+          "5": 197,
+          "4": 234
+        },
+        "rolePairs": {
+          "1:10": 172,
+          "1:3": 47,
+          "1:6": 33,
+          "1:7": 11,
+          "5:3": 63,
+          "5:10": 108,
+          "5:6": 8,
+          "5:5": 12,
+          "5:7": 3,
+          "5:4": 3,
+          "4:10": 140,
+          "4:3": 63,
+          "4:6": 14,
+          "1:5": 21,
+          "4:7": 4,
+          "4:5": 11,
+          "4:4": 2
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.12,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 886,
+        "bodyTire": 607,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 67,
+        "bodyRoleCounts": {
+          "1": 619,
+          "5": 125,
+          "4": 142
+        },
+        "rolePairs": {
+          "1:10": 444,
+          "1:3": 71,
+          "1:6": 26,
+          "1:4": 21,
+          "1:5": 57,
+          "5:3": 41,
+          "5:10": 72,
+          "4:3": 39,
+          "4:10": 91,
+          "5:5": 12,
+          "4:5": 12
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.12,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 918,
+        "bodyTire": 624,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 65,
+        "bodyRoleCounts": {
+          "1": 643,
+          "5": 132,
+          "4": 143
+        },
+        "rolePairs": {
+          "1:10": 458,
+          "1:3": 81,
+          "1:6": 26,
+          "1:4": 21,
+          "1:5": 57,
+          "5:3": 46,
+          "5:10": 74,
+          "4:3": 39,
+          "4:10": 92,
+          "5:5": 12,
+          "4:5": 12
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.12,
+        "steer": 0.4,
+        "spin": 0,
+        "bodyWheel": 791,
+        "bodyTire": 408,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 67,
+        "bodyRoleCounts": {
+          "1": 283,
+          "5": 251,
+          "4": 257
+        },
+        "rolePairs": {
+          "1:10": 165,
+          "1:7": 20,
+          "1:3": 36,
+          "1:6": 43,
+          "5:3": 96,
+          "5:10": 109,
+          "1:5": 19,
+          "4:3": 82,
+          "4:10": 134,
+          "5:5": 14,
+          "4:5": 12,
+          "5:7": 11,
+          "5:6": 19,
+          "4:6": 20,
+          "4:7": 7,
+          "5:4": 2,
+          "4:4": 2
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.12,
+        "steer": 0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 844,
+        "bodyTire": 427,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 65,
+        "bodyRoleCounts": {
+          "1": 342,
+          "5": 246,
+          "4": 256
+        },
+        "rolePairs": {
+          "1:10": 174,
+          "1:7": 23,
+          "1:3": 83,
+          "1:6": 42,
+          "5:3": 97,
+          "5:10": 113,
+          "1:5": 20,
+          "4:3": 79,
+          "4:10": 140,
+          "5:5": 15,
+          "4:5": 12,
+          "5:7": 6,
+          "5:6": 13,
+          "4:6": 18,
+          "4:7": 5,
+          "5:4": 2,
+          "4:4": 2
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.12,
+        "steer": 0.665,
+        "spin": 0,
+        "bodyWheel": 727,
+        "bodyTire": 356,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 67,
+        "bodyRoleCounts": {
+          "1": 257,
+          "5": 227,
+          "4": 243
+        },
+        "rolePairs": {
+          "1:10": 165,
+          "1:7": 9,
+          "1:6": 23,
+          "1:3": 34,
+          "5:3": 98,
+          "5:10": 90,
+          "1:5": 26,
+          "4:3": 99,
+          "4:10": 101,
+          "5:5": 14,
+          "5:7": 9,
+          "5:6": 14,
+          "4:5": 11,
+          "4:6": 20,
+          "4:7": 10,
+          "5:4": 2,
+          "4:4": 2
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.12,
+        "steer": 0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 738,
+        "bodyTire": 363,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 65,
+        "bodyRoleCounts": {
+          "1": 277,
+          "5": 229,
+          "4": 232
+        },
+        "rolePairs": {
+          "1:10": 169,
+          "1:7": 19,
+          "1:6": 29,
+          "1:3": 34,
+          "5:3": 88,
+          "5:10": 93,
+          "1:5": 26,
+          "4:10": 101,
+          "4:3": 97,
+          "5:5": 22,
+          "5:7": 9,
+          "5:6": 15,
+          "4:7": 7,
+          "4:6": 14,
+          "4:5": 11,
+          "5:4": 2,
+          "4:4": 2
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.15,
+        "steer": -0.665,
+        "spin": 0,
+        "bodyWheel": 709,
+        "bodyTire": 386,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 67,
+        "bodyRoleCounts": {
+          "1": 263,
+          "5": 215,
+          "4": 193,
+          "14": 30,
+          "8": 8
+        },
+        "rolePairs": {
+          "1:3": 58,
+          "1:6": 19,
+          "1:10": 163,
+          "1:7": 5,
+          "5:3": 75,
+          "5:10": 113,
+          "5:5": 9,
+          "5:7": 6,
+          "5:6": 12,
+          "4:3": 81,
+          "4:10": 83,
+          "1:4": 2,
+          "4:6": 13,
+          "4:7": 7,
+          "4:5": 9,
+          "14:10": 27,
+          "1:5": 16,
+          "8:5": 8,
+          "14:5": 3
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.15,
+        "steer": -0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 826,
+        "bodyTire": 388,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 65,
+        "bodyRoleCounts": {
+          "1": 373,
+          "5": 222,
+          "4": 193,
+          "14": 30,
+          "8": 8
+        },
+        "rolePairs": {
+          "1:3": 146,
+          "1:10": 167,
+          "1:6": 33,
+          "1:7": 10,
+          "5:3": 82,
+          "5:10": 109,
+          "5:5": 9,
+          "5:6": 15,
+          "5:7": 7,
+          "4:3": 77,
+          "4:10": 85,
+          "1:4": 2,
+          "4:5": 9,
+          "4:6": 14,
+          "4:7": 8,
+          "14:10": 27,
+          "1:5": 15,
+          "8:5": 8,
+          "14:5": 3
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.15,
+        "steer": -0.4,
+        "spin": 0,
+        "bodyWheel": 760,
+        "bodyTire": 428,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 67,
+        "bodyRoleCounts": {
+          "1": 283,
+          "5": 228,
+          "4": 220,
+          "14": 29
+        },
+        "rolePairs": {
+          "1:3": 64,
+          "1:10": 174,
+          "1:6": 20,
+          "1:7": 4,
+          "5:3": 74,
+          "5:10": 122,
+          "5:6": 12,
+          "5:7": 6,
+          "5:5": 11,
+          "5:4": 3,
+          "4:3": 82,
+          "4:10": 107,
+          "4:6": 13,
+          "4:7": 7,
+          "4:5": 11,
+          "1:5": 21,
+          "14:10": 25,
+          "14:5": 4
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.15,
+        "steer": -0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 837,
+        "bodyTire": 424,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 65,
+        "bodyRoleCounts": {
+          "1": 365,
+          "5": 228,
+          "4": 213,
+          "14": 31
+        },
+        "rolePairs": {
+          "1:3": 145,
+          "1:10": 173,
+          "1:6": 20,
+          "1:7": 4,
+          "5:3": 75,
+          "5:10": 120,
+          "5:6": 13,
+          "5:7": 6,
+          "5:5": 11,
+          "5:4": 3,
+          "4:10": 105,
+          "4:3": 75,
+          "4:6": 15,
+          "4:7": 7,
+          "4:5": 11,
+          "1:5": 23,
+          "14:10": 26,
+          "14:5": 5
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.15,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 1042,
+        "bodyTire": 564,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 67,
+        "bodyRoleCounts": {
+          "1": 770,
+          "5": 143,
+          "4": 101,
+          "14": 28
+        },
+        "rolePairs": {
+          "1:10": 388,
+          "1:3": 260,
+          "1:6": 61,
+          "1:4": 2,
+          "1:7": 4,
+          "1:5": 55,
+          "5:3": 29,
+          "5:10": 92,
+          "4:3": 27,
+          "4:10": 61,
+          "14:10": 23,
+          "5:5": 22,
+          "14:5": 5,
+          "4:5": 13
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.15,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 1087,
+        "bodyTire": 583,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 65,
+        "bodyRoleCounts": {
+          "1": 817,
+          "5": 143,
+          "4": 99,
+          "14": 28
+        },
+        "rolePairs": {
+          "1:3": 290,
+          "1:10": 406,
+          "1:6": 61,
+          "1:4": 2,
+          "1:7": 4,
+          "1:5": 54,
+          "5:3": 25,
+          "5:10": 94,
+          "4:3": 27,
+          "4:10": 60,
+          "14:10": 23,
+          "5:5": 24,
+          "14:5": 5,
+          "4:5": 12
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.15,
+        "steer": 0.4,
+        "spin": 0,
+        "bodyWheel": 844,
+        "bodyTire": 435,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 67,
+        "bodyRoleCounts": {
+          "1": 317,
+          "5": 249,
+          "4": 229,
+          "14": 33,
+          "8": 16
+        },
+        "rolePairs": {
+          "1:10": 163,
+          "1:6": 29,
+          "1:3": 90,
+          "1:4": 2,
+          "1:7": 12,
+          "5:3": 75,
+          "5:10": 129,
+          "4:3": 93,
+          "1:5": 21,
+          "4:10": 108,
+          "14:10": 27,
+          "8:10": 8,
+          "8:5": 8,
+          "14:5": 6,
+          "5:5": 20,
+          "4:5": 10,
+          "5:7": 7,
+          "5:6": 15,
+          "4:7": 6,
+          "4:6": 10,
+          "5:4": 3,
+          "4:4": 2
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.15,
+        "steer": 0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 879,
+        "bodyTire": 419,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 65,
+        "bodyRoleCounts": {
+          "1": 392,
+          "5": 242,
+          "4": 206,
+          "14": 31,
+          "8": 8
+        },
+        "rolePairs": {
+          "1:6": 41,
+          "1:10": 168,
+          "1:3": 130,
+          "1:4": 2,
+          "1:7": 32,
+          "5:3": 74,
+          "5:10": 123,
+          "4:3": 79,
+          "1:5": 19,
+          "4:10": 103,
+          "14:10": 25,
+          "8:5": 8,
+          "14:5": 6,
+          "5:5": 25,
+          "4:5": 10,
+          "5:6": 13,
+          "5:7": 4,
+          "4:6": 8,
+          "4:7": 4,
+          "5:4": 3,
+          "4:4": 2
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.15,
+        "steer": 0.665,
+        "spin": 0,
+        "bodyWheel": 735,
+        "bodyTire": 378,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 67,
+        "bodyRoleCounts": {
+          "1": 282,
+          "5": 220,
+          "4": 207,
+          "14": 26
+        },
+        "rolePairs": {
+          "1:10": 161,
+          "1:6": 21,
+          "1:3": 70,
+          "1:7": 7,
+          "5:3": 81,
+          "5:10": 106,
+          "4:3": 90,
+          "4:10": 85,
+          "1:5": 23,
+          "14:10": 26,
+          "5:6": 15,
+          "5:7": 7,
+          "5:5": 9,
+          "4:7": 7,
+          "4:6": 13,
+          "4:5": 12,
+          "5:4": 2
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.15,
+        "steer": 0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 770,
+        "bodyTire": 385,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 65,
+        "bodyRoleCounts": {
+          "1": 310,
+          "5": 222,
+          "4": 211,
+          "14": 27
+        },
+        "rolePairs": {
+          "1:10": 159,
+          "1:6": 26,
+          "1:7": 12,
+          "1:3": 88,
+          "5:3": 81,
+          "5:10": 109,
+          "4:3": 91,
+          "4:10": 90,
+          "1:5": 25,
+          "14:10": 27,
+          "5:6": 15,
+          "5:7": 6,
+          "5:5": 9,
+          "4:7": 5,
+          "4:6": 11,
+          "4:5": 14,
+          "5:4": 2
+        }
+      },
+      {
+        "wheel": 3,
+        "jounce": -0.06,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 115,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 3,
+        "jounce": -0.06,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 63,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 3,
+        "jounce": 0,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 115,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 3,
+        "jounce": 0,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 63,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 3,
+        "jounce": 0.04,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 335,
+        "bodyTire": 299,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 115,
+        "bodyRoleCounts": {
+          "4": 175,
+          "5": 157,
+          "1": 3
+        },
+        "rolePairs": {
+          "4:10": 159,
+          "4:5": 16,
+          "5:10": 140,
+          "5:5": 17,
+          "1:5": 3
+        }
+      },
+      {
+        "wheel": 3,
+        "jounce": 0.04,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 336,
+        "bodyTire": 297,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 63,
+        "bodyRoleCounts": {
+          "4": 176,
+          "5": 156,
+          "1": 4
+        },
+        "rolePairs": {
+          "4:10": 157,
+          "4:5": 19,
+          "5:10": 140,
+          "5:5": 16,
+          "1:5": 4
+        }
+      },
+      {
+        "wheel": 3,
+        "jounce": 0.08,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 449,
+        "bodyTire": 399,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 115,
+        "bodyRoleCounts": {
+          "4": 208,
+          "5": 189,
+          "1": 52
+        },
+        "rolePairs": {
+          "4:10": 194,
+          "5:10": 170,
+          "5:5": 16,
+          "4:5": 14,
+          "5:7": 3,
+          "1:10": 35,
+          "1:5": 17
+        }
+      },
+      {
+        "wheel": 3,
+        "jounce": 0.08,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 468,
+        "bodyTire": 415,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 63,
+        "bodyRoleCounts": {
+          "4": 214,
+          "5": 194,
+          "1": 60
+        },
+        "rolePairs": {
+          "4:10": 199,
+          "5:10": 175,
+          "5:5": 16,
+          "4:5": 15,
+          "5:7": 3,
+          "1:10": 41,
+          "1:5": 19
+        }
+      },
+      {
+        "wheel": 3,
+        "jounce": 0.12,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 662,
+        "bodyTire": 361,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 115,
+        "bodyRoleCounts": {
+          "4": 296,
+          "5": 281,
+          "1": 85
+        },
+        "rolePairs": {
+          "4:10": 170,
+          "4:3": 86,
+          "5:10": 138,
+          "5:3": 85,
+          "5:6": 23,
+          "5:7": 12,
+          "5:4": 7,
+          "4:5": 14,
+          "5:5": 16,
+          "4:6": 26,
+          "1:7": 4,
+          "1:6": 6,
+          "1:10": 53,
+          "1:3": 3,
+          "1:4": 2,
+          "1:5": 17
+        }
+      },
+      {
+        "wheel": 3,
+        "jounce": 0.12,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 707,
+        "bodyTire": 359,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 63,
+        "bodyRoleCounts": {
+          "4": 297,
+          "5": 308,
+          "1": 102
+        },
+        "rolePairs": {
+          "4:10": 168,
+          "4:3": 89,
+          "5:10": 137,
+          "5:3": 105,
+          "5:6": 27,
+          "5:7": 16,
+          "5:4": 7,
+          "4:5": 14,
+          "5:5": 16,
+          "4:6": 26,
+          "1:7": 8,
+          "1:3": 12,
+          "1:6": 9,
+          "1:10": 54,
+          "1:4": 2,
+          "1:5": 17
+        }
+      },
+      {
+        "wheel": 3,
+        "jounce": 0.15,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 713,
+        "bodyTire": 282,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 115,
+        "bodyRoleCounts": {
+          "4": 219,
+          "5": 254,
+          "1": 240
+        },
+        "rolePairs": {
+          "4:3": 79,
+          "4:6": 5,
+          "4:10": 119,
+          "4:4": 2,
+          "5:10": 113,
+          "5:3": 81,
+          "5:6": 23,
+          "5:4": 6,
+          "5:7": 15,
+          "4:5": 14,
+          "5:5": 16,
+          "1:6": 68,
+          "1:3": 80,
+          "1:7": 26,
+          "1:4": 4,
+          "1:10": 50,
+          "1:5": 12
+        }
+      },
+      {
+        "wheel": 3,
+        "jounce": 0.15,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 666,
+        "bodyTire": 283,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 63,
+        "bodyRoleCounts": {
+          "4": 204,
+          "5": 240,
+          "1": 222
+        },
+        "rolePairs": {
+          "4:10": 117,
+          "4:3": 66,
+          "4:6": 5,
+          "4:4": 2,
+          "5:10": 117,
+          "5:3": 67,
+          "5:6": 23,
+          "5:4": 6,
+          "5:7": 11,
+          "4:5": 14,
+          "5:5": 16,
+          "1:6": 63,
+          "1:7": 21,
+          "1:3": 71,
+          "1:4": 4,
+          "1:10": 49,
+          "1:5": 14
+        }
+      },
+      {
+        "wheel": 4,
+        "jounce": -0.06,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 67,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 4,
+        "jounce": -0.06,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 65,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 4,
+        "jounce": 0,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 67,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 4,
+        "jounce": 0,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 65,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 4,
+        "jounce": 0.04,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 336,
+        "bodyTire": 299,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 67,
+        "bodyRoleCounts": {
+          "5": 157,
+          "4": 175,
+          "1": 4
+        },
+        "rolePairs": {
+          "5:10": 140,
+          "4:10": 159,
+          "4:5": 16,
+          "5:5": 17,
+          "1:5": 4
+        }
+      },
+      {
+        "wheel": 4,
+        "jounce": 0.04,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 336,
+        "bodyTire": 297,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 65,
+        "bodyRoleCounts": {
+          "5": 156,
+          "4": 176,
+          "1": 4
+        },
+        "rolePairs": {
+          "5:10": 140,
+          "4:10": 157,
+          "4:5": 19,
+          "5:5": 16,
+          "1:5": 4
+        }
+      },
+      {
+        "wheel": 4,
+        "jounce": 0.08,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 450,
+        "bodyTire": 399,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 67,
+        "bodyRoleCounts": {
+          "5": 189,
+          "4": 208,
+          "1": 53
+        },
+        "rolePairs": {
+          "5:10": 170,
+          "4:10": 194,
+          "5:7": 3,
+          "5:5": 16,
+          "4:5": 14,
+          "1:10": 35,
+          "1:5": 18
+        }
+      },
+      {
+        "wheel": 4,
+        "jounce": 0.08,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 470,
+        "bodyTire": 415,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 65,
+        "bodyRoleCounts": {
+          "5": 194,
+          "4": 214,
+          "1": 62
+        },
+        "rolePairs": {
+          "5:10": 175,
+          "4:10": 199,
+          "5:7": 3,
+          "5:5": 16,
+          "4:5": 15,
+          "1:10": 41,
+          "1:5": 21
+        }
+      },
+      {
+        "wheel": 4,
+        "jounce": 0.12,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 664,
+        "bodyTire": 361,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 67,
+        "bodyRoleCounts": {
+          "1": 87,
+          "5": 281,
+          "4": 296
+        },
+        "rolePairs": {
+          "1:6": 6,
+          "5:7": 12,
+          "5:6": 23,
+          "5:10": 138,
+          "5:3": 85,
+          "5:4": 7,
+          "4:10": 170,
+          "4:3": 86,
+          "1:7": 4,
+          "4:6": 26,
+          "4:5": 14,
+          "5:5": 16,
+          "1:10": 53,
+          "1:4": 2,
+          "1:5": 19,
+          "1:3": 3
+        }
+      },
+      {
+        "wheel": 4,
+        "jounce": 0.12,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 709,
+        "bodyTire": 359,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 65,
+        "bodyRoleCounts": {
+          "1": 104,
+          "5": 308,
+          "4": 297
+        },
+        "rolePairs": {
+          "1:6": 9,
+          "5:10": 137,
+          "5:3": 105,
+          "5:6": 27,
+          "5:7": 16,
+          "5:4": 7,
+          "4:10": 168,
+          "4:3": 89,
+          "1:3": 12,
+          "1:7": 8,
+          "4:6": 26,
+          "4:5": 14,
+          "5:5": 16,
+          "1:10": 54,
+          "1:4": 2,
+          "1:5": 19
+        }
+      },
+      {
+        "wheel": 4,
+        "jounce": 0.15,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 715,
+        "bodyTire": 282,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 67,
+        "bodyRoleCounts": {
+          "1": 242,
+          "5": 254,
+          "4": 219
+        },
+        "rolePairs": {
+          "1:6": 68,
+          "1:7": 26,
+          "5:3": 81,
+          "5:6": 23,
+          "5:7": 15,
+          "5:10": 113,
+          "4:6": 5,
+          "4:3": 79,
+          "4:10": 119,
+          "1:3": 80,
+          "5:4": 6,
+          "4:4": 2,
+          "4:5": 14,
+          "5:5": 16,
+          "1:4": 4,
+          "1:10": 50,
+          "1:5": 14
+        }
+      },
+      {
+        "wheel": 4,
+        "jounce": 0.15,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 668,
+        "bodyTire": 283,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 65,
+        "bodyRoleCounts": {
+          "1": 224,
+          "5": 240,
+          "4": 204
+        },
+        "rolePairs": {
+          "1:6": 63,
+          "1:7": 21,
+          "1:3": 71,
+          "5:3": 67,
+          "5:6": 23,
+          "5:7": 11,
+          "5:10": 117,
+          "4:6": 5,
+          "4:3": 66,
+          "4:10": 117,
+          "5:4": 6,
+          "4:4": 2,
+          "4:5": 14,
+          "5:5": 16,
+          "1:4": 4,
+          "1:10": 49,
+          "1:5": 16
+        }
+      }
+    ],
+    "method": "Blender mathutils BVHTree.FromPolygons triangle overlap; quantized vertices; finite sample, not continuous penetration depth"
+  },
+  {
+    "sha256": "7c9c6626417ea217ecccf18405bc455e289132d93c54a6871570be7c73a2d2b1",
+    "header": [
+      1.3250000476837158,
+      1.3250000476837158,
+      0.3449999988079071
+    ],
+    "centers": {
+      "1": [
+        -0.8364500105381012,
+        -1.3250000476837158,
+        0.3449999988079071
+      ],
+      "2": [
+        0.8364500105381012,
+        -1.3250000476837158,
+        0.3449999988079071
+      ],
+      "3": [
+        -0.8214499950408936,
+        1.3250000476837158,
+        0.3449999988079071
+      ],
+      "4": [
+        0.8214499950408936,
+        1.3250000476837158,
+        0.3449999988079071
+      ]
+    },
+    "poses": [
+      {
+        "wheel": 1,
+        "jounce": -0.06,
+        "steer": -0.665,
+        "spin": 0,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 1,
+        "jounce": -0.06,
+        "steer": -0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 1,
+        "jounce": -0.06,
+        "steer": -0.4,
+        "spin": 0,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 1,
+        "jounce": -0.06,
+        "steer": -0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 1,
+        "jounce": -0.06,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 1,
+        "jounce": -0.06,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 1,
+        "jounce": -0.06,
+        "steer": 0.4,
+        "spin": 0,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 1,
+        "jounce": -0.06,
+        "steer": 0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 1,
+        "jounce": -0.06,
+        "steer": 0.665,
+        "spin": 0,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 1,
+        "jounce": -0.06,
+        "steer": 0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 1,
+        "jounce": 0,
+        "steer": -0.665,
+        "spin": 0,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 1,
+        "jounce": 0,
+        "steer": -0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 1,
+        "jounce": 0,
+        "steer": -0.4,
+        "spin": 0,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 1,
+        "jounce": 0,
+        "steer": -0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 1,
+        "jounce": 0,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 1,
+        "jounce": 0,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 1,
+        "jounce": 0,
+        "steer": 0.4,
+        "spin": 0,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 1,
+        "jounce": 0,
+        "steer": 0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 1,
+        "jounce": 0,
+        "steer": 0.665,
+        "spin": 0,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 1,
+        "jounce": 0,
+        "steer": 0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.04,
+        "steer": -0.665,
+        "spin": 0,
+        "bodyWheel": 250,
+        "bodyTire": 250,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 84,
+          "5": 88,
+          "1": 78
+        },
+        "rolePairs": {
+          "4:10": 84,
+          "5:10": 88,
+          "1:10": 78
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.04,
+        "steer": -0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 250,
+        "bodyTire": 250,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 84,
+          "5": 88,
+          "1": 78
+        },
+        "rolePairs": {
+          "4:10": 84,
+          "5:10": 88,
+          "1:10": 78
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.04,
+        "steer": -0.4,
+        "spin": 0,
+        "bodyWheel": 199,
+        "bodyTire": 199,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 64,
+          "5": 64,
+          "1": 71
+        },
+        "rolePairs": {
+          "4:10": 64,
+          "5:10": 64,
+          "1:10": 71
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.04,
+        "steer": -0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 199,
+        "bodyTire": 199,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 64,
+          "5": 64,
+          "1": 71
+        },
+        "rolePairs": {
+          "4:10": 64,
+          "5:10": 64,
+          "1:10": 71
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.04,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 254,
+        "bodyTire": 254,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 62,
+          "5": 56,
+          "1": 136
+        },
+        "rolePairs": {
+          "4:10": 62,
+          "5:10": 56,
+          "1:10": 136
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.04,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 254,
+        "bodyTire": 254,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 62,
+          "5": 56,
+          "1": 136
+        },
+        "rolePairs": {
+          "4:10": 62,
+          "5:10": 56,
+          "1:10": 136
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.04,
+        "steer": 0.4,
+        "spin": 0,
+        "bodyWheel": 189,
+        "bodyTire": 189,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 63,
+          "5": 66,
+          "1": 60
+        },
+        "rolePairs": {
+          "4:10": 63,
+          "5:10": 66,
+          "1:10": 60
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.04,
+        "steer": 0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 189,
+        "bodyTire": 189,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 63,
+          "5": 66,
+          "1": 60
+        },
+        "rolePairs": {
+          "4:10": 63,
+          "5:10": 66,
+          "1:10": 60
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.04,
+        "steer": 0.665,
+        "spin": 0,
+        "bodyWheel": 230,
+        "bodyTire": 230,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 82,
+          "5": 65,
+          "1": 83
+        },
+        "rolePairs": {
+          "4:10": 82,
+          "5:10": 65,
+          "1:10": 83
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.04,
+        "steer": 0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 230,
+        "bodyTire": 230,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 82,
+          "5": 65,
+          "1": 83
+        },
+        "rolePairs": {
+          "4:10": 82,
+          "5:10": 65,
+          "1:10": 83
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.08,
+        "steer": -0.665,
+        "spin": 0,
+        "bodyWheel": 360,
+        "bodyTire": 360,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 102,
+          "5": 89,
+          "1": 169
+        },
+        "rolePairs": {
+          "4:10": 102,
+          "5:10": 89,
+          "1:10": 169
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.08,
+        "steer": -0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 360,
+        "bodyTire": 360,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 102,
+          "5": 89,
+          "1": 169
+        },
+        "rolePairs": {
+          "4:10": 102,
+          "5:10": 89,
+          "1:10": 169
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.08,
+        "steer": -0.4,
+        "spin": 0,
+        "bodyWheel": 403,
+        "bodyTire": 403,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 130,
+          "5": 110,
+          "1": 163
+        },
+        "rolePairs": {
+          "4:10": 130,
+          "5:10": 110,
+          "1:10": 163
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.08,
+        "steer": -0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 403,
+        "bodyTire": 403,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 130,
+          "5": 110,
+          "1": 163
+        },
+        "rolePairs": {
+          "4:10": 130,
+          "5:10": 110,
+          "1:10": 163
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.08,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 465,
+        "bodyTire": 465,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 90,
+          "5": 73,
+          "1": 302
+        },
+        "rolePairs": {
+          "4:10": 90,
+          "5:10": 73,
+          "1:10": 302
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.08,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 465,
+        "bodyTire": 465,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 90,
+          "5": 73,
+          "1": 302
+        },
+        "rolePairs": {
+          "4:10": 90,
+          "5:10": 73,
+          "1:10": 302
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.08,
+        "steer": 0.4,
+        "spin": 0,
+        "bodyWheel": 389,
+        "bodyTire": 389,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 128,
+          "5": 110,
+          "1": 151
+        },
+        "rolePairs": {
+          "4:10": 128,
+          "5:10": 110,
+          "1:10": 151
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.08,
+        "steer": 0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 391,
+        "bodyTire": 391,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 128,
+          "5": 110,
+          "1": 153
+        },
+        "rolePairs": {
+          "4:10": 128,
+          "5:10": 110,
+          "1:10": 153
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.08,
+        "steer": 0.665,
+        "spin": 0,
+        "bodyWheel": 343,
+        "bodyTire": 343,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 103,
+          "5": 84,
+          "1": 156
+        },
+        "rolePairs": {
+          "4:10": 103,
+          "5:10": 84,
+          "1:10": 156
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.08,
+        "steer": 0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 343,
+        "bodyTire": 343,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 103,
+          "5": 84,
+          "1": 156
+        },
+        "rolePairs": {
+          "4:10": 103,
+          "5:10": 84,
+          "1:10": 156
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.12,
+        "steer": -0.665,
+        "spin": 0,
+        "bodyWheel": 477,
+        "bodyTire": 348,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 141,
+          "5": 125,
+          "1": 211
+        },
+        "rolePairs": {
+          "4:10": 105,
+          "5:10": 89,
+          "5:3": 15,
+          "4:3": 10,
+          "4:7": 26,
+          "5:7": 21,
+          "1:10": 154,
+          "1:7": 39,
+          "1:3": 18
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.12,
+        "steer": -0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 463,
+        "bodyTire": 348,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 145,
+          "5": 123,
+          "1": 195
+        },
+        "rolePairs": {
+          "4:10": 105,
+          "5:10": 89,
+          "5:3": 15,
+          "4:3": 10,
+          "4:7": 30,
+          "5:7": 19,
+          "1:10": 154,
+          "1:7": 23,
+          "1:3": 18
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.12,
+        "steer": -0.4,
+        "spin": 0,
+        "bodyWheel": 514,
+        "bodyTire": 393,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 160,
+          "5": 140,
+          "1": 214
+        },
+        "rolePairs": {
+          "4:10": 132,
+          "5:10": 108,
+          "5:3": 15,
+          "4:3": 12,
+          "4:7": 16,
+          "5:7": 17,
+          "1:10": 153,
+          "1:7": 39,
+          "1:3": 22
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.12,
+        "steer": -0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 520,
+        "bodyTire": 393,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 173,
+          "5": 143,
+          "1": 204
+        },
+        "rolePairs": {
+          "4:10": 132,
+          "5:10": 108,
+          "5:3": 15,
+          "4:3": 12,
+          "4:7": 29,
+          "5:7": 20,
+          "1:10": 153,
+          "1:7": 29,
+          "1:3": 22
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.12,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 691,
+        "bodyTire": 608,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 102,
+          "5": 96,
+          "1": 493
+        },
+        "rolePairs": {
+          "4:10": 102,
+          "5:10": 85,
+          "5:3": 6,
+          "5:7": 5,
+          "1:10": 421,
+          "1:3": 27,
+          "1:7": 45
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.12,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 699,
+        "bodyTire": 608,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 102,
+          "5": 101,
+          "1": 496
+        },
+        "rolePairs": {
+          "4:10": 102,
+          "5:10": 85,
+          "5:3": 6,
+          "5:7": 10,
+          "1:10": 421,
+          "1:3": 27,
+          "1:7": 48
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.12,
+        "steer": 0.4,
+        "spin": 0,
+        "bodyWheel": 520,
+        "bodyTire": 394,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 164,
+          "5": 148,
+          "1": 208
+        },
+        "rolePairs": {
+          "4:10": 132,
+          "4:7": 18,
+          "4:3": 14,
+          "5:10": 110,
+          "5:3": 17,
+          "5:7": 21,
+          "1:10": 152,
+          "1:3": 19,
+          "1:7": 37
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.12,
+        "steer": 0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 519,
+        "bodyTire": 394,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 172,
+          "5": 149,
+          "1": 198
+        },
+        "rolePairs": {
+          "4:10": 132,
+          "4:3": 14,
+          "4:7": 26,
+          "5:10": 110,
+          "5:3": 17,
+          "5:7": 22,
+          "1:10": 152,
+          "1:7": 27,
+          "1:3": 19
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.12,
+        "steer": 0.665,
+        "spin": 0,
+        "bodyWheel": 474,
+        "bodyTire": 336,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 144,
+          "5": 119,
+          "1": 211
+        },
+        "rolePairs": {
+          "4:10": 105,
+          "4:3": 15,
+          "4:7": 24,
+          "5:10": 83,
+          "5:3": 17,
+          "5:7": 19,
+          "1:10": 148,
+          "1:3": 17,
+          "1:7": 46
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.12,
+        "steer": 0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 466,
+        "bodyTire": 336,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 153,
+          "5": 123,
+          "1": 190
+        },
+        "rolePairs": {
+          "4:10": 105,
+          "4:7": 33,
+          "4:3": 15,
+          "5:10": 83,
+          "5:3": 17,
+          "5:7": 23,
+          "1:10": 148,
+          "1:3": 17,
+          "1:7": 25
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.15,
+        "steer": -0.665,
+        "spin": 0,
+        "bodyWheel": 575,
+        "bodyTire": 321,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 171,
+          "5": 149,
+          "1": 228,
+          "14": 27
+        },
+        "rolePairs": {
+          "4:10": 78,
+          "4:3": 58,
+          "5:3": 54,
+          "5:10": 67,
+          "4:7": 35,
+          "5:7": 28,
+          "1:10": 149,
+          "14:10": 27,
+          "1:7": 34,
+          "1:3": 45
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.15,
+        "steer": -0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 569,
+        "bodyTire": 321,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 157,
+          "5": 141,
+          "1": 244,
+          "14": 27
+        },
+        "rolePairs": {
+          "4:3": 58,
+          "4:10": 78,
+          "5:3": 54,
+          "5:10": 67,
+          "4:7": 21,
+          "5:7": 20,
+          "1:10": 149,
+          "14:10": 27,
+          "1:7": 50,
+          "1:3": 45
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.15,
+        "steer": -0.4,
+        "spin": 0,
+        "bodyWheel": 643,
+        "bodyTire": 375,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 187,
+          "5": 178,
+          "1": 253,
+          "14": 25
+        },
+        "rolePairs": {
+          "4:10": 107,
+          "4:3": 57,
+          "5:3": 52,
+          "5:10": 99,
+          "5:7": 27,
+          "1:10": 144,
+          "14:10": 25,
+          "1:7": 60,
+          "1:3": 49,
+          "4:7": 23
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.15,
+        "steer": -0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 623,
+        "bodyTire": 375,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 183,
+          "5": 168,
+          "1": 247,
+          "14": 25
+        },
+        "rolePairs": {
+          "4:10": 107,
+          "4:3": 57,
+          "5:3": 52,
+          "5:10": 99,
+          "4:7": 19,
+          "5:7": 17,
+          "1:10": 144,
+          "14:10": 25,
+          "1:7": 54,
+          "1:3": 49
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.15,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 955,
+        "bodyTire": 565,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 142,
+          "5": 137,
+          "1": 654,
+          "14": 22
+        },
+        "rolePairs": {
+          "4:10": 108,
+          "4:3": 34,
+          "5:10": 92,
+          "5:3": 36,
+          "5:7": 9,
+          "1:10": 343,
+          "14:10": 22,
+          "1:3": 90,
+          "1:7": 221
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.15,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 966,
+        "bodyTire": 564,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 142,
+          "5": 135,
+          "1": 667,
+          "14": 22
+        },
+        "rolePairs": {
+          "4:10": 108,
+          "4:3": 34,
+          "5:10": 91,
+          "5:3": 36,
+          "5:7": 8,
+          "1:10": 343,
+          "14:10": 22,
+          "1:3": 90,
+          "1:7": 234
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.15,
+        "steer": 0.4,
+        "spin": 0,
+        "bodyWheel": 650,
+        "bodyTire": 376,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 187,
+          "5": 168,
+          "1": 270,
+          "14": 25
+        },
+        "rolePairs": {
+          "4:10": 107,
+          "4:3": 64,
+          "5:10": 91,
+          "5:3": 53,
+          "5:7": 24,
+          "4:7": 16,
+          "1:10": 153,
+          "14:10": 25,
+          "1:3": 54,
+          "1:7": 63
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.15,
+        "steer": 0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 639,
+        "bodyTire": 376,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 187,
+          "5": 160,
+          "1": 267,
+          "14": 25
+        },
+        "rolePairs": {
+          "4:10": 107,
+          "4:3": 64,
+          "4:7": 16,
+          "5:10": 91,
+          "5:3": 53,
+          "5:7": 16,
+          "1:10": 153,
+          "14:10": 25,
+          "1:3": 54,
+          "1:7": 60
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.15,
+        "steer": 0.665,
+        "spin": 0,
+        "bodyWheel": 585,
+        "bodyTire": 315,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 167,
+          "5": 143,
+          "1": 248,
+          "14": 27
+        },
+        "rolePairs": {
+          "4:10": 72,
+          "4:3": 67,
+          "5:10": 63,
+          "5:3": 54,
+          "5:7": 26,
+          "4:7": 28,
+          "1:10": 153,
+          "14:10": 27,
+          "1:3": 47,
+          "1:7": 48
+        }
+      },
+      {
+        "wheel": 1,
+        "jounce": 0.15,
+        "steer": 0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 577,
+        "bodyTire": 315,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 161,
+          "5": 137,
+          "1": 252,
+          "14": 27
+        },
+        "rolePairs": {
+          "4:10": 72,
+          "4:3": 67,
+          "4:7": 22,
+          "5:10": 63,
+          "5:3": 54,
+          "5:7": 20,
+          "1:10": 153,
+          "14:10": 27,
+          "1:3": 47,
+          "1:7": 52
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": -0.06,
+        "steer": -0.665,
+        "spin": 0,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 2,
+        "jounce": -0.06,
+        "steer": -0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 2,
+        "jounce": -0.06,
+        "steer": -0.4,
+        "spin": 0,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 2,
+        "jounce": -0.06,
+        "steer": -0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 2,
+        "jounce": -0.06,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 2,
+        "jounce": -0.06,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 2,
+        "jounce": -0.06,
+        "steer": 0.4,
+        "spin": 0,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 2,
+        "jounce": -0.06,
+        "steer": 0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 2,
+        "jounce": -0.06,
+        "steer": 0.665,
+        "spin": 0,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 2,
+        "jounce": -0.06,
+        "steer": 0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 2,
+        "jounce": 0,
+        "steer": -0.665,
+        "spin": 0,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 2,
+        "jounce": 0,
+        "steer": -0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 2,
+        "jounce": 0,
+        "steer": -0.4,
+        "spin": 0,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 2,
+        "jounce": 0,
+        "steer": -0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 2,
+        "jounce": 0,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 2,
+        "jounce": 0,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 2,
+        "jounce": 0,
+        "steer": 0.4,
+        "spin": 0,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 2,
+        "jounce": 0,
+        "steer": 0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 2,
+        "jounce": 0,
+        "steer": 0.665,
+        "spin": 0,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 2,
+        "jounce": 0,
+        "steer": 0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.04,
+        "steer": -0.665,
+        "spin": 0,
+        "bodyWheel": 230,
+        "bodyTire": 230,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "1": 83,
+          "5": 65,
+          "4": 82
+        },
+        "rolePairs": {
+          "1:10": 83,
+          "5:10": 65,
+          "4:10": 82
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.04,
+        "steer": -0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 230,
+        "bodyTire": 230,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "1": 83,
+          "5": 65,
+          "4": 82
+        },
+        "rolePairs": {
+          "1:10": 83,
+          "5:10": 65,
+          "4:10": 82
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.04,
+        "steer": -0.4,
+        "spin": 0,
+        "bodyWheel": 189,
+        "bodyTire": 189,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "1": 60,
+          "5": 66,
+          "4": 63
+        },
+        "rolePairs": {
+          "1:10": 60,
+          "5:10": 66,
+          "4:10": 63
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.04,
+        "steer": -0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 189,
+        "bodyTire": 189,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "1": 60,
+          "5": 66,
+          "4": 63
+        },
+        "rolePairs": {
+          "1:10": 60,
+          "5:10": 66,
+          "4:10": 63
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.04,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 254,
+        "bodyTire": 254,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "1": 136,
+          "5": 56,
+          "4": 62
+        },
+        "rolePairs": {
+          "1:10": 136,
+          "5:10": 56,
+          "4:10": 62
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.04,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 254,
+        "bodyTire": 254,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "1": 136,
+          "5": 56,
+          "4": 62
+        },
+        "rolePairs": {
+          "1:10": 136,
+          "5:10": 56,
+          "4:10": 62
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.04,
+        "steer": 0.4,
+        "spin": 0,
+        "bodyWheel": 199,
+        "bodyTire": 199,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "1": 71,
+          "5": 64,
+          "4": 64
+        },
+        "rolePairs": {
+          "1:10": 71,
+          "5:10": 64,
+          "4:10": 64
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.04,
+        "steer": 0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 199,
+        "bodyTire": 199,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "1": 71,
+          "5": 64,
+          "4": 64
+        },
+        "rolePairs": {
+          "1:10": 71,
+          "5:10": 64,
+          "4:10": 64
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.04,
+        "steer": 0.665,
+        "spin": 0,
+        "bodyWheel": 250,
+        "bodyTire": 250,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "1": 78,
+          "5": 88,
+          "4": 84
+        },
+        "rolePairs": {
+          "1:10": 78,
+          "5:10": 88,
+          "4:10": 84
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.04,
+        "steer": 0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 250,
+        "bodyTire": 250,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "1": 78,
+          "5": 88,
+          "4": 84
+        },
+        "rolePairs": {
+          "1:10": 78,
+          "5:10": 88,
+          "4:10": 84
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.08,
+        "steer": -0.665,
+        "spin": 0,
+        "bodyWheel": 343,
+        "bodyTire": 343,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "1": 156,
+          "5": 84,
+          "4": 103
+        },
+        "rolePairs": {
+          "1:10": 156,
+          "5:10": 84,
+          "4:10": 103
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.08,
+        "steer": -0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 343,
+        "bodyTire": 343,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "1": 156,
+          "5": 84,
+          "4": 103
+        },
+        "rolePairs": {
+          "1:10": 156,
+          "5:10": 84,
+          "4:10": 103
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.08,
+        "steer": -0.4,
+        "spin": 0,
+        "bodyWheel": 389,
+        "bodyTire": 389,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "1": 151,
+          "5": 110,
+          "4": 128
+        },
+        "rolePairs": {
+          "1:10": 151,
+          "5:10": 110,
+          "4:10": 128
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.08,
+        "steer": -0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 391,
+        "bodyTire": 391,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "1": 153,
+          "5": 110,
+          "4": 128
+        },
+        "rolePairs": {
+          "1:10": 153,
+          "5:10": 110,
+          "4:10": 128
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.08,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 465,
+        "bodyTire": 465,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "1": 302,
+          "5": 73,
+          "4": 90
+        },
+        "rolePairs": {
+          "1:10": 302,
+          "5:10": 73,
+          "4:10": 90
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.08,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 465,
+        "bodyTire": 465,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "1": 302,
+          "5": 73,
+          "4": 90
+        },
+        "rolePairs": {
+          "1:10": 302,
+          "5:10": 73,
+          "4:10": 90
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.08,
+        "steer": 0.4,
+        "spin": 0,
+        "bodyWheel": 403,
+        "bodyTire": 403,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "1": 163,
+          "5": 110,
+          "4": 130
+        },
+        "rolePairs": {
+          "1:10": 163,
+          "5:10": 110,
+          "4:10": 130
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.08,
+        "steer": 0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 403,
+        "bodyTire": 403,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "1": 163,
+          "5": 110,
+          "4": 130
+        },
+        "rolePairs": {
+          "1:10": 163,
+          "5:10": 110,
+          "4:10": 130
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.08,
+        "steer": 0.665,
+        "spin": 0,
+        "bodyWheel": 360,
+        "bodyTire": 360,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "1": 169,
+          "5": 89,
+          "4": 102
+        },
+        "rolePairs": {
+          "1:10": 169,
+          "5:10": 89,
+          "4:10": 102
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.08,
+        "steer": 0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 360,
+        "bodyTire": 360,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "1": 169,
+          "5": 89,
+          "4": 102
+        },
+        "rolePairs": {
+          "1:10": 169,
+          "5:10": 89,
+          "4:10": 102
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.12,
+        "steer": -0.665,
+        "spin": 0,
+        "bodyWheel": 475,
+        "bodyTire": 336,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "1": 211,
+          "5": 119,
+          "4": 145
+        },
+        "rolePairs": {
+          "1:10": 148,
+          "1:3": 17,
+          "1:7": 46,
+          "5:3": 17,
+          "5:10": 83,
+          "4:10": 105,
+          "5:7": 19,
+          "4:3": 15,
+          "4:7": 25
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.12,
+        "steer": -0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 466,
+        "bodyTire": 336,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "1": 190,
+          "5": 123,
+          "4": 153
+        },
+        "rolePairs": {
+          "1:10": 148,
+          "1:3": 17,
+          "1:7": 25,
+          "5:3": 17,
+          "5:10": 83,
+          "4:10": 105,
+          "5:7": 23,
+          "4:3": 15,
+          "4:7": 33
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.12,
+        "steer": -0.4,
+        "spin": 0,
+        "bodyWheel": 520,
+        "bodyTire": 394,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "1": 208,
+          "5": 148,
+          "4": 164
+        },
+        "rolePairs": {
+          "1:10": 152,
+          "1:3": 19,
+          "1:7": 37,
+          "5:3": 17,
+          "5:7": 21,
+          "5:10": 110,
+          "4:10": 132,
+          "4:3": 14,
+          "4:7": 18
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.12,
+        "steer": -0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 520,
+        "bodyTire": 394,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "1": 198,
+          "5": 149,
+          "4": 173
+        },
+        "rolePairs": {
+          "1:10": 152,
+          "1:3": 19,
+          "1:7": 27,
+          "5:3": 17,
+          "5:10": 110,
+          "4:10": 132,
+          "5:7": 22,
+          "4:3": 14,
+          "4:7": 27
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.12,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 691,
+        "bodyTire": 608,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "1": 493,
+          "5": 96,
+          "4": 102
+        },
+        "rolePairs": {
+          "1:10": 421,
+          "1:7": 45,
+          "1:3": 27,
+          "5:3": 6,
+          "5:10": 85,
+          "5:7": 5,
+          "4:10": 102
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.12,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 699,
+        "bodyTire": 608,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "1": 496,
+          "5": 101,
+          "4": 102
+        },
+        "rolePairs": {
+          "1:10": 421,
+          "1:7": 48,
+          "1:3": 27,
+          "5:10": 85,
+          "5:3": 6,
+          "5:7": 10,
+          "4:10": 102
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.12,
+        "steer": 0.4,
+        "spin": 0,
+        "bodyWheel": 514,
+        "bodyTire": 393,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "1": 214,
+          "5": 140,
+          "4": 160
+        },
+        "rolePairs": {
+          "1:10": 153,
+          "1:7": 39,
+          "1:3": 22,
+          "5:10": 108,
+          "5:3": 15,
+          "5:7": 17,
+          "4:10": 132,
+          "4:3": 12,
+          "4:7": 16
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.12,
+        "steer": 0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 519,
+        "bodyTire": 393,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "1": 204,
+          "5": 143,
+          "4": 172
+        },
+        "rolePairs": {
+          "1:10": 153,
+          "1:3": 22,
+          "1:7": 29,
+          "5:10": 108,
+          "5:3": 15,
+          "5:7": 20,
+          "4:10": 132,
+          "4:3": 12,
+          "4:7": 28
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.12,
+        "steer": 0.665,
+        "spin": 0,
+        "bodyWheel": 477,
+        "bodyTire": 348,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "1": 211,
+          "5": 125,
+          "4": 141
+        },
+        "rolePairs": {
+          "1:10": 154,
+          "1:7": 39,
+          "1:3": 18,
+          "5:10": 89,
+          "5:3": 15,
+          "5:7": 21,
+          "4:10": 105,
+          "4:7": 26,
+          "4:3": 10
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.12,
+        "steer": 0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 463,
+        "bodyTire": 348,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "1": 195,
+          "5": 123,
+          "4": 145
+        },
+        "rolePairs": {
+          "1:10": 154,
+          "1:7": 23,
+          "1:3": 18,
+          "5:10": 89,
+          "5:3": 15,
+          "5:7": 19,
+          "4:10": 105,
+          "4:7": 30,
+          "4:3": 10
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.15,
+        "steer": -0.665,
+        "spin": 0,
+        "bodyWheel": 586,
+        "bodyTire": 315,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "1": 247,
+          "5": 143,
+          "4": 169,
+          "14": 27
+        },
+        "rolePairs": {
+          "1:3": 47,
+          "1:7": 47,
+          "1:10": 153,
+          "5:3": 54,
+          "5:10": 63,
+          "4:3": 67,
+          "4:10": 72,
+          "5:7": 26,
+          "4:7": 30,
+          "14:10": 27
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.15,
+        "steer": -0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 578,
+        "bodyTire": 315,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "1": 253,
+          "5": 137,
+          "4": 161,
+          "14": 27
+        },
+        "rolePairs": {
+          "1:3": 47,
+          "1:7": 53,
+          "1:10": 153,
+          "5:3": 54,
+          "5:10": 63,
+          "4:3": 67,
+          "4:10": 72,
+          "5:7": 20,
+          "4:7": 22,
+          "14:10": 27
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.15,
+        "steer": -0.4,
+        "spin": 0,
+        "bodyWheel": 650,
+        "bodyTire": 376,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "1": 271,
+          "5": 167,
+          "4": 187,
+          "14": 25
+        },
+        "rolePairs": {
+          "1:3": 54,
+          "1:7": 64,
+          "1:10": 153,
+          "5:3": 53,
+          "5:10": 91,
+          "5:7": 23,
+          "4:3": 64,
+          "4:10": 107,
+          "14:10": 25,
+          "4:7": 16
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.15,
+        "steer": -0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 638,
+        "bodyTire": 376,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "1": 266,
+          "5": 160,
+          "4": 187,
+          "14": 25
+        },
+        "rolePairs": {
+          "1:3": 54,
+          "1:7": 59,
+          "1:10": 153,
+          "5:3": 53,
+          "5:10": 91,
+          "4:3": 64,
+          "4:10": 107,
+          "5:7": 16,
+          "4:7": 16,
+          "14:10": 25
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.15,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 956,
+        "bodyTire": 565,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "1": 655,
+          "5": 137,
+          "4": 142,
+          "14": 22
+        },
+        "rolePairs": {
+          "1:10": 343,
+          "1:7": 222,
+          "1:3": 90,
+          "5:10": 92,
+          "5:3": 36,
+          "5:7": 9,
+          "4:10": 108,
+          "4:3": 34,
+          "14:10": 22
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.15,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 966,
+        "bodyTire": 564,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "1": 667,
+          "5": 135,
+          "4": 142,
+          "14": 22
+        },
+        "rolePairs": {
+          "1:10": 343,
+          "1:7": 234,
+          "1:3": 90,
+          "5:3": 36,
+          "5:10": 91,
+          "5:7": 8,
+          "4:3": 34,
+          "4:10": 108,
+          "14:10": 22
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.15,
+        "steer": 0.4,
+        "spin": 0,
+        "bodyWheel": 643,
+        "bodyTire": 375,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "1": 253,
+          "5": 178,
+          "4": 187,
+          "14": 25
+        },
+        "rolePairs": {
+          "1:10": 144,
+          "1:7": 60,
+          "1:3": 49,
+          "5:3": 52,
+          "5:10": 99,
+          "5:7": 27,
+          "4:3": 57,
+          "4:10": 107,
+          "14:10": 25,
+          "4:7": 23
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.15,
+        "steer": 0.4,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 624,
+        "bodyTire": 375,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "1": 248,
+          "5": 168,
+          "4": 183,
+          "14": 25
+        },
+        "rolePairs": {
+          "1:10": 144,
+          "1:7": 55,
+          "1:3": 49,
+          "5:3": 52,
+          "5:10": 99,
+          "5:7": 17,
+          "4:10": 107,
+          "4:3": 57,
+          "4:7": 19,
+          "14:10": 25
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.15,
+        "steer": 0.665,
+        "spin": 0,
+        "bodyWheel": 575,
+        "bodyTire": 321,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "1": 229,
+          "5": 149,
+          "4": 170,
+          "14": 27
+        },
+        "rolePairs": {
+          "1:10": 149,
+          "1:7": 35,
+          "1:3": 45,
+          "5:3": 54,
+          "5:10": 67,
+          "5:7": 28,
+          "4:3": 58,
+          "4:10": 78,
+          "4:7": 34,
+          "14:10": 27
+        }
+      },
+      {
+        "wheel": 2,
+        "jounce": 0.15,
+        "steer": 0.665,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 568,
+        "bodyTire": 321,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "1": 243,
+          "5": 141,
+          "4": 157,
+          "14": 27
+        },
+        "rolePairs": {
+          "1:7": 49,
+          "1:10": 149,
+          "1:3": 45,
+          "5:3": 54,
+          "5:10": 67,
+          "5:7": 20,
+          "4:3": 58,
+          "4:10": 78,
+          "4:7": 21,
+          "14:10": 27
+        }
+      },
+      {
+        "wheel": 3,
+        "jounce": -0.06,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 3,
+        "jounce": -0.06,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 3,
+        "jounce": 0,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 3,
+        "jounce": 0,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 3,
+        "jounce": 0.04,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 239,
+        "bodyTire": 239,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 61,
+          "5": 62,
+          "1": 116
+        },
+        "rolePairs": {
+          "4:10": 61,
+          "5:10": 62,
+          "1:10": 116
+        }
+      },
+      {
+        "wheel": 3,
+        "jounce": 0.04,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 240,
+        "bodyTire": 240,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 62,
+          "5": 62,
+          "1": 116
+        },
+        "rolePairs": {
+          "4:10": 62,
+          "5:10": 62,
+          "1:10": 116
+        }
+      },
+      {
+        "wheel": 3,
+        "jounce": 0.08,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 368,
+        "bodyTire": 368,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 93,
+          "5": 80,
+          "1": 175,
+          "3": 20
+        },
+        "rolePairs": {
+          "4:10": 93,
+          "5:10": 80,
+          "1:10": 175,
+          "3:10": 20
+        }
+      },
+      {
+        "wheel": 3,
+        "jounce": 0.08,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 368,
+        "bodyTire": 368,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 93,
+          "5": 80,
+          "1": 175,
+          "3": 20
+        },
+        "rolePairs": {
+          "4:10": 93,
+          "5:10": 80,
+          "1:10": 175,
+          "3:10": 20
+        }
+      },
+      {
+        "wheel": 3,
+        "jounce": 0.12,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 528,
+        "bodyTire": 411,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 103,
+          "5": 130,
+          "1": 269,
+          "3": 26
+        },
+        "rolePairs": {
+          "4:10": 103,
+          "5:10": 85,
+          "5:3": 29,
+          "5:7": 16,
+          "1:10": 197,
+          "3:10": 26,
+          "1:3": 25,
+          "1:7": 47
+        }
+      },
+      {
+        "wheel": 3,
+        "jounce": 0.12,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 545,
+        "bodyTire": 411,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 103,
+          "5": 137,
+          "1": 279,
+          "3": 26
+        },
+        "rolePairs": {
+          "4:10": 103,
+          "5:10": 85,
+          "5:3": 29,
+          "5:7": 23,
+          "1:10": 197,
+          "3:10": 26,
+          "1:7": 57,
+          "1:3": 25
+        }
+      },
+      {
+        "wheel": 3,
+        "jounce": 0.15,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 642,
+        "bodyTire": 448,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 145,
+          "5": 156,
+          "1": 311,
+          "3": 30
+        },
+        "rolePairs": {
+          "4:10": 111,
+          "5:10": 97,
+          "5:3": 38,
+          "4:3": 34,
+          "5:7": 21,
+          "1:10": 210,
+          "3:10": 30,
+          "1:3": 48,
+          "1:7": 53
+        }
+      },
+      {
+        "wheel": 3,
+        "jounce": 0.15,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 624,
+        "bodyTire": 448,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "4": 145,
+          "5": 153,
+          "1": 296,
+          "3": 30
+        },
+        "rolePairs": {
+          "4:10": 111,
+          "5:10": 97,
+          "5:3": 38,
+          "4:3": 34,
+          "5:7": 18,
+          "1:10": 210,
+          "3:10": 30,
+          "1:3": 48,
+          "1:7": 38
+        }
+      },
+      {
+        "wheel": 4,
+        "jounce": -0.06,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 4,
+        "jounce": -0.06,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 4,
+        "jounce": 0,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 4,
+        "jounce": 0,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 0,
+        "bodyTire": 0,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {},
+        "rolePairs": {}
+      },
+      {
+        "wheel": 4,
+        "jounce": 0.04,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 239,
+        "bodyTire": 239,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "5": 62,
+          "4": 61,
+          "1": 116
+        },
+        "rolePairs": {
+          "5:10": 62,
+          "4:10": 61,
+          "1:10": 116
+        }
+      },
+      {
+        "wheel": 4,
+        "jounce": 0.04,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 240,
+        "bodyTire": 240,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "5": 62,
+          "4": 62,
+          "1": 116
+        },
+        "rolePairs": {
+          "5:10": 62,
+          "4:10": 62,
+          "1:10": 116
+        }
+      },
+      {
+        "wheel": 4,
+        "jounce": 0.08,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 348,
+        "bodyTire": 348,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "5": 80,
+          "4": 93,
+          "1": 175
+        },
+        "rolePairs": {
+          "5:10": 80,
+          "4:10": 93,
+          "1:10": 175
+        }
+      },
+      {
+        "wheel": 4,
+        "jounce": 0.08,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 348,
+        "bodyTire": 348,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "5": 80,
+          "4": 93,
+          "1": 175
+        },
+        "rolePairs": {
+          "5:10": 80,
+          "4:10": 93,
+          "1:10": 175
+        }
+      },
+      {
+        "wheel": 4,
+        "jounce": 0.12,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 503,
+        "bodyTire": 385,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "1": 269,
+          "5": 131,
+          "4": 103
+        },
+        "rolePairs": {
+          "1:10": 197,
+          "5:3": 29,
+          "5:10": 85,
+          "4:10": 103,
+          "5:7": 17,
+          "1:7": 47,
+          "1:3": 25
+        }
+      },
+      {
+        "wheel": 4,
+        "jounce": 0.12,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 519,
+        "bodyTire": 385,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "1": 279,
+          "5": 137,
+          "4": 103
+        },
+        "rolePairs": {
+          "1:10": 197,
+          "5:3": 29,
+          "5:10": 85,
+          "4:10": 103,
+          "5:7": 23,
+          "1:7": 57,
+          "1:3": 25
+        }
+      },
+      {
+        "wheel": 4,
+        "jounce": 0.15,
+        "steer": 0,
+        "spin": 0,
+        "bodyWheel": 611,
+        "bodyTire": 418,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "1": 310,
+          "5": 156,
+          "4": 145
+        },
+        "rolePairs": {
+          "1:10": 210,
+          "5:3": 38,
+          "5:10": 97,
+          "5:7": 21,
+          "4:3": 34,
+          "4:10": 111,
+          "1:7": 52,
+          "1:3": 48
+        }
+      },
+      {
+        "wheel": 4,
+        "jounce": 0.15,
+        "steer": 0,
+        "spin": 1.5707963267948966,
+        "bodyWheel": 594,
+        "bodyTire": 418,
+        "tireKnuckle": 0,
+        "bodyKnuckle": 0,
+        "wheelKnuckle": 0,
+        "bodyRoleCounts": {
+          "1": 296,
+          "5": 153,
+          "4": 145
+        },
+        "rolePairs": {
+          "1:10": 210,
+          "5:10": 97,
+          "5:3": 38,
+          "5:7": 18,
+          "4:10": 111,
+          "4:3": 34,
+          "1:7": 38,
+          "1:3": 48
+        }
+      }
+    ],
+    "method": "Blender mathutils BVHTree.FromPolygons triangle overlap; quantized vertices; finite sample, not continuous penetration depth"
+  }
+]

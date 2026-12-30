@@ -1,0 +1,5 @@
+usage: replay_fixtures.py [-h] --kairo KAIRO --brute BRUTE --f40 F40
+                          --f40-baseline F40_BASELINE
+                          --f40-baseline-far F40_BASELINE_FAR --output OUTPUT
+replay_fixtures.py: error: the following arguments are required: --kairo, --brute, --f40, --f40-baseline, --f40-baseline-far, --output
+exit=2

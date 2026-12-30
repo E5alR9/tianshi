@@ -1,0 +1,20 @@
+{
+  "baseline": {
+    "blocked_http": [
+      "data:image/jpeg;base64,/9j/4AAQS... [inline data URL abbreviated; same blocking rule as capture_runtime.py]"
+    ],
+    "blocked_websockets": [],
+    "console_errors": [],
+    "js_errors": [],
+    "selected_at_start": 17
+  },
+  "candidate": {
+    "blocked_http": [
+      "data:image/jpeg;base64,/9j/4AAQS... [inline data URL abbreviated; same blocking rule as capture_runtime.py]"
+    ],
+    "blocked_websockets": [],
+    "console_errors": [],
+    "js_errors": [],
+    "selected_at_start": 17
+  }
+}

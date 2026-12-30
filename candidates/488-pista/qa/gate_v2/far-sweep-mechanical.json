@@ -1,0 +1,1448 @@
+{
+  "baseline_sha256": "06099ceac9e4c2f2507421ed8f4bb18a5ec2ed406297cd271e547ef8a432387b",
+  "candidate_sha256": "4ed335499159e1299798f4f5dfc0091cb100f97ab2702c1aa00b47becbe852a3",
+  "baseline": [
+    {
+      "wheel": 1,
+      "spinDegrees": 0,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 10,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 20,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 30,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 40,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 50,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 60,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 70,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 80,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 90,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 100,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 110,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 120,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 130,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 140,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 150,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 160,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 170,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 180,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 190,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 200,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 210,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 220,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 230,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 240,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 250,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 260,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 270,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 280,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 290,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 300,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 310,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 320,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 330,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 340,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 350,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 0,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 10,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 20,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 30,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 40,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 50,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 60,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 70,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 80,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 90,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 100,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 110,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 120,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 130,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 140,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 150,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 160,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 170,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 180,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 190,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 200,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 210,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 220,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 230,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 240,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 250,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 260,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 270,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 280,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 290,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 300,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 310,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 320,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 330,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 340,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 350,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 0,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 10,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 20,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 30,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 40,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 50,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 60,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 70,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 80,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 90,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 100,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 110,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 120,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 130,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 140,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 150,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 160,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 170,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 180,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 190,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 200,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 210,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 220,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 230,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 240,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 250,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 260,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 270,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 280,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 290,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 300,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 310,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 320,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 330,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 340,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 350,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 0,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 10,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 20,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 30,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 40,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 50,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 60,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 70,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 80,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 90,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 100,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 110,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 120,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 130,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 140,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 150,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 160,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 170,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 180,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 190,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 200,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 210,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 220,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 230,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 240,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 250,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 260,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 270,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 280,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 290,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 300,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 310,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 320,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 330,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 340,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 350,
+      "pairs": {}
+    }
+  ],
+  "candidate": [
+    {
+      "wheel": 1,
+      "spinDegrees": 0,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 10,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 20,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 30,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 40,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 50,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 60,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 70,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 80,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 90,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 100,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 110,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 120,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 130,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 140,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 150,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 160,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 170,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 180,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 190,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 200,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 210,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 220,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 230,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 240,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 250,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 260,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 270,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 280,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 290,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 300,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 310,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 320,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 330,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 340,
+      "pairs": {}
+    },
+    {
+      "wheel": 1,
+      "spinDegrees": 350,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 0,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 10,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 20,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 30,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 40,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 50,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 60,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 70,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 80,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 90,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 100,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 110,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 120,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 130,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 140,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 150,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 160,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 170,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 180,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 190,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 200,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 210,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 220,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 230,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 240,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 250,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 260,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 270,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 280,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 290,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 300,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 310,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 320,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 330,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 340,
+      "pairs": {}
+    },
+    {
+      "wheel": 2,
+      "spinDegrees": 350,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 0,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 10,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 20,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 30,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 40,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 50,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 60,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 70,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 80,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 90,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 100,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 110,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 120,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 130,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 140,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 150,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 160,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 170,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 180,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 190,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 200,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 210,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 220,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 230,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 240,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 250,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 260,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 270,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 280,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 290,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 300,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 310,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 320,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 330,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 340,
+      "pairs": {}
+    },
+    {
+      "wheel": 3,
+      "spinDegrees": 350,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 0,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 10,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 20,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 30,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 40,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 50,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 60,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 70,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 80,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 90,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 100,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 110,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 120,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 130,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 140,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 150,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 160,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 170,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 180,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 190,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 200,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 210,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 220,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 230,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 240,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 250,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 260,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 270,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 280,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 290,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 300,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 310,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 320,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 330,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 340,
+      "pairs": {}
+    },
+    {
+      "wheel": 4,
+      "spinDegrees": 350,
+      "pairs": {}
+    }
+  ]
+}

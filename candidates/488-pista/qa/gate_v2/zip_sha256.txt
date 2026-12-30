@@ -1,0 +1,2 @@
+/workspace/tianshi/qa-gate/vehicle-source-qa-gate-v1-source-only.zip
+f3833f1add647f36127df6a3d46ef8616d7d54fd75cfc5ae1f0eb92bf76d116e

@@ -1,0 +1,19 @@
+{
+  "unit_tests_seconds": 0.007,
+  "unit_tests_wall_seconds": 0.17,
+  "collect_near_with_mechanical_seconds": 3.884,
+  "collect_far_with_mechanical_seconds": 1.449,
+  "runtime_puppeteer_wall": "約 4 分鐘（19:36–19:40，台灣時間；含 near、far 各 6 張截圖及雙方各 120 幀效能取樣）",
+  "gate": {
+    "full": {
+      "exit_code": 2,
+      "seconds": 1.246,
+      "stderr": ""
+    },
+    "body-only": {
+      "exit_code": 2,
+      "seconds": 1.224,
+      "stderr": ""
+    }
+  }
+}

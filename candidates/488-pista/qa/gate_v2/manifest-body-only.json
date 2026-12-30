@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "scope": "body-only",
+  "vehicle_id": 17,
+  "files": {
+    "baseline_near": {
+      "path": "../meshes/car17-near.bin",
+      "sha256": "1efe3de2806d035e392cbe015d16170b05720cc6aa425ff4fe9247995a558bd0"
+    },
+    "candidate_near": {
+      "path": "../../mesh/car17-near.bin",
+      "sha256": "7c9c6626417ea217ecccf18405bc455e289132d93c54a6871570be7c73a2d2b1"
+    },
+    "baseline_far": {
+      "path": "../meshes/far17-far.bin",
+      "sha256": "06099ceac9e4c2f2507421ed8f4bb18a5ec2ed406297cd271e547ef8a432387b"
+    },
+    "candidate_far": {
+      "path": "../../mesh/far17.bin",
+      "sha256": "4ed335499159e1299798f4f5dfc0091cb100f97ab2702c1aa00b47becbe852a3"
+    },
+    "candidate_glb": {
+      "path": "../../../../../../private-handoff/488-pista/v1-appearance/ferrari_488_pista_v1_near.glb",
+      "sha256": "c7c35d1aa435dcdf2d04d5e4dc42b6fb43ddc4a7b2826b1a7d3527f5e56196f2"
+    },
+    "source_glb": {
+      "path": "../../../../../../private-handoff/488-pista/v1-appearance/ferrari_488_pista_v1_near.glb",
+      "sha256": "c7c35d1aa435dcdf2d04d5e4dc42b6fb43ddc4a7b2826b1a7d3527f5e56196f2"
+    }
+  },
+  "detachable_panels": [
+    "488Pista_Near_Panel_Door_L",
+    "488Pista_Near_Panel_Door_R",
+    "488Pista_Near_Panel_Hood",
+    "488Pista_Near_Panel_EngineDeck",
+    "488Pista_Near_Panel_FrontBumper",
+    "488Pista_Near_Panel_RearBumper"
+  ],
+  "evidence": {
+    "sweep": {
+      "path": "sweep.json",
+      "sha256": "0314c0f270be8adb9451ad3337a0f0ddc788ee8d755f461e7cafe6f6cd359ba1"
+    },
+    "far_sweep": {
+      "path": "far-sweep.json",
+      "sha256": "fed0f4e7e5ee1e4e2e6f2743460395d763e578e7d5726b31ec629e1096eb2712"
+    },
+    "mechanical": {
+      "path": "sweep-mechanical.json",
+      "sha256": "048d8e5c117afb300b776248c5cf838ba51367d2ad0184586da10e0de49c7c60"
+    },
+    "runtime": {
+      "path": "runtime-evidence/runtime-proof.json",
+      "sha256": "cea1b97cbf09dfa946f50a966e902398b87ae404032c9325234f68c82942282d"
+    },
+    "lod_performance": {
+      "path": "lod-performance.json",
+      "sha256": "4f6e4be514ad53943111c48fff6d3a97ba9e30c6e49d4f0aec745fae87ce39b3"
+    }
+  },
+  "provenance": {
+    "source": "E5alR9/tianshi car17 baseline 6f4e82f; candidate 437a6f5; private derived GLB",
+    "license": "私人原檔，未確認公開授權",
+    "reviewer": "天駛 488 Pista (automated source-side trial, not independent rights review)",
+    "redistribution_permission": "unverified",
+    "evidence": {
+      "path": "../../../../../../private-handoff/488-pista/v1-appearance/README.md",
+      "sha256": "38c6caef39f632e975d21892fca4e86048bcbf043fe04f80d7dcb66a623943a6"
+    }
+  }
+}

@@ -1,0 +1,88 @@
+=== Full replay: KAIRO and BRUTE fixture directories not present on this machine ===
+Traceback (most recent call last):
+  File "/workspace/tianshi/qa-gate/replay_fixtures.py", line 38, in <module>
+    with tempfile.TemporaryDirectory() as tmp:r=run(a,Path(tmp))
+                                                ~~~^^^^^^^^^^^^^
+  File "/workspace/tianshi/qa-gate/replay_fixtures.py", line 13, in run
+    m={"schema_version":1,"scope":"body-only","vehicle_id":20,"files":{"baseline_near":ref(ka/'comparison/near.bin'),"candidate_near":ref(ka/'hybrid/near.bin'),"baseline_far":ref(ka/'comparison/far.bin'),"candidate_far":ref(ka/'comparison/far.bin'),"candidate_glb":ref(ka/'near-only-candidate/art/cars/KAIRO-S6-TA.glb')},"evidence":{"sweep":ref(ka/'hybrid-sweep.json')}}
+                                                                                       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/tianshi/qa-gate/replay_fixtures.py", line 6, in ref
+    f=Path(f);return {"path":str(f.resolve()),"sha256":sha(f.read_bytes())}
+                                                           ~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/pathlib/_abc.py", line 625, in read_bytes
+    with self.open(mode='rb') as f:
+         ~~~~~~~~~^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 539, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/tianshi/kairo-s6-ta/comparison/near.bin'
+exit=1
+=== Supplemental F40-only check using unchanged replay_fixtures.out_summary and gate.py; not a full replay ===
+{
+  "F40": {
+    "scope": "full",
+    "result": "FAIL",
+    "release_ready": false,
+    "checks": {
+      "near_integrity": "PASS",
+      "damage_reserve": "FAIL",
+      "near_format": "PASS",
+      "side_axle_mapping": "PASS",
+      "header_plate": "FAIL",
+      "preserved_rig": "NOT_RUN",
+      "topology_regression": "FAIL",
+      "normal_regression": "FAIL",
+      "panels_closed": "NOT_RUN",
+      "far": "PASS",
+      "glb": "NOT_RUN",
+      "dynamic_near": "NOT_RUN",
+      "mechanical_nonregression": "NOT_RUN",
+      "absolute_clearance": "NOT_RUN",
+      "dynamic_far": "NOT_RUN",
+      "absolute_far_clearance": "NOT_RUN",
+      "lod_performance": "NOT_RUN",
+      "absolute_mechanical_clearance": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "optics": "NOT_RUN",
+      "provenance": "NOT_RUN",
+      "visual_review": "NOT_RUN"
+    },
+    "selected_findings": {
+      "damage_reserve": {
+        "status": "FAIL",
+        "detail": "near + 3000 <= 65535",
+        "vertices": 63514,
+        "remaining": 2021,
+        "limit": 62535
+      },
+      "dynamic_near": {
+        "status": "NOT_RUN",
+        "detail": "evidence not supplied"
+      },
+      "optics": {
+        "status": "NOT_RUN",
+        "detail": "evidence not supplied"
+      },
+      "glb": {
+        "status": "NOT_RUN",
+        "detail": "package GLB not supplied"
+      },
+      "runtime": {
+        "status": "NOT_RUN",
+        "detail": "evidence not supplied"
+      }
+    }
+  },
+  "damage_reserve": {
+    "status": "FAIL",
+    "detail": "near + 3000 <= 65535",
+    "vertices": 63514,
+    "remaining": 2021,
+    "limit": 62535
+  },
+  "capacity_boundary": {
+    "62535": true,
+    "62536": false,
+    "63514": false
+  }
+}

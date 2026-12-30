@@ -1,0 +1,114 @@
+{
+  "baseline": {
+    "vertices": 64172,
+    "index_count": 251760,
+    "far_vertices": 10474,
+    "far_index_count": 53244,
+    "pref_car": 17,
+    "near_loaded_sha256": "1efe3de2806d035e392cbe015d16170b05720cc6aa425ff4fe9247995a558bd0",
+    "far_loaded_sha256": "06099ceac9e4c2f2507421ed8f4bb18a5ec2ed406297cd271e547ef8a432387b",
+    "raw_sha256": "1efe3de2806d035e392cbe015d16170b05720cc6aa425ff4fe9247995a558bd0",
+    "gl_errors": [],
+    "js_errors": [],
+    "binding": "captured_response",
+    "capture_source": "local server bytes transmitted to browser",
+    "response_sha256": "1efe3de2806d035e392cbe015d16170b05720cc6aa425ff4fe9247995a558bd0",
+    "response_payload": {
+      "path": "runtime-evidence/baseline-captured-near.bin",
+      "sha256": "1efe3de2806d035e392cbe015d16170b05720cc6aa425ff4fe9247995a558bd0"
+    },
+    "views": {
+      "front": {
+        "image": {
+          "path": "runtime-evidence/baseline-front.png",
+          "sha256": "0aabd7bc98aa7d97688d192bd24eaa315a967d0db565284ed079260f26073dc5"
+        },
+        "camera": 0.785,
+        "light": "same garage quality1 paint#E8E8E8"
+      },
+      "side": {
+        "image": {
+          "path": "runtime-evidence/baseline-side.png",
+          "sha256": "4bbafa72dd69d003ceb1ccc467753647b06bf1a1308cae11e4cb006106e06822"
+        },
+        "camera": 1.57,
+        "light": "same garage quality1 paint#E8E8E8"
+      },
+      "rear": {
+        "image": {
+          "path": "runtime-evidence/baseline-rear.png",
+          "sha256": "e1d720e8738c98041fd88497d1eaef918bfa6a9ac52f1ef3c3f14cf62e4ad8ff"
+        },
+        "camera": 3.9,
+        "light": "same garage quality1 paint#E8E8E8"
+      }
+    },
+    "response_requests": [
+      {
+        "url": "http://127.0.0.1:39191/baseline/Start-17.bin?v=23a52b523e037816",
+        "status": 206
+      },
+      {
+        "url": "http://127.0.0.1:39191/baseline/Start-17.bin?v=23a52b523e037816",
+        "status": 206,
+        "capture_source": "local server bytes transmitted to browser"
+      }
+    ]
+  },
+  "candidate": {
+    "vertices": 55614,
+    "index_count": 229404,
+    "far_vertices": 12223,
+    "far_index_count": 62745,
+    "pref_car": 17,
+    "near_loaded_sha256": "7c9c6626417ea217ecccf18405bc455e289132d93c54a6871570be7c73a2d2b1",
+    "far_loaded_sha256": "4ed335499159e1299798f4f5dfc0091cb100f97ab2702c1aa00b47becbe852a3",
+    "raw_sha256": "7c9c6626417ea217ecccf18405bc455e289132d93c54a6871570be7c73a2d2b1",
+    "gl_errors": [],
+    "js_errors": [],
+    "binding": "captured_response",
+    "capture_source": "local server bytes transmitted to browser",
+    "response_sha256": "7c9c6626417ea217ecccf18405bc455e289132d93c54a6871570be7c73a2d2b1",
+    "response_payload": {
+      "path": "runtime-evidence/candidate-captured-near.bin",
+      "sha256": "7c9c6626417ea217ecccf18405bc455e289132d93c54a6871570be7c73a2d2b1"
+    },
+    "views": {
+      "front": {
+        "image": {
+          "path": "runtime-evidence/candidate-front.png",
+          "sha256": "a45fcb49eeb11d586da2e17e40d08f5bc8400c282fe35ca611f85fbcdc9be99d"
+        },
+        "camera": 0.785,
+        "light": "same garage quality1 paint#E8E8E8"
+      },
+      "side": {
+        "image": {
+          "path": "runtime-evidence/candidate-side.png",
+          "sha256": "b6c27a2fbc77df972e88a800f10405498c2de65a393451b488bba87a5014078c"
+        },
+        "camera": 1.57,
+        "light": "same garage quality1 paint#E8E8E8"
+      },
+      "rear": {
+        "image": {
+          "path": "runtime-evidence/candidate-rear.png",
+          "sha256": "23cbca975431a04fa21e0729c8a05b0af3f9507e5a7ddb5a548dd819c9fd30b2"
+        },
+        "camera": 3.9,
+        "light": "same garage quality1 paint#E8E8E8"
+      }
+    },
+    "response_requests": [
+      {
+        "url": "http://127.0.0.1:39191/candidate/Start-17.bin?v=23a52b523e037816",
+        "status": 206
+      },
+      {
+        "url": "http://127.0.0.1:39191/candidate/Start-17.bin?v=23a52b523e037816",
+        "status": 206,
+        "capture_source": "local server bytes transmitted to browser"
+      }
+    ]
+  }
+}
