@@ -1,0 +1,75 @@
+{
+  "car": "PULSE LM",
+  "index": 8,
+  "catalog": "track.js",
+  "coordinateSystem": "engine: +X driver left, forward -Y, +Z up; metres",
+  "meshes": {
+    "near": {
+      "asset": "media/car8.bin",
+      "container": "Start-08.bin",
+      "offset": 0,
+      "packedBytes": 1001060,
+      "file": "car8.bin",
+      "bytes": 1001060,
+      "checksumVerified": false,
+      "sha256": "cc68cf09952826baf4da2faea60e32a0b16e49d5f1c4d456ecf6e252dc779c1e"
+    },
+    "far": {
+      "asset": "media/far8.bin",
+      "container": "Mesh-1.bin",
+      "offset": 382627,
+      "packedBytes": 154233,
+      "file": "far8.bin",
+      "bytes": 270212,
+      "checksumVerified": true,
+      "sha256": "9a393412a0dc26c726a88a427a14404892d550650b7f557486d9043184835598"
+    }
+  },
+  "relatedAssets": {
+    "media/aft8.webp": [
+      "Garage-2.bin",
+      123756,
+      92716
+    ],
+    "media/car8.bin": [
+      "Start-08.bin",
+      0,
+      1001060
+    ],
+    "media/dl8.webp": [
+      "Garage-2.bin",
+      335540,
+      29486
+    ],
+    "media/dr8.webp": [
+      "Garage-2.bin",
+      433234,
+      30372
+    ],
+    "media/far8.bin": [
+      "Mesh-1.bin",
+      382627,
+      154233
+    ],
+    "media/show8.webp": [
+      "Garage-2.bin",
+      623062,
+      99774
+    ],
+    "media/tail8.webp": [
+      "Garage-2.bin",
+      843678,
+      39726
+    ],
+    "media/tl8.webp": [
+      "Garage-2.bin",
+      1252322,
+      25568
+    ],
+    "media/tr8.webp": [
+      "Garage-2.bin",
+      1331748,
+      25184
+    ]
+  }
+}
