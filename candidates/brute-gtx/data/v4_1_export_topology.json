@@ -1,0 +1,218 @@
+{
+  "v3_near": {
+    "BG21_Body_Main": {
+      "boundary": 0,
+      "nonmanifold": 134
+    },
+    "BG21_Hood": {
+      "boundary": 0,
+      "nonmanifold": 4
+    },
+    "BG21_Door_L": {
+      "boundary": 0,
+      "nonmanifold": 15
+    },
+    "BG21_Door_R": {
+      "boundary": 0,
+      "nonmanifold": 0
+    },
+    "BG21_Trunk": {
+      "boundary": 0,
+      "nonmanifold": 0
+    },
+    "BG21_FenderFlare_FL": {
+      "boundary": 0,
+      "nonmanifold": 2
+    },
+    "BG21_FenderFlare_FR": {
+      "boundary": 0,
+      "nonmanifold": 15
+    },
+    "BG21_FenderFlare_RL": {
+      "boundary": 0,
+      "nonmanifold": 12
+    },
+    "BG21_FenderFlare_RR": {
+      "boundary": 0,
+      "nonmanifold": 17
+    }
+  },
+  "v3_far": {
+    "BG21_Body_Main": {
+      "boundary": 0,
+      "nonmanifold": 0
+    },
+    "BG21_Hood": {
+      "boundary": 0,
+      "nonmanifold": 1
+    },
+    "BG21_Door_L": {
+      "boundary": 0,
+      "nonmanifold": 0
+    },
+    "BG21_Door_R": {
+      "boundary": 0,
+      "nonmanifold": 0
+    },
+    "BG21_Trunk": {
+      "boundary": 0,
+      "nonmanifold": 0
+    },
+    "BG21_FenderFlare_FL": {
+      "boundary": 0,
+      "nonmanifold": 0
+    },
+    "BG21_FenderFlare_FR": {
+      "boundary": 0,
+      "nonmanifold": 0
+    },
+    "BG21_FenderFlare_RL": {
+      "boundary": 0,
+      "nonmanifold": 0
+    },
+    "BG21_FenderFlare_RR": {
+      "boundary": 0,
+      "nonmanifold": 0
+    }
+  },
+  "v4_near": {
+    "BG21_Body_Main": {
+      "boundary": 0,
+      "nonmanifold": 0
+    },
+    "BG21_Hood": {
+      "boundary": 0,
+      "nonmanifold": 4
+    },
+    "BG21_Door_L": {
+      "boundary": 0,
+      "nonmanifold": 8
+    },
+    "BG21_Door_R": {
+      "boundary": 0,
+      "nonmanifold": 0
+    },
+    "BG21_Trunk": {
+      "boundary": 0,
+      "nonmanifold": 0
+    },
+    "BG21_FenderFlare_FL": {
+      "boundary": 0,
+      "nonmanifold": 0
+    },
+    "BG21_FenderFlare_FR": {
+      "boundary": 0,
+      "nonmanifold": 0
+    },
+    "BG21_FenderFlare_RL": {
+      "boundary": 0,
+      "nonmanifold": 0
+    },
+    "BG21_FenderFlare_RR": {
+      "boundary": 0,
+      "nonmanifold": 0
+    }
+  },
+  "v4_far": {
+    "BG21_Body_Main": {
+      "boundary": 0,
+      "nonmanifold": 0
+    },
+    "BG21_Hood": {
+      "boundary": 0,
+      "nonmanifold": 0
+    },
+    "BG21_Door_L": {
+      "boundary": 0,
+      "nonmanifold": 0
+    },
+    "BG21_Door_R": {
+      "boundary": 0,
+      "nonmanifold": 0
+    },
+    "BG21_Trunk": {
+      "boundary": 0,
+      "nonmanifold": 0
+    },
+    "BG21_FenderFlare_FL": null,
+    "BG21_FenderFlare_FR": null,
+    "BG21_FenderFlare_RL": null,
+    "BG21_FenderFlare_RR": null
+  },
+  "v41_near": {
+    "BG21_Body_Main": {
+      "boundary": 0,
+      "nonmanifold": 134
+    },
+    "BG21_Hood": {
+      "boundary": 0,
+      "nonmanifold": 4
+    },
+    "BG21_Door_L": {
+      "boundary": 0,
+      "nonmanifold": 15
+    },
+    "BG21_Door_R": {
+      "boundary": 0,
+      "nonmanifold": 0
+    },
+    "BG21_Trunk": {
+      "boundary": 0,
+      "nonmanifold": 0
+    },
+    "BG21_FenderFlare_FL": {
+      "boundary": 0,
+      "nonmanifold": 2
+    },
+    "BG21_FenderFlare_FR": {
+      "boundary": 0,
+      "nonmanifold": 15
+    },
+    "BG21_FenderFlare_RL": {
+      "boundary": 0,
+      "nonmanifold": 12
+    },
+    "BG21_FenderFlare_RR": {
+      "boundary": 0,
+      "nonmanifold": 17
+    }
+  },
+  "v41_far": {
+    "BG21_Body_Main": {
+      "boundary": 0,
+      "nonmanifold": 0
+    },
+    "BG21_Hood": {
+      "boundary": 0,
+      "nonmanifold": 1
+    },
+    "BG21_Door_L": {
+      "boundary": 0,
+      "nonmanifold": 0
+    },
+    "BG21_Door_R": {
+      "boundary": 0,
+      "nonmanifold": 0
+    },
+    "BG21_Trunk": {
+      "boundary": 0,
+      "nonmanifold": 0
+    },
+    "BG21_FenderFlare_FL": {
+      "boundary": 0,
+      "nonmanifold": 0
+    },
+    "BG21_FenderFlare_FR": {
+      "boundary": 0,
+      "nonmanifold": 0
+    },
+    "BG21_FenderFlare_RL": {
+      "boundary": 0,
+      "nonmanifold": 0
+    },
+    "BG21_FenderFlare_RR": {
+      "boundary": 0,
+      "nonmanifold": 0
+    }
+  }
+}

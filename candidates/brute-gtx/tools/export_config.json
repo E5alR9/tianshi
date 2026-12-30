@@ -49,8 +49,8 @@
     "BRUTE GTX · Registration": 28
   },
   "farDecimate": {
-    "bodyRatio": 0.3,
-    "wheelRatio": 0.38,
+    "bodyRatio": 0.28,
+    "wheelRatio": 0.36,
     "caliperRatio": 0.55,
     "interiorRatio": 0.25,
     "preserveRegistration": true,
@@ -60,10 +60,10 @@
     "vertexMergeThresholdM": 0,
     "note": "No vertex cluster quantization or merging on export; coordinates quantized directly to int16 (0.1 mm). Role 28 Registration copied verbatim from baseline."
   },
-  "milestone": "v3-fix",
-  "builderScript": "candidates/brute-gtx/tools/build_v3.py",
+  "milestone": "v4.1-arch-detail-restore",
+  "builderScript": "candidates/brute-gtx/tools/build_v4_1.py",
   "normalExport": "evaluated corner_normals (preserves WeightedNormal and sharp creases)",
-  "selfCheckScript": "candidates/brute-gtx/tools/self_check_v3.py",
+  "selfCheckScript": "candidates/brute-gtx/tools/self_check_v4_1.py",
   "detachablePanels": [
     "BG21_Hood",
     "BG21_Door_L",

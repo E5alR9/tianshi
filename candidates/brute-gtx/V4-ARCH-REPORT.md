@@ -1,3 +1,5 @@
+> 更正（v4.1）：本文件記錄的 v4 數值達成方式包含過度減面，且 far 省略了輪拱外擴件與內襯；可見拱口也有改變。原 self_check_v4.py 未實際套用 Ackermann，其他旋轉件也未分開量測。請以 [V4.1-ARCH-REPORT.md](V4.1-ARCH-REPORT.md) 為準。
+
 # BRUTE GTX（車位 21）v4-arch-fix 實測與驗收報告
 
 - **基準來源**：`/workspace/tianshi/private-handoff/brute-gtx/v3-fix/BRUTE-GTX-v3.blend`
