@@ -1033,7 +1033,7 @@ function rtScene(s,cam,group){
  if(!rtHybrid.active)return false;
  // The static triangle BVH atlas stores intact meshes. Do not trace a phantom
  // undamaged silhouette for a dented car; the deformed car renders normally.
- const candidates=[me,...group.filter(c=>c!==me).sort((a,b)=>Math.abs(a.d-me.d)-Math.abs(b.d-me.d))].filter(c=>!c.damage?.length&&!externalAvailable(c.model.i)).slice(0,3);
+ const candidates=[me,...group.filter(c=>c!==me).sort((a,b)=>Math.abs(a.d-me.d)-Math.abs(b.d-me.d))].filter(c=>!c.damage?.length&&!c.vantaWingDetached&&!externalAvailable(c.model.i)).slice(0,3);
  rtHybrid.cars=candidates.map(c=>{
   const pose=carPose(t,c,cam),axes=[[1,0,0],[0,1,0],[0,0,1]].map(a=>pose.mat(a));
   const basis=[0,1,2].map(i=>axes.map(a=>a[i]));
@@ -1613,11 +1613,60 @@ function ext2Program(){
  }catch(e){ext2Failed=true;console.warn('X5 external PBR raster fallback: '+e.message);return null;}
 }
 
-function renderCar(id,r,u,d,center,lens,wheel=0,brake=0,jet=0,night=0,reflection=false,ai=false,driver=null,heading=0,tunnel=false,dt=0,cameraPitch=0,studioEnv=null,studioHDR=false,studioShadow=null,cabin=false,studioNative=null){
+let vantaWingPartition=null;
+function vantaWingGPU(){
+ const q=vantaWingPartition;if(!q||!ready||gl.isContextLost())return null;
+ if(q.generation===glGeneration&&q.buffers)return q.buffers;
+ const out={};
+ for(const [tier,rec] of Object.entries(q.raw)){
+  const {bytes,info}=rec,n=info.vertexCount,Index=packedIndexBytes(bytes)===4?Uint32Array:Uint16Array,ix=new Index(bytes,20+n*12,info.triangleCount*3),verts=new DataView(bytes,20,n*12),chosen=new Set(info.wingTriangleIds);
+  if(chosen.size!==info.wingTriangleCount)throw Error('wing ownership duplicate');
+  const wing=new Index(chosen.size*3),body=new Index(ix.length-wing.length);let wi=0,bi=0;
+  for(let t=0;t<info.triangleCount;t++){
+   const tri=ix.subarray(t*3,t*3+3);if(chosen.has(t)){
+    for(const v of tri){const group=verts.getUint8(v*12+10),mat=verts.getUint8(v*12+9);if(group!==0||[25,26,27,28].includes(mat))throw Error('wing cannot own wheel/plate')}
+    wing.set(tri,wi);wi+=3
+   }else{body.set(tri,bi);bi+=3}
+  }
+  const uploadIndex=arr=>{const eb=gl.createBuffer();if(!eb)throw Error('wing index buffer');gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,eb);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,arr,gl.STATIC_DRAW);return {i:eb,count:arr.length}};
+  out[tier]={wing:uploadIndex(wing),body:uploadIndex(body),vertexCount:n,triangleCount:info.triangleCount};
+ }
+ q.generation=glGeneration;q.buffers=out;return out
+}
+async function prepareVantaWingPrototype(){
+ if(!ready||externalAvailable(0)||currentCustomRim(0,null)||!globalThis.crypto?.subtle)return false;
+ const meta=window.TianshiRigid?.vantaWingMetadata;if(meta?.model!==0||meta?.version!==1)return false;
+ const raw={};for(const [tier,near] of [['near',true],['far',false]]){
+  const bytes=await mesh(0,near),info=meta.lods[tier],sha=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');
+  if(sha!==info.sha256||packedIndexBytes(bytes)!==2)return false;
+  const h=new Uint32Array(bytes,0,2);if(h[0]!==info.vertexCount||h[1]!==info.triangleCount*3)return false;raw[tier]={bytes,info}
+ }
+ // A separately identified 32-bit assembly preserves the actual cinema body.
+ // Only fetch this expensive mesh for Highest; other tiers remain near/far.
+ if(pref.quality>=4&&meta.lods.cinema&&gl.getExtension('OES_element_index_uint')){
+  const key='media/cinema0.bin';if(!meshData.has(key))meshData.set(key,assets.read(key,true).then(b=>b.arrayBuffer()).catch(e=>{meshData.delete(key);throw e}));
+  const bytes=await meshData.get(key),info=meta.lods.cinema,sha=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');
+  if(sha!==info.sha256||packedIndexBytes(bytes)!==4)return false;raw.cinema={bytes,info}
+ }
+ if(!vantaWingPartition||vantaWingPartition.generation!==glGeneration||raw.cinema&&!vantaWingPartition.raw.cinema){
+  if(vantaWingPartition?.generation===glGeneration)for(const l of Object.values(vantaWingPartition.buffers||{})){gl.deleteBuffer(l.wing.i);gl.deleteBuffer(l.body.i)}
+  vantaWingPartition={raw,generation:-1,buffers:null}
+ }
+ return !!vantaWingGPU()
+}
+function wingMesh(entry,distant,detached,piece,requested){
+ const available=vantaWingGPU(),tier=distant||!entry.near?'far':requested===entry.cinema&&available?.cinema?'cinema':'near',base=entry[tier],parts=available?.[tier];
+ if(!base||!parts||base.vertexCount!==parts.vertexCount||base.count!==parts.triangleCount*3)return null;
+ const mask=piece?parts.wing:detached?parts.body:null;if(!mask)return base;
+ if(mask.base!==base){mask.base=base;mask.mesh={...base,i:mask.i,count:mask.count}}return mask.mesh
+}
+function renderCar(id,r,u,d,center,lens,wheel=0,brake=0,jet=0,night=0,reflection=false,ai=false,driver=null,heading=0,tunnel=false,dt=0,cameraPitch=0,studioEnv=null,studioHDR=false,studioShadow=null,cabin=false,studioNative=null,wingPiece=false){
  const entry=buffers[id],base=vehicleMesh(id,ai);
  const extModel=externalAvailable(id),projected=Math.abs(lens[0])*Math.max(screenEl.width,screenEl.clientWidth||0)*2.6/Math.max(.1,center[2]);
  const distant=ai&&center[2]>(light?15:qualityProfile().lod)&&(!extModel||projected<180);
- const damage=damagedGeometry(distant?entry.far:base,driver,distant,ai),buf=damage.mesh;
+ const optedWing=id===0&&driver?.vantaWingEnabled&&(driver.vantaWingDetached||wingPiece),wing=optedWing?wingMesh(entry,distant,driver.vantaWingDetached,wingPiece,base):null;
+ if(wingPiece&&!wing)return;
+ const damage=wing?{mesh:wing,cap:.07}:damagedGeometry(distant?entry.far:base,driver,distant,ai),buf=damage.mesh;
  const rimStyle=currentCustomRim(id,driver,ai),customRim=rimStyle?getRimDraw(buf,id,rimStyle):null;
  if(!distant&&!entry.near)wantNear(id);
  let ext=null,p=studioNative&&!driver&&id===0&&pref.quality===4&&!externalMobile()?studioNative.glassProgram||CP:CP;const v2=externalRecords.get(id)?.desc?.v===2;
@@ -1626,15 +1675,15 @@ function renderCar(id,r,u,d,center,lens,wheel=0,brake=0,jet=0,night=0,reflection
  p.a('aPos',3,gl.SHORT,false,12,0);p.a('aNor',3,gl.BYTE,true,12,6);p.a('aMat',2,gl.UNSIGNED_BYTE,false,12,9);
  if(!v2)ext=externalFor(id,buf,entry,ai,distant);externalBind(p,ext);if(ext?.rec.desc.v===2){p.unit('uExtMRTex',6);p.unit('uExtNormalTex',7);p.u('uExtV2',1);}
  if(customRim&&!ext){p.u('uExternalRig',1);for(let i=0;i<4;i++)p.u('uExtHub['+i+']',...customRim.meta[i].center)}
- bindDents(p,driver,buf,damage.cap);p.u('uRigid',driver?.phys?1:0);
- if(driver?.phys){
+ bindDents(p,driver,buf,damage.cap);p.u('uRigid',driver?.phys&&!wingPiece?1:0);
+ if(driver?.phys&&!wingPiece){
   for(let j=0;j<4;j++){
    const w=driver.phys.wheels[j];p.u('uRigidCenter['+j+']',...w.center);p.u('uRigidRest['+j+']',...w.rest);p.u('uRigidRotation['+j+']',...w.rotation);p.u('uRigidKnuckle['+j+']',...w.knuckle)
   }
  }
  p.u('uCinema',buf.filmMaterials?1:0);p.u('uDetailMesh',buf.cinema||ext?1:0);p.u('uPhysical',pref.quality>=3?1:0);p.u('uAxle',...buf.ax);p.u('uRight',...r);p.u('uUp',...u);p.u('uLook',...d);p.u('uCenter',...center);
  p.u('uDynamics',driver?.rack||0,driver?.lean||0,driver?.heave||0,base.halfWidth);
- p.u('uPitch',driver?bodyPitch(scene.track,driver):0);
+ p.u('uPitch',driver&&!wingPiece?bodyPitch(scene.track,driver):0);
  p.u('uMotion',driver?.d||0,heading,driver?1+(driver.raceIllumination?.tunnel??+tunnel):0);
  const track=scene?.track;
  const local=driver&&scene?.probe.available&&pref.quality>0&&!light;
@@ -1986,7 +2035,16 @@ function gridCamera(s,chase,width=W,height=H,live=false){
 // Shot changes are intentional cuts; the simulation and results are untouched.
 function postFinishCamera(s,width=W,height=H){
  const t=s.track,m=s.me,a=m.phys?.origin||t.view(m.d,m.x,m.y+m.ramp+.009),stamp=max(0,s.postElapsed||0);
- const duration=4.6,scene=floor(stamp/duration),shot=mod(scene,6),phase=mod(stamp,duration)/duration;
+ const duration=4.6,scene=floor(stamp/duration),phase=mod(stamp,duration)/duration;
+ // A shuffled six-shot bag per race guarantees diversity without immediate repeats.
+ const sequence=s.finishShotSequence??(s.finishShotSequence=[]);
+ while(sequence.length<=scene){
+  const bag=[0,1,2,3,4,5];
+  for(let i=bag.length-1;i>0;i--){const j=floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}
+  if(sequence.length&&sequence[sequence.length-1]===bag[0])[bag[0],bag[1]]=[bag[1],bag[0]];
+  sequence.push(...bag)
+ }
+ const shot=sequence[scene];
  const ease=phase*phase*(3-2*phase),tall=width<height,prev=s.finishCamera;
  const dt=prev&&stamp>=prev.time?min(.12,stamp-prev.time):0;
  const same=prev&&prev.scene===scene&&stamp>=prev.time;
@@ -2635,6 +2693,12 @@ function viewRace(s,dt){
    if(rt){CP.use();rtBind(CP,cam,c)}
    renderCar(c.model.i,mat(cam.r),mat(cam.u),mat(cam.f),v,cam.lens,c.spin,c.drift>0||c.braking,c.turbo,visual.night,false,c!==m,c,cam.y,isTunnel(t,c.d),dt,cam.pitch,null,false,null,cam.cabin&&c===m);
    if(fade)gl.disable(gl.BLEND)
+  }
+  if(s.vantaWingReady&&s.rigid)for(const piece of s.rigid.panelDebris||[]){
+   const owner=s.cars.find(c=>c.i===piece.owner),v=cam.view(piece.origin);if(!owner||v[2]<.2||v[2]>qualityProfile().lod*2.5)continue;
+   const mat=o=>piece.basis.map(axis=>dot(o,axis)),driver={model:owner.model,livery:owner.livery,vantaWingEnabled:true,vantaWingDetached:true,phys:{origin:piece.origin,basis:piece.basis},d:owner.d,x:owner.x,v:0,damage:piece.events,damageRevision:0,raceIllumination:owner.raceIllumination};
+   if(rt){CP.use();rtBind(CP,cam,driver)}
+   renderCar(0,mat(cam.r),mat(cam.u),mat(cam.f),v,cam.lens,0,0,0,visual.night,false,v[2]>qualityProfile().lod,driver,cam.y,false,0,cam.pitch,null,false,null,false,null,true)
   }
   if(s.rigid)rigidNitroFX.draw(s,cam,cam.firstPerson?group.filter(c=>c!==m):group);
   }finally{CP=baseCP;WP=baseWP;}

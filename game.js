@@ -855,8 +855,8 @@ function config(back=closePanel){
  listen('driveStyle',i=>{pref.auto=!!i;if(sim){controls();resize();viewRace(sim,0)}persist();config(back)});
  listen('perfToggle',i=>{pref.fps=!!i;fpsStart=0;persist();config(back)});
  if(!sim)listen('level',i=>{pref.aiMixed=i===0;if(i>0)pref.level=i-1;persist();config(back)});
- listen('rayTraceToggle',i=>{pref.rayTrace=!!i;if(i)pref.quality=4;renderScale=1;lowTime=fastTime=0;light=false;persist();resize();if(sim)viewRace(sim,0);config(back)});
- listen('quality',i=>{pref.quality=i;renderScale=1;lowTime=fastTime=0;light=false;persist();resize();if(sim)viewRace(sim,0);config(back)});
+ listen('rayTraceToggle',i=>{pref.rayTrace=!!i;if(i)pref.quality=4;renderScale=1;lowTime=fastTime=0;light=false;persist();resize();if(sim){viewRace(sim,0);if(pref.quality>=4&&sim.rigid&&sim.me.model.i===0)prepareVantaWingPrototype().then(()=>{if(sim)viewRace(sim,0)}).catch(()=>{})}config(back)});
+ listen('quality',i=>{pref.quality=i;renderScale=1;lowTime=fastTime=0;light=false;persist();resize();if(sim){viewRace(sim,0);if(pref.quality>=4&&sim.rigid&&sim.me.model.i===0)prepareVantaWingPrototype().then(()=>{if(sim)viewRace(sim,0)}).catch(()=>{})}config(back)});
  listen('cam',i=>{pref.camera=i;persist();config(back)});
  listen('snd',i=>{pref.sound=!!i;setSound();if(pref.sound)enableSound();persist();config(back)});$('done').onclick=back;
  fixedDialog('settings',$('done').parentElement,scroll);
@@ -1068,6 +1068,10 @@ async function startRace(netRace=null,trial=false,environmentOverride=null,repla
    if(!live())return null;
    if(hashes[0]!=='e34c539bccf08af867ec02936bd500c822570f6c098d20c96aab05690db46abd'||hashes[1]!=='4ebed5b33acad151c03dd9b3f0a21550a85ff1db0ea0e5229cd23471499ed221'||hashes[2]!=='6a0d014c977e2af40939e0edb9a6077f5b66ba7958b5db9f85c2ce4ebeac13ac')throw Error('E30_PAIR_MISMATCH');
    prepared.e30PairRevision='e30-f-6a0d014c-e34c539b-4ebed5b3';
+  }
+ if(real&&prepared.me.model.i===0){
+   try{prepared.vantaWingReady=await bounded(prepareVantaWingPrototype(),12000)}catch(e){prepared.vantaWingReady=false;console.warn('VANTA wing candidate unavailable',e.message)}
+   if(!live())return null;
   }
  if(real){try{if(trial===true||pref.mode===3&&!trial?.sprint||trial?.longRoute&&sim.mode===3){sim.mode=3;sim.count=trial===true?0:3}sim.rigid=window.TianshiRigid.mode(sim)}catch(e){throw e}}
 
