@@ -1,0 +1,930 @@
+{
+  "near": {
+    "passed": true,
+    "sha256": "cada3ff4b85d7be5ac6ed4e75524679c9e75198c8c4de8cef7b17d3292de002b",
+    "bytes": 1258412,
+    "vertices": 63514,
+    "uniqueVertices": 57704,
+    "triangles": 82704,
+    "indexType": "uint16",
+    "header": [
+      1.225000023841858,
+      1.225000023841858,
+      0.33500000834465027
+    ],
+    "headerBytesUnchanged": true,
+    "zeroNormals": 0,
+    "degenerate": 0,
+    "badIndices": 0,
+    "flippedFaces": 0,
+    "mixedGroupOrRoleFaces": 0,
+    "rotatingRole12Vertices": 0,
+    "rotatingRole12Faces": 0,
+    "caliperRole12Faces": {
+      "5": 43,
+      "6": 43,
+      "7": 43,
+      "8": 43
+    },
+    "plateFaces": 4,
+    "groups": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "bboxMin": [
+      -0.9848,
+      -2.205,
+      0.0
+    ],
+    "bboxMax": [
+      0.9848,
+      2.153,
+      1.1231
+    ],
+    "before": {
+      "2": {
+        "label": "左前",
+        "center": [
+          0.797,
+          -1.225,
+          0.335
+        ],
+        "tireBottomMm": 0.0,
+        "tireTopMm": 670.0,
+        "verticalRadiusMm": 335.0,
+        "maxRadialMm": 335.045,
+        "widthMm": 242.6,
+        "archTopMm": 690.1,
+        "archGapMm": 20.1
+      },
+      "1": {
+        "label": "右前",
+        "center": [
+          -0.797,
+          -1.225,
+          0.335
+        ],
+        "tireBottomMm": 0.0,
+        "tireTopMm": 670.0,
+        "verticalRadiusMm": 335.0,
+        "maxRadialMm": 335.045,
+        "widthMm": 242.6,
+        "archTopMm": 690.1,
+        "archGapMm": 20.1
+      },
+      "4": {
+        "label": "左後",
+        "center": [
+          0.803,
+          1.225,
+          0.335
+        ],
+        "tireBottomMm": 0.0,
+        "tireTopMm": 670.0,
+        "verticalRadiusMm": 335.0,
+        "maxRadialMm": 335.045,
+        "widthMm": 331.6,
+        "archTopMm": 697.0,
+        "archGapMm": 27.0
+      },
+      "3": {
+        "label": "右後",
+        "center": [
+          -0.803,
+          1.225,
+          0.335
+        ],
+        "tireBottomMm": 0.0,
+        "tireTopMm": 670.0,
+        "verticalRadiusMm": 335.0,
+        "maxRadialMm": 335.045,
+        "widthMm": 331.6,
+        "archTopMm": 697.0,
+        "archGapMm": 27.0
+      }
+    },
+    "after": {
+      "2": {
+        "label": "左前",
+        "center": [
+          0.797,
+          -1.225,
+          0.3139
+        ],
+        "tireBottomMm": 0.0,
+        "tireTopMm": 627.8,
+        "verticalRadiusMm": 313.9,
+        "maxRadialMm": 313.955,
+        "widthMm": 242.6,
+        "archTopMm": 640.8,
+        "archGapMm": 13.0
+      },
+      "1": {
+        "label": "右前",
+        "center": [
+          -0.797,
+          -1.225,
+          0.3139
+        ],
+        "tireBottomMm": 0.0,
+        "tireTopMm": 627.8,
+        "verticalRadiusMm": 313.9,
+        "maxRadialMm": 313.955,
+        "widthMm": 242.6,
+        "archTopMm": 640.8,
+        "archGapMm": 13.0
+      },
+      "4": {
+        "label": "左後",
+        "center": [
+          0.803,
+          1.225,
+          0.33315
+        ],
+        "tireBottomMm": 0.0,
+        "tireTopMm": 666.3,
+        "verticalRadiusMm": 333.15,
+        "maxRadialMm": 333.2,
+        "widthMm": 331.6,
+        "archTopMm": 679.3,
+        "archGapMm": 13.0
+      },
+      "3": {
+        "label": "右後",
+        "center": [
+          -0.803,
+          1.225,
+          0.33315
+        ],
+        "tireBottomMm": 0.0,
+        "tireTopMm": 666.3,
+        "verticalRadiusMm": 333.15,
+        "maxRadialMm": 333.2,
+        "widthMm": 331.6,
+        "archTopMm": 679.3,
+        "archGapMm": 13.0
+      }
+    },
+    "movingParts": {
+      "1": {
+        "disc": {
+          "vertices": 192,
+          "deltaMinMm": [
+            0.0,
+            0.0,
+            -21.1
+          ],
+          "deltaMaxMm": [
+            0.0,
+            0.0,
+            -21.1
+          ],
+          "beforeCenterMm": [
+            -807.2,
+            -1225.0,
+            335.0
+          ],
+          "afterCenterMm": [
+            -807.2,
+            -1225.0,
+            313.9
+          ]
+        },
+        "caliper": {
+          "vertices": 126,
+          "deltaMinMm": [
+            0.0,
+            0.0,
+            -21.1
+          ],
+          "deltaMaxMm": [
+            0.0,
+            0.0,
+            -21.1
+          ],
+          "beforeCenterMm": [
+            -827.8,
+            -1102.0,
+            334.5
+          ],
+          "afterCenterMm": [
+            -827.8,
+            -1102.0,
+            313.4
+          ]
+        },
+        "rimAndOther": {
+          "vertices": 1996,
+          "deltaMinMm": [
+            0.0,
+            0.0,
+            -21.1
+          ],
+          "deltaMaxMm": [
+            0.0,
+            0.0,
+            -21.1
+          ],
+          "beforeCenterMm": [
+            -800.7,
+            -1225.0,
+            335.0
+          ],
+          "afterCenterMm": [
+            -800.7,
+            -1225.0,
+            313.9
+          ]
+        }
+      },
+      "2": {
+        "disc": {
+          "vertices": 192,
+          "deltaMinMm": [
+            0.0,
+            0.0,
+            -21.1
+          ],
+          "deltaMaxMm": [
+            0.0,
+            0.0,
+            -21.1
+          ],
+          "beforeCenterMm": [
+            807.2,
+            -1225.0,
+            335.0
+          ],
+          "afterCenterMm": [
+            807.2,
+            -1225.0,
+            313.9
+          ]
+        },
+        "caliper": {
+          "vertices": 126,
+          "deltaMinMm": [
+            0.0,
+            0.0,
+            -21.1
+          ],
+          "deltaMaxMm": [
+            0.0,
+            0.0,
+            -21.1
+          ],
+          "beforeCenterMm": [
+            827.8,
+            -1102.0,
+            334.5
+          ],
+          "afterCenterMm": [
+            827.8,
+            -1102.0,
+            313.4
+          ]
+        },
+        "rimAndOther": {
+          "vertices": 1996,
+          "deltaMinMm": [
+            0.0,
+            0.0,
+            -21.1
+          ],
+          "deltaMaxMm": [
+            0.0,
+            0.0,
+            -21.1
+          ],
+          "beforeCenterMm": [
+            800.7,
+            -1225.0,
+            335.0
+          ],
+          "afterCenterMm": [
+            800.7,
+            -1225.0,
+            313.9
+          ]
+        }
+      },
+      "3": {
+        "disc": {
+          "vertices": 192,
+          "deltaMinMm": [
+            0.0,
+            0.0,
+            -1.9
+          ],
+          "deltaMaxMm": [
+            0.0,
+            0.0,
+            -1.9
+          ],
+          "beforeCenterMm": [
+            -823.8,
+            1225.0,
+            335.0
+          ],
+          "afterCenterMm": [
+            -823.8,
+            1225.0,
+            333.1
+          ]
+        },
+        "caliper": {
+          "vertices": 126,
+          "deltaMinMm": [
+            0.0,
+            0.0,
+            -1.9
+          ],
+          "deltaMaxMm": [
+            0.0,
+            0.0,
+            -1.9
+          ],
+          "beforeCenterMm": [
+            -905.4,
+            1348.0,
+            334.5
+          ],
+          "afterCenterMm": [
+            -905.4,
+            1348.0,
+            332.6
+          ]
+        },
+        "rimAndOther": {
+          "vertices": 1996,
+          "deltaMinMm": [
+            0.0,
+            0.0,
+            -1.9
+          ],
+          "deltaMaxMm": [
+            0.0,
+            0.0,
+            -1.9
+          ],
+          "beforeCenterMm": [
+            -807.2,
+            1225.0,
+            335.0
+          ],
+          "afterCenterMm": [
+            -807.2,
+            1225.0,
+            333.1
+          ]
+        }
+      },
+      "4": {
+        "disc": {
+          "vertices": 192,
+          "deltaMinMm": [
+            0.0,
+            0.0,
+            -1.9
+          ],
+          "deltaMaxMm": [
+            0.0,
+            0.0,
+            -1.9
+          ],
+          "beforeCenterMm": [
+            823.8,
+            1225.0,
+            335.0
+          ],
+          "afterCenterMm": [
+            823.8,
+            1225.0,
+            333.1
+          ]
+        },
+        "caliper": {
+          "vertices": 126,
+          "deltaMinMm": [
+            0.0,
+            0.0,
+            -1.9
+          ],
+          "deltaMaxMm": [
+            0.0,
+            0.0,
+            -1.9
+          ],
+          "beforeCenterMm": [
+            905.4,
+            1348.0,
+            334.5
+          ],
+          "afterCenterMm": [
+            905.4,
+            1348.0,
+            332.6
+          ]
+        },
+        "rimAndOther": {
+          "vertices": 1996,
+          "deltaMinMm": [
+            0.0,
+            0.0,
+            -1.9
+          ],
+          "deltaMaxMm": [
+            0.0,
+            0.0,
+            -1.9
+          ],
+          "beforeCenterMm": [
+            807.2,
+            1225.0,
+            335.0
+          ],
+          "afterCenterMm": [
+            807.2,
+            1225.0,
+            333.1
+          ]
+        }
+      }
+    }
+  },
+  "far": {
+    "passed": true,
+    "sha256": "b9df5a04fbfec81976dd10b87b6a311fb9ef40fea520f926e21a61f2634c9bd6",
+    "bytes": 343730,
+    "vertices": 17869,
+    "uniqueVertices": 16589,
+    "triangles": 21547,
+    "indexType": "uint16",
+    "header": [
+      1.225000023841858,
+      1.225000023841858,
+      0.33500000834465027
+    ],
+    "headerBytesUnchanged": true,
+    "zeroNormals": 0,
+    "degenerate": 0,
+    "badIndices": 0,
+    "flippedFaces": 0,
+    "mixedGroupOrRoleFaces": 0,
+    "rotatingRole12Vertices": 0,
+    "rotatingRole12Faces": 0,
+    "caliperRole12Faces": {
+      "5": 43,
+      "6": 43,
+      "7": 43,
+      "8": 43
+    },
+    "plateFaces": 4,
+    "groups": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "bboxMin": [
+      -0.9848,
+      -2.2048,
+      0.0
+    ],
+    "bboxMax": [
+      0.9848,
+      2.153,
+      1.1233
+    ],
+    "before": {
+      "2": {
+        "label": "左前",
+        "center": [
+          0.797,
+          -1.225,
+          0.335
+        ],
+        "tireBottomMm": 6.6,
+        "tireTopMm": 663.4,
+        "verticalRadiusMm": 328.4,
+        "maxRadialMm": 336.524,
+        "widthMm": 242.2,
+        "archTopMm": 688.72,
+        "archGapMm": 25.32
+      },
+      "1": {
+        "label": "右前",
+        "center": [
+          -0.797,
+          -1.225,
+          0.335
+        ],
+        "tireBottomMm": 6.6,
+        "tireTopMm": 663.4,
+        "verticalRadiusMm": 328.4,
+        "maxRadialMm": 336.524,
+        "widthMm": 242.2,
+        "archTopMm": 687.92,
+        "archGapMm": 24.52
+      },
+      "4": {
+        "label": "左後",
+        "center": [
+          0.803,
+          1.225,
+          0.335
+        ],
+        "tireBottomMm": 6.9,
+        "tireTopMm": 663.1,
+        "verticalRadiusMm": 328.1,
+        "maxRadialMm": 336.565,
+        "widthMm": 331.6,
+        "archTopMm": 695.81,
+        "archGapMm": 32.71
+      },
+      "3": {
+        "label": "右後",
+        "center": [
+          -0.803,
+          1.225,
+          0.335
+        ],
+        "tireBottomMm": 6.9,
+        "tireTopMm": 663.1,
+        "verticalRadiusMm": 328.1,
+        "maxRadialMm": 336.565,
+        "widthMm": 331.6,
+        "archTopMm": 695.81,
+        "archGapMm": 32.71
+      }
+    },
+    "after": {
+      "2": {
+        "label": "左前",
+        "center": [
+          0.797,
+          -1.225,
+          0.3139
+        ],
+        "tireBottomMm": 0.0,
+        "tireTopMm": 627.8,
+        "verticalRadiusMm": 313.9,
+        "maxRadialMm": 313.93,
+        "widthMm": 242.2,
+        "archTopMm": 639.57,
+        "archGapMm": 11.77
+      },
+      "1": {
+        "label": "右前",
+        "center": [
+          -0.797,
+          -1.225,
+          0.3139
+        ],
+        "tireBottomMm": 0.0,
+        "tireTopMm": 627.8,
+        "verticalRadiusMm": 313.9,
+        "maxRadialMm": 313.93,
+        "widthMm": 242.2,
+        "archTopMm": 638.92,
+        "archGapMm": 11.12
+      },
+      "4": {
+        "label": "左後",
+        "center": [
+          0.803,
+          1.225,
+          0.33315
+        ],
+        "tireBottomMm": 0.0,
+        "tireTopMm": 666.3,
+        "verticalRadiusMm": 333.15,
+        "maxRadialMm": 333.15,
+        "widthMm": 331.6,
+        "archTopMm": 678.14,
+        "archGapMm": 11.84
+      },
+      "3": {
+        "label": "右後",
+        "center": [
+          -0.803,
+          1.225,
+          0.33315
+        ],
+        "tireBottomMm": 0.0,
+        "tireTopMm": 666.3,
+        "verticalRadiusMm": 333.15,
+        "maxRadialMm": 333.15,
+        "widthMm": 331.6,
+        "archTopMm": 678.14,
+        "archGapMm": 11.84
+      }
+    },
+    "movingParts": {
+      "1": {
+        "disc": {
+          "vertices": 192,
+          "deltaMinMm": [
+            0.0,
+            0.0,
+            -21.1
+          ],
+          "deltaMaxMm": [
+            0.0,
+            0.0,
+            -21.1
+          ],
+          "beforeCenterMm": [
+            -807.2,
+            -1225.0,
+            335.0
+          ],
+          "afterCenterMm": [
+            -807.2,
+            -1225.0,
+            313.9
+          ]
+        },
+        "caliper": {
+          "vertices": 126,
+          "deltaMinMm": [
+            0.0,
+            0.0,
+            -21.1
+          ],
+          "deltaMaxMm": [
+            0.0,
+            0.0,
+            -21.1
+          ],
+          "beforeCenterMm": [
+            -827.8,
+            -1102.0,
+            334.5
+          ],
+          "afterCenterMm": [
+            -827.8,
+            -1102.0,
+            313.4
+          ]
+        },
+        "rimAndOther": {
+          "vertices": 932,
+          "deltaMinMm": [
+            0.0,
+            0.0,
+            -21.1
+          ],
+          "deltaMaxMm": [
+            0.0,
+            0.0,
+            -21.1
+          ],
+          "beforeCenterMm": [
+            -800.7,
+            -1225.0,
+            335.0
+          ],
+          "afterCenterMm": [
+            -800.7,
+            -1225.0,
+            313.9
+          ]
+        }
+      },
+      "2": {
+        "disc": {
+          "vertices": 192,
+          "deltaMinMm": [
+            0.0,
+            0.0,
+            -21.1
+          ],
+          "deltaMaxMm": [
+            0.0,
+            0.0,
+            -21.1
+          ],
+          "beforeCenterMm": [
+            807.2,
+            -1225.0,
+            335.0
+          ],
+          "afterCenterMm": [
+            807.2,
+            -1225.0,
+            313.9
+          ]
+        },
+        "caliper": {
+          "vertices": 126,
+          "deltaMinMm": [
+            0.0,
+            0.0,
+            -21.1
+          ],
+          "deltaMaxMm": [
+            0.0,
+            0.0,
+            -21.1
+          ],
+          "beforeCenterMm": [
+            827.8,
+            -1102.0,
+            334.5
+          ],
+          "afterCenterMm": [
+            827.8,
+            -1102.0,
+            313.4
+          ]
+        },
+        "rimAndOther": {
+          "vertices": 932,
+          "deltaMinMm": [
+            0.0,
+            0.0,
+            -21.1
+          ],
+          "deltaMaxMm": [
+            0.0,
+            0.0,
+            -21.1
+          ],
+          "beforeCenterMm": [
+            800.7,
+            -1225.0,
+            335.0
+          ],
+          "afterCenterMm": [
+            800.7,
+            -1225.0,
+            313.9
+          ]
+        }
+      },
+      "3": {
+        "disc": {
+          "vertices": 192,
+          "deltaMinMm": [
+            0.0,
+            0.0,
+            -1.9
+          ],
+          "deltaMaxMm": [
+            0.0,
+            0.0,
+            -1.9
+          ],
+          "beforeCenterMm": [
+            -823.8,
+            1225.0,
+            335.0
+          ],
+          "afterCenterMm": [
+            -823.8,
+            1225.0,
+            333.1
+          ]
+        },
+        "caliper": {
+          "vertices": 126,
+          "deltaMinMm": [
+            0.0,
+            0.0,
+            -1.9
+          ],
+          "deltaMaxMm": [
+            0.0,
+            0.0,
+            -1.9
+          ],
+          "beforeCenterMm": [
+            -905.4,
+            1348.0,
+            334.5
+          ],
+          "afterCenterMm": [
+            -905.4,
+            1348.0,
+            332.6
+          ]
+        },
+        "rimAndOther": {
+          "vertices": 932,
+          "deltaMinMm": [
+            0.0,
+            0.0,
+            -1.9
+          ],
+          "deltaMaxMm": [
+            0.0,
+            0.0,
+            -1.9
+          ],
+          "beforeCenterMm": [
+            -807.2,
+            1225.0,
+            335.0
+          ],
+          "afterCenterMm": [
+            -807.2,
+            1225.0,
+            333.1
+          ]
+        }
+      },
+      "4": {
+        "disc": {
+          "vertices": 192,
+          "deltaMinMm": [
+            0.0,
+            0.0,
+            -1.9
+          ],
+          "deltaMaxMm": [
+            0.0,
+            0.0,
+            -1.9
+          ],
+          "beforeCenterMm": [
+            823.8,
+            1225.0,
+            335.0
+          ],
+          "afterCenterMm": [
+            823.8,
+            1225.0,
+            333.1
+          ]
+        },
+        "caliper": {
+          "vertices": 126,
+          "deltaMinMm": [
+            0.0,
+            0.0,
+            -1.9
+          ],
+          "deltaMaxMm": [
+            0.0,
+            0.0,
+            -1.9
+          ],
+          "beforeCenterMm": [
+            905.4,
+            1348.0,
+            334.5
+          ],
+          "afterCenterMm": [
+            905.4,
+            1348.0,
+            332.6
+          ]
+        },
+        "rimAndOther": {
+          "vertices": 932,
+          "deltaMinMm": [
+            0.0,
+            0.0,
+            -1.9
+          ],
+          "deltaMaxMm": [
+            0.0,
+            0.0,
+            -1.9
+          ],
+          "beforeCenterMm": [
+            807.2,
+            1225.0,
+            335.0
+          ],
+          "afterCenterMm": [
+            807.2,
+            1225.0,
+            333.1
+          ]
+        }
+      }
+    }
+  },
+  "nearFarCenterDifferenceMm": {
+    "2": 0.0,
+    "1": 0.0,
+    "4": 0.0,
+    "3": 0.0
+  },
+  "outsideScope": [],
+  "passed": true
+}
