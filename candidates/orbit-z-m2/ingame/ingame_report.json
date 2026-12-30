@@ -1,0 +1,43 @@
+{
+  "near": {
+    "mode": "near",
+    "webglReady": true,
+    "start09Loaded": {
+      "status": 200
+    },
+    "mesh1Loaded": {
+      "status": 200
+    },
+    "wsBlocked": [],
+    "blockedHttpCount": 0,
+    "consoleErrors": [],
+    "consoleWarns": [],
+    "screenshots": {
+      "front": "/workspace/tianshi/orbit-z/wt-v10/candidates/orbit-z-m2/ingame/ingame_near_front.png",
+      "side": "/workspace/tianshi/orbit-z/wt-v10/candidates/orbit-z-m2/ingame/ingame_near_side.png",
+      "rear": "/workspace/tianshi/orbit-z/wt-v10/candidates/orbit-z-m2/ingame/ingame_near_rear.png"
+    },
+    "pass": true
+  },
+  "far": {
+    "mode": "far",
+    "webglReady": true,
+    "start09Loaded": {
+      "status": 200
+    },
+    "mesh1Loaded": {
+      "status": 200
+    },
+    "wsBlocked": [],
+    "blockedHttpCount": 0,
+    "consoleErrors": [],
+    "consoleWarns": [],
+    "screenshots": {
+      "front": "/workspace/tianshi/orbit-z/wt-v10/candidates/orbit-z-m2/ingame/ingame_far_front.png",
+      "side": "/workspace/tianshi/orbit-z/wt-v10/candidates/orbit-z-m2/ingame/ingame_far_side.png",
+      "rear": "/workspace/tianshi/orbit-z/wt-v10/candidates/orbit-z-m2/ingame/ingame_far_rear.png"
+    },
+    "pass": true
+  },
+  "allPass": true
+}
