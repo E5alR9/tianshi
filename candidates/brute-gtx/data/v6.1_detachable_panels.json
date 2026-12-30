@@ -1,0 +1,318 @@
+{
+  "schema_version": 1,
+  "car_id": 21,
+  "car_name": "BRUTE GTX",
+  "milestone": "v6.1",
+  "coordinate_system": "+X=driver_left, -Y=front, +Z=up (meters)",
+  "vehicle_bbox": {
+    "min": [
+      -1.2738,
+      -2.7778,
+      -0.0006
+    ],
+    "max": [
+      1.2738,
+      2.4912,
+      1.1883
+    ]
+  },
+  "overall_status": "PASS",
+  "panels": [
+    {
+      "name": "BG21_Hood",
+      "part_id": "hood",
+      "label_zh": "引擎蓋",
+      "private_glb": "/workspace/tianshi/private-handoff/brute-gtx/v6.1/panels/BG21_Hood.glb",
+      "private_glb_sha256": "82fb32ee5821a645ff3e08608274f548b12838663850a9df8c6c55b77ec70412",
+      "vertex_count": 1580,
+      "triangle_count": 1400,
+      "checks": {
+        "status": "PASS",
+        "out_of_envelope_vertices": 0,
+        "abnormal_long_edges": 0,
+        "max_edge_limit_m": 0.6,
+        "edge_length_mm": {
+          "median": 28.25,
+          "p99": 349.85,
+          "max": 360.67
+        },
+        "non_adjacent_self_intersections": 0
+      },
+      "pivot": {
+        "position": [
+          0.3493,
+          -0.8823,
+          0.8369
+        ],
+        "hinge_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "hinge_type": "rear_edge_pitch",
+        "open_angle_rad": [
+          0.0,
+          0.95
+        ]
+      },
+      "debris": {
+        "estimated_mass_kg": 18.5,
+        "center_of_mass": [
+          0.5002,
+          -1.5619,
+          0.8144
+        ],
+        "bbox_min": [
+          0.0002,
+          -2.4184,
+          0.7515
+        ],
+        "bbox_max": [
+          0.6985,
+          -0.8823,
+          0.8519
+        ],
+        "dimensions_m": [
+          0.6983,
+          1.5361,
+          0.1004
+        ],
+        "detach_impulse_dir": [
+          0.0,
+          0.45,
+          0.89
+        ],
+        "detach_speed_range_mps": [
+          2.5,
+          8.0
+        ],
+        "angular_vel_range_radps": [
+          1.5,
+          6.0
+        ]
+      }
+    },
+    {
+      "name": "BG21_Door_L",
+      "part_id": "door_l",
+      "label_zh": "左車門（駕駛側）",
+      "private_glb": "/workspace/tianshi/private-handoff/brute-gtx/v6.1/panels/BG21_Door_L.glb",
+      "private_glb_sha256": "6a15ff5bb62217378a14068e1a64e3c0155fd2a8344e31a2f6c04820807a9fba",
+      "vertex_count": 1020,
+      "triangle_count": 968,
+      "checks": {
+        "status": "PASS",
+        "out_of_envelope_vertices": 0,
+        "abnormal_long_edges": 0,
+        "max_edge_limit_m": 0.6,
+        "edge_length_mm": {
+          "median": 61.51,
+          "p99": 221.7,
+          "max": 228.49
+        },
+        "non_adjacent_self_intersections": 0
+      },
+      "pivot": {
+        "position": [
+          1.0766,
+          -0.7785,
+          0.5392
+        ],
+        "hinge_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "hinge_type": "front_pillar_yaw",
+        "open_angle_rad": [
+          0.0,
+          1.15
+        ]
+      },
+      "debris": {
+        "estimated_mass_kg": 32.0,
+        "center_of_mass": [
+          1.0415,
+          -0.0915,
+          0.5446
+        ],
+        "bbox_min": [
+          0.9749,
+          -0.7785,
+          0.2212
+        ],
+        "bbox_max": [
+          1.1016,
+          0.5805,
+          0.8572
+        ],
+        "dimensions_m": [
+          0.1268,
+          1.359,
+          0.6361
+        ],
+        "detach_impulse_dir": [
+          0.92,
+          0.25,
+          0.3
+        ],
+        "detach_speed_range_mps": [
+          2.5,
+          8.0
+        ],
+        "angular_vel_range_radps": [
+          1.5,
+          6.0
+        ]
+      }
+    },
+    {
+      "name": "BG21_Door_R",
+      "part_id": "door_r",
+      "label_zh": "右車門（副駕側）",
+      "private_glb": "/workspace/tianshi/private-handoff/brute-gtx/v6.1/panels/BG21_Door_R.glb",
+      "private_glb_sha256": "ff8d7c0ac4f08faeaf2b6826e06095ccc5712ebaa2e93585b4c4ae7be7d252c3",
+      "vertex_count": 176,
+      "triangle_count": 84,
+      "checks": {
+        "status": "PASS",
+        "out_of_envelope_vertices": 0,
+        "abnormal_long_edges": 0,
+        "max_edge_limit_m": 0.6,
+        "edge_length_mm": {
+          "median": 56.92,
+          "p99": 78.83,
+          "max": 79.29
+        },
+        "non_adjacent_self_intersections": 0
+      },
+      "pivot": {
+        "position": [
+          -0.9701,
+          -0.4594,
+          0.8088
+        ],
+        "hinge_axis": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "hinge_type": "front_pillar_yaw",
+        "open_angle_rad": [
+          0.0,
+          1.15
+        ]
+      },
+      "debris": {
+        "estimated_mass_kg": 32.0,
+        "center_of_mass": [
+          -0.9685,
+          -0.1472,
+          0.8094
+        ],
+        "bbox_min": [
+          -0.9951,
+          -0.4594,
+          0.7897
+        ],
+        "bbox_max": [
+          -0.9432,
+          0.1649,
+          0.8279
+        ],
+        "dimensions_m": [
+          0.0519,
+          0.6244,
+          0.0382
+        ],
+        "detach_impulse_dir": [
+          -0.92,
+          0.25,
+          0.3
+        ],
+        "detach_speed_range_mps": [
+          2.5,
+          8.0
+        ],
+        "angular_vel_range_radps": [
+          1.5,
+          6.0
+        ]
+      }
+    },
+    {
+      "name": "BG21_Trunk",
+      "part_id": "trunk",
+      "label_zh": "後行李廂蓋",
+      "private_glb": "/workspace/tianshi/private-handoff/brute-gtx/v6.1/panels/BG21_Trunk.glb",
+      "private_glb_sha256": "0a1f22dd81e251a256235f2eb9a5c66c873a975a82356751c93991d69099faef",
+      "vertex_count": 429,
+      "triangle_count": 348,
+      "checks": {
+        "status": "PASS",
+        "out_of_envelope_vertices": 0,
+        "abnormal_long_edges": 0,
+        "max_edge_limit_m": 0.6,
+        "edge_length_mm": {
+          "median": 27.29,
+          "p99": 353.6,
+          "max": 356.71
+        },
+        "non_adjacent_self_intersections": 0
+      },
+      "pivot": {
+        "position": [
+          0.3411,
+          1.722,
+          0.896
+        ],
+        "hinge_axis": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "hinge_type": "front_edge_pitch",
+        "open_angle_rad": [
+          0.0,
+          1.05
+        ]
+      },
+      "debris": {
+        "estimated_mass_kg": 12.0,
+        "center_of_mass": [
+          0.4758,
+          1.8361,
+          0.893
+        ],
+        "bbox_min": [
+          0.0005,
+          1.722,
+          0.8801
+        ],
+        "bbox_max": [
+          0.6818,
+          2.0728,
+          0.911
+        ],
+        "dimensions_m": [
+          0.6813,
+          0.3507,
+          0.0309
+        ],
+        "detach_impulse_dir": [
+          0.0,
+          0.6,
+          0.8
+        ],
+        "detach_speed_range_mps": [
+          2.5,
+          8.0
+        ],
+        "angular_vel_range_radps": [
+          1.5,
+          6.0
+        ]
+      }
+    }
+  ]
+}

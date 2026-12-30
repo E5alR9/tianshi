@@ -1,0 +1,35 @@
+{
+  "baseline_sha256": "1bf391c1ff57a553c33da574a098bf7a579432cfd0e64ce894ae07a1069fff6e",
+  "candidate_sha256": "261b1ce35a9f19d173c428045aadf14b24f3484f938db1343ca3ad7a09a48a1d",
+  "method": "triangle_bvh_and_forward_ray",
+  "lamps": {
+    "headlamp": {
+      "emitter": "BG21_Lamps_Front",
+      "cavity": "BG21_Headlamp_Cavities",
+      "lens": "BG21_Headlamp_Lenses",
+      "cavityEmitterPairs": 0,
+      "lensEmitterPairs": 0,
+      "cavityLensPairs": 0,
+      "ray": {
+        "new-emitter": {
+          "total": 2244,
+          "forwardOccludedByOpaqueRole2": 0
+        }
+      }
+    },
+    "taillamp": {
+      "emitter": "BG21_Lamps_Rear",
+      "cavity": "BG21_Taillamp_Cavities",
+      "lens": "BG21_Taillamp_Lenses",
+      "cavityEmitterPairs": 0,
+      "lensEmitterPairs": 0,
+      "cavityLensPairs": 0,
+      "ray": {
+        "new-emitter": {
+          "total": 866,
+          "forwardOccludedByOpaqueRole2": 0
+        }
+      }
+    }
+  }
+}

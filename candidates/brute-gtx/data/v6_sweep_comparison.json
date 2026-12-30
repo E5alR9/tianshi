@@ -3,10 +3,10 @@
   "hashes": {
     "main_v1_near": "1bf391c1ff57a553c33da574a098bf7a579432cfd0e64ce894ae07a1069fff6e",
     "v5_near": "1177536bbcb50b5a9f066b1fd23d6ddd484609b0411d7c606dea53216b840ceb",
-    "v6_near": "98d6f7d6725d0a2a3a21a1fa23da275d5d188977ef29fadbd64346da2f9aa00e",
+    "v6_near": "261b1ce35a9f19d173c428045aadf14b24f3484f938db1343ca3ad7a09a48a1d",
     "main_v1_far": "527da8026255cb4a04de9ead5a96fb1eef3f7bfc6f941d3b248a238c00874d5a",
     "v5_far": "dd91e829a0d988bc2e7d56a0d4ebc653503a44326216d5b70e56991e01a099a0",
-    "v6_far": "9e2deafb49cc56e35e6fe7b7b61e9e1144a7f43385e663e0d0c662d3fe94ceb5"
+    "v6_far": "01bef3292732ad064f5a3bcee2fb5deb63a312ac62dd21ab31c51ead0ad1f26e"
   },
   "tri_counts": {
     "main_v1_near": {
@@ -20,9 +20,9 @@
       "body_tris": 52412
     },
     "v6_near": {
-      "verts": 60097,
-      "tris": 60235,
-      "body_tris": 48323
+      "verts": 60671,
+      "tris": 60455,
+      "body_tris": 48543
     },
     "main_v1_far": {
       "verts": 9893,
@@ -35,9 +35,9 @@
       "body_tris": 20953
     },
     "v6_far": {
-      "verts": 29498,
-      "tris": 25932,
-      "body_tris": 19120
+      "verts": 31207,
+      "tris": 26042,
+      "body_tris": 19230
     }
   },
   "arch_summary": [
@@ -313,7 +313,7 @@
       "main_v1_min_mm": 0.0,
       "v5_max_hits": 114,
       "v5_min_mm": 0.0,
-      "v6_max_hits": 186,
+      "v6_max_hits": 193,
       "v6_min_mm": 0.0,
       "v6_max_le_base": true,
       "main_v1_max_pen_mm": 81.91,
@@ -321,7 +321,7 @@
       "v5_max_pen_mm": 60.47,
       "v5_pen_vol_cm3": 575.4,
       "v6_max_pen_mm": 60.47,
-      "v6_pen_vol_cm3": 580.6
+      "v6_pen_vol_cm3": 675.6
     },
     {
       "lod": "near",
@@ -373,13 +373,13 @@
       "range": "univ220",
       "metric": "tire_body",
       "poses": 200,
-      "poses_v6_gt_base": 74,
+      "poses_v6_gt_base": 89,
       "per_pose_all_le_base": false,
       "main_v1_max_hits": 399,
       "main_v1_min_mm": 0.0,
       "v5_max_hits": 576,
       "v5_min_mm": 0.0,
-      "v6_max_hits": 533,
+      "v6_max_hits": 526,
       "v6_min_mm": 0.0,
       "v6_max_le_base": false,
       "main_v1_max_pen_mm": 221.91,
@@ -387,7 +387,7 @@
       "v5_max_pen_mm": 200.47,
       "v5_pen_vol_cm3": 21318.3,
       "v6_max_pen_mm": 200.47,
-      "v6_pen_vol_cm3": 21430.7
+      "v6_pen_vol_cm3": 22223.8
     },
     {
       "lod": "near",
@@ -417,13 +417,13 @@
       "range": "univ220",
       "metric": "other_rotating_body",
       "poses": 200,
-      "poses_v6_gt_base": 35,
+      "poses_v6_gt_base": 39,
       "per_pose_all_le_base": false,
       "main_v1_max_hits": 1026,
       "main_v1_min_mm": 0.0,
       "v5_max_hits": 1161,
       "v5_min_mm": 0.0,
-      "v6_max_hits": 1229,
+      "v6_max_hits": 1290,
       "v6_min_mm": 0.0,
       "v6_max_le_base": false,
       "main_v1_max_pen_mm": "",
@@ -511,7 +511,7 @@
       "main_v1_min_mm": 0.0,
       "v5_max_hits": 108,
       "v5_min_mm": 0.0,
-      "v6_max_hits": 184,
+      "v6_max_hits": 192,
       "v6_min_mm": 0.0,
       "v6_max_le_base": true,
       "main_v1_max_pen_mm": 81.91,
@@ -519,7 +519,7 @@
       "v5_max_pen_mm": 54.83,
       "v5_pen_vol_cm3": 456.2,
       "v6_max_pen_mm": 54.83,
-      "v6_pen_vol_cm3": 461.4
+      "v6_pen_vol_cm3": 523.6
     },
     {
       "lod": "near",
@@ -571,13 +571,13 @@
       "range": "univ220",
       "metric": "tire_body",
       "poses": 200,
-      "poses_v6_gt_base": 75,
+      "poses_v6_gt_base": 89,
       "per_pose_all_le_base": false,
       "main_v1_max_hits": 399,
       "main_v1_min_mm": 0.0,
       "v5_max_hits": 572,
       "v5_min_mm": 0.0,
-      "v6_max_hits": 529,
+      "v6_max_hits": 526,
       "v6_min_mm": 0.0,
       "v6_max_le_base": false,
       "main_v1_max_pen_mm": 221.91,
@@ -585,7 +585,7 @@
       "v5_max_pen_mm": 194.83,
       "v5_pen_vol_cm3": 20673.8,
       "v6_max_pen_mm": 194.83,
-      "v6_pen_vol_cm3": 20870.8
+      "v6_pen_vol_cm3": 21549.9
     },
     {
       "lod": "near",
@@ -615,13 +615,13 @@
       "range": "univ220",
       "metric": "other_rotating_body",
       "poses": 200,
-      "poses_v6_gt_base": 35,
+      "poses_v6_gt_base": 37,
       "per_pose_all_le_base": false,
       "main_v1_max_hits": 1037,
       "main_v1_min_mm": 0.0,
       "v5_max_hits": 1160,
       "v5_min_mm": 0.0,
-      "v6_max_hits": 1232,
+      "v6_max_hits": 1252,
       "v6_min_mm": 0.0,
       "v6_max_le_base": false,
       "main_v1_max_pen_mm": "",
@@ -709,7 +709,7 @@
       "main_v1_min_mm": 0.0,
       "v5_max_hits": 6,
       "v5_min_mm": 0.0,
-      "v6_max_hits": 14,
+      "v6_max_hits": 73,
       "v6_min_mm": 0.0,
       "v6_max_le_base": true,
       "main_v1_max_pen_mm": 72.85,
@@ -717,7 +717,7 @@
       "v5_max_pen_mm": 37.6,
       "v5_pen_vol_cm3": 257.5,
       "v6_max_pen_mm": 37.6,
-      "v6_pen_vol_cm3": 266.1
+      "v6_pen_vol_cm3": 335.2
     },
     {
       "lod": "near",
@@ -769,13 +769,13 @@
       "range": "univ220",
       "metric": "tire_body",
       "poses": 40,
-      "poses_v6_gt_base": 14,
+      "poses_v6_gt_base": 16,
       "per_pose_all_le_base": false,
       "main_v1_max_hits": 483,
       "main_v1_min_mm": 0.0,
       "v5_max_hits": 760,
       "v5_min_mm": 0.0,
-      "v6_max_hits": 741,
+      "v6_max_hits": 749,
       "v6_min_mm": 0.0,
       "v6_max_le_base": false,
       "main_v1_max_pen_mm": 212.85,
@@ -783,7 +783,7 @@
       "v5_max_pen_mm": 177.6,
       "v5_pen_vol_cm3": 19828.8,
       "v6_max_pen_mm": 177.6,
-      "v6_pen_vol_cm3": 19968.8
+      "v6_pen_vol_cm3": 20808.6
     },
     {
       "lod": "near",
@@ -813,13 +813,13 @@
       "range": "univ220",
       "metric": "other_rotating_body",
       "poses": 40,
-      "poses_v6_gt_base": 7,
+      "poses_v6_gt_base": 8,
       "per_pose_all_le_base": false,
       "main_v1_max_hits": 951,
       "main_v1_min_mm": 0.0,
       "v5_max_hits": 900,
       "v5_min_mm": 0.0,
-      "v6_max_hits": 967,
+      "v6_max_hits": 1056,
       "v6_min_mm": 0.0,
       "v6_max_le_base": false,
       "main_v1_max_pen_mm": "",
@@ -907,7 +907,7 @@
       "main_v1_min_mm": 0.0,
       "v5_max_hits": 0,
       "v5_min_mm": 0.91,
-      "v6_max_hits": 14,
+      "v6_max_hits": 73,
       "v6_min_mm": 0.0,
       "v6_max_le_base": true,
       "main_v1_max_pen_mm": 72.85,
@@ -915,7 +915,7 @@
       "v5_max_pen_mm": 16.98,
       "v5_pen_vol_cm3": 55.3,
       "v6_max_pen_mm": 16.98,
-      "v6_pen_vol_cm3": 69.1
+      "v6_pen_vol_cm3": 138.2
     },
     {
       "lod": "near",
@@ -967,13 +967,13 @@
       "range": "univ220",
       "metric": "tire_body",
       "poses": 40,
-      "poses_v6_gt_base": 13,
+      "poses_v6_gt_base": 16,
       "per_pose_all_le_base": false,
       "main_v1_max_hits": 485,
       "main_v1_min_mm": 0.0,
       "v5_max_hits": 764,
       "v5_min_mm": 0.0,
-      "v6_max_hits": 747,
+      "v6_max_hits": 750,
       "v6_min_mm": 0.0,
       "v6_max_le_base": false,
       "main_v1_max_pen_mm": 212.85,
@@ -981,7 +981,7 @@
       "v5_max_pen_mm": 156.98,
       "v5_pen_vol_cm3": 18683.1,
       "v6_max_pen_mm": 156.98,
-      "v6_pen_vol_cm3": 18855.9
+      "v6_pen_vol_cm3": 19697.5
     },
     {
       "lod": "near",
@@ -1011,15 +1011,15 @@
       "range": "univ220",
       "metric": "other_rotating_body",
       "poses": 40,
-      "poses_v6_gt_base": 6,
+      "poses_v6_gt_base": 8,
       "per_pose_all_le_base": false,
       "main_v1_max_hits": 963,
       "main_v1_min_mm": 0.0,
       "v5_max_hits": 870,
       "v5_min_mm": 0.0,
-      "v6_max_hits": 963,
+      "v6_max_hits": 1039,
       "v6_min_mm": 0.0,
-      "v6_max_le_base": true,
+      "v6_max_le_base": false,
       "main_v1_max_pen_mm": "",
       "main_v1_pen_vol_cm3": "",
       "v5_max_pen_mm": "",
@@ -1105,7 +1105,7 @@
       "main_v1_min_mm": 0.0,
       "v5_max_hits": 62,
       "v5_min_mm": 0.0,
-      "v6_max_hits": 69,
+      "v6_max_hits": 115,
       "v6_min_mm": 0.0,
       "v6_max_le_base": true,
       "main_v1_max_pen_mm": 84.15,
@@ -1113,7 +1113,7 @@
       "v5_max_pen_mm": 60.35,
       "v5_pen_vol_cm3": 572.0,
       "v6_max_pen_mm": 60.35,
-      "v6_pen_vol_cm3": 570.2
+      "v6_pen_vol_cm3": 682.6
     },
     {
       "lod": "far",
@@ -1165,13 +1165,13 @@
       "range": "univ220",
       "metric": "tire_body",
       "poses": 200,
-      "poses_v6_gt_base": 89,
+      "poses_v6_gt_base": 97,
       "per_pose_all_le_base": false,
       "main_v1_max_hits": 227,
       "main_v1_min_mm": 0.0,
       "v5_max_hits": 387,
       "v5_min_mm": 0.0,
-      "v6_max_hits": 371,
+      "v6_max_hits": 365,
       "v6_min_mm": 0.0,
       "v6_max_le_base": false,
       "main_v1_max_pen_mm": 224.15,
@@ -1179,7 +1179,7 @@
       "v5_max_pen_mm": 200.35,
       "v5_pen_vol_cm3": 21363.3,
       "v6_max_pen_mm": 200.35,
-      "v6_pen_vol_cm3": 21441.0
+      "v6_pen_vol_cm3": 22273.9
     },
     {
       "lod": "far",
@@ -1215,7 +1215,7 @@
       "main_v1_min_mm": 0.0,
       "v5_max_hits": 706,
       "v5_min_mm": 0.0,
-      "v6_max_hits": 768,
+      "v6_max_hits": 817,
       "v6_min_mm": 0.0,
       "v6_max_le_base": false,
       "main_v1_max_pen_mm": "",
@@ -1303,7 +1303,7 @@
       "main_v1_min_mm": 0.0,
       "v5_max_hits": 58,
       "v5_min_mm": 0.0,
-      "v6_max_hits": 67,
+      "v6_max_hits": 103,
       "v6_min_mm": 0.0,
       "v6_max_le_base": true,
       "main_v1_max_pen_mm": 84.13,
@@ -1311,7 +1311,7 @@
       "v5_max_pen_mm": 55.68,
       "v5_pen_vol_cm3": 480.4,
       "v6_max_pen_mm": 55.68,
-      "v6_pen_vol_cm3": 485.6
+      "v6_pen_vol_cm3": 540.9
     },
     {
       "lod": "far",
@@ -1363,13 +1363,13 @@
       "range": "univ220",
       "metric": "tire_body",
       "poses": 200,
-      "poses_v6_gt_base": 89,
+      "poses_v6_gt_base": 97,
       "per_pose_all_le_base": false,
       "main_v1_max_hits": 227,
       "main_v1_min_mm": 0.0,
       "v5_max_hits": 386,
       "v5_min_mm": 0.0,
-      "v6_max_hits": 372,
+      "v6_max_hits": 363,
       "v6_min_mm": 0.0,
       "v6_max_le_base": false,
       "main_v1_max_pen_mm": 224.13,
@@ -1377,7 +1377,7 @@
       "v5_max_pen_mm": 195.68,
       "v5_pen_vol_cm3": 20723.9,
       "v6_max_pen_mm": 195.68,
-      "v6_pen_vol_cm3": 20895.0
+      "v6_pen_vol_cm3": 21605.2
     },
     {
       "lod": "far",
@@ -1413,7 +1413,7 @@
       "main_v1_min_mm": 0.0,
       "v5_max_hits": 758,
       "v5_min_mm": 0.0,
-      "v6_max_hits": 758,
+      "v6_max_hits": 807,
       "v6_min_mm": 0.0,
       "v6_max_le_base": false,
       "main_v1_max_pen_mm": "",
@@ -1501,7 +1501,7 @@
       "main_v1_min_mm": 0.0,
       "v5_max_hits": 11,
       "v5_min_mm": 0.0,
-      "v6_max_hits": 16,
+      "v6_max_hits": 40,
       "v6_min_mm": 0.0,
       "v6_max_le_base": true,
       "main_v1_max_pen_mm": 75.96,
@@ -1509,7 +1509,7 @@
       "v5_max_pen_mm": 39.33,
       "v5_pen_vol_cm3": 264.4,
       "v6_max_pen_mm": 39.33,
-      "v6_pen_vol_cm3": 276.5
+      "v6_pen_vol_cm3": 340.4
     },
     {
       "lod": "far",
@@ -1567,7 +1567,7 @@
       "main_v1_min_mm": 0.0,
       "v5_max_hits": 496,
       "v5_min_mm": 0.0,
-      "v6_max_hits": 483,
+      "v6_max_hits": 470,
       "v6_min_mm": 0.0,
       "v6_max_le_base": false,
       "main_v1_max_pen_mm": 215.96,
@@ -1575,7 +1575,7 @@
       "v5_max_pen_mm": 179.33,
       "v5_pen_vol_cm3": 19856.4,
       "v6_max_pen_mm": 179.33,
-      "v6_pen_vol_cm3": 19932.5
+      "v6_pen_vol_cm3": 20818.9
     },
     {
       "lod": "far",
@@ -1611,7 +1611,7 @@
       "main_v1_min_mm": 0.0,
       "v5_max_hits": 560,
       "v5_min_mm": 0.0,
-      "v6_max_hits": 598,
+      "v6_max_hits": 648,
       "v6_min_mm": 0.0,
       "v6_max_le_base": false,
       "main_v1_max_pen_mm": "",
@@ -1699,7 +1699,7 @@
       "main_v1_min_mm": 0.0,
       "v5_max_hits": 11,
       "v5_min_mm": 0.0,
-      "v6_max_hits": 16,
+      "v6_max_hits": 40,
       "v6_min_mm": 0.0,
       "v6_max_le_base": true,
       "main_v1_max_pen_mm": 76.5,
@@ -1707,7 +1707,7 @@
       "v5_max_pen_mm": 18.41,
       "v5_pen_vol_cm3": 60.5,
       "v6_max_pen_mm": 18.41,
-      "v6_pen_vol_cm3": 76.0
+      "v6_pen_vol_cm3": 138.2
     },
     {
       "lod": "far",
@@ -1759,13 +1759,13 @@
       "range": "univ220",
       "metric": "tire_body",
       "poses": 40,
-      "poses_v6_gt_base": 8,
+      "poses_v6_gt_base": 11,
       "per_pose_all_le_base": false,
       "main_v1_max_hits": 288,
       "main_v1_min_mm": 0.0,
       "v5_max_hits": 486,
       "v5_min_mm": 0.0,
-      "v6_max_hits": 484,
+      "v6_max_hits": 470,
       "v6_min_mm": 0.0,
       "v6_max_le_base": false,
       "main_v1_max_pen_mm": 216.5,
@@ -1773,7 +1773,7 @@
       "v5_max_pen_mm": 158.41,
       "v5_pen_vol_cm3": 18665.9,
       "v6_max_pen_mm": 158.41,
-      "v6_pen_vol_cm3": 18804.1
+      "v6_pen_vol_cm3": 19692.3
     },
     {
       "lod": "far",
@@ -1809,7 +1809,7 @@
       "main_v1_min_mm": 0.0,
       "v5_max_hits": 553,
       "v5_min_mm": 0.0,
-      "v6_max_hits": 592,
+      "v6_max_hits": 632,
       "v6_min_mm": 0.0,
       "v6_max_le_base": false,
       "main_v1_max_pen_mm": "",
@@ -1820,5 +1820,5 @@
       "v6_pen_vol_cm3": ""
     }
   ],
-  "total_over_pose_records": 549
+  "total_over_pose_records": 611
 }
