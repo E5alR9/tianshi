@@ -658,3 +658,13 @@ html,body,#app,#race,#race *{-webkit-touch-callout:none;-webkit-user-drag:none}
 body:fullscreen{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0}
 body:-webkit-full-screen{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0}
 #app.fs-visible-viewport{position:fixed;left:var(--fs-visible-left);top:var(--fs-visible-top);width:var(--fs-visible-width);height:var(--fs-visible-height)}
+
+/* Actual boost-stage color, not a second fake fuel gauge. */
+#race[data-nitro-tier="2"] .fuel{color:#ffe070}
+#race[data-nitro-tier="2"] .fuel>div{box-shadow:0 0 0 1px #ffdb615c,0 0 20px #ffad2277}
+#race[data-nitro-tier="2"] #tank{background:linear-gradient(90deg,#ff9f1a,#fff28a)}
+#race[data-nitro-tier="2"] [data-touch-action="nitro"].held span,#race[data-nitro-tier="2"] [data-action="nitro"].held{color:#ffdb65;filter:drop-shadow(0 0 7px #ffb92c)}
+#race[data-nitro-tier="3"] .fuel{color:#e1a0ff}
+#race[data-nitro-tier="3"] .fuel>div{box-shadow:0 0 0 1px #df8eff5c,0 0 20px #a837ff77}
+#race[data-nitro-tier="3"] #tank{background:linear-gradient(90deg,#8b38ff,#ef95ff)}
+#race[data-nitro-tier="3"] [data-touch-action="nitro"].held span,#race[data-nitro-tier="3"] [data-action="nitro"].held{color:#e6a0ff;filter:drop-shadow(0 0 7px #c960ff)}

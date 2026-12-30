@@ -644,7 +644,8 @@ const bayBackground=getComputedStyle(bay).backgroundImage;
 const bayUrl=/url\(["']?(.*?)["']?\)/.exec(bayBackground);
 if(bayUrl)bayRasterImage.src=bayUrl[1];
 function clearKeys(){
- for(const g of touchGestures.values())clearTimeout(g.timer);touchGestures.clear();pressed={};keys={};document.querySelectorAll('.held').forEach(b=>b.classList.remove('held'))
+ const released=!!keys.nitro;for(const g of touchGestures.values())clearTimeout(g.timer);touchGestures.clear();pressed={};keys={};nitroGesture=createNitroGesture();document.querySelectorAll('.held').forEach(b=>b.classList.remove('held'));
+ if(released&&sim?.online&&!sim.rigidRemote)online.nitroEdge?.(sim,touchInputs(keys))
 }
 function clearRecoveryKeys(){
  // A held throttle is still a real driver input after rescue. Clear steering,
@@ -1146,18 +1147,22 @@ function hud(s){
  if($('record').textContent!==info)$('record').textContent=info;
  let rank=s.mode===3?'<b>'+s.km.toFixed(s.km<10?2:s.km<100?1:0)+'</b> KM':s.mode===1?'<b>1</b> / 1':'<b>'+s.rank+'</b> / '+s.cars.length;if($('placing').innerHTML!==rank)$('placing').innerHTML=rank;
  $('speed').textContent=round(m.v*3.6);$('timer').textContent=fmt(m.finish??s.elapsed);
- $('tank').style.width=s.nitro*100+'%';let progress=limit((s.mode===3?m.d:Number.isFinite(m.raceDistance)?m.raceDistance:s.rigid?s.realProgress:m.d)/((s.track.sprint?s.track.finishDistance:s.track.L)*(s.mode===3?1:validLapCount(s.lapsTarget)))*100,0,100);
+ const tier=m.firing?nitroVisual(m):1;$('race').dataset.nitroTier=String(tier);$('tank').style.width=s.nitro*100+'%';let progress=limit((s.mode===3?m.d:Number.isFinite(m.raceDistance)?m.raceDistance:s.rigid?s.realProgress:m.d)/((s.track.sprint?s.track.finishDistance:s.track.L)*(s.mode===3?1:validLapCount(s.lapsTarget)))*100,0,100);
  $('metres').style.width=progress+'%';$('progress').textContent=floor(progress)+'%';
  let center=!s.over&&s.manual&&m.v<.4&&s.count<=0?(matchMedia('(pointer:coarse),(max-width:900px)').matches?'按住油門':'按 W 起步'):s.over?'FINISH':s.count>0?min(3,Math.ceil(s.count))+'<small>'+s.track.name+'　'+((s.track.sprint?s.track.finishDistance:s.track.L)*(s.mode===3?1:validLapCount(s.lapsTarget))/1000).toFixed(2)+' km</small>':s.elapsed<.64?'GO':'';
  if($('centerMsg').innerHTML!==center)$('centerMsg').innerHTML=center;$('centerMsg').classList.toggle('pedalHint',s.manual&&m.v<.4&&s.count<=0);
- $('feat').textContent=s.over?'':s.timer>0?s.msg:m.drift>.11?(s.rigid?'甩尾 + 氮氣':'甩尾  '+round(s.combo)+' PT'):m.firing?'氮氣加速':m.draft>.33?'尾流蓄氣':'';
+ $('feat').textContent=s.over?'':s.timer>0?s.msg:m.drift>.11?(s.rigid?'甩尾 + 氮氣':'甩尾  '+round(s.combo)+' PT'):m.firing?['','氮氣加速','二階氮氣','三階氮氣'][tier]:m.draft>.33?'尾流蓄氣':'';
  $('keyTips').style.opacity=s.elapsed>14?0:1;
  drawMap(s)
 }
+let nitroGesture=createNitroGesture();
+function nitroFuelReady(){return !sim||sim.count<=0&&sim.nitro>(sim.rigid?.015:.004)&&!sim.nitroEmpty&&!sim.rigid?.entries?.[0]?.nitroEmpty}
 const bindings={KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',KeyS:'brake',ArrowDown:'brake',Space:'drift',KeyB:'reverse',ShiftLeft:'nitro',ShiftRight:'nitro',ArrowUp:'throttle',KeyW:'throttle'};
 function hold(id,act){
- if(act)pressed[id]=act;else delete pressed[id];
+ const was=!!keys.nitro;if(act)pressed[id]=act;else delete pressed[id];
  let active=Object.values(pressed);keys={};for(let a of active)keys[a]=true;
+ const down=!!keys.nitro,tier=updateNitroGesture(nitroGesture,down,performance.now(),nitroFuelReady());if(down)keys.nitroTier=tier;
+ if(was!==down&&sim?.online&&!sim.rigidRemote)online.nitroEdge?.(sim,touchInputs(keys));
  document.querySelectorAll('[data-action],[data-touch-action]').forEach(b=>b.classList.toggle('held',!!keys[b.dataset.action||b.dataset.driveAction||b.dataset.touchAction]))
 }
 for(let b of document.querySelectorAll('[data-action]')){
@@ -1442,6 +1447,7 @@ function loop(now){
  }
  if(state==='loading'){renderRaceLoading(now)}
  if(state==='racing'){
+  if(keys.nitro&&!nitroFuelReady()){updateNitroGesture(nitroGesture,true,performance.now(),false);keys.nitroTier=1}
   let inputs=touchInputs(keys);updateDriveHint();
   try{
    const pads=navigator.getGamepads?.(),pad=pads&&Array.from(pads).find(c=>c?.connected&&c.mapping==='standard');

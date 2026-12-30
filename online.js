@@ -55,7 +55,7 @@ const online=(()=>{
   lounge.open()
  }
  function practice(){
-  const worker=new SharedWorker('practice-worker.js?v=6858f7ad38aaaf46','tianshi-v5-6858f7ad38aaaf46'),port=worker.port;
+  const worker=new SharedWorker('practice-worker.js?v=d8e4afb17d6ac347','tianshi-v5-d8e4afb17d6ac347'),port=worker.port;
   const sock={worker,readyState:0,send:s=>port.postMessage(s),close(){port.close();this.readyState=3}};
   worker.onerror=()=>sock.onclose?.({code:4100});
   port.onmessage=({data})=>typeof data==='string'?sock.onmessage({data}):sock.onclose(data);
@@ -268,7 +268,7 @@ const online=(()=>{
   if(s.mode===3||post||s.onlinePostFinish||(s.lapsTarget||1)>1)dist=s.me.d+mod(dist-s.me.d+L/2,L)-L/2;
   c.d=dist;
   for(const i in fields)c[fields[i]]=mix(a[i],b[i],k);
-  c.gear=b[20];c.finish=b[2];c.braking=!!b[17];c.dnf=!!b[3];c.firing=c.turbo>.10;
+  c.gear=b[20];c.finish=b[2];c.braking=!!b[17];c.dnf=!!b[3];c.firing=c.turbo>.10;c.nitroTier=c.firing?(b[33]===2||b[33]===3?b[33]:1):0;
   interpolateChassis(c,a,b,k,lead,dt)
  }
  // Use the cadence measured on this transport. Between sparse snapshots,
@@ -296,6 +296,7 @@ const online=(()=>{
   const distance=limit(s.laps*L+c.d+correction,0,s.mode===3||room.postFinishVersion===1?Infinity:L);
   s.laps=s.mode===3||((s.lapsTarget||1)>1)?(s.mode===3?floor(distance/L):min((s.lapsTarget||1)-1,floor(distance/L))):0;c.d=distance-s.laps*L;
   c.raceDistance=m[2]!=null?(s.lapsTarget||1)*L:m[4]*L+m[5];c.lap=m[2]!=null?(s.lapsTarget||1):m[4];
+  if(room.nitroVersion===1&&m[19]>=seq-1&&Number.isInteger(m[33]))c.nitroTier=m[33]>=0&&m[33]<=3?m[33]:0;
   if(s.mode===3)s.km=distance/1000;
   if(hard){
    for(const i in fields)c[fields[i]]=m[i];
@@ -389,6 +390,16 @@ const online=(()=>{
   if(!until)note(at-newest.ts>1500?'等待物理伺服器快照…':s.over?'已完賽 · 等待其他車手':'')
  }
  function ceilSafe(v){return Math.ceil(v||0)}
+ function classicDriveInput(k,axis=round(limit((+!!k.right)-(+!!k.left)+(k.axis||0),-1,1)*100)/100){
+  return {axis,brake:!!k.brake,nitro:!!k.nitro,nitroTier:room?.nitroVersion===1?requestedNitroTier(k):k.nitro?1:0,throttle:!!k.throttle,drift:!!k.drift,touchDrive:k.touchDrive===true}
+ }
+ // Real press/release edges must survive the 20Hz analog input coalescer.
+ // Capability-gated so old rooms receive their existing steady bool protocol.
+ function nitroEdge(s,keys){
+  if(!room||!identity||room.nitroVersion!==1||s.rigidRemote||s.over||until)return;
+  const input=classicDriveInput(keys),sign=JSON.stringify(input);
+  if(sign===lastSent)return;send({t:'drive',round:s.round,seq:++seq,...input});lastSend=performance.now();lastSent=sign
+ }
  function frame(s,keys,delta){
   if(s.rigidRemote){rigidFrame(s,keys,delta);return}
   if(!room||!identity)return;
@@ -400,7 +411,7 @@ const online=(()=>{
   s.ping=latency;
   const k=$('modal').hidden&&!document.hidden?keys:{brake:true};
   const axis=round(limit((+!!k.right)-(+!!k.left)+(k.axis||0),-1,1)*100)/100;
-  const input={axis,brake:!!k.brake,nitro:!!k.nitro,throttle:!!k.throttle,drift:!!k.drift,touchDrive:k.touchDrive===true};
+  const input=classicDriveInput(k,axis);
   const sign=JSON.stringify(input),ts=performance.now();
   // The authority holds controls for 1350 ms. Refresh steady inputs at 2.5 Hz
   // and coalesce analog changes to at most 20 Hz independently of render FPS.
@@ -420,7 +431,7 @@ const online=(()=>{
     step(s,predicted,1/120,name=>{if(name!=='win')sfx(name)});
     if((s.lapsTarget||1)>1&&s.laps===beforeLap&&s.laps+1<s.lapsTarget&&s.me.d>=s.track.L){s.laps++;s.me.d-=s.track.L;s.me.finish=null;s.over=false}
 
-    if(s.me.contactYawRate){s.me.contactYawRate*=exp(-3.5/120);if(abs(s.me.contactYawRate)<.001)s.me.contactYawRate=0;s.me.slip=limit(s.me.slip+s.me.contactYawRate/120,-1.15,1.15);}
+    if(s.me.contactYawRate){s.me.contactYawRate*=exp(-3.5/120*(s.me.hit>0&&s.me.nitroTier>1?1+.16*(s.me.nitroTier-1):1));if(abs(s.me.contactYawRate)<.001)s.me.contactYawRate=0;s.me.slip=limit(s.me.slip+s.me.contactYawRate/120,-1.15,1.15);}
     accum-=1/120;
     // Crossing predicted locally is visual only. Keep motion continuous until
     // the server's immutable finish time arrives. No local result awarded.
@@ -494,5 +505,5 @@ const online=(()=>{
     pingMs:p.online&&!(p.id===identity.id&&until)&&!local&&Number.isInteger(p.pingMs)&&p.pingMs>=0&&p.pingMs<=10000&&Number.isFinite(p.pingAt)&&p.pingAt>0&&Date.now()+offset-p.pingAt<=12000&&Date.now()+offset-p.pingAt>=-1500?p.pingMs:null,rank,finish,dnf:p.dnf||!!(v&&(s.rigidRemote?v.dnf:v[3])),online:!!p.online&&!(p.id===identity.id&&until)};
   })
  }
- return {playerList,get local(){return local},canSwitch:testAccess&&!!endpoint,switchMode,connect,leave,invite,frame,pause,ready:ready=>send({t:'ready',ready}),environment:environmentOptions=>send({t:'environment',environmentOptions}),start:()=>send({t:'start'}),rematch:()=>send({t:'rematch'})}
+ return {playerList,get local(){return local},canSwitch:testAccess&&!!endpoint,switchMode,connect,leave,invite,frame,nitroEdge,pause,ready:ready=>send({t:'ready',ready}),environment:environmentOptions=>send({t:'environment',environmentOptions}),start:()=>send({t:'start'}),rematch:()=>send({t:'rematch'})}
 })();

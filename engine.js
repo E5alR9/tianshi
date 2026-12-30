@@ -2199,7 +2199,7 @@ const countdownWorld=(()=>{
 // against the existing shared depth buffer. Nothing is emitted when physical boost is off.
 const rigidNitroFX=(()=>{
  const V=`precision highp float;attribute vec3 p;attribute vec4 st;attribute vec2 jet;uniform vec3 eye,rt,up,fw;uniform vec4 lens;varying vec4 uv;varying vec2 cfg;void main(){vec3 d=p-eye,v=vec3(dot(rt,d),dot(up,d),dot(fw,d));uv=st;cfg=jet;gl_Position=vec4(v.xy*lens.xy+v.z*lens.zw,.99993*v.z-.18,v.z);}`;
- const F=`precision mediump float;varying vec4 uv;varying vec2 cfg;uniform float tick;void main(){float power=uv.z,phase=uv.w,kind=cfg.x,pad=cfg.y;vec3 blue=mix(vec3(.035,.28,1.),vec3(.10,.58,1.),pad),cyan=vec3(.15,.81,1.);float a;vec3 color;if(kind>.5){float r=length(uv.xy),g=max(0.,1.-r);a=pow(g,2.4)*.24*power;color=mix(blue,cyan,g*.70);}else{float t=uv.x,y=abs(uv.y),flare=(1.-smoothstep(.55,1.,y))*(1.-smoothstep(.04,1.,t));float diamonds=.5+.5*sin(t*47.-tick*31.+phase);float core=pow(max(0.,1.-y),3.)*(.62+.38*diamonds);float jitter=.84+.16*sin(phase+tick*41.+t*18.);a=flare*(.38+core*.28)*power*jitter;color=mix(blue,cyan,smoothstep(0.,.55,core));color=mix(color,vec3(.87,.98,1.),pow(core,2.)*.8*(1.-t*.42));}gl_FragColor=vec4(color,a);}`;
+ const F=`precision mediump float;varying vec4 uv;varying vec2 cfg;uniform float tick;void main(){float power=uv.z,phase=uv.w,kind=cfg.x,pad=cfg.y;vec3 blue=pad>2.5?vec3(.46,.09,1.):pad>1.5?vec3(1.,.43,.035):mix(vec3(.035,.28,1.),vec3(.10,.58,1.),pad),cyan=pad>2.5?vec3(.91,.45,1.):pad>1.5?vec3(1.,.90,.18):vec3(.15,.81,1.);float a;vec3 color;if(kind>.5){float r=length(uv.xy),g=max(0.,1.-r);a=pow(g,2.4)*.24*power;color=mix(blue,cyan,g*.70);}else{float t=uv.x,y=abs(uv.y),flare=(1.-smoothstep(.55,1.,y))*(1.-smoothstep(.04,1.,t));float diamonds=.5+.5*sin(t*47.-tick*31.+phase);float core=pow(max(0.,1.-y),3.)*(.62+.38*diamonds);float jitter=.84+.16*sin(phase+tick*41.+t*18.);a=flare*(.38+core*.28)*power*jitter;color=mix(blue,cyan,smoothstep(0.,.55,core));color=mix(color,vec3(.87,.98,1.),pow(core,2.)*.8*(1.-t*.42));}gl_FragColor=vec4(color,a);}`;
  let generation=-1,material,buffer,last={cars:[],jets:0,triangles:0};
  const maxVerts=5*4*(3*5*6+6),data=new Float32Array(maxVerts*9);let n=0;
  function put(p,s,t,power,phase,kind,pad){if(n>=maxVerts)return;data.set([p[0],p[1],p[2],s,t,power,phase,kind,pad],n++*9)}
@@ -2209,10 +2209,10 @@ const rigidNitroFX=(()=>{
   if(generation!==glGeneration){generation=glGeneration;try{material=program(V,F);buffer=gl.createBuffer()}catch(e){material=null;console.warn('Rigid nitro shader fallback',e)}}if(!material)return false;
   n=0;const time=s.elapsed+(s.postFinish?s.postElapsed||0:0);
   for(const c of active){const pose=c.phys,mark=rearAnchors[c.model.i];if(!mark)continue;
-   const speed=max(0,c.v||0),strength=limit(c.turbo,0,1),idx=s.cars.indexOf(c),drive=s.rigid.entries?.[idx]?.lastDrive,pad=+(!!drive?.padBoost&&!drive?.nitro);
+   const speed=max(0,c.v||0),strength=limit(c.turbo,0,1),idx=s.cars.indexOf(c),drive=s.rigid.entries?.[idx]?.lastDrive,pad=+(!!drive?.padBoost&&!drive?.nitro),tier=nitroVisual(c),flavor=pad?1:tier>1?tier:0;
    const coord=(x,y,z)=>pose.basis[0].map((v,i)=>[pose.origin.x,pose.origin.y,pose.origin.z][i]+v*x+pose.basis[1][i]*y+pose.basis[2][i]*z);
    const outlets=mark[4],radius=outlets.length>=3?.092:outlets.length===1?.154:.112;
-   const length=(.54+1.53*strength)*(.86+limit(speed/80,0,1)*.18),wobble=.04*sin(time*37+c.model.i*1.7);
+   const length=(.54+1.53*strength)*(.86+limit(speed/80,0,1)*.18)*(1+.12*(tier-1)),wobble=.04*sin(time*37+c.model.i*1.7);
    let count=0;for(let j=0;j<outlets.length;j++){
     const x=outlets[j],y=mark[2]+.027,z=mark[3],anchor=coord(x,y,z),q=cam.project({x:anchor[0],y:anchor[1],z:anchor[2]});if(!q||q.z<.7||q.z>180||q.x< -W*.2||q.x>W*1.2)continue;
     const phase=c.model.i*2.41+j*1.83;const len=length*(.91+.09*sin(time*29+phase));
@@ -2220,19 +2220,19 @@ const rigidNitroFX=(()=>{
     const rows=5;
     for(let plane=0;plane<3;plane++){const angle=plane*PI/3,cs=cos(angle),sn=sin(angle);
      const v=(t,side)=>{const width=radius*(1+.83*sin(PI*t))*(1-t*.96);return coord(x+cs*width*side+wobble*t*t,y+len*t,z+sn*width*side-.045*t*t)};
-     for(let k=0;k<rows;k++){let a=k/rows,b=(k+1)/rows;for(const [t,side] of [[a,-1],[a,1],[b,1],[a,-1],[b,1],[b,-1]])put(v(t,side),t,side,strength,phase,0,pad)}
+     for(let k=0;k<rows;k++){let a=k/rows,b=(k+1)/rows;for(const [t,side] of [[a,-1],[a,1],[b,1],[a,-1],[b,1],[b,-1]])put(v(t,side),t,side,strength,phase,0,flavor)}
     }
     // Compact camera-facing nozzle corona, depth tested; no screen-space overlay on hidden cars.
-    const center=coord(x,y+.08,z),r=radius*(2.5+.60*strength);for(const [a,b] of [[-1,-1],[1,-1],[1,1],[-1,-1],[1,1],[-1,1]])put(center.map((v,i)=>v+cam.r[i]*a*r+cam.u[i]*b*r),a,b,strength,phase,1,pad);
+    const center=coord(x,y+.08,z),r=radius*(2.5+.60*strength);for(const [a,b] of [[-1,-1],[1,-1],[1,1],[-1,-1],[1,1],[-1,1]])put(center.map((v,i)=>v+cam.r[i]*a*r+cam.u[i]*b*r),a,b,strength,phase,1,flavor);
     count++;
-   }if(count){last.cars.push({id:c.model.i,index:idx,player:c===s.me,outlets:count,pad:!!pad,strength});last.jets+=count}
+   }if(count){last.cars.push({id:c.model.i,index:idx,player:c===s.me,outlets:count,pad:!!pad,tier,strength});last.jets+=count}
   }
   if(!n)return false;last.triangles=n/3;
   const depth=gl.getParameter(gl.DEPTH_WRITEMASK),test=gl.isEnabled(gl.DEPTH_TEST),blend=gl.isEnabled(gl.BLEND),cull=gl.isEnabled(gl.CULL_FACE),srcRGB=gl.getParameter(gl.BLEND_SRC_RGB),dstRGB=gl.getParameter(gl.BLEND_DST_RGB),srcA=gl.getParameter(gl.BLEND_SRC_ALPHA),dstA=gl.getParameter(gl.BLEND_DST_ALPHA);
   try{gl.depthMask(false);gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.disable(gl.CULL_FACE);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE,gl.ZERO,gl.ONE);material.use();material.u('eye',cam.p.x,cam.p.y,cam.p.z);material.u('rt',...cam.r);material.u('up',...cam.u);material.u('fw',...cam.f);material.u('lens',...cam.lens);material.u('tick',time%120);gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,data.subarray(0,n*9),gl.DYNAMIC_DRAW);material.a('p',3,gl.FLOAT,false,36,0);material.a('st',4,gl.FLOAT,false,36,12);material.a('jet',2,gl.FLOAT,false,36,28);gl.drawArrays(gl.TRIANGLES,0,n)}finally{material.off('p');material.off('st');material.off('jet');gl.depthMask(depth);if(!test)gl.disable(gl.DEPTH_TEST);if(!blend)gl.disable(gl.BLEND);if(cull)gl.enable(gl.CULL_FACE);gl.blendFuncSeparate(srcRGB,dstRGB,srcA,dstA)}
   return true
  }
- function speedLines(s,cam){const m=s.me;if(!m.firing||m.braking||m.turbo<.035||cam.grid)return;const p=limit(m.turbo,0,1),speed=limit(m.v/72,0,1),now=s.elapsed;ctx.save();ctx.globalCompositeOperation='lighter';ctx.translate(W/2,H*.44);ctx.scale(W,H);ctx.lineCap='round';for(let i=0;i<(light||pref.quality===0?12:24);i++){const f=mod(now*(1.7+rnd(i)*.8)+rnd(-i),1),a=rnd(i+451)*TAU,r=.46+.24*f,d=(.02+.066*p)*f*speed;ctx.strokeStyle='rgba(123,219,255,'+(.40*p*f*speed)+')';ctx.lineWidth=.0007+rnd(i)*.0007;ctx.beginPath();ctx.moveTo(cos(a)*r,sin(a)*r);ctx.lineTo(cos(a)*(r+d),sin(a)*(r+d));ctx.stroke()}ctx.restore()}
+ function speedLines(s,cam){const m=s.me;if(!m.firing||m.braking||m.turbo<.035||cam.grid)return;const p=limit(m.turbo,0,1),speed=limit(m.v/72,0,1),now=s.elapsed;ctx.save();ctx.globalCompositeOperation='lighter';ctx.translate(W/2,H*.44);ctx.scale(W,H);ctx.lineCap='round';for(let i=0;i<(light||pref.quality===0?12:24);i++){const f=mod(now*(1.7+rnd(i)*.8)+rnd(-i),1),a=rnd(i+451)*TAU,r=.46+.24*f,d=(.02+.066*p)*f*speed;ctx.strokeStyle='rgba('+(nitroVisual(m)===1?'123,219,255':nitroColors(m).lines)+','+(.40*p*f*speed)+')';ctx.lineWidth=.0007+rnd(i)*.0007;ctx.beginPath();ctx.moveTo(cos(a)*r,sin(a)*r);ctx.lineTo(cos(a)*(r+d),sin(a)*(r+d));ctx.stroke()}ctx.restore()}
  return {draw,speedLines,status:()=>last}
 })();
 

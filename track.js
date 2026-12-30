@@ -257,7 +257,7 @@ function targetLaps(track,mode,value){return mode===0||mode===2?track.sprint||tr
 function newRace(car,track,mode,level,roster=undefined,localLook=null,lineup=null,lapsTarget=1){
  const solo=mode===1||mode===3,mixed=solo?null:validRaceLineup(lineup,car,roster)||(!roster?randomRaceLineup(car,localLook):null);
  const list=solo?[car]:(mixed?mixed.map(v=>v.model):roster||raceGrid(car)).map(id=>carlist[id]);
- const cars=list.map((model,i)=>({model,i,d:i?8+floor((i-1)/2)*8:0,x:i?[0,-3.5,3.5,-3.5,3.5][i]:0,v:0,ramp:0,spin:0,rack:0,load:0,pitch:0,steering:0,sliding:0,heave:0,damper:0,lateral:0,gear:1,rpm:.13,shift:0,braking:false,slip:0,y:0,climb:0,air:0,draft:0,hit:0,turbo:0,burst:0,finish:null,lap:0,checkpoint:0,raceDistance:i?8+floor((i-1)/2)*8:0,last:-1,drift:0,lean:0}));
+ const cars=list.map((model,i)=>({model,i,d:i?8+floor((i-1)/2)*8:0,x:i?[0,-3.5,3.5,-3.5,3.5][i]:0,v:0,ramp:0,spin:0,rack:0,load:0,pitch:0,steering:0,sliding:0,heave:0,damper:0,lateral:0,gear:1,rpm:.13,shift:0,braking:false,slip:0,y:0,climb:0,air:0,draft:0,hit:0,turbo:0,nitroTier:0,burst:0,finish:null,lap:0,checkpoint:0,raceDistance:i?8+floor((i-1)/2)*8:0,last:-1,drift:0,lean:0}));
  const usedPlates=new Set();
  for(const c of cars){
   const appearance=mixed?mixed[c.i]:c.i?null:localLook;
@@ -272,6 +272,26 @@ function isTunnel(t,d){
  if(t.longRoute)return t.sector(d)==='tunnel';
  const f=mod(d/t.L,1);return (f>.318&&f<.396)||(t.index===1&&f>.695&&f<.766)
 }
+// Additive nitro stages: absent/invalid tier on a held legacy request means stage 1.
+const NITRO_BOOST_SCALE=Object.freeze([0,1,1.4,1.9]),NITRO_DRAIN_SCALE=Object.freeze([0,1,1.65,2.5]);
+function validNitroTier(value){return Number.isInteger(value)&&value>=1&&value<=3?value:1}
+function requestedNitroTier(keys){return keys?.nitro?validNitroTier(keys.nitroTier):0}
+function createNitroGesture(){return {down:false,tier:0,chain:0,pressedAt:0,releasedAt:-Infinity}}
+// One aggregate press edge per tap. Holding (including key repeats or another
+// finger/key while held) cannot advance stages; a long hold or pause starts over.
+function updateNitroGesture(g,down,at,ready=true,wanted=3){
+ if(!ready){g.chain=0;if(g.down)g.tier=1}
+ if(!down){
+  if(g.down){const held=at-g.pressedAt;g.chain=ready&&held>=25&&held<=350?g.tier:0;g.releasedAt=at}
+  g.down=false;g.tier=0;return 0
+ }
+ if(!g.down){const gap=at-g.releasedAt;g.tier=ready&&gap>=10&&gap<=420?Math.min(3,g.chain+1):1;g.tier=Math.min(g.tier,validNitroTier(wanted));g.down=true;g.pressedAt=at}
+ else g.tier=Math.min(g.tier,validNitroTier(wanted));
+ return g.tier
+}
+function nitroVisual(car){return validNitroTier(car?.nitroTier)}
+const NITRO_COLORS=Object.freeze([null,{glow:'19,136,255',jet:'24,111,255',core:'113,239,255',lines:'126,223,255'},{glow:'255,174,18',jet:'255,202,39',core:'255,247,144',lines:'255,218,90'},{glow:'142,48,255',jet:'194,66,255',core:'245,190,255',lines:'213,140,255'}]);
+function nitroColors(car){return NITRO_COLORS[nitroVisual(car)]}
 const gearTop=[0,.202,.333,.472,.614,.778,.937,1.203];
 const rampLength=12,rampHeight=1.75,rampGrade=(rampHeight-.04)/rampLength,gravity=9.81;
 // Average the front and rear contact patches at the foot of the wedge. At the
@@ -402,7 +422,7 @@ function step(sim,keys,dt,sfx=()=>{}){
    let chase=cars.some(o=>o!==me&&physicalGap(o.d,me.d)>4.25&&physicalGap(o.d,me.d)<27&&abs(o.x-me.x)<1.95);
    c.draft=chase?min(3,c.draft+dt):0;
    if(chase&&c.draft>1&&c.draft-dt<=1)msg('尾流加速');
-   sim.nitro=limit(sim.nitro+(gas?-.272:chase?.123:.011)*dt,0,1);
+   sim.nitro=limit(sim.nitro+(gas?-.272*NITRO_DRAIN_SCALE[requestedNitroTier(keys)]:chase?.123:.011)*dt,0,1);
    if(gas){sim.nitroIgnited=true;if(sim.nitro<.004){sim.nitro=0;sim.nitroEmpty=true;}}
    if(!gas)c.firing=false;
    drive(c,!!throttle,dt,sfx);
@@ -418,17 +438,18 @@ function step(sim,keys,dt,sfx=()=>{}){
    if(keys.touchDrive!==true&&going&&c.y<.12)goal*=1-min(.3,k*(sliding?4:13)+(steer?(.029+(1-grip)*.092):0));
    if(c.draft>.4)goal+=4
   }
-  c.firing=!!gas;
+  c.firing=!!gas;c.nitroTier=gas?(own?requestedNitroTier(keys):1):0;
+  const boostScale=NITRO_BOOST_SCALE[c.nitroTier]||1;
   c.turbo=mix(c.turbo,gas||c.burst>0?1:0,1-exp(-dt*12));
-  goal+=gas?24:c.burst>0?16:0;
-  let accel=(27.78/m.acc)*(c.v<28?1:1.74-.66*c.v/top)*(own?1:individual?skill:(.83*skill+.062))+(gas?21:c.burst>0?18:0);
+  goal+=gas?24*boostScale:c.burst>0?16:0;
+  let accel=(27.78/m.acc)*(c.v<28?1:1.74-.66*c.v/top)*(own?1:individual?skill:(.83*skill+.062))+(gas?21*boostScale:c.burst>0?18:0);
   if(brake)accel=-(25+9*grip)*(1-.17*c.sliding);
   else if(own&&!throttle)accel=-2.8-c.v*c.v*.00149;
   else if(c.v>goal)accel=-min(22,(c.v-goal)*2.1);
   if(c.shift>.076&&accel>0)accel*=.23;
   if(!c.air)accel-=gravity*(start.g+(c.ramp?rampGrade:0));
   else accel=-.0011*c.v*c.v;
-  c.v=limit(c.v+accel*dt,0,top+27);
+  c.v=limit(c.v+accel*dt,0,top+27*(gas?boostScale:1));
   const driftBias=m.driftBias;
   c.sliding=mix(c.sliding,sliding?1:0,1-exp(-dt*(sliding?6.5:3.9)));
   const pull=(1+.08*abs(bend)*190)*c.v*c.v;
@@ -448,7 +469,7 @@ function step(sim,keys,dt,sfx=()=>{}){
   }
   vx*=1-.12*min(1,c.v/97)*(1-c.sliding);
   const beforeLat=c.lateral;
-  const response=c.air?.36:mix(7+grip*4.8,3.15,c.sliding)*(brake?1.16:1);
+  const response=c.air?.36:mix(7+grip*4.8,3.15,c.sliding)*(brake?1.16:1)*(c.hit>0&&c.nitroTier>1?1+.08*(c.nitroTier-1):1);
   c.lateral=mix(c.lateral,vx,1-exp(-dt*response));
   c.x+=c.lateral*dt;
   const pathYaw=atan2(c.lateral,max(14,c.v)),traction=min(1,c.v/16);
@@ -463,7 +484,7 @@ function step(sim,keys,dt,sfx=()=>{}){
   c.lean=mix(c.lean,c.air?0:limit(-.00185*cornerLoad,-.064,.064),1-exp(-dt*6.8));
   if(abs(c.x)>t.width-1.24){
    if(!c.hit&&c.v>23){
-    c.v*=.8;c.hit=.78;c.damper=-.45;
+    c.v*=c.nitroTier===3?.90:c.nitroTier===2?.85:.8;c.hit=.78;c.damper=-.45;
     if(own){sim.shake=.28;sfx('crash');msg('擦撞護欄',.54)}
    }
    c.x=Math.sign(c.x)*(t.width-1.25);c.lateral*=-.45;c.x-=Math.sign(c.x)*.12;c.burst=0
@@ -521,7 +542,7 @@ function step(sim,keys,dt,sfx=()=>{}){
   a.x+=sign*pen;b.x-=sign*pen;
   if(abs(ds)>3.4&&abs(dx)<1.5){
    let fast=ds<0?a:b,slow=ds<0?b:a;
-   if(fast.v>slow.v){let m=(fast.v-slow.v)*.52;slow.v+=m*.51;fast.v-=m*.85}
+   if(fast.v>slow.v){let m=(fast.v-slow.v)*.52;slow.v+=m*.51;fast.v-=m*.85*(fast.nitroTier===3?.76:fast.nitroTier===2?.88:1)}
   }
   a.lateral=sign*2;b.lateral=-sign*2;
  }
