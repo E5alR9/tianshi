@@ -21,7 +21,7 @@ if [ "${SKIP_REBUILD:-0}" != "1" ]; then
   echo '== [1] rebuild via Blender and verify deterministic SHA256 =='
   before_near=$(sha256sum "$CAND/mesh/car13-near.bin" | cut -d' ' -f1)
   before_far=$(sha256sum "$CAND/mesh/far13-far.bin" | cut -d' ' -f1)
-  /home/box/.local/bin/blender --background --threads 4 --python "$CAND/tools/build_huracan_evo.py" > "$OUT/blender_rebuild.log" 2>&1 || fail=1
+  /home/box/.local/bin/blender --background --threads 4 --python "$CAND/tools/build_huracan_evo_v2.py" > "$OUT/blender_rebuild.log" 2>&1 || fail=1
   after_near=$(sha256sum "$CAND/mesh/car13-near.bin" | cut -d' ' -f1)
   after_far=$(sha256sum "$CAND/mesh/far13-far.bin" | cut -d' ' -f1)
   if [ "$before_near" = "$after_near" ]; then echo "IDENTICAL car13-near.bin $after_near"; else echo "DIFF car13-near.bin $before_near vs $after_near"; fail=1; fi
