@@ -61,10 +61,10 @@ const introFilm=(()=>{
   const media=meta?.mediaTime??video.currentTime;
   if(video.readyState>=2&&media!==backdropMedia){
    if(!backdrop){
-    backdrop=document.createElement('canvas');backdrop.className='filmBackdrop';backdrop.width=192;backdrop.height=108;
+    backdrop=document.createElement('canvas');backdrop.className='filmBackdrop';backdrop.width=320;backdrop.height=180;
     backdrop.setAttribute('aria-hidden','true');backdrop.hidden=true;
     video.parentElement.insertBefore(backdrop,video);backdropContext=backdrop.getContext('2d',{alpha:false});
-    if(backdropContext){backdropContext.imageSmoothingQuality='high';if('filter' in backdropContext)backdropContext.filter='blur(.85px) brightness(.60) saturate(1.16)'}
+    if(backdropContext){backdropContext.imageSmoothingQuality='high';if('filter' in backdropContext)backdropContext.filter='blur(1.8px) brightness(.68) saturate(1.08)'}
    }
    if(backdropContext)try{
     const w=video.videoWidth,h=video.videoHeight,cw=backdrop.width,ch=backdrop.height;

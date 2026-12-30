@@ -107,8 +107,17 @@ const online=(()=>{
   };
   w.onclose=e=>{if(wire===w)lost(e.code)}
  }
+ function availability(){
+  if(local)return typeof SharedWorker==='function'?{ok:true,text:'內部連線測試（僅開發測試）'}:{ok:false,text:'此瀏覽器不支援內部共享背景程式。'};
+  if(!endpoint)return {ok:false,text:'尚未設定多人伺服器；可先遊玩離線賽事。'};
+  if(typeof WebSocket!=='function')return {ok:false,text:'此瀏覽器不支援 WebSocket；可使用其他瀏覽器或遊玩離線賽事。'};
+  if(typeof navigator!=='undefined'&&navigator.onLine===false)return {ok:false,text:'裝置目前離線；請恢復網路後再試，或遊玩離線賽事。'};
+  if(rigidTransport()&&!ready)return {ok:false,text:'遠端剛體多人需要 WebGL 3D；可遊玩離線 2D 經典賽事。'};
+  return {ok:true,text:rigidTransport()?'遠端剛體多人（伺服器連線待確認）':'相容多人（支援經典物理；伺服器連線待確認）'};
+ }
  function connect(options){
-  if(state!=='garage')return;
+  if(state!=='garage'){lounge.error('請回到車庫後再建立或加入多人房間。');return}
+  const available=availability();if(!available.ok)return lounge.error(available.text);
   if((local||rigidTransport())&&(pref.car===26||options.e30Queue===1))return lounge.error('BMW M3 E30 目前支援離線及相容多人引擎，不支援內部練習或遠端剛體伺服器。');
   if((local||rigidTransport())&&(pref.car===25||options.x5Queue===1))return lounge.error('BMW X5 目前僅支援相容多人引擎，未支援內部練習或遠端剛體伺服器。');
   if(!local&&!endpoint)return lounge.error('多人伺服器暫未設定。');
@@ -514,5 +523,5 @@ const online=(()=>{
     pingMs:p.online&&!(p.id===identity.id&&until)&&!local&&Number.isInteger(p.pingMs)&&p.pingMs>=0&&p.pingMs<=10000&&Number.isFinite(p.pingAt)&&p.pingAt>0&&Date.now()+offset-p.pingAt<=12000&&Date.now()+offset-p.pingAt>=-1500?p.pingMs:null,rank,finish,dnf:p.dnf||!!(v&&(s.rigidRemote?v.dnf:v[3])),online:!!p.online&&!(p.id===identity.id&&until)};
   })
  }
- return {serverNow:now,playerList,get local(){return local},canSwitch:testAccess&&!!endpoint,switchMode,connect,leave,invite,frame,nitroEdge,pause,ready:ready=>send({t:'ready',ready}),environment:environmentOptions=>send({t:'environment',environmentOptions}),start:()=>send({t:'start'}),rematch:()=>send({t:'rematch'})}
+ return {availability,serverNow:now,playerList,get local(){return local},canSwitch:testAccess&&!!endpoint,switchMode,connect,leave,invite,frame,nitroEdge,pause,ready:ready=>send({t:'ready',ready}),environment:environmentOptions=>send({t:'environment',environmentOptions}),start:()=>send({t:'start'}),rematch:()=>send({t:'rematch'})}
 })();

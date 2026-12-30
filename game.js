@@ -127,7 +127,11 @@ function replacePortableSave(storage,current,next){
 const getSave=()=>{try{return JSON.parse(localStorage.getItem(saveKey))||{}}catch{return {}}};
 // pref.track is the legacy three-course selector, never a physical route ID.
 const legacyTrackIndex=value=>Number.isInteger(value)&&tracks[value]?value:0;
-let pref=Object.assign(saveDefaults(),getSave());
+// Keep historical defaults for existing or imported profiles, but initialize a
+// brand-new desktop profile for keyboard/manual driving, not phone tilt.
+const deviceDefaults=()=>{const touchDevice=navigator.maxTouchPoints>0&&matchMedia('(pointer:coarse)').matches;return touchDevice?{}:{auto:false,touchMode:2}};
+let newProfile=false;try{newProfile=localStorage.getItem(saveKey)===null}catch{}
+let pref=Object.assign(saveDefaults(),newProfile?deviceDefaults():{},getSave());
 pref.track=legacyTrackIndex(pref.track);pref.lapsTarget=validLapCount(pref.lapsTarget);
 if(!Number.isInteger(pref.car)||!carlist[pref.car])pref.car=0;
 pref.quickCars=sanitizeQuickCars(pref.quickCars,pref.car);
@@ -419,6 +423,8 @@ function markSelected(button,selected){
 }
 const fleet=$('fleet'),quickMenu=$('fleetPages');
 $('totalCars').textContent=pad(carlist.length);
+const rosterMeta=document.querySelector('meta[name="description"]');
+if(rosterMeta)rosterMeta.content='從 '+carlist.length+' 款車輛中選一輛，挑戰海灣巡迴賽。支援多人線上競速，也能邀好友一起自由巡航。';
 // New model thumbnails may be absent or still decoding; never let an optional image
 // prevent the entire garage from opening. Placeholder is labelled, not another real car.
 const fleetCardPlaceholder='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 144"><rect width="256" height="144" rx="8" fill="#101d2d"/><path d="M60 79l10-22 26-8h51l24 16 23 8v17H60zM84 79a10 10 0 1 0 0 .1m87-.1a10 10 0 1 0 0 .1" fill="none" stroke="#7d91ab" stroke-width="4" stroke-linejoin="round"/><text x="128" y="110" fill="#c5d2e3" font-size="15" font-family="sans-serif" text-anchor="middle">暫無車圖</text></svg>');
@@ -838,8 +844,8 @@ function config(back=closePanel){
  const scroll=$('panel').dataset.dialogLayout==='settings'?$('panel').querySelector('.dialogBody')?.scrollTop||0:0;
  const row=(label,key,opt,n)=>'<div class="row"><span>'+label+'</span>'+switchset(key,opt,n)+'</div>';
  dialog('遊戲設定','<div class="row"><span>全螢幕</span><div class="choices"><button id="settingsFullscreen" type="button">開啟全螢幕</button></div></div>'+(!sim?row('AI 對手','level',['混合隨機','入門測試','挑戰測試','高手測試'],pref.aiMixed?0:pref.level+1):'')+row('畫質','quality',['低','中','高','極高','最高'],pref.quality)+row('全局混合光追（最高畫質）','rayTraceToggle',['關閉','開啟'],+(pref.rayTrace&&pref.quality===4))+row('視角','cam',['追車','廣角',(sim?.me?.model?.i??pref.car)===24?'第一人稱座艙':'引擎蓋（無座艙）'],pref.camera)+row('音效','snd',['關閉','開啟'],+pref.sound)+
- row('真實物理（測試）','realPhysics',['關閉','開啟'],+!!pref.rigidTest)+row(pref.touchMode===0?'一般油門（非 TouchDrive）':'油門','driveStyle',['手動','自動'],+pref.auto)+row('駕駛輔助／觸控','touchDriveMode',['TouchDrive','重力感應','點擊轉向'],pref.touchMode)+'<div class="row"><span>觸控按鍵配置</span><div class="choices"><button id="touchLayoutSettings">自訂大小與位置</button></div></div>'+(pref.touchMode===1?row('重力感應靈敏度','tiltSensitivity',['低','中','高'],pref.tiltSensitivity)+'<div class="row"><span>重力感應校正</span><div class="choices"><button id="tiltCalibration">啟用／校正</button></div></div>':'')+row('顯示 FPS','perfToggle',['關閉','開啟'],+!!pref.fps)+'<div class="row"><span>背景音樂</span><div class="choices"><button id="radioSettings">車載音樂</button></div></div><p class="device"><span id="renderDebug" hidden><b id="resolution"></b><br><span id="renderer"></span><br></span><span id="rayStatus"></span></p>'+
- '<p><b>全局混合光追（實驗）</b>　車庫：以原車遠景三角網格運算主燈投影；賽道：鄰近車輛及局部路面光線交點。仍保留一般渲染、平面反射和其他環境光；不是完整硬體光追。不相容或網格不符時自動回退。<br><a href="lab/raytrace/?w=640&amp;mesh=medium&amp;spp=24" target="_blank" rel="noopener" style="color:inherit">獨立 WebGPU 車庫光追展示</a></p><p><b>真實物理</b>　開啟後以實際物理引擎進行全部離線賽事，自由掉頭、倒車與真實碰撞。多人連線仍使用原本伺服器，直至新版驗證完成。<br></p><p><b>操作</b>　左右方向鍵或 A、D 轉向，按住空白鍵配合轉向甩尾，放開後出彎加速。手動油門用 W 或 ↑，Shift 使用氮氣，S 煞車，C 換視角，Esc 暫停。</p><p><b>觸控</b>　TouchDrive：自動加速與車道輔助，左右滑動選車道。重力感應：傾斜手機轉向，左半屏甩尾、右半屏按住氮氣。點擊轉向：左／右半屏轉向，另有甩尾與氮氣控制。未允許感應時仍可使用方向鍵。藍色晶體補充氮氣，藍色加速帶衝刺，橘色斜坡飛躍。</p><div class="actions">'+(!sim?'<button class="secondary" id="againMovie">重播車剪</button>':'')+'<button class="primary" id="done">完成</button></div>',back);
+ row('真實物理（測試）','realPhysics',['關閉','開啟'],+!!pref.rigidTest)+row(pref.touchMode===0?'一般油門（非 TouchDrive）':'油門','driveStyle',['手動','自動'],+pref.auto)+row('觸控駕駛模式','touchDriveMode',['TouchDrive','重力感應','點擊轉向'],pref.touchMode)+'<div class="row"><span>觸控按鍵配置</span><div class="choices"><button id="touchLayoutSettings">自訂大小與位置</button></div></div>'+(pref.touchMode===1?row('重力感應靈敏度','tiltSensitivity',['低','中','高'],pref.tiltSensitivity)+'<div class="row"><span>重力感應校正</span><div class="choices"><button id="tiltCalibration">啟用／校正</button></div></div>':'')+row('顯示 FPS','perfToggle',['關閉','開啟'],+!!pref.fps)+'<div class="row"><span>背景音樂</span><div class="choices"><button id="radioSettings">車載音樂</button></div></div><p class="device"><span id="renderDebug" hidden><b id="resolution"></b><br><span id="renderer"></span><br></span><span id="rayStatus"></span></p>'+
+ '<p><b>全局混合光追（實驗）</b>　車庫：以原車遠景三角網格運算主燈投影；賽道：鄰近車輛及局部路面光線交點。仍保留一般渲染、平面反射和其他環境光；不是完整硬體光追。不相容或網格不符時自動回退。<br><a href="lab/raytrace/?w=640&amp;mesh=medium&amp;spp=24" target="_blank" rel="noopener" style="color:inherit">獨立 WebGPU 車庫光追展示</a></p><p><b>真實物理</b>　開啟後以實際物理引擎進行全部離線賽事，自由掉頭、倒車與真實碰撞。多人連線仍使用原本伺服器，直至新版驗證完成。<br></p><p><b>操作</b>　左右方向鍵或 A、D 轉向，按住空白鍵配合轉向甩尾，放開後出彎加速。手動油門用 W 或 ↑，Shift 使用氮氣，S 煞車，C 換視角，Esc 暫停。</p><p><b>觸控</b>　TouchDrive：自動加速與車道輔助，左右滑動選車道。重力感應：傾斜手機轉向，左半屏甩尾、右半屏按住氮氣。點擊轉向：左／右半屏轉向，另有甩尾與氮氣控制。未允許感應時仍可使用方向鍵。藍色晶體補充氮氣，藍色加速帶衝刺，橘色斜坡飛躍。</p><div class="actions">'+(!sim?'<button class="secondary" id="againMovie">重播開場影片</button>':'')+'<button class="primary" id="done">完成</button></div>',back);
  $('renderDebug').hidden=new URLSearchParams(location.search).get('debug')!=='1';
  $('renderer').textContent=gpuInfo()+' · '+qualityProfile().label+(pref.quality===4?' · '+ '高階硬體目標':'');$('resolution').textContent='渲染解析度　'+renderSize();
  refreshRayStatus();
@@ -1007,8 +1013,15 @@ async function startRace(netRace=null,trial=false,environmentOverride=null,repla
  pref.track=legacyTrackIndex(pref.track);
  if(!netRace?.online)netRace=null;else cup=null;
  trial=!netRace&&trial;if(trial)cup=null;
- const real=!netRace&&(trial||pref.rigidTest);
- if(real&&!ready&&!trial?.longRoute){toast('剛體巡航需要 WebGL 3D 模式');return}
+ const requestedReal=!netRace&&(trial||pref.rigidTest);
+ // An explicitly unavailable WebGL context can still run the tested Classic
+ // renderer. Never change the saved physics preference or silently downgrade
+ // a live/temporarily lost 3D context. The precision speed test requires 3D.
+ const noWebGL=!ready&&!gl;
+ if(requestedReal&&!ready&&!noWebGL){toast('3D 尚未準備好。請稍候或重新整理；亦可在設定關閉真實物理。');return}
+ if(requestedReal&&noWebGL&&trial===true){toast('極速試驗場需要 WebGL 3D；仍可選擇一般 2D 賽道、競速或巡航。');return}
+ const fallback2D=!!requestedReal&&noWebGL,real=!!requestedReal&&!fallback2D;
+ if(fallback2D)toast('此瀏覽器無法使用 WebGL，這場使用 2D 經典物理；原設定保留。');
 
  const ticket=++raceLoadSerial;
  if(sim?.rigid)sim.rigid.dispose();clearDamageGeometry();document.body.classList.remove('post-finish');
@@ -1019,6 +1032,7 @@ async function startRace(netRace=null,trial=false,environmentOverride=null,repla
  const lineup=cup?.lineup||validRaceLineup(replayLineup,selected)||(competitive?randomRaceLineup(selected,look,Math.random,OFFLINE_AI_OPPONENTS,pref.aiMixed?null:[0,2,4][pref.level]):null);
  const roster=cup?.roster||(lineup?lineup.map(v=>v.model):pref.aiMixed?undefined:raceGrid(carlist[pref.car]));
  sim=netRace||newRace(carlist[pref.car],t,trial?.sprint?(pref.mode===1?1:0):trial?.longRoute?(pref.mode===0?0:pref.mode===1?1:3):trial?3:real&&pref.mode===3?0:pref.mode,cup?cup.level:pref.level,roster,livery(carlist[pref.car],paint[pref.car],pref.plate,pref.nitroUpgrades[pref.car]),lineup,cup?.lapsTarget??lapsOverride??(pref.mode===0||pref.mode===2?pref.lapsTarget:1));
+ if(fallback2D)sim.compat2D=true;
  if(!netRace&&sim.mode===3&&trial!==true)sim.count=3;
  if(!netRace)sim.raceEnvironment=validRaceEnvironment(environmentOverride)?{time:environmentOverride.time,weather:environmentOverride.weather,seed:environmentOverride.seed}:randomRaceEnvironment();
 
@@ -1030,7 +1044,7 @@ async function startRace(netRace=null,trial=false,environmentOverride=null,repla
  bay.style.filter=['none','brightness(.44) hue-rotate(248deg) saturate(1.65)','hue-rotate(-22deg) brightness(1.08)'][t.index];
  $('stage').title=raceEnvironmentLabel(sim);$('stage').innerText=cup?'第 '+(cup.round+1)+' 站':t.name;
  $('keyTips').style.opacity=1;
- $('record').innerText=real?'剛體物理 · 離線測試':pref.mode===3?'自由巡航':pref.bests[t.index]?'PB  '+fmt(pref.bests[t.index]):'';
+ $('record').innerText=fallback2D?'2D 經典物理（WebGL 不可用）':real?'剛體物理 · 離線測試':pref.mode===3?'自由巡航':pref.bests[t.index]?'PB  '+fmt(pref.bests[t.index]):'';
  elapsed=0;resize();
 
  const prepared=sim;prepared.loadingScene=true;prepared.loadingReal=real;prepared.loadStarted=performance.now();prepared.assetsReady=false;prepared.loadRenderable=false;
@@ -1264,6 +1278,7 @@ function hud(s){
  else if(s.points>0||s.combo>0)info+='  '+round(s.points+s.combo)+' PT';
  if(s.mode!==3&&!s.track.speedTrial){const count=validLapCount(s.lapsTarget),done=Number.isInteger(m.lap)?m.lap:s.laps||0;info='第 '+min(count,done+1)+' / '+count+' 圈 · '+info}
  if(validRaceEnvironment(s.raceEnvironment))info+=' · '+raceEnvironmentLabel(s);
+ if(s.compat2D)info='2D 經典物理 · '+info;
  if($('record').textContent!==info)$('record').textContent=info;
  let rank=s.mode===3?'<b>'+s.km.toFixed(s.km<10?2:s.km<100?1:0)+'</b> KM':s.mode===1?'<b>1</b> / 1':'<b>'+s.rank+'</b> / '+s.cars.length;if($('placing').innerHTML!==rank)$('placing').innerHTML=rank;
  $('speed').textContent=round(m.v*3.6);$('timer').textContent=fmt(m.finish??s.elapsed);
