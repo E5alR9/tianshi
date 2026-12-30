@@ -1,0 +1,134 @@
+[
+  {
+    "lod": "near",
+    "exteriorTrianglesTested": 57204,
+    "samples": [
+      {
+        "group": 1,
+        "sampleCount": 620,
+        "worstPose": {
+          "yawDeg": 30.0,
+          "bumpM": -0.04,
+          "part": "Underfloor central",
+          "minRadialClearanceM": 0.06865060527496841,
+          "hitTriCount": 0
+        },
+        "collisionPoseCount": 0,
+        "worstParts": [],
+        "extreme_75mm_minClearanceM": 0.1228090248118861,
+        "extreme_75mm_hitPoses": 0
+      },
+      {
+        "group": 2,
+        "sampleCount": 620,
+        "worstPose": {
+          "yawDeg": -30.0,
+          "bumpM": -0.04,
+          "part": "Underfloor central",
+          "minRadialClearanceM": 0.06865060527496841,
+          "hitTriCount": 0
+        },
+        "collisionPoseCount": 0,
+        "worstParts": [],
+        "extreme_75mm_minClearanceM": 0.1228090248118861,
+        "extreme_75mm_hitPoses": 0
+      },
+      {
+        "group": 3,
+        "sampleCount": 20,
+        "worstPose": {
+          "yawDeg": 0.0,
+          "bumpM": -0.04,
+          "part": "L rocker aero blade",
+          "minRadialClearanceM": 0.13328113329531244,
+          "hitTriCount": 0
+        },
+        "collisionPoseCount": 0,
+        "worstParts": [],
+        "extreme_75mm_minClearanceM": 0.13219956879918948,
+        "extreme_75mm_hitPoses": 0
+      },
+      {
+        "group": 4,
+        "sampleCount": 20,
+        "worstPose": {
+          "yawDeg": 0.0,
+          "bumpM": -0.04,
+          "part": "R rocker aero blade",
+          "minRadialClearanceM": 0.13328113329531244,
+          "hitTriCount": 0
+        },
+        "collisionPoseCount": 0,
+        "worstParts": [],
+        "extreme_75mm_minClearanceM": 0.13219956879918948,
+        "extreme_75mm_hitPoses": 0
+      }
+    ]
+  },
+  {
+    "lod": "far",
+    "exteriorTrianglesTested": 13936,
+    "samples": [
+      {
+        "group": 1,
+        "sampleCount": 620,
+        "worstPose": {
+          "yawDeg": 30.0,
+          "bumpM": -0.04,
+          "part": "Underfloor central",
+          "minRadialClearanceM": 0.06865060527496841,
+          "hitTriCount": 0
+        },
+        "collisionPoseCount": 0,
+        "worstParts": [],
+        "extreme_75mm_minClearanceM": 0.1228090248118861,
+        "extreme_75mm_hitPoses": 0
+      },
+      {
+        "group": 2,
+        "sampleCount": 620,
+        "worstPose": {
+          "yawDeg": -30.0,
+          "bumpM": -0.04,
+          "part": "Underfloor central",
+          "minRadialClearanceM": 0.06865060527496841,
+          "hitTriCount": 0
+        },
+        "collisionPoseCount": 0,
+        "worstParts": [],
+        "extreme_75mm_minClearanceM": 0.1228090248118861,
+        "extreme_75mm_hitPoses": 0
+      },
+      {
+        "group": 3,
+        "sampleCount": 20,
+        "worstPose": {
+          "yawDeg": 0.0,
+          "bumpM": 0.054999999999999945,
+          "part": "L rear quarter closed side skin",
+          "minRadialClearanceM": 0.1300943164744645,
+          "hitTriCount": 0
+        },
+        "collisionPoseCount": 0,
+        "worstParts": [],
+        "extreme_75mm_minClearanceM": 0.1278172195343532,
+        "extreme_75mm_hitPoses": 0
+      },
+      {
+        "group": 4,
+        "sampleCount": 20,
+        "worstPose": {
+          "yawDeg": 0.0,
+          "bumpM": 0.054999999999999945,
+          "part": "R rear quarter closed side skin",
+          "minRadialClearanceM": 0.1300943164744645,
+          "hitTriCount": 0
+        },
+        "collisionPoseCount": 0,
+        "worstParts": [],
+        "extreme_75mm_minClearanceM": 0.1278172195343532,
+        "extreme_75mm_hitPoses": 0
+      }
+    ]
+  }
+]

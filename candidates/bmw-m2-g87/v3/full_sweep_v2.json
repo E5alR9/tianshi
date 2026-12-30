@@ -1,0 +1,268 @@
+[
+  {
+    "lod": "near",
+    "samples": [
+      {
+        "group": 1,
+        "poses": 2183,
+        "clipPoses": 959,
+        "deepestPenetrationM": -0.12882,
+        "firstClipBumpM": 0.093,
+        "minClearanceM": -0.12882,
+        "worstPose": {
+          "yawDeg": -28.0,
+          "bumpM": 0.218,
+          "part": "L front fender closed side skin"
+        },
+        "clipParts": [
+          [
+            "L front fender closed side skin",
+            924
+          ],
+          [
+            "L rolled arch lip 0",
+            19
+          ],
+          [
+            "L wheel arch liner 0",
+            16
+          ]
+        ],
+        "steerDeg": [
+          -36.0,
+          36.0
+        ],
+        "bumpM": [
+          -0.072,
+          0.218
+        ]
+      },
+      {
+        "group": 2,
+        "poses": 2183,
+        "clipPoses": 959,
+        "deepestPenetrationM": -0.12882,
+        "firstClipBumpM": 0.093,
+        "minClearanceM": -0.12882,
+        "worstPose": {
+          "yawDeg": 28.0,
+          "bumpM": 0.218,
+          "part": "R front fender closed side skin"
+        },
+        "clipParts": [
+          [
+            "R front fender closed side skin",
+            924
+          ],
+          [
+            "R rolled arch lip 0",
+            19
+          ],
+          [
+            "R wheel arch liner 0",
+            16
+          ]
+        ],
+        "steerDeg": [
+          -36.0,
+          36.0
+        ],
+        "bumpM": [
+          -0.072,
+          0.218
+        ]
+      },
+      {
+        "group": 3,
+        "poses": 59,
+        "clipPoses": 28,
+        "deepestPenetrationM": -0.1371,
+        "firstClipBumpM": 0.083,
+        "minClearanceM": -0.1371,
+        "worstPose": {
+          "yawDeg": 0.0,
+          "bumpM": 0.218,
+          "part": "L rolled arch lip 1"
+        },
+        "clipParts": [
+          [
+            "L rear quarter closed side skin",
+            27
+          ],
+          [
+            "L rolled arch lip 1",
+            1
+          ]
+        ],
+        "steerDeg": [
+          0.0,
+          0.0
+        ],
+        "bumpM": [
+          -0.072,
+          0.218
+        ]
+      },
+      {
+        "group": 4,
+        "poses": 59,
+        "clipPoses": 28,
+        "deepestPenetrationM": -0.1371,
+        "firstClipBumpM": 0.083,
+        "minClearanceM": -0.1371,
+        "worstPose": {
+          "yawDeg": 0.0,
+          "bumpM": 0.218,
+          "part": "R rolled arch lip 1"
+        },
+        "clipParts": [
+          [
+            "R rear quarter closed side skin",
+            27
+          ],
+          [
+            "R rolled arch lip 1",
+            1
+          ]
+        ],
+        "steerDeg": [
+          0.0,
+          0.0
+        ],
+        "bumpM": [
+          -0.072,
+          0.218
+        ]
+      }
+    ]
+  },
+  {
+    "lod": "far",
+    "samples": [
+      {
+        "group": 1,
+        "poses": 2183,
+        "clipPoses": 988,
+        "deepestPenetrationM": -0.13056,
+        "firstClipBumpM": 0.083,
+        "minClearanceM": -0.13056,
+        "worstPose": {
+          "yawDeg": -36.0,
+          "bumpM": 0.218,
+          "part": "L wheel arch liner 0"
+        },
+        "clipParts": [
+          [
+            "L rolled arch lip 0",
+            437
+          ],
+          [
+            "L front fender closed side skin",
+            338
+          ],
+          [
+            "L wheel arch liner 0",
+            213
+          ]
+        ],
+        "steerDeg": [
+          -36.0,
+          36.0
+        ],
+        "bumpM": [
+          -0.072,
+          0.218
+        ]
+      },
+      {
+        "group": 2,
+        "poses": 2183,
+        "clipPoses": 988,
+        "deepestPenetrationM": -0.13056,
+        "firstClipBumpM": 0.083,
+        "minClearanceM": -0.13056,
+        "worstPose": {
+          "yawDeg": 36.0,
+          "bumpM": 0.218,
+          "part": "R wheel arch liner 0"
+        },
+        "clipParts": [
+          [
+            "R rolled arch lip 0",
+            437
+          ],
+          [
+            "R front fender closed side skin",
+            338
+          ],
+          [
+            "R wheel arch liner 0",
+            213
+          ]
+        ],
+        "steerDeg": [
+          -36.0,
+          36.0
+        ],
+        "bumpM": [
+          -0.072,
+          0.218
+        ]
+      },
+      {
+        "group": 3,
+        "poses": 59,
+        "clipPoses": 29,
+        "deepestPenetrationM": -0.1406,
+        "firstClipBumpM": 0.078,
+        "minClearanceM": -0.1406,
+        "worstPose": {
+          "yawDeg": 0.0,
+          "bumpM": 0.218,
+          "part": "L rolled arch lip 1"
+        },
+        "clipParts": [
+          [
+            "L rolled arch lip 1",
+            29
+          ]
+        ],
+        "steerDeg": [
+          0.0,
+          0.0
+        ],
+        "bumpM": [
+          -0.072,
+          0.218
+        ]
+      },
+      {
+        "group": 4,
+        "poses": 59,
+        "clipPoses": 29,
+        "deepestPenetrationM": -0.1406,
+        "firstClipBumpM": 0.078,
+        "minClearanceM": -0.1406,
+        "worstPose": {
+          "yawDeg": 0.0,
+          "bumpM": 0.218,
+          "part": "R rolled arch lip 1"
+        },
+        "clipParts": [
+          [
+            "R rolled arch lip 1",
+            29
+          ]
+        ],
+        "steerDeg": [
+          0.0,
+          0.0
+        ],
+        "bumpM": [
+          -0.072,
+          0.218
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,188 @@
+[
+  {
+    "lod": "near",
+    "samples": [
+      {
+        "group": 1,
+        "poses": 2183,
+        "clipPoses": 0,
+        "deepestPenetrationM": 0.0,
+        "firstClipBumpM": null,
+        "minClearanceM": 0.01655,
+        "worstPose": {
+          "yawDeg": 30.0,
+          "bumpM": 0.218,
+          "part": "L front fender upper"
+        },
+        "clipParts": [],
+        "steerDeg": [
+          -36.0,
+          36.0
+        ],
+        "bumpM": [
+          -0.072,
+          0.218
+        ]
+      },
+      {
+        "group": 2,
+        "poses": 2183,
+        "clipPoses": 0,
+        "deepestPenetrationM": 0.0,
+        "firstClipBumpM": null,
+        "minClearanceM": 0.01655,
+        "worstPose": {
+          "yawDeg": -30.0,
+          "bumpM": 0.218,
+          "part": "R front fender upper"
+        },
+        "clipParts": [],
+        "steerDeg": [
+          -36.0,
+          36.0
+        ],
+        "bumpM": [
+          -0.072,
+          0.218
+        ]
+      },
+      {
+        "group": 3,
+        "poses": 59,
+        "clipPoses": 0,
+        "deepestPenetrationM": 0.0,
+        "firstClipBumpM": null,
+        "minClearanceM": 0.02228,
+        "worstPose": {
+          "yawDeg": 0.0,
+          "bumpM": 0.218,
+          "part": "L rear quarter closed side skin"
+        },
+        "clipParts": [],
+        "steerDeg": [
+          0.0,
+          0.0
+        ],
+        "bumpM": [
+          -0.072,
+          0.218
+        ]
+      },
+      {
+        "group": 4,
+        "poses": 59,
+        "clipPoses": 0,
+        "deepestPenetrationM": 0.0,
+        "firstClipBumpM": null,
+        "minClearanceM": 0.02228,
+        "worstPose": {
+          "yawDeg": 0.0,
+          "bumpM": 0.218,
+          "part": "R rear quarter closed side skin"
+        },
+        "clipParts": [],
+        "steerDeg": [
+          0.0,
+          0.0
+        ],
+        "bumpM": [
+          -0.072,
+          0.218
+        ]
+      }
+    ]
+  },
+  {
+    "lod": "far",
+    "samples": [
+      {
+        "group": 1,
+        "poses": 2183,
+        "clipPoses": 0,
+        "deepestPenetrationM": 0.0,
+        "firstClipBumpM": null,
+        "minClearanceM": 0.01577,
+        "worstPose": {
+          "yawDeg": 30.0,
+          "bumpM": 0.218,
+          "part": "L front fender upper"
+        },
+        "clipParts": [],
+        "steerDeg": [
+          -36.0,
+          36.0
+        ],
+        "bumpM": [
+          -0.072,
+          0.218
+        ]
+      },
+      {
+        "group": 2,
+        "poses": 2183,
+        "clipPoses": 0,
+        "deepestPenetrationM": 0.0,
+        "firstClipBumpM": null,
+        "minClearanceM": 0.01577,
+        "worstPose": {
+          "yawDeg": -30.0,
+          "bumpM": 0.218,
+          "part": "R front fender upper"
+        },
+        "clipParts": [],
+        "steerDeg": [
+          -36.0,
+          36.0
+        ],
+        "bumpM": [
+          -0.072,
+          0.218
+        ]
+      },
+      {
+        "group": 3,
+        "poses": 59,
+        "clipPoses": 0,
+        "deepestPenetrationM": 0.0,
+        "firstClipBumpM": null,
+        "minClearanceM": 0.0214,
+        "worstPose": {
+          "yawDeg": 0.0,
+          "bumpM": 0.218,
+          "part": "L rolled arch lip 1"
+        },
+        "clipParts": [],
+        "steerDeg": [
+          0.0,
+          0.0
+        ],
+        "bumpM": [
+          -0.072,
+          0.218
+        ]
+      },
+      {
+        "group": 4,
+        "poses": 59,
+        "clipPoses": 0,
+        "deepestPenetrationM": 0.0,
+        "firstClipBumpM": null,
+        "minClearanceM": 0.0214,
+        "worstPose": {
+          "yawDeg": 0.0,
+          "bumpM": 0.218,
+          "part": "R rolled arch lip 1"
+        },
+        "clipParts": [],
+        "steerDeg": [
+          0.0,
+          0.0
+        ],
+        "bumpM": [
+          -0.072,
+          0.218
+        ]
+      }
+    ]
+  }
+]

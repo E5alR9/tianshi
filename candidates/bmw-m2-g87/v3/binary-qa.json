@@ -1,0 +1,100 @@
+{
+  "near": {
+    "vertices": 65088,
+    "triangles": 82660,
+    "bytes": 1277036,
+    "sha256": "5208ff3f24d68e313752a0c6804694ef18756562c3ca87704ed0c75df4235330",
+    "header_axles_m": [
+      1.3735,
+      1.3735
+    ],
+    "header_radius_m": 0.338525,
+    "physical_radii_m": [
+      0.33755,
+      0.3395
+    ],
+    "groups": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "roles": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      13,
+      14,
+      15,
+      16,
+      19,
+      27,
+      28
+    ],
+    "registration_vertices": 8,
+    "registration_triangles": 4,
+    "zero_normals": 0,
+    "degenerate_tris": 0
+  },
+  "far": {
+    "vertices": 25400,
+    "triangles": 24640,
+    "bytes": 452660,
+    "sha256": "8ddb9e8c890e1508bf5f2ac41bafe880b648406eedb54d274b93bb96a4689cc5",
+    "header_axles_m": [
+      1.3735,
+      1.3735
+    ],
+    "header_radius_m": 0.338525,
+    "physical_radii_m": [
+      0.33755,
+      0.3395
+    ],
+    "groups": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "roles": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      13,
+      14,
+      15,
+      16,
+      19,
+      27,
+      28
+    ],
+    "registration_vertices": 8,
+    "registration_triangles": 4,
+    "zero_normals": 0,
+    "degenerate_tris": 0
+  }
+}
