@@ -1,0 +1,693 @@
+[
+  {
+    "material": "paint_zandvoort_blue",
+    "baseColor": [
+      0.13,
+      0.39,
+      0.64
+    ],
+    "metallic": 0.3,
+    "roughness": 0.13,
+    "clearcoat": 1.0,
+    "game_roles": [
+      1
+    ],
+    "part_count": 35,
+    "parts": [
+      "Bonnet",
+      "R front fender upper",
+      "L front fender upper",
+      "R front fender closed side skin",
+      "R door closed side skin",
+      "R rear quarter closed side skin",
+      "R rolled arch lip 0",
+      "R rolled arch lip 1",
+      "R door handle",
+      "L front fender closed side skin",
+      "L door closed side skin",
+      "L rear quarter closed side skin",
+      "L fuel filler door",
+      "L rolled arch lip 0",
+      "L rolled arch lip 1",
+      "L door handle",
+      "Painted outer windshield rail",
+      "Painted outer windshield rail",
+      "R roof painted rail",
+      "L roof painted rail",
+      "Painted C pillar upper buttress",
+      "Painted C pillar upper buttress",
+      "Trunk lid",
+      "R A pillar",
+      "R C pillar sail",
+      "R Rear shoulder deck",
+      "R M mirror aero horn",
+      "R M mirror aero cap",
+      "L A pillar",
+      "L C pillar sail",
+      "L Rear shoulder deck",
+      "L M mirror aero horn",
+      "L M mirror aero cap",
+      "Front bumper continuous painted skin",
+      "Rear bumper continuous painted skin"
+    ]
+  },
+  {
+    "material": "glass_tinted",
+    "baseColor": [
+      0.02,
+      0.03,
+      0.04
+    ],
+    "metallic": 0.05,
+    "roughness": 0.06,
+    "clearcoat": 1.0,
+    "game_roles": [
+      2
+    ],
+    "part_count": 6,
+    "parts": [
+      "Front windscreen",
+      "Rear window",
+      "R Door glass",
+      "R Rear quarter glass",
+      "L Door glass",
+      "L Rear quarter glass"
+    ]
+  },
+  {
+    "material": "carbon_fibre",
+    "baseColor": [
+      0.018,
+      0.019,
+      0.021
+    ],
+    "metallic": 0.35,
+    "roughness": 0.28,
+    "clearcoat": 0.85,
+    "game_roles": [
+      3
+    ],
+    "part_count": 3,
+    "parts": [
+      "M Carbon roof center",
+      "Shark fin roof antenna",
+      "M trunk lip spoiler"
+    ]
+  },
+  {
+    "material": "gloss_black",
+    "baseColor": [
+      0.012,
+      0.013,
+      0.014
+    ],
+    "metallic": 0.08,
+    "roughness": 0.12,
+    "clearcoat": 0.9,
+    "game_roles": [
+      3
+    ],
+    "part_count": 52,
+    "parts": [
+      "R M rocker skirt",
+      "R rocker aero blade",
+      "L M rocker skirt",
+      "L rocker aero blade",
+      "R B pillar",
+      "R shadowline lower trim",
+      "R shadowline upper trim",
+      "R M mirror stalk",
+      "L B pillar",
+      "L shadowline lower trim",
+      "L shadowline upper trim",
+      "L M mirror stalk",
+      "Kidney gloss-black inner lip",
+      "Horizontal kidney slat",
+      "Horizontal kidney slat",
+      "Horizontal kidney slat",
+      "Horizontal kidney slat",
+      "Corner intake gloss-black duct",
+      "Lower intake blade",
+      "Lower intake blade",
+      "Lower intake blade",
+      "Kidney gloss-black inner lip",
+      "Horizontal kidney slat",
+      "Horizontal kidney slat",
+      "Horizontal kidney slat",
+      "Horizontal kidney slat",
+      "Corner intake gloss-black duct",
+      "Lower intake blade",
+      "Lower intake blade",
+      "Lower intake blade",
+      "Central lower intake gloss-black duct",
+      "Central lower horizontal grill blade",
+      "Central lower horizontal grill blade",
+      "Central lower horizontal grill blade",
+      "Central lower horizontal grill blade",
+      "Black lower front splitter",
+      "Rear diffuser base",
+      "Front inline six engine",
+      "Transmission",
+      "Dashboard",
+      "Center tunnel console",
+      "Gear selector",
+      "Steering wheel leather ring",
+      "Steering wheel airbag",
+      "FR friction pad",
+      "FR friction pad",
+      "FL friction pad",
+      "FL friction pad",
+      "RR friction pad",
+      "RR friction pad",
+      "RL friction pad",
+      "RL friction pad"
+    ]
+  },
+  {
+    "material": "dark_metal_barrel",
+    "baseColor": [
+      0.1,
+      0.11,
+      0.12
+    ],
+    "metallic": 0.88,
+    "roughness": 0.3,
+    "clearcoat": 0.15,
+    "game_roles": [
+      3
+    ],
+    "part_count": 38,
+    "parts": [
+      "Inner chassis rail",
+      "Inner chassis rail",
+      "FR hollow rim barrel",
+      "FR hub flange",
+      "FR central cap",
+      "FR rotor hub hat",
+      "FR knuckle housing",
+      "FR control arm",
+      "FR control arm",
+      "FR control arm",
+      "FR control arm",
+      "FL hollow rim barrel",
+      "FL hub flange",
+      "FL central cap",
+      "FL rotor hub hat",
+      "FL knuckle housing",
+      "FL control arm",
+      "FL control arm",
+      "FL control arm",
+      "FL control arm",
+      "RR hollow rim barrel",
+      "RR hub flange",
+      "RR central cap",
+      "RR rotor hub hat",
+      "RR knuckle housing",
+      "RR control arm",
+      "RR control arm",
+      "RR control arm",
+      "RR control arm",
+      "RL hollow rim barrel",
+      "RL hub flange",
+      "RL central cap",
+      "RL rotor hub hat",
+      "RL knuckle housing",
+      "RL control arm",
+      "RL control arm",
+      "RL control arm",
+      "RL control arm"
+    ]
+  },
+  {
+    "material": "rubber",
+    "baseColor": [
+      0.016,
+      0.017,
+      0.019
+    ],
+    "metallic": 0.0,
+    "roughness": 0.74,
+    "clearcoat": 0.0,
+    "game_roles": [
+      10
+    ],
+    "part_count": 4,
+    "parts": [
+      "FR tyre",
+      "FL tyre",
+      "RR tyre",
+      "RL tyre"
+    ]
+  },
+  {
+    "material": "liner_rubber",
+    "baseColor": [
+      0.018,
+      0.019,
+      0.02
+    ],
+    "metallic": 0.02,
+    "roughness": 0.65,
+    "clearcoat": 0.0,
+    "game_roles": [
+      5
+    ],
+    "part_count": 12,
+    "parts": [
+      "R wheel arch liner 0",
+      "R wheel arch liner 1",
+      "L wheel arch liner 0",
+      "L wheel arch liner 1",
+      "Front seat cushion",
+      "Front seat back",
+      "Headrest",
+      "Front seat cushion",
+      "Front seat back",
+      "Headrest",
+      "Rear bench cushion",
+      "Rear bench back"
+    ]
+  },
+  {
+    "material": "polished_aluminium",
+    "baseColor": [
+      0.76,
+      0.79,
+      0.82
+    ],
+    "metallic": 0.94,
+    "roughness": 0.14,
+    "clearcoat": 0.3,
+    "game_roles": [
+      6
+    ],
+    "part_count": 80,
+    "parts": [
+      "R mirror optic",
+      "L mirror optic",
+      "LED projector shroud",
+      "LED projector shroud",
+      "Quad exhaust tip 0",
+      "Quad exhaust tip 1",
+      "Quad exhaust tip 0",
+      "Quad exhaust tip 1",
+      "FR rim diamond-cut lip",
+      "FR 930M forged spoke 0--1",
+      "FR 930M forged spoke 0-1",
+      "FR 930M forged spoke 1--1",
+      "FR 930M forged spoke 1-1",
+      "FR 930M forged spoke 2--1",
+      "FR 930M forged spoke 2-1",
+      "FR 930M forged spoke 3--1",
+      "FR 930M forged spoke 3-1",
+      "FR 930M forged spoke 4--1",
+      "FR 930M forged spoke 4-1",
+      "FR central cap ring",
+      "FR lug bolt",
+      "FR lug bolt",
+      "FR lug bolt",
+      "FR lug bolt",
+      "FR lug bolt",
+      "FR hub spindle",
+      "FL rim diamond-cut lip",
+      "FL 930M forged spoke 0--1",
+      "FL 930M forged spoke 0-1",
+      "FL 930M forged spoke 1--1",
+      "FL 930M forged spoke 1-1",
+      "FL 930M forged spoke 2--1",
+      "FL 930M forged spoke 2-1",
+      "FL 930M forged spoke 3--1",
+      "FL 930M forged spoke 3-1",
+      "FL 930M forged spoke 4--1",
+      "FL 930M forged spoke 4-1",
+      "FL central cap ring",
+      "FL lug bolt",
+      "FL lug bolt",
+      "FL lug bolt",
+      "FL lug bolt",
+      "FL lug bolt",
+      "FL hub spindle",
+      "RR rim diamond-cut lip",
+      "RR 930M forged spoke 0--1",
+      "RR 930M forged spoke 0-1",
+      "RR 930M forged spoke 1--1",
+      "RR 930M forged spoke 1-1",
+      "RR 930M forged spoke 2--1",
+      "RR 930M forged spoke 2-1",
+      "RR 930M forged spoke 3--1",
+      "RR 930M forged spoke 3-1",
+      "RR 930M forged spoke 4--1",
+      "RR 930M forged spoke 4-1",
+      "RR central cap ring",
+      "RR lug bolt",
+      "RR lug bolt",
+      "RR lug bolt",
+      "RR lug bolt",
+      "RR lug bolt",
+      "RR hub spindle",
+      "RL rim diamond-cut lip",
+      "RL 930M forged spoke 0--1",
+      "RL 930M forged spoke 0-1",
+      "RL 930M forged spoke 1--1",
+      "RL 930M forged spoke 1-1",
+      "RL 930M forged spoke 2--1",
+      "RL 930M forged spoke 2-1",
+      "RL 930M forged spoke 3--1",
+      "RL 930M forged spoke 3-1",
+      "RL 930M forged spoke 4--1",
+      "RL 930M forged spoke 4-1",
+      "RL central cap ring",
+      "RL lug bolt",
+      "RL lug bolt",
+      "RL lug bolt",
+      "RL lug bolt",
+      "RL lug bolt",
+      "RL hub spindle"
+    ]
+  },
+  {
+    "material": "cast_alloy",
+    "baseColor": [
+      0.56,
+      0.59,
+      0.62
+    ],
+    "metallic": 0.82,
+    "roughness": 0.24,
+    "clearcoat": 0.2,
+    "game_roles": [
+      7
+    ],
+    "part_count": 59,
+    "parts": [
+      "Steering wheel spoke",
+      "Steering wheel spoke",
+      "Steering wheel spoke",
+      "FR vented disc braking ring",
+      "FR vented disc braking ring",
+      "FR rotor cooling vane",
+      "FR rotor cooling vane",
+      "FR rotor cooling vane",
+      "FR rotor cooling vane",
+      "FR rotor cooling vane",
+      "FR rotor cooling vane",
+      "FR rotor cooling vane",
+      "FR rotor cooling vane",
+      "FR hub spindle flange",
+      "FR knuckle upper mount",
+      "FR knuckle lower mount",
+      "FR strut/damper visual",
+      "FL vented disc braking ring",
+      "FL vented disc braking ring",
+      "FL rotor cooling vane",
+      "FL rotor cooling vane",
+      "FL rotor cooling vane",
+      "FL rotor cooling vane",
+      "FL rotor cooling vane",
+      "FL rotor cooling vane",
+      "FL rotor cooling vane",
+      "FL rotor cooling vane",
+      "FL hub spindle flange",
+      "FL knuckle upper mount",
+      "FL knuckle lower mount",
+      "FL strut/damper visual",
+      "RR vented disc braking ring",
+      "RR vented disc braking ring",
+      "RR rotor cooling vane",
+      "RR rotor cooling vane",
+      "RR rotor cooling vane",
+      "RR rotor cooling vane",
+      "RR rotor cooling vane",
+      "RR rotor cooling vane",
+      "RR rotor cooling vane",
+      "RR rotor cooling vane",
+      "RR hub spindle flange",
+      "RR knuckle upper mount",
+      "RR knuckle lower mount",
+      "RR strut/damper visual",
+      "RL vented disc braking ring",
+      "RL vented disc braking ring",
+      "RL rotor cooling vane",
+      "RL rotor cooling vane",
+      "RL rotor cooling vane",
+      "RL rotor cooling vane",
+      "RL rotor cooling vane",
+      "RL rotor cooling vane",
+      "RL rotor cooling vane",
+      "RL rotor cooling vane",
+      "RL hub spindle flange",
+      "RL knuckle upper mount",
+      "RL knuckle lower mount",
+      "RL strut/damper visual"
+    ]
+  },
+  {
+    "material": "caliper_blue",
+    "baseColor": [
+      0.05,
+      0.18,
+      0.58
+    ],
+    "metallic": 0.65,
+    "roughness": 0.22,
+    "clearcoat": 0.9,
+    "game_roles": [
+      11
+    ],
+    "part_count": 12,
+    "parts": [
+      "FR fixed caliper pad carrier",
+      "FR fixed caliper pad carrier",
+      "FR fixed bridge",
+      "FL fixed caliper pad carrier",
+      "FL fixed caliper pad carrier",
+      "FL fixed bridge",
+      "RR fixed caliper pad carrier",
+      "RR fixed caliper pad carrier",
+      "RR fixed bridge",
+      "RL fixed caliper pad carrier",
+      "RL fixed caliper pad carrier",
+      "RL fixed bridge"
+    ]
+  },
+  {
+    "material": "led_white",
+    "baseColor": [
+      0.95,
+      0.98,
+      1.0
+    ],
+    "metallic": 0.0,
+    "roughness": 0.1,
+    "clearcoat": 0.5,
+    "game_roles": [
+      8
+    ],
+    "part_count": 10,
+    "parts": [
+      "LED DRL strip",
+      "LED DRL strip",
+      "LED DRL strip",
+      "LED projector lens",
+      "LED DRL strip",
+      "LED DRL strip",
+      "LED DRL strip",
+      "LED projector lens",
+      "White reverse LED bar",
+      "White reverse LED bar"
+    ]
+  },
+  {
+    "material": "led_red",
+    "baseColor": [
+      0.85,
+      0.04,
+      0.04
+    ],
+    "metallic": 0.05,
+    "roughness": 0.16,
+    "clearcoat": 0.8,
+    "game_roles": [
+      9
+    ],
+    "part_count": 10,
+    "parts": [
+      "Red kink tail LED",
+      "Red kink tail LED",
+      "Red kink tail LED",
+      "Red kink tail LED",
+      "Rear vertical red reflector",
+      "Red kink tail LED",
+      "Red kink tail LED",
+      "Red kink tail LED",
+      "Red kink tail LED",
+      "Rear vertical red reflector"
+    ]
+  },
+  {
+    "material": "led_amber",
+    "baseColor": [
+      0.95,
+      0.34,
+      0.02
+    ],
+    "metallic": 0.05,
+    "roughness": 0.18,
+    "clearcoat": 0.6,
+    "game_roles": [
+      13
+    ],
+    "part_count": 2,
+    "parts": [
+      "Amber corner marker",
+      "Amber corner marker"
+    ]
+  },
+  {
+    "material": "lamp_housing",
+    "baseColor": [
+      0.01,
+      0.012,
+      0.015
+    ],
+    "metallic": 0.1,
+    "roughness": 0.38,
+    "clearcoat": 0.0,
+    "game_roles": [
+      14
+    ],
+    "part_count": 22,
+    "parts": [
+      "R hood shutline backing",
+      "L hood shutline backing",
+      "R front door shutline",
+      "R rear door shutline",
+      "R flush door handle base",
+      "L front door shutline",
+      "L rear door shutline",
+      "L flush door handle base",
+      "Headlight dark housing",
+      "Headlight dark housing",
+      "Rear plate recess dark",
+      "Rear lamp black housing",
+      "Rear smoke light glass",
+      "Rear vertical reflector pocket",
+      "Rear lamp black housing",
+      "Rear smoke light glass",
+      "Rear vertical reflector pocket",
+      "Exhaust dark bore 0",
+      "Exhaust dark bore 1",
+      "Exhaust dark bore 0",
+      "Exhaust dark bore 1",
+      "Curved dual-display bezel"
+    ]
+  },
+  {
+    "material": "smoked_lamp_glass",
+    "baseColor": [
+      0.04,
+      0.06,
+      0.08
+    ],
+    "metallic": 0.08,
+    "roughness": 0.06,
+    "clearcoat": 1.0,
+    "game_roles": [
+      15
+    ],
+    "part_count": 3,
+    "parts": [
+      "Headlight outer tinted optic",
+      "Headlight outer tinted optic",
+      "Curved dual display"
+    ]
+  },
+  {
+    "material": "grille_core",
+    "baseColor": [
+      0.018,
+      0.02,
+      0.022
+    ],
+    "metallic": 0.08,
+    "roughness": 0.55,
+    "clearcoat": 0.0,
+    "game_roles": [
+      16
+    ],
+    "part_count": 5,
+    "parts": [
+      "Kidney recessed radiator back",
+      "Inset corner cooling channel",
+      "Kidney recessed radiator back",
+      "Inset corner cooling channel",
+      "Deep central lower radiator"
+    ]
+  },
+  {
+    "material": "underbody",
+    "baseColor": [
+      0.02,
+      0.022,
+      0.024
+    ],
+    "metallic": 0.15,
+    "roughness": 0.48,
+    "clearcoat": 0.0,
+    "game_roles": [
+      19
+    ],
+    "part_count": 11,
+    "parts": [
+      "R wheelhouse inner 0",
+      "R wheelhouse inner 1",
+      "L wheelhouse inner 0",
+      "L wheelhouse inner 1",
+      "Diffuser vertical fin",
+      "Diffuser vertical fin",
+      "Diffuser vertical fin",
+      "Diffuser vertical fin",
+      "Diffuser vertical fin",
+      "Diffuser vertical fin",
+      "Underfloor central"
+    ]
+  },
+  {
+    "material": "plate_frame",
+    "baseColor": [
+      0.022,
+      0.025,
+      0.03
+    ],
+    "metallic": 0.2,
+    "roughness": 0.35,
+    "clearcoat": 0.0,
+    "game_roles": [
+      27
+    ],
+    "part_count": 2,
+    "parts": [
+      "Front registration frame",
+      "Rear registration frame"
+    ]
+  },
+  {
+    "material": "plate",
+    "baseColor": [
+      0.82,
+      0.84,
+      0.86
+    ],
+    "metallic": 0.05,
+    "roughness": 0.4,
+    "clearcoat": 0.0,
+    "game_roles": [
+      28
+    ],
+    "part_count": 2,
+    "parts": [
+      "Front registration UV",
+      "Rear registration UV"
+    ]
+  }
+]

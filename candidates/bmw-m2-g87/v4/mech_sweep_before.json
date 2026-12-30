@@ -1,0 +1,782 @@
+{
+ "near": {
+  "FR": {
+   "hub": [
+    -0.8085,
+    -1.3735,
+    0.3376
+   ],
+   "poses": 80,
+   "hits": {
+    "fixed | FR knuckle housing (r3) -> FR strut/damper visual (r7,suspension)": {
+     "poses": 23,
+     "maxPairs": 18,
+     "example": {
+      "heaveMm": -75.0,
+      "rack": -0.52,
+      "wheelDeg": -34.55,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -75.0,
+     "heaveMaxMm": -15.0
+    },
+    "spin-vs-fixed | FR hub spindle (r6) -> FR knuckle upper mount (r7)": {
+     "poses": 960,
+     "maxPairs": 51,
+     "example": {
+      "heaveMm": -75.0,
+      "rack": -0.52,
+      "wheelDeg": -34.55,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -75.0,
+     "heaveMaxMm": 75.0
+    },
+    "spin-vs-fixed | FR hub spindle (r6) -> FR knuckle lower mount (r7)": {
+     "poses": 960,
+     "maxPairs": 51,
+     "example": {
+      "heaveMm": -75.0,
+      "rack": -0.52,
+      "wheelDeg": -34.55,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -75.0,
+     "heaveMaxMm": 75.0
+    },
+    "fixed | FR knuckle upper mount (r7) -> FR strut/damper visual (r7,suspension)": {
+     "poses": 8,
+     "maxPairs": 26,
+     "example": {
+      "heaveMm": -75.0,
+      "rack": -0.26,
+      "wheelDeg": -16.1,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -75.0,
+     "heaveMaxMm": -35.0
+    },
+    "fixed | FR knuckle lower mount (r7) -> FR strut/damper visual (r7,suspension)": {
+     "poses": 47,
+     "maxPairs": 50,
+     "example": {
+      "heaveMm": -75.0,
+      "rack": -0.26,
+      "wheelDeg": -16.1,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -75.0,
+     "heaveMaxMm": 75.0
+    },
+    "spin | FR hub spindle (r6) -> FR strut/damper visual (r7,suspension)": {
+     "poses": 84,
+     "maxPairs": 10,
+     "example": {
+      "heaveMm": -75.0,
+      "rack": -0.26,
+      "wheelDeg": -16.1,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -75.0,
+     "heaveMaxMm": -45.0
+    },
+    "fixed | FR knuckle lower mount (r7) -> FR control arm (r3,suspension)": {
+     "poses": 36,
+     "maxPairs": 27,
+     "example": {
+      "heaveMm": -25.0,
+      "rack": -0.26,
+      "wheelDeg": -16.1,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -75.0,
+     "heaveMaxMm": 25.0
+    },
+    "fixed | FR knuckle upper mount (r7) -> FR control arm (r3,suspension)": {
+     "poses": 35,
+     "maxPairs": 28,
+     "example": {
+      "heaveMm": -5.0,
+      "rack": -0.26,
+      "wheelDeg": -16.1,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -15.0,
+     "heaveMaxMm": 75.0
+    }
+   }
+  },
+  "FL": {
+   "hub": [
+    0.8085,
+    -1.3735,
+    0.3376
+   ],
+   "poses": 80,
+   "hits": {
+    "fixed | FL knuckle housing (r3) -> FL strut/damper visual (r7,suspension)": {
+     "poses": 23,
+     "maxPairs": 18,
+     "example": {
+      "heaveMm": -75.0,
+      "rack": -0.52,
+      "wheelDeg": -26.1,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -75.0,
+     "heaveMaxMm": -15.0
+    },
+    "spin-vs-fixed | FL hub spindle (r6) -> FL knuckle upper mount (r7)": {
+     "poses": 960,
+     "maxPairs": 51,
+     "example": {
+      "heaveMm": -75.0,
+      "rack": -0.52,
+      "wheelDeg": -26.1,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -75.0,
+     "heaveMaxMm": 75.0
+    },
+    "spin-vs-fixed | FL hub spindle (r6) -> FL knuckle lower mount (r7)": {
+     "poses": 960,
+     "maxPairs": 51,
+     "example": {
+      "heaveMm": -75.0,
+      "rack": -0.52,
+      "wheelDeg": -26.1,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -75.0,
+     "heaveMaxMm": 75.0
+    },
+    "fixed | FL knuckle upper mount (r7) -> FL strut/damper visual (r7,suspension)": {
+     "poses": 8,
+     "maxPairs": 26,
+     "example": {
+      "heaveMm": -75.0,
+      "rack": -0.26,
+      "wheelDeg": -13.86,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -75.0,
+     "heaveMaxMm": -35.0
+    },
+    "fixed | FL knuckle lower mount (r7) -> FL strut/damper visual (r7,suspension)": {
+     "poses": 47,
+     "maxPairs": 50,
+     "example": {
+      "heaveMm": -75.0,
+      "rack": -0.26,
+      "wheelDeg": -13.86,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -75.0,
+     "heaveMaxMm": 75.0
+    },
+    "spin | FL hub spindle (r6) -> FL strut/damper visual (r7,suspension)": {
+     "poses": 84,
+     "maxPairs": 10,
+     "example": {
+      "heaveMm": -75.0,
+      "rack": -0.26,
+      "wheelDeg": -13.86,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -75.0,
+     "heaveMaxMm": -45.0
+    },
+    "fixed | FL knuckle lower mount (r7) -> FL control arm (r3,suspension)": {
+     "poses": 36,
+     "maxPairs": 27,
+     "example": {
+      "heaveMm": -55.0,
+      "rack": -0.26,
+      "wheelDeg": -13.86,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -75.0,
+     "heaveMaxMm": 25.0
+    },
+    "fixed | FL knuckle upper mount (r7) -> FL control arm (r3,suspension)": {
+     "poses": 35,
+     "maxPairs": 28,
+     "example": {
+      "heaveMm": -5.0,
+      "rack": -0.26,
+      "wheelDeg": -13.86,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -15.0,
+     "heaveMaxMm": 75.0
+    }
+   }
+  },
+  "RR": {
+   "hub": [
+    -0.8025,
+    1.3735,
+    0.3395
+   ],
+   "poses": 15,
+   "hits": {
+    "fixed | RR knuckle upper mount (r7) -> RR strut/damper visual (r7,suspension)": {
+     "poses": 4,
+     "maxPairs": 27,
+     "example": {
+      "heaveMm": -70.0,
+      "rack": 0.0,
+      "wheelDeg": 0.0,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -70.0,
+     "heaveMaxMm": -40.0
+    },
+    "fixed | RR knuckle lower mount (r7) -> RR control arm (r3,suspension)": {
+     "poses": 20,
+     "maxPairs": 28,
+     "example": {
+      "heaveMm": -70.0,
+      "rack": 0.0,
+      "wheelDeg": 0.0,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -70.0,
+     "heaveMaxMm": 20.0
+    },
+    "fixed | RR knuckle lower mount (r7) -> RR strut/damper visual (r7,suspension)": {
+     "poses": 15,
+     "maxPairs": 47,
+     "example": {
+      "heaveMm": -70.0,
+      "rack": 0.0,
+      "wheelDeg": 0.0,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -70.0,
+     "heaveMaxMm": 70.0
+    },
+    "spin-vs-fixed | RR hub spindle (r6) -> RR knuckle upper mount (r7)": {
+     "poses": 180,
+     "maxPairs": 51,
+     "example": {
+      "heaveMm": -70.0,
+      "rack": 0.0,
+      "wheelDeg": 0.0,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -70.0,
+     "heaveMaxMm": 70.0
+    },
+    "spin-vs-fixed | RR hub spindle (r6) -> RR knuckle lower mount (r7)": {
+     "poses": 180,
+     "maxPairs": 51,
+     "example": {
+      "heaveMm": -70.0,
+      "rack": 0.0,
+      "wheelDeg": 0.0,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -70.0,
+     "heaveMaxMm": 70.0
+    },
+    "fixed | RR knuckle upper mount (r7) -> Rear bench cushion (r5,interior)": {
+     "poses": 11,
+     "maxPairs": 15,
+     "example": {
+      "heaveMm": -40.0,
+      "rack": 0.0,
+      "wheelDeg": 0.0,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -40.0,
+     "heaveMaxMm": 60.0
+    },
+    "fixed | RR knuckle upper mount (r7) -> RR control arm (r3,suspension)": {
+     "poses": 18,
+     "maxPairs": 27,
+     "example": {
+      "heaveMm": -10.0,
+      "rack": 0.0,
+      "wheelDeg": 0.0,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -10.0,
+     "heaveMaxMm": 70.0
+    }
+   }
+  },
+  "RL": {
+   "hub": [
+    0.8025,
+    1.3735,
+    0.3395
+   ],
+   "poses": 15,
+   "hits": {
+    "fixed | RL knuckle upper mount (r7) -> RL strut/damper visual (r7,suspension)": {
+     "poses": 4,
+     "maxPairs": 27,
+     "example": {
+      "heaveMm": -70.0,
+      "rack": 0.0,
+      "wheelDeg": 0.0,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -70.0,
+     "heaveMaxMm": -40.0
+    },
+    "fixed | RL knuckle lower mount (r7) -> RL control arm (r3,suspension)": {
+     "poses": 20,
+     "maxPairs": 28,
+     "example": {
+      "heaveMm": -70.0,
+      "rack": 0.0,
+      "wheelDeg": 0.0,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -70.0,
+     "heaveMaxMm": 20.0
+    },
+    "fixed | RL knuckle lower mount (r7) -> RL strut/damper visual (r7,suspension)": {
+     "poses": 15,
+     "maxPairs": 47,
+     "example": {
+      "heaveMm": -70.0,
+      "rack": 0.0,
+      "wheelDeg": 0.0,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -70.0,
+     "heaveMaxMm": 70.0
+    },
+    "spin-vs-fixed | RL hub spindle (r6) -> RL knuckle upper mount (r7)": {
+     "poses": 180,
+     "maxPairs": 51,
+     "example": {
+      "heaveMm": -70.0,
+      "rack": 0.0,
+      "wheelDeg": 0.0,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -70.0,
+     "heaveMaxMm": 70.0
+    },
+    "spin-vs-fixed | RL hub spindle (r6) -> RL knuckle lower mount (r7)": {
+     "poses": 180,
+     "maxPairs": 51,
+     "example": {
+      "heaveMm": -70.0,
+      "rack": 0.0,
+      "wheelDeg": 0.0,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -70.0,
+     "heaveMaxMm": 70.0
+    },
+    "fixed | RL knuckle upper mount (r7) -> Rear bench cushion (r5,interior)": {
+     "poses": 11,
+     "maxPairs": 15,
+     "example": {
+      "heaveMm": -40.0,
+      "rack": 0.0,
+      "wheelDeg": 0.0,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -40.0,
+     "heaveMaxMm": 60.0
+    },
+    "fixed | RL knuckle upper mount (r7) -> RL control arm (r3,suspension)": {
+     "poses": 18,
+     "maxPairs": 27,
+     "example": {
+      "heaveMm": -10.0,
+      "rack": 0.0,
+      "wheelDeg": 0.0,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -10.0,
+     "heaveMaxMm": 70.0
+    }
+   }
+  }
+ },
+ "far": {
+  "FR": {
+   "hub": [
+    -0.8085,
+    -1.3735,
+    0.3376
+   ],
+   "poses": 80,
+   "hits": {
+    "fixed | FR knuckle housing (r3) -> FR strut/damper visual (r7,suspension)": {
+     "poses": 19,
+     "maxPairs": 11,
+     "example": {
+      "heaveMm": -75.0,
+      "rack": -0.52,
+      "wheelDeg": -34.55,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -75.0,
+     "heaveMaxMm": -25.0
+    },
+    "spin-vs-fixed | FR hub spindle (r6) -> FR knuckle upper mount (r7)": {
+     "poses": 960,
+     "maxPairs": 27,
+     "example": {
+      "heaveMm": -75.0,
+      "rack": -0.52,
+      "wheelDeg": -34.55,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -75.0,
+     "heaveMaxMm": 75.0
+    },
+    "spin-vs-fixed | FR hub spindle (r6) -> FR knuckle lower mount (r7)": {
+     "poses": 960,
+     "maxPairs": 27,
+     "example": {
+      "heaveMm": -75.0,
+      "rack": -0.52,
+      "wheelDeg": -34.55,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -75.0,
+     "heaveMaxMm": 75.0
+    },
+    "fixed | FR knuckle upper mount (r7) -> FR strut/damper visual (r7,suspension)": {
+     "poses": 7,
+     "maxPairs": 13,
+     "example": {
+      "heaveMm": -75.0,
+      "rack": -0.26,
+      "wheelDeg": -16.1,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -75.0,
+     "heaveMaxMm": -45.0
+    },
+    "spin | FR hub spindle (r6) -> FR strut/damper visual (r7,suspension)": {
+     "poses": 64,
+     "maxPairs": 7,
+     "example": {
+      "heaveMm": -75.0,
+      "rack": -0.26,
+      "wheelDeg": -16.1,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -75.0,
+     "heaveMaxMm": -55.0
+    },
+    "fixed | FR knuckle lower mount (r7) -> FR strut/damper visual (r7,suspension)": {
+     "poses": 43,
+     "maxPairs": 27,
+     "example": {
+      "heaveMm": -65.0,
+      "rack": -0.26,
+      "wheelDeg": -16.1,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -75.0,
+     "heaveMaxMm": 75.0
+    },
+    "fixed | FR knuckle lower mount (r7) -> FR control arm (r3,suspension)": {
+     "poses": 33,
+     "maxPairs": 18,
+     "example": {
+      "heaveMm": -15.0,
+      "rack": -0.26,
+      "wheelDeg": -16.1,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -75.0,
+     "heaveMaxMm": 25.0
+    },
+    "fixed | FR knuckle upper mount (r7) -> FR control arm (r3,suspension)": {
+     "poses": 32,
+     "maxPairs": 21,
+     "example": {
+      "heaveMm": 5.0,
+      "rack": -0.26,
+      "wheelDeg": -16.1,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -15.0,
+     "heaveMaxMm": 75.0
+    }
+   }
+  },
+  "FL": {
+   "hub": [
+    0.8085,
+    -1.3735,
+    0.3376
+   ],
+   "poses": 80,
+   "hits": {
+    "fixed | FL knuckle housing (r3) -> FL strut/damper visual (r7,suspension)": {
+     "poses": 19,
+     "maxPairs": 11,
+     "example": {
+      "heaveMm": -75.0,
+      "rack": -0.52,
+      "wheelDeg": -26.1,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -75.0,
+     "heaveMaxMm": -25.0
+    },
+    "spin-vs-fixed | FL hub spindle (r6) -> FL knuckle upper mount (r7)": {
+     "poses": 960,
+     "maxPairs": 27,
+     "example": {
+      "heaveMm": -75.0,
+      "rack": -0.52,
+      "wheelDeg": -26.1,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -75.0,
+     "heaveMaxMm": 75.0
+    },
+    "spin-vs-fixed | FL hub spindle (r6) -> FL knuckle lower mount (r7)": {
+     "poses": 960,
+     "maxPairs": 27,
+     "example": {
+      "heaveMm": -75.0,
+      "rack": -0.52,
+      "wheelDeg": -26.1,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -75.0,
+     "heaveMaxMm": 75.0
+    },
+    "fixed | FL knuckle upper mount (r7) -> FL strut/damper visual (r7,suspension)": {
+     "poses": 7,
+     "maxPairs": 13,
+     "example": {
+      "heaveMm": -75.0,
+      "rack": -0.26,
+      "wheelDeg": -13.86,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -75.0,
+     "heaveMaxMm": -45.0
+    },
+    "fixed | FL knuckle lower mount (r7) -> FL strut/damper visual (r7,suspension)": {
+     "poses": 43,
+     "maxPairs": 27,
+     "example": {
+      "heaveMm": -75.0,
+      "rack": -0.26,
+      "wheelDeg": -13.86,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -75.0,
+     "heaveMaxMm": 75.0
+    },
+    "spin | FL hub spindle (r6) -> FL strut/damper visual (r7,suspension)": {
+     "poses": 64,
+     "maxPairs": 7,
+     "example": {
+      "heaveMm": -75.0,
+      "rack": -0.26,
+      "wheelDeg": -13.86,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -75.0,
+     "heaveMaxMm": -55.0
+    },
+    "fixed | FL knuckle lower mount (r7) -> FL control arm (r3,suspension)": {
+     "poses": 30,
+     "maxPairs": 18,
+     "example": {
+      "heaveMm": -55.0,
+      "rack": -0.26,
+      "wheelDeg": -13.86,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -75.0,
+     "heaveMaxMm": 25.0
+    },
+    "fixed | FL knuckle upper mount (r7) -> FL control arm (r3,suspension)": {
+     "poses": 28,
+     "maxPairs": 21,
+     "example": {
+      "heaveMm": -5.0,
+      "rack": -0.26,
+      "wheelDeg": -13.86,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -15.0,
+     "heaveMaxMm": 75.0
+    }
+   }
+  },
+  "RR": {
+   "hub": [
+    -0.8025,
+    1.3735,
+    0.3395
+   ],
+   "poses": 15,
+   "hits": {
+    "fixed | RR knuckle upper mount (r7) -> RR strut/damper visual (r7,suspension)": {
+     "poses": 4,
+     "maxPairs": 13,
+     "example": {
+      "heaveMm": -70.0,
+      "rack": 0.0,
+      "wheelDeg": 0.0,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -70.0,
+     "heaveMaxMm": -40.0
+    },
+    "fixed | RR knuckle lower mount (r7) -> RR control arm (r3,suspension)": {
+     "poses": 20,
+     "maxPairs": 19,
+     "example": {
+      "heaveMm": -70.0,
+      "rack": 0.0,
+      "wheelDeg": 0.0,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -70.0,
+     "heaveMaxMm": 20.0
+    },
+    "fixed | RR knuckle lower mount (r7) -> RR strut/damper visual (r7,suspension)": {
+     "poses": 15,
+     "maxPairs": 28,
+     "example": {
+      "heaveMm": -70.0,
+      "rack": 0.0,
+      "wheelDeg": 0.0,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -70.0,
+     "heaveMaxMm": 70.0
+    },
+    "spin-vs-fixed | RR hub spindle (r6) -> RR knuckle upper mount (r7)": {
+     "poses": 180,
+     "maxPairs": 27,
+     "example": {
+      "heaveMm": -70.0,
+      "rack": 0.0,
+      "wheelDeg": 0.0,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -70.0,
+     "heaveMaxMm": 70.0
+    },
+    "spin-vs-fixed | RR hub spindle (r6) -> RR knuckle lower mount (r7)": {
+     "poses": 180,
+     "maxPairs": 27,
+     "example": {
+      "heaveMm": -70.0,
+      "rack": 0.0,
+      "wheelDeg": 0.0,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -70.0,
+     "heaveMaxMm": 70.0
+    },
+    "fixed | RR knuckle upper mount (r7) -> RR control arm (r3,suspension)": {
+     "poses": 18,
+     "maxPairs": 19,
+     "example": {
+      "heaveMm": -10.0,
+      "rack": 0.0,
+      "wheelDeg": 0.0,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -10.0,
+     "heaveMaxMm": 70.0
+    }
+   }
+  },
+  "RL": {
+   "hub": [
+    0.8025,
+    1.3735,
+    0.3395
+   ],
+   "poses": 15,
+   "hits": {
+    "fixed | RL knuckle upper mount (r7) -> RL strut/damper visual (r7,suspension)": {
+     "poses": 4,
+     "maxPairs": 13,
+     "example": {
+      "heaveMm": -70.0,
+      "rack": 0.0,
+      "wheelDeg": 0.0,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -70.0,
+     "heaveMaxMm": -40.0
+    },
+    "fixed | RL knuckle lower mount (r7) -> RL control arm (r3,suspension)": {
+     "poses": 20,
+     "maxPairs": 19,
+     "example": {
+      "heaveMm": -70.0,
+      "rack": 0.0,
+      "wheelDeg": 0.0,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -70.0,
+     "heaveMaxMm": 20.0
+    },
+    "fixed | RL knuckle lower mount (r7) -> RL strut/damper visual (r7,suspension)": {
+     "poses": 15,
+     "maxPairs": 28,
+     "example": {
+      "heaveMm": -70.0,
+      "rack": 0.0,
+      "wheelDeg": 0.0,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -70.0,
+     "heaveMaxMm": 70.0
+    },
+    "spin-vs-fixed | RL hub spindle (r6) -> RL knuckle upper mount (r7)": {
+     "poses": 180,
+     "maxPairs": 27,
+     "example": {
+      "heaveMm": -70.0,
+      "rack": 0.0,
+      "wheelDeg": 0.0,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -70.0,
+     "heaveMaxMm": 70.0
+    },
+    "spin-vs-fixed | RL hub spindle (r6) -> RL knuckle lower mount (r7)": {
+     "poses": 180,
+     "maxPairs": 27,
+     "example": {
+      "heaveMm": -70.0,
+      "rack": 0.0,
+      "wheelDeg": 0.0,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -70.0,
+     "heaveMaxMm": 70.0
+    },
+    "fixed | RL knuckle upper mount (r7) -> RL control arm (r3,suspension)": {
+     "poses": 18,
+     "maxPairs": 19,
+     "example": {
+      "heaveMm": -10.0,
+      "rack": 0.0,
+      "wheelDeg": 0.0,
+      "spinDeg": 0.0
+     },
+     "heaveMinMm": -10.0,
+     "heaveMaxMm": 70.0
+    }
+   }
+  }
+ }
+}
