@@ -1,0 +1,5 @@
+source,url,axle,measure_x_px,other_wheel_center_x_px,arch_inner_lip_y_px,tyre_top_y_px,tyre_bottom_y_px,gap_px,wheelbase_scale_mm_per_px,gap_mm,local_tyre_scale_gap_mm,estimated_uncertainty_mm,classification
+BMW P0039864,https://newsroom.bmwgroup.com/emea/uk-presskit--the-new-bmw-m3-coupe/,front,2450,800,1280,1310,1708,30,1.673,50.2,49.2,10,工程估計（影像人工量測）
+BMW P0039864,https://newsroom.bmwgroup.com/emea/uk-presskit--the-new-bmw-m3-coupe/,rear,800,2450,1304,1322,1705,18,1.673,30.1,31.5,10,工程估計（影像人工量測）
+GetOutlines 2010,https://getoutlines.com/blueprints/23047/2010-bmw-m3-coupe-e92-coupe-blueprints,front,80,338,76,83,,7,10.702,74.9,,22,工程估計（影像人工量測）
+GetOutlines 2010,https://getoutlines.com/blueprints/23047/2010-bmw-m3-coupe-e92-coupe-blueprints,rear,338,80,76,83,,7,10.702,74.9,,22,工程估計（影像人工量測）

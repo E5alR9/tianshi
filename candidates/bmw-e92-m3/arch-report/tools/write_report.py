@@ -20,8 +20,8 @@ for axle, limit in [("front", front), ("rear", rear)]:
         end, start = 45, 20
     energy = .5 * mass * .5 ** 2
     peak = 3 * energy / ((end-start)/1000)
-    travel.append(dict(axle=axle, classification="engineering_estimate",
-        status="recommended_after_caliper_repair" if axle == "front" else "conditional_on_floor_and_caliper_repair",
+    travel.append(dict(axle=axle, classification="provisional_engineering_candidate",
+        status="pending_independent_verification_by_Dot;after_caliper_repair" if axle == "front" else "pending_independent_verification_by_Dot;conditional_on_floor_and_caliper_repair",
         basis_limit_mm=limit, recommended_compression_mm=end, recommended_droop_mm=-70,
         current_neutral_collision=int(axle == "rear"),
         bump_start_mm=start, peak_bump_force_N=round(peak, 2)))
@@ -30,7 +30,7 @@ for axle, limit in [("front", front), ("rear", rear)]:
         curves.append(dict(axle=axle, compression_mm=x,
             additional_force_N=round(peak*u*u,2),
             additional_stiffness_N_per_mm=round(2*peak*u/(end-start),2),
-            classification="engineering_estimate"))
+            classification="provisional_engineering_candidate"))
 writecsv(D/"suspension_recommendation.csv",travel)
 writecsv(D/"bump_stop_curve.csv",curves)
 
@@ -49,7 +49,8 @@ specs=[
 ("前胎名目半徑","326.6 mm","由官方輪胎尺寸計算","(18×25.4 + 2×245×0.40)/2"),
 ("後胎名目半徑","334.6 mm","由官方輪胎尺寸計算","(18×25.4 + 2×265×0.40)/2"),
 ("前／後懸吊頻率","1.55 / 1.65 Hz","工程估計","GPT 交接檔 spec.json"),
-("實車輪拱間隙及原廠懸吊行程","未取得","未確認","本次查閱資料未提供"),
+("實車輪拱間隙","見第 3 節參考影像","工程估計","data/reference_arch_gaps.csv"),
+("原廠懸吊行程","未取得","未確認","本次查閱資料未提供"),
 ]
 writecsv(D/"specifications.csv",[dict(item=a,value=b,classification=c,source=d) for a,b,c,d in specs])
 
