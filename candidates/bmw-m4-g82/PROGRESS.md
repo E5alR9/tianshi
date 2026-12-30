@@ -1,14 +1,20 @@
 # BMW M4 G82 建模進度（candidate/bmw-m4-grok）
 
-更新時間：2026-12-30 14:48 (UTC+8)
+更新時間：2026-12-30 (UTC+8)
 
-## 已完成里程碑
-- [x] MG-1 基線量測與掃掠報告（commit `33c458b`）
-- [x] MG-2 輕量二進位修復 v1（commit `8a257fa`）
-- [x] MG-3 重度建模 v2 交接（commit `ca14edf`，已獲接受並轉交 GPT 與 Dot）
-- [x] MG-4 外觀精修 v3（原廠 `stock` 與寬體 `widebody` 分開交付）：
-  - 完成官方車型核對：遊戲 `car id 15`（DIN 1,725 kg、`M4 COMP`、`RWD`）對應 2020 BMW M4 Competition Coupé 8 速 M Steptronic 自排 -> 內裝修正為兩踏板＋休息踏板＋自排排檔桿＋方向盤雙換檔撥片（寬體同基底）
-  - 寬體 305/325 胎圈明確標註「工程選定值，無實際改裝件來源，待 GPT 指定」
-  - 完成柔和保桿轉角與前氣簾凹槽、C 柱 Hofmeister 折角與溜背張力、車頂鯊魚鰭、M 雙肋空力後視鏡、BMW 前後廠徽與車尾 M4 銘牌、雙 L 型層次頭燈、斜角倒角水箱護罩（嚴格保留原輪拱線不抬高）
-  - 修正側面／俯視對照圖鏡頭，4 視角全車無裁切
-  - 完成第 1、2、7、8 項與 role 12 驗證；第 3–6 項明確標記「改由 Dot 負責、未驗收」
+## 已完成
+- v2（ca14edf）與 v3（b5835de）已交付，保留原有檔案。
+- v4 輕量外觀修正原始腳本完成：後保桿／葉子板連續曲面、前氣簾實心內凹導風槽、放大凸起的高對比 M4 車尾銘牌。
+
+## v4 下一步
+- 以 nice -n 19、Blender headless 2 執行緒重建 stock 與 widebody。
+- 分開交付兩版；.blend／GLB 僅放私人目錄 /workspace/tianshi/private-handoff/bmw-m4-g82/v4/。
+- 做最低限度檢查及低取樣 v3／v4 對照圖。
+- 第 3–6 項：改由 Dot 負責、未驗收。
+
+## 續跑方式
+```bash
+cd /workspace/tianshi/bmw-m4/git-wt
+nice -n 19 /home/box/.local/bin/blender -b -t 2 --python-exit-code 1 --python candidates/bmw-m4-g82/v4/tools/build_m4_v4.py -- stock
+nice -n 19 /home/box/.local/bin/blender -b -t 2 --python-exit-code 1 --python candidates/bmw-m4-g82/v4/tools/build_m4_v4.py -- widebody
+```
