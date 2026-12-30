@@ -22,7 +22,7 @@ const online=(()=>{
  const sessionKey=()=>'tianshi.room.4.'+(local?'practice':endpoint);
  let wire,identity,room,handshake,alive=0,attempt=0,until=0,timer,retry,handTimer;
  let offset=0,latency=null,seq=0,lastSend=0,buffer=[],lastMsg='',lastSent='',timings=[],accum=0,goal=null;
- let framePeriod=50,preparedRound=null;
+ let framePeriod=50,preparedRound=null,connectionEpoch=0;
  const now=()=>Date.now()+offset;
  function note(text){if(lastMsg!==text){lounge.connection(text);lastMsg=text}}
  function send(data){if(wire?.readyState===1)wire.send(JSON.stringify(data))}
@@ -34,11 +34,17 @@ const online=(()=>{
  }
  function forgetSocket(quit){
   clearInterval(timer);clearTimeout(retry);clearTimeout(handTimer);
-  if(quit)send({t:'leave'});
-  const old=wire;wire=null;old?.close()
+  timer=retry=handTimer=null;
+  // Detach before any transport operation: failed sends/close or delayed
+  // events cannot leave the lobby modal inert or reopen a canceled search.
+  const old=wire;wire=null;
+  if(!old)return;
+  old.onopen=old.onmessage=old.onclose=old.onerror=null;
+  try{if(quit&&old.readyState===1)old.send(JSON.stringify({t:'leave'}))}catch{}
+  try{old.close()}catch{}
  }
  function leave(){
-  forgetSocket(true);identity=room=handshake=goal=null;preparedRound=null;until=attempt=0;buffer=[];remember();note('');
+  connectionEpoch++;forgetSocket(true);identity=room=handshake=goal=null;preparedRound=null;until=attempt=0;buffer=[];rigFrames=[];remember();note('');
   if(sim?.online)garage();else closePanel()
  }
  function fail(msg,retryConnection=false){
@@ -55,7 +61,7 @@ const online=(()=>{
   lounge.open()
  }
  function practice(){
-  const worker=new SharedWorker('practice-worker.js?v=083bae4dfd9b38ce','tianshi-v5-083bae4dfd9b38ce'),port=worker.port;
+  const worker=new SharedWorker('practice-worker.js?v=962b6741458677d2','tianshi-v5-962b6741458677d2'),port=worker.port;
   const sock={worker,readyState:0,send:s=>port.postMessage(s),close(){port.close();this.readyState=3}};
   worker.onerror=()=>sock.onclose?.({code:4100});
   port.onmessage=({data})=>typeof data==='string'?sock.onmessage({data}):sock.onclose(data);
@@ -81,9 +87,10 @@ const online=(()=>{
   if(sim?.online&&(state==='racing'||state==='loading'||state==='finish'&&sim.onlinePostFinish))note('連線中斷，正在重連…');
   else lounge.busy('正在重新連線…');
   const delay=min(3000,350*2**attempt++)*(.8+Math.random()*.4);
-  retry=setTimeout(dial,min(delay,max(0,until-Date.now())))
+  const epoch=connectionEpoch;retry=setTimeout(()=>{if(epoch===connectionEpoch&&identity)dial()},min(delay,max(0,until-Date.now())))
  }
  function dial(){
+  if(!identity&&!handshake)return;
   if((local||rigidTransport())&&(pref.car===26||handshake?.e30Queue===1)&&!sim?.online)return fail('BMW M3 E30 目前不支援內部練習或遠端剛體多人引擎。');
   forgetSocket(false);
   if(!identity||!sim?.online){buffer=[];rigFrames=[];goal=null;framePeriod=50}
@@ -107,13 +114,22 @@ const online=(()=>{
   };
   w.onclose=e=>{if(wire===w)lost(e.code)}
  }
+ function availability(){
+  if(local)return typeof SharedWorker==='function'?{ok:true,text:'內部連線測試（僅開發測試）'}:{ok:false,text:'此瀏覽器不支援內部共享背景程式。'};
+  if(!endpoint)return {ok:false,text:'尚未設定多人伺服器；可先遊玩離線賽事。'};
+  if(typeof WebSocket!=='function')return {ok:false,text:'此瀏覽器不支援 WebSocket；可使用其他瀏覽器或遊玩離線賽事。'};
+  if(typeof navigator!=='undefined'&&navigator.onLine===false)return {ok:false,text:'裝置目前離線；請恢復網路後再試，或遊玩離線賽事。'};
+  if(rigidTransport()&&!ready)return {ok:false,text:'遠端剛體多人需要 WebGL 3D；可遊玩離線 2D 經典賽事。'};
+  return {ok:true,text:rigidTransport()?'遠端剛體多人（伺服器連線待確認）':'相容多人（支援經典物理；伺服器連線待確認）'};
+ }
  function connect(options){
-  if(state!=='garage')return;
+  if(state!=='garage'){lounge.error('請回到車庫後再建立或加入多人房間。');return}
+  const available=availability();if(!available.ok)return lounge.error(available.text);
   if((local||rigidTransport())&&(pref.car===26||options.e30Queue===1))return lounge.error('BMW M3 E30 目前支援離線及相容多人引擎，不支援內部練習或遠端剛體伺服器。');
   if((local||rigidTransport())&&(pref.car===25||options.x5Queue===1))return lounge.error('BMW X5 目前僅支援相容多人引擎，未支援內部練習或遠端剛體伺服器。');
   if(!local&&!endpoint)return lounge.error('多人伺服器暫未設定。');
-  enableSound();until=attempt=0;identity=room=null;timings=[];latency=null;
-  handshake={...(options.kind==='matchAny'?{kind:'matchAny',mode:0,lapsTarget:options.lapsTarget,x5Queue:options.x5Queue,e30Queue:options.e30Queue}:options),livery:livery(carlist[pref.car],paint[pref.car],pref.plate),manual:!pref.auto};
+  connectionEpoch++;forgetSocket(true);enableSound();until=attempt=0;identity=room=null;preparedRound=null;timings=[];latency=null;
+  handshake={...(options.kind==='matchAny'?{kind:'matchAny',mode:0,lapsTarget:options.lapsTarget,x5Queue:options.x5Queue,e30Queue:options.e30Queue}:options),livery:livery(carlist[pref.car],paint[pref.car],pref.plate,pref.nitroUpgrades[pref.car]),manual:!pref.auto};
   lounge.busy(options.kind==='join'?'加入房間中…':options.kind==='matchAny'?'搜尋公開房間…':options.kind==='match'?'尋找車手…':'建立房間中…');
   dial()
  }
@@ -223,7 +239,11 @@ const online=(()=>{
  function validatedEnvironment(e){return e&&['dawn','day','sunset','night'].includes(e.time)&&['clear','cloudy','rain','fog'].includes(e.weather)&&Number.isInteger(e.seed)&&e.seed>=0&&e.seed<=0xffffffff?{time:e.time,weather:e.weather,seed:e.seed}:null}
  function onlineRace(d,me){
   const t=tracks[d.track],n=d.players.length;
-  const spawn=p=>newRace(carlist[p.livery.model],t,d.mode===3?3:1,1,undefined,p.livery);
+  const spawn=p=>{const r=newRace(carlist[p.livery.model],t,d.mode===3?3:1,1,undefined,p.livery);
+   // Old compatible race servers use a fixed tank. Only enable expanded
+   // capacity after the authority advertises support; never change prediction alone.
+   if(d.nitroCapacityVersion!==1||rigidTransport()){r.nitroCapacity=100;r.me.nitroCapacity=100;delete r.me.livery.nitroUpgrade}return r
+  };
   const s=spawn(me);s.mode=d.mode;s.lapsTarget=d.mode===0&&[1,2,3,5,10].includes(d.lapsTarget)?d.lapsTarget:1;const environment=validatedEnvironment(d.raceEnvironment);if(environment)s.raceEnvironment=environment;s.online=true;s.local=local;s.round=d.round;s.manual=typeof me.manual==='boolean'?me.manual:!pref.auto;
   if(rigidTransport()){s.rigidRemote=true;s.rigid={remote:true,dispose(){},assist(lane){const c=s.me,look=t.view(c.d+max(10,c.v*.65));const err=ang(look.h-(c.phys?.heading??look.h));return limit(err*2.35+(lane*4.5-c.x)*.16,-1,1)}}}
   s.cars=[me,...d.players.filter(p=>p!==me)].map((p,i)=>{
@@ -234,8 +254,8 @@ const online=(()=>{
   seq=lastSend=accum=0;lastSent='';buffer=[];rigFrames=[];goal=null;
   return s
  }
- function enter(d,me){const s=onlineRace(d,me);startRace(s,null,null,null,true).then(p=>{
-  if(!p||room?.round!==d.round||!['race','results'].includes(room.phase))return;
+ function enter(d,me){const epoch=connectionEpoch,code=identity?.code,s=onlineRace(d,me);startRace(s,null,null,null,true).then(p=>{
+  if(epoch!==connectionEpoch||identity?.code!==code||!p||room?.round!==d.round||!['race','results'].includes(room.phase))return;
   const current=room.players.find(q=>q.id===identity?.id);
   if(activatePreparedRace(p,room.phase==='results'?0:limit((room.startAt-now())*.001,0,3))&&current?.finish!=null&&room.postFinishVersion===1&&!s.rigidRemote)beginOnlinePost(room,current)
  })}
@@ -510,5 +530,5 @@ const online=(()=>{
     pingMs:p.online&&!(p.id===identity.id&&until)&&!local&&Number.isInteger(p.pingMs)&&p.pingMs>=0&&p.pingMs<=10000&&Number.isFinite(p.pingAt)&&p.pingAt>0&&Date.now()+offset-p.pingAt<=12000&&Date.now()+offset-p.pingAt>=-1500?p.pingMs:null,rank,finish,dnf:p.dnf||!!(v&&(s.rigidRemote?v.dnf:v[3])),online:!!p.online&&!(p.id===identity.id&&until)};
   })
  }
- return {serverNow:now,playerList,get local(){return local},canSwitch:testAccess&&!!endpoint,switchMode,connect,leave,invite,frame,nitroEdge,pause,ready:ready=>send({t:'ready',ready}),environment:environmentOptions=>send({t:'environment',environmentOptions}),start:()=>send({t:'start'}),rematch:()=>send({t:'rematch'})}
+ return {availability,serverNow:now,playerList,get local(){return local},canSwitch:testAccess&&!!endpoint,switchMode,connect,leave,invite,frame,nitroEdge,pause,ready:ready=>send({t:'ready',ready}),environment:environmentOptions=>send({t:'environment',environmentOptions}),start:()=>send({t:'start'}),rematch:()=>send({t:'rematch'})}
 })();

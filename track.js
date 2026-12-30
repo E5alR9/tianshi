@@ -35,6 +35,12 @@ const carlist=[
  ({name,id,style,drive,speed,acc,grip,color,r,driftBias,pitch,paintName,replica,i,full:id?name+' '+id:name}));
 Object.assign(carlist[25],{externalPBR:2,stockRimsOnly:true,fixedSourcePlate:true,sourceViewScale:.72,assetRevision:"x5-v7-28dcb531-4b34c7a5-f743e5ac",prototype:true});
 Object.assign(carlist[26],{externalPBR:2,stockRimsOnly:true,fixedSourcePlate:false,sourceViewScale:.96,assetRevision:"e30-f-6a0d014c-e34c539b-4ebed5b3",prototype:true});
+// Fictional in-game tank units, not OEM vehicle fuel specifications.
+const NITRO_BASE_CAPACITY=Object.freeze([110,122,134,94,136,116,104,132,120,90,112,96,108,100,124,118,98,106,114,102,140,142,128,126,130,146,92]);
+const NITRO_CAPACITY_UPGRADE=Object.freeze([1,1.15,1.30,1.45]);
+function nitroUpgradeLevel(v){return Number.isInteger(v)&&v>=0&&v<NITRO_CAPACITY_UPGRADE.length?v:0}
+function nitroCapacityUnits(id,level=0){return round((NITRO_BASE_CAPACITY[id]??100)*NITRO_CAPACITY_UPGRADE[nitroUpgradeLevel(level)])}
+function nitroFraction(units,capacity){return units*100/(Number.isFinite(capacity)&&capacity>0?capacity:100)}
 const raceTimes=Object.freeze(['dawn','day','sunset','night']),raceWeathers=Object.freeze(['clear','cloudy','rain','fog']);
 function validRaceEnvironment(v){return !!v&&raceTimes.includes(v.time)&&raceWeathers.includes(v.weather)&&Number.isInteger(v.seed)&&v.seed>=0&&v.seed<=0xffffffff}
 function randomRaceEnvironment(){
@@ -230,8 +236,9 @@ function rollPlate(){
  const abc='ABCDEFGHJKLMNPQRSTUVWXYZ',pick=()=>abc[floor(Math.random()*abc.length)];
  return pick()+pick()+'-'+String(floor(Math.random()*10000)).padStart(4,'0')
 }
-function livery(model,paint,plate){
- return {v:1,model:model.i,paint:typeof paint==='string'&&/^#[0-9a-f]{6}$/i.test(paint)?paint.toUpperCase():model.color.toUpperCase(),plate:cleanPlate(plate)||('TS-'+pad(model.i+1))}
+function livery(model,paint,plate,upgrade=0){
+ const out={v:1,model:model.i,paint:typeof paint==='string'&&/^#[0-9a-f]{6}$/i.test(paint)?paint.toUpperCase():model.color.toUpperCase(),plate:cleanPlate(plate)||('TS-'+pad(model.i+1))};
+ if(nitroUpgradeLevel(upgrade))out.nitroUpgrade=nitroUpgradeLevel(upgrade);return out
 }
 // Formal offline races draw distinct models and independently assigned skill
 // from the full roster once. Lineups are serializable, reproducible on retry,
@@ -239,21 +246,25 @@ function livery(model,paint,plate){
 const AI_TIER_LABELS=Object.freeze(['新手','業餘','熟練','高手','大師']);
 const AI_PAINTS=Object.freeze(['#D9DEE4','#252C35','#B92631','#2768A4','#245D4B','#CDA44A','#A5ABB3','#F0F0EA','#764D91','#CF6B22','#5D7186','#8B9A35']);
 function shuffledRacePool(list,rng=Math.random){const a=list.slice();for(let i=a.length-1;i>0;i--){const j=Math.min(i,Math.max(0,floor(rng()*(i+1))));[a[i],a[j]]=[a[j],a[i]]}return a}
-function randomRaceLineup(car,localLook=null,rng=Math.random){
- const first=livery(car,localLook?.paint,localLook?.plate),used=new Set([first.plate]);
- const ids=shuffledRacePool(carlist.filter(c=>c.i!==car.i).map(c=>c.i),rng).slice(0,4),skills=shuffledRacePool([0,1,2,3,4],rng).slice(0,ids.length),colors=shuffledRacePool(AI_PAINTS,rng);
+const OFFLINE_AI_OPPONENTS=12;
+function randomRaceLineup(car,localLook=null,rng=Math.random,opponents=4,forcedSkill=null){
+ const first=livery(car,localLook?.paint,localLook?.plate,localLook?.nitroUpgrade),used=new Set([first.plate]);
+ const count=opponents===OFFLINE_AI_OPPONENTS?OFFLINE_AI_OPPONENTS:4;
+ const ids=shuffledRacePool(carlist.filter(c=>c.i!==car.i).map(c=>c.i),rng).slice(0,count),skills=[];
+ while(skills.length<ids.length)skills.push(...shuffledRacePool([0,1,2,3,4],rng));
+ const colors=shuffledRacePool(AI_PAINTS,rng);
  return [{...first,skill:null},...ids.map((id,i)=>{
   const abc='ABCDEFGHJKLMNPQRSTUVWXYZ',pick=()=>abc[Math.min(abc.length-1,floor(rng()*abc.length))];
   let plate;for(let attempt=0;attempt<12;attempt++){plate=pick()+pick()+'-'+String(Math.min(9999,floor(rng()*10000))).padStart(4,'0');if(!used.has(plate))break}
   if(used.has(plate)){let n=i+1;do{plate='AI-'+String(n++).padStart(4,'0')}while(used.has(plate))}used.add(plate);
-  return {...livery(carlist[id],colors[i],plate),skill:skills[i]}
+  return {...livery(carlist[id],colors[i],plate),skill:Number.isInteger(forcedSkill)&&forcedSkill>=0&&forcedSkill<=4?forcedSkill:skills[i]}
  })]
 }
 function validRaceLineup(lineup,car,roster=null){
- if(!Array.isArray(lineup)||lineup.length!==5||lineup[0]?.model!==car.i||new Set(lineup.map(v=>v?.model)).size!==5||new Set(lineup.map(v=>v?.plate)).size!==5)return null;
+ if(!Array.isArray(lineup)||![5,OFFLINE_AI_OPPONENTS+1].includes(lineup.length)||lineup[0]?.model!==car.i||new Set(lineup.map(v=>v?.model)).size!==lineup.length||new Set(lineup.map(v=>v?.plate)).size!==lineup.length)return null;
  if(roster&&lineup.some((v,i)=>v?.model!==roster[i]))return null;
- const tiers=new Set();for(let i=0;i<lineup.length;i++){const v=lineup[i];if(!v||v.v!==1||!Number.isInteger(v.model)||!carlist[v.model]||typeof v.paint!=='string'||!/^#[0-9a-f]{6}$/i.test(v.paint)||cleanPlate(v.plate)!==v.plate)return null;if(i){if(!Number.isInteger(v.skill)||v.skill<0||v.skill>4||tiers.has(v.skill))return null;tiers.add(v.skill)}else if(v.skill!==null)return null}
- return lineup.map(v=>({...livery(carlist[v.model],v.paint,v.plate),skill:v.skill}))
+ const tiers=new Set();for(let i=0;i<lineup.length;i++){const v=lineup[i];if(!v||v.v!==1||!Number.isInteger(v.model)||!carlist[v.model]||typeof v.paint!=='string'||!/^#[0-9a-f]{6}$/i.test(v.paint)||cleanPlate(v.plate)!==v.plate)return null;if(i){if(!Number.isInteger(v.skill)||v.skill<0||v.skill>4||(lineup.length===5&&tiers.has(v.skill)))return null;tiers.add(v.skill)}else if(v.skill!==null)return null}
+ return lineup.map((v,i)=>({...livery(carlist[v.model],v.paint,v.plate,i===0?v.nitroUpgrade:0),skill:v.skill}))
 }
 const LAP_OPTIONS=Object.freeze([1,2,3,5,10]);
 function validLapCount(value){return LAP_OPTIONS.includes(value)?value:1}
@@ -261,15 +272,15 @@ function targetLaps(track,mode,value){return mode===0||mode===2?track.sprint||tr
 function newRace(car,track,mode,level,roster=undefined,localLook=null,lineup=null,lapsTarget=1){
  const solo=mode===1||mode===3,mixed=solo?null:validRaceLineup(lineup,car,roster)||(!roster?randomRaceLineup(car,localLook):null);
  const list=solo?[car]:(mixed?mixed.map(v=>v.model):roster||raceGrid(car)).map(id=>carlist[id]);
- const cars=list.map((model,i)=>({model,i,d:i?8+floor((i-1)/2)*8:0,x:i?[0,-3.5,3.5,-3.5,3.5][i]:0,v:0,ramp:0,spin:0,rack:0,load:0,pitch:0,steering:0,sliding:0,heave:0,damper:0,lateral:0,gear:1,rpm:.13,shift:0,braking:false,slip:0,y:0,climb:0,air:0,draft:0,hit:0,turbo:0,nitroTier:0,burst:0,finish:null,lap:0,checkpoint:0,raceDistance:i?8+floor((i-1)/2)*8:0,last:-1,drift:0,lean:0}));
+ const cars=list.map((model,i)=>({model,i,d:i?8+floor((i-1)/2)*8:0,x:i?(i%2?-3.5:3.5):0,v:0,ramp:0,spin:0,rack:0,load:0,pitch:0,steering:0,sliding:0,heave:0,damper:0,lateral:0,gear:1,rpm:.13,shift:0,braking:false,slip:0,y:0,climb:0,air:0,draft:0,hit:0,turbo:0,nitroTier:0,burst:0,finish:null,lap:0,checkpoint:0,raceDistance:i?8+floor((i-1)/2)*8:0,last:-1,drift:0,lean:0}));
  const usedPlates=new Set();
  for(const c of cars){
   const appearance=mixed?mixed[c.i]:c.i?null:localLook;
-  c.livery=livery(c.model,appearance?.paint,appearance?.plate);
+  c.livery=livery(c.model,appearance?.paint,appearance?.plate,c.i?0:(localLook?.nitroUpgrade??appearance?.nitroUpgrade));c.nitroCapacity=nitroCapacityUnits(c.model.i,c.livery.nitroUpgrade);if(c.i)c.aiNitro=.66;
   if(c.i&&usedPlates.has(c.livery.plate)){let n=c.i;do{c.livery.plate='AI-'+pad(n++)}while(usedPlates.has(c.livery.plate))}usedPlates.add(c.livery.plate);
   if(mixed&&c.i){c.aiSkill=appearance.skill;c.aiSkillLabel=AI_TIER_LABELS[c.aiSkill];c.aiNitro=.66}
  }
- return {track,cars,me:cars[0],mode,lapsTarget:targetLaps(track,mode,lapsTarget),level:mixed?1:level,mixedAI:!!mixed,raceLineup:mixed,elapsed:0,count:mode===3?0:3,km:0,laps:0,combo:0,points:0,streak:0,steerX:0,followX:0,followH:0,followGrade:track.view(0).g,zoom:0,pitch:0,nitro:.66,shake:0,fly:0,top:0,drift:0,pass:0,air:0,cam:0,timer:0,msg:'',sparks:[],jumps:0,rank:list.length,over:false,elapsedFinish:0}
+ return {track,cars,me:cars[0],mode,lapsTarget:targetLaps(track,mode,lapsTarget),level:mixed?1:level,mixedAI:!!mixed,raceLineup:mixed,elapsed:0,count:mode===3?0:3,km:0,laps:0,combo:0,points:0,streak:0,steerX:0,followX:0,followH:0,followGrade:track.view(0).g,zoom:0,pitch:0,nitro:.66,nitroCapacity:cars[0].nitroCapacity,shake:0,fly:0,top:0,drift:0,pass:0,air:0,cam:0,timer:0,msg:'',sparks:[],jumps:0,rank:list.length,over:false,elapsedFinish:0}
 }
 function isTunnel(t,d){
  if(t.speedTrial)return false;
@@ -408,7 +419,7 @@ function step(sim,keys,dt,sfx=()=>{}){
    steer=limit((target-c.x)*(.18+c.aiSkill*.015),-1,1);
    const traffic=cars.some(v=>v!==c&&physicalGap(v.d,c.d)>0&&physicalGap(v.d,c.d)<Math.max(20,c.v*.62)&&abs(v.x-c.x)<2.9);
    gas=c.aiSkill>=2&&!traffic&&turn<.0017&&abs(steer)<.22&&c.v>26&&(c.aiNitro??.66)>(c.firing?.015:.13)&&c.v<top+20;
-   c.aiNitro=limit((c.aiNitro??.66)+(gas?-.272:.011)*dt,0,1);
+   c.aiNitro=limit((c.aiNitro??.66)+nitroFraction((gas?-.272:.011)*dt,c.nitroCapacity??nitroCapacityUnits(m.i)),0,1);
    goal=top*skill*(1-min(.35,turn*28));
    if(traffic){let nextCar=cars.filter(v=>v!==c&&physicalGap(v.d,c.d)>0&&physicalGap(v.d,c.d)<Math.max(20,c.v*.62)&&abs(v.x-c.x)<2.9).sort((a,b)=>physicalGap(a.d,c.d)-physicalGap(b.d,c.d))[0];goal=min(goal,nextCar.v+max(0,(physicalGap(nextCar.d,c.d)-6)*.4))}
   }else if(!own){
@@ -422,21 +433,21 @@ function step(sim,keys,dt,sfx=()=>{}){
     if(abs(v.x-target)<2.65)target+=v.x>0?-3.6:3.6
    }
    steer=limit((limit(target,-6.8,6.8)-c.x)*.24,-1,1);
-   gas=sin(phase*1.6)>.87&&c.v>44;
+   gas=sin(phase*1.6)>.87&&c.v>44&&(c.aiNitro??.66)>.015;c.aiNitro=limit((c.aiNitro??.66)+nitroFraction((gas?-.272:.011)*dt,c.nitroCapacity??nitroCapacityUnits(m.i)),0,1);
    let adjust=limit(((sim.rundown?sim.finishReferenceD:me.d)-c.d)/1850,-.056,.047);
    goal=(84+i*1.03+sin(phase)*4)*(skill+adjust)*(1-min(.30,max(k,abs(next.k)*.81)*26));
   }else{
    let chase=cars.some(o=>o!==me&&physicalGap(o.d,me.d)>4.25&&physicalGap(o.d,me.d)<27&&abs(o.x-me.x)<1.95);
    c.draft=chase?min(3,c.draft+dt):0;
    if(chase&&c.draft>1&&c.draft-dt<=1)msg('尾流加速');
-   sim.nitro=limit(sim.nitro+(gas?-.272*NITRO_DRAIN_SCALE[requestedNitroTier(keys)]:chase?.123:.011)*dt,0,1);
+   sim.nitro=limit(sim.nitro+nitroFraction((gas?-.272*NITRO_DRAIN_SCALE[requestedNitroTier(keys)]:chase?.123:.011)*dt,sim.nitroCapacity??nitroCapacityUnits(m.i)),0,1);
    if(gas){sim.nitroIgnited=true;if(sim.nitro<.004){sim.nitro=0;sim.nitroEmpty=true;}}
    if(!gas)c.firing=false;
    drive(c,!!throttle,dt,sfx);
    if(gas&&!c.firing)sfx('jet');
    if(measuredSlide){
     sim.drift+=c.v*dt;c.drift+=dt;
-    sim.nitro=min(1,sim.nitro+dt*(m.i===1?.32:m.i===7?.35:.219));
+    sim.nitro=min(1,sim.nitro+nitroFraction(dt*(m.i===1?.32:m.i===7?.35:.219),sim.nitroCapacity??nitroCapacityUnits(m.i)));
    }else if(c.drift>0){
     // Drift exit is regrip, not a synthetic automatic boost. Physical track pads still boost.
     c.drift=0;
@@ -506,14 +517,14 @@ function step(sim,keys,dt,sfx=()=>{}){
    if(!own)c.burst=.68; // airborne landing awards resource, not automatic player boost
    if(own){
     sim.shake=limit(motion.impact*.006,.025,.09);sim.air+=motion.airTime;sim.jumps++;
-    msg('飛躍  '+motion.airTime.toFixed(2)+' 秒');sim.nitro=min(1,sim.nitro+.27);sfx('land')
+    msg('飛躍  '+motion.airTime.toFixed(2)+' 秒');sim.nitro=min(1,sim.nitro+nitroFraction(.27,sim.nitroCapacity??nitroCapacityUnits(me.model.i)));sfx('land')
    }
   }
   for(let it of t.items){
    let at=it.d-(it.typ==='ramp'?4:6);if(!sim.online&&!t.sprint&&!t.speedTrial){at+=floor(prev/t.L)*t.L;if(at<prev)at+=t.L}
    if(prev<=at&&c.d>at&&abs(it.x-c.x)<(it.typ==='cell'?2.08:3.2)&&c.y<.3){
     if(it.typ==='pad'){c.burst=1.22;if(own){msg('加速帶');sfx('jet')}}
-    if(it.typ==='cell'&&own){sim.nitro=min(1,sim.nitro+.394);msg('氮氣補給');sfx('pickup')}
+    if(it.typ==='cell'&&own){sim.nitro=min(1,sim.nitro+nitroFraction(.394,sim.nitroCapacity??nitroCapacityUnits(me.model.i)));msg('氮氣補給');sfx('pickup')}
    }
   }
   if(own){
@@ -555,7 +566,7 @@ function step(sim,keys,dt,sfx=()=>{}){
   a.lateral=sign*2;b.lateral=-sign*2;
  }
  const pos=sim.online?1+cars.filter(c=>c.d>me.d).length:1+cars.filter(c=>c!==me&&(me.finish!==null?c.finish!==null&&c.finish<me.finish:c.finish!==null||c.raceDistance>me.raceDistance)).length;
- if(pos<sim.rank&&sim.elapsed>2){sim.pass++;sim.nitro=min(1,sim.nitro+.079)}
+ if(pos<sim.rank&&sim.elapsed>2){sim.pass++;sim.nitro=min(1,sim.nitro+nitroFraction(.079,sim.nitroCapacity??nitroCapacityUnits(me.model.i)))}
  sim.rank=pos;sim.top=max(sim.top,me.v);
  if(!sim.rundown&&me.finish!==null){sim.over=true;sfx('win')}
 }

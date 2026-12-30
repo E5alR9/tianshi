@@ -717,3 +717,228 @@ body:-webkit-full-screen{position:fixed;inset:0;width:100%;height:100%;max-width
  #quickSettings .quickSettingRow{padding:4px 7px}
  #quickSettings .quickPut,#quickSettings .quickRemove{min-height:32px;padding:4px 9px}
 }
+
+/* Hand placement: dedicated controls at thumb reach, rather than text
+   labels scattered across the canvas. Existing held/tier state is shared. */
+@media(pointer:coarse),(any-pointer:coarse),(max-width:900px){
+ #race{--drive-button:clamp(52px,13.5vmin,90px);--drive-small:clamp(44px,10.8vmin,74px);--drive-gap:clamp(6px,1.8vmin,13px);--drive-left:max(4vw,calc(env(safe-area-inset-left) + 10px));--drive-right:max(4vw,calc(env(safe-area-inset-right) + 10px));--drive-bottom:max(4vh,calc(env(safe-area-inset-bottom) + 10px));}
+ #race .touch-zones span{display:none!important}
+ #race .pads,#race .tap-actions{left:var(--drive-left);right:var(--drive-right);bottom:var(--drive-bottom);height:var(--drive-button);pointer-events:none;z-index:7}
+ #race .tap-actions{display:flex;justify-content:space-between;align-items:flex-end}
+ #race .pads{justify-content:space-between;align-items:flex-end}
+ #race .pads>div,#race .tap-actions{pointer-events:none}
+ #race .pads button,#race .tap-actions button{pointer-events:auto;touch-action:none;width:var(--drive-button);height:var(--drive-button);max-width:none;aspect-ratio:1;border-radius:50%;background:#091627a6;box-shadow:inset 0 0 0 2px #ffffffad;font-size:clamp(22px,5vmin,38px)}
+ #race .tap-actions button[data-action=nitro]{color:#b3f9ff;background:#0b2b4bbd;box-shadow:inset 0 0 0 2px #6eeeff}
+ #race .pads button.held,#race .tap-actions button.held{background:#ffd5369c;transform:scale(.94);color:white}
+ #race .pads .steer{gap:var(--drive-gap)}
+ /* Smart and gravity: main two thumb actions at opposite lower corners. */
+ #race[data-touch-mode="0"] .pads .steer,#race[data-touch-mode="1"].tilt-ready .pads .steer{display:none}
+ #race[data-touch-mode="0"] .pads .pedals,#race[data-touch-mode="1"] .pads .pedals{position:absolute;right:calc(var(--drive-button) + var(--drive-gap));bottom:0;gap:var(--drive-gap)}
+ #race[data-touch-mode="0"] .pads .pedals button,#race[data-touch-mode="1"] .pads .pedals button{width:var(--drive-small);height:var(--drive-small)}
+ #race[data-touch-mode="1"]:not(.tilt-ready) .pads .steer{position:absolute;left:0;bottom:calc(var(--drive-button) + var(--drive-gap))}
+ #race[data-touch-mode="0"] .pads button[data-action=throttle]{display:none}
+ /* Tap-steer/master: two left arrows; nitro above brake on the right.
+    Preserve independent handbrake/drift and optional gas beside the brake. */
+ #race[data-touch-mode="2"] .touch-zones{display:none}
+ #race[data-touch-mode="2"] .pads{bottom:var(--drive-bottom)}
+ #race[data-touch-mode="2"] .pads .steer{display:flex}
+ #race[data-touch-mode="2"] .pads .steer button{border-radius:15px;width:var(--drive-button)}
+ #race[data-touch-mode="2"] .pads .pedals{position:absolute;right:0;bottom:0;display:flex;flex-direction:row-reverse;gap:var(--drive-gap)}
+ #race[data-touch-mode="2"] .pads .pedals button{width:var(--drive-small);height:var(--drive-small)}
+ #race[data-touch-mode="2"] .tap-actions button[data-action=nitro]{position:absolute;right:0;bottom:calc(var(--drive-small) + var(--drive-gap))}
+ #race[data-touch-mode="2"] .tap-actions button[data-action=drift]{position:absolute;right:calc(var(--drive-small) + var(--drive-gap));bottom:calc(var(--drive-small) + var(--drive-gap));width:var(--drive-small);height:var(--drive-small)}
+ #race #speedo,#race.manual #speedo{right:50%;width:clamp(130px,25vw,240px);bottom:calc(var(--drive-bottom) + var(--drive-button) + var(--drive-gap));transform:translateX(50%) skewX(-9deg);text-align:center}
+ #race #driveHint,#race[data-touch-mode="2"] #driveHint{bottom:calc(var(--drive-bottom) + var(--drive-button) + 13vmin);font-size:clamp(10px,1.7vmin,13px)}
+ #race.gridShots .tap-actions{opacity:.24}
+ #race.gridShots .tap-actions:has(.held){opacity:.9}
+}
+@media(max-width:490px) and (orientation:portrait){
+ #race{--drive-button:clamp(48px,15vmin,72px);--drive-small:clamp(42px,12.5vmin,62px)}
+ #race #speedo,#race.manual #speedo{width:32vw;bottom:calc(var(--drive-bottom) + var(--drive-button) + 2.2vmin)}
+}
+@media(pointer:coarse),(any-pointer:coarse),(max-width:900px){
+ #race[data-touch-mode="2"] .pads,#race[data-touch-mode="2"] .tap-actions{
+  position:absolute; top:auto; left:var(--drive-left);right:var(--drive-right);bottom:var(--drive-bottom);height:var(--drive-button);justify-content:space-between;
+ }
+ #race[data-touch-mode="2"] .pads .steer{position:absolute;left:0;bottom:0;display:flex}
+ #race[data-touch-mode="2"] .pads .pedals{position:absolute;left:auto;right:0;top:auto;bottom:0}
+ #race[data-touch-mode="2"] .tap-actions button[data-action=nitro],#race[data-touch-mode="2"] .tap-actions button[data-action=drift]{top:auto}
+}
+@media(pointer:coarse),(any-pointer:coarse),(max-width:900px){
+ #race #speedo,#race.manual #speedo{bottom:var(--drive-bottom);width:clamp(106px,23vw,214px)}
+ #race #driveHint,#race[data-touch-mode="2"] #driveHint{bottom:calc(var(--drive-bottom) + max(72px,17vmin));max-width:46vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media(pointer:coarse),(any-pointer:coarse),(max-width:900px){
+ /* Identical full-race positioning contexts; no inherited old pedal-row offsets. */
+ #race .pads,#race .tap-actions,#race[data-touch-mode="2"] .pads,#race[data-touch-mode="2"] .tap-actions{
+  position:absolute!important;inset:0!important;height:auto!important;transform:none!important;pointer-events:none;
+ }
+ #race .pads .steer,#race[data-touch-mode="2"] .pads .steer{position:absolute;left:var(--drive-left);right:auto;top:auto;bottom:var(--drive-bottom)}
+ #race[data-touch-mode="1"]:not(.tilt-ready) .pads .steer{bottom:calc(var(--drive-bottom) + var(--drive-button) + var(--drive-gap))}
+ #race[data-touch-mode="0"] .pads .pedals,#race[data-touch-mode="1"] .pads .pedals{
+  position:absolute;right:calc(var(--drive-right) + var(--drive-button) + var(--drive-gap));bottom:var(--drive-bottom);top:auto;
+ }
+ #race[data-touch-mode="2"] .pads .pedals{position:absolute;right:var(--drive-right);left:auto;top:auto;bottom:var(--drive-bottom)}
+ #race .tap-actions button[data-action=drift]{position:absolute;left:var(--drive-left);right:auto;top:auto;bottom:var(--drive-bottom)}
+ #race .tap-actions button[data-action=nitro]{position:absolute;right:var(--drive-right);left:auto;top:auto;bottom:var(--drive-bottom)}
+ #race[data-touch-mode="2"] .tap-actions button[data-action=nitro]{right:var(--drive-right);left:auto;bottom:calc(var(--drive-bottom) + var(--drive-small) + var(--drive-gap))}
+ #race[data-touch-mode="2"] .tap-actions button[data-action=drift]{right:calc(var(--drive-right) + var(--drive-small) + var(--drive-gap));left:auto;bottom:calc(var(--drive-bottom) + var(--drive-small) + var(--drive-gap))}
+}
+@media(max-width:490px) and (orientation:portrait){
+ #race #speedo,#race.manual #speedo{width:30vw;bottom:calc(var(--drive-bottom) + var(--drive-button) + 15px)}
+ #race #driveHint,#race[data-touch-mode="2"] #driveHint{bottom:calc(var(--drive-bottom) + var(--drive-button) + 96px)}
+}
+
+#touchLayoutEditor{display:grid;gap:12px;max-width:720px;margin:auto}
+#touchLayoutEditor p{margin:0}
+#layoutModes,#layoutOrients{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+#layoutPreview{position:relative;width:min(100%,580px);aspect-ratio:16/9;margin:auto;border:1px solid #6e91b6;border-radius:14px;overflow:hidden;touch-action:none;background:linear-gradient(162deg,#284663 0%,#517c99 38%,#414a58 39%,#151e2d 100%);box-shadow:inset 0 0 0 5px #111c30,0 8px 28px #0006}
+#layoutPreview[data-orientation=portrait]{width:min(52%,206px);aspect-ratio:9/16}
+#layoutPreview::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49%,#f5f5f54d 49.6%,#f5f5f54d 50.4%,transparent 51%);pointer-events:none}
+.layoutPreviewButton{position:absolute;translate:-50% -50%;display:grid;place-items:center;border-radius:50%;border:2px solid #b7c7de;background:#0c1b2cb8;color:white;touch-action:none;cursor:grab;font-size:clamp(15px,3vmin,25px)}
+.layoutPreviewButton[data-layout-action=left],.layoutPreviewButton[data-layout-action=right]{border-radius:12px}
+.layoutPreviewButton[data-layout-action=nitro]{color:#9afaff}
+.layoutPreviewButton.on{border-color:var(--accent);box-shadow:0 0 0 3px #fbd2414a;z-index:2}
+.layoutSizeRow{display:flex;align-items:center;justify-content:center;gap:14px}
+.layoutSizeRow button{min-width:50px;min-height:40px}
+#touchLayoutEditor .actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+@media(max-width:480px){#layoutPreview{width:100%}#touchLayoutEditor .actions button{flex:1 1 100px}}
+@media(orientation:landscape) and (max-height:600px){
+ #panel:has(#touchLayoutEditor){width:min(94vw,840px);max-height:94vh;padding:12px 16px}
+ #touchLayoutEditor{grid-template-columns:minmax(145px,1fr) minmax(220px,1.65fr);grid-template-areas:"intro preview" "modes preview" "orient preview" "size preview" "actions actions";gap:7px 12px;align-items:center}
+ #touchLayoutEditor>p{grid-area:intro;font-size:12px;line-height:1.35}
+ #layoutModes{grid-area:modes;justify-content:flex-start;gap:4px}
+ #layoutOrients{grid-area:orient;justify-content:flex-start;gap:4px}
+ #layoutModes button,#layoutOrients button{font-size:11px;padding:5px 7px}
+ #layoutPreview{grid-area:preview;width:min(100%,calc(47vh * 16 / 9))}
+ #layoutPreview[data-orientation=portrait]{width:min(100%,calc(47vh * 9 / 16))}
+ .layoutSizeRow{grid-area:size;gap:7px;font-size:12px;justify-content:flex-start}
+ #touchLayoutEditor .actions{grid-area:actions;margin:0}
+ #touchLayoutEditor .actions button{min-height:40px;padding:6px 10px}
+}
+
+/* Live layout editor: original HUD and original input nodes, full game viewport. */
+#race.layout-editing .touch-zones,#race.layout-editing #centerMsg,#race.layout-editing #feat,#race.layout-editing #driveHint,#race.layout-editing #keyTips{visibility:hidden!important;pointer-events:none!important}
+#race.layout-editing .hudRight,#race.layout-editing .hudLeft,#race.layout-editing #rProgress,#race.layout-editing #speedo{pointer-events:none;opacity:.65}
+#race.layout-editing .hudRight *{pointer-events:none!important}
+#race.layout-garage-preview .hudRight,#race.layout-garage-preview .hudLeft,#race.layout-garage-preview #rProgress,#race.layout-garage-preview #perf{visibility:hidden!important}
+#race.layout-editing [data-action]{cursor:grab;touch-action:none;outline:1px dashed #ffe476;outline-offset:3px}
+#race.layout-editing [data-action].layout-selected{outline:2px solid #ffe476;outline-offset:4px;box-shadow:0 0 16px #ffd43d66}
+#race.layout-editing [data-action]:active{cursor:grabbing}
+.liveTouchEditor{position:absolute;top:max(5px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;width:max-content;max-width:calc(100% - 16px);padding:8px 12px;z-index:21;background:#08111bed;border:1px solid #ffe47666;border-radius:10px;box-shadow:0 4px 18px #0009;color:#f8f5ec;pointer-events:auto;touch-action:manipulation}
+.layoutHudTitle{display:flex;flex-direction:column;gap:3px;text-align:center;font-size:14px}.layoutHudTitle small{font-size:10px;color:#bec7d5}
+.layoutHudSize,.layoutHudActions{display:flex;gap:5px;align-items:center;justify-content:center}.layoutHudSize strong{min-width:82px;text-align:center;font-size:12px}
+.liveTouchEditor button{min-height:38px;min-width:38px;padding:6px 10px;border:1px solid #8792a655;border-radius:7px;background:#1c2b3c;color:#fff;font:700 12px sans-serif}
+.liveTouchEditor button.on{background:#ffcc33;color:#171a20;border-color:#ffcc33}
+@media(max-width:480px){.liveTouchEditor{gap:6px;padding:6px 8px;width:calc(100% - 16px)}.layoutHudTitle{flex-basis:100%}.liveTouchEditor button{min-height:34px}}
+@media(pointer:fine) and (min-width:901px){
+ #race.layout-editing .pads,#race.layout-editing .tap-actions{display:flex!important;position:absolute;inset:0;pointer-events:none}
+ #race.layout-editing .pads>div,#race.layout-editing .tap-actions button{pointer-events:none}
+ #race.layout-editing .pads button,#race.layout-editing .tap-actions button{pointer-events:auto;display:grid;place-items:center;width:72px;height:72px;border-radius:13px;background:#101c2fd9;color:#fff;border:2px solid #afb9c9;touch-action:none}
+ #race.layout-editing .steer{position:absolute;left:4%;bottom:4%;display:flex;gap:10px}
+ #race.layout-editing .pedals{position:absolute;right:4%;bottom:4%;display:flex;gap:10px}
+ #race.layout-editing .tap-actions [data-action=nitro]{position:absolute;right:4%;bottom:calc(4% + 84px)}
+ #race.layout-editing .tap-actions [data-action=drift]{position:absolute;right:calc(4% + 84px);bottom:calc(4% + 84px)}
+ #race.layout-editing[data-touch-mode="0"] .steer,#race.layout-editing[data-touch-mode="0"] [data-action=throttle],#race.layout-editing[data-touch-mode="1"].tilt-ready .steer{display:none!important}
+}
+
+/* Unified bilingual racing brand. Original logo artwork is shared, recoloured by
+   a transparent render-time SVG mask: white lettering and exactly --accent gold. */
+.brandFilters{position:absolute;overflow:hidden;pointer-events:none}
+#film .openingTitle,#film.running .openingTitle{display:flex;flex-direction:column;align-items:flex-start;width:max-content;max-width:88vw;mix-blend-mode:normal}
+#film .cinematic.introSkydrive,#film.running .cinematic.introSkydrive{width:96%;margin:clamp(8px,1.6vh,18px) 0 0!important}
+#film .cinematic.introSkydrive .introSkydriveCrop,#film.running .cinematic.introSkydrive .introSkydriveCrop{width:100%;aspect-ratio:3.3;mix-blend-mode:normal;background:none;overflow:hidden;box-shadow:none}
+#film .introSkydriveCrop img,.brandSkydrive img{mix-blend-mode:normal}
+#garage #brand{gap:clamp(4px,.65vw,10px);flex:0 1 auto;min-width:0;white-space:nowrap}
+#garage #brand>img,#garage #brand>h1{flex-shrink:0}
+#garage #brand .brandSkydrive{display:block;position:relative;overflow:hidden;width:clamp(86px,9.5vw,160px);aspect-ratio:3.25;flex:0 1 auto;min-width:34px;align-self:center;margin-left:2px}
+#garage #brand .brandSkydrive img{position:absolute;display:block;max-width:none;width:108%;height:auto;left:50%;top:50%;transform:translate(-50%,-48%)}
+@media(max-width:600px) and (orientation:portrait){
+ #garage #brand{gap:3px}
+ #garage #brand>img{width:clamp(22px,7vw,40px)}
+ #garage #brand>h1{font-size:clamp(20px,5.5vw,28px);letter-spacing:0}
+ #garage #brand .brandSkydrive{width:clamp(48px,14vw,82px);margin-left:1px}
+}
+@media(max-width:360px) and (orientation:portrait){
+ #garage #brand>img{width:22px}#garage #brand>h1{font-size:18px}#garage #brand .brandSkydrive{width:40px;min-width:34px}
+}
+
+/* Portrait source, cinematic landscape presentation: the same decoded frame
+   fills the stage. Feather only the outer rim of the sharp portrait; never
+   hard-crop its action or start a second video decoder. */
+@media(orientation:landscape){
+ #film:not(.running) .openingTitle{top:42%}
+ #film:not(.running) .filmActions{top:min(78vh,calc(42vh + clamp(91px,17vh,160px)));bottom:auto}
+ #film.running #opening{
+   left:58%;width:min(68%,calc(100dvh * .5625));transform:translateX(-50%);
+   height:100%;object-fit:contain;object-position:center;box-shadow:none;
+   -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 12%,#000 88%,transparent 100%);
+   mask-image:linear-gradient(90deg,transparent 0%,#000 12%,#000 88%,transparent 100%);
+ }
+ #film.running .movieStage .filmBackdrop{transform:scale(1.012)}
+ #film.running:before{background:linear-gradient(90deg,#030710e8 0%,#050c18b8 19%,#07111e2e 43%,transparent 67%,#03071034),linear-gradient(0deg,#03071080,transparent 19%,transparent 81%,#03071022)}
+}
+@media(orientation:portrait){
+ #film.running #opening{-webkit-mask-image:none;mask-image:none;box-shadow:none}
+}
+
+/* Live 3D finish selector; compact enough to retain the original hue/SV picker. */
+#paintBooth{grid-template-rows:auto minmax(0,1fr) auto auto auto auto}
+#paintBooth:has(#paintPresets){grid-template-rows:auto auto minmax(0,1fr) auto auto auto auto}
+#paintFinishes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#paintFinishes button{font-size:clamp(11px,1.15vw,15px);letter-spacing:0;min-height:29px;padding:3px;background:#18253a;color:white;border-radius:6px;box-shadow:inset 0 0 0 1px #bcd1ff43}
+#paintFinishes button.on{background:#ffda37;color:#101827;box-shadow:none}
+#paintFinishes button:disabled{opacity:.50}
+.paintFinishNote{grid-column:1/-1;color:#c4c9d4;font-size:10px;line-height:1.15}
+
+
+/* Customization: live garage renderer stays visible alongside its own panel. */
+#app.customizeLive #garage header,#app.customizeLive #garage .deck,#app.customizeLive #spec{display:none}
+#app.customizeLive #plinth{top:49%;left:72%;width:min(60vw,126vh)}
+#app.customizeLive #turnArea{display:none}
+#modal.customizeLiveModal{place-items:center start;padding:clamp(10px,3.4vw,44px);backdrop-filter:none;background:linear-gradient(90deg,#040814a0 0%,#04081425 48%,transparent 75%)}
+#modal.customizeLiveModal #panel{width:min(42vw,470px);max-height:94dvh;padding:clamp(12px,2.15vw,25px)}
+@media(orientation:portrait){
+ #app.customizeLive #plinth{top:25%;left:50%;width:min(100vw,68vh)}
+ #modal.customizeLiveModal{place-items:end center;background:linear-gradient(180deg,transparent 0%,#04081420 43%,#040814c8 100%);padding:10px 10px max(10px,env(safe-area-inset-bottom))}
+ #modal.customizeLiveModal #panel{width:min(94vw,480px);max-height:55dvh;padding:12px 15px}
+}
+@media(orientation:landscape) and (max-height:460px){
+ #modal.customizeLiveModal{padding:8px}
+ #modal.customizeLiveModal #panel{width:min(43vw,385px);padding:10px 12px;max-height:calc(100dvh - 16px)}
+ #modal.customizeLiveModal #panel .head{margin-bottom:6px}
+ #modal.customizeLiveModal #customizeCarPage .customizeCarHint{font-size:11px;line-height:1.25}
+}
+#paintBooth{grid-template-rows:auto auto minmax(44px,1fr) auto auto auto;gap:clamp(6px,1.15vh,12px);overflow-y:auto}
+#paintPresets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;min-width:0}
+#paintBooth .paintPreset{height:clamp(26px,4.2vh,36px);padding:3px;display:flex;align-items:center;justify-content:center;border:1px solid #75859b;background:#121d2b;border-radius:7px;cursor:pointer;touch-action:manipulation;min-width:0}
+#paintPresets .paintPreset i{display:block;width:100%;height:100%;border-radius:3px;border:1px solid #dce2ef4c;pointer-events:none}
+#paintPresets .paintPreset.on{border-color:#ffda37;box-shadow:0 0 0 1px #ffda37}
+#paintPresets .paintPreset:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#paintField,#hueBar{overflow:hidden}
+#plateFrame{background:#0b101b;border:1px solid #758697;box-shadow:none;border-radius:7px;padding:7px;gap:7px}
+#plateFrame:before,#plateFrame:after{display:none}
+#plateFrame span{font:600 11px system-ui,sans-serif;letter-spacing:0;padding:0;color:#cbd5e1}
+#plateRendererPreview{display:block;width:100%;height:auto;aspect-ratio:4;border:0;border-radius:0;background:#0b101b}
+#plateRendererPreview[hidden]{display:none!important}
+#plateText{font:700 clamp(21px,2.3vw,38px)/1.12 Arial,sans-serif;letter-spacing:.055em;color:#f9fafc;background:#141c29;border:1px solid #758697;border-radius:5px;padding:5px 2px;text-indent:0}
+#plateText::selection{color:#0b101b;background:#f9fafc}
+#plateBooth.keyboard #plateRendererPreview{display:none}
+@media(max-height:460px) and (orientation:landscape){
+ #paintBooth{gap:5px;padding:10px}
+ #paintBooth .paintPreset{height:26px}
+ #plateBooth{gap:7px}
+ #plateText{font-size:24px}
+}
+@media(orientation:portrait){#plateText{font-size:min(8.5vw,32px)}}
+
+
+/* A compatibility preview is committed as a single car image and matching plate. */
+#plinth.fallbackGarage{transform:translate(-50%,-50%) scale(var(--garage-zoom,1));transform-origin:50% 80%}
+#plinth.preview-loading #shadow,#plinth.preview-error #shadow{visibility:hidden}
+#plinth.preview-loading::after,#plinth.preview-error::after{position:absolute;inset:45% 0 auto;text-align:center;color:#e2e8f0;font-size:clamp(13px,2vw,20px);text-shadow:0 2px 5px #000;content:'載入車輛…'}
+#plinth.preview-error::after{content:'車輛圖片暫時無法載入'}
+#quickCurrentNote{font-size:clamp(10px,1.15vw,13px);font-weight:600;color:#e3d391;white-space:nowrap}
+#quickCurrentNote[hidden]{display:none!important}
+@media(max-width:390px){#quickCurrentNote{font-size:10px}}
+#paintBooth:has(#paintPresets):has(#paintFinishes){grid-template-rows:auto auto minmax(44px,1fr) auto auto auto auto}

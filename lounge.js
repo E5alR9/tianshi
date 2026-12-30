@@ -114,6 +114,7 @@ const lounge=(()=>{
  function menu(){
   panel(lastCode?'加入房間':online.local?'內部連線測試':'多人連線',`
    ${online.local?'<div class="localNote">內部測試模式，非公開連線。</div>':''}
+   <div class="netHint" role="status">${esc(online.availability().text)}</div>
    <div class="netDriver">${driver({model:pref.car,plate:pref.plate,paint:paint[pref.car]})}<small class="netCapacity">目前座駕<span>2–8 人</span></small></div>
    <form class="netJoin" id="netJoin">
     <input id="netCode" value="${lastCode}" aria-label="輸入六位房號" placeholder="輸入六位房號" maxlength="6" autocomplete="off" autocapitalize="characters" autocorrect="off" enterkeyhint="go" spellcheck="false">
