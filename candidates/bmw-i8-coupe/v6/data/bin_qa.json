@@ -1,10 +1,10 @@
 {
   "near": {
     "file": "BMW-i8-v6-near.bin",
-    "bytes": 363116,
-    "sha256": "49582a0fcaa4dbb8d62c9fc25a3b1015c0505b890f17174bf326511223405630",
-    "vertices": 19329,
-    "triangles": 21858,
+    "bytes": 450236,
+    "sha256": "acb634f271ddfbd40e81a85c0510ee5e88e2076a14645f4531889ab5890f5fb3",
+    "vertices": 24117,
+    "triangles": 26802,
     "index": "uint16",
     "groups": [
       0,
@@ -44,21 +44,21 @@
     },
     "bbox_min": [
       -1.035,
-      -2.3445,
+      -2.343,
       0.0
     ],
     "bbox_max": [
       1.035,
       2.3445,
-      1.2929
+      1.2875
     ]
   },
   "mid": {
     "file": "BMW-i8-v6-mid.bin",
-    "bytes": 245876,
-    "sha256": "3f6d21818a41cf78f5ee0bc7aadb9148de2faad3f9cac0e990065fa9c17076f5",
-    "vertices": 13493,
-    "triangles": 13990,
+    "bytes": 316874,
+    "sha256": "cecd8113189193d37e0ffc3e8a5d576b7e2eedb5b67f6388cfeaf5f81e8c95ed",
+    "vertices": 17548,
+    "triangles": 17713,
     "index": "uint16",
     "groups": [
       0,
@@ -98,21 +98,21 @@
     },
     "bbox_min": [
       -1.035,
-      -2.3445,
+      -2.343,
       0.0
     ],
     "bbox_max": [
       1.035,
       2.3445,
-      1.2926
+      1.2874
     ]
   },
   "far": {
     "file": "BMW-i8-v6-far.bin",
-    "bytes": 200864,
-    "sha256": "e2baebc9a8ebba7370ea256d5c7cae5c8b46a9e3b434934bc060dc87d9d01d9f",
-    "vertices": 11270,
-    "triangles": 10934,
+    "bytes": 252968,
+    "sha256": "7e1cc1072ed1c14b4a844b2ccd89a835488bb29d51417aa8f0d79dac8e054b6d",
+    "vertices": 14176,
+    "triangles": 13806,
     "index": "uint16",
     "groups": [
       0,
@@ -152,13 +152,13 @@
     },
     "bbox_min": [
       -1.035,
-      -2.3445,
+      -2.343,
       0.0
     ],
     "bbox_max": [
       1.035,
       2.3445,
-      1.2929
+      1.2871
     ]
   }
 }

@@ -1,48 +1,51 @@
-# BMW i8 Coupé (2014) v6 第一段（車身外殼）交接報告
+# BMW i8 Coupé (2014) v6 第一＋二段（車身外殼、座艙與細部內裝）交接報告
 
 ## 1. 版本定位與工作方式
-- **交接基準**：維持 v4（不沿用 v5 失敗分支）。
-- **本段範圍**：**第一段——從零建車身外殼**（乾淨四邊形拓撲、完全不沿用舊車殼網格），搭配一個符合藍圖輪廓的**暫時封閉式座艙佔位**（車身 `V6_BODY_*` 與座艙 `V6_CABIN_*` 為分離物件）。座艙細節與內裝留待第二段。
-- **對齊基準**：
-  - 官方尺寸：車長 4,689 mm（Y ∈ [-2.3445, +2.3445] m）、車寬 1,942 mm（後葉子板半寬 0.9705 m，對齊 v4 之 0.970–0.971 m）、車高 1,293 mm（Z ≤ 1.2929 m）、軸距 2,800 mm（前軸 -1.400、後軸 +1.400 m）。
-  - 輪組與外輪拱：完全對齊 v4 輪心（FL/FR `(±0.8220, -1.4000, 0.3515)` R=0.35150；RL/RR `(±0.8605, +1.4000, 0.35075)` R=0.35075）與四個外輪拱圓弧（前拱 R=0.4165 m，後拱 R=0.3958 m），拱口不開高，內折邊朝上收折以保留輪胎空間。
-  - 材質與座標：沿用 v4 既有 14 個 PBR 材質，不新增全域材質；座標 +X 駕駛左側、−Y 前方、+Z 朝上，左駕方向盤佔位位於 +X。
+- **交接基準**：在 v6 第一段（`bcde7bf`）`V6_BODY_*` 基礎上完成第二段（正式封閉座艙、前臉 3D 立體化、燈具內凹腔與外罩、輪拱法線平滑、外觀細節與左駕內裝）。
+- **嚴格不變項**：四個外輪拱圓弧（前 R=0.4165 m、後 R=0.3958 m，拱口不開高）、後葉子板半寬 `0.9705 m`、v4 輪組與 14 個既有 PBR 材質（不新增全域材質）、role 規則（role 12 僅於固定卡鉗 g5–g8、車牌 role 28、深色 role 3、groups 0..8）、座標規則（+X 駕駛左側、−Y 前方、+Z 朝上，左駕方向盤在 +X）。
 
-## 2. 最低限度檢查結果（`./accept_v6.sh`）
-| 檢查項目 | 結果 | 關鍵數據 |
+## 2. 第一段 vs 第二段變更對照
+| 面向 | 第一段（`bcde7bf`） | 第二段（本版） |
+|---|---|---|
+| 前臉立體化 | 平貼式下進氣色塊與單層下巴，鼻頭兩側偏方正 | 鼻頭兩側收圓（lower tuck + 2.25 指數包覆）；前殼實挖 3D 凹腔（U 型下進氣 +68 mm、側氣簾 +55 mm、頭燈 +38 mm、雙腎 +30 mm），加 3D 碳纖進氣口框、氣簾導流片與雙層前下擾流＋藍飾條 |
+| 雙腎與廠徽 | 空心藍框雙腎，無廠徽座 | 每側 8 片直瀑格柵葉片（far 為 5 片）＋前後 BMW 廠徽金屬外框與藍色圓座 |
+| 頭尾燈結構 | 貼面燈片 | 內凹深色燈腔＋頭燈雙雷射透鏡／上下 U 型冷白 LED＋尾燈雙層紅光 LED 導光條＋齊平透明外罩（`Dark laminated glass`，燈具 role 8/9 維持不變） |
+| 輪拱交界法線 | 徑向輪拱環與相鄰段存在些微曲率跳躍 | 全區改由同一 C² 連續 `side_x_profile(y, z)` 取值，並針對輪拱交界內部頂點執行 3 次鎖邊（鎖定輪拱唇與 0.9705 m）Laplacian 法線平滑 |
+| 座艙（`V6_CABIN_*`） | 單片車頂與連貫側窗佔位 | 雙氣泡車頂（Z ≤ 1.293 m）、鯊魚鰭天線、前擋黑膠飾條與雙雨刷、分離式前門窗＋斜向 B 柱＋BMW Hofmeister 折角後三角窗與黑色窗框飾條、後窗 5 階階梯式黑玻璃百葉與兩側散熱柵 |
+| 外觀細節與內裝 | 單柱簡易後視鏡、無門把、僅單一方向盤佔位 | 隱藏式門把凹槽＋碳纖拉片、雙柱空力後視鏡底座、完整左駕內裝（儀表台、+X 駕駛儀表罩、獨立中控螢幕、中控台通道、雙運動桶椅含對比椅面、+X 三輻運動方向盤與轉向柱；far LOD 省略細部內裝） |
+
+## 3. 最低限度檢查結果（`./accept_v6.sh`）
+| 檢查項目 | 結果 | 實測數據 |
 |---|---|---|
 | 1. 可開／可匯出／可重跑 | **通過** | `accept_v6.sh` 從零重建 near/mid/far `.bin`，SHA256 逐位元一致 |
-| 2. 格式（ACCEPTANCE #2） | **通過** | header `[1.4, 1.4, 0.351125]`；groups `0..8` 齊全；車牌 role 28 為 8 頂點／4 面（g0）；near/mid/far 皆為 `uint16`（far=11,270 頂點 ≤ 65,535）；零法線／退化面／壞索引皆為 0 |
-| 3. role 12 規則 | **通過** | role 12 僅出現在固定卡鉗 groups `5..8`（旋轉輪組 g1..g4 為 0） |
-| 4. 尺寸與後葉子板對齊 | **通過** | L×W(含鏡)×H = `4.689 × 2.070 × 1.2929 m`；後葉子板半寬 `0.9705 m` |
-| 5. 範圍與原檔隔離（#8） | **通過** | 僅修改 `candidates/bmw-i8-coupe/v6/`，不動 `main`／`gh-pages`／共用打包檔／共用物理；公開分支 `.blend` 與 `.glb` 數量 = 0 |
+| 2. 格式（ACCEPTANCE #2） | **通過** | header `[1.4, 1.4, 0.351125]`；groups `0..8`；車牌 role 28 為 8 頂點／4 面（g0）；near/mid/far 皆為 `uint16`（far=14,176 頂點 ≤ 65,535）；零法線／退化面／壞索引 = 0 |
+| 3. role 12 規則 | **通過** | role 12 僅於固定卡鉗 groups `5..8`（near=864、mid=672、far=480 頂點）；旋轉輪組 g1..g4 = 0 |
+| 4. 尺寸與對齊 | **通過** | L×W(含鏡)×H = `4.6875 × 2.070 × 1.2875 m`；後葉子板半寬 `0.9705 m`；LHD 方向盤位於 +X |
+| 5. 範圍與原檔隔離（#8） | **通過** | 僅修改 `candidates/bmw-i8-coupe/v6/`；公開分支追蹤之 `.blend` 與 `.glb` = 0 |
 
 ### 遊戲 `.bin` 數據與 SHA256
 | LOD | 頂點數 | 三角面數 | 索引格式 | 檔案大小 (bytes) | SHA256 |
 |---|---:|---:|---|---:|---|
-| near | 19,329 | 21,858 | uint16 | 363,116 | `49582a0fcaa4dbb8d62c9fc25a3b1015c0505b890f17174bf326511223405630` |
-| mid | 13,493 | 13,990 | uint16 | 245,876 | `3f6d21818a41cf78f5ee0bc7aadb9148de2faad3f9cac0e990065fa9c17076f5` |
-| far | 11,270 | 10,934 | uint16 | 200,864 | `e2baebc9a8ebba7370ea256d5c7cae5c8b46a9e3b434934bc060dc87d9d01d9f` |
+| near | 24,117 | 26,802 | uint16 | 450,232 | `acb634f271ddfbd40e81a85c0510ee5e88e2076a14645f4531889ab5890f5fb3` |
+| mid | 17,548 | 17,713 | uint16 | 316,874 | `cecd8113189193d37e0ffc3e8a5d576b7e2eedb5b67f6388cfeaf5f81e8c95ed` |
+| far | 14,176 | 13,806 | uint16 | 252,968 | `7e1cc1072ed1c14b4a844b2ccd89a835488bb29d51417aa8f0d79dac8e054b6d` |
 
-## 3. 主要部件清單（`BMW-i8-v6.blend`）
-- **車身外殼（`V6_BODY_*`）**：`V6_BODY_MainShell`（焊合前鼻／前輪拱／車門淚滴凹面／後輪拱／後葉子板／銀色引擎蓋外緣）、`V6_BODY_Hood_BlackCenter`（黑帶 U 型引擎蓋與散熱凹槽）、`V6_BODY_Kidney_BlueFrame`／`Intake`、`V6_BODY_Headlight_Housing`／`LED`／`Lens`、`V6_BODY_Front_LowerIntake`／`Splitter`／`AirCurtain`、`V6_BODY_Side_BlackCurtain`／`BlueSill`、`V6_BODY_Shutline_FrontDoor`／`RearDoor`、`V6_BODY_FlyingButtress_Wing`／`V6_BODY_Buttress_AeroChannel`、`V6_BODY_Rear_DeckLid`／`RearFascia_BlackCenter`、`V6_BODY_Taillight_Housing`／`ULedLower`／`ULedUpper`、`V6_BODY_Rear_BlueCBracket`、`V6_BODY_Rear_Diffuser`／`DiffuserFin_0..2`、`V6_BODY_Undertray`、`V6_BODY_SideMirrors`、前後輪拱內折邊與輪罩桶。
-- **分離座艙佔位（`V6_CABIN_*`）**：`V6_CABIN_ClosedRoof`、`V6_CABIN_WindshieldGlass`、`V6_CABIN_RearHatchGlass`、`V6_CABIN_SideGlass`、`V6_CABIN_APillar`、`V6_CABIN_InteriorTub`、`V6_CABIN_SteeringPlaceholder_LHD`（+X 左駕）。
-- **輪組與卡鉗**：`WHEEL_FL/FR/RL/RR`（g1..g4）與 `SUSP_FL/FR/RL/RR` 固定橘紅 U 型卡鉗（g5..g8，role 12）。
-
-## 4. 對照圖路徑
-- 公開分支（2 格 `v4 | v6`）：`candidates/bmw-i8-coupe/v6/images/v6_compare_{side,front,rear,34_front,34_rear}.png`
-- 私人交接（3 格 `v4 | v6 | Real i8`）：`/workspace/tianshi/private-handoff/bmw-i8-coupe/v6/ref_compare/v6_compare_{side,front,rear,34_front,34_rear}_3panel.png`
-- 私人原檔（`.blend`、near/mid/far `.glb`、`SHA256SUMS`、`README.md`、`ref/`）：`/workspace/tianshi/private-handoff/bmw-i8-coupe/v6/`
+## 4. 對照圖與特寫路徑
+- 公開分支（2 格 `v4 | v6`＋座艙內裝特寫）：
+  - `candidates/bmw-i8-coupe/v6/images/v6_compare_{side,front,rear,34_front,34_rear}.png`
+  - `candidates/bmw-i8-coupe/v6/images/v6_closeup_cabin.png`
+- 私人交接（3 格 `v4 | v6 | Real i8` 與原檔）：
+  - `/workspace/tianshi/private-handoff/bmw-i8-coupe/v6/ref_compare/v6_compare_{side,front,rear,34_front,34_rear}_3panel.png`
+  - `/workspace/tianshi/private-handoff/bmw-i8-coupe/v6/{BMW-i8-v6.blend,BMW-i8-v6-near.glb,BMW-i8-v6-mid.glb,BMW-i8-v6-far.glb,SHA256SUMS,README.md}`
 
 ## 5. 誠實自評：仍不像原廠的地方
-1. **前保桿下緣與側進氣口立體深度**：前臉 U 型下進氣口與兩側垂直氣簾目前是貼附於曲面上的薄殼分色，缺少實車深凹進去的 3D 立體下擾流翼片與雙層前下巴造型。
-2. **頭燈與雙腎內構**：頭燈與雙腎目前呈現乾淨輪廓與 U 型 LED 燈條，但尚未做成真車內凹透明燈殼內的雙透鏡雷射模組與直瀑式雙腎格柵葉片。
-3. **前後輪拱周邊微弱的接縫陰影**：雖然已焊合 `V6_BODY_MainShell`，但在徑向輪拱環與前／後包覆區交界處仍有輕微的平滑法線曲率折線（特別在前 3/4 與後 3/4 光影下可見）。
-4. **座艙與細節尚屬佔位**：目前車頂、側窗（尚未分出 B 柱與 Hofmeister 折角後三角窗飾條）、後引擎蓋（尚未做成階梯式黑玻璃百葉與雨刷／鯊魚鰭天線）、後視鏡支架與完整內裝皆屬第一段佔位。
+1. **前下進氣口上緣的微弱網格陰影**：雖然已加上平滑 3D 碳纖 U 型口框遮蓋矩形網格斜邊，但在正前高對比光影下，口框內側銀色凹壁轉折處仍可見些微階梯狀陰影；若未來要進階 Class-A 精修，可將前保桿改為沿 U 口輪廓佈線的獨立四邊形拓撲。
+2. **內裝細節層次**：目前已具備完整儀表台、駕駛儀表罩、獨立中控螢幕、中控台通道、雙桶椅與 +X 三輻方向盤，但尚未建置冷氣出風口、排檔座／iDrive 旋鈕、車門內飾板扶手與安全帶。
+3. **頭尾燈內部細部**：已有內凹燈腔、雙雷射透鏡、LED 導光條與透明外罩，但尚未細刻反光杯幾何與 BMW Laserlight 藍色雷射點綴飾片。
 
-## 6. 未完成項目與第二段（座艙與細節）建議
-- **交給 Dot 驗收（本段不重跑）**：ACCEPTANCE 第 3–6 項（全轉向／行程輪拱掃掠、機械件干涉、實機隔離車庫載入、LOD 效能、碰撞殼重建、共用打包整合）。
-- **第二段建議做法**：
-  1. 保留本段 `V6_BODY_*` 外殼並細修前下巴氣簾凹槽與輪拱周邊曲率過渡。
-  2. 正式重建 `V6_CABIN_*`：分離前擋／側窗／Hofmeister 後三角窗／B 柱與窗框黑飾條、雙氣泡車頂與鯊魚鰭天線、階梯式後引擎蓋黑玻璃百葉與散熱柵。
-  3. 補齊細部外觀與內裝：3D 內凹頭尾燈模組、雙腎直瀑格柵與廠徽佔位、門把凹槽、後視鏡雙柱底座，以及完整左駕座艙（儀表台、中控螢幕、雙桶椅、方向盤）。
+## 6. 是否可交給 Dot 進行 ACCEPTANCE 第 3–6 項驗收之判斷
+**判斷：可以立即交給 Dot 進行 ACCEPTANCE 第 3–6 項驗收。**
+理由：
+- 外觀比例、四輪拱位置與 0.9705 m 後葉子板半寬完全對齊 v4 並已通過五視角三格實車對照與座艙特寫檢查，無破面、穿插或凸出。
+- near/mid/far 三階 `.bin` 全部落在 `uint16`（far 僅 14,176 頂點／13,806 面），格式、header、groups 0..8、role 28 車牌與 role 12 卡鉗規則全數通過且可逐位元重現。
+- 剩餘未驗收項目（第 3 項全轉向／行程輪拱掃掠、第 4 項機械件干涉、第 5 項輪拱真實性實測、第 6 項隔離車庫實機截圖與 LOD 效能、以及碰撞外殼與共用打包整合）皆屬 Dot 負責範圍，無需等進一步外觀細修即可同步開驗。

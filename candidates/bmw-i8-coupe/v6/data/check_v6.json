@@ -1,8 +1,8 @@
 [
   {
     "lod": "near",
-    "vertices": 19329,
-    "triangles": 21858,
+    "vertices": 24117,
+    "triangles": 26802,
     "index": "uint16",
     "header": [
       1.4,
@@ -36,17 +36,17 @@
     "degenerate": 0,
     "bad_indices": 0,
     "size_lwh_m": [
-      4.689,
+      4.6875,
       2.07,
-      1.2929
+      1.2875
     ],
     "rear_quarter_half_w": 0.9705,
     "bytes_ok": true
   },
   {
     "lod": "mid",
-    "vertices": 13493,
-    "triangles": 13990,
+    "vertices": 17548,
+    "triangles": 17713,
     "index": "uint16",
     "header": [
       1.4,
@@ -80,17 +80,17 @@
     "degenerate": 0,
     "bad_indices": 0,
     "size_lwh_m": [
-      4.689,
+      4.6875,
       2.07,
-      1.2926
+      1.2874
     ],
     "rear_quarter_half_w": 0.9705,
     "bytes_ok": true
   },
   {
     "lod": "far",
-    "vertices": 11270,
-    "triangles": 10934,
+    "vertices": 14176,
+    "triangles": 13806,
     "index": "uint16",
     "header": [
       1.4,
@@ -124,9 +124,9 @@
     "degenerate": 0,
     "bad_indices": 0,
     "size_lwh_m": [
-      4.689,
+      4.6875,
       2.07,
-      1.2929
+      1.2871
     ],
     "rear_quarter_half_w": 0.9705,
     "bytes_ok": true
