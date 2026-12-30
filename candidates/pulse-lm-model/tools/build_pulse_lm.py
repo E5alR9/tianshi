@@ -286,13 +286,20 @@ def build_subd_roof_airbox_scoop(mats, ref_col, subsurf_levels=2):
                for k in range(7)]
     for i in range(len(lip_pts) - 1):
         add_tube_segment(bm_lip, lip_pts[i], lip_pts[i + 1], 0.011, segs=8)
-    bm_to_subd_obj("subd_roof_airbox_bezel_m4", bm_lip, 4, 0, mats, ref_col,
+    bezel = bm_to_subd_obj("subd_roof_airbox_bezel_m4", bm_lip, 4, 0, mats, ref_col,
                    smooth=True, subsurf_levels=0, mirror_x=True)
+    # Tuck the inlet lip down so its left edge no longer sticks out as a black shard.
+    if bezel is not None:
+        bezel.location.z -= 0.020
 
     # Deep recessed dark carbon airbox intake cavity (role 16)
     bm_duct = bmesh.new()
     add_box(bm_duct, 0.0, 0.20, 1.155, 0.23, 0.075, 0.095)
-    bm_to_obj("subd_roof_airbox_duct_m16", bm_duct, 16, 0, mats, ref_col, smooth=False)
+    duct = bm_to_obj("subd_roof_airbox_duct_m16", bm_duct, 16, 0, mats, ref_col, smooth=False)
+    # Narrow the cavity so its right side no longer pokes out of the scoop mouth,
+    # while the front still fills the intake (moving it backward opens a pink hole).
+    if duct is not None:
+        duct.scale.x *= 0.75
 
 
 def rebuild_main_body_shell(body_obj, glass_obj, carbon_obj, rubber_obj, ax, bbox_lo, bbox_hi, mats, ref_col):
@@ -695,6 +702,57 @@ def apply_scale_to_lmh(ax):
             obj.location.x += sign * 0.9016 * (sx - 1.0)
 
 
+
+def old_scoop_skirt_mask(I, p, tc, role1_mask):
+    """Triangles of the source role-1 island that is the old roof scoop (about 408 tris)."""
+    sel = np.where(role1_mask)[0]
+    q = np.round(p * 100000.0).astype(np.int64)
+    parent = {}
+
+    def find(a):
+        while parent[a] != a:
+            parent[a] = parent[parent[a]]
+            a = parent[a]
+        return a
+
+    def union(a, b):
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            parent[rb] = ra
+
+    keys = {}
+
+    def kid(i):
+        t = (int(q[i, 0]), int(q[i, 1]), int(q[i, 2]))
+        if t not in keys:
+            keys[t] = len(keys)
+            parent[keys[t]] = keys[t]
+        return keys[t]
+
+    for ti in sel:
+        ids = [kid(v) for v in I[ti]]
+        union(ids[0], ids[1])
+        union(ids[1], ids[2])
+
+    comps = {}
+    for ti in sel:
+        comps.setdefault(find(kid(I[ti, 0])), []).append(int(ti))
+
+    drop = np.zeros(len(I), dtype=bool)
+    for tris in comps.values():
+        if not (350 <= len(tris) <= 460):
+            continue
+        pts = p[I[np.array(tris)]].reshape(-1, 3)
+        lo, hi = pts.min(0), pts.max(0)
+        if (lo[0] > -0.20 and hi[0] < 0.20 and lo[1] > 0.08 and hi[1] < 1.12
+                and lo[2] > 0.90 and hi[2] < 1.28 and hi[2] > 1.20):
+            drop[np.array(tris)] = True
+            print(f"old scoop island removed: {len(tris)} tris bbox {lo} .. {hi}")
+    if not drop.any():
+        raise RuntimeError("old scoop island not found")
+    return drop
+
+
 def build_near_scene(near_src_bin, scale_to_lmh=False):
     clear_scene()
     M = parse(near_src_bin)
@@ -727,10 +785,12 @@ def build_near_scene(near_src_bin, scale_to_lmh=False):
             # Surgically remove ONLY the bumpy oval lump behind the roof knob (replaced by Sub-D airbox scoop)
             lump = (tc[:, 1] > 0.18) & (tc[:, 1] < 1.02) & (np.abs(tc[:, 0]) < 0.16) & (tc[:, 2] > 1.11)
             mask = mask & (~lump)
+            # Also drop the leftover lower skirt of that same old-scoop island.
+            # It is the thin black arc and pale shard beside the new Sub-D scoop.
+            mask = mask & (~old_scoop_skirt_mask(I, p, tc, (g0 == 0) & (r0 == 1)))
         elif r == 4:
-            # Surgically remove ONLY the dark rectangular bar poking below the side window sill
-            sill_bar = (tc[:, 1] > -0.25) & (tc[:, 1] < 0.48) & (np.abs(tc[:, 0]) > 0.48) & (np.abs(tc[:, 0]) < 0.56) & (tc[:, 2] > 0.64) & (tc[:, 2] < 0.78)
-            mask = mask & (~sill_bar)
+            # Keep the 230427a side-window sill bar so the sill edge stays continuous.
+            pass
         elif r == 5:
             # Surgically remove ONLY the thin vertical strip under the A-pillar & jagged lower window sill teeth
             ap_strip = (tc[:, 1] > -0.78) & (tc[:, 1] < 0.72) & (np.abs(tc[:, 0]) > 0.45) & (np.abs(tc[:, 0]) < 0.58) & (tc[:, 2] > 0.64) & (tc[:, 2] < 0.79)

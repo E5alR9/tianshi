@@ -8,8 +8,8 @@
   "glbFile": "pulse_lm_near.glb",
   "near": {
     "file": "car8.bin",
-    "vertices": 62796,
-    "triangles": 88019,
+    "vertices": 62655,
+    "triangles": 87891,
     "indexType": "uint16",
     "parts": [
       {
@@ -34,7 +34,7 @@
         "name": "body_carbon_aero_m4",
         "role": 4,
         "group": 0,
-        "triangles": 14300
+        "triangles": 14406
       },
       {
         "name": "body_front_grille_metal_m7",
@@ -101,7 +101,7 @@
         "name": "body_shell_paint_m1",
         "role": 1,
         "group": 0,
-        "triangles": 28761
+        "triangles": 28527
       },
       {
         "name": "body_taillights_m9",
@@ -389,8 +389,8 @@
   },
   "far": {
     "file": "far8.bin",
-    "vertices": 25236,
-    "triangles": 29553,
+    "vertices": 25214,
+    "triangles": 29517,
     "indexType": "uint16",
     "parts": [
       {
@@ -415,7 +415,7 @@
         "name": "body_carbon_aero_m4",
         "role": 4,
         "group": 0,
-        "triangles": 4576
+        "triangles": 4609
       },
       {
         "name": "body_front_grille_metal_m7",
@@ -476,7 +476,7 @@
         "name": "body_shell_paint_m1",
         "role": 1,
         "group": 0,
-        "triangles": 8627
+        "triangles": 8558
       },
       {
         "name": "body_taillights_m9",
