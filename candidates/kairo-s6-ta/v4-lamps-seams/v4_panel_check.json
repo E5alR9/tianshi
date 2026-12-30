@@ -1,0 +1,203 @@
+{
+  "all_pass": true,
+  "panels": {
+    "Panel_Hood": {
+      "panel": "Panel_Hood",
+      "glb_path": "/workspace/tianshi/private-handoff/kairo-s6-ta/v4-lamps-seams/panels/Panel_Hood.glb",
+      "glb_sha256": "0a7d6cb07820bdfdb2714cf4cd22d8139a9ca55df0adcbeeb908aab27546802b",
+      "vertices": 494,
+      "triangles": 984,
+      "bbox_min": [
+        -0.0001,
+        -2.1587,
+        0.6163
+      ],
+      "bbox_max": [
+        0.7719,
+        -0.5469,
+        0.8157
+      ],
+      "envelope_oob_verts": 0,
+      "max_edge_m": 0.2296,
+      "p99_edge_m": 0.2288,
+      "abnormal_long_edges": 0,
+      "max_edge_threshold_m": 0.35,
+      "non_adjacent_self_intersections": 0,
+      "self_intersection_sample": [],
+      "qa_gate_panel_check": {
+        "boundary": 0,
+        "nonmanifold": 0,
+        "same_direction_twice": 0,
+        "degenerate": 0,
+        "faces": 984
+      },
+      "qa_gate_status": "PASS",
+      "pass": true
+    },
+    "Panel_Door_L": {
+      "panel": "Panel_Door_L",
+      "glb_path": "/workspace/tianshi/private-handoff/kairo-s6-ta/v4-lamps-seams/panels/Panel_Door_L.glb",
+      "glb_sha256": "f1f7083bf87783575e4591c271216be50b0dcff38bf2120891e0c46168e1b4e9",
+      "vertices": 398,
+      "triangles": 792,
+      "bbox_min": [
+        0.8639,
+        -0.7461,
+        0.121
+      ],
+      "bbox_max": [
+        1.0184,
+        0.7125,
+        0.823
+      ],
+      "envelope_oob_verts": 0,
+      "max_edge_m": 0.2276,
+      "p99_edge_m": 0.2271,
+      "abnormal_long_edges": 0,
+      "max_edge_threshold_m": 0.35,
+      "non_adjacent_self_intersections": 0,
+      "self_intersection_sample": [],
+      "qa_gate_panel_check": {
+        "boundary": 0,
+        "nonmanifold": 0,
+        "same_direction_twice": 0,
+        "degenerate": 0,
+        "faces": 792
+      },
+      "qa_gate_status": "PASS",
+      "pass": true
+    },
+    "Panel_Door_R": {
+      "panel": "Panel_Door_R",
+      "glb_path": "/workspace/tianshi/private-handoff/kairo-s6-ta/v4-lamps-seams/panels/Panel_Door_R.glb",
+      "glb_sha256": "d47b14c9649292f3312e163d8e541e115dfdd6ab74a2b1413dc08e723616575d",
+      "vertices": 398,
+      "triangles": 792,
+      "bbox_min": [
+        -1.0184,
+        -0.7461,
+        0.121
+      ],
+      "bbox_max": [
+        -0.8639,
+        0.7125,
+        0.823
+      ],
+      "envelope_oob_verts": 0,
+      "max_edge_m": 0.2276,
+      "p99_edge_m": 0.2271,
+      "abnormal_long_edges": 0,
+      "max_edge_threshold_m": 0.35,
+      "non_adjacent_self_intersections": 0,
+      "self_intersection_sample": [],
+      "qa_gate_panel_check": {
+        "boundary": 0,
+        "nonmanifold": 0,
+        "same_direction_twice": 0,
+        "degenerate": 0,
+        "faces": 792
+      },
+      "qa_gate_status": "PASS",
+      "pass": true
+    },
+    "Panel_Trunk": {
+      "panel": "Panel_Trunk",
+      "glb_path": "/workspace/tianshi/private-handoff/kairo-s6-ta/v4-lamps-seams/panels/Panel_Trunk.glb",
+      "glb_sha256": "3c666d7b6e44fbdaa9666d8894ced79cba20203e83e4e5aa5640ef4ccbfa1742",
+      "vertices": 238,
+      "triangles": 472,
+      "bbox_min": [
+        -0.0,
+        1.3642,
+        0.791
+      ],
+      "bbox_max": [
+        0.7469,
+        2.2392,
+        0.8248
+      ],
+      "envelope_oob_verts": 0,
+      "max_edge_m": 0.2347,
+      "p99_edge_m": 0.2339,
+      "abnormal_long_edges": 0,
+      "max_edge_threshold_m": 0.35,
+      "non_adjacent_self_intersections": 0,
+      "self_intersection_sample": [],
+      "qa_gate_panel_check": {
+        "boundary": 0,
+        "nonmanifold": 0,
+        "same_direction_twice": 0,
+        "degenerate": 0,
+        "faces": 472
+      },
+      "qa_gate_status": "PASS",
+      "pass": true
+    },
+    "Panel_Front_Bumper": {
+      "panel": "Panel_Front_Bumper",
+      "glb_path": "/workspace/tianshi/private-handoff/kairo-s6-ta/v4-lamps-seams/panels/Panel_Front_Bumper.glb",
+      "glb_sha256": "78584f0e3f2771d4784083d2af1b443d24c0941dbb9c1dd10a10b103c32733c1",
+      "vertices": 86,
+      "triangles": 168,
+      "bbox_min": [
+        -0.0003,
+        -2.3635,
+        0.1308
+      ],
+      "bbox_max": [
+        0.9032,
+        -2.0827,
+        0.618
+      ],
+      "envelope_oob_verts": 0,
+      "max_edge_m": 0.237,
+      "p99_edge_m": 0.237,
+      "abnormal_long_edges": 0,
+      "max_edge_threshold_m": 0.35,
+      "non_adjacent_self_intersections": 0,
+      "self_intersection_sample": [],
+      "qa_gate_panel_check": {
+        "boundary": 0,
+        "nonmanifold": 0,
+        "same_direction_twice": 0,
+        "degenerate": 0,
+        "faces": 168
+      },
+      "qa_gate_status": "PASS",
+      "pass": true
+    },
+    "Panel_Rear_Bumper": {
+      "panel": "Panel_Rear_Bumper",
+      "glb_path": "/workspace/tianshi/private-handoff/kairo-s6-ta/v4-lamps-seams/panels/Panel_Rear_Bumper.glb",
+      "glb_sha256": "5c899ef2a6d06700a7d8f93752b7e4c49bf5294aa3ef5e76795177261a3a1672",
+      "vertices": 110,
+      "triangles": 216,
+      "bbox_min": [
+        -0.0,
+        1.9869,
+        0.1209
+      ],
+      "bbox_max": [
+        1.0015,
+        2.2392,
+        0.8266
+      ],
+      "envelope_oob_verts": 0,
+      "max_edge_m": 0.2375,
+      "p99_edge_m": 0.2354,
+      "abnormal_long_edges": 0,
+      "max_edge_threshold_m": 0.35,
+      "non_adjacent_self_intersections": 0,
+      "self_intersection_sample": [],
+      "qa_gate_panel_check": {
+        "boundary": 0,
+        "nonmanifold": 0,
+        "same_direction_twice": 0,
+        "degenerate": 0,
+        "faces": 216
+      },
+      "qa_gate_status": "PASS",
+      "pass": true
+    }
+  }
+}

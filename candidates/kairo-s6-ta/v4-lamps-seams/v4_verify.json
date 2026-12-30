@@ -1,0 +1,601 @@
+{
+  "orig_near": {
+    "bytes": 783536,
+    "sha256": "7f03e8b6634a560e6c3145c65bc90bdbbd242e758a6e475db5d97a90966c18da",
+    "vertices": 42197,
+    "triangles": 46192,
+    "index_type": "uint16",
+    "header": [
+      1.315,
+      1.305,
+      0.344
+    ],
+    "bad_indices": 0,
+    "zero_normals": 0,
+    "degenerate_tris": 0,
+    "pad_nonzero": 0,
+    "role12_rotating": 0,
+    "role12_by_group": {
+      "g0": 112,
+      "g5": 98,
+      "g6": 98,
+      "g7": 98,
+      "g8": 98
+    },
+    "tires": {
+      "g1": {
+        "od_mm": 691.17,
+        "cx": -0.999,
+        "cy": -1.3116,
+        "cz": 0.3435
+      },
+      "g2": {
+        "od_mm": 691.17,
+        "cx": 0.999,
+        "cy": -1.3116,
+        "cz": 0.3435
+      },
+      "g3": {
+        "od_mm": 691.17,
+        "cx": -1.0197,
+        "cy": 1.3084,
+        "cz": 0.3435
+      },
+      "g4": {
+        "od_mm": 691.17,
+        "cx": 1.0197,
+        "cy": 1.3084,
+        "cz": 0.3435
+      }
+    },
+    "calipers": {
+      "g5": {
+        "verts": 194,
+        "roles": [
+          6,
+          12
+        ],
+        "side": "right(-X)",
+        "cx": -1.0364
+      },
+      "g6": {
+        "verts": 194,
+        "roles": [
+          6,
+          12
+        ],
+        "side": "left(+X)",
+        "cx": 1.0364
+      },
+      "g7": {
+        "verts": 194,
+        "roles": [
+          6,
+          12
+        ],
+        "side": "right(-X)",
+        "cx": -1.0571
+      },
+      "g8": {
+        "verts": 194,
+        "roles": [
+          6,
+          12
+        ],
+        "side": "left(+X)",
+        "cx": 1.0571
+      }
+    },
+    "lr_body": {
+      "x_min": -1.225,
+      "x_max": 1.225,
+      "asym_mm": 0.0
+    },
+    "arch_top_mm": {
+      "front": 691.0,
+      "rear": 691.5
+    },
+    "roles": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      16,
+      18,
+      19,
+      25,
+      27,
+      28
+    ]
+  },
+  "orig_far": {
+    "bytes": 161666,
+    "sha256": "2a5b8cecca2e246a772e97622fed26c72a9d785d0f743e8b86f90b8ead8a8fea",
+    "vertices": 7258,
+    "triangles": 12425,
+    "index_type": "uint16",
+    "header": [
+      1.315,
+      1.305,
+      0.344
+    ],
+    "bad_indices": 0,
+    "zero_normals": 65,
+    "degenerate_tris": 0,
+    "pad_nonzero": 0,
+    "role12_rotating": 0,
+    "role12_by_group": {
+      "g5": 17,
+      "g6": 17,
+      "g7": 17,
+      "g8": 17
+    },
+    "tires": {
+      "g1": {
+        "od_mm": 691.09,
+        "cx": -0.9808,
+        "cy": -1.3165,
+        "cz": 0.3468
+      },
+      "g2": {
+        "od_mm": 691.09,
+        "cx": 0.9808,
+        "cy": -1.3165,
+        "cz": 0.3468
+      },
+      "g3": {
+        "od_mm": 691.17,
+        "cx": -0.9693,
+        "cy": 1.3009,
+        "cz": 0.3507
+      },
+      "g4": {
+        "od_mm": 691.17,
+        "cx": 0.9693,
+        "cy": 1.3009,
+        "cz": 0.3507
+      }
+    },
+    "calipers": {
+      "g5": {
+        "verts": 17,
+        "roles": [
+          12
+        ],
+        "side": "right(-X)",
+        "cx": -1.0159
+      },
+      "g6": {
+        "verts": 17,
+        "roles": [
+          12
+        ],
+        "side": "left(+X)",
+        "cx": 1.0159
+      },
+      "g7": {
+        "verts": 17,
+        "roles": [
+          12
+        ],
+        "side": "right(-X)",
+        "cx": -1.0466
+      },
+      "g8": {
+        "verts": 17,
+        "roles": [
+          12
+        ],
+        "side": "left(+X)",
+        "cx": 1.0466
+      }
+    },
+    "lr_body": {
+      "x_min": -1.223,
+      "x_max": 1.223,
+      "asym_mm": 0.0
+    },
+    "arch_top_mm": {
+      "front": 706.8,
+      "rear": 703.5
+    },
+    "roles": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      14,
+      16,
+      19,
+      25,
+      27,
+      28
+    ]
+  },
+  "v4_near": {
+    "bytes": 930704,
+    "sha256": "3c69ff9d2de0ddc34a9af4686ae66f95b8c346fd88d456054672eefa593402a7",
+    "vertices": 52709,
+    "triangles": 49696,
+    "index_type": "uint16",
+    "header": [
+      1.315,
+      1.305,
+      0.344
+    ],
+    "bad_indices": 0,
+    "zero_normals": 0,
+    "degenerate_tris": 0,
+    "pad_nonzero": 0,
+    "role12_rotating": 0,
+    "role12_by_group": {
+      "g0": 112,
+      "g5": 98,
+      "g6": 98,
+      "g7": 98,
+      "g8": 98
+    },
+    "tires": {
+      "g1": {
+        "od_mm": 691.17,
+        "cx": -0.999,
+        "cy": -1.3116,
+        "cz": 0.3435
+      },
+      "g2": {
+        "od_mm": 691.17,
+        "cx": 0.999,
+        "cy": -1.3116,
+        "cz": 0.3435
+      },
+      "g3": {
+        "od_mm": 691.17,
+        "cx": -1.0197,
+        "cy": 1.3084,
+        "cz": 0.3435
+      },
+      "g4": {
+        "od_mm": 691.17,
+        "cx": 1.0197,
+        "cy": 1.3084,
+        "cz": 0.3435
+      }
+    },
+    "calipers": {
+      "g5": {
+        "verts": 194,
+        "roles": [
+          6,
+          12
+        ],
+        "side": "right(-X)",
+        "cx": -1.0364
+      },
+      "g6": {
+        "verts": 194,
+        "roles": [
+          6,
+          12
+        ],
+        "side": "left(+X)",
+        "cx": 1.0364
+      },
+      "g7": {
+        "verts": 194,
+        "roles": [
+          6,
+          12
+        ],
+        "side": "right(-X)",
+        "cx": -1.0571
+      },
+      "g8": {
+        "verts": 194,
+        "roles": [
+          6,
+          12
+        ],
+        "side": "left(+X)",
+        "cx": 1.0571
+      }
+    },
+    "lr_body": {
+      "x_min": -1.225,
+      "x_max": 1.225,
+      "asym_mm": 0.0
+    },
+    "arch_top_mm": {
+      "front": 691.0,
+      "rear": 691.5
+    },
+    "roles": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      16,
+      18,
+      19,
+      25,
+      27,
+      28
+    ]
+  },
+  "v4_far": {
+    "bytes": 161666,
+    "sha256": "2a5b8cecca2e246a772e97622fed26c72a9d785d0f743e8b86f90b8ead8a8fea",
+    "vertices": 7258,
+    "triangles": 12425,
+    "index_type": "uint16",
+    "header": [
+      1.315,
+      1.305,
+      0.344
+    ],
+    "bad_indices": 0,
+    "zero_normals": 65,
+    "degenerate_tris": 0,
+    "pad_nonzero": 0,
+    "role12_rotating": 0,
+    "role12_by_group": {
+      "g5": 17,
+      "g6": 17,
+      "g7": 17,
+      "g8": 17
+    },
+    "tires": {
+      "g1": {
+        "od_mm": 691.09,
+        "cx": -0.9808,
+        "cy": -1.3165,
+        "cz": 0.3468
+      },
+      "g2": {
+        "od_mm": 691.09,
+        "cx": 0.9808,
+        "cy": -1.3165,
+        "cz": 0.3468
+      },
+      "g3": {
+        "od_mm": 691.17,
+        "cx": -0.9693,
+        "cy": 1.3009,
+        "cz": 0.3507
+      },
+      "g4": {
+        "od_mm": 691.17,
+        "cx": 0.9693,
+        "cy": 1.3009,
+        "cz": 0.3507
+      }
+    },
+    "calipers": {
+      "g5": {
+        "verts": 17,
+        "roles": [
+          12
+        ],
+        "side": "right(-X)",
+        "cx": -1.0159
+      },
+      "g6": {
+        "verts": 17,
+        "roles": [
+          12
+        ],
+        "side": "left(+X)",
+        "cx": 1.0159
+      },
+      "g7": {
+        "verts": 17,
+        "roles": [
+          12
+        ],
+        "side": "right(-X)",
+        "cx": -1.0466
+      },
+      "g8": {
+        "verts": 17,
+        "roles": [
+          12
+        ],
+        "side": "left(+X)",
+        "cx": 1.0466
+      }
+    },
+    "lr_body": {
+      "x_min": -1.223,
+      "x_max": 1.223,
+      "asym_mm": 0.0
+    },
+    "arch_top_mm": {
+      "front": 706.8,
+      "rear": 703.5
+    },
+    "roles": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      14,
+      16,
+      19,
+      25,
+      27,
+      28
+    ]
+  },
+  "plate_bit_identical_near": true,
+  "plate_bit_identical_far": true,
+  "glass_vs_interior_v4_near": {
+    "glass_tris": 1872,
+    "interior_tris": 1340,
+    "intersections": 0
+  },
+  "sweep_aggregate_failures": [],
+  "sweep_aggregate_pass": true,
+  "sweep_summary": {
+    "far_classic_tire_body": {
+      "poses": 448,
+      "orig_hit_poses": 448,
+      "v4_hit_poses": 448,
+      "orig_tri_pairs": 123199,
+      "v4_tri_pairs": 123199,
+      "regressions": 0
+    },
+    "far_rigid_tire_body": {
+      "poses": 528,
+      "orig_hit_poses": 528,
+      "v4_hit_poses": 528,
+      "orig_tri_pairs": 183588,
+      "v4_tri_pairs": 183588,
+      "regressions": 0
+    },
+    "near_classic_tire_body": {
+      "poses": 448,
+      "orig_hit_poses": 448,
+      "v4_hit_poses": 448,
+      "orig_tri_pairs": 202329,
+      "v4_tri_pairs": 202329,
+      "regressions": 0
+    },
+    "near_rigid_tire_body": {
+      "poses": 528,
+      "orig_hit_poses": 528,
+      "v4_hit_poses": 528,
+      "orig_tri_pairs": 297696,
+      "v4_tri_pairs": 297696,
+      "regressions": 0
+    },
+    "far_classic_caliper_body": {
+      "poses": 400,
+      "orig_hit_poses": 94,
+      "v4_hit_poses": 94,
+      "orig_tri_pairs": 462,
+      "v4_tri_pairs": 462,
+      "regressions": 0
+    },
+    "far_classic_rotating_rim_body": {
+      "poses": 448,
+      "orig_hit_poses": 448,
+      "v4_hit_poses": 448,
+      "orig_tri_pairs": 6489,
+      "v4_tri_pairs": 6489,
+      "regressions": 0
+    },
+    "far_classic_rotating_wheel_caliper": {
+      "poses": 448,
+      "orig_hit_poses": 448,
+      "v4_hit_poses": 448,
+      "orig_tri_pairs": 12855,
+      "v4_tri_pairs": 12855,
+      "regressions": 0
+    },
+    "far_rigid_caliper_body": {
+      "poses": 480,
+      "orig_hit_poses": 64,
+      "v4_hit_poses": 64,
+      "orig_tri_pairs": 334,
+      "v4_tri_pairs": 334,
+      "regressions": 0
+    },
+    "far_rigid_rotating_rim_body": {
+      "poses": 528,
+      "orig_hit_poses": 528,
+      "v4_hit_poses": 528,
+      "orig_tri_pairs": 70099,
+      "v4_tri_pairs": 70099,
+      "regressions": 0
+    },
+    "far_rigid_rotating_wheel_caliper": {
+      "poses": 528,
+      "orig_hit_poses": 528,
+      "v4_hit_poses": 528,
+      "orig_tri_pairs": 15207,
+      "v4_tri_pairs": 15207,
+      "regressions": 0
+    },
+    "near_classic_caliper_body": {
+      "poses": 400,
+      "orig_hit_poses": 118,
+      "v4_hit_poses": 118,
+      "orig_tri_pairs": 2926,
+      "v4_tri_pairs": 2926,
+      "regressions": 0
+    },
+    "near_classic_rotating_rim_body": {
+      "poses": 448,
+      "orig_hit_poses": 448,
+      "v4_hit_poses": 448,
+      "orig_tri_pairs": 28062,
+      "v4_tri_pairs": 28062,
+      "regressions": 0
+    },
+    "near_classic_rotating_wheel_caliper": {
+      "poses": 448,
+      "orig_hit_poses": 448,
+      "v4_hit_poses": 448,
+      "orig_tri_pairs": 93288,
+      "v4_tri_pairs": 93288,
+      "regressions": 0
+    },
+    "near_rigid_caliper_body": {
+      "poses": 480,
+      "orig_hit_poses": 104,
+      "v4_hit_poses": 104,
+      "orig_tri_pairs": 2374,
+      "v4_tri_pairs": 2374,
+      "regressions": 0
+    },
+    "near_rigid_rotating_rim_body": {
+      "poses": 528,
+      "orig_hit_poses": 528,
+      "v4_hit_poses": 528,
+      "orig_tri_pairs": 176179,
+      "v4_tri_pairs": 176179,
+      "regressions": 0
+    },
+    "near_rigid_rotating_wheel_caliper": {
+      "poses": 528,
+      "orig_hit_poses": 528,
+      "v4_hit_poses": 528,
+      "orig_tri_pairs": 110088,
+      "v4_tri_pairs": 110088,
+      "regressions": 0
+    }
+  },
+  "sweep_regressions_count": 0,
+  "sweep_regressions_sample": []
+}

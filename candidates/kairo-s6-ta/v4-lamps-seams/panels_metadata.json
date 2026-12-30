@@ -1,0 +1,278 @@
+{
+  "Panel_Hood": {
+    "source_body": "main 0cea55e near.bin g0 (role 1)",
+    "role": 1,
+    "vertices": 494,
+    "triangles": 984,
+    "pivot": [
+      0.0,
+      -0.62,
+      0.8
+    ],
+    "hinge_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "detach_threshold_n": 4200,
+    "debris": {
+      "mass_kg": 14.5,
+      "center_of_mass": [
+        0.3427,
+        -1.318,
+        0.7725
+      ],
+      "bbox_min": [
+        -0.0001,
+        -2.1587,
+        0.6163
+      ],
+      "bbox_max": [
+        0.7719,
+        -0.5469,
+        0.8157
+      ],
+      "size_m": [
+        0.772,
+        1.6118,
+        0.1994
+      ],
+      "restitution": 0.25,
+      "friction": 0.6,
+      "linear_damping": 0.15,
+      "angular_damping": 0.25
+    },
+    "glb_file": "panels/Panel_Hood.glb",
+    "glb_sha256": "0a7d6cb07820bdfdb2714cf4cd22d8139a9ca55df0adcbeeb908aab27546802b"
+  },
+  "Panel_Door_L": {
+    "source_body": "main 0cea55e near.bin g0 (role 1)",
+    "role": 1,
+    "vertices": 398,
+    "triangles": 792,
+    "pivot": [
+      0.96,
+      -0.74,
+      0.52
+    ],
+    "hinge_axis": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "detach_threshold_n": 5500,
+    "debris": {
+      "mass_kg": 22.0,
+      "center_of_mass": [
+        0.9561,
+        -0.0271,
+        0.5467
+      ],
+      "bbox_min": [
+        0.8639,
+        -0.7461,
+        0.121
+      ],
+      "bbox_max": [
+        1.0184,
+        0.7125,
+        0.823
+      ],
+      "size_m": [
+        0.1545,
+        1.4586,
+        0.702
+      ],
+      "restitution": 0.25,
+      "friction": 0.6,
+      "linear_damping": 0.15,
+      "angular_damping": 0.25
+    },
+    "glb_file": "panels/Panel_Door_L.glb",
+    "glb_sha256": "f1f7083bf87783575e4591c271216be50b0dcff38bf2120891e0c46168e1b4e9"
+  },
+  "Panel_Door_R": {
+    "source_body": "main 0cea55e near.bin g0 (role 1, exact L/R symmetric mirror of Panel_Door_L)",
+    "role": 1,
+    "vertices": 398,
+    "triangles": 792,
+    "pivot": [
+      -0.96,
+      -0.74,
+      0.52
+    ],
+    "hinge_axis": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "detach_threshold_n": 5500,
+    "debris": {
+      "mass_kg": 22.0,
+      "center_of_mass": [
+        -0.9561,
+        -0.0271,
+        0.5467
+      ],
+      "bbox_min": [
+        -1.0184,
+        -0.7461,
+        0.121
+      ],
+      "bbox_max": [
+        -0.8639,
+        0.7125,
+        0.823
+      ],
+      "size_m": [
+        0.1545,
+        1.4586,
+        0.702
+      ],
+      "restitution": 0.25,
+      "friction": 0.6,
+      "linear_damping": 0.15,
+      "angular_damping": 0.25
+    },
+    "glb_file": "panels/Panel_Door_R.glb",
+    "glb_sha256": "d47b14c9649292f3312e163d8e541e115dfdd6ab74a2b1413dc08e723616575d"
+  },
+  "Panel_Trunk": {
+    "source_body": "main 0cea55e near.bin g0 (role 1)",
+    "role": 1,
+    "vertices": 238,
+    "triangles": 472,
+    "pivot": [
+      0.0,
+      1.4,
+      0.96
+    ],
+    "hinge_axis": [
+      -1.0,
+      0.0,
+      0.0
+    ],
+    "detach_threshold_n": 3800,
+    "debris": {
+      "mass_kg": 11.0,
+      "center_of_mass": [
+        0.324,
+        1.7263,
+        0.8165
+      ],
+      "bbox_min": [
+        -0.0,
+        1.3642,
+        0.791
+      ],
+      "bbox_max": [
+        0.7469,
+        2.2392,
+        0.8248
+      ],
+      "size_m": [
+        0.7469,
+        0.875,
+        0.0338
+      ],
+      "restitution": 0.25,
+      "friction": 0.6,
+      "linear_damping": 0.15,
+      "angular_damping": 0.25
+    },
+    "glb_file": "panels/Panel_Trunk.glb",
+    "glb_sha256": "3c666d7b6e44fbdaa9666d8894ced79cba20203e83e4e5aa5640ef4ccbfa1742"
+  },
+  "Panel_Front_Bumper": {
+    "source_body": "main 0cea55e near.bin g0 (role 1)",
+    "role": 1,
+    "vertices": 86,
+    "triangles": 168,
+    "pivot": [
+      0.0,
+      -2.18,
+      0.32
+    ],
+    "hinge_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "detach_threshold_n": 3000,
+    "debris": {
+      "mass_kg": 9.5,
+      "center_of_mass": [
+        0.5441,
+        -2.2555,
+        0.3864
+      ],
+      "bbox_min": [
+        -0.0003,
+        -2.3635,
+        0.1308
+      ],
+      "bbox_max": [
+        0.9032,
+        -2.0827,
+        0.618
+      ],
+      "size_m": [
+        0.9035,
+        0.2808,
+        0.4872
+      ],
+      "restitution": 0.25,
+      "friction": 0.6,
+      "linear_damping": 0.15,
+      "angular_damping": 0.25
+    },
+    "glb_file": "panels/Panel_Front_Bumper.glb",
+    "glb_sha256": "78584f0e3f2771d4784083d2af1b443d24c0941dbb9c1dd10a10b103c32733c1"
+  },
+  "Panel_Rear_Bumper": {
+    "source_body": "main 0cea55e near.bin g0 (role 1)",
+    "role": 1,
+    "vertices": 110,
+    "triangles": 216,
+    "pivot": [
+      0.0,
+      2.18,
+      0.42
+    ],
+    "hinge_axis": [
+      -1.0,
+      0.0,
+      0.0
+    ],
+    "detach_threshold_n": 3200,
+    "debris": {
+      "mass_kg": 10.5,
+      "center_of_mass": [
+        0.7489,
+        2.1081,
+        0.6559
+      ],
+      "bbox_min": [
+        -0.0,
+        1.9869,
+        0.1209
+      ],
+      "bbox_max": [
+        1.0015,
+        2.2392,
+        0.8266
+      ],
+      "size_m": [
+        1.0015,
+        0.2523,
+        0.7057
+      ],
+      "restitution": 0.25,
+      "friction": 0.6,
+      "linear_damping": 0.15,
+      "angular_damping": 0.25
+    },
+    "glb_file": "panels/Panel_Rear_Bumper.glb",
+    "glb_sha256": "5c899ef2a6d06700a7d8f93752b7e4c49bf5294aa3ef5e76795177261a3a1672"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "scope": "body-only",
+  "vehicle_id": 20,
+  "detachable_panels": [
+    "Panel_Hood",
+    "Panel_Door_L",
+    "Panel_Door_R",
+    "Panel_Trunk",
+    "Panel_Front_Bumper",
+    "Panel_Rear_Bumper"
+  ],
+  "files": {
+    "baseline_near": {
+      "path": "/workspace/tianshi/kairo-s6-ta/audit/baseline_0cea55e/near.bin",
+      "sha256": "7f03e8b6634a560e6c3145c65bc90bdbbd242e758a6e475db5d97a90966c18da"
+    },
+    "candidate_near": {
+      "path": "car20.bin",
+      "sha256": "3c69ff9d2de0ddc34a9af4686ae66f95b8c346fd88d456054672eefa593402a7"
+    },
+    "baseline_far": {
+      "path": "/workspace/tianshi/kairo-s6-ta/audit/baseline_0cea55e/far.bin",
+      "sha256": "2a5b8cecca2e246a772e97622fed26c72a9d785d0f743e8b86f90b8ead8a8fea"
+    },
+    "candidate_far": {
+      "path": "far20.bin",
+      "sha256": "2a5b8cecca2e246a772e97622fed26c72a9d785d0f743e8b86f90b8ead8a8fea"
+    },
+    "source_glb": {
+      "path": "/workspace/tianshi/private-handoff/kairo-s6-ta/v4-lamps-seams/KAIRO-S6-TA-v4.glb",
+      "sha256": "09c74cf940ceeace124406a2a6cbf99c9ae1c593e1f9128871585e3edfde7019"
+    }
+  },
+  "evidence": {}
+}

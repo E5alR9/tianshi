@@ -1,0 +1,89 @@
+{
+  "car_slot": 20,
+  "car_name": "KAIRO S6 TA",
+  "milestone": "v4-lamps-seams",
+  "baseline_commit": "0cea55e2c957999dff603e2108a027ef23e24508",
+  "main_verified_identical_commit": "a642bbec9eaf416fc0724ccfe9566509e1285e50",
+  "scope": "body-only (0cea55e g0+interior+g1-g8+plate preserved byte-identical + zero-overlap multi-layer lamps & panel seams; far20.bin byte-identical)",
+  "blender_version": "5.3.1",
+  "new_part_overlaps": 0,
+  "near": {
+    "path": "/workspace/tianshi/kairo-s6-ta/candidates/kairo-s6-ta/v4-lamps-seams/car20.bin",
+    "bytes": 930704,
+    "sha256": "3c69ff9d2de0ddc34a9af4686ae66f95b8c346fd88d456054672eefa593402a7",
+    "vertices": 52709,
+    "triangles": 49696,
+    "indices": 149088,
+    "index_type": "uint16",
+    "added_triangles_by_role": {
+      "2": 48,
+      "3": 2220,
+      "5": 240,
+      "6": 816,
+      "14": 180
+    },
+    "added_triangles_total": 3504
+  },
+  "far": {
+    "path": "/workspace/tianshi/kairo-s6-ta/candidates/kairo-s6-ta/v4-lamps-seams/far20.bin",
+    "bytes": 161666,
+    "sha256": "2a5b8cecca2e246a772e97622fed26c72a9d785d0f743e8b86f90b8ead8a8fea",
+    "vertices": 7258,
+    "triangles": 12425,
+    "indices": 37275,
+    "index_type": "uint16",
+    "byte_identical_to_0cea55e_far": true
+  },
+  "v4_additions": [
+    {
+      "name": "Lamp_Front_Housing_Bezel",
+      "role": 14,
+      "triangles": 96
+    },
+    {
+      "name": "Lamp_Front_Chrome_Rings",
+      "role": 6,
+      "triangles": 768
+    },
+    {
+      "name": "Lamp_Front_Smoked_Visor",
+      "role": 2,
+      "triangles": 24
+    },
+    {
+      "name": "Lamp_Rear_Housing_Frame",
+      "role": 14,
+      "triangles": 84
+    },
+    {
+      "name": "Lamp_Rear_Chrome_Trim",
+      "role": 6,
+      "triangles": 48
+    },
+    {
+      "name": "Lamp_Rear_Smoked_Visor",
+      "role": 2,
+      "triangles": 24
+    },
+    {
+      "name": "Seams_Hood",
+      "role": 3,
+      "triangles": 708
+    },
+    {
+      "name": "Seams_Doors",
+      "role": 3,
+      "triangles": 1032
+    },
+    {
+      "name": "Seams_Trunk",
+      "role": 3,
+      "triangles": 480
+    },
+    {
+      "name": "Seams_Bumpers",
+      "role": 5,
+      "triangles": 240
+    }
+  ]
+}

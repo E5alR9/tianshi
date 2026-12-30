@@ -1,0 +1,225 @@
+{
+  "baseline_sha256": "7f03e8b6634a560e6c3145c65bc90bdbbd242e758a6e475db5d97a90966c18da",
+  "v4_sha256": "3c69ff9d2de0ddc34a9af4686ae66f95b8c346fd88d456054672eefa593402a7",
+  "base_prefix_byte_identical": true,
+  "groups": {
+    "g0": {
+      "base_v": 25817,
+      "base_t": 29684,
+      "v4_v": 36329,
+      "v4_t": 33188,
+      "delta_v": 10512,
+      "delta_t": 3504
+    },
+    "g1": {
+      "base_v": 3901,
+      "base_t": 3875,
+      "v4_v": 3901,
+      "v4_t": 3875,
+      "delta_v": 0,
+      "delta_t": 0
+    },
+    "g2": {
+      "base_v": 3901,
+      "base_t": 3875,
+      "v4_v": 3901,
+      "v4_t": 3875,
+      "delta_v": 0,
+      "delta_t": 0
+    },
+    "g3": {
+      "base_v": 3901,
+      "base_t": 3875,
+      "v4_v": 3901,
+      "v4_t": 3875,
+      "delta_v": 0,
+      "delta_t": 0
+    },
+    "g4": {
+      "base_v": 3901,
+      "base_t": 3875,
+      "v4_v": 3901,
+      "v4_t": 3875,
+      "delta_v": 0,
+      "delta_t": 0
+    },
+    "g5": {
+      "base_v": 194,
+      "base_t": 252,
+      "v4_v": 194,
+      "v4_t": 252,
+      "delta_v": 0,
+      "delta_t": 0
+    },
+    "g6": {
+      "base_v": 194,
+      "base_t": 252,
+      "v4_v": 194,
+      "v4_t": 252,
+      "delta_v": 0,
+      "delta_t": 0
+    },
+    "g7": {
+      "base_v": 194,
+      "base_t": 252,
+      "v4_v": 194,
+      "v4_t": 252,
+      "delta_v": 0,
+      "delta_t": 0
+    },
+    "g8": {
+      "base_v": 194,
+      "base_t": 252,
+      "v4_v": 194,
+      "v4_t": 252,
+      "delta_v": 0,
+      "delta_t": 0
+    }
+  },
+  "g0_roles": {
+    "role1": {
+      "base_v": 5743,
+      "base_t": 8914,
+      "v4_v": 5743,
+      "v4_t": 8914,
+      "delta_v": 0,
+      "delta_t": 0
+    },
+    "role2": {
+      "base_v": 1398,
+      "base_t": 1824,
+      "v4_v": 1542,
+      "v4_t": 1872,
+      "delta_v": 144,
+      "delta_t": 48
+    },
+    "role3": {
+      "base_v": 1124,
+      "base_t": 880,
+      "v4_v": 7784,
+      "v4_t": 3100,
+      "delta_v": 6660,
+      "delta_t": 2220
+    },
+    "role4": {
+      "base_v": 3550,
+      "base_t": 2840,
+      "v4_v": 3550,
+      "v4_t": 2840,
+      "delta_v": 0,
+      "delta_t": 0
+    },
+    "role5": {
+      "base_v": 4689,
+      "base_t": 5952,
+      "v4_v": 5409,
+      "v4_t": 6192,
+      "delta_v": 720,
+      "delta_t": 240
+    },
+    "role6": {
+      "base_v": 1884,
+      "base_t": 2386,
+      "v4_v": 4332,
+      "v4_t": 3202,
+      "delta_v": 2448,
+      "delta_t": 816
+    },
+    "role7": {
+      "base_v": 2516,
+      "base_t": 2224,
+      "v4_v": 2516,
+      "v4_t": 2224,
+      "delta_v": 0,
+      "delta_t": 0
+    },
+    "role8": {
+      "base_v": 940,
+      "base_t": 760,
+      "v4_v": 940,
+      "v4_t": 760,
+      "delta_v": 0,
+      "delta_t": 0
+    },
+    "role9": {
+      "base_v": 1472,
+      "base_t": 1156,
+      "v4_v": 1472,
+      "v4_t": 1156,
+      "delta_v": 0,
+      "delta_t": 0
+    },
+    "role12": {
+      "base_v": 112,
+      "base_t": 152,
+      "v4_v": 112,
+      "v4_t": 152,
+      "delta_v": 0,
+      "delta_t": 0
+    },
+    "role13": {
+      "base_v": 16,
+      "base_t": 24,
+      "v4_v": 16,
+      "v4_t": 24,
+      "delta_v": 0,
+      "delta_t": 0
+    },
+    "role14": {
+      "base_v": 136,
+      "base_t": 114,
+      "v4_v": 676,
+      "v4_t": 294,
+      "delta_v": 540,
+      "delta_t": 180
+    },
+    "role16": {
+      "base_v": 772,
+      "base_t": 532,
+      "v4_v": 772,
+      "v4_t": 532,
+      "delta_v": 0,
+      "delta_t": 0
+    },
+    "role18": {
+      "base_v": 712,
+      "base_t": 1340,
+      "v4_v": 712,
+      "v4_t": 1340,
+      "delta_v": 0,
+      "delta_t": 0
+    },
+    "role19": {
+      "base_v": 210,
+      "base_t": 112,
+      "v4_v": 210,
+      "v4_t": 112,
+      "delta_v": 0,
+      "delta_t": 0
+    },
+    "role25": {
+      "base_v": 276,
+      "base_t": 260,
+      "v4_v": 276,
+      "v4_t": 260,
+      "delta_v": 0,
+      "delta_t": 0
+    },
+    "role27": {
+      "base_v": 259,
+      "base_t": 210,
+      "v4_v": 259,
+      "v4_t": 210,
+      "delta_v": 0,
+      "delta_t": 0
+    },
+    "role28": {
+      "base_v": 8,
+      "base_t": 4,
+      "v4_v": 8,
+      "v4_t": 4,
+      "delta_v": 0,
+      "delta_t": 0
+    }
+  }
+}
