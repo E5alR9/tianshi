@@ -1363,7 +1363,7 @@ select(pref.car);setSound();resize();introFilm.bind(async advance=>{
  if(pref.sound)enableSound();
  await initGL(advance);compatMode=!ready;gridMovie.warm();dirty=true;
  requestAnimationFrame(loop)
-});
+},warmBootAssets);
 
 
 

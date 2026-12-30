@@ -1072,7 +1072,21 @@ function upload(buf,near=true){
 // by car ID, while each context owns its GPU buffers.
 const meshData=new Map();
 let shaders;
-let glGeneration=0;
+ function bootShaderSource(){
+  shaders??=Promise.all(['coach.vert','coach.frag'].map(path=>assets.read(path).then(blob=>blob.text()))).catch(e=>{shaders=null;throw e});
+  return shaders
+ }
+ // A passive page may warm just the shared shader pair and selected model.
+ // No WebGL, extra fleet downloads, audio, render loop or ready flags here.
+ function warmBootAssets(){
+  const id=pref.car,c=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+  const conservative=!!c?.saveData||/^(slow-2g|2g|3g)$/.test(String(c?.effectiveType||''))||Number(c?.downlink)>0&&Number(c.downlink)<1.6;
+  const prepare=()=>{if(!ready)mesh(id,true).then(()=>{if(!ready)mesh(id,false).catch(()=>{})},()=>{})};
+  // Tiny shader downloads first; avoid competing with the chosen movie on
+  // slow networks. Even there the selected mesh follows after shaders.
+  bootShaderSource().then(()=>{if(conservative)setTimeout(prepare,450);else prepare()},()=>{});
+ }
+ let glGeneration=0;
 function mesh(id,near){
  const file='media/'+(near?'car':'far')+id+'.bin';
  if(!meshData.has(file)){
@@ -1130,10 +1144,9 @@ async function initGL(advance=()=>{}){
   const selected=sim?.me.model.i??pref.car;
   let received=0;
   const progress=promise=>promise.then(data=>{advance(++received/(carlist.length+3));return data});
-  shaders??=Promise.all(['coach.vert','coach.frag'].map(path=>assets.read(path).then(blob=>blob.text())))
-   .catch(e=>{shaders=null;throw e});
+  const source=bootShaderSource();
   const [[v,f],near,...far]=await Promise.all([
-   shaders.then(pair=>{received+=2;advance(received/(carlist.length+3));return pair}),
+   source.then(pair=>{received+=2;advance(received/(carlist.length+3));return pair}),
    progress(mesh(selected,true).catch(()=>null)),...carlist.map(c=>progress(mesh(c.i,false)))
   ]);
   if(generation!==glGeneration||gl.isContextLost())return;

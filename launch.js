@@ -12,6 +12,33 @@ const introFilm=(()=>{
  let filmCtx,filmGain,filmSource;
  let boot,loaded=false,active=false,skip=false,returning=false,seq=0;
  let tier=1,watch=null,mediaLast=0,lastTime=0,seekTo=0,bootStarted=0,frac=0,bootFailed=false,seenFrame=false;
+ let passive=false,passiveFailed=false,passiveWatch=null,passiveLast=0,passiveBuffered=0,passiveReady=0;
+ function clearPassive(){passive=false;clearInterval(passiveWatch);passiveWatch=null}
+ function preloadVariant(){
+  // Preload is passive. Keep the source paused and muted; a trusted click
+  // is still the only place that enables movie sound, playback or game boot.
+  passive=true;passiveLast=performance.now();passiveBuffered=0;passiveReady=0;
+  video.preload='auto';video.muted=true;video.defaultMuted=true;
+  video.dataset.quality=['low','medium','high'][tier];video.src=variants[tier]
+ }
+ function passiveLower(){
+  if(!passive||active)return;
+  if(tier>0){tier=0;preloadVariant()}
+  else{clearPassive();passiveFailed=true;video.removeAttribute('src');video.load()}
+ }
+ function passiveTick(){
+  if(!passive||active||document.hidden)return;
+  let buffered=0;try{for(let i=0;i<video.buffered.length;i++)buffered=Math.max(buffered,video.buffered.end(i))}catch{}
+  if(buffered>passiveBuffered+.015||video.readyState>passiveReady){passiveLast=performance.now();passiveBuffered=buffered;passiveReady=video.readyState}
+  // A paused browser may choose not to buffer the whole movie; a decoded
+  // first frame is sufficient. The active stall watcher handles later stalls.
+  if(video.readyState>=2)return;
+  if(performance.now()-passiveLast>=(tier===0?3000:2000))passiveLower()
+ }
+ function preparePassive(){
+  if(active||loaded||passive||passiveFailed)return;
+  tier=quality();preloadVariant();clearInterval(passiveWatch);passiveWatch=setInterval(passiveTick,150)
+ }
  function quality(){
   const c=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
   const type=String(c?.effectiveType||'').toLowerCase(),down=Number(c?.downlink),rtt=Number(c?.rtt);
@@ -126,9 +153,9 @@ const introFilm=(()=>{
    else lowerOrSkip()
   })
  }
- function startVariant(){
+ function startVariant(reuse=false){
   stopBackdrop();seq++;video.pause();lastTime=seekTo;seenFrame=false;mediaLast=performance.now();
-  video.src=variants[tier];video.dataset.quality=['low','medium','high'][tier];video.hidden=false;
+  if(!reuse||video.getAttribute('src')!==variants[tier])video.src=variants[tier];video.dataset.quality=['low','medium','high'][tier];video.hidden=false;
   // Resume the same timestamp when a connection slows, not the intro from scratch.
   const restore=seekTo;video.onloadedmetadata=()=>{if(!active||skip)return;if(restore>0)try{video.currentTime=Math.min(restore,Math.max(0,video.duration-.15))}catch{}};
   play();startBackdrop()
@@ -147,11 +174,15 @@ const introFilm=(()=>{
  }
  function show(replay=false){
   if(active||!boot)return;
+  // Preserve the selected source and buffered range on first entry. Replay
+  // explicitly chooses a new source; a failed passive low source skips instead.
+  const reuse=passive&&!replay,unavailable=passiveFailed&&!replay&&!loaded;
+  clearPassive();
   film.hidden=false;app.inert=true;active=true;skip=false;returning=false;
-  bootFailed=false;frac=loaded?1:0;bootStarted=performance.now();tier=quality();seekTo=0;
+  bootFailed=false;frac=loaded?1:0;bootStarted=performance.now();if(!reuse)tier=quality();seekTo=0;
   enter.hidden=true;tip.hidden=false;mute.hidden=false;skipButton.hidden=false;retryButton.hidden=true;film.classList.remove('skipMovie');film.classList.add('running');
   document.dispatchEvent(new Event('intro-start'));
-  video.playsInline=true;video.defaultMuted=!pref.sound;sound(!pref.sound);startVariant();
+  video.playsInline=true;video.defaultMuted=!pref.sound;if(unavailable)close();else{sound(!pref.sound);startVariant(reuse)}
   clearInterval(watch);watch=setInterval(tick,150);
   if(replay||loaded)done();
   else{advance(.01);Promise.resolve().then(()=>boot(advance)).then(done,failed)}
@@ -164,9 +195,10 @@ const introFilm=(()=>{
   if(e.target.closest('#filmMute')){sound(!video.muted);return}
   close()
  });
- video.onended=close;video.onerror=()=>{if(active&&!skip)lowerOrSkip()};
+ video.onended=close;video.onerror=()=>{if(active&&!skip)lowerOrSkip();else if(passive)passiveLower()};
  document.addEventListener('visibilitychange',()=>{
-  if(!active||skip)return;
+  if(!active){if(passive&&!document.hidden)passiveLast=performance.now();return}
+  if(skip)return;
   if(document.hidden){
    stopBackdrop();returning=true;
    if(returning){seq++;video.pause()}
@@ -180,5 +212,5 @@ const introFilm=(()=>{
   if(e.target===mute&&e.code!=='Escape')sound(!video.muted);
   else close()
  },true);
- return {show,bind(fn){boot=fn;enter.disabled=false}}
+ return {show,bind(fn,warm){boot=fn;preparePassive();try{warm?.()}catch{}enter.disabled=false}}
 })();
