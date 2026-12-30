@@ -329,7 +329,10 @@ void main(){
   gl.drawElements(gl.TRIANGLES,model.count,model.indexType||gl.UNSIGNED_SHORT,0)
  }
  function drawRoom(g,cam,id,reflected,mirror,accent,probe=false,hdr=false){
-  const p=g.stage,geom=g.geometry,lit=STUDIO_DATA.lights;
+  // The true triangle pass is used only by the final visible garage stage.
+   // The environment cubemap and planar mirror keep their original lighting.
+   const ray=!!(!reflected&&!probe&&rtHybrid.garageActive&&g.rayStage);
+   const p=ray?g.rayStage:g.stage,geom=g.geometry,lit=STUDIO_DATA.lights;
   p.use();gl.bindBuffer(gl.ARRAY_BUFFER,g.v);
   p.a('position',3,gl.FLOAT,false,40,0);p.a('normal',3,gl.FLOAT,false,40,12);
   p.a('colour',3,gl.FLOAT,false,40,24);p.a('material',1,gl.FLOAT,false,40,36);
@@ -352,6 +355,7 @@ void main(){
   p.u('shadowOrigin',...b.origin);p.u('shadowX',...b.bx);p.u('shadowY',...b.by);p.u('shadowZ',...b.bz);
   bind(0,g.stone);bind(2,mirror?g.mirror.texture:g.white);bind(5,g.basis?g.shadow.texture:g.white);
   p.unit('stone',0);p.unit('mirrorMap',2);p.unit('shadowMap',5);
+   if(ray)rtGarageBind(p,id);
   const start=reflected&&!probe?geom.floorEnd:0;gl.drawArrays(gl.TRIANGLES,start,geom.count-start);
   gl.activeTexture(gl.TEXTURE0)
  }
@@ -416,6 +420,33 @@ void main(){
   if(!buffers[id]||gl.isContextLost())return false;
   try{
    const g=init(),cam=camera(right,up,forward,center,lens);
+    rtHybrid.garageActive=false;
+    if(rtGaragePrepare(id)){
+     // Separate program; compilation failure must not disturb raster garage/race.
+     if(!g.rayStage&&!g.rayStageFailed){
+      try{
+       const f=stageFragment.replace('void main(){',rtGLSL+'\nvoid main(){')
+        .replace('c*=ao*floorShadow(P);',`float visibility=floorShadow(P);
+         if(abs(P.x)<4.5&&abs(P.y)<6.){
+          vec3 origin=P+vec3(0.,0.,.018);
+          float blocked=0.;
+          for(int i=0;i<5;i++){
+           vec3 point=lampPos[0]+(i==0?vec3(0.):i==1?lampU[0]*.60:i==2?-lampU[0]*.60:i==3?lampV[0]*.60:-lampV[0]*.60);
+           vec3 delta=point-origin;float distance=length(delta);
+           if(rtCars(origin,delta/distance,distance,-1.,true).w<distance-.012)blocked+=.2;
+          }
+          // The far mesh is an approximation. Keep the original local contact
+          // and blend finite-emitter ray visibility toward the raster edge.
+          float edge=(1.-smoothstep(3.2,4.5,abs(P.x)))*(1.-smoothstep(4.8,6.,abs(P.y)));
+          visibility=mix(visibility,1.-.73*blocked,edge*.42);
+         }
+         c*=ao*visibility;`);
+       g.rayStage=program(stageVertex,f);g.rayStage.use();g.rayStage.unit('rtAtlas',8);
+      }catch(e){g.rayStageFailed=true;rtHybrid.garageDetail=e.message;console.warn('Garage triangle ray fallback',e)}
+     }
+     rtHybrid.garageActive=!!g.rayStage;
+     rtHybrid.garageState=g.rayStage?'ready':'error';
+    }
    // A lower-resolution planar reflection preserves true parallax and paint/plate updates.
    const profile=qualityProfile(),scale=profile.garageMirror;
    const w=Math.max(64,Math.round(screenEl.width*scale)),h=Math.max(64,Math.round(screenEl.height*scale));
@@ -452,7 +483,7 @@ void main(){
    const error=gl.getError();if(error!==gl.NO_ERROR)throw Error('Garage WebGL error '+error);
    active=true;return true
   }catch(e){
-   console.warn('3D garage fallback',e);failedContext=glGeneration;active=false;
+   console.warn('3D garage fallback',e);failedContext=glGeneration;active=false;rtHybrid.garageActive=false;rtHybrid.garageState='error';
    gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,screenEl.width,screenEl.height);gl.clearColor(0,0,0,0);
    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);return false
   }
@@ -759,9 +790,34 @@ vec4 rtReflect(vec3 o,vec3 d,float skip,vec3 fallback){
  return vec4(fallback,32.);
 }
 `;
-const rtHybrid={context:null,sources:null,phase:'off',detail:'',texture:null,programs:null,offsets:null,size:null,cars:[],road:[],active:false,load:null};
-function rtStatus(){return {requested:!!pref.rayTrace,eligible:pref.quality===4,active:!!sim&&!!pref.rayTrace&&pref.quality===4&&!!rtHybrid.active,state:!pref.rayTrace?'off':pref.quality!==4?'quality':rtHybrid.phase,detail:rtHybrid.detail,cars:rtHybrid.active?rtHybrid.cars.length:0}}
-function rtInit(v,f){Object.assign(rtHybrid,{context:gl,sources:[v,f],phase:'off',detail:'',texture:null,programs:null,offsets:null,size:null,cars:[],road:[],active:false,load:null})}
+const rtHybrid={context:null,sources:null,phase:'off',detail:'',texture:null,programs:null,offsets:null,size:null,cars:[],road:[],active:false,garageActive:false,garageState:'off',garageDetail:'',load:null};
+function rtStatus(){
+ const garage=!sim,eligible=pref.quality===4,requested=!!pref.rayTrace;
+ const active=requested&&eligible&&(garage?rtHybrid.garageActive:rtHybrid.active);
+ return {requested,eligible,active,scene:garage?'garage':'race',state:!requested?'off':!eligible?'quality':garage?rtHybrid.garageState:rtHybrid.phase,detail:garage?rtHybrid.garageDetail:rtHybrid.detail,cars:active?(garage?1:rtHybrid.cars.length):0}
+}
+function rtGaragePrepare(id){
+ const h=rtHybrid;h.garageActive=false;h.garageDetail='';
+ if(!pref.rayTrace||pref.quality!==4){h.garageState=!pref.rayTrace?'off':'quality';return false}
+ // Custom wheel geometry and externally loaded models have no matching static
+ // atlas silhouette; preserve normal rendering rather than intersect ghosts.
+ if(externalAvailable(id)||currentCustomRim(id,null,false)){
+  h.garageState='geometry';h.garageDetail='Modified geometry not represented by static far-LOD atlas';return false
+ }
+ if(!rtPrepare()){h.garageState=h.phase;h.garageDetail=h.detail;return false}
+ if(!Number.isFinite(h.offsets?.[id])||h.offsets[id]<0){h.garageState='geometry';h.garageDetail='Vehicle missing from triangle atlas';return false}
+ h.garageState='ready';h.garageDetail='Garage key-light visibility against intact vehicle far-LOD triangles';return true
+}
+function rtGarageBind(p,id){
+ const h=rtHybrid;
+ gl.activeTexture(gl.TEXTURE8);gl.bindTexture(gl.TEXTURE_2D,h.texture);gl.activeTexture(gl.TEXTURE0);
+ p.u('rtAtlasSize',...h.size);
+ // Atlas vertices use native vehicle-local X, Y, Z metres, the same Z-up
+ // studio coordinates; the race path supplies its own dynamic world basis.
+ p.u('rtCar[0]',0,0,0,h.offsets[id]);p.u('rtCar[1]',0,0,0,-1);p.u('rtCar[2]',0,0,0,-1);
+ p.u('rtAxisX[0]',1,0,0,0);p.u('rtAxisY[0]',0,1,0,0);p.u('rtAxisZ[0]',0,0,1,0);
+}
+function rtInit(v,f){Object.assign(rtHybrid,{context:gl,sources:[v,f],phase:'off',detail:'',texture:null,programs:null,offsets:null,size:null,cars:[],road:[],active:false,garageActive:false,garageState:'off',garageDetail:'',load:null})}
 function rtCompile(){
  const [v,f]=rtHybrid.sources;
  const inject=fragment=>fragment.replace('void main(){',rtGLSL+'\nvoid main(){');
@@ -824,7 +880,7 @@ function rtPrepare(){
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,width,height,0,gl.RGBA,gl.FLOAT,new Float32Array(data,108));gl.activeTexture(gl.TEXTURE0);
   if(gl.getError()!==gl.NO_ERROR)throw Error('Ray texture upload failed');
   rtHybrid.programs=rtCompile();rtHybrid.texture=tex;rtHybrid.size=[width,height];rtHybrid.offsets=[...meta.slice(2)];rtHybrid.phase='ready';rtHybrid.detail='Triangle rays: nearest 3 car LODs and local road patch';dirty=true;
- }).catch(e=>{if(gl!==context)return;rtHybrid.phase='error';rtHybrid.detail=e.message;console.warn('Ray tracing fallback',e)}).finally(()=>{if(gl===context)rtHybrid.load=null});
+ }).catch(e=>{if(gl!==context)return;rtHybrid.phase='error';rtHybrid.detail=e.message;console.warn('Ray tracing fallback',e);dirty=true}).finally(()=>{if(gl===context)rtHybrid.load=null});
  return false;
 }
 function rtScene(s,cam,group){
@@ -1380,7 +1436,8 @@ function garageRender(){
   gl.clear(gl.DEPTH_BUFFER_BIT);
   renderCar(pref.car,right,up,forward,center,lens);
  }
- if(abs(s)>.23){
+ if(typeof refreshRayStatus==='function')refreshRayStatus();
+  if(abs(s)>.23){
   const head=fleetHeadlamps[pref.car-20],rear=rearAnchors[pref.car];
   const [span,y,z]=head?(s>0?head:[rear[1],rear[5],rear[0]]):[.735,s>0?-2.14:2.2,s>0?.61:.69];
   for(let x of [-span,span]){
