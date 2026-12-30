@@ -1,0 +1,242 @@
+[
+  {
+    "label": "m2_near",
+    "path": "candidates/orbit-z-m2/car9_m2_near.bin",
+    "steps": 144,
+    "wheels": {
+      "g1_vs_g5": {
+        "hit_poses": 0,
+        "total_poses": 144,
+        "total_overlap_pairs": 0,
+        "min_clear_mm": 3.8,
+        "hit_materials": {},
+        "sample_hit_xr": null,
+        "caliper_bounds": {
+          "verts": 256,
+          "tris": 492,
+          "x_range": [
+            -1.0608,
+            -1.005
+          ],
+          "r_range": [
+            0.15,
+            0.236
+          ],
+          "y_range": [
+            -1.3183,
+            -1.21
+          ],
+          "z_range": [
+            0.2469,
+            0.4971
+          ]
+        }
+      },
+      "g2_vs_g6": {
+        "hit_poses": 0,
+        "total_poses": 144,
+        "total_overlap_pairs": 0,
+        "min_clear_mm": 3.8,
+        "hit_materials": {},
+        "sample_hit_xr": null,
+        "caliper_bounds": {
+          "verts": 256,
+          "tris": 492,
+          "x_range": [
+            1.005,
+            1.0608
+          ],
+          "r_range": [
+            0.15,
+            0.236
+          ],
+          "y_range": [
+            -1.3183,
+            -1.21
+          ],
+          "z_range": [
+            0.2469,
+            0.4971
+          ]
+        }
+      },
+      "g3_vs_g7": {
+        "hit_poses": 0,
+        "total_poses": 144,
+        "total_overlap_pairs": 0,
+        "min_clear_mm": 3.8,
+        "hit_materials": {},
+        "sample_hit_xr": null,
+        "caliper_bounds": {
+          "verts": 256,
+          "tris": 492,
+          "x_range": [
+            -1.0978,
+            -1.042
+          ],
+          "r_range": [
+            0.15,
+            0.236
+          ],
+          "y_range": [
+            1.5637,
+            1.672
+          ],
+          "z_range": [
+            0.2469,
+            0.4971
+          ]
+        }
+      },
+      "g4_vs_g8": {
+        "hit_poses": 0,
+        "total_poses": 144,
+        "total_overlap_pairs": 0,
+        "min_clear_mm": 3.8,
+        "hit_materials": {},
+        "sample_hit_xr": null,
+        "caliper_bounds": {
+          "verts": 256,
+          "tris": 492,
+          "x_range": [
+            1.042,
+            1.0978
+          ],
+          "r_range": [
+            0.15,
+            0.236
+          ],
+          "y_range": [
+            1.5637,
+            1.672
+          ],
+          "z_range": [
+            0.2469,
+            0.4971
+          ]
+        }
+      }
+    },
+    "all_zero": true
+  },
+  {
+    "label": "m2_far",
+    "path": "candidates/orbit-z-m2/far9_m2_far.bin",
+    "steps": 144,
+    "wheels": {
+      "g1_vs_g5": {
+        "hit_poses": 0,
+        "total_poses": 144,
+        "total_overlap_pairs": 0,
+        "min_clear_mm": 4.21,
+        "hit_materials": {},
+        "sample_hit_xr": null,
+        "caliper_bounds": {
+          "verts": 78,
+          "tris": 136,
+          "x_range": [
+            -1.0607,
+            -1.005
+          ],
+          "r_range": [
+            0.1507,
+            0.2364
+          ],
+          "y_range": [
+            -1.3178,
+            -1.2101
+          ],
+          "z_range": [
+            0.2472,
+            0.4968
+          ]
+        }
+      },
+      "g2_vs_g6": {
+        "hit_poses": 0,
+        "total_poses": 144,
+        "total_overlap_pairs": 0,
+        "min_clear_mm": 3.82,
+        "hit_materials": {},
+        "sample_hit_xr": null,
+        "caliper_bounds": {
+          "verts": 78,
+          "tris": 136,
+          "x_range": [
+            1.005,
+            1.0608
+          ],
+          "r_range": [
+            0.1507,
+            0.2364
+          ],
+          "y_range": [
+            -1.3178,
+            -1.2101
+          ],
+          "z_range": [
+            0.2472,
+            0.4968
+          ]
+        }
+      },
+      "g3_vs_g7": {
+        "hit_poses": 0,
+        "total_poses": 144,
+        "total_overlap_pairs": 0,
+        "min_clear_mm": 4.21,
+        "hit_materials": {},
+        "sample_hit_xr": null,
+        "caliper_bounds": {
+          "verts": 78,
+          "tris": 136,
+          "x_range": [
+            -1.0977,
+            -1.042
+          ],
+          "r_range": [
+            0.1507,
+            0.2364
+          ],
+          "y_range": [
+            1.5642,
+            1.6719
+          ],
+          "z_range": [
+            0.2472,
+            0.4968
+          ]
+        }
+      },
+      "g4_vs_g8": {
+        "hit_poses": 0,
+        "total_poses": 144,
+        "total_overlap_pairs": 0,
+        "min_clear_mm": 3.82,
+        "hit_materials": {},
+        "sample_hit_xr": null,
+        "caliper_bounds": {
+          "verts": 78,
+          "tris": 136,
+          "x_range": [
+            1.042,
+            1.0978
+          ],
+          "r_range": [
+            0.1507,
+            0.2364
+          ],
+          "y_range": [
+            1.5642,
+            1.6719
+          ],
+          "z_range": [
+            0.2472,
+            0.4968
+          ]
+        }
+      }
+    },
+    "all_zero": true
+  }
+]

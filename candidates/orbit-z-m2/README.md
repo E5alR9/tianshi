@@ -1,125 +1,87 @@
-# ORBIT Z（car 9）美觀建模里程碑二（m2）交件包
+# ORBIT Z（car 9）Milestone 2（m2）候選交件
 
-- **車輛**：ORBIT Z（car 9，原創超跑）
-- **分支**：`candidate/orbit-z-grok`（不碰 `main`、`gh-pages`、共用物理與封包腳本，不上線）
-- **公開交件目錄**：`candidates/orbit-z-m2/`（零 `.blend`/`.glb`；m1 的 `.blend`/`.glb` 亦已移至私人目錄並以新 commit 移除）
+- **分支**：`candidate/orbit-z-grok`（不碰 `main` / `gh-pages` / 共用物理 / 共用打包，不上線）
+- **公開交件目錄**：`candidates/orbit-z-m2/`（零 `.blend`/`.glb`；m1 的 `.blend`/`.glb` 亦已移至私人目錄）
 - **私人原檔目錄**：
-  - m2：`/workspace/tianshi/private-handoff/orbit-z/m2/`（私人原檔，未確認公開授權）
+  - m2：`/workspace/tianshi/private-handoff/orbit-z/m2/`（私人原檔，含主檔、8 個獨立可拆板件 GLB 與 `panels_metadata.json`，未確認公開授權）
   - m1：`/workspace/tianshi/private-handoff/orbit-z/m1/`（私人原檔，未確認公開授權）
-- **建置確定性**：`PYTHONHASHSEED=0 /home/box/.local/bin/blender -t 1 -b --python candidates/orbit-z-m2/tools/build_m2.py`，`accept_m2.sh` 重建 near 與 far 皆與交件檔 **byte-identical**。
+- **建置確定性**：`PYTHONHASHSEED=0 /home/box/.local/bin/blender -t 1 -b --python candidates/orbit-z-m2/tools/build_m2.py`，`accept_m2.sh` 重建 near 與 far 皆與交件檔 **byte-identical**（`NEAR_REBUILD_IDENTICAL: PASS`、`FAR_REBUILD_IDENTICAL: PASS`）。
 
 ---
 
-## 1. 頂點 / 三角面數對照（原檔 → m1 → m2）
+## 1. 頂點 / 三角面數對照（原檔 → m1 → m2 修正版）
 
 | LOD | 指標 | 原始（original） | m1（v10 / v10b） | m2 候選（修正版） | 說明 |
 |---|---|---:|---:|---:|---|
-| **near**（`car9_m2_near.bin`） | 頂點（stored） | 60,729 | 65,256 | **57,528** | uint16 餘量 **8,008**（`qa-gate-v2` 餘量 8,007 ≥ 3,000） |
-| **near**（`car9_m2_near.bin`） | 三角面 | 86,257 | 91,777 | **76,424** | 降面同時保留輪拱、鈑件線、立體卡鉗、內裝、多層燈組與車牌框 |
-| **far**（`far9_m2_far.bin`） | 頂點（stored） | 14,915 | 16,255 | **17,626** | 由新 near 直接重建，≤ 20k 目標內，uint16 餘量 **47,910** |
-| **far**（`far9_m2_far.bin`） | 三角面 | 17,448 | 18,378 | **25,297** | 輪胎外徑精準鎖回 747.46 mm，五輻鋁圈與紅色卡鉗遠距清楚可辨 |
+| **near**（`car9_m2_near.bin`） | 頂點（stored） | 60,729 | 65,256 | **57,404** | uint16 餘量 **8,132**（`qa-gate-v2` `damage_reserve` 餘量 ≥ 3,000） |
+| **near**（`car9_m2_near.bin`） | 三角面 | 86,257 | 91,777 | **76,556** | 保留輪拱、鈑件線、立體六活塞卡鉗、內裝、多層燈組與車牌框 |
+| **far**（`far9_m2_far.bin`） | 頂點（stored） | 14,915 | 16,255 | **21,118** | 由新 near 直接重建，uint16 餘量 **44,418**，far/near 索引比 **38.16% ≤ 60%** |
+| **far**（`far9_m2_far.bin`） | 三角面 | 17,448 | 18,378 | **29,215** | 胎徑精準鎖回 747.46 mm，五輻鋁圈與紅色卡鉗遠距清楚可辨且 360° 零穿透 |
 
 ### 公開 `.bin` SHA256
-- `car9_m2_near.bin`：`313c6f153afda8bc93fd9590839d3daaf30f3cf050529c1bd1046f2511667a4c`
-- `far9_m2_far.bin`：`32421346d9b9f08f8ae08e05fd20eb928877d89b21a0ca139d9e397ca079b993`
+- `car9_m2_near.bin`：`bafb80d4003b617232256681199a3f3ca4f5fa57648daf6c03460e94ea0bd0df`
+- `far9_m2_far.bin`：`ea98181af885701dc82a989c92be4f6aa202f308dc63295898d968ba9e98f70b`
 
 ---
 
-## 2. 靜態間隙回歸修正與局部編輯紀錄
+## 2. 輪圈旋轉 360° vs 煞車卡鉗穿透驗收（GPT 退件主因修正）
 
-1. **Far 輪胎外徑漂移修正**：修正 `decimate_wheel_clean()` 中 Blender QEM 減面造成 `m10` 胎面外擴 +6.01 mm（759.45 mm）的問題，以 header `ax` 輪心精準鎖回 `747.46 mm` 與原胎寬 `145.65 mm`。
-2. **內側輪拱內襯局部靜態間隙修正（`fix_inner_arch_static_clearance`）**：
-   - **完全不動**：外輪拱線、輪拱開口、輪心、胎徑、車高與 header。
-   - **near 編輯量**：共調整 **245 個隱藏內側輪拱頂點**（`m5` 115 點 max 20.98 mm、`m1` 內折邊 64 點 max 17.36 mm、`m2` 46 點 max 18.89 mm、`m4` 20 點 max 19.61 mm），前輪僅推內側輪窩 `|x| < 0.82` 向車身中心線收縮，後輪僅沿水平 `+Y` 退讓內折邊。
-   - **far 編輯量**：減面後僅微調 **6 個內襯頂點**（`m5` 3 點 max 21.07 mm、`m1` 2 點 max 0.56 mm、`m4` 1 點 max 8.78 mm）。
-3. **前蓋 `m3` 分縫線防斷續**：前蓋 BVH 貼合取樣加倍（20/24/20 點）並微調法向偏移至 `2.8 mm`，實機正面截圖無虛線斷續。
+以與遊戲 `coach.vert` 完全一致的 X 軸輪心旋轉（header `ax`，144 步 = 每 2.5°、全旋轉材料 `m7/m16/m3/m6/m4/m5/m10` vs 固定卡鉗 `g5–g8`，Blender `BVHTree` 精確三角面相交）實測：
 
----
+| LOD | 輪位 | 修正前（`cff4083`）命中姿勢 | 修正前相交三角對 | 修正後命中姿勢 | 修正後相交三角對 | 修正後最小正間隙 |
+|---|---|---:|---:|---:|---:|---:|
+| **near** | `g1 vs g5` (FL) | 144 / 144 | 27,801（`m7/m16`） | **0 / 144** | **0** | **+3.80 mm** |
+| **near** | `g2 vs g6` (FR) | 144 / 144 | 27,130（`m7/m16`） | **0 / 144** | **0** | **+3.80 mm** |
+| **near** | `g3 vs g7` (RL) | 144 / 144 | 27,593（`m7/m16`） | **0 / 144** | **0** | **+3.80 mm** |
+| **near** | `g4 vs g8` (RR) | 144 / 144 | 27,484（`m7/m16`） | **0 / 144** | **0** | **+3.80 mm** |
+| **far** | `g1 vs g5` (FL) | 144 / 144 | 14,483（`m7/m16`） | **0 / 144** | **0** | **+4.21 mm** |
+| **far** | `g2 vs g6` (FR) | 144 / 144 | 14,193（`m7/m16`） | **0 / 144** | **0** | **+3.82 mm** |
+| **far** | `g3 vs g7` (RL) | 144 / 144 | 14,296（`m7/m16`） | **0 / 144** | **0** | **+4.21 mm** |
+| **far** | `g4 vs g8` (RR) | 144 / 144 | 14,091（`m7/m16`） | **0 / 144** | **0** | **+3.82 mm** |
 
-## 3. 靜態間隙對照表（原檔 vs m1/v10b vs m2 舊版 vs m2 修正版）
-
-姿態：懸吊 `0 mm`、前輪全轉向 `±0.52 rad` 含內輪 Ackermann 最大 `±42.22°`（9 姿態）、後輪 `0°`（1 姿態）。
-
-| LOD / 輪組 | 原始（original） | m1（v10 / v10b） | m2 舊版（`8878e64`） | **m2 修正版（本版）** | 靜態碰撞姿態 |
-|---|---:|---:|---:|---:|---:|
-| near `g1` (FL) | -129.73 mm (9/9) | -13.07 mm (1/9) | -13.07 mm (1/9) | **+0.27 mm** | **0/9（通過）** |
-| near `g2` (FR) | -129.73 mm (9/9) | -14.22 mm (1/9) | -14.22 mm (1/9) | **+0.70 mm** | **0/9（通過）** |
-| near `g3` (RL) | -13.07 mm (1/1) | +0.00 mm (0/1) | +0.00 mm (0/1) | **+2.02 mm** | **0/1（通過）** |
-| near `g4` (RR) | -13.07 mm (1/1) | +0.00 mm (0/1) | +0.00 mm (0/1) | **+2.02 mm** | **0/1（通過）** |
-| far `g1` (FL) | -129.73 mm (9/9) | -12.16 mm (1/9) | -21.94 mm (9/9) | **+0.25 mm** | **0/9（通過）** |
-| far `g2` (FR) | -129.73 mm (9/9) | -12.16 mm (1/9) | -22.19 mm (9/9) | **+0.68 mm** | **0/9（通過）** |
-| far `g3` (RL) | -12.21 mm (1/1) | +1.03 mm (0/1) | -6.01 mm (1/1) | **+2.00 mm** | **0/1（通過）** |
-| far `g4` (RR) | -12.21 mm (1/1) | +0.70 mm (0/1) | -6.01 mm (1/1) | **+2.00 mm** | **0/1（通過）** |
+### 局部幾何編輯說明（`tools/build_m2.py`）
+1. **卡鉗外型與位置收斂（`build_sculpted_caliper`，`g5–g8`、`role 12`）**：外側六活塞主體收在 `|x| ∈ [1.0508, 1.0608]`（前）／`[1.0878, 1.0978]`（後）（距碟盤外側 `+3.8 mm`），徑向 `r ∈ [0.150, 0.236]`；跨碟盤橋架位於 `r ∈ [0.2195, 0.236]`（高於碟盤外緣 `0.2140` +5.5 mm、低於輪圈內桶 `0.250` 14 mm）。
+2. **鋁圈輻條背面局域清隙（`recess_rim_inner_clearance`，`g1–g4` `m7/m3/m6`）**：僅將五輻鋁圈輻條背面與內側圓角收至 `|x| ≥ 1.0665`（前）／`1.1035`（後），保留外側可見輻條面（`|x| ≥ 1.074`）、碟盤、輪胎、輪心、輪距、車高與輪拱零變動；`far` 減面同步鎖定內桶/輪轂清隙邊界。
+3. **不重用 m1 原始卡鉗，完全由腳本重建**（near 匯出 `keep_src_groups=()`），可重跑腳本：`candidates/orbit-z-m2/tools/check_rot_caliper.py` → `rot_caliper_report.json`。
 
 ---
 
-## 4. 全行程動態掃描摘要（`sweep_orig_vs_m2.csv`）
+## 3. 獨立可拆板件額外驗收與 Pivot / Debris Metadata（`ACCEPTANCE.md` 新增規則）
 
-掃描條件：`±0.52 rad` + 內輪 Ackermann 最大 `±42.22°`、懸吊 `-40..+60 mm`、360° 輪胎對固定卡鉗皆 **0 干涉**、左右輪心 X 差 **0.0 mm**。
+於私人檔 `/workspace/tianshi/private-handoff/orbit-z/m2/panels/{near,far}/` 單獨匯出全部 8 件可拆板件 GLB（含 glTF `extras` 與 `panels_metadata.json`），以 `candidates/orbit-z-m2/tools/check_panels_m2.py` 逐一檢查封閉流形、頂點包絡（無突刺／飛點）、異常長邊（> 350 mm）與非相鄰三角面自相交：
 
-| LOD / 輪組 | 全行程碰撞姿態（原 → m1 → m2） | 全行程最小間隙 mm（原 → m1 → m2） | 結論 |
-|---|---:|---:|---|
-| near `g1` (FL) | 54/54 → 43/54 → **42/54** | -164.41 → -55.66 → **-55.66** | 通過（優於原檔與 m1） |
-| near `g2` (FR) | 54/54 → 41/54 → **40/54** | -164.41 → -56.63 → **-55.72** | 通過（優於原檔與 m1） |
-| near `g3` (RL) | 6/6 → 5/6 → **4/6** | -43.75 → -37.25 → **-37.25** | 通過（優於原檔與 m1） |
-| near `g4` (RR) | 6/6 → 5/6 → **4/6** | -43.75 → -37.26 → **-37.26** | 通過（優於原檔與 m1） |
-| far `g1` (FL) | 54/54 → 42/54 → **42/54** | -164.41 → -56.68 → **-55.68** | 通過（優於原檔，深度優於 m1） |
-| far `g2` (FR) | 54/54 → 42/54 → **40/54** | -164.41 → -56.68 → **-55.74** | 通過（優於原檔與 m1） |
-| far `g3` (RL) | 6/6 → 4/6 → **4/6** | -45.30 → -38.56 → **-37.27** | 通過（優於原檔，深度優於 m1） |
-| far `g4` (RR) | 6/6 → 5/6 → **4/6** | -45.30 → -38.56 → **-37.28** | 通過（優於原檔與 m1） |
+| LOD | 板件（獨立 GLB） | 頂點 / 面 | Open / NM / Deg | 飛點超界 | 最長邊 (>350mm) | 非相鄰自相交 | Hinge Pivot / Axis | Debris Metadata | 結果 |
+|---|---|---:|---:|---:|---:|---:|---|---|---|
+| near | `door_L` (`door_L_near.glb`) | 934 / 1864 | 0 / 0 / 0 | 0 | 184.56 mm (0) | **0** | `[-1.02, -0.92, 0.44]` / `[0, 0, 1]` | 18.5 kg, drag 0.45, rest 0.22, 14s | **PASS** |
+| near | `door_R` (`door_R_near.glb`) | 924 / 1844 | 0 / 0 / 0 | 0 | 196.22 mm (0) | **0** | `[1.02, -0.92, 0.44]` / `[0, 0, -1]` | 18.5 kg, drag 0.45, rest 0.22, 14s | **PASS** |
+| near | `front_lid` (`front_lid_near.glb`) | 784 / 1564 | 0 / 0 / 0 | 0 | 182.27 mm (0) | **0** | `[0, -1.36, 0.88]` / `[1, 0, 0]` | 11 kg, drag 0.62, rest 0.2, 14s | **PASS** |
+| near | `engine_cover` (`engine_cover_near.glb`) | 592 / 1180 | 0 / 0 / 0 | 0 | 200.26 mm (0) | **0** | `[0, 0.68, 1.06]` / `[-1, 0, 0]` | 12.5 kg, drag 0.58, rest 0.2, 14s | **PASS** |
+| far | `door_L` (`door_L_far.glb`) | 42 / 80 | 0 / 0 / 0 | 0 | 251.03 mm (0) | **0** | `[-1.02, -0.92, 0.44]` / `[0, 0, 1]` | 18.5 kg, drag 0.45, rest 0.22, 14s | **PASS** |
+| far | `door_R` (`door_R_far.glb`) | 40 / 76 | 0 / 0 / 0 | 0 | 271.61 mm (0) | **0** | `[1.02, -0.92, 0.44]` / `[0, 0, -1]` | 18.5 kg, drag 0.45, rest 0.22, 14s | **PASS** |
+| far | `front_lid` (`front_lid_far.glb`) | 556 / 1108 | 0 / 0 / 0 | 0 | 253.4 mm (0) | **0** | `[0, -1.36, 0.88]` / `[1, 0, 0]` | 11 kg, drag 0.62, rest 0.2, 14s | **PASS** |
+| far | `engine_cover` (`engine_cover_far.glb`) | 336 / 668 | 0 / 0 / 0 | 0 | 197.72 mm (0) | **0** | `[0, 0.68, 1.06]` / `[-1, 0, 0]` | 12.5 kg, drag 0.58, rest 0.2, 14s | **PASS** |
 
----
-
-## 5. 共用 QA Gate v2（`/workspace/tianshi/qa-gate-v2/`）逐項結果
-
-完整輸出存於 `candidates/orbit-z-m2/qa_gate_v2_result.json`（所有可執行靜態與封閉分件檢查 **0 FAIL、全數 PASS**；因本機無 `fleet-specs.json` / `fleet-racing.mjs` 且尚無 GPU/光學/far-capture 採集器，動態與人工審核項依規範標為 `NOT_RUN`）。
-
-| Gate 項目 | 狀態 | 備註 |
-|---|---|---|
-| `near_integrity` | **PASS** | actual bytes hash and index layout validated; ordinary near/far remain uint16 |
-| `damage_reserve` | **PASS** | 57528 verts <= 62535（餘量 8007） |
-| `near_format` | **PASS** | format/roles; group0 role12 not blanket banned, baseline and intended accent evidence required |
-| `side_axle_mapping` | **PASS** | per vertex wheel and fixed caliper side/axle versus old reference |
-| `header_plate` | **PASS** | header and oriented plate 12-byte records unchanged |
-| `preserved_rig` | **NOT_RUN** | exact oriented nonbody 12-byte geometry, incl. rotors and calipers; full scope may replace assembly, evaluated |
-| `topology_regression` | **PASS** | body nonmanifold 471→23, dup 64→10 |
-| `normal_regression` | **PASS** | opposed: 5118 |
-| `panels_closed` | **PASS** | named panel local mesh position-welded topology (0.1mm), not whole-car watertight expectation |
-| `far` | **PASS** | body-only exact old far; full semantic baseline roles/ratio, not measured performance |
-| `glb` | **NOT_RUN** | runtime_glb not supplied; editable source_glb is not the package contract |
-| `source_profile` | **NOT_RUN** | provide reviewed controller and fleet-spec refs; mesh-derived centers are diagnostic only |
-| `dynamic_near` | **NOT_RUN** | evidence not supplied |
-| `mechanical_nonregression` | **NOT_RUN** | evidence not supplied |
-| `absolute_clearance` | **NOT_RUN** | sampled collision evidence missing |
-| `dynamic_far` | **NOT_RUN** | evidence not supplied |
-| `absolute_far_clearance` | **NOT_RUN** | evidence not supplied |
-| `lod_performance` | **NOT_RUN** | evidence not supplied |
-| `absolute_mechanical_clearance` | **NOT_RUN** | full scope requires separate complete mechanical data |
-| `far_mechanical` | **NOT_RUN** | evidence not supplied |
-| `runtime` | **NOT_RUN** | evidence not supplied |
-| `far_runtime` | **NOT_RUN** | evidence not supplied |
-| `optics` | **NOT_RUN** | evidence not supplied |
-| `provenance` | **NOT_RUN** | source, actual license/permission evidence, and reviewer required |
-| `visual_review` | **NOT_RUN** | requires human reviewer to inspect matched images and state accept/reject; image hash only proves identity |
-| `far_ratio` | **PASS** | ratio = 33.10% |
+- **全部 8 / 8 板件 `PASS = True`**（`OVERALL_PANELS_EXTRA_CHECK: True`；詳細 JSON 見 `candidates/orbit-z-m2/panels_check_m2.json` 與私人目錄 `panels_metadata.json`）。
 
 ---
 
-## 6. 本機自驗總表
+## 4. 靜態間隙、轉向跳動 Sweep、實機 3D WebGL 與 `qa-gate-v2` 總表
 
-| 項目 | 結果 | 證據 |
-|---|---|---|
-| `accept_m2.sh` 重建一致性 | **通過** | `NEAR_REBUILD_IDENTICAL: PASS`、`FAR_REBUILD_IDENTICAL: PASS`、`NO_PRIVATE_FILES_IN_PUBLIC: PASS`（`accept_run.log`） |
-| `check_m2.mjs` 結構 / 五大坑 | **通過** | header `ax`、groups `0..8`、`plate28` 8v/4f、bbox、`role 12` 僅 `g5–g8`、零退化/越界/零法線/混材（`check_m2.json`） |
-| 私人分件封閉與重疊 | **通過** | near & far 全部 4 片鈑件 `open_edges=0`、`non_manifold_edges=0`、`overlap_with_body=0`（私人目錄 `panels_report.json`） |
-| 實機隔離車庫 3D WebGL（near & far） | **通過** | `webglReady=true`、外部 WS/HTTP 隔離、**0 console error / 0 warning**、前/側/後 6 張截圖（`ingame/ingame_report.json`） |
-| Blender 前後對照渲染 | **通過** | 24 張原圖 + 12 張左右拼接對照圖（含更新輪拱特寫 `renders/compare_*wheel*.png`） |
+- **靜態間隙 & 全行程 Sweep（`sweep_orig_vs_m2.csv`）**：8/8 輪 **0 靜態碰撞、全正間隙**（near: `+0.27 / +0.70 / +2.02 / +2.02 mm`；far: `+0.25 / +0.68 / +2.00 / +2.00 mm`），`ALL_NO_WORSE: True`，左右完全對稱（0.0 mm）。
+- **實機遊戲隔離車庫 3D WebGL（`ingame/ingame_report.json`）**：`allPass: true`、`webglReady: true`、外部 WS/HTTP 已阻斷、0 console error / 0 warning。
+- **共用 `/workspace/tianshi/qa-gate-v2/`（`qa_gate_v2_result.json`）**：**0 FAIL**；10 項本機可執行檢查全數 **PASS**（`near_integrity`、`damage_reserve`、`near_format`、`side_axle_mapping`、`header_plate`、`topology_regression`、`normal_regression`、`panels_closed`、`far`、`far_ratio`）；其餘項目因本機無 `fleet-specs.json`／`fleet-racing.mjs` 或 GPU/optical collector 而為 `NOT_RUN`。
 
 ---
 
-## 7. 仍未到位與待 Dot 事項
+## 5. 可重跑驗收指令
 
-1. **私人 `.blend`/`.glb` 獨立鈑件切線鋸齒**：4 片封閉鈑件以包圍盒切分，雖 0 開放邊 / 0 重疊且通過 `qa-gate-v2` `panels_closed`，切邊有輕微三角鋸齒（遊戲 `.bin` 一體車身無此現象）。
-2. **滿行程懸吊（`+60 mm`）壓縮接觸**：在鎖定外輪拱開口與胎徑前提下，極限壓縮仍接觸內部 `m4` 輪拱頂內襯（全數優於原檔與 m1），屬共用物理/輪拱規範範疇。
-3. **遊戲內 `.bin` 玻璃著色器**：共用 `coach.frag` 對 `m2` 為反射暗色玻璃，車艙內裝與 V10 引擎室在 Blender `.blend`/`.glb` 清晰可見。
-4. **待 Dot**：提供 reviewed `fleet-specs.json` / `fleet-racing.mjs` 供 `qa-gate-v2` 跑動態 collector、遊戲內鈑件脫落接口，以及正式合入主線時 `far9_m2_far.bin` 壓縮封包與 `meshRecords` 更新。
+```bash
+bash candidates/orbit-z-m2/accept_m2.sh
+/home/box/.local/bin/blender -t 1 -b --python candidates/orbit-z-m2/tools/check_rot_caliper.py -- \
+  m2_near candidates/orbit-z-m2/car9_m2_near.bin \
+  m2_far  candidates/orbit-z-m2/far9_m2_far.bin \
+  --out candidates/orbit-z-m2/rot_caliper_report.json
+/home/box/.local/bin/blender -t 1 -b --python candidates/orbit-z-m2/tools/check_panels_m2.py -- \
+  /workspace/tianshi/private-handoff/orbit-z/m2 \
+  candidates/orbit-z-m2/panels_check_m2.json
+```

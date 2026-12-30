@@ -248,15 +248,30 @@ def decimate_wheel_clean(ob, ratio):
     wc = Vector((WHEEL_CENTERS[g].x, -ax_f if g in (1, 2) else ax_r, ax_rad))
     locked = set()
     is_tire = ('__m10_' in ob.name) or ('__m5_' in ob.name)
+    is_rim_or_barrel = ('__m7_' in ob.name) or ('__m3_' in ob.name) or ('__m6_' in ob.name)
+    is_front_w = g in (1, 2)
+    x_rot_max_w = 1.0475 if is_front_w else 1.0845
+    x_spk_min_w = 1.0640 if is_front_w else 1.1010
     orig_r_max = 0.0
     orig_x_min, orig_x_max = 1e9, -1e9
     for v in bm.verts:
         r = math.hypot(v.co.y - wc.y, v.co.z - wc.z)
+        ax_x = abs(v.co.x)
         if r > orig_r_max: orig_r_max = r
         if v.co.x < orig_x_min: orig_x_min = v.co.x
         if v.co.x > orig_x_max: orig_x_max = v.co.x
         if is_tire and r > 0.3695:
             locked.add(v.index)
+        # Lock rotor/hub/spoke-back/barrel clearance boundaries so QEM cannot bridge across caliper pocket!
+        if is_rim_or_barrel:
+            if ('__m3_' in ob.name):
+                # Lock inner barrel cylinder (r >= 0.22) so decimation chords cannot cut inside r=0.236
+                if r >= 0.220 or r <= 0.140:
+                    locked.add(v.index)
+            elif ('__m7_' in ob.name):
+                # Lock hub-spoke transition ring & rotor outer edge + spoke back plane
+                if r < 0.145 or (0.205 <= r <= 0.258 and ax_x <= x_spk_min_w + 0.004):
+                    locked.add(v.index)
     bm.free()
 
     vg = ob.vertex_groups.new(name="w_free")
@@ -321,26 +336,41 @@ for key, ratio in near_decim_plan.items():
 # ============================================================
 print("Step 2: Building sculpted 6-piston monobloc calipers (g5..g8, role 12)...")
 def build_sculpted_caliper(g_id):
+    """
+    Sculpted curved 6-piston monobloc caliper (role 12, fixed in g5..g8) with 0/144
+    rotational intersections against all rotating wheel parts (m7/m16/m3/m6):
+      - Rotor outer face sits at |x|=1.0470 (front) / 1.0840 (rear), outer radius r_max=0.2140.
+      - Outboard visible 6-piston housing: |x| in [1.0508, 1.0610] (front) / [1.0878, 1.0980] (rear),
+        r in [0.150, 0.236] (>= 3.8 mm clear of rotor face, >= 5.0 mm clear of spoke backs at 1.0665).
+      - Over-rotor bridge: r in [0.2195, 0.236], |x| in [1.005, 1.0525] (front) / [1.042, 1.0895] (rear)
+        (>= 5.5 mm above rotor r_max=0.2140, >= 14 mm below inner barrel r=0.250).
+    """
     is_front = g_id in (5, 6)
     side = -1.0 if g_id in (5, 7) else 1.0
-    wc = WHEEL_CENTERS[g_id - 4]
-    x_in  = side * (1.016 if is_front else 1.053)
-    x_out = side * (1.058 if is_front else 1.095)
-    r_in, r_out = 0.145, 0.214
-    ang_lo, ang_hi = -0.60, 0.60
+    ax_f, ax_r, ax_rad = struct.unpack_from('<fff', header, 8)
+    wc = Vector((WHEEL_CENTERS[g_id - 4].x, -ax_f if is_front else ax_r, ax_rad))
+
+    x_rot_clear = 1.0508 if is_front else 1.0878   # +3.8 mm clear of rotor outer face (1.0470 / 1.0840)
+    x_cal_out   = 1.0608 if is_front else 1.0978   # 10.0 mm thick sculpted outboard piston housing
+    x_bridge_in = 1.0050 if is_front else 1.0420   # top bridge inboard reach over rotor outer edge
+
+    r_in, r_out = 0.150, 0.236
+    r_bridge_in = 0.2195                            # +5.5 mm clear of rotor outer radius (0.2140)
+    ang_lo, ang_hi = -0.56, 0.56
     bm = bmesh.new()
 
-    def add_curved_segment(a0, a1, r0, r1, x0, x1, segs=8, chamfer=0.004):
+    def add_curved_segment(a0, a1, r0, r1, xa, xb, segs=8, chamfer=0.0022):
         rings = []
+        x0, x1 = side * xa, side * xb
+        xx0, xx1 = (x0, x1) if x0 < x1 else (x1, x0)
         for s in range(segs + 1):
             t = s / segs
             ang = a0 + (a1 - a0) * t
             ca, sa = math.cos(ang), math.sin(ang)
-            end_taper = 1.0 - 0.16 * ((2.0*t - 1.0)**4)
-            rr0 = r0 + (1.0 - end_taper) * 0.008
-            rr1 = r1 - (1.0 - end_taper) * 0.006
-            xx0, xx1 = (x0, x1) if x0 < x1 else (x1, x0)
-            c = min(chamfer, (xx1 - xx0)*0.25, (rr1 - rr0)*0.25)
+            end_taper = 1.0 - 0.14 * ((2.0*t - 1.0)**4)
+            rr0 = r0 + (1.0 - end_taper) * 0.005
+            rr1 = r1 - (1.0 - end_taper) * 0.004
+            c = min(chamfer, (xx1 - xx0)*0.24, (rr1 - rr0)*0.24)
             prof = [
                 (xx0 + c, rr0), (xx1 - c, rr0), (xx1, rr0 + c), (xx1, rr1 - c),
                 (xx1 - c, rr1), (xx0 + c, rr1), (xx0, rr1 - c), (xx0, rr0 + c),
@@ -349,8 +379,6 @@ def build_sculpted_caliper(g_id):
             for (px, pr) in prof:
                 py = wc.y + pr * ca
                 pz = wc.z + pr * sa
-                py = max(-1.337, min(-1.245, py)) if is_front else max(1.545, min(1.633, py))
-                pz = max(0.247, min(0.497, pz))
                 ring.append(bm.verts.new((px, py, pz)))
             rings.append(ring)
         for s in range(segs):
@@ -361,11 +389,14 @@ def build_sculpted_caliper(g_id):
         bm.faces.new(list(reversed(rings[0])))
         bm.faces.new(rings[-1])
 
-    add_curved_segment(ang_lo, ang_hi, r_in, r_out, x_in, x_out - side*0.005, segs=10, chamfer=0.0045)
-    for ang_c in (-0.34, 0.0, 0.34):
-        add_curved_segment(ang_c - 0.11, ang_c + 0.11, r_in + 0.012, r_out - 0.010,
-                           x_out - side*0.007, x_out, segs=3, chamfer=0.0025)
-    add_curved_segment(-0.46, 0.46, r_out - 0.014, r_out, x_out - side*0.008, x_out - side*0.001, segs=6, chamfer=0.002)
+    # 1. Main outboard sculpted caliper body (strictly outboard of rotor face)
+    add_curved_segment(ang_lo, ang_hi, r_in, r_out, x_rot_clear, x_cal_out - 0.0022, segs=10, chamfer=0.0020)
+    # 2. Three raised 6-piston housing bosses on outboard visible face
+    for ang_c in (-0.33, 0.0, 0.33):
+        add_curved_segment(ang_c - 0.10, ang_c + 0.10, r_in + 0.012, r_out - 0.014,
+                           x_cal_out - 0.0032, x_cal_out, segs=3, chamfer=0.0014)
+    # 3. Over-rotor monobloc bridge (strictly above rotor r_max=0.2140 and below inner barrel r=0.250)
+    add_curved_segment(-0.46, 0.46, r_bridge_in, r_out, x_bridge_in, x_rot_clear + 0.0015, segs=8, chamfer=0.0022)
 
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     bmesh.ops.triangulate(bm, faces=bm.faces)
@@ -385,6 +416,74 @@ def build_sculpted_caliper(g_id):
 
 for g_cal in (5, 6, 7, 8):
     build_sculpted_caliper(g_cal)
+
+def recess_rim_inner_clearance(objs_dict, lod_label):
+    """
+    Locally recess ONLY the inner back faces of rotating rim spokes & inner rim fillet
+    (m7, m3, m6 in g1..g4) so every non-rotor spoke/fillet vertex in r in [0.090, 0.258]
+    sits at |x| >= x_spoke_min (1.0665 front / 1.1035 rear, >= 5.7 mm clear of caliper
+    outer face), while leaving rotor (r <= 0.2145 & |x| <= 1.0472), outer visible rim
+    face (|x| >= 1.074), outer rim diameter, tire, hub center, and track width untouched.
+    """
+    ax_f, ax_r, ax_rad = struct.unpack_from('<fff', header, 8)
+    stats = {"lod": lod_label, "verts_moved": 0, "max_disp_mm": 0.0, "by_wheel": {}}
+    for wg in (1, 2, 3, 4):
+        is_front = wg in (1, 2)
+        side = -1.0 if wg in (1, 3) else 1.0
+        hy = -ax_f if is_front else ax_r
+        hz = ax_rad
+        x_rot_max   = 1.0472 if is_front else 1.0842
+        x_spoke_min = 1.0665 if is_front else 1.1035
+        x_bridge_lo = 0.9980 if is_front else 1.0350
+        w_cnt = 0; w_max = 0.0
+        for mid in (7, 3, 6):
+            ob = objs_dict.get((wg, mid))
+            if not ob: continue
+            me = ob.data
+            for v in me.vertices:
+                ax_x = abs(v.co.x)
+                r = math.hypot(v.co.y - hy, v.co.z - hz)
+                new_ax_x = ax_x
+                # A. Any spoke back-face vertex strictly outboard of rotor plane (|x| > x_rot_max)
+                #    across the full spoke span r in [0.080, 0.262] -> recess outward to x_spoke_min
+                if 0.080 <= r <= 0.262 and x_rot_max < ax_x < x_spoke_min:
+                    new_ax_x = x_spoke_min
+                # B. Spoke-to-barrel inner fillet strictly ABOVE rotor outer edge (r in [0.2155, 0.262])
+                #    that dips into the over-rotor bridge zone (|x| in [x_bridge_lo, x_spoke_min])
+                elif 0.2155 <= r <= 0.262 and x_bridge_lo <= ax_x < x_spoke_min:
+                    new_ax_x = x_spoke_min
+                if new_ax_x > ax_x + 1e-6:
+                    disp_mm = (new_ax_x - ax_x) * 1000.0
+                    v.co.x = side * new_ax_x
+                    w_cnt += 1
+                    if disp_mm > w_max: w_max = disp_mm
+            # C. Convexity guarantee: any spoke/rim polygon having a vertex on the spoke face
+            #    (|x| >= x_spoke_min - 0.002 and r >= 0.12) must keep all its vertices >= x_spoke_min
+            #    so no long spoke-to-hub edge can dip across the caliper clearance plane!
+            spoke_vi = set()
+            for poly in me.polygons:
+                vs = poly.vertices
+                if any(abs(me.vertices[vi].co.x) >= x_spoke_min - 0.002 and
+                       math.hypot(me.vertices[vi].co.y - hy, me.vertices[vi].co.z - hz) >= 0.12
+                       for vi in vs):
+                    for vi in vs:
+                        if abs(me.vertices[vi].co.x) < x_spoke_min and abs(me.vertices[vi].co.x) > (1.020 if is_front else 1.057):
+                            spoke_vi.add(vi)
+            for vi in sorted(spoke_vi):
+                v = me.vertices[vi]
+                ax_x = abs(v.co.x)
+                disp_mm = (x_spoke_min - ax_x) * 1000.0
+                v.co.x = side * x_spoke_min
+                w_cnt += 1
+                if disp_mm > w_max: w_max = disp_mm
+            me.update()
+        stats["by_wheel"][f"g{wg}"] = {"verts": w_cnt, "max_disp_mm": round(w_max, 2)}
+        stats["verts_moved"] += w_cnt
+        if w_max > stats["max_disp_mm"]: stats["max_disp_mm"] = round(w_max, 2)
+    print(f"RIM_INNER_CLEARANCE [{lod_label}]: moved={stats['verts_moved']} verts, max_disp={stats['max_disp_mm']:.2f}mm, by_wheel={stats['by_wheel']}")
+    return stats
+
+near_rim_fix = recess_rim_inner_clearance(objs, "near")
 
 # ============================================================
 # STEP 3: Sculpted Cabin Interior + Mid-Engine Bay
@@ -730,9 +829,16 @@ def save_private_with_closed_panels(tag, body_ob):
         'panel_front_lid__m1_paint': [],
         'panel_engine_cover__m1_paint': [],
     }
+    panel_out_dir = {
+        'panel_door_L__m1_paint':       Vector((-1.0, 0.0, 0.0)),
+        'panel_door_R__m1_paint':       Vector(( 1.0, 0.0, 0.0)),
+        'panel_front_lid__m1_paint':    Vector(( 0.0, 0.0, 1.0)),
+        'panel_engine_cover__m1_paint': Vector(( 0.0, 0.0, 1.0)),
+    }
+    bm_body.normal_update()
     for f in bm_body.faces:
         k = classify_face(f)
-        if k:
+        if k and f.normal.dot(panel_out_dir[k]) > 0.35:
             panel_faces[k].append(f)
 
     # Extract each panel's outer surface into its own bmesh and remove those faces from bm_body
@@ -817,78 +923,150 @@ def save_private_with_closed_panels(tag, body_ob):
         bm_p.verts.ensure_lookup_table()
         bm_p.faces.ensure_lookup_table()
 
-        # Compute centroid and shrink boundary vertices inward by 3.5 mm for clean physical gap (0 overlap!)
+        # Clean single-layer outer patch: subdivide any long edges (> 0.28 m), then build a
+        # watertight 2-sided closed shell via rigid inward translation (-3.0 mm * out_dir).
+        # If any non-adjacent self-intersection exists, drop offending outer faces and rebuild.
+        # Resolve any overlap with body_bvh_rem using ONLY uniform affine scale around centroid
+        # (+ tiny outward lift if needed), which strictly preserves 0 self-intersections!
+        panel_inward = {
+            'panel_door_L__m1_paint':       Vector(( 0.0030, 0.0, 0.0)),
+            'panel_door_R__m1_paint':       Vector((-0.0030, 0.0, 0.0)),
+            'panel_front_lid__m1_paint':    Vector(( 0.0,    0.0, -0.0030)),
+            'panel_engine_cover__m1_paint': Vector(( 0.0,    0.0, -0.0030)),
+        }.get(pname, Vector((0.0, 0.0, -0.0030)))
+        out_unit = -panel_inward.normalized()
+
+        def _non_adj_self_int(bm_chk):
+            bm_chk.verts.ensure_lookup_table()
+            bm_chk.faces.ensure_lookup_table()
+            bvh_c = BVHTree.FromBMesh(bm_chk)
+            fverts = [set(v.index for v in f.verts) for f in bm_chk.faces]
+            bad = []
+            for a, b in bvh_c.overlap(bvh_c):
+                if a < b and not (fverts[a] & fverts[b]):
+                    bad.append((a, b))
+            return bad
+
+        def _clean_largest_manifold(bm_shell):
+            bm_shell.verts.ensure_lookup_table()
+            bm_shell.edges.ensure_lookup_table()
+            bm_shell.faces.ensure_lookup_table()
+            # Drop non-manifold extra faces and pinched boundary vertices
+            for _ in range(4):
+                nm_f = set()
+                for e in bm_shell.edges:
+                    if len(e.link_faces) > 2:
+                        for f in list(e.link_faces)[2:]:
+                            nm_f.add(f)
+                # Pinched boundary vert: vertex with > 2 boundary edges
+                for v in bm_shell.verts:
+                    be = [e for e in v.link_edges if len(e.link_faces) == 1]
+                    if len(be) > 2:
+                        for f in v.link_faces:
+                            nm_f.add(f)
+                if not nm_f:
+                    break
+                bmesh.ops.delete(bm_shell, geom=list(nm_f), context='FACES')
+                lv = [v for v in bm_shell.verts if not v.link_faces]
+                if lv:
+                    bmesh.ops.delete(bm_shell, geom=lv, context='VERTS')
+            # Keep largest edge-connected component
+            vis = set(); comps = []
+            for f in bm_shell.faces:
+                if f in vis: continue
+                st = [f]; cp = []; vis.add(f)
+                while st:
+                    c = st.pop(); cp.append(c)
+                    for e in c.edges:
+                        if len(e.link_faces) == 2:
+                            for nf in e.link_faces:
+                                if nf not in vis:
+                                    vis.add(nf); st.append(nf)
+                comps.append(cp)
+            if len(comps) > 1:
+                comps.sort(key=len, reverse=True)
+                ks = set(comps[0])
+                df = [f for f in bm_shell.faces if f not in ks]
+                if df:
+                    bmesh.ops.delete(bm_shell, geom=df, context='FACES')
+                lv = [v for v in bm_shell.verts if not v.link_faces]
+                if lv:
+                    bmesh.ops.delete(bm_shell, geom=lv, context='VERTS')
+
+        def _build_closed_from_outer(bm_outer):
+            bm_s = bm_outer.copy()
+            bmesh.ops.triangulate(bm_s, faces=list(bm_s.faces))
+            bm_s.verts.ensure_lookup_table()
+            bm_s.edges.ensure_lookup_table()
+            bm_s.faces.ensure_lookup_table()
+            ov = list(bm_s.verts)
+            of = [tuple(f.verts) for f in bm_s.faces]
+            bd = []
+            for f in bm_s.faces:
+                for l in f.loops:
+                    if len(l.edge.link_faces) == 1:
+                        bd.append((l.vert, l.link_loop_next.vert))
+            imap = {v: bm_s.verts.new(v.co + panel_inward) for v in ov}
+            for fv in of:
+                try: bm_s.faces.new([imap[v] for v in reversed(fv)])
+                except ValueError: pass
+            for va, vb in bd:
+                try: bm_s.faces.new((vb, va, imap[va], imap[vb]))
+                except ValueError: pass
+            bmesh.ops.triangulate(bm_s, faces=list(bm_s.faces))
+            bmesh.ops.recalc_face_normals(bm_s, faces=list(bm_s.faces))
+            bm_s.verts.ensure_lookup_table()
+            bm_s.faces.ensure_lookup_table()
+            return bm_s
+
+        # Subdivide abnormally long edges (> 0.28 m) on outer shell
+        for _ in range(5):
+            long_e = [e for e in bm_p.edges if e.calc_length() > 0.28]
+            if not long_e:
+                break
+            bmesh.ops.subdivide_edges(bm_p, edges=long_e, cuts=1, use_grid_fill=False)
+            bmesh.ops.triangulate(bm_p, faces=list(bm_p.faces))
+
+        _clean_largest_manifold(bm_p)
+
+        # Iteratively prune any outer face that causes a non-adjacent self-intersection in the closed solid
+        bm_solid = None
+        for _iter in range(10):
+            bm_solid = _build_closed_from_outer(bm_p)
+            bad_pairs = _non_adj_self_int(bm_solid)
+            if not bad_pairs:
+                break
+            # Map bad triangles back to outer faces by nearest outer face center
+            bm_p.faces.ensure_lookup_table()
+            outer_centers = [(f, f.calc_center_median()) for f in bm_p.faces]
+            drop_outer = set()
+            for a, b in bad_pairs:
+                for fi in (a, b):
+                    fc = bm_solid.faces[fi].calc_center_median()
+                    best_f = min(outer_centers, key=lambda item: (item[1] - fc).length_squared)[0]
+                    drop_outer.add(best_f)
+            if not drop_outer or len(drop_outer) >= len(bm_p.faces) - 4:
+                break
+            bm_solid.free()
+            bmesh.ops.delete(bm_p, geom=list(drop_outer), context='FACES')
+            lv = [v for v in bm_p.verts if not v.link_faces]
+            if lv:
+                bmesh.ops.delete(bm_p, geom=lv, context='VERTS')
+            _clean_largest_manifold(bm_p)
+
+        bm_p.free()
+        bm_p = bm_solid
+
+        # Resolve any overlap with body_bvh_rem via uniform affine scale around centroid (+ tiny outward lift)
+        # Uniform affine transforms NEVER introduce self-intersections or lengthen edges!
         centroid = sum((v.co for v in bm_p.verts), Vector((0,0,0))) / max(1, len(bm_p.verts))
-        for _ in range(6):
-            # Check overlap with remaining body; pull any boundary vert that is within 2.5 mm of body toward centroid
-            moved = 0
-            for v in bm_p.verts:
-                loc, nor, idx, dist = body_bvh_rem.find_nearest(v.co)
-                if dist is not None and dist < 0.0045:
-                    dvec = centroid - v.co
-                    if dvec.length > 1e-6:
-                        v.co += dvec.normalized() * (0.0055 - dist)
-                        moved += 1
-            if moved == 0:
-                break
-
-        # Build watertight 2-sided closed shell: outer surface + inner offset (-4.5 mm) + bridged perimeter walls
-        bm_p.normal_update()
-        car_center = Vector((0.0, 0.0, 0.45))
-        orig_verts = list(bm_p.verts)
-        orig_faces = [tuple(f.verts) for f in bm_p.faces]
-        # Identify directed boundary edges (loop orientation around outer faces)
-        bdry_directed = []
-        for f in bm_p.faces:
-            for l in f.loops:
-                if len(l.edge.link_faces) == 1:
-                    bdry_directed.append((l.vert, l.link_loop_next.vert))
-
-        inner_map = {}
-        for v in orig_verts:
-            # Push inward toward car interior by 4.5 mm
-            n_out = v.normal.copy()
-            if n_out.length < 1e-6 or n_out.dot(v.co - car_center) < 0:
-                n_out = (v.co - car_center).normalized()
-            inner_map[v] = bm_p.verts.new(v.co - n_out * 0.0045)
-
-        for fv in orig_faces:
-            try:
-                bm_p.faces.new([inner_map[v] for v in reversed(fv)])
-            except ValueError:
-                pass
-
-        for (va, vb) in bdry_directed:
-            try:
-                bm_p.faces.new((vb, va, inner_map[va], inner_map[vb]))
-            except ValueError:
-                pass
-
-        bmesh.ops.triangulate(bm_p, faces=list(bm_p.faces))
-        bmesh.ops.recalc_face_normals(bm_p, faces=list(bm_p.faces))
-        bm_p.faces.ensure_lookup_table()
-        # Resolve any post-solidify overlap with body_bvh_rem -> strictly 0 overlapping triangle pairs!
-        for _it in range(25):
+        for _it in range(15):
             p_bvh = BVHTree.FromBMesh(bm_p)
-            pairs = p_bvh.overlap(body_bvh_rem)
-            if not pairs:
+            if not p_bvh.overlap(body_bvh_rem):
                 break
-            hit_verts = set()
-            for (fi_p, _fi_b) in pairs:
-                if fi_p < len(bm_p.faces):
-                    for v in bm_p.faces[fi_p].verts:
-                        hit_verts.add(v)
-            step = 0.004 if tag == "near" else 0.010
-            for v in hit_verts:
-                dvec = centroid - v.co
-                if dvec.length > 1e-6:
-                    v.co += dvec.normalized() * step
-                if tag == "far" and _it >= 4:
-                    # Gentle shrink toward panel centroid for coarse far panels until 0 overlap
-                    v.co = centroid + (v.co - centroid) * 0.96
-        bmesh.ops.recalc_face_normals(bm_p, faces=list(bm_p.faces))
-        bm_p.edges.ensure_lookup_table()
-
+            for v in bm_p.verts:
+                v.co = centroid + (v.co - centroid) * 0.988 + out_unit * 0.0012
+        bm_p.normal_update()
         open_e = sum(1 for e in bm_p.edges if len(e.link_faces) == 1)
         nonm_e = sum(1 for e in bm_p.edges if len(e.link_faces) != 2)
         p_bvh = BVHTree.FromBMesh(bm_p)
@@ -1029,7 +1207,7 @@ def fix_inner_arch_static_clearance(objs_dict, lod_label, target_margin=0.0030):
     return stats
 
 near_arch_fix = fix_inner_arch_static_clearance(objs, "near", target_margin=0.0028)
-near_v, near_t = export_bin_from_objs(OUT_NEAR_BIN, objs, keep_src_groups=(1, 2, 3, 4))
+near_v, near_t = export_bin_from_objs(OUT_NEAR_BIN, objs, keep_src_groups=())
 assert near_v <= 62535, f"NEAR verts {near_v} exceeds 62535!"
 near_panel_report = save_private_with_closed_panels("near", objs[(0, 1)])
 
@@ -1042,7 +1220,7 @@ for (g, m), ob in sorted(objs.items()):
         continue
     if g == 0:
         ratio = {
-            1: 0.14,   # paint: wheel arches & bbox locked
+            1: 0.12,   # paint: wheel arches & bbox locked
             2: 0.15,   # glass
             3: 0.16,   # shut lines
             4: 0.12,   # trim_4 + interior seats
@@ -1075,12 +1253,13 @@ for (g, m), ob in sorted(objs.items()):
         # Sculpted caliper LOD from M2 near caliper (~65 verts each)
         decimate_locked(ob, 0.28, lock_arch=False, lock_boundary=False, lock_bbox_extremes=False)
 
+far_rim_fix = recess_rim_inner_clearance(objs, "far")
 far_arch_fix = fix_inner_arch_static_clearance(objs, "far", target_margin=0.0032)
 far_v, far_t = export_bin_from_objs(OUT_FAR_BIN, objs, keep_src_groups=())
 far_panel_report = save_private_with_closed_panels("far", objs[(0, 1)])
 
 if PRIV_DIR and PRIV_DIR != "-":
     with open(os.path.join(PRIV_DIR, "panels_report.json"), "w") as fp:
-        json.dump({"near": near_panel_report, "far": far_panel_report, "interior_glass_min_mm": round(min_glass_dist*1000, 2), "arch_fix": {"near": near_arch_fix, "far": far_arch_fix}}, fp, indent=2)
+        json.dump({"near": near_panel_report, "far": far_panel_report, "interior_glass_min_mm": round(min_glass_dist*1000, 2), "arch_fix": {"near": near_arch_fix, "far": far_arch_fix}, "rim_fix": {"near": near_rim_fix, "far": far_rim_fix}}, fp, indent=2)
 
 print(f"DONE M2 BUILD: near=({near_v}v, {near_t}t), far=({far_v}v, {far_t}t)")

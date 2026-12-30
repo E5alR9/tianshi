@@ -1,0 +1,447 @@
+{
+  "near": {
+    "panel_door_L__m1_paint": {
+      "glb_file": "door_L_near.glb",
+      "sha256": "80f44bb54799e13ea6c007f2130ca7d48aad63e651b140c8dd2b2f76688f7986",
+      "verts": 934,
+      "tris": 1864,
+      "open_edges": 0,
+      "non_manifold_edges": 0,
+      "degenerate_tris": 0,
+      "envelope_outliers": 0,
+      "bbox_min": [
+        -1.0323,
+        -0.9126,
+        0.1771
+      ],
+      "bbox_max": [
+        -0.8783,
+        0.4766,
+        0.7136
+      ],
+      "median_edge_mm": 47.39,
+      "max_edge_mm": 184.56,
+      "abnormal_long_edges_gt350mm": 0,
+      "non_adjacent_self_intersections": 0,
+      "center_of_mass": [
+        -0.9516,
+        -0.1905,
+        0.4869
+      ],
+      "metadata": {
+        "part_id": "door_L",
+        "hinge_pivot": [
+          -1.02,
+          -0.92,
+          0.44
+        ],
+        "hinge_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "open_angle_rad": 1.05,
+        "detach_threshold_n": 18000.0,
+        "debris": {
+          "mass_kg": 18.5,
+          "drag": 0.45,
+          "restitution": 0.22,
+          "friction": 0.55,
+          "lifetime_s": 14.0
+        }
+      },
+      "pass": true
+    },
+    "panel_door_R__m1_paint": {
+      "glb_file": "door_R_near.glb",
+      "sha256": "570747dc7d40bd3b9923d6e75b15698c801564500d13bf9e6dfcd4be4519cf93",
+      "verts": 924,
+      "tris": 1844,
+      "open_edges": 0,
+      "non_manifold_edges": 0,
+      "degenerate_tris": 0,
+      "envelope_outliers": 0,
+      "bbox_min": [
+        0.8762,
+        -0.9211,
+        0.1736
+      ],
+      "bbox_max": [
+        1.0321,
+        0.4974,
+        0.7147
+      ],
+      "median_edge_mm": 48.69,
+      "max_edge_mm": 196.22,
+      "abnormal_long_edges_gt350mm": 0,
+      "non_adjacent_self_intersections": 0,
+      "center_of_mass": [
+        0.9507,
+        -0.1811,
+        0.4874
+      ],
+      "metadata": {
+        "part_id": "door_R",
+        "hinge_pivot": [
+          1.02,
+          -0.92,
+          0.44
+        ],
+        "hinge_axis": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "open_angle_rad": 1.05,
+        "detach_threshold_n": 18000.0,
+        "debris": {
+          "mass_kg": 18.5,
+          "drag": 0.45,
+          "restitution": 0.22,
+          "friction": 0.55,
+          "lifetime_s": 14.0
+        }
+      },
+      "pass": true
+    },
+    "panel_front_lid__m1_paint": {
+      "glb_file": "front_lid_near.glb",
+      "sha256": "3b02616e49d88edfd79cda3889a4b34d996392cd09297a35232db8904a0e1b12",
+      "verts": 784,
+      "tris": 1564,
+      "open_edges": 0,
+      "non_manifold_edges": 0,
+      "degenerate_tris": 0,
+      "envelope_outliers": 0,
+      "bbox_min": [
+        -0.5063,
+        -2.0332,
+        0.5993
+      ],
+      "bbox_max": [
+        0.5352,
+        -1.3802,
+        0.8428
+      ],
+      "median_edge_mm": 55.4,
+      "max_edge_mm": 182.27,
+      "abnormal_long_edges_gt350mm": 0,
+      "non_adjacent_self_intersections": 0,
+      "center_of_mass": [
+        -0.0024,
+        -1.6571,
+        0.7403
+      ],
+      "metadata": {
+        "part_id": "front_lid",
+        "hinge_pivot": [
+          0.0,
+          -1.36,
+          0.88
+        ],
+        "hinge_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "open_angle_rad": 0.85,
+        "detach_threshold_n": 15000.0,
+        "debris": {
+          "mass_kg": 11.0,
+          "drag": 0.62,
+          "restitution": 0.2,
+          "friction": 0.5,
+          "lifetime_s": 14.0
+        }
+      },
+      "pass": true
+    },
+    "panel_engine_cover__m1_paint": {
+      "glb_file": "engine_cover_near.glb",
+      "sha256": "130a365d96ad1d520442332bd4da22d2dbd312bc618b0f67c107e89c69d91f75",
+      "verts": 592,
+      "tris": 1180,
+      "open_edges": 0,
+      "non_manifold_edges": 0,
+      "degenerate_tris": 0,
+      "envelope_outliers": 0,
+      "bbox_min": [
+        -0.5056,
+        0.7221,
+        0.7751
+      ],
+      "bbox_max": [
+        0.512,
+        1.9511,
+        0.9013
+      ],
+      "median_edge_mm": 75.45,
+      "max_edge_mm": 200.26,
+      "abnormal_long_edges_gt350mm": 0,
+      "non_adjacent_self_intersections": 0,
+      "center_of_mass": [
+        0.0117,
+        1.4318,
+        0.8616
+      ],
+      "metadata": {
+        "part_id": "engine_cover",
+        "hinge_pivot": [
+          0.0,
+          0.68,
+          1.06
+        ],
+        "hinge_axis": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "open_angle_rad": 0.9,
+        "detach_threshold_n": 16000.0,
+        "debris": {
+          "mass_kg": 12.5,
+          "drag": 0.58,
+          "restitution": 0.2,
+          "friction": 0.5,
+          "lifetime_s": 14.0
+        }
+      },
+      "pass": true
+    }
+  },
+  "far": {
+    "panel_door_L__m1_paint": {
+      "glb_file": "door_L_far.glb",
+      "sha256": "188c542b51bce862524f5b784baf8434fc948c3593c6cece8c0c1d5ea1b428e0",
+      "verts": 42,
+      "tris": 80,
+      "open_edges": 0,
+      "non_manifold_edges": 0,
+      "degenerate_tris": 0,
+      "envelope_outliers": 0,
+      "bbox_min": [
+        -1.0032,
+        -0.331,
+        0.2087
+      ],
+      "bbox_max": [
+        -0.9357,
+        0.5924,
+        0.338
+      ],
+      "median_edge_mm": 90.88,
+      "max_edge_mm": 251.03,
+      "abnormal_long_edges_gt350mm": 0,
+      "non_adjacent_self_intersections": 0,
+      "center_of_mass": [
+        -0.9679,
+        0.0959,
+        0.2935
+      ],
+      "metadata": {
+        "part_id": "door_L",
+        "hinge_pivot": [
+          -1.02,
+          -0.92,
+          0.44
+        ],
+        "hinge_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "open_angle_rad": 1.05,
+        "detach_threshold_n": 18000.0,
+        "debris": {
+          "mass_kg": 18.5,
+          "drag": 0.45,
+          "restitution": 0.22,
+          "friction": 0.55,
+          "lifetime_s": 14.0
+        }
+      },
+      "pass": true
+    },
+    "panel_door_R__m1_paint": {
+      "glb_file": "door_R_far.glb",
+      "sha256": "20f723f59570927816725737662b50cef7889d5bc0c7913edb363cdb19b2f933",
+      "verts": 40,
+      "tris": 76,
+      "open_edges": 0,
+      "non_manifold_edges": 0,
+      "degenerate_tris": 0,
+      "envelope_outliers": 0,
+      "bbox_min": [
+        0.9232,
+        -0.3746,
+        0.2001
+      ],
+      "bbox_max": [
+        0.988,
+        0.51,
+        0.3417
+      ],
+      "median_edge_mm": 125.34,
+      "max_edge_mm": 271.61,
+      "abnormal_long_edges_gt350mm": 0,
+      "non_adjacent_self_intersections": 0,
+      "center_of_mass": [
+        0.9552,
+        0.0741,
+        0.2917
+      ],
+      "metadata": {
+        "part_id": "door_R",
+        "hinge_pivot": [
+          1.02,
+          -0.92,
+          0.44
+        ],
+        "hinge_axis": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "open_angle_rad": 1.05,
+        "detach_threshold_n": 18000.0,
+        "debris": {
+          "mass_kg": 18.5,
+          "drag": 0.45,
+          "restitution": 0.22,
+          "friction": 0.55,
+          "lifetime_s": 14.0
+        }
+      },
+      "pass": true
+    },
+    "panel_front_lid__m1_paint": {
+      "glb_file": "front_lid_far.glb",
+      "sha256": "3a01bd0ada6f88911ebe737722f9336b70fa2eda77a09c96e093fe3d595ca20f",
+      "verts": 556,
+      "tris": 1108,
+      "open_edges": 0,
+      "non_manifold_edges": 0,
+      "degenerate_tris": 0,
+      "envelope_outliers": 0,
+      "bbox_min": [
+        -0.6879,
+        -2.207,
+        0.5213
+      ],
+      "bbox_max": [
+        0.7247,
+        -1.297,
+        0.8512
+      ],
+      "median_edge_mm": 157.34,
+      "max_edge_mm": 253.4,
+      "abnormal_long_edges_gt350mm": 0,
+      "non_adjacent_self_intersections": 0,
+      "center_of_mass": [
+        0.0379,
+        -1.669,
+        0.7355
+      ],
+      "metadata": {
+        "part_id": "front_lid",
+        "hinge_pivot": [
+          0.0,
+          -1.36,
+          0.88
+        ],
+        "hinge_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "open_angle_rad": 0.85,
+        "detach_threshold_n": 15000.0,
+        "debris": {
+          "mass_kg": 11.0,
+          "drag": 0.62,
+          "restitution": 0.2,
+          "friction": 0.5,
+          "lifetime_s": 14.0
+        }
+      },
+      "pass": true
+    },
+    "panel_engine_cover__m1_paint": {
+      "glb_file": "engine_cover_far.glb",
+      "sha256": "b951bfb0ccc5580656428e7187397850f384574f65573cbce99842a0b147dc10",
+      "verts": 336,
+      "tris": 668,
+      "open_edges": 0,
+      "non_manifold_edges": 0,
+      "degenerate_tris": 0,
+      "envelope_outliers": 0,
+      "bbox_min": [
+        0.1019,
+        0.4764,
+        0.7151
+      ],
+      "bbox_max": [
+        0.8396,
+        1.7725,
+        0.9406
+      ],
+      "median_edge_mm": 132.28,
+      "max_edge_mm": 197.72,
+      "abnormal_long_edges_gt350mm": 0,
+      "non_adjacent_self_intersections": 0,
+      "center_of_mass": [
+        0.4422,
+        1.4935,
+        0.8793
+      ],
+      "metadata": {
+        "part_id": "engine_cover",
+        "hinge_pivot": [
+          0.0,
+          0.68,
+          1.06
+        ],
+        "hinge_axis": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "open_angle_rad": 0.9,
+        "detach_threshold_n": 16000.0,
+        "debris": {
+          "mass_kg": 12.5,
+          "drag": 0.58,
+          "restitution": 0.2,
+          "friction": 0.5,
+          "lifetime_s": 14.0
+        }
+      },
+      "pass": true
+    }
+  },
+  "all_pass": true,
+  "near_car_bbox": {
+    "min": [
+      -1.22,
+      -2.436,
+      -0.001
+    ],
+    "max": [
+      1.22,
+      2.468,
+      1.2396
+    ]
+  },
+  "far_car_bbox": {
+    "min": [
+      -1.22,
+      -2.436,
+      -0.001
+    ],
+    "max": [
+      1.22,
+      2.468,
+      1.2396
+    ]
+  }
+}

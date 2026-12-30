@@ -37,8 +37,8 @@
     "damage_reserve": {
       "status": "PASS",
       "detail": "near + 3000 <= 65535",
-      "vertices": 57528,
-      "remaining": 8007,
+      "vertices": 57404,
+      "remaining": 8131,
       "limit": 62535
     },
     "near_format": {
@@ -153,9 +153,9 @@
       "status": "PASS",
       "detail": "opposed average normal count; severe separately reported, threshold changes require visual review",
       "baseline": 5295,
-      "candidate": 5118,
+      "candidate": 308,
       "severe_baseline": 5044,
-      "severe_candidate": 4972
+      "severe_candidate": 210
     },
     "panels_closed": {
       "status": "PASS",
@@ -167,14 +167,14 @@
           "nonmanifold": 0,
           "same_direction_twice": 0,
           "degenerate": 0,
-          "faces": 2120
+          "faces": 1864
         },
         "panel_door_R__m1_paint": {
           "boundary": 0,
           "nonmanifold": 0,
           "same_direction_twice": 0,
           "degenerate": 0,
-          "faces": 2092
+          "faces": 1844
         },
         "panel_front_lid__m1_paint": {
           "boundary": 0,
@@ -197,7 +197,7 @@
       "detail": "body-only exact old far; full semantic baseline roles/ratio, not measured performance",
       "same_far": false,
       "errors": [],
-      "index_ratio": 0.3310085836909871,
+      "index_ratio": 0.38161607189508334,
       "missing_near_roles": {
         "1": [],
         "2": [],
@@ -272,7 +272,7 @@
     "far_ratio": {
       "status": "PASS",
       "detail": "far index count / near index count; independent of semantic role failures",
-      "ratio": 0.3310085836909871
+      "ratio": 0.38161607189508334
     }
   },
   "metrics": {
@@ -432,11 +432,11 @@
       }
     },
     "candidate_near": {
-      "sha256": "313c6f153afda8bc93fd9590839d3daaf30f3cf050529c1bd1046f2511667a4c",
-      "vertices": 57528,
+      "sha256": "bafb80d4003b617232256681199a3f3ca4f5fa57648daf6c03460e94ea0bd0df",
+      "vertices": 57404,
       "index_bytes": 2,
-      "indices": 229272,
-      "triangles": 76424,
+      "indices": 229668,
+      "triangles": 76556,
       "header": [
         1.4459999799728394,
         1.4359999895095825,
@@ -469,8 +469,8 @@
       "mixed_role": 0,
       "degenerate": 0,
       "zero_normals": 0,
-      "opposed": 5118,
-      "severe_opposed": 4972,
+      "opposed": 308,
+      "severe_opposed": 210,
       "role12_rotating": 0,
       "role12_body": 0,
       "plate_v": 8,
@@ -541,41 +541,41 @@
           ]
         },
         "5": {
-          "x_center_mm": -1037.0,
-          "radius_mm": 213.7179465073834,
-          "width_mm": 42.0,
-          "zmin_mm": 252.0,
-          "zmax_mm": 492.6,
+          "x_center_mm": -1032.9,
+          "radius_mm": 236.01371092525423,
+          "width_mm": 55.799999999999955,
+          "zmin_mm": 246.9,
+          "zmax_mm": 497.1,
           "roles": [
             12
           ]
         },
         "6": {
-          "x_center_mm": 1037.0,
-          "radius_mm": 213.7179465073834,
-          "width_mm": 42.0,
-          "zmin_mm": 252.0,
-          "zmax_mm": 492.6,
+          "x_center_mm": 1032.9,
+          "radius_mm": 236.01371092525423,
+          "width_mm": 55.799999999999955,
+          "zmin_mm": 246.9,
+          "zmax_mm": 497.1,
           "roles": [
             12
           ]
         },
         "7": {
-          "x_center_mm": -1074.0,
-          "radius_mm": 213.48970051195434,
-          "width_mm": 42.0,
-          "zmin_mm": 252.0,
-          "zmax_mm": 492.6,
+          "x_center_mm": -1069.9,
+          "radius_mm": 236.01374063937058,
+          "width_mm": 55.799999999999955,
+          "zmin_mm": 246.9,
+          "zmax_mm": 497.1,
           "roles": [
             12
           ]
         },
         "8": {
-          "x_center_mm": 1074.0,
-          "radius_mm": 213.48970051195434,
-          "width_mm": 42.0,
-          "zmin_mm": 252.0,
-          "zmax_mm": 492.6,
+          "x_center_mm": 1069.9,
+          "radius_mm": 236.01374063937058,
+          "width_mm": 55.799999999999955,
+          "zmin_mm": 246.9,
+          "zmax_mm": 497.1,
           "roles": [
             12
           ]
@@ -625,11 +625,11 @@
       }
     },
     "candidate_far": {
-      "sha256": "32421346d9b9f08f8ae08e05fd20eb928877d89b21a0ca139d9e397ca079b993",
-      "vertices": 17626,
+      "sha256": "ea98181af885701dc82a989c92be4f6aa202f308dc63295898d968ba9e98f70b",
+      "vertices": 21118,
       "index_bytes": 2,
-      "indices": 75891,
-      "triangles": 25297,
+      "indices": 87645,
+      "triangles": 29215,
       "header": [
         1.4459999799728394,
         1.4359999895095825,
@@ -662,8 +662,8 @@
       "mixed_role": 0,
       "degenerate": 0,
       "zero_normals": 0,
-      "opposed": 262,
-      "severe_opposed": 165,
+      "opposed": 308,
+      "severe_opposed": 213,
       "role12_rotating": 0,
       "role12_body": 0,
       "plate_v": 8,
@@ -734,41 +734,41 @@
           ]
         },
         "5": {
-          "x_center_mm": -1036.9,
-          "radius_mm": 214.59280186355045,
-          "width_mm": 41.799999999999955,
-          "zmin_mm": 253.1,
-          "zmax_mm": 491.5,
+          "x_center_mm": -1032.85,
+          "radius_mm": 236.40211679020123,
+          "width_mm": 55.700000000000045,
+          "zmin_mm": 247.2,
+          "zmax_mm": 496.8,
           "roles": [
             12
           ]
         },
         "6": {
-          "x_center_mm": 1036.9,
-          "radius_mm": 214.59280186355045,
-          "width_mm": 41.799999999999955,
-          "zmin_mm": 253.1,
-          "zmax_mm": 491.5,
+          "x_center_mm": 1032.9,
+          "radius_mm": 236.40211679020123,
+          "width_mm": 55.799999999999955,
+          "zmin_mm": 247.2,
+          "zmax_mm": 496.8,
           "roles": [
             12
           ]
         },
         "7": {
-          "x_center_mm": -1074.0,
-          "radius_mm": 213.00822126558194,
-          "width_mm": 42.0,
-          "zmin_mm": 252.6,
-          "zmax_mm": 492.0,
+          "x_center_mm": -1069.85,
+          "radius_mm": 236.4021472429576,
+          "width_mm": 55.700000000000045,
+          "zmin_mm": 247.2,
+          "zmax_mm": 496.8,
           "roles": [
             12
           ]
         },
         "8": {
-          "x_center_mm": 1074.0,
-          "radius_mm": 213.00822126558194,
-          "width_mm": 42.0,
-          "zmin_mm": 252.6,
-          "zmax_mm": 492.0,
+          "x_center_mm": 1069.9,
+          "radius_mm": 236.4021472429576,
+          "width_mm": 55.799999999999955,
+          "zmin_mm": 247.2,
+          "zmax_mm": 496.8,
           "roles": [
             12
           ]
