@@ -1,0 +1,433 @@
+{
+  "hubRole": 9,
+  "lods": {
+    "near": {
+      "before": {
+        "vertices": 51968,
+        "triangles": 60291,
+        "indexBits": 16,
+        "role12Total": 368,
+        "role12Wheels": 320,
+        "role12Calipers": 48,
+        "role12Other": 0,
+        "mixedRoleTriangles": 0,
+        "zeroNormals": 0
+      },
+      "after": {
+        "vertices": 51968,
+        "triangles": 60291,
+        "indexBits": 16,
+        "role12Total": 48,
+        "role12Wheels": 0,
+        "role12Calipers": 48,
+        "role12Other": 0,
+        "mixedRoleTriangles": 0,
+        "zeroNormals": 0
+      },
+      "changedHubVertices": 168,
+      "addedVertices": 0,
+      "normalRepairs": [],
+      "sourceSha256": "24007ba4e549887a5d917784186aa3e17240d1f50c08fe219ccc6057743bf6d9",
+      "sha256": "9995a27a9df5bf9fb46a389f116c4d61dd191c79b250d3af790a8d06b4cbbbfd",
+      "bytes": 985382
+    },
+    "far": {
+      "before": {
+        "vertices": 9316,
+        "triangles": 15738,
+        "indexBits": 16,
+        "role12Total": 80,
+        "role12Wheels": 48,
+        "role12Calipers": 32,
+        "role12Other": 0,
+        "mixedRoleTriangles": 0,
+        "zeroNormals": 10
+      },
+      "after": {
+        "vertices": 9328,
+        "triangles": 15738,
+        "indexBits": 16,
+        "role12Total": 32,
+        "role12Wheels": 0,
+        "role12Calipers": 32,
+        "role12Other": 0,
+        "mixedRoleTriangles": 0,
+        "zeroNormals": 0
+      },
+      "changedHubVertices": 36,
+      "addedVertices": 12,
+      "normalRepairs": [
+        {
+          "vertex": 4576,
+          "positionMm": [
+            0.0,
+            -2321.8,
+            78.0
+          ],
+          "parts": [
+            {
+              "vertex": 4576,
+              "normal": [
+                0,
+                -3,
+                127
+              ],
+              "faces": [
+                8586,
+                8587
+              ]
+            },
+            {
+              "vertex": 9316,
+              "normal": [
+                0,
+                3,
+                -127
+              ],
+              "faces": [
+                8700,
+                8701
+              ]
+            },
+            {
+              "vertex": 9317,
+              "normal": [
+                2,
+                127,
+                -6
+              ],
+              "faces": [
+                8584
+              ]
+            },
+            {
+              "vertex": 9318,
+              "normal": [
+                2,
+                -127,
+                6
+              ],
+              "faces": [
+                8698
+              ]
+            }
+          ]
+        },
+        {
+          "vertex": 4585,
+          "positionMm": [
+            0.0,
+            -2288.6,
+            127.0
+          ],
+          "parts": [
+            {
+              "vertex": 4585,
+              "normal": [
+                -4,
+                127,
+                8
+              ],
+              "faces": [
+                9298,
+                9299,
+                9308
+              ]
+            },
+            {
+              "vertex": 9319,
+              "normal": [
+                -4,
+                -127,
+                -8
+              ],
+              "faces": [
+                8942,
+                8943,
+                8952
+              ]
+            }
+          ]
+        },
+        {
+          "vertex": 4701,
+          "positionMm": [
+            0.0,
+            1505.0,
+            719.0
+          ],
+          "parts": [
+            {
+              "vertex": 4701,
+              "normal": [
+                0,
+                57,
+                -113
+              ],
+              "faces": [
+                6784
+              ]
+            },
+            {
+              "vertex": 9320,
+              "normal": [
+                0,
+                -57,
+                113
+              ],
+              "faces": [
+                8367
+              ]
+            }
+          ]
+        },
+        {
+          "vertex": 4721,
+          "positionMm": [
+            0.0,
+            2137.8,
+            122.0
+          ],
+          "parts": [
+            {
+              "vertex": 4721,
+              "normal": [
+                -32,
+                83,
+                91
+              ],
+              "faces": [
+                9646,
+                9648,
+                9649
+              ]
+            },
+            {
+              "vertex": 9321,
+              "normal": [
+                -32,
+                -83,
+                -91
+              ],
+              "faces": [
+                9776,
+                9778,
+                9779
+              ]
+            }
+          ]
+        },
+        {
+          "vertex": 4722,
+          "positionMm": [
+            0.0,
+            2111.3,
+            108.0
+          ],
+          "parts": [
+            {
+              "vertex": 4722,
+              "normal": [
+                0,
+                -124,
+                28
+              ],
+              "faces": [
+                10514,
+                10526
+              ]
+            },
+            {
+              "vertex": 9322,
+              "normal": [
+                0,
+                124,
+                -28
+              ],
+              "faces": [
+                11208,
+                11220
+              ]
+            }
+          ]
+        },
+        {
+          "vertex": 4723,
+          "positionMm": [
+            0.0,
+            2112.1,
+            185.0
+          ],
+          "parts": [
+            {
+              "vertex": 4723,
+              "normal": [
+                -23,
+                121,
+                31
+              ],
+              "faces": [
+                9646,
+                9647
+              ]
+            },
+            {
+              "vertex": 9323,
+              "normal": [
+                -23,
+                -121,
+                -31
+              ],
+              "faces": [
+                9776,
+                9777
+              ]
+            }
+          ]
+        },
+        {
+          "vertex": 4725,
+          "positionMm": [
+            0.0,
+            2160.6,
+            109.0
+          ],
+          "parts": [
+            {
+              "vertex": 4725,
+              "normal": [
+                -1,
+                50,
+                -117
+              ],
+              "faces": [
+                9650,
+                9651,
+                9778
+              ]
+            },
+            {
+              "vertex": 9324,
+              "normal": [
+                -1,
+                -50,
+                117
+              ],
+              "faces": [
+                9648,
+                9780,
+                9781
+              ]
+            }
+          ]
+        },
+        {
+          "vertex": 4727,
+          "positionMm": [
+            0.0,
+            2173.2,
+            421.0
+          ],
+          "parts": [
+            {
+              "vertex": 4727,
+              "normal": [
+                -2,
+                -127,
+                4
+              ],
+              "faces": [
+                10151,
+                10152,
+                10164
+              ]
+            },
+            {
+              "vertex": 9325,
+              "normal": [
+                -2,
+                127,
+                -4
+              ],
+              "faces": [
+                10843,
+                10844,
+                10856
+              ]
+            }
+          ]
+        },
+        {
+          "vertex": 4737,
+          "positionMm": [
+            0.0,
+            2176.6,
+            682.0
+          ],
+          "parts": [
+            {
+              "vertex": 4737,
+              "normal": [
+                0,
+                -127,
+                1
+              ],
+              "faces": [
+                10164,
+                10165
+              ]
+            },
+            {
+              "vertex": 9326,
+              "normal": [
+                0,
+                127,
+                -1
+              ],
+              "faces": [
+                10856,
+                10857
+              ]
+            }
+          ]
+        },
+        {
+          "vertex": 5808,
+          "positionMm": [
+            512.3,
+            -2225.2,
+            214.7
+          ],
+          "parts": [
+            {
+              "vertex": 5808,
+              "normal": [
+                -42,
+                119,
+                12
+              ],
+              "faces": [
+                12011
+              ]
+            },
+            {
+              "vertex": 9327,
+              "normal": [
+                40,
+                -120,
+                -14
+              ],
+              "faces": [
+                12012,
+                12014
+              ]
+            }
+          ]
+        }
+      ],
+      "sourceSha256": "15ade9a79fc0ca132f8cf69a7dfd758822d67b5c0c84de98a34057bc8f8c8542",
+      "sha256": "163cad805916f9610fd3d0f064105bc7fd51b3d279d6c7ef802fe839858e005c",
+      "bytes": 206384
+    }
+  }
+}

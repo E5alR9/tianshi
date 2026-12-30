@@ -9,6 +9,20 @@ const server=http.createServer((req,res)=>{
  try{u=decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname)}catch{res.writeHead(400);res.end();return}
  if(u==='/favicon.ico'){res.writeHead(204);res.end();return}
  const rel=u==='/'?'index.html':u.replace(/^\/+/,'');
+ if(rel==='packages.js'){
+  const src=fs.readFileSync(path.join(REPO,'packages.js'),'utf8');
+  const marker='async function read(key,partial=false){';
+  if(src.split(marker).length!==2){res.writeHead(500);res.end('P1 loader override failed');return}
+  const hook=marker+"if(key==='media/car19.bin'||key==='media/far19.bin'){const name=key==='media/car19.bin'?'p1_near.bin':'p1_far.bin';const r=await fetch('/__p1_candidate__/'+name,{cache:'no-store'});if(!r.ok)throw Error('P1 candidate load failed');return await r.blob();}";
+  const body=Buffer.from(src.replace(marker,hook));
+  res.writeHead(200,{'Content-Type':MIME['.js'],'Content-Length':body.length,'Cache-Control':'no-store'});
+  res.end(body);return;
+ }
+ if(rel==='__p1_candidate__/p1_near.bin'||rel==='__p1_candidate__/p1_far.bin'){
+  const name=path.basename(rel),body=fs.readFileSync(path.join(ROOT,'output',name));
+  res.writeHead(200,{'Content-Type':'application/octet-stream','Content-Length':body.length});
+  res.end(body);return;
+ }
  const full=path.resolve(REPO,rel);
  if(!full.startsWith(REPO+path.sep)||rel.split('/').includes('.git')){res.writeHead(403);res.end();return}
  fs.stat(full,(err,st)=>{
@@ -43,7 +57,7 @@ const server=http.createServer((req,res)=>{
   page.on('response',r=>{
    const u=r.url().replace('http://127.0.0.1:'+port,'');
    if(r.status()>=400)log.httpErrors.push({url:u,status:r.status()});
-   if(/Start-19\.bin|Mesh-3\.bin/.test(u))log.loaded.push({url:u,status:r.status()});
+   if(/Start-19\.bin|Mesh-3\.bin|__p1_candidate__/.test(u))log.loaded.push({url:u,status:r.status()});
   });
   const cdp=await page.createCDPSession();
   await cdp.send('Network.enable');

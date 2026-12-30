@@ -118,7 +118,7 @@ def travel_limits(w,front):
  return dict(compressionMm=mm(best),reboundMm=mm(droop),at=args)
 
 def load(lod):
- b=(ROOT/'extracted'/f'{lod}.bin').read_bytes()
+ b=(ROOT/'output'/f'p1_{lod}.bin').read_bytes()
  M=parse(b)
  assert write(M)==b,'roundtrip mismatch'
  M['bytes']=b

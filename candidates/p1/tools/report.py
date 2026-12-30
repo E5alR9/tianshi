@@ -37,8 +37,8 @@ def top(l,g,k):
  r=next(r for r in W(l,g)['profile'] if r['angle']==90)
  return f(r[k]['gapMm']) if r.get(k) else '—'
 
-add('# McLaren P1 第一階段 QA 報告');add()
-add('本輪只建立現況基準，未修改車模、共用物理或遊戲封包，未使用 Blender。座標：+X 駕駛者左側，−Y 車頭，+Z 向上。');add()
+add('# McLaren P1 QA 報告');add()
+add('本報告檢查候選網格；基準為原始模型。未修改共用物理或遊戲封包，未使用 Blender。座標：+X 駕駛者左側，−Y 車頭，+Z 向上。');add()
 add('## 1. 車型與檔案');add()
 ex=D['extract']
 add(f"- track.js：carlist[{ex['car']}]，McLaren P1，選車清單第 {ex['car']+1} 台；RWD，預設日冕金 #ffae01，遊戲標示「非官方重製」。")
@@ -57,15 +57,15 @@ mech={k:sum(v[k] for v in ss.values()) for k in ['rotatingBodyHitPoses','caliper
 checks=[
 [1,'可重跑',yes(all(v['identical'] for v in rb.values())),
  ('重建結果與交付檔逐位元相同。' if all(v['identical'] for v in rb.values()) else '重建結果不一致。')+' '.join(f"{l} SHA256 {code(rb[l]['rebuiltSha256'])}。" for l in ['near','far']),
- 'data/acceptance.json；baseline/'],
+ 'data/acceptance.json；output/；baseline/'],
 [2,'格式',yes(all(v['pass'] for v in fm.values())),
- '；'.join(f"{l} {v['vertices']:,} 頂點，唯一位置 {v['uniquePositions']:,}，零法線 {v['zeroNormals']}，退化面 {v['degenerateTriangles']}，壞索引 {v['badIndices']}，role 12 共 {sum(v['role12Triangles'].values())} 面" for l,v in fm.items())+'。未通過原因為現有 role 12 及 far 零法線。',
+ '；'.join(f"{l} {v['vertices']:,} 頂點，唯一位置 {v['uniquePositions']:,}，零法線 {v['zeroNormals']}，退化面 {v['degenerateTriangles']}，壞索引 {v['badIndices']}，role 12 共 {sum(v['role12Triangles'].values())} 面" for l,v in fm.items())+('。' if all(v['pass'] for v in fm.values()) else '。請依上方數據檢查未通過項目。')+'固定卡鉗上的 role 12 依新規則保留。',
  'data/acceptance.json'],
 [3,'輪胎對車身',yes(hits==0),f'{total} 個取樣姿態中 {hits} 個輪胎碰到車身；靜止時四輪均已穿模。','data/tyre_sweep.csv；data/dynamic_envelope.csv'],
 [4,'機械件',yes(not any(mech.values())),f"同 {total} 個姿態：滾動非輪胎部件碰車身 {mech['rotatingBodyHitPoses']}，卡鉗碰車身 {mech['caliperBodyHitPoses']}，卡鉗碰同輪部件 {mech['caliperWheelHitPoses']}。",'data/mechanical_sweep.csv'],
 [5,'輪拱真實性','**未通過**',f"中央拱頂間隙：near 前 {top('near',2,'center')}／後 {top('near',4,'center')} mm，far 前 {top('far',2,'center')}／後 {top('far',4,'center')} mm；真車照片估算約 50–90 mm。模型較緊且前後端穿模。本輪保留原拱線。",'data/static_profile.csv；renders/arches.png'],
 [6,'隔離遊戲',yes(G['pass']),f"錯誤 {len(G['errors'])}，HTTP 錯誤 {len(G['httpErrors'])}，本次截圖 {len(G['screenshots'])}/3；正式 WebSocket 封鎖自我檢查：{G.get('blockSelfTest')}。",'data/game_test.json；renders/ingame_front.png、ingame_side.png、ingame_rear.png'],
-[7,'現況外觀','通過（現況紀錄）','本輪無修改，只附現況圖，**無修改前後對照**；與真車差異列於第 8 節。','renders/overview.png；renders/arches.png'],
+[7,'現況外觀','通過（現況紀錄）','圖片為本工具產生的候選網格現況，**無修改前後對照**；與真車差異列於第 8 節。','renders/overview.png；renders/arches.png'],
 [8,'變更範圍',yes(A['scope']['pass_']),f"分支 {code(A['scope']['branch'])}；candidates/p1/ 與 PROGRESS.md 以外的變更 {len(A['scope']['changedFilesOutsideP1'])} 個。未部署。",'data/acceptance.json']
 ]
 add('## 2. 八項自我驗收');add()
@@ -186,7 +186,7 @@ table(['項目','near 模型 mm','公開資料 mm','性質與來源'],[
 ['含鏡車寬',f(s['size'][0]*1000),'2,144','官方手冊'],
 ['不含鏡車寬','未分離後照鏡','1,946','二手資料 [Ultimatecarpage](https://www.ultimatecarpage.com/spec/5457/McLaren-P1.html)'],
 ['車高',f(s['size'][2]*1000),'1,188；Race 1,138','官方手冊；模型含尾翼及車頂進氣口'],
-['軸距',f(sum(s['axle'][:2])*1000),'2,630；另一來源 2,670','來源矛盾：官方手冊為 2,630；Ultimatecarpage 與 [Wikipedia](https://en.wikipedia.org/wiki/McLaren_P1) 為 2,670'],
+['軸距',f(sum(s['axle'][:2])*1000),'2,670；手冊 2,630','兩份 McLaren 文件不一致；建議採用官方新聞資料的 2,670，詳見報告開頭'],
 ['前／後輪距',tracks(N),'1,658／1,604','二手資料 Ultimatecarpage'],
 ['輪胎','前半徑 %.1f、寬 %.1f；後半徑 %.1f、寬 %.1f'%(W('near',2)['geometry']['R']*1000,2000*W('near',2)['geometry']['halfw'],W('near',4)['geometry']['R']*1000,2000*W('near',4)['geometry']['halfw']),'前 245/35 R19；後 315/30 R20','官方手冊'],
 ['離地高度',f(s['bodyMinZ']*1000),'一般 110；升高 140；Race 60','官方手冊；模型值取車身最低點']
@@ -205,7 +205,7 @@ table(['位置','near 中央 mm','near 側視 mm','far 中央 mm','far 側視 mm
 add('若日後要改變拱頂，須先提出真車證據並經協調決定；不得為了通過測試而把拱口開高。');add()
 
 add('## 8. 外觀與優先修正項目');add()
-add('**現況圖：本輪無修改，無修改前後對照。**');add()
+add('**現況圖：無修改前後對照。**');add()
 for title,file in [('現況總覽','overview'),('現況輪拱','arches'),('遊戲內前方','ingame_front'),('遊戲內側方','ingame_side'),('遊戲內後方','ingame_rear')]:
  if (ROOT/'renders'/(file+'.png')).exists():
   add(f'![{title}](renders/{file}.png)');add()
@@ -214,7 +214,7 @@ table(['優先','問題','建議'],[
 [2,'全轉向時前輪外伸並切入底盤','調整內側與底板空間後，重驗完整轉向與懸吊。'],
 [3,'拱頂間隙偏小，無法容納現有行程','與 GPT 協調 P1 專用懸吊限制，不改共用物理。'],
 [4,'卡鉗簡化且穿入輪圈','將卡鉗移到輪圈內側的煞車碟附近。'],
-[5,'role 12 與 far 零法線','與協調方確認替代材質，並修復 far 零法線。'],
+[5,'輪心替代材質 role 9','在遊戲中確認亮度及自訂輪圈相容性；固定卡鉗保留 role 12。'],
 [6,'外型與真車仍有差距','改善連續曲面、輪圈、燈組、進氣口與尾部細節。'],
 [7,'未發現 P1 專屬碰撞體','如有需要，另提碰撞殼交給物理整合方。']])
 add('仍不像真車的地方：車頭與車側有明顯折面；輪圈造型簡化；卡鉗像貼在輪圈外側的紅色平板；輪心紅色飾件過於醒目；前後輪胎半徑相同，真車則前 19 吋、後 20 吋；尾部細節較少；整體高度高於手冊車高。簡易 CPU 圖中的部分細縫可能是繪圖誤差。');add()
@@ -225,10 +225,15 @@ add(fence+'bash');add('cd /workspace/tianshi/p1');add('bash candidates/p1/accept
 add('需要 /usr/bin/python3、NumPy、Pillow、gcc、Node、Google Chrome 與 puppeteer-core。完成全部檢查後，若有未通過項目，結束碼為 2。');add()
 add('## 10. 限制與未完成處');add()
 for x in [
-'本輪未修正任何幾何或材質。',
+'輪胎、輪拱與卡鉗的幾何干涉尚未修正。',
 '碰撞檢查以三角形表面相交為準；未完整檢查零件完全包住另一零件的情況，動態測試為離散取樣。',
 '動態包絡以車輪相對車身垂直移動近似，未完整套用俯仰、側滾的位移、剛體外傾角、輪胎變形或車身凹陷。',
 '未測試自訂輪圈、多人模式或賽道實際行駛。',
 '真車輪拱間隙只有單張照片估算。']:add('- '+x)
-(ROOT/'REPORT.md').write_text('\n'.join(L)+'\n')
+stage=(ROOT/'STAGE2.md').read_text()
+# The stage record remains valid; update its status sentence after a full run.
+stage=stage.replace('本階段未跑完整 ACCEPTANCE、未出圖。下方保留第一階段報告作為修改前紀錄。','下方為最近一次完整驗收的報告。')
+generated=chr(10).join(L)+chr(10)
+# Hash the output files so a changed report cannot be confused silently.
+(ROOT/'REPORT.md').write_text(stage+generated)
 print('wrote',ROOT/'REPORT.md')

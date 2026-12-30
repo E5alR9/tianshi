@@ -5,7 +5,15 @@ REPO="$(cd "$ROOT/../.." && pwd)"
 cd "$REPO"
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
 PY=/usr/bin/python3
-node "$ROOT/tools/extract.mjs" "$REPO" "$ROOT/extracted"
+if [[ "$#" -eq 1 && "$1" == "--build-only" ]]; then
+  "$PY" "$ROOT/tools/build.py"
+  "$PY" "$ROOT/tools/build.py" --check
+  exit 0
+elif [[ "$#" -ne 0 ]]; then
+  echo "Usage: $0 [--build-only]" >&2
+  exit 64
+fi
+"$PY" "$ROOT/tools/build.py" --stage
 nice -n 10 "$PY" "$ROOT/tools/qa.py"
 nice -n 10 "$PY" "$ROOT/tools/acceptance.py"
 nice -n 10 "$PY" "$ROOT/tools/render.py"

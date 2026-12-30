@@ -4,10 +4,12 @@ from pathlib import Path
 sys.dont_write_bytecode=True
 import numpy as np
 import qa
+import build
 from PIL import Image,ImageDraw,ImageChops
 
 ROOT=qa.ROOT;REPO=qa.REPO;DATA=qa.DATA
 BASE='7104ab9fa16b1f8a2e1c9ae71b407ffef2698b89'
+SYNCED='6f4e82f95481a1f1e4507478b2afa3917fc6cd7a'
 def sha(b):return hashlib.sha256(b).hexdigest()
 def git(*args,check=True):
  p=subprocess.run(['git','-C',str(REPO),*args],capture_output=True,text=True)
@@ -27,16 +29,16 @@ with tempfile.TemporaryDirectory(prefix='p1-rebuild-') as td:
  A['rebuild']={}
  for lod in ['near','far']:
   raw=(Path(td)/(lod+'.bin')).read_bytes()
-  rebuilt=qa.write(qa.parse(raw))
-  (ROOT/'extracted'/(lod+'.bin')).write_bytes(rebuilt)
-  delivered=(ROOT/'baseline'/f'p1_{lod}.bin').read_bytes()
+  rebuilt,_=build.build(raw,lod)
+  (ROOT/'extracted'/(lod+'_built.bin')).write_bytes(rebuilt)
+  delivered=(ROOT/'output'/f'p1_{lod}.bin').read_bytes()
   rec=D['extract']['meshes'][lod]
   # Compare the input package with the fixed original main tree.
   pkg=rec['package']
   original=subprocess.check_output(['git','-C',str(REPO),'show',f'{BASE}:{pkg}'])
   assert hashlib.sha256(original).digest()==hashlib.sha256((REPO/pkg).read_bytes()).digest(),pkg
   A['rebuild'][lod]=dict(rebuiltSha256=sha(rebuilt),deliveredSha256=sha(delivered),
-    identical=rebuilt==delivered==raw,bytes=len(raw),sourcePackage=pkg,sourceMatchesMain=True)
+    identical=rebuilt==delivered==qa.load(lod)['bytes'],bytes=len(raw),sourcePackage=pkg,sourceMatchesMain=True)
 
 A['format']={}
 tire_rows=[];mech_rows=[]
@@ -66,7 +68,7 @@ for lod in ['near','far']:
   unusedVertices=int(len(p)-len(np.unique(I))))
  f['pass']=bool(f['headerOk'] and f['groups']==list(range(9)) and f['plateTriangles']==4 and
    f['plateUsedVertices']==8 and (lod!='far' or (len(p)<=65535 and M['width']==2)) and
-   f['zeroNormals']==0 and f['degenerateTriangles']==0 and f['badIndices']==0 and not role12 and bboxdelta==0)
+   f['zeroNormals']==0 and f['degenerateTriangles']==0 and f['badIndices']==0 and all(int(g) in (5,6,7,8) for g in role12) and bboxdelta==0)
  A['format'][lod]=f
 
  L=float(sum(M['ax'][:2]))
@@ -142,10 +144,10 @@ for lod in ['near','far']:
 A['sweepSummary']=summary
 
 A['appearance']=dict(geometryChanged=False,
- note='本輪沒有修改車模；只附現況圖，無修改前後對照。',
+ note='本階段只修改輪心材質與 far 零法線；圖片為修改前紀錄，待下次驗收更新。',
  files=['candidates/p1/renders/overview.png','candidates/p1/renders/arches.png'])
 
-changed=set(git('diff','--name-only',BASE).splitlines())
+changed=set(git('diff','--name-only',SYNCED).splitlines())
 changed.update(git('ls-files','--others','--exclude-standard').splitlines())
 outside=sorted(x for x in changed if x and x!='PROGRESS.md' and not x.startswith('candidates/p1/'))
 branch=git('branch','--show-current')
