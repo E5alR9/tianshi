@@ -34,6 +34,16 @@ const lounge=(()=>{
   if(map.size>capacity)map.delete(map.keys().next().value);
   return value
  }
+ const packedCards=new Map();
+ async function defaultCard(model){
+  const key='media/card'+model+'.webp';
+  if(typeof packed!=='undefined'&&packed.has(key)){
+   let pending=packedCards.get(model);
+   if(!pending){pending=packed.read(key,true).then(b=>URL.createObjectURL(b)).catch(e=>{packedCards.delete(model);throw e});packedCards.set(model,pending)}
+   return pending
+  }
+  return assets.url(key)
+ }
  function portrait(model,color){
   return cached(portraits,model+color,40,async()=>{
    const draw=await cached(models,model,8,async()=>{
@@ -83,18 +93,16 @@ const lounge=(()=>{
   connection('');
   dialog(title,`<div class="netBody">${html}</div>`,back);
   if(layout)wideNetDialog(layout);
-  for(const img of $('panel').querySelectorAll('img[data-paint]')){
-   portrait(Number(img.dataset.model),img.dataset.paint).then(src=>{
-    if(img.isConnected)img.src=src
-   }).catch(()=>{if(img.isConnected)img.src=fleet.children[Number(img.dataset.model)].querySelector('img').src})
+  for(const img of $('panel').querySelectorAll('.netDriver img[data-model]')){
+   const model=Number(img.dataset.model),color=img.dataset.paint;
+   const pending=color?portrait(model,color).catch(()=>defaultCard(model)):defaultCard(model);
+   pending.then(src=>{if(img.isConnected&&src)img.src=src}).catch(()=>{if(img.isConnected)img.removeAttribute('src')})
   }
  }
  function driver(style){
   const n=Number.isInteger(style.model)&&carlist[style.model]?style.model:0;
   const swatch=/^#[0-9a-f]{6}$/i.test(style.paint)?style.paint:carlist[n].color;
-  const image=fleet.children[n].querySelector('img').src;
-  const attr=swatch.toLowerCase()===carlist[n].color.toLowerCase()?`src="${esc(image)}"`:
-   `data-model="${n}" data-paint="${swatch.toUpperCase()}"`;
+  const attr=`data-model="${n}"`+(swatch.toLowerCase()===carlist[n].color.toLowerCase()?'':` data-paint="${swatch.toUpperCase()}"`);
   return `<img alt="" ${attr}><div class="netCar"><strong>${esc(style.plate)}</strong><small><i style="background:${swatch}"></i>${esc(carlist[n].full)}</small></div>`;
  }
  function randomMatch(laps=1,x5Queue=0,e30Queue=0){lastCode='';online.connect({kind:'matchAny',mode:0,lapsTarget:[1,2,3,5,10].includes(laps)?laps:1,x5Queue,e30Queue})}
