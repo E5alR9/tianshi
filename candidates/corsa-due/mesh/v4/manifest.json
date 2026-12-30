@@ -1,31 +1,35 @@
 {
   "near": {
     "source_sha256": "a0dda37ef2bd5e3e8fd9f8ff9cd22fe5672c849f614449a681d6a0c4cd3ad242",
-    "sha256": "8c0773e6855d220c32dbf4ef77e8b429c16bdeb0dc0ea67412f2a5cd59394715",
+    "sha256": "2db20720fcb89ebf77d0f204ddf0d8ae11a65d477e4b29518e594eb07772c432",
     "vertices_before": 56840,
-    "vertices_after": 61108,
+    "vertices_after": 61234,
     "triangles_before": 78688,
     "triangles_after": 82672,
     "added_procedural_verts": 4268,
     "added_procedural_tris": 3984,
     "wheels": {
-      "rotor_verts_to_role11": 5280
+      "rotor_tris_to_role11": 4608
     },
     "interior": {
-      "leather_19": 40,
-      "alcantara_16": 719
+      "leather_19_tris": 78,
+      "alcantara_16_tris": 1042
     },
     "exterior": {
       "fuel_cap_z": 0.7406
     },
     "far_door_pokethrough_recessed": 0,
-    "smooth_paint_normals_changed": 10643
+    "smooth_paint_normals_changed": 10643,
+    "mixed_role_tris": {
+      "before": 0,
+      "after": 0
+    }
   },
   "far": {
     "source_sha256": "f3190f4819ddf1e6f2de02a6619ecbc67f417829e5db13e2fcc286a2599efcc4",
-    "sha256": "178580eb019f4a89a18a7c8a9ec4ab0e515335f84b61649435c3ad9af4d437de",
+    "sha256": "4ebcee0a95fe56af10a9f2934703365ed32a08dab6d6d8ccd9f586d07203fb89",
     "vertices_before": 12100,
-    "vertices_after": 17406,
+    "vertices_after": 17472,
     "triangles_before": 21508,
     "triangles_after": 24700,
     "added_procedural_verts": 2012,
@@ -36,13 +40,17 @@
       "added_verts": 4324
     },
     "interior": {
-      "leather_19": 24,
-      "alcantara_16": 264
+      "leather_19_tris": 46,
+      "alcantara_16_tris": 385
     },
     "exterior": {
       "fuel_cap_z": 0.7394
     },
     "far_door_pokethrough_recessed": 8,
-    "smooth_paint_normals_changed": 3336
+    "smooth_paint_normals_changed": 3336,
+    "mixed_role_tris": {
+      "before": 1,
+      "after": 1
+    }
   }
 }

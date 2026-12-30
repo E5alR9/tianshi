@@ -305,13 +305,41 @@ def rebuild_far_rims(v, idx):
     return v2, idx2, dict(removed_tris=removed_tris, added_tris=len(mb.tris), added_verts=len(mb.verts))
 
 
+def reassign_tris_role_clean(v, idx, tri_mask, new_role):
+    """Reassign role on whole triangles WITHOUT creating mixed-role triangles.
+    Shared boundary vertices are duplicated with new_role so coach.frag never
+    interpolates vMat across different material roles."""
+    sel_idx = np.flatnonzero(tri_mask)
+    if len(sel_idx) == 0:
+        return v, idx, 0
+    used_sel = np.zeros(len(v), dtype=bool)
+    used_oth = np.zeros(len(v), dtype=bool)
+    used_sel[idx[sel_idx].ravel()] = True
+    oth_idx = np.flatnonzero(~tri_mask)
+    if len(oth_idx):
+        used_oth[idx[oth_idx].ravel()] = True
+    pure_sel = used_sel & (~used_oth)
+    shared_ids = np.flatnonzero(used_sel & used_oth)
+    v = v.copy()
+    idx = idx.copy()
+    v["role"][pure_sel] = new_role
+    if len(shared_ids) > 0:
+        dup = v[shared_ids].copy()
+        dup["role"] = new_role
+        base = len(v)
+        v = np.concatenate([v, dup])
+        remap = np.arange(base, dtype=np.int32)
+        remap[shared_ids] = np.arange(base, base + len(shared_ids), dtype=np.int32)
+        idx[sel_idx] = remap[idx[sel_idx]]
+    return v, idx, int(len(sel_idx))
+
+
 def upgrade_near_wheels(v, idx, mb):
-    """Upgrade near brake rotors to role 11 (brushed steel) and add sculpted center-lock hub caps."""
-    role_changed = 0
-    for g in (1, 2, 3, 4):
-        m = (v["group"] == g) & (v["role"] == 3)
-        role_changed += int(m.sum())
-        v["role"][m] = 11
+    """Upgrade near brake rotors to role 11 (brushed steel) cleanly and add sculpted center-lock hub caps."""
+    g0 = v["group"][idx[:, 0]]
+    r0, r1, r2 = v["role"][idx[:, 0]], v["role"][idx[:, 1]], v["role"][idx[:, 2]]
+    rot_mask = np.isin(g0, (1, 2, 3, 4)) & (r0 == 3) & (r1 == 3) & (r2 == 3)
+    v, idx, n_tris = reassign_tris_role_clean(v, idx, rot_mask, 11)
     specs = [
         (1, -1, -1.300, 0.348, -1.044),
         (2,  1, -1.300, 0.348,  1.044),
@@ -320,27 +348,39 @@ def upgrade_near_wheels(v, idx, mb):
     ]
     for g, side, cy, cz, x_face in specs:
         build_centerlock_hub(mb, x_face, side, cy, cz, group=g, detail="near")
-    return dict(rotor_verts_to_role11=role_changed)
+    return v, idx, dict(rotor_tris_to_role11=n_tris)
 
 
 def upgrade_interior_materials_and_details(v, idx, mb, detail="near"):
-    """Refine cockpit PBR material roles and add supercar interior hardware."""
+    """Refine cockpit PBR material roles (pure-role triangles only) and add supercar interior hardware."""
     p = v["p"].astype(float) / 10000.0
-    changed = {"leather_19": 0, "alcantara_16": 0}
-    # 1. Steering wheel rim (role 5 in driver wheel region -> role 16 Alcantara)
-    sw = (v["group"] == 0) & (v["role"] == 5) & (p[:, 0] > -0.56) & (p[:, 0] < -0.17) & (p[:, 1] > -0.60) & (p[:, 1] < -0.22) & (p[:, 2] > 0.45) & (p[:, 2] < 0.79)
-    v["role"][sw] = 16
-    changed["alcantara_16"] += int(sw.sum())
+    tc = p[idx].mean(axis=1)
+    g0 = v["group"][idx[:, 0]]
+    r0, r1, r2 = v["role"][idx[:, 0]], v["role"][idx[:, 1]], v["role"][idx[:, 2]]
+    changed = {"leather_19_tris": 0, "alcantara_16_tris": 0}
 
-    # 2. Seat cushions & bolsters (role 5 in seat zone y in [-0.08, 0.45], |x| in [0.16, 0.62], z in [0.30, 0.88] -> role 16 Alcantara)
-    seats_c = (v["group"] == 0) & (v["role"] == 5) & (np.abs(p[:, 0]) > 0.14) & (np.abs(p[:, 0]) < 0.62) & (p[:, 1] > -0.10) & (p[:, 1] < 0.46) & (p[:, 2] > 0.28) & (p[:, 2] < 0.88)
-    v["role"][seats_c] = 16
-    changed["alcantara_16"] += int(seats_c.sum())
+    # 1. Steering wheel rim (pure role-5 triangles in driver wheel region -> role 16 Alcantara)
+    sw_m = (g0 == 0) & (r0 == 5) & (r1 == 5) & (r2 == 5) & (tc[:, 0] > -0.56) & (tc[:, 0] < -0.17) & (tc[:, 1] > -0.60) & (tc[:, 1] < -0.22) & (tc[:, 2] > 0.45) & (tc[:, 2] < 0.79)
+    v, idx, n_sw = reassign_tris_role_clean(v, idx, sw_m, 16)
+    changed["alcantara_16_tris"] += n_sw
 
-    # 3. Dashboard upper pad (role 4 in dash front y in [-0.72, -0.35], |x| < 0.64, z in [0.60, 0.76] -> role 19 matte leather)
-    dash_pad = (v["group"] == 0) & (v["role"] == 4) & (np.abs(p[:, 0]) < 0.64) & (p[:, 1] > -0.72) & (p[:, 1] < -0.36) & (p[:, 2] > 0.60) & (p[:, 2] < 0.75)
-    v["role"][dash_pad] = 19
-    changed["leather_19"] += int(dash_pad.sum())
+    # 2. Seat cushions & bolsters (pure role-5 triangles strictly inside seat bucket -> role 16 Alcantara)
+    p = v["p"].astype(float) / 10000.0
+    tc = p[idx].mean(axis=1)
+    g0 = v["group"][idx[:, 0]]
+    r0, r1, r2 = v["role"][idx[:, 0]], v["role"][idx[:, 1]], v["role"][idx[:, 2]]
+    seat_m = (g0 == 0) & (r0 == 5) & (r1 == 5) & (r2 == 5) & (np.abs(tc[:, 0]) > 0.16) & (np.abs(tc[:, 0]) < 0.60) & (tc[:, 1] > -0.05) & (tc[:, 1] < 0.34) & (tc[:, 2] > 0.30) & (tc[:, 2] < 0.86)
+    v, idx, n_seat = reassign_tris_role_clean(v, idx, seat_m, 16)
+    changed["alcantara_16_tris"] += n_seat
+
+    # 3. Dashboard upper pad (pure role-4 triangles in dash front -> role 19 matte leather)
+    p = v["p"].astype(float) / 10000.0
+    tc = p[idx].mean(axis=1)
+    g0 = v["group"][idx[:, 0]]
+    r0, r1, r2 = v["role"][idx[:, 0]], v["role"][idx[:, 1]], v["role"][idx[:, 2]]
+    dash_m = (g0 == 0) & (r0 == 4) & (r1 == 4) & (r2 == 4) & (np.abs(tc[:, 0]) < 0.62) & (tc[:, 1] > -0.70) & (tc[:, 1] < -0.38) & (tc[:, 2] > 0.61) & (tc[:, 2] < 0.74)
+    v, idx, n_dash = reassign_tris_role_clean(v, idx, dash_m, 19)
+    changed["leather_19_tris"] += n_dash
 
     # 4. Procedural cockpit hardware (group 0, no role 12)
     # 4a. Digital gauge cluster binnacle behind steering wheel (x = -0.365, y = -0.53, z = 0.685)
@@ -382,7 +422,7 @@ def upgrade_interior_materials_and_details(v, idx, mb, detail="near"):
         mb.add_box([side * 0.665, 0.02, 0.562], [0.042, 0.420, 0.006], role=27, group=0)
         mb.add_box([side * 0.665, 0.02, 0.566], [0.014, 0.320, 0.003], role=4, group=0)
 
-    return changed
+    return v, idx, changed
 
 
 def upgrade_lights_and_exterior(v, idx, mb, detail="near"):
@@ -519,6 +559,7 @@ def main():
         src = ROOT / "mesh" / "v3" / name
         b, v, idx = read(src)
         v_before, t_before = len(v), len(idx)
+        orig_mixed = int(((v["role"][idx[:, 0]] != v["role"][idx[:, 1]]) | (v["role"][idx[:, 0]] != v["role"][idx[:, 2]])).sum())
 
         far_rim_info = None
         far_poke = 0
@@ -527,12 +568,19 @@ def main():
             far_poke = fix_far_door_pokethrough(v, idx)
 
         mb = MeshBuilder()
-        wheel_info = upgrade_near_wheels(v, idx, mb) if lod == "near" else far_rim_info
-        interior_info = upgrade_interior_materials_and_details(v, idx, mb, detail=lod)
+        if lod == "near":
+            v, idx, wheel_info = upgrade_near_wheels(v, idx, mb)
+        else:
+            wheel_info = far_rim_info
+        v, idx, interior_info = upgrade_interior_materials_and_details(v, idx, mb, detail=lod)
         ext_info = upgrade_lights_and_exterior(v, idx, mb, detail=lod)
 
         v, idx = mb.append_to(v, idx)
         smooth_changed = smooth_body_normals(v, idx, crease_deg=36.0 if lod == "near" else 42.0)
+
+        new_mixed = int(((v["role"][idx[:, 0]] != v["role"][idx[:, 1]]) | (v["role"][idx[:, 0]] != v["role"][idx[:, 2]])).sum())
+        assert new_mixed <= orig_mixed, f"Mixed-role triangles increased on {lod}: {orig_mixed} -> {new_mixed}"
+        assert len(v) <= 65535, f"Vertex count exceeds uint16 on {lod}: {len(v)}"
 
         out = encode(src, v, idx)
         (outdir / name).write_bytes(out)
@@ -550,6 +598,7 @@ def main():
             exterior=ext_info,
             far_door_pokethrough_recessed=far_poke,
             smooth_paint_normals_changed=smooth_changed,
+            mixed_role_tris=dict(before=orig_mixed, after=new_mixed),
         )
         print(lod, json.dumps(manifest[lod], ensure_ascii=False))
     (outdir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + chr(10), encoding="utf-8")

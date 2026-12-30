@@ -1,0 +1,94 @@
+{
+  "near": {
+    "parse": true,
+    "header_ax_same": true,
+    "vertices": 61234,
+    "uint16_ok": true,
+    "indices": 248016,
+    "triangles": 82672,
+    "bad_index": 0,
+    "degenerate": 0,
+    "zero_normal": 0,
+    "mixed_role_tris_before": 0,
+    "mixed_role_tris_after": 0,
+    "groups": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "plate_vertices": 8,
+    "plate_triangles": 4,
+    "role12_by_group": {
+      "0": 40,
+      "5": 164,
+      "6": 164,
+      "7": 164,
+      "8": 164
+    },
+    "role12_rotating": 0,
+    "bbox_min": [
+      -1.092,
+      -2.3502,
+      -0.001
+    ],
+    "bbox_max": [
+      1.092,
+      2.3897,
+      1.0483
+    ],
+    "bbox_delta_max_mm": 0.0,
+    "sha256": "2db20720fcb89ebf77d0f204ddf0d8ae11a65d477e4b29518e594eb07772c432"
+  },
+  "far": {
+    "parse": true,
+    "header_ax_same": true,
+    "vertices": 17472,
+    "uint16_ok": true,
+    "indices": 74100,
+    "triangles": 24700,
+    "bad_index": 0,
+    "degenerate": 0,
+    "zero_normal": 0,
+    "mixed_role_tris_before": 1,
+    "mixed_role_tris_after": 1,
+    "groups": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "plate_vertices": 8,
+    "plate_triangles": 4,
+    "role12_by_group": {
+      "0": 40,
+      "5": 30,
+      "6": 30,
+      "7": 34,
+      "8": 34
+    },
+    "role12_rotating": 0,
+    "bbox_min": [
+      -1.092,
+      -2.3502,
+      -0.001
+    ],
+    "bbox_max": [
+      1.092,
+      2.3897,
+      1.0423
+    ],
+    "bbox_delta_max_mm": 0.0,
+    "sha256": "4ebcee0a95fe56af10a9f2934703365ed32a08dab6d6d8ccd9f586d07203fb89"
+  }
+}
