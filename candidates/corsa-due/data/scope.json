@@ -1,0 +1,7 @@
+{
+  "branch": "candidate/corsa-due-grok",
+  "base": "7104ab9fa16b1f8a2e1c9ae71b407ffef2698b89",
+  "outside_changes": [],
+  "changed_files_count": 35,
+  "passed": true
+}

@@ -1,0 +1,10 @@
+vehicle,item,value,category,source
+Ferrari 296 GTS,長×寬×高,4565×1958×1191 mm,官方,https://www.ferrari.com/en-EN/corporate/articles/296-gts-defining-the-concept-of-driving-thrills-including-top-down
+Ferrari 296 GTS,軸距,2600 mm,官方,https://www.ferrari.com/en-EN/corporate/articles/296-gts-defining-the-concept-of-driving-thrills-including-top-down
+Ferrari 296 GTS,前／後輪距,1665／1632 mm,官方,https://www.ferrari.com/en-EN/corporate/articles/296-gts-defining-the-concept-of-driving-thrills-including-top-down
+Ferrari 296 GTS,前胎／後胎,245/35 ZR20／305/35 ZR20,官方,https://www.ferrari.com/en-EN/corporate/articles/296-gts-defining-the-concept-of-driving-thrills-including-top-down
+Ferrari 296 GTS,前／後胎計算外徑,679.5／721.5 mm,由官方輪胎尺寸計算,https://www.ferrari.com/en-EN/corporate/articles/296-gts-defining-the-concept-of-driving-thrills-including-top-down
+Ferrari 296 GTS,靜態輪拱間隙,未公布,查無官方資料,https://www.ferrari.com/en-EN/corporate/articles/296-gts-defining-the-concept-of-driving-thrills-including-top-down
+同級低底盤跑車,視覺參考拱頂間隙,約 20–50 mm,工程估計，非實測,本報告粗估；不能視為 Ferrari 官方值
+BMW M2 G87,車主目測輪拱間隙,三根手指，約 50–60 mm,工程估計（其他車型）,既有 arch-report：Bimmerpost〈G87 M2 Walkaround & Ride Height Wheel Gap Closeup〉
+CORSA DUE,遊戲模型長×寬×高,4739.9×2184×1048.3 mm（z 最低至最高 1049.3 mm）,遊戲模型量測,mesh/car23.bin

@@ -1,0 +1,22 @@
+{
+  "base": "7104ab9fa16b1f8a2e1c9ae71b407ffef2698b89",
+  "base_packages_identical": true,
+  "assets": {
+    "media/car23.bin": {
+      "pack": "Start-23.bin",
+      "offset": 0,
+      "sha256_delivered": "96f59ad9a100c1120a5aaf9a767ef168626e21e2a3dab01378261d3598713f2d",
+      "sha256_rebuilt": "96f59ad9a100c1120a5aaf9a767ef168626e21e2a3dab01378261d3598713f2d",
+      "identical": true,
+      "checksum_verified": false
+    },
+    "media/far23.bin": {
+      "pack": "Mesh-4.bin",
+      "offset": 356882,
+      "sha256_delivered": "8cf2f99951961de1cba737d8b9ecffd6f455858dba9339e0e0adbbef707dcb51",
+      "sha256_rebuilt": "8cf2f99951961de1cba737d8b9ecffd6f455858dba9339e0e0adbbef707dcb51",
+      "identical": true,
+      "checksum_verified": true
+    }
+  }
+}
