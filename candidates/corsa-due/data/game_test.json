@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "car": 23,
+  "errors": [],
+  "blocked": [],
+  "responses": [
+    {
+      "path": "/Mesh-4.bin",
+      "status": 200
+    },
+    {
+      "path": "/Start-23.bin",
+      "status": 200
+    }
+  ],
+  "screenshots": [
+    "renders/ingame_front.png",
+    "renders/ingame_rear.png",
+    "renders/ingame_side.png"
+  ],
+  "httpErrors": [],
+  "state": {
+    "state": "garage",
+    "car": 23,
+    "name": "CORSA DUE",
+    "near": true,
+    "far": true,
+    "nearVertices": 56840,
+    "farVertices": 11602,
+    "quality": 1,
+    "filmHidden": true,
+    "blockedWebSockets": []
+  }
+}
