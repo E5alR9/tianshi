@@ -1305,6 +1305,8 @@ function bindDents(p,driver,buf,cap=1){
 const externalRecords=new Map(),externalDirectIds=new Set([24]);
 const externalAvailable=id=>!!assets.has?.('media/ext'+id+'.json')||(!assets.has&&externalDirectIds.has(id));
 const externalMobile=()=>matchMedia('(pointer:coarse),(max-width:900px)').matches;
+// Cache a live media query once, including changes of pointer and viewport.
+const roadTrimMobile=typeof matchMedia==='function'?matchMedia('(pointer:coarse),(max-width:900px)'):null;
 function externalRelease(id,dispose=true){const rec=externalRecords.get(id);if(!rec)return;externalRecords.delete(id);if(dispose&&gl&&!gl.isContextLost()){for(const t of rec.textures||[])gl.deleteTexture(t);for(const slot of Object.values(rec.tiers||{}))if(slot.buffer)gl.deleteBuffer(slot.buffer)}}
 function externalClear(dispose=true){for(const id of [...externalRecords.keys()])externalRelease(id,dispose)}
 function externalValid(rec){return externalRecords.get(rec.id)===rec&&rec.generation===glGeneration&&gl&&!gl.isContextLost()}
@@ -1347,6 +1349,8 @@ function renderCar(id,r,u,d,center,lens,wheel=0,brake=0,jet=0,night=0,reflection
  p.u('uMotion',driver?.d||0,heading,driver?1+(driver.raceIllumination?.tunnel??+tunnel):0);
  const track=scene?.track;
  const local=driver&&scene?.probe.available&&pref.quality>0&&!light;
+ // Check the model even while its external UVs are loading. Reset for every draw.
+ p.u('uRoadTrim',local&&pref.quality===1&&!ai&&driver===sim?.me&&!extModel&&base===entry.near&&!rimStyle&&roadTrimMobile&&!roadTrimMobile.matches?1:0);
  p.u('uHasLocal',local||studioEnv?1:0);p.u('uStudioHDR',studioHDR?1:0);p.u('uGarageEnvHDR',studioEnv&&pref.quality>=3?1:0);
  if(!driver){
   gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,horizonTexture);gl.activeTexture(gl.TEXTURE0)

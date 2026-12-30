@@ -10,6 +10,7 @@ uniform vec4 uWheel,uProbe,uCamera;
 uniform vec2 uMood;
 uniform vec4 uRaceVisual; // active, outdoor exposure, auto headlamp, distance fog
 uniform vec3 uRaceHaze;
+uniform float uRoadTrim;
 uniform sampler2D uStreet,uPlate,uGarageSky;
 uniform samplerCube uLocalEnv;
 uniform float uStudioShadow,uStudioShadowStep;
@@ -336,6 +337,8 @@ void main(){
  vec2 condition=vec2(0.);
  if(onRoad&&(uPhysical>.5||(uExternal>.5&&uExtFast<.5))){vec3 fb,fe;float fm,fr,fc;filmProps(m,fb,fm,fr,fc,fe);condition=livedSurface(m);rough=clamp(fr+condition.y,.085,.95)*6.3;}
   else if(onRoad)rough+=m==1.||m==12.?.14+.70*worn:m==10.?1.2:.28*worn;
+ // Blur the existing probe sample on satin and rubber seals.
+ if(uRoadTrim>.5)rough+=m==5.?2.94:m==3.?.62:0.;
  vec3 env=vec3(.23,.26,.33);
  if(!onRoad){
   env=showroom(R,m==2.);
@@ -434,6 +437,26 @@ void main(){
   float burnish=.5+.5*radial.y/max(.10,length(radial));
   linearColor=vec3(.105,.108,.112)*irradiance+envLinear*.15;
   linearColor+=vec3(.088,.087,.084)*burnish*burnish*(.39+.61*lit)*(1.-.58*night);
+ }else if(uRoadTrim>.5&&(m==3.||m==4.||m==5.||m==19.)){
+  float rim=sq(1.-facing),weight;
+  vec3 albedo;
+  if(m==4.){
+   // Coated carbon retains a directional shoulder along the body.
+   albedo=vec3(.019,.022,.027);
+   weight=.098+.21*edge+(.050+.065*abs(dot(N,transverse)))*hemi;
+  }else if(m==3.){
+   albedo=vec3(.016,.019,.022);
+   weight=.056+.075*rim+.10*edge;
+  }else if(m==5.){
+   albedo=vec3(.015,.017,.019);
+   weight=.016+.038*rim+.030*edge;
+  }else{
+   albedo=vec3(.020,.023,.026);
+   weight=.032+.046*rim+.030*hemi;
+  }
+  // Only down-facing trim close to the road loses reflected sky.
+  float visibility=1.-1.45*(1.-ao)*sat(-n.y);
+  linearColor=albedo*irradiance*ao+envLinear*(weight*visibility);
  }else{
   float satin=m==3.||m==4.||m==14.?.16:.061;
   linearColor=vec3(.016,.020,.024)*irradiance*ao+envLinear*satin*(.53+.55*edge);
