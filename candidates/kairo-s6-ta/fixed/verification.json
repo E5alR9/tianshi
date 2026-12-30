@@ -1,0 +1,39 @@
+{
+  "car_slot": 20,
+  "mesh": "media/far20.bin",
+  "original_sha256": "2a5b8cecca2e246a772e97622fed26c72a9d785d0f743e8b86f90b8ead8a8fea",
+  "fixed_sha256": "3b4d2bb6dfd5e4ebde01efc8a9182c75a7172afc65af2fdf09702159bfa91e66",
+  "bytes": 161666,
+  "vertices": 7258,
+  "index_count": 37275,
+  "index_type": "uint16",
+  "zero_normals_before": 65,
+  "zero_normals_after": 0,
+  "changed_vertices": 65,
+  "changed_bytes": 104,
+  "changed_bytes_outside_original_zero_normals": 0,
+  "header_unchanged": true,
+  "positions_unchanged": true,
+  "indices_unchanged": true,
+  "material_roles_unchanged": true,
+  "groups_unchanged": true,
+  "extra_byte11_unchanged": true,
+  "plate_uv_unchanged": true,
+  "all_wheels_unchanged": true,
+  "calipers_unchanged": true,
+  "existing_nonzero_normals_unchanged": true,
+  "repaired_normal_length_range": [
+    0.997393,
+    1.003744
+  ],
+  "bbox_change_mm": 0.0,
+  "bad_indices": 0,
+  "shared_files_sha256": {
+    "Mesh-4.bin": "52099aba72005432793cf3c1794d86f02757a2003cd8f8604441478e301f7d87",
+    "Start-20.bin": "6972d2343a4c2038b19e228d6404dad91d385491dceca2fe62aa98cf9af98b5c",
+    "packages.js": "dea3153f078af55f2f3cf6e0bd6170ca18ea3361f43cf230f1a694ae1c870cdc",
+    "index.html": "52d5b07dc564aa12a81f00f5ae42f64b2c45c1b25eda75051473f59906dad4c8"
+  },
+  "shared_files_unchanged": true,
+  "passed": true
+}
