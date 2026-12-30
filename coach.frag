@@ -12,6 +12,7 @@ uniform vec4 uRaceVisual; // active, outdoor exposure, auto headlamp, distance f
 uniform vec3 uRaceHaze;
 uniform sampler2D uStreet,uPlate,uGarageSky;
 uniform samplerCube uLocalEnv;
+uniform float uStudioShadow,uStudioShadowStep;
 uniform float uHasLocal,uPhoto,uStudioHDR,uCinema,uDetailMesh,uPhysical,uGarageEnvHDR;
 float sat(float x){return clamp(x,0.,1.);}
 float sq(float x){return x*x;}
@@ -179,6 +180,29 @@ void applyLivedSurface(float m,vec2 cond,inout vec3 base,inout float rough,inout
  else if(m==4.||m==16.||m==19.)base*=1.+cond.x;
  rough=clamp(rough+cond.y,.085,.95);
 }
+// Existing garage key-light depth map. World-space axes match shadowPass;
+// physically transformed vehicle positions are unchanged in showroom.
+float studioShadowTap(vec2 uv,float z,float bias){
+ vec2 d=texture2D(uStreet,uv).rg;return step(d.x+d.y/255.+bias,z);
+}
+float studioKeyVisibility(vec3 pos,float cosLight){
+ if(uStudioShadow<.5)return 1.;
+ vec3 d=pos-vec3(-3.,-1.6,5.9);
+ vec2 uv=.5+vec2(dot(d,vec3(0.470588235,-0.882352941,0.000000000)),dot(d,vec3(0.764497028,0.407731748,0.499298624)))*.109;
+ float z=dot(d,vec3(0.440557609,0.234964058,-0.866429965))/20.;
+ if(any(lessThan(uv,vec2(.005)))||any(greaterThan(uv,vec2(.995))))return 1.;
+ // 12–33 mm depth bias: protect grazing and low-resolution quantized faces.
+ float bias=.0006+.00105*(1.-cosLight);
+ // A broad key emitter creates a soft edge. This central shadow map cannot
+ // represent its entire penumbra, so preserve partially incident radiance.
+ float radius=max(uStudioShadowStep*2.,.0028);
+ float occ=studioShadowTap(uv,z,bias)*.32;
+ occ+=studioShadowTap(uv+vec2(radius,0.),z,bias)*.17;
+ occ+=studioShadowTap(uv-vec2(radius,0.),z,bias)*.17;
+ occ+=studioShadowTap(uv+vec2(0.,radius),z,bias)*.17;
+ occ+=studioShadowTap(uv-vec2(0.,radius),z,bias)*.17;
+ return 1.-.63*occ;
+}
 vec3 studioFinish(vec3 N,vec3 V,vec3 R,float m,vec3 existing){
  vec3 n=studioWorld(N),v=studioWorld(V),r=studioWorld(R);
  float nv=max(.035,dot(n,v)),fine=studioGrain(p*105.),macro=studioGrain(p*8.);
@@ -258,7 +282,8 @@ vec3 studioFinish(vec3 N,vec3 V,vec3 R,float m,vec3 existing){
   vec3 spec=studioD(nh,ar)*studioG(nv,nl,ar)*studioF(f0,vh)/max(.1,4.*nv*nl);
   vec3 clear=studioD(nh,max(.16,ar*.72))*studioG(nv,nl,.24)*studioF(vec3(.04),vh)*coat/max(.1,4.*nv*nl);
   vec3 diffuse=base*(1.-metal)*(.9-.5*coat);
-  c+=rgb*att*nl*(diffuse+spec+clear)*1.3;
+  float visibility=i==0&&uStudioShadow>.5&&nl>.035?studioKeyVisibility(p,nl):1.;
+  c+=rgb*att*nl*(diffuse+spec+clear)*1.3*visibility;
  }
  if(painted)c*=.985+.036*(fine-.5);
  if(rubber)c*=.76+.24*smoothstep(.06,.35,p.z);

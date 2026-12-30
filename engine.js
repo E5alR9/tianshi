@@ -38,7 +38,7 @@ uniform vec2 size,mirrorStep;
 uniform vec3 accent,lampPos[4],lampRGB[4],lampU[4],lampV[4];
 uniform vec3 shadowOrigin,shadowX,shadowY,shadowZ;
 uniform vec4 contact[4],vehicleBounds;
-uniform float outputMode,hasMirror,captureOnly,exposure,roomAngle,mirrorLinear,studioHigh;
+uniform float outputMode,hasMirror,captureOnly,exposure,roomAngle,mirrorLinear,studioHigh,studioSlate;
 `+transfer+`
 float shadeTap(vec2 uv,float z){vec2 xy=texture2D(shadowMap,uv).rg;return step(xy.x+xy.y/255.+.0036,z);}
 float floorShadow(vec3 p){
@@ -51,6 +51,34 @@ float floorShadow(vec3 p){
  return 1.-blocked*.073;
 }
 vec3 encode(vec3 c){return c;}
+float floorFresnel(float f0,float nv){float a=1.-nv;return f0+(1.-f0)*a*a*a*a*a;}
+// Projected normalized rough lobe integral over the actual rectangular emitter.
+// The separable kernel is a bounded approximation (not an exact LTC table).
+float floorKernelCDF(float x){return x*inversesqrt(1.+x*x);}
+float floorRectCoverage(vec2 xy,vec2 halfSize,float width){
+ vec2 a=(halfSize-xy)/max(.015,width),b=(halfSize+xy)/max(.015,width);
+ return clamp(.25*(floorKernelCDF(a.x)+floorKernelCDF(b.x))*(floorKernelCDF(a.y)+floorKernelCDF(b.y)),0.,1.);
+}
+vec3 floorAreaSpec(vec3 P,vec3 n,vec3 v,vec3 Fbase,float Fc,float rough){
+ vec3 ray=reflect(-v,n),sum=vec3(0.);
+ for(int j=0;j<4;j++){
+  vec3 U=lampU[j],V=lampV[j],L=lampPos[j];vec2 halfSize=vec2(length(U),length(V));
+  vec3 u=U/halfSize.x,w=V/halfSize.y,normal=normalize(cross(u,w));
+  if(dot(normal,-L)<0.)normal=-normal;
+  float d=dot(ray,normal),t=dot(L-P,normal)/min(-.0001,d);
+  if(d<-.0001&&t>0.){
+   vec3 hit=P+ray*t-L;vec2 xy=vec2(dot(hit,u),dot(hit,w));
+   float area=4.*halfSize.x*halfSize.y;
+   float base=floorRectCoverage(xy,halfSize,t*rough*rough);
+   float coat=floorRectCoverage(xy,halfSize,t*.01);
+   // Source lampRGB is already a linear power-relative color; area converts
+   // total power to relative emitter radiance, so bigger lights are not
+   // arbitrarily brighter at equal source power.
+   sum+=lampRGB[j]/max(.02,area)*(base*Fbase*(1.-Fc)+coat*Fc);
+  }
+ }
+ return sum;
+}
 void main(){
  vec3 n=normalize(N),v=normalize(eye-P);
  if(dot(n,v)<0.)n=-n;
@@ -75,8 +103,14 @@ void main(){
   float scratch=pow(max(0.,sin(uv.x*148.+uv.y*17.+grain.r*4.)),24.)*.015;
 
   float wet=smoothstep(.22,.78,.60*cloudy+.40*grain.b)*(.78+.22*wear);
-  float grazing=pow(1.-max(.0,dot(n,v)),3.);
+  float nv=max(0.,dot(n,v)),grazing=pow(1.-nv,3.);
+  // Source Wet slate: base (.013,.017,.026), metallic .40, rough .229,
+  // clearcoat .59 and coat roughness .10. Keep existing substrate variation.
+  float slabRough=.229+.045*(1.-wet),Fc=.59*floorFresnel(.04,nv);
+  vec3 f0=mix(vec3(.04),vec3(.013,.017,.026),.40);
+  vec3 Fbase=f0+(1.-f0)*pow(1.-nv,5.);
   c=vec3(.013,.017,.023)*(.68+.45*grain.g+.17*cloudy)*direct;
+  if(studioSlate>.5){c*=(1.-.40)*(1.-Fc);c+=floorAreaSpec(P,n,v,Fbase,Fc,slabRough);}
   c+=vec3(.004,.005,.007)*(1.-seam);
   c+=vec3(.014,.016,.019)*scratch*(.6+.6*wet);
   // Head and tail luminaires reflect onto slate at their real ends of the car.
@@ -91,12 +125,15 @@ void main(){
     if(studioHigh>.5)shift+=(texture2D(stone,uv*.52).rg-.5)*(.0030+.0035*(1.-wet));
    float blur=(1.15+3.6*(1.-wet))*clamp(distanceToView*.105,.45,2.8)*(1.-.56*grazing);
     if(studioHigh>.5)blur=(4.5+15.*(1.-wet))*clamp(distanceToView*.12,.65,2.8)*(1.-.35*grazing);
-   vec3 reflection=texture2D(mirrorMap,screen+shift).rgb*.24;
+   if(studioSlate>.5)blur*=slabRough*slabRough/(.229*.229);
+   vec3 centerReflection=texture2D(mirrorMap,screen+shift).rgb;
+   vec3 reflection=centerReflection*.24;
    for(int i=0;i<8;i++){float angle=float(i)*2.39996;vec2 offset=vec2(cos(angle),sin(angle))*sqrt((float(i)+.5)/8.);
     reflection+=texture2D(mirrorMap,screen+shift+mirrorStep*offset*blur).rgb*.095;}
    // HDR planar target stores scene-linear radiance; do not gamma-decode it twice.
-   if(mirrorLinear<.5)reflection=pow(max(reflection,vec3(0.)),vec3(2.2));
-   c+=reflection*(.14+.19*wet+.30*grazing)*(1.-seam*.43);
+   if(mirrorLinear<.5){reflection=pow(max(reflection,vec3(0.)),vec3(2.2));centerReflection=pow(max(centerReflection,vec3(0.)),vec3(2.2));}
+   if(studioSlate>.5)c+=(reflection*Fbase*(1.-Fc)+mix(centerReflection,reflection,.20)*Fc)*(1.-seam*.43);
+   else c+=reflection*(.14+.19*wet+.30*grazing)*(1.-seam*.43);
   }else c+=vec3(.015,.021,.031)*(.55+.55*wet+grazing);
   if(captureOnly<.5){
    float ao=1.;for(int i=0;i<4;i++){vec2 delta=(P.xy-contact[i].xy)/max(vec2(.08),contact[i].zw);ao*=1.-.64*exp(-dot(delta,delta)*.85);}
@@ -303,7 +340,7 @@ void main(){
   p.u('accent',...accent);p.u('exposure',.88);
   const bounds=STUDIO_DATA.cars[id]?.bounds;
   p.u('vehicleBounds',bounds?.[0]?.[1]??-2.3,bounds?.[1]?.[1]??2.3,bounds?.[1]?.[0]??1.0,0);
-  p.u('outputMode',probe&&g.envRGBM?2:hdr?1:0);p.u('mirrorLinear',mirror&&g.mirrorLinear?1:0);p.u('studioHigh',pref.quality>=3?1:0);p.u('hasMirror',mirror?1:0);p.u('captureOnly',reflected||probe?1:0);p.u('roomAngle',0);
+  p.u('outputMode',probe&&g.envRGBM?2:hdr?1:0);p.u('mirrorLinear',mirror&&g.mirrorLinear?1:0);p.u('studioHigh',pref.quality>=3?1:0);p.u('studioSlate',pref.quality>=3&&!externalMobile()?1:0);p.u('hasMirror',mirror?1:0);p.u('captureOnly',reflected||probe?1:0);p.u('roomAngle',0);
   for(let i=0;i<4;i++){
    const l=lit[i];p.u('lampPos['+i+']',...l.position);
    p.u('lampRGB['+i+']',...l.color.map((x,j)=>x*l.power/485));
@@ -399,13 +436,13 @@ void main(){
     gl.bindFramebuffer(gl.FRAMEBUFFER,g.mirror.fb);gl.viewport(0,0,w,h);
     gl.clearColor(.015,.02,.035,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     drawRoom(g,flipped(cam),id,true,false,accent,false,!!g.mirrorLinear);
-    renderCar(id,right,up,forward,center,lens,0,0,0,0,true,false,null,0,false,0,0,g.env,!!g.mirrorLinear);
+    renderCar(id,right,up,forward,center,lens,0,0,0,0,true,false,null,0,false,0,0,g.env,!!g.mirrorLinear,g.shadow);
    }
    const hdr=ensureHDR(g);
    gl.bindFramebuffer(gl.FRAMEBUFFER,hdr?g.hdr.fb:null);gl.viewport(0,0,screenEl.width,screenEl.height);
    gl.clearColor(.015,.02,.035,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
    drawRoom(g,cam,id,false,!!g.mirror,accent,false,hdr);
-   renderCar(id,right,up,forward,center,lens,0,0,0,0,false,false,null,0,false,0,0,g.env,hdr);
+   renderCar(id,right,up,forward,center,lens,0,0,0,0,false,false,null,0,false,0,0,g.env,hdr,g.shadow);
    if(hdr){
     postPass(g,g.bright,g.hdr,null,0,0);
     postPass(g,g.blur,g.bright,null,1,0);
@@ -1231,7 +1268,7 @@ function externalDraw(p,ext,buf,d,reflection){const {rec,spec}=ext,desc=rec.desc
  try{opaque.forEach(range);if(alpha.length){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.enable(gl.CULL_FACE);gl.cullFace(reflection?gl.FRONT:gl.BACK);alpha.forEach(range);}}finally{if(!blend)gl.disable(gl.BLEND);else gl.enable(gl.BLEND);gl.blendFuncSeparate(srcRGB,dstRGB,srcA,dstA);gl.depthMask(depth);if(!cull)gl.disable(gl.CULL_FACE);else gl.enable(gl.CULL_FACE);gl.cullFace(cf);gl.activeTexture(gl.TEXTURE0);}
 }
 
-function renderCar(id,r,u,d,center,lens,wheel=0,brake=0,jet=0,night=0,reflection=false,ai=false,driver=null,heading=0,tunnel=false,dt=0,cameraPitch=0,studioEnv=null,studioHDR=false){
+function renderCar(id,r,u,d,center,lens,wheel=0,brake=0,jet=0,night=0,reflection=false,ai=false,driver=null,heading=0,tunnel=false,dt=0,cameraPitch=0,studioEnv=null,studioHDR=false,studioShadow=null){
  const entry=buffers[id],base=vehicleMesh(id,ai);
  const extModel=externalAvailable(id),projected=Math.abs(lens[0])*Math.max(screenEl.width,screenEl.clientWidth||0)*2.6/Math.max(.1,center[2]);
  const distant=ai&&center[2]>(light?15:qualityProfile().lod)&&(!extModel||projected<180);
@@ -1281,6 +1318,12 @@ function renderCar(id,r,u,d,center,lens,wheel=0,brake=0,jet=0,night=0,reflection
  if(gl.activeTexture)plates.bind(driver?.livery?.plate||plateDraft||pref.plate);
  let cc=parseInt(hex.slice(1),16);
  p.u('uPaint',(cc>>16)/255,(cc>>8&255)/255,(cc&255)/255);
+ // A valid existing garage-only shadow texture uses the otherwise unused
+ // street-probe sampler. Transparent external materials/custom wheel geometry
+ // do not enter this legacy opaque-shadow path. No new draw or sampler.
+ const selfShadow=!!(studioShadow?.texture&&studioEnv&&pref.quality>=3&&!driver&&!ext&&!customRim);
+ p.u('uStudioShadow',selfShadow?1:0);p.u('uStudioShadowStep',selfShadow?1/studioShadow.w:0);
+ if(selfShadow){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,studioShadow.texture);}
  if(ext)externalDraw(p,ext,buf,d,reflection);else if(customRim)drawActualCustomRim(p,buf,customRim);else gl.drawElements(gl.TRIANGLES,buf.count,buf.indexType||gl.UNSIGNED_SHORT,0);
  // Two earlier samples of the actual rim mesh give the player's fast spokes
  // finite exposure. Fixed calipers, tyres and the rest of the body stay sharp.
