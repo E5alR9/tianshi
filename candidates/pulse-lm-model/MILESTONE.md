@@ -1,28 +1,28 @@
-# PULSE LM 外觀精修里程碑交接報告
+# PULSE LM 主殼體重建與外觀精修里程碑報告
 
 - **車款**：PULSE LM（遊戲編號 8，虛構耐力原型車 / LMH）
-- **起點基準**：`candidates/pulse-lm-qa/fixed/car8.bin` 與 `far8.bin`（commit `838c862`，基於 main `7104ab9`）
-- **工作分支**：`candidate/pulse-lm-grok`（僅變更 `candidates/pulse-lm-model/` 與既有的 `candidates/pulse-lm-qa/`，未動 main、gh-pages、共用物理或共用打包檔）
+- **起點基準**：`candidates/pulse-lm-qa/fixed/car8.bin`（commit `838c862`，基於 main `7104ab9`），並延續前一外觀里程碑 `67f4c5a`
+- **工作分支**：`candidate/pulse-lm-grok`（僅變更 `candidates/pulse-lm-model/` 與既有 `candidates/pulse-lm-qa/`，未動 main、gh-pages、共用物理或共用打包檔）
 - **引擎座標**：+X 為駕駛左側、−Y 為車頭、+Z 向上；單位公尺
 
-## 里程碑最低限度檢查結果（依 ACCEPTANCE.md 分工調整）
+## 里程碑最低限度檢查結果（4 項全數通過）
 
 | 檢查項目 | 結果 | 證據與數據 |
 |---|---|---|
-| 檔案可開啟與匯出 | **通過** | `pulse_lm_near.blend` 在 Blender 5.3.1 重開成功（58 個網格物件、18 種 PBR 材質）；`pulse_lm_near.glb` 為合法 glTF v2；`bin/car8.bin` 與 `bin/far8.bin` 皆可解析並逐位元 round-trip |
-| 格式（第 2 項） | **通過** | header `ax=[1.465, 1.475, 0.360]`、groups `0..8` 齊全、車牌 role 28（8 頂點 / 4 面）逐位元保留、near/far 皆為 uint16（far 頂點 17353 ≤ 65,535）、零/過短法線 = 0、退化面 = 0、壞索引 = 0、bbox 變化 near `0% / 0% / 0%` / far `0% / 0.047% / 0%` |
-| role 12 規則 | **通過** | role 12（正式版固定橘紅金屬漆／清漆）僅用於固定卡鉗 group 5–8（near 各 240 面共 960 面；far 各 108 面共 432 面）；旋轉輪組 group 1–4 零使用 role 12（輪心保留 role 3）；已移除原本卡鉗使用的發光 role 13（group 5–8 role 13 = 0） |
+| 檔案可開啟與匯出 | **通過** | `pulse_lm_near.blend` 於 Blender 5.3.1 重開成功（59 個網格物件、18 種 PBR 材質）；`pulse_lm_near.glb` 為合法 glTF v2；`bin/car8.bin` 與 `bin/far8.bin` 皆可解析並逐位元 round-trip |
+| 格式（第 2 項） | **通過** | header `ax=[1.465, 1.475, 0.360]`、groups `0..8` 齊全、車牌 role 28（8 頂點 / 4 面）逐位元保留；near（62585 頂點 / 87272 面，uint16）與 far（25173 頂點 / 29212 面，uint16 ≤ 65,535）皆為 uint16；零/過短法線 = 0、退化面 = 0、壞索引 = 0；bbox 變化 near `0% / 0% / 0%`、far `0.018% / 0.13% / 0%` |
+| role 12 規則 | **通過** | role 12（正式版固定橘紅金屬漆／清漆）僅用於固定卡鉗 group 5–8（near 各 240 面共 960 面；far 各 108 面共 432 面）；旋轉輪組 group 1–4 零使用 role 12（輪心保留 role 3）；發光 role 13 = 0 |
 | 範圍（第 8 項） | **通過** | 僅在 `candidate/pulse-lm-grok`，未改動 main、gh-pages、共用物理、`packages.js`、`index.html`、`Start-*.bin` 或 `Mesh-*.bin` |
-| 外觀對照圖（第 7 項） | **已產出** | 同鏡頭、同光線前後對照圖見 `renders/`（含 near 外部三視角、輪組/座艙/車尾特寫、座艙透視、far LOD 對照） |
+| 外觀對照圖（第 7 項） | **已產出** | 同鏡頭、同光線對照圖（含對照原始 baseline 與 `67f4c5a`，以及側窗下緣、前輪拱頂部氣流線、座艙罩與 far 側面特寫）見 `renders/` |
 
 ## 交付檔案與雜湊
 
 | 檔案 | 用途 | 大小 (Bytes) | SHA256 |
 |---|---|---:|---|
-| `candidates/pulse-lm-model/pulse_lm_near.blend` | Blender 5.3.1 完整分件與 Principled BSDF PBR 原始檔（壓縮） | 1180852 | `ffb8c337f3b7581cefe54c9fa51f7d41d0513a701dd7f4be0d72a0aaa30a839a` |
-| `candidates/pulse-lm-model/pulse_lm_near.glb` | glTF 2.0 / GLB 交換檔（含完整 PBR 材質與命名節點） | 1587596 | `3d70e91d93a70de1aeea629672e313103ee8dd2e8ee77264db745448d1e3d83e` |
-| `candidates/pulse-lm-model/bin/car8.bin` | 遊戲格式 near 網格（49528 頂點 / 71312 面，uint16） | 1022228 | `2b6b79979e71f341c12ad508847cdef549407500907e65ac0cc98148286818ec` |
-| `candidates/pulse-lm-model/bin/far8.bin` | 遊戲格式 far 網格（17353 頂點 / 25103 面，uint16） | 358874 | `5161e241e5ee37e2294c73687cf58425a5e15c9df873f4a23838db018e033fd3` |
+| `candidates/pulse-lm-model/pulse_lm_near.blend` | Blender 5.3.1 主殼體重建與 Principled BSDF PBR 檔（壓縮） | 1551399 | `090c9878b26524e6a3ad51a42eec3e3e4fd9a4144b6fd965e4a1f2ebede1de8f` |
+| `candidates/pulse-lm-model/pulse_lm_near.glb` | glTF 2.0 / GLB 交換檔（含 PBR 材質與命名零件） | 2003284 | `d00e01802bb0d7409bc52ffa7af24e40679fbc74e788891c6cb85f2094e95384` |
+| `candidates/pulse-lm-model/bin/car8.bin` | 遊戲格式 near 網格（62585 頂點 / 87272 面，uint16） | 1274672 | `3007c93a450bc3725316bdf0830183d47d939af2ae84eec65e99b8aa19e69c75` |
+| `candidates/pulse-lm-model/bin/far8.bin` | 遊戲格式 far 網格（25173 頂點 / 29212 面，uint16） | 477368 | `5045aa5f01efdaab4f2bfc8898665e07e4b3ebff3e672022180ff8af640ee9ea` |
 
 重現指令（於 repo 根目錄執行）：
 ```bash
@@ -31,30 +31,50 @@
 /usr/bin/python3 candidates/pulse-lm-model/tools/render_before_after.py
 ```
 
+## 本階段主殼體重建內容（near & far）
+
+1. **主車身烤漆殼體重整與連續曲面化（`body_shell_paint_m1`）**：
+   - 焊接原本分散的頂點、嚴格鎖定全部四輪輪拱口邊界頂點（半徑 < 0.445 m，不抬高也不擴大任何輪拱口）與外部 bbox 極值頂點（維持近景 0.0% / 0.0% / 0.0% 寬長高不變）。
+   - 對前葉子板頂部、肩線、側箱與後輪拱肩部施作保體積 Taubin 曲率平順化（14 輪），並依 38° 特徵折線切分平滑法線，使曲面連續流暢且保留 LMH 空力折線。
+2. **前輪拱頂部氣流線整理（`body_carbon_aero_m4`）**：
+   - 移除原本突出在前葉子板頂部的鋸齒狀黑色散熱鰭尖刺，平順貼合至連續的葉子板頂弧線，使前輪拱上方呈現 LMH 連貫空力流線，同時完全保留原本輪拱開口線。
+3. **LMH 水滴座艙罩與側窗下緣修正（`body_canopy_glass_m2` + `body_canopy_beltline_seal_m4`）**：
+   - 將座艙玻璃焊接並進行 1 階 Catmull-Clark 細分與曲率平順化，消除原本大片三角折面，重建為連貫圓滑的 LMH 水滴座艙罩。
+   - 將原先在側窗下緣與玻璃斜角穿插造成鋸齒的車漆與膠條微幅內收，並沿細分後玻璃的精確下緣邊界掃掠出服貼的碳纖膠條窗框（`body_canopy_beltline_seal_m4`），消除側窗下緣鋸齒。
+4. **far LOD 主殼體從乾淨 near 直接重建（`bin/far8.bin`）**：
+   - 捨棄原本材質嚴重互滲、側面皺折分面的舊 `far8.bin` 車身，改由重建後的 near 車身依各材質分件個別減面（`DECIMATE COLLAPSE`）並重算平滑法線，再搭配低面數 far 鍛造輪組與六活塞橘紅卡鉗。
+   - 結果：far 頂點數 25173（遠低於 65,535 uint16 上限）、三角形 29212 面，材質邊界銳利無粉黑互滲，車側恢復平滑連續曲面。
+5. **延續前階段外觀精修**：保留 5×2 Y 型鍛造中鎖輪圈（輪心 role 3）、兩片式通風煞車碟（role 11）、六活塞固定橘紅卡鉗（role 12，group 5–8）、LMH 內裝座艙、後擴散器直鰭、FIA 中置雨燈與 `m28` 車牌。
+
 ## 原始來源、比例參考與授權
 
-1. **基礎網格來源**：《天駛》repo `E5alR9/tianshi` main `7104ab9` 公開打包資產 `Start-08.bin`（`media/car8.bin`）與 `Mesh-1.bin`（`media/far8.bin`），經 `candidates/pulse-lm-qa/tools/fix_light.py`（commit `838c862`）輕量修補後作為起點。授權同本專案 repo。
-2. **新增外觀幾何**：所有新增之鍛造輪圈、兩片式煞車碟、六活塞單體卡鉗、LMH 內裝座艙（單體式底盤、賽車桶椅、碳纖維儀表台、蝴蝶方向盤、防滾籠）、後下擾流直鰭、FIA 中置雨燈與板件分縫皆由 `tools/build_pulse_lm.py` 原創程式建模產生，授權同本專案 repo，未引用任何第三方未授權 3D 資產。
-3. **真車比例參考（僅供比例對照，非抄模）**：
-   - Toyota GR010 HYBRID（2023 LMH 官方規格：長 4900 / 寬 2000 / 高 1150 mm，輪胎 Michelin 前 29/71-18、後 34/71-18）：https://toyotagazooracing.com/wec/cars/2023/
-   - Porsche 963（LMDh 次要參考：長 5100 / 寬 2000 mm）：https://en.wikipedia.org/wiki/Porsche_963
-   - PULSE LM 本體為遊戲內虛構耐力原型車（長 4926 / 寬 2269 / 高 1304 mm，軸距 2940 mm，輪半徑 360 mm）；本里程碑完整保留原車輪拱線與輪胎外徑，未為了工程測試抬高任何輪拱口。
+- **基礎網格來源**：`E5alR9/tianshi` main `7104ab9` 公開打包資產 `Start-08.bin`（`media/car8.bin`）與 `Mesh-1.bin`（`media/far8.bin`），經 `candidates/pulse-lm-qa/tools/fix_light.py`（`838c862`）輕量修補後作為起點；所有重拓撲與新增幾何由 `tools/build_pulse_lm.py` 原創產生，授權同本專案 repo。
+- **真車比例參考（僅供比例對照）**：Toyota GR010 HYBRID（2023 官方規格 4900 / 2000 / 1150 mm，https://toyotagazooracing.com/wec/cars/2023/）、Porsche 963（5100 / 2000 mm，https://en.wikipedia.org/wiki/Porsche_963）。依指示本階段維持 PULSE LM 原外框尺寸不縮放（等 GPT 決定是否縮比例）。
 
-## 本里程碑外觀精修內容
+## 前後對照圖（同鏡頭、同光線）
 
-1. **輪組與鍛造輪圈（group 1–4，near 與 far）**：重製為耐力賽風格 5×2 Y 型鍛造鋁圈（role 7）、深色緞面輪桶與中鎖輪心（role 3，不使用 role 12）、亮面切削外唇與浮動碟浮動銷（role 6），以及平整法線的兩片式通風煞車碟（role 11）與碟帽（role 3）。完整保留原輪胎胎面（role 10）與胎側（role 5）外徑。
-2. **煞車卡鉗（group 5–8，near 與 far）**：將原本 12 面發光橘色方塊（role 13）重製為弧形六活塞單體式耐力賽卡鉗，使用正式版固定橘紅金屬漆／清漆（role 12）搭配金屬橋螺栓（role 6），固定於 group 5–8 不隨輪組旋轉。
-3. **LMH 座艙內裝（group 0）**：在透明座艙罩內部新建完整耐力賽座艙，包含碳纖維單體浴盆與後隔板（role 16）、駕駛側（+X 左駕）包覆式賽車桶椅與 HANS 頭靠（role 5）、碳纖維儀表台與右側 FIA 電控箱（role 4）、蝴蝶型耐力賽方向盤與轉向柱（role 3）、以及管狀防滾籠（role 7，near）。
-4. **車尾燈具、空力與板件分縫（group 0）**：新增車尾中置 FIA 耐力賽雨燈（role 9）與碳纖維燈座（role 4）、後擴散器垂直導流鰭片（role 4）、以及車側車門板件分縫（role 5，near）；完整保留前後 `m28` 車牌。
-5. **PBR 材質與零件分件**：於 `.blend` 與 `.glb` 中為所有 18 種材質建立對應 `coach.frag` 的 Principled BSDF PBR 材質（含清漆層、金屬度、粗糙度與座艙玻璃半透明設定），並將整車拆分為 58 個清晰命名的零件物件。
+- `candidates/pulse-lm-model/renders/before_after_near.png`：Original Baseline vs `67f4c5a` vs Rebuilt Main Shell（near 前 3/4、側視、後 3/4）
+- `candidates/pulse-lm-model/renders/before_after_shell_closeups.png`：`67f4c5a` vs Rebuilt Shell 特寫（側窗下緣、前輪拱頂部氣流線、座艙罩）
+- `candidates/pulse-lm-model/renders/before_after_far.png`：Original Far vs `67f4c5a` Far vs Rebuilt Far Shell（far 前 3/4、側視與車側特寫）
+- `candidates/pulse-lm-model/renders/before_after_interior.png`：隱藏座艙玻璃之 LMH 內裝前後對照
 
-## 零件清單（near，共 58 件 / 71312 面）
+## 誠實自評：距離真車品質的差距與仍顯不自然之處
+
+- **明顯改善**：far LOD 車側與材質邊界從皺折破損提升至接近 near 水準；座艙罩由分面多邊形變成連續圓滑水滴罩；前葉子板頂部鋸齒尖刺已平順化；側窗下緣鋸齒大幅收斂；輪圈與六活塞卡鉗已達耐力賽視覺層級。
+- **仍像遊戲模型／距離真車尚有差距處**：
+  1. **整體寬高比例未縮放**：依指示維持原 bbox（寬 2269 mm × 高 1304 mm），仍比真實 FIA LMH（寬 2000 mm × 高 1150 mm）偏寬偏胖，且四輪同寬（282 mm）。
+  2. **曲面等級仍受原底網拓撲限制**：本次主殼體是基於原 `car8.bin` 拓撲做焊接、曲率平順化與細分，而非從零以 NURBS/Sub-D 重新鋪設全車流線，因此在極近特寫下（如後引擎蓋進氣罩、車門下方折線與側窗 A 柱接角處的細小收邊）仍可看出原底網的多邊形節奏；側窗下緣封條在 A 柱正下方有一小段垂直細條殘留。
+  3. **玻璃透明度受限於共用著色器**：`.blend` / `.glb` 玻璃為半透明，但遊戲共用 `coach.frag` 對 role 2 採不透明反射（本次不改共用著色器）。
+  4. **前後車牌**：依遊戲格式保留前後 `m28` 車牌，非真實利曼原型車外觀。
+
+## 零件清單（near，共 59 件 / 87272 面）
 
 | 零件名稱 | Group | Role | 三角形數 |
 |---|---:|---|---:|
 | `body_aero_diffuser_strakes_m4` | 0 | m4 | 84 |
-| `body_canopy_glass_m2` | 0 | m2 | 2404 |
-| `body_carbon_aero_m4` | 0 | m4 | 14426 |
+| `body_canopy_beltline_seal_m4` | 0 | m4 | 3960 |
+| `body_canopy_glass_m2` | 0 | m2 | 14424 |
+| `body_carbon_aero_m4` | 0 | m4 | 14406 |
 | `body_front_grille_metal_m7` | 0 | m7 | 20 |
 | `body_headlights_m8` | 0 | m8 | 1188 |
 | `body_license_plate_m28` | 0 | m28 | 4 |
@@ -111,25 +131,11 @@
 | `wheel_RR_tire_sidewall_m5` | 3 | m5 | 432 |
 | `wheel_RR_tire_tread_m10` | 3 | m10 | 827 |
 
-## 前後對照圖
-
-- `candidates/pulse-lm-model/renders/before_after_near.png`：near 前 3/4、駕駛左側、後 3/4 同鏡頭同光前後對照
-- `candidates/pulse-lm-model/renders/before_after_details.png`：左前輪與六活塞卡鉗、座艙側窗、車尾擴散器與 FIA 雨燈特寫對照
-- `candidates/pulse-lm-model/renders/before_after_interior.png`：隱藏座艙玻璃之內裝前後對照
-- `candidates/pulse-lm-model/renders/before_after_far.png`：far LOD 前 3/4 與側面前後對照
-
-## 誠實列出仍不像真車的地方
-
-1. **車身寬高比例**：PULSE LM 維持原遊戲車身寬度（2269 mm）與車高（1304 mm），比真實 FIA LMH 規則上限（寬 2000 mm、高 1150 mm）更寬且略高；且前後四輪胎寬相同（282 mm），未改成真車前窄後寬配置（因需保留原輪拱與軸距設定）。
-2. **座艙側窗下緣與 far 車身折面**：原 `body_shell_paint_m1` 與 `body_canopy_glass_m2` 交界處的鋸齒狀多邊形邊界、以及 far 車身側面的大三角折面源自原車身主網格，尚未重拓撲整個車身外殼。
-3. **遊戲內玻璃透明度**：`.blend` / `.glb` 的座艙玻璃已設為半透明可看見新內裝，但遊戲現有 `coach.frag` 對 role 2 採不透明深色反射著色，遊戲內實際是否透視內裝取決於 Dot 後續著色器／整合設定。
-4. **前後車牌**：依遊戲格式規格保留前後 `m28` 車牌，但真實 Le Mans 原型賽車沒有街道車牌。
-
 ## 未驗收項目（交由 Dot 統一負責）
 
-依 `ACCEPTANCE.md` 分工調整，本里程碑**未執行**以下項目，交由 Dot 接手處理：
-1. **第 3 項（輪胎對車身穿模／轉向壓縮掃掠）**：原車四輪下部飾件 m4 與輪胎靜止穿模、最大轉向側向突出仍留待 Dot 統一做工程修正與掃掠驗收。
-2. **第 4 項（機械件動態干涉掃掠）**：新輪圈／兩片式煞車碟／六活塞卡鉗與車身的動態壓縮轉向干涉未重跑掃掠。
-3. **第 5 項（實車輪拱間隙實測對照）**：尚未取得真實 LMH 車側可量測實照。
-4. **第 6 項（實機隔離車庫載入與同角度卡鉗驗證截圖）**：尚未打包進遊戲容器或跑實機瀏覽器截圖，須由 Dot 整合後在車庫驗證近／遠景卡鉗不隨車漆變色、不隨輪組旋轉。
-5. **LOD 效能驗收、碰撞物理調整與正式發布**：全數交由 Dot。
+依 `ACCEPTANCE.md` 分工調整，以下項目本里程碑未執行，交由 Dot 接手：
+1. 第 3 項：輪胎對車身穿模與轉向壓縮掃掠（原四輪下部 m4 飾件穿模與轉向突出）。
+2. 第 4 項：機械件動態干涉掃掠。
+3. 第 5 項：實車輪拱間隙實測對照。
+4. 第 6 項：實機隔離車庫載入、零錯誤檢查與近／遠景卡鉗同角度截圖驗證。
+5. LOD 效能驗收、碰撞物理、細部工程修正與正式打包發布。
