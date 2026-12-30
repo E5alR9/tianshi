@@ -881,3 +881,64 @@ body:-webkit-full-screen{position:fixed;inset:0;width:100%;height:100%;max-width
 @media(orientation:portrait){
  #film.running #opening{-webkit-mask-image:none;mask-image:none;box-shadow:none}
 }
+
+/* Live 3D finish selector; compact enough to retain the original hue/SV picker. */
+#paintBooth{grid-template-rows:auto minmax(0,1fr) auto auto auto auto}
+#paintBooth:has(#paintPresets){grid-template-rows:auto auto minmax(0,1fr) auto auto auto auto}
+#paintFinishes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#paintFinishes button{font-size:clamp(11px,1.15vw,15px);letter-spacing:0;min-height:29px;padding:3px;background:#18253a;color:white;border-radius:6px;box-shadow:inset 0 0 0 1px #bcd1ff43}
+#paintFinishes button.on{background:#ffda37;color:#101827;box-shadow:none}
+#paintFinishes button:disabled{opacity:.50}
+.paintFinishNote{grid-column:1/-1;color:#c4c9d4;font-size:10px;line-height:1.15}
+
+
+/* Customization: live garage renderer stays visible alongside its own panel. */
+#app.customizeLive #garage header,#app.customizeLive #garage .deck,#app.customizeLive #spec{display:none}
+#app.customizeLive #plinth{top:49%;left:72%;width:min(60vw,126vh)}
+#app.customizeLive #turnArea{display:none}
+#modal.customizeLiveModal{place-items:center start;padding:clamp(10px,3.4vw,44px);backdrop-filter:none;background:linear-gradient(90deg,#040814a0 0%,#04081425 48%,transparent 75%)}
+#modal.customizeLiveModal #panel{width:min(42vw,470px);max-height:94dvh;padding:clamp(12px,2.15vw,25px)}
+@media(orientation:portrait){
+ #app.customizeLive #plinth{top:25%;left:50%;width:min(100vw,68vh)}
+ #modal.customizeLiveModal{place-items:end center;background:linear-gradient(180deg,transparent 0%,#04081420 43%,#040814c8 100%);padding:10px 10px max(10px,env(safe-area-inset-bottom))}
+ #modal.customizeLiveModal #panel{width:min(94vw,480px);max-height:55dvh;padding:12px 15px}
+}
+@media(orientation:landscape) and (max-height:460px){
+ #modal.customizeLiveModal{padding:8px}
+ #modal.customizeLiveModal #panel{width:min(43vw,385px);padding:10px 12px;max-height:calc(100dvh - 16px)}
+ #modal.customizeLiveModal #panel .head{margin-bottom:6px}
+ #modal.customizeLiveModal #customizeCarPage .customizeCarHint{font-size:11px;line-height:1.25}
+}
+#paintBooth{grid-template-rows:auto auto minmax(44px,1fr) auto auto auto;gap:clamp(6px,1.15vh,12px);overflow-y:auto}
+#paintPresets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;min-width:0}
+#paintBooth .paintPreset{height:clamp(26px,4.2vh,36px);padding:3px;display:flex;align-items:center;justify-content:center;border:1px solid #75859b;background:#121d2b;border-radius:7px;cursor:pointer;touch-action:manipulation;min-width:0}
+#paintPresets .paintPreset i{display:block;width:100%;height:100%;border-radius:3px;border:1px solid #dce2ef4c;pointer-events:none}
+#paintPresets .paintPreset.on{border-color:#ffda37;box-shadow:0 0 0 1px #ffda37}
+#paintPresets .paintPreset:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#paintField,#hueBar{overflow:hidden}
+#plateFrame{background:#0b101b;border:1px solid #758697;box-shadow:none;border-radius:7px;padding:7px;gap:7px}
+#plateFrame:before,#plateFrame:after{display:none}
+#plateFrame span{font:600 11px system-ui,sans-serif;letter-spacing:0;padding:0;color:#cbd5e1}
+#plateRendererPreview{display:block;width:100%;height:auto;aspect-ratio:4;border:0;border-radius:0;background:#0b101b}
+#plateRendererPreview[hidden]{display:none!important}
+#plateText{font:700 clamp(21px,2.3vw,38px)/1.12 Arial,sans-serif;letter-spacing:.055em;color:#f9fafc;background:#141c29;border:1px solid #758697;border-radius:5px;padding:5px 2px;text-indent:0}
+#plateText::selection{color:#0b101b;background:#f9fafc}
+#plateBooth.keyboard #plateRendererPreview{display:none}
+@media(max-height:460px) and (orientation:landscape){
+ #paintBooth{gap:5px;padding:10px}
+ #paintBooth .paintPreset{height:26px}
+ #plateBooth{gap:7px}
+ #plateText{font-size:24px}
+}
+@media(orientation:portrait){#plateText{font-size:min(8.5vw,32px)}}
+
+
+/* A compatibility preview is committed as a single car image and matching plate. */
+#plinth.fallbackGarage{transform:translate(-50%,-50%) scale(var(--garage-zoom,1));transform-origin:50% 80%}
+#plinth.preview-loading #shadow,#plinth.preview-error #shadow{visibility:hidden}
+#plinth.preview-loading::after,#plinth.preview-error::after{position:absolute;inset:45% 0 auto;text-align:center;color:#e2e8f0;font-size:clamp(13px,2vw,20px);text-shadow:0 2px 5px #000;content:'載入車輛…'}
+#plinth.preview-error::after{content:'車輛圖片暫時無法載入'}
+#quickCurrentNote{font-size:clamp(10px,1.15vw,13px);font-weight:600;color:#e3d391;white-space:nowrap}
+#quickCurrentNote[hidden]{display:none!important}
+@media(max-width:390px){#quickCurrentNote{font-size:10px}}
+#paintBooth:has(#paintPresets):has(#paintFinishes){grid-template-rows:auto auto minmax(44px,1fr) auto auto auto auto}

@@ -124,6 +124,21 @@ vec3 envSpec(vec3 f0,float nv,float r){vec4 q=r*vec4(-1.,-.0275,-.572,.022)+vec4
 float specOcc(float nv,float ao,float r){return clamp(pow(nv+ao,exp2(-16.*r-1.))-1.+ao,0.,1.);}
 // Calibrated material properties from the original VANTA Blender project.
 // Colour overrides remain selectable paint; the material itself stays metallic.
+// Only the actual customizable paint role/source material, never glass, wheels or fixed stripes.
+uniform float uPaintFinish;
+bool customPaint(float m){return uExternal>.5?uExtPaint>.5:m==1.;}
+void finishProps(float m,inout float metal,inout float rough,inout float coat){
+ if(!customPaint(m)||uPaintFinish<.5)return;
+ if(uPaintFinish<1.5){metal=.08;rough=.66;coat=.04;}
+ else if(uPaintFinish<2.5){metal=.67;rough=.25;coat=.43;}
+ else{metal=.25;rough=.29;coat=.76;}
+}
+vec3 finishPearl(float m,vec3 f0,float nv){
+ if(!customPaint(m)||uPaintFinish<2.5)return f0;
+ // Angle-dependent restrained dielectric interference reflection, never a stored-pigment change.
+ float edge=pow(1.-clamp(nv,0.,1.),2.);
+ return clamp(f0+mix(vec3(.017,.012,.005),vec3(.035,.012,.058),edge)*(.45+.55*edge),0.,1.);
+}
 void filmProps(float m,out vec3 base,out float metal,out float rough,out float coat,out vec3 emission){
  if(uExternal>.5){
   vec3 factor=uExtPaint>.5?pow(max(uPaint,vec3(.001)),vec3(2.2)):uExtColor.rgb;
@@ -131,10 +146,11 @@ void filmProps(float m,out vec3 base,out float metal,out float rough,out float c
   metal=clamp(uExtPBR.x,0.,1.);rough=clamp(uExtPBR.y,.045,1.);coat=clamp(uExtPBR.z,0.,1.);emission=uExtEmission;
   if(uExtPaint>.5&&(uMotion.z<.5||uExtFast<.5)){metal=min(metal,.35);rough=max(rough,.32);coat=max(coat,.9);}
   if(m==9.)emission*=1.+1.65*uWheel.y;
+  finishProps(m,metal,rough,coat);
   return;
  }
  base=vec3(.012,.016,.023);metal=.46;rough=.24;coat=.21;emission=vec3(0.);
- if(m==1.){base=pow(max(uPaint,vec3(.001)),vec3(2.2));metal=.68;rough=.21;coat=.48;}
+ if(m==1.){base=pow(max(uPaint,vec3(.001)),vec3(2.2));metal=.68;rough=.21;coat=.48;finishProps(m,metal,rough,coat);}
  else if(m==2.){base=vec3(.004,.008,.018);metal=.21;rough=.115;coat=.52;}
  else if(m==4.){base=vec3(.021,.024,.036);metal=.50;rough=.26;coat=.36;}
  else if(m==5.){base=vec3(.003,.003,.005);metal=0.;rough=.56;coat=0.;}
@@ -400,8 +416,10 @@ vec3 studioFinish(vec3 N,vec3 V,vec3 R,float m,vec3 existing){
   rough=mix(mix(rough,.32,white),.19,pigment);
   coat=mix(coat,.54,pigment);
  }
+ finishProps(m,metal,rough,coat);
  applyLivedSurface(m,livedSurface(m),base,rough,coat);
  if(painted||metallic||uCinema>.5||uExternal>.5||uStudioSource>.5)f0=mix(vec3(.04),base,metal);
+ f0=finishPearl(m,f0,nv);
  vec3 c=base*(.15+.12*max(n.z,0.))*(rubber?.86:1.);
  vec3 coatF=studioF(vec3(.04),nv);
  if(uStudioSource>.5&&m==2.&&uExternal<.5)coatF=vec3(studioSourceDielectricF(nv));
@@ -540,6 +558,7 @@ void main(){
   else if(onRoad)rough+=m==1.||m==12.?.14+.70*worn:m==10.?1.2:.28*worn;
  // Blur the existing probe sample on satin and rubber seals.
  if(uRoadTrim>.5)rough+=m==5.?2.94:m==3.?.62:0.;
+ if(customPaint(m)&&uPaintFinish>.5&&uPhysical<.5)rough=max(rough,uPaintFinish<1.5?4.2:uPaintFinish<2.5?1.25:1.8);
  vec3 env=vec3(.23,.26,.33);
  if(!onRoad){
   env=showroom(R,m==2.);
@@ -579,6 +598,8 @@ void main(){
   }
   float coat=.085+.80*pow(1.-facing,3.6);
   vec3 metallic=mix(vec3(.25),pigment,.52);
+  if(customPaint(m)&&uPaintFinish>.5){coat*=uPaintFinish<1.5?.12:uPaintFinish<2.5?.72:1.18;metallic*=uPaintFinish<1.5?.10:uPaintFinish<2.5?1.05:.64;metallic=finishPearl(m,metallic,facing);}
+
   linearColor=base*irradiance*ao*(1.-.50*coat);
   float luminous=smoothstep(.31,.79,dot(env,vec3(.28,.57,.15)));
   linearColor+=envLinear*(metallic*(.55+.28*hemi)+coat)*(.92+.49*luminous);
@@ -592,7 +613,7 @@ void main(){
    float bounce=.75+.24*hemi+.09*direct;
    linearColor*=bounce;
   }
-  linearColor+=specSun*(pow(alignment,44.)*(base*.26+.030)+pow(alignment,340.)*.50);
+  linearColor+=specSun*(pow(alignment,customPaint(m)&&uPaintFinish>.5&&uPaintFinish<1.5?12.:44.)*(base*.26+.030)+pow(alignment,340.)*.50)*(customPaint(m)&&uPaintFinish>.5&&uPaintFinish<1.5?.16:1.);
   // The lower doors receive warm ground bounce without painting a stripe on the body.
   linearColor+=base*vec3(.069,.046,.033)*(1.-hemi)*lit*(1.-night);
  }else if(m==2.||m==15.||m==22.){
@@ -672,7 +693,7 @@ void main(){
    filmProps(m,base,metal,perceptual,coat,emission);
    applyLivedSurface(m,condition,base,perceptual,coat);
    if(m==1.)perceptual+=.015*worn;
-   vec3 f0=mix(vec3(.04),base,metal);
+   vec3 f0=finishPearl(m,mix(vec3(.04),base,metal),facing);
    vec3 view=worldRay(V),light=normalize(sun),halfway=normalize(view+light);
    float nv=max(.035,facing),nl=max(dot(n,light),0.),nh=max(dot(n,halfway),0.),vh=max(dot(view,halfway),0.);
    // Ground contact: down-facing panels near the road lose sky and bounce.
@@ -703,12 +724,12 @@ void main(){
   gl_FragColor=vec4(uStudioHDR>.5?material:studioTone(material),glazingAlpha(m,facing));
   return;
  }
-  if(uExternal>.5&&(!onRoad||uExtFast>.5)){vec3 b,e;float mt,rr,cc;filmProps(m,b,mt,rr,cc,e);linearColor=b*(1.-mt)*irradiance*ao+envLinear*studioF(mix(vec3(.04),b,mt),facing)*(1.1-.4*rr)+e;}
+  if(uExternal>.5&&(!onRoad||uExtFast>.5)){vec3 b,e;float mt,rr,cc;filmProps(m,b,mt,rr,cc,e);linearColor=b*(1.-mt)*irradiance*ao+envLinear*studioF(finishPearl(m,mix(vec3(.04),b,mt),facing),facing)*(1.1-.4*rr)+e;}
  vec3 c=onRoad&&(uPhysical>.5||(uExternal>.5&&uExtFast<.5))?studioTone(linearColor):sqrt(max(linearColor,vec3(0.)));
  if(!onRoad){
   // Roll off the top of the clearcoat response by luminance while retaining
   // the selected pigment's channel ratios in bright panels.
-  if(uExternal<.5&&(m==1.||m==12.)){
+  if(uExternal<.5&&(m==1.||m==12.)&&!(m==1.&&uPaintFinish>.5)){
    vec3 base=m==12.?vec3(.93,.092,.039):uPaint;
    c=mix(c,studioLacquer(N,R,facing,base,env),.86);
   }
