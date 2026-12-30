@@ -25,7 +25,7 @@ GPT 自述兩版皆為獨立原創底模。每版有 Blender、GLB、cinema/near
 | 縮圖與其他素材 | card15.webp、show15.webp；packages.js:4 | finish、grid、tint、車燈等，完整清單見 repo-inventory.json |
 | 物理與碰撞 | packages.js:4 → Start-00.bin，media/physics0.bin，offset 6066402, length 6452541 | 解出內容第 1 行第 4501278 欄起為 id 15；mass 1725 kg，frontWeight .52，cgHeight .55；3 個凸碰撞殼 |
 | 共用排檔 | track.js:297、353–358 | 共用 7 檔速度比例，不是 M4 專屬八速齒比 |
-| 輪組與座標 | coach.vert:77–126；engine.js:1280–1293、1600附近、1626–1633 | +X 駕駛者左側、−Y 前方、+Z 上方 |
+| 輪組與座標 | coach.vert:77–126；engine.js:1280–1293、1624–1633 | +X 駕駛者左側、−Y 前方、+Z 上方 |
 | 自訂輪圈 | engine.js:1101–1160，特別是 1108–1111 | id 15 替換材質 6、7；GPT 新模型的碟盤也使用材質 6，整合自訂輪圈前須確認相容 |
 | 材質 | coach.frag:147、167、350–354 | role 1 車漆；role 12 為橘紅點綴，禁止在新模型使用 |
 | 影像解碼 | packages.js:5、141–145 | packed mesh 紀錄 |
