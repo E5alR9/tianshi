@@ -1,8 +1,8 @@
 {
-  "milestone": "v5-wheelhouse",
+  "milestone": "v6",
   "carId": 21,
   "name": "BRUTE GTX",
-  "sourceBlend": "/workspace/tianshi/private-handoff/brute-gtx/v4.1-arch-detail-restore/BRUTE-GTX-v4.1.blend",
+  "sourceBlend": "/workspace/tianshi/private-handoff/brute-gtx/v5-wheelhouse/BRUTE-GTX-v5.blend",
   "v4Proof": {
     "rearGlassInvertedNormals": 0,
     "rearGlassOverlaps": {
@@ -20,11 +20,11 @@
   },
   "near": {
     "file": "near.bin",
-    "sha256": "1177536bbcb50b5a9f066b1fd23d6ddd484609b0411d7c606dea53216b840ceb",
-    "bytes": 1072964,
-    "vertices": 57250,
-    "triangles": 64324,
-    "uint16Headroom": 8285,
+    "sha256": "98d6f7d6725d0a2a3a21a1fa23da275d5d188977ef29fadbd64346da2f9aa00e",
+    "bytes": 1082594,
+    "vertices": 60097,
+    "triangles": 60235,
+    "uint16Headroom": 5438,
     "meets3000DamageHeadroom": true,
     "headerAx": [
       1.4110000133514404,
@@ -45,18 +45,18 @@
       "4": 0.37531
     },
     "bboxSizeM": [
-      2.5483,
+      2.548,
       5.269,
-      1.1877
+      1.1876
     ]
   },
   "far": {
     "file": "far.bin",
-    "sha256": "dd91e829a0d988bc2e7d56a0d4ebc653503a44326216d5b70e56991e01a099a0",
-    "bytes": 522470,
-    "vertices": 29655,
-    "triangles": 27765,
-    "uint16Headroom": 35880,
+    "sha256": "9e2deafb49cc56e35e6fe7b7b61e9e1144a7f43385e663e0d0c662d3fe94ceb5",
+    "bytes": 509588,
+    "vertices": 29498,
+    "triangles": 25932,
+    "uint16Headroom": 36037,
     "meets3000DamageHeadroom": true,
     "headerAx": [
       1.4110000133514404,
@@ -77,9 +77,9 @@
       "4": 0.3753
     },
     "bboxSizeM": [
-      2.5482,
+      2.5476,
       5.269,
-      1.1869
+      1.1871
     ]
   }
 }

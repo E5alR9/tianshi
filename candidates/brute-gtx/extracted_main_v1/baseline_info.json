@@ -1,0 +1,37 @@
+{
+  "main_commit": "3d798b886dd037ef7f928f187d3d46895de29063",
+  "meshes": {
+    "near": {
+      "key": "media/car21.bin",
+      "package": "Start-21.bin",
+      "offset": 0,
+      "packedBytes": 917888,
+      "decodedBytes": 917888,
+      "packed": false,
+      "sha256": "1bf391c1ff57a553c33da574a098bf7a579432cfd0e64ce894ae07a1069fff6e",
+      "verts": 47985,
+      "tris": 57008,
+      "header_ax": [
+        1.411,
+        1.389,
+        0.374
+      ]
+    },
+    "far": {
+      "key": "media/far21.bin",
+      "package": "Mesh-4.bin",
+      "offset": 95877,
+      "packedBytes": 128240,
+      "decodedBytes": 221360,
+      "packed": true,
+      "sha256": "527da8026255cb4a04de9ead5a96fb1eef3f7bfc6f941d3b248a238c00874d5a",
+      "verts": 9893,
+      "tris": 17104,
+      "header_ax": [
+        1.411,
+        1.389,
+        0.374
+      ]
+    }
+  }
+}

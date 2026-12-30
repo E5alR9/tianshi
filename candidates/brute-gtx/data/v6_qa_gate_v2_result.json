@@ -1,0 +1,927 @@
+{
+  "schema_version": 2,
+  "scope": "full",
+  "result": "FAIL",
+  "release_ready": false,
+  "required_scope_checks": [
+    "near_integrity",
+    "source_profile",
+    "damage_reserve",
+    "near_format",
+    "side_axle_mapping",
+    "header_plate",
+    "topology_regression",
+    "normal_regression",
+    "far",
+    "glb",
+    "dynamic_near",
+    "mechanical_nonregression",
+    "runtime",
+    "visual_review",
+    "panels_closed",
+    "absolute_clearance",
+    "absolute_far_clearance",
+    "absolute_mechanical_clearance",
+    "dynamic_far",
+    "far_mechanical",
+    "far_runtime",
+    "lod_performance",
+    "optics",
+    "provenance"
+  ],
+  "checks": {
+    "near_integrity": {
+      "status": "PASS",
+      "detail": "actual bytes hash and index layout validated; ordinary near/far remain uint16"
+    },
+    "damage_reserve": {
+      "status": "PASS",
+      "detail": "near + 3000 <= 65535",
+      "vertices": 60097,
+      "remaining": 5438,
+      "limit": 62535
+    },
+    "near_format": {
+      "status": "PASS",
+      "detail": "format/roles; group0 role12 not blanket banned, baseline and intended accent evidence required",
+      "errors": [],
+      "body_role12_before": 0,
+      "body_role12_after": 0
+    },
+    "side_axle_mapping": {
+      "status": "PASS",
+      "detail": "per vertex wheel and fixed caliper side/axle versus old reference",
+      "errors": [],
+      "groups": {
+        "1": {
+          "expected_x_sign": -1,
+          "wrong_side_vertices": 0,
+          "wrong_axle_vertices": 0
+        },
+        "2": {
+          "expected_x_sign": 1,
+          "wrong_side_vertices": 0,
+          "wrong_axle_vertices": 0
+        },
+        "3": {
+          "expected_x_sign": -1,
+          "wrong_side_vertices": 0,
+          "wrong_axle_vertices": 0
+        },
+        "4": {
+          "expected_x_sign": 1,
+          "wrong_side_vertices": 0,
+          "wrong_axle_vertices": 0
+        },
+        "5": {
+          "expected_x_sign": -1,
+          "wrong_side_vertices": 0,
+          "wrong_axle_vertices": 0
+        },
+        "6": {
+          "expected_x_sign": 1,
+          "wrong_side_vertices": 0,
+          "wrong_axle_vertices": 0
+        },
+        "7": {
+          "expected_x_sign": -1,
+          "wrong_side_vertices": 0,
+          "wrong_axle_vertices": 0
+        },
+        "8": {
+          "expected_x_sign": 1,
+          "wrong_side_vertices": 0,
+          "wrong_axle_vertices": 0
+        }
+      }
+    },
+    "header_plate": {
+      "status": "PASS",
+      "detail": "header and oriented plate 12-byte records unchanged"
+    },
+    "preserved_rig": {
+      "status": "NOT_RUN",
+      "detail": "exact oriented nonbody 12-byte geometry, incl. rotors and calipers; full scope may replace assembly, evaluated separately",
+      "exact": false,
+      "applicable": false
+    },
+    "topology_regression": {
+      "status": "FAIL",
+      "detail": "position-welded boundary diagnostics; boundary edges may reflect deliberate separate parts",
+      "baseline": {
+        "paint": {
+          "tris": 14389,
+          "boundary": 2736,
+          "nonmanifold": 5,
+          "duplicate": 0
+        },
+        "glass": {
+          "tris": 1898,
+          "boundary": 358,
+          "nonmanifold": 0,
+          "duplicate": 0
+        },
+        "body": {
+          "tris": 39300,
+          "boundary": 8929,
+          "nonmanifold": 5,
+          "duplicate": 0
+        }
+      },
+      "candidate": {
+        "paint": {
+          "tris": 25293,
+          "boundary": 0,
+          "nonmanifold": 5,
+          "duplicate": 2
+        },
+        "glass": {
+          "tris": 1842,
+          "boundary": 382,
+          "nonmanifold": 0,
+          "duplicate": 0
+        },
+        "body": {
+          "tris": 48323,
+          "boundary": 7340,
+          "nonmanifold": 89,
+          "duplicate": 2
+        }
+      }
+    },
+    "normal_regression": {
+      "status": "PASS",
+      "detail": "opposed average normal count; severe separately reported, threshold changes require visual review",
+      "baseline": 8,
+      "candidate": 8,
+      "severe_baseline": 4,
+      "severe_candidate": 4
+    },
+    "panels_closed": {
+      "status": "PASS",
+      "detail": "named panel local mesh position-welded topology (0.1mm), not whole-car watertight expectation",
+      "errors": [],
+      "components": {
+        "BG21_Body_Main": {
+          "boundary": 0,
+          "nonmanifold": 0,
+          "same_direction_twice": 0,
+          "degenerate": 0,
+          "faces": 31772
+        },
+        "BG21_Hood": {
+          "boundary": 0,
+          "nonmanifold": 0,
+          "same_direction_twice": 0,
+          "degenerate": 0,
+          "faces": 1464
+        },
+        "BG21_Trunk": {
+          "boundary": 0,
+          "nonmanifold": 0,
+          "same_direction_twice": 0,
+          "degenerate": 0,
+          "faces": 428
+        },
+        "BG21_Door_L": {
+          "boundary": 0,
+          "nonmanifold": 0,
+          "same_direction_twice": 0,
+          "degenerate": 0,
+          "faces": 968
+        },
+        "BG21_Door_R": {
+          "boundary": 0,
+          "nonmanifold": 0,
+          "same_direction_twice": 0,
+          "degenerate": 0,
+          "faces": 84
+        },
+        "BG21_FenderFlare_FL": {
+          "boundary": 0,
+          "nonmanifold": 0,
+          "same_direction_twice": 0,
+          "degenerate": 0,
+          "faces": 1456
+        },
+        "BG21_FenderFlare_FR": {
+          "boundary": 0,
+          "nonmanifold": 0,
+          "same_direction_twice": 0,
+          "degenerate": 0,
+          "faces": 1456
+        },
+        "BG21_FenderFlare_RL": {
+          "boundary": 0,
+          "nonmanifold": 0,
+          "same_direction_twice": 0,
+          "degenerate": 0,
+          "faces": 1456
+        },
+        "BG21_FenderFlare_RR": {
+          "boundary": 0,
+          "nonmanifold": 0,
+          "same_direction_twice": 0,
+          "degenerate": 0,
+          "faces": 1456
+        }
+      }
+    },
+    "far": {
+      "status": "PASS",
+      "detail": "body-only exact old far; full semantic baseline roles/ratio, not measured performance",
+      "same_far": false,
+      "errors": [],
+      "index_ratio": 0.43051382086826595,
+      "missing_near_roles": {
+        "1": [],
+        "2": [],
+        "3": [],
+        "4": [],
+        "5": [],
+        "6": [],
+        "7": [],
+        "8": []
+      }
+    },
+    "glb": {
+      "status": "NOT_RUN",
+      "detail": "runtime_glb not supplied; editable source_glb is not the package contract"
+    },
+    "source_profile": {
+      "status": "NOT_RUN",
+      "detail": "provide reviewed controller and fleet-spec refs; mesh-derived centers are diagnostic only"
+    },
+    "dynamic_near": {
+      "status": "NOT_RUN",
+      "detail": "evidence not supplied"
+    },
+    "mechanical_nonregression": {
+      "status": "NOT_RUN",
+      "detail": "evidence not supplied"
+    },
+    "absolute_clearance": {
+      "status": "NOT_RUN",
+      "detail": "sampled collision evidence missing"
+    },
+    "dynamic_far": {
+      "status": "NOT_RUN",
+      "detail": "evidence not supplied"
+    },
+    "absolute_far_clearance": {
+      "status": "NOT_RUN",
+      "detail": "evidence not supplied"
+    },
+    "lod_performance": {
+      "status": "NOT_RUN",
+      "detail": "evidence not supplied"
+    },
+    "absolute_mechanical_clearance": {
+      "status": "NOT_RUN",
+      "detail": "full scope requires separate complete mechanical data"
+    },
+    "far_mechanical": {
+      "status": "NOT_RUN",
+      "detail": "evidence not supplied"
+    },
+    "runtime": {
+      "status": "NOT_RUN",
+      "detail": "evidence not supplied"
+    },
+    "far_runtime": {
+      "status": "NOT_RUN",
+      "detail": "evidence not supplied"
+    },
+    "optics": {
+      "status": "PASS",
+      "detail": "ray occlusion and actual triangle intersections; no physical refraction claim",
+      "failures": []
+    },
+    "provenance": {
+      "status": "NOT_RUN",
+      "detail": "source, actual license/permission evidence, and reviewer required"
+    },
+    "visual_review": {
+      "status": "NOT_RUN",
+      "detail": "requires human reviewer to inspect matched images and state accept/reject; image hash only proves identity"
+    },
+    "far_ratio": {
+      "status": "PASS",
+      "detail": "far index count / near index count; independent of semantic role failures",
+      "ratio": 0.43051382086826595
+    }
+  },
+  "metrics": {
+    "baseline_near": {
+      "sha256": "1bf391c1ff57a553c33da574a098bf7a579432cfd0e64ce894ae07a1069fff6e",
+      "vertices": 47985,
+      "index_bytes": 2,
+      "indices": 171024,
+      "triangles": 57008,
+      "header": [
+        1.4110000133514404,
+        1.3890000581741333,
+        0.37400001287460327
+      ],
+      "bbox_mm": [
+        [
+          -1273.8,
+          -2777.8,
+          -0.6
+        ],
+        [
+          1273.8,
+          2491.2,
+          1188.3
+        ]
+      ],
+      "groups": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "mixed_group": 0,
+      "mixed_role": 0,
+      "degenerate": 0,
+      "zero_normals": 0,
+      "opposed": 8,
+      "severe_opposed": 4,
+      "role12_rotating": 0,
+      "role12_body": 0,
+      "plate_v": 8,
+      "plate_t": 4,
+      "wheel": {
+        "1": {
+          "x_center_mm": -1042.4,
+          "radius_mm": 375.28777977022304,
+          "width_mm": 292.79999999999995,
+          "zmin_mm": -0.6,
+          "zmax_mm": 749.0,
+          "roles": [
+            3,
+            6,
+            7,
+            10
+          ]
+        },
+        "2": {
+          "x_center_mm": 1042.4,
+          "radius_mm": 375.28777977022304,
+          "width_mm": 292.79999999999995,
+          "zmin_mm": -0.6,
+          "zmax_mm": 749.0,
+          "roles": [
+            3,
+            6,
+            7,
+            10
+          ]
+        },
+        "3": {
+          "x_center_mm": -1065.4,
+          "radius_mm": 375.28784834400045,
+          "width_mm": 292.79999999999995,
+          "zmin_mm": -0.6,
+          "zmax_mm": 749.0,
+          "roles": [
+            3,
+            6,
+            7,
+            10
+          ]
+        },
+        "4": {
+          "x_center_mm": 1065.4,
+          "radius_mm": 375.28784834400045,
+          "width_mm": 292.79999999999995,
+          "zmin_mm": -0.6,
+          "zmax_mm": 749.0,
+          "roles": [
+            3,
+            6,
+            7,
+            10
+          ]
+        },
+        "5": {
+          "x_center_mm": -1108.8,
+          "radius_mm": 286.74272527601255,
+          "width_mm": 66.0,
+          "zmin_mm": 210.7,
+          "zmax_mm": 493.3,
+          "roles": [
+            6,
+            12
+          ]
+        },
+        "6": {
+          "x_center_mm": 1108.8,
+          "radius_mm": 286.74272527601255,
+          "width_mm": 66.0,
+          "zmin_mm": 210.7,
+          "zmax_mm": 493.3,
+          "roles": [
+            6,
+            12
+          ]
+        },
+        "7": {
+          "x_center_mm": -1131.8,
+          "radius_mm": 286.74266648261914,
+          "width_mm": 66.0,
+          "zmin_mm": 210.7,
+          "zmax_mm": 493.3,
+          "roles": [
+            6,
+            12
+          ]
+        },
+        "8": {
+          "x_center_mm": 1131.8,
+          "radius_mm": 286.74266648261914,
+          "width_mm": 66.0,
+          "zmin_mm": 210.7,
+          "zmax_mm": 493.3,
+          "roles": [
+            6,
+            12
+          ]
+        }
+      }
+    },
+    "candidate_near": {
+      "sha256": "98d6f7d6725d0a2a3a21a1fa23da275d5d188977ef29fadbd64346da2f9aa00e",
+      "vertices": 60097,
+      "index_bytes": 2,
+      "indices": 180705,
+      "triangles": 60235,
+      "header": [
+        1.4110000133514404,
+        1.3890000581741333,
+        0.37400001287460327
+      ],
+      "bbox_mm": [
+        [
+          -1274.0,
+          -2777.8,
+          0.7
+        ],
+        [
+          1274.0,
+          2491.2,
+          1188.3
+        ]
+      ],
+      "groups": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "mixed_group": 0,
+      "mixed_role": 0,
+      "degenerate": 0,
+      "zero_normals": 0,
+      "opposed": 8,
+      "severe_opposed": 4,
+      "role12_rotating": 0,
+      "role12_body": 0,
+      "plate_v": 8,
+      "plate_t": 4,
+      "wheel": {
+        "1": {
+          "x_center_mm": -1042.65,
+          "radius_mm": 375.3127794261599,
+          "width_mm": 294.70000000000005,
+          "zmin_mm": 0.7,
+          "zmax_mm": 745.8,
+          "roles": [
+            3,
+            6,
+            7,
+            10
+          ]
+        },
+        "2": {
+          "x_center_mm": 1042.65,
+          "radius_mm": 375.3127794261599,
+          "width_mm": 294.70000000000005,
+          "zmin_mm": 0.7,
+          "zmax_mm": 745.8,
+          "roles": [
+            3,
+            6,
+            7,
+            10
+          ]
+        },
+        "3": {
+          "x_center_mm": -1065.65,
+          "radius_mm": 375.3127216435444,
+          "width_mm": 294.70000000000005,
+          "zmin_mm": 0.7,
+          "zmax_mm": 745.8,
+          "roles": [
+            3,
+            6,
+            7,
+            10
+          ]
+        },
+        "4": {
+          "x_center_mm": 1065.65,
+          "radius_mm": 375.3127216435444,
+          "width_mm": 294.70000000000005,
+          "zmin_mm": 0.7,
+          "zmax_mm": 745.8,
+          "roles": [
+            3,
+            6,
+            7,
+            10
+          ]
+        },
+        "5": {
+          "x_center_mm": -1100.0,
+          "radius_mm": 234.03736488091107,
+          "width_mm": 88.0,
+          "zmin_mm": 278.8,
+          "zmax_mm": 469.2,
+          "roles": [
+            6,
+            12
+          ]
+        },
+        "6": {
+          "x_center_mm": 1100.0,
+          "radius_mm": 234.03736488091107,
+          "width_mm": 88.0,
+          "zmin_mm": 278.8,
+          "zmax_mm": 469.2,
+          "roles": [
+            6,
+            12
+          ]
+        },
+        "7": {
+          "x_center_mm": -1123.0,
+          "radius_mm": 234.0374058277595,
+          "width_mm": 88.0,
+          "zmin_mm": 278.8,
+          "zmax_mm": 469.2,
+          "roles": [
+            6,
+            12
+          ]
+        },
+        "8": {
+          "x_center_mm": 1123.0,
+          "radius_mm": 234.0374058277595,
+          "width_mm": 88.0,
+          "zmin_mm": 278.8,
+          "zmax_mm": 469.2,
+          "roles": [
+            6,
+            12
+          ]
+        }
+      }
+    },
+    "topology": {
+      "baseline": {
+        "paint": {
+          "tris": 14389,
+          "boundary": 2736,
+          "nonmanifold": 5,
+          "duplicate": 0
+        },
+        "glass": {
+          "tris": 1898,
+          "boundary": 358,
+          "nonmanifold": 0,
+          "duplicate": 0
+        },
+        "body": {
+          "tris": 39300,
+          "boundary": 8929,
+          "nonmanifold": 5,
+          "duplicate": 0
+        }
+      },
+      "candidate": {
+        "paint": {
+          "tris": 25293,
+          "boundary": 0,
+          "nonmanifold": 5,
+          "duplicate": 2
+        },
+        "glass": {
+          "tris": 1842,
+          "boundary": 382,
+          "nonmanifold": 0,
+          "duplicate": 0
+        },
+        "body": {
+          "tris": 48323,
+          "boundary": 7340,
+          "nonmanifold": 89,
+          "duplicate": 2
+        }
+      }
+    },
+    "candidate_far": {
+      "sha256": "9e2deafb49cc56e35e6fe7b7b61e9e1144a7f43385e663e0d0c662d3fe94ceb5",
+      "vertices": 29498,
+      "index_bytes": 2,
+      "indices": 77796,
+      "triangles": 25932,
+      "header": [
+        1.4110000133514404,
+        1.3890000581741333,
+        0.37400001287460327
+      ],
+      "bbox_mm": [
+        [
+          -1273.8,
+          -2777.8,
+          1.5
+        ],
+        [
+          1273.8,
+          2491.2,
+          1188.6
+        ]
+      ],
+      "groups": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "mixed_group": 0,
+      "mixed_role": 0,
+      "degenerate": 0,
+      "zero_normals": 0,
+      "opposed": 10,
+      "severe_opposed": 4,
+      "role12_rotating": 0,
+      "role12_body": 0,
+      "plate_v": 8,
+      "plate_t": 4,
+      "wheel": {
+        "1": {
+          "x_center_mm": -1042.6,
+          "radius_mm": 375.29834509870204,
+          "width_mm": 294.4,
+          "zmin_mm": 1.5,
+          "zmax_mm": 743.2,
+          "roles": [
+            3,
+            6,
+            7,
+            10
+          ]
+        },
+        "2": {
+          "x_center_mm": 1042.6,
+          "radius_mm": 375.29834509870204,
+          "width_mm": 294.4,
+          "zmin_mm": 1.5,
+          "zmax_mm": 743.2,
+          "roles": [
+            3,
+            6,
+            7,
+            10
+          ]
+        },
+        "3": {
+          "x_center_mm": -1065.6,
+          "radius_mm": 375.298304066133,
+          "width_mm": 294.4,
+          "zmin_mm": 1.5,
+          "zmax_mm": 743.2,
+          "roles": [
+            3,
+            6,
+            7,
+            10
+          ]
+        },
+        "4": {
+          "x_center_mm": 1065.6,
+          "radius_mm": 375.298304066133,
+          "width_mm": 294.4,
+          "zmin_mm": 1.5,
+          "zmax_mm": 743.2,
+          "roles": [
+            3,
+            6,
+            7,
+            10
+          ]
+        },
+        "5": {
+          "x_center_mm": -1100.0,
+          "radius_mm": 234.03736488091107,
+          "width_mm": 88.0,
+          "zmin_mm": 278.8,
+          "zmax_mm": 469.2,
+          "roles": [
+            6,
+            12
+          ]
+        },
+        "6": {
+          "x_center_mm": 1100.0,
+          "radius_mm": 234.03736488091107,
+          "width_mm": 88.0,
+          "zmin_mm": 278.8,
+          "zmax_mm": 469.2,
+          "roles": [
+            6,
+            12
+          ]
+        },
+        "7": {
+          "x_center_mm": -1123.0,
+          "radius_mm": 234.0374058277595,
+          "width_mm": 88.0,
+          "zmin_mm": 278.8,
+          "zmax_mm": 469.2,
+          "roles": [
+            6,
+            12
+          ]
+        },
+        "8": {
+          "x_center_mm": 1123.0,
+          "radius_mm": 234.0374058277595,
+          "width_mm": 88.0,
+          "zmin_mm": 278.8,
+          "zmax_mm": 469.2,
+          "roles": [
+            6,
+            12
+          ]
+        }
+      }
+    },
+    "baseline_far": {
+      "sha256": "527da8026255cb4a04de9ead5a96fb1eef3f7bfc6f941d3b248a238c00874d5a",
+      "vertices": 9893,
+      "index_bytes": 2,
+      "indices": 51312,
+      "triangles": 17104,
+      "header": [
+        1.4110000133514404,
+        1.3890000581741333,
+        0.37400001287460327
+      ],
+      "bbox_mm": [
+        [
+          -1272.3,
+          -2777.8,
+          -1.0
+        ],
+        [
+          1272.3,
+          2491.2,
+          1188.3
+        ]
+      ],
+      "groups": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "mixed_group": 0,
+      "mixed_role": 0,
+      "degenerate": 0,
+      "zero_normals": 24,
+      "opposed": 1797,
+      "severe_opposed": 1304,
+      "role12_rotating": 0,
+      "role12_body": 0,
+      "plate_v": 8,
+      "plate_t": 4,
+      "wheel": {
+        "1": {
+          "x_center_mm": -1037.05,
+          "radius_mm": 375.6922620935477,
+          "width_mm": 282.0999999999999,
+          "zmin_mm": 3.4,
+          "zmax_mm": 745.9,
+          "roles": [
+            3,
+            6,
+            7,
+            10
+          ]
+        },
+        "2": {
+          "x_center_mm": 1037.05,
+          "radius_mm": 375.6922620935477,
+          "width_mm": 282.0999999999999,
+          "zmin_mm": 3.4,
+          "zmax_mm": 745.9,
+          "roles": [
+            3,
+            6,
+            7,
+            10
+          ]
+        },
+        "3": {
+          "x_center_mm": -1060.0,
+          "radius_mm": 375.70390076865544,
+          "width_mm": 282.0,
+          "zmin_mm": -1.0,
+          "zmax_mm": 749.5,
+          "roles": [
+            3,
+            6,
+            7,
+            10
+          ]
+        },
+        "4": {
+          "x_center_mm": 1060.0,
+          "radius_mm": 375.70390076865544,
+          "width_mm": 282.0,
+          "zmin_mm": -1.0,
+          "zmax_mm": 749.5,
+          "roles": [
+            3,
+            6,
+            7,
+            10
+          ]
+        },
+        "5": {
+          "x_center_mm": -1110.65,
+          "radius_mm": 280.9360606662432,
+          "width_mm": 58.299999999999955,
+          "zmin_mm": 226.5,
+          "zmax_mm": 493.3,
+          "roles": [
+            12
+          ]
+        },
+        "6": {
+          "x_center_mm": 1110.65,
+          "radius_mm": 280.9360606662432,
+          "width_mm": 58.299999999999955,
+          "zmin_mm": 226.5,
+          "zmax_mm": 493.3,
+          "roles": [
+            12
+          ]
+        },
+        "7": {
+          "x_center_mm": -1130.6999999999998,
+          "radius_mm": 285.91184402109,
+          "width_mm": 57.200000000000045,
+          "zmin_mm": 230.1,
+          "zmax_mm": 493.3,
+          "roles": [
+            12
+          ]
+        },
+        "8": {
+          "x_center_mm": 1130.6999999999998,
+          "radius_mm": 285.91184402109,
+          "width_mm": 57.200000000000045,
+          "zmin_mm": 230.1,
+          "zmax_mm": 493.3,
+          "roles": [
+            12
+          ]
+        }
+      }
+    }
+  },
+  "warning": "PASS body-only is sampled non-regression / appearance handoff, not collision-free or release approval. No automatic publish."
+}
