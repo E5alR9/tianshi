@@ -1,0 +1,16 @@
+{
+  "attachment": "BMW-E92-original-Grok-handoff.zip",
+  "slack_file_id": "F0D0TF2T6QK",
+  "slack_message": "https://ae-kdr4375.slack.com/archives/C0CS0TH6PGW/p1798592241075149",
+  "zip_sha256": "d2a9757d026a6fe5a639c71eb2dca7fe269f533cec0ddbe1d4fbb95be308fdb7",
+  "sha256": {
+    "spec.json": "90da69c044340dcc7dc88aefb3c8a125ffa61d563632302599ffe9591b9e4875",
+    "qa.json": "8e0abcc61eaa294cde6fe80ecc9de38b6d86cfedc572f620994e3e43f6b7ca4f",
+    "create.py": "1805ea3ebc1dfb9b00f20b0ac1624e70b281235818f118415d46714e98949d92",
+    "near.bin": "1d5fd84d926964bb3d2d6460d174b2a470f7a9f67443243ab3507fa6a54ede51",
+    "far.bin": "b7ff603cd9eb10c349a58ea80cd657a0ca9cb361d93e2f3548be5760a900d577",
+    "near-components.json": "4eabcaaa5e4d3c47034173cf68d40016905b13c70207419bfd950b9ac37feec3",
+    "far-components.json": "7c0ed76a29cd33057bbfbc34228e6cd822b281df62115fe2e2e5b6e31f46f86d"
+  },
+  "reused_tool": "arch_sweep.py from /workspace/tianshi/arch-report/tools/arch_sweep.py (candidate/bmw-m2-grok 16a4faa)"
+}
