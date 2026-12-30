@@ -1,0 +1,982 @@
+{
+ "huracan_near": {
+  "g1": {
+   "endZoneRestClearMm": -49.55,
+   "endZonePart": "m1 paint body|g0",
+   "endZonePoint": [
+    -0.949,
+    -1.602,
+    0.353
+   ],
+   "allRestClearMm": -49.55,
+   "allRestPart": "m1 paint body|g0",
+   "allRestPoint": [
+    -0.949,
+    -1.602,
+    0.353
+   ],
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "archMaxCompressionMm": -22.0,
+     "archRestClearMm": -13.89,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": 139.0,
+      "x": -0.936,
+      "y": -1.56,
+      "z": 0.558
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": 1,
+     "archMaxCompressionMm": -29.0,
+     "archRestClearMm": -19.21,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": 139.0,
+      "x": -0.936,
+      "y": -1.56,
+      "z": 0.558
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": -1,
+     "archMaxCompressionMm": -14.0,
+     "archRestClearMm": -8.49,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 139.8,
+      "x": -0.815,
+      "y": -1.57,
+      "z": 0.56
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": 1,
+     "archMaxCompressionMm": -34.0,
+     "archRestClearMm": -23.07,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": 139.0,
+      "x": -0.936,
+      "y": -1.56,
+      "z": 0.558
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": -1,
+     "archMaxCompressionMm": -24.0,
+     "archRestClearMm": -14.95,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 139.8,
+      "x": -0.815,
+      "y": -1.57,
+      "z": 0.56
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": 1,
+     "archMaxCompressionMm": -34.0,
+     "archRestClearMm": -22.88,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 139.8,
+      "x": -0.815,
+      "y": -1.57,
+      "z": 0.56
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": -1,
+     "archMaxCompressionMm": -30.0,
+     "archRestClearMm": -19.85,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 139.8,
+      "x": -0.815,
+      "y": -1.57,
+      "z": 0.56
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": 1,
+     "archMaxCompressionMm": -37.0,
+     "archRestClearMm": -25.05,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 139.8,
+      "x": -0.815,
+      "y": -1.57,
+      "z": 0.56
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": -1,
+     "archMaxCompressionMm": -35.0,
+     "archRestClearMm": -23.27,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 139.8,
+      "x": -0.815,
+      "y": -1.57,
+      "z": 0.56
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": 1,
+     "archMaxCompressionMm": null,
+     "archRestClearMm": -78.19,
+     "limiting": {
+      "part": "m19 underbody|g0",
+      "angleDeg": -118.4,
+      "x": -0.218,
+      "y": -1.423,
+      "z": 0.13
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": -1,
+     "archMaxCompressionMm": -37.0,
+     "archRestClearMm": -25.21,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 139.8,
+      "x": -0.815,
+      "y": -1.57,
+      "z": 0.56
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": 1,
+     "archMaxCompressionMm": null,
+     "archRestClearMm": -72.02,
+     "limiting": {
+      "part": "m19 underbody|g0",
+      "angleDeg": -118.4,
+      "x": -0.218,
+      "y": -1.423,
+      "z": 0.13
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": -1,
+     "archMaxCompressionMm": -37.0,
+     "archRestClearMm": -25.78,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 136.0,
+      "x": -0.789,
+      "y": -1.555,
+      "z": 0.576
+     }
+    },
+    {
+     "steerDeg": 34.98,
+     "yawSign": 1,
+     "archMaxCompressionMm": null,
+     "archRestClearMm": -66.7,
+     "limiting": {
+      "part": "m19 underbody|g0",
+      "angleDeg": -118.4,
+      "x": -0.218,
+      "y": -1.423,
+      "z": 0.13
+     }
+    },
+    {
+     "steerDeg": 34.98,
+     "yawSign": -1,
+     "archMaxCompressionMm": -36.0,
+     "archRestClearMm": -25.26,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 136.0,
+      "x": -0.789,
+      "y": -1.555,
+      "z": 0.576
+     }
+    }
+   ]
+  },
+  "g2": {
+   "endZoneRestClearMm": -49.55,
+   "endZonePart": "m1 paint body|g0",
+   "endZonePoint": [
+    0.949,
+    -1.602,
+    0.353
+   ],
+   "allRestClearMm": -49.55,
+   "allRestPart": "m1 paint body|g0",
+   "allRestPoint": [
+    0.949,
+    -1.602,
+    0.353
+   ],
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "archMaxCompressionMm": -22.0,
+     "archRestClearMm": -13.89,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": 139.0,
+      "x": 0.936,
+      "y": -1.56,
+      "z": 0.558
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": 1,
+     "archMaxCompressionMm": -14.0,
+     "archRestClearMm": -8.49,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 139.8,
+      "x": 0.815,
+      "y": -1.57,
+      "z": 0.56
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": -1,
+     "archMaxCompressionMm": -29.0,
+     "archRestClearMm": -19.21,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": 139.0,
+      "x": 0.936,
+      "y": -1.56,
+      "z": 0.558
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": 1,
+     "archMaxCompressionMm": -24.0,
+     "archRestClearMm": -14.95,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 139.8,
+      "x": 0.815,
+      "y": -1.57,
+      "z": 0.56
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": -1,
+     "archMaxCompressionMm": -34.0,
+     "archRestClearMm": -23.07,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": 139.0,
+      "x": 0.936,
+      "y": -1.56,
+      "z": 0.558
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": 1,
+     "archMaxCompressionMm": -30.0,
+     "archRestClearMm": -19.85,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 139.8,
+      "x": 0.815,
+      "y": -1.57,
+      "z": 0.56
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": -1,
+     "archMaxCompressionMm": -34.0,
+     "archRestClearMm": -22.88,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 139.8,
+      "x": 0.815,
+      "y": -1.57,
+      "z": 0.56
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": 1,
+     "archMaxCompressionMm": -35.0,
+     "archRestClearMm": -23.27,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 139.8,
+      "x": 0.815,
+      "y": -1.57,
+      "z": 0.56
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": -1,
+     "archMaxCompressionMm": -37.0,
+     "archRestClearMm": -25.05,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 139.8,
+      "x": 0.815,
+      "y": -1.57,
+      "z": 0.56
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": 1,
+     "archMaxCompressionMm": -37.0,
+     "archRestClearMm": -25.21,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 139.8,
+      "x": 0.815,
+      "y": -1.57,
+      "z": 0.56
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": -1,
+     "archMaxCompressionMm": null,
+     "archRestClearMm": -78.19,
+     "limiting": {
+      "part": "m19 underbody|g0",
+      "angleDeg": -118.4,
+      "x": -0.218,
+      "y": -1.423,
+      "z": 0.13
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": 1,
+     "archMaxCompressionMm": -37.0,
+     "archRestClearMm": -25.78,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 136.0,
+      "x": 0.789,
+      "y": -1.555,
+      "z": 0.576
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": -1,
+     "archMaxCompressionMm": null,
+     "archRestClearMm": -72.02,
+     "limiting": {
+      "part": "m19 underbody|g0",
+      "angleDeg": -118.4,
+      "x": -0.218,
+      "y": -1.423,
+      "z": 0.13
+     }
+    },
+    {
+     "steerDeg": 34.98,
+     "yawSign": 1,
+     "archMaxCompressionMm": -36.0,
+     "archRestClearMm": -25.26,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 136.0,
+      "x": 0.789,
+      "y": -1.555,
+      "z": 0.576
+     }
+    },
+    {
+     "steerDeg": 34.98,
+     "yawSign": -1,
+     "archMaxCompressionMm": null,
+     "archRestClearMm": -66.7,
+     "limiting": {
+      "part": "m19 underbody|g0",
+      "angleDeg": -118.4,
+      "x": -0.218,
+      "y": -1.423,
+      "z": 0.13
+     }
+    }
+   ]
+  },
+  "g3": {
+   "endZoneRestClearMm": -43.58,
+   "endZonePart": "m1 paint body|g0",
+   "endZonePoint": [
+    -0.925,
+    1.61,
+    0.337
+   ],
+   "allRestClearMm": -43.58,
+   "allRestPart": "m1 paint body|g0",
+   "allRestPoint": [
+    -0.925,
+    1.61,
+    0.337
+   ],
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "archMaxCompressionMm": -18.0,
+     "archRestClearMm": -10.95,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 40.5,
+      "x": -0.793,
+      "y": 1.567,
+      "z": 0.559
+     }
+    }
+   ]
+  },
+  "g4": {
+   "endZoneRestClearMm": -43.58,
+   "endZonePart": "m1 paint body|g0",
+   "endZonePoint": [
+    0.925,
+    1.61,
+    0.337
+   ],
+   "allRestClearMm": -43.58,
+   "allRestPart": "m1 paint body|g0",
+   "allRestPoint": [
+    0.925,
+    1.61,
+    0.337
+   ],
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "archMaxCompressionMm": -18.0,
+     "archRestClearMm": -10.95,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 40.5,
+      "x": 0.793,
+      "y": 1.567,
+      "z": 0.559
+     }
+    }
+   ]
+  }
+ },
+ "huracan_far": {
+  "g1": {
+   "endZoneRestClearMm": -49.7,
+   "endZonePart": "m1 paint body|g0",
+   "endZonePoint": [
+    -0.94,
+    -1.599,
+    0.409
+   ],
+   "allRestClearMm": -49.7,
+   "allRestPart": "m1 paint body|g0",
+   "allRestPoint": [
+    -0.94,
+    -1.599,
+    0.409
+   ],
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "archMaxCompressionMm": -30.0,
+     "archRestClearMm": -18.23,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": 138.1,
+      "x": -0.942,
+      "y": -1.56,
+      "z": 0.564
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": 1,
+     "archMaxCompressionMm": -29.0,
+     "archRestClearMm": -19.21,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": 138.6,
+      "x": -0.937,
+      "y": -1.56,
+      "z": 0.56
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": -1,
+     "archMaxCompressionMm": -23.0,
+     "archRestClearMm": -13.0,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": 138.1,
+      "x": -0.942,
+      "y": -1.56,
+      "z": 0.564
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": 1,
+     "archMaxCompressionMm": -34.0,
+     "archRestClearMm": -23.07,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": 138.6,
+      "x": -0.937,
+      "y": -1.56,
+      "z": 0.56
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": -1,
+     "archMaxCompressionMm": -23.0,
+     "archRestClearMm": -15.14,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 138.2,
+      "x": -0.743,
+      "y": -1.566,
+      "z": 0.569
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": 1,
+     "archMaxCompressionMm": -25.0,
+     "archRestClearMm": -18.84,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 136.2,
+      "x": -0.654,
+      "y": -1.558,
+      "z": 0.578
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": -1,
+     "archMaxCompressionMm": -27.0,
+     "archRestClearMm": -18.26,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 138.2,
+      "x": -0.743,
+      "y": -1.566,
+      "z": 0.569
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": 1,
+     "archMaxCompressionMm": -28.0,
+     "archRestClearMm": -21.48,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 136.2,
+      "x": -0.654,
+      "y": -1.558,
+      "z": 0.578
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": -1,
+     "archMaxCompressionMm": -28.0,
+     "archRestClearMm": -20.21,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 136.2,
+      "x": -0.654,
+      "y": -1.558,
+      "z": 0.578
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": 1,
+     "archMaxCompressionMm": -30.0,
+     "archRestClearMm": -22.9,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 136.2,
+      "x": -0.654,
+      "y": -1.558,
+      "z": 0.578
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": -1,
+     "archMaxCompressionMm": -30.0,
+     "archRestClearMm": -22.27,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 136.2,
+      "x": -0.654,
+      "y": -1.558,
+      "z": 0.578
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": 1,
+     "archMaxCompressionMm": -30.0,
+     "archRestClearMm": -22.97,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 136.2,
+      "x": -0.654,
+      "y": -1.558,
+      "z": 0.578
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": -1,
+     "archMaxCompressionMm": -31.0,
+     "archRestClearMm": -23.11,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 136.2,
+      "x": -0.654,
+      "y": -1.558,
+      "z": 0.578
+     }
+    },
+    {
+     "steerDeg": 34.98,
+     "yawSign": 1,
+     "archMaxCompressionMm": -29.0,
+     "archRestClearMm": -21.41,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 136.2,
+      "x": -0.654,
+      "y": -1.558,
+      "z": 0.578
+     }
+    },
+    {
+     "steerDeg": 34.98,
+     "yawSign": -1,
+     "archMaxCompressionMm": -30.0,
+     "archRestClearMm": -22.63,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 136.2,
+      "x": -0.654,
+      "y": -1.558,
+      "z": 0.578
+     }
+    }
+   ]
+  },
+  "g2": {
+   "endZoneRestClearMm": -49.7,
+   "endZonePart": "m1 paint body|g0",
+   "endZonePoint": [
+    0.94,
+    -1.599,
+    0.409
+   ],
+   "allRestClearMm": -49.7,
+   "allRestPart": "m1 paint body|g0",
+   "allRestPoint": [
+    0.94,
+    -1.599,
+    0.409
+   ],
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "archMaxCompressionMm": -30.0,
+     "archRestClearMm": -18.23,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": 138.1,
+      "x": 0.942,
+      "y": -1.56,
+      "z": 0.564
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": 1,
+     "archMaxCompressionMm": -23.0,
+     "archRestClearMm": -13.0,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": 138.1,
+      "x": 0.942,
+      "y": -1.56,
+      "z": 0.564
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": -1,
+     "archMaxCompressionMm": -29.0,
+     "archRestClearMm": -19.21,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": 138.6,
+      "x": 0.937,
+      "y": -1.56,
+      "z": 0.56
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": 1,
+     "archMaxCompressionMm": -23.0,
+     "archRestClearMm": -15.14,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 138.2,
+      "x": 0.743,
+      "y": -1.566,
+      "z": 0.569
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": -1,
+     "archMaxCompressionMm": -34.0,
+     "archRestClearMm": -23.07,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": 138.6,
+      "x": 0.937,
+      "y": -1.56,
+      "z": 0.56
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": 1,
+     "archMaxCompressionMm": -27.0,
+     "archRestClearMm": -18.26,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 138.2,
+      "x": 0.743,
+      "y": -1.566,
+      "z": 0.569
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": -1,
+     "archMaxCompressionMm": -25.0,
+     "archRestClearMm": -18.84,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 136.2,
+      "x": 0.654,
+      "y": -1.558,
+      "z": 0.578
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": 1,
+     "archMaxCompressionMm": -28.0,
+     "archRestClearMm": -20.21,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 136.2,
+      "x": 0.654,
+      "y": -1.558,
+      "z": 0.578
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": -1,
+     "archMaxCompressionMm": -28.0,
+     "archRestClearMm": -21.48,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 136.2,
+      "x": 0.654,
+      "y": -1.558,
+      "z": 0.578
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": 1,
+     "archMaxCompressionMm": -30.0,
+     "archRestClearMm": -22.27,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 136.2,
+      "x": 0.654,
+      "y": -1.558,
+      "z": 0.578
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": -1,
+     "archMaxCompressionMm": -30.0,
+     "archRestClearMm": -22.91,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 136.2,
+      "x": 0.654,
+      "y": -1.558,
+      "z": 0.578
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": 1,
+     "archMaxCompressionMm": -31.0,
+     "archRestClearMm": -23.11,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 136.2,
+      "x": 0.654,
+      "y": -1.558,
+      "z": 0.578
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": -1,
+     "archMaxCompressionMm": -30.0,
+     "archRestClearMm": -22.97,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 136.2,
+      "x": 0.654,
+      "y": -1.558,
+      "z": 0.578
+     }
+    },
+    {
+     "steerDeg": 34.98,
+     "yawSign": 1,
+     "archMaxCompressionMm": -30.0,
+     "archRestClearMm": -22.63,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 136.2,
+      "x": 0.654,
+      "y": -1.558,
+      "z": 0.578
+     }
+    },
+    {
+     "steerDeg": 34.98,
+     "yawSign": -1,
+     "archMaxCompressionMm": -29.0,
+     "archRestClearMm": -21.41,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 136.2,
+      "x": 0.654,
+      "y": -1.558,
+      "z": 0.578
+     }
+    }
+   ]
+  },
+  "g3": {
+   "endZoneRestClearMm": -44.55,
+   "endZonePart": "m1 paint body|g0",
+   "endZonePoint": [
+    -0.941,
+    1.607,
+    0.328
+   ],
+   "allRestClearMm": -44.55,
+   "allRestPart": "m1 paint body|g0",
+   "allRestPoint": [
+    -0.941,
+    1.607,
+    0.328
+   ],
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "archMaxCompressionMm": -25.0,
+     "archRestClearMm": -14.61,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 40.5,
+      "x": -0.793,
+      "y": 1.566,
+      "z": 0.559
+     }
+    }
+   ]
+  },
+  "g4": {
+   "endZoneRestClearMm": -44.55,
+   "endZonePart": "m1 paint body|g0",
+   "endZonePoint": [
+    0.941,
+    1.607,
+    0.328
+   ],
+   "allRestClearMm": -44.55,
+   "allRestPart": "m1 paint body|g0",
+   "allRestPoint": [
+    0.941,
+    1.607,
+    0.328
+   ],
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "archMaxCompressionMm": -25.0,
+     "archRestClearMm": -14.61,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 40.5,
+      "x": 0.793,
+      "y": 1.566,
+      "z": 0.559
+     }
+    }
+   ]
+  }
+ }
+}

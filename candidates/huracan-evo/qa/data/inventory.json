@@ -1,0 +1,238 @@
+{
+ "car": {
+  "index": 13,
+  "name": "HURACÁN",
+  "id": "EVO",
+  "style": "LAMBORGHINI",
+  "drive": "AWD",
+  "displayPosition": "14 / 26"
+ },
+ "manifest": {
+  "media/aft13.webp": {
+   "package": "Garage-3.bin",
+   "offset": 76224,
+   "bytes": 73040
+  },
+  "media/car13.bin": {
+   "package": "Start-13.bin",
+   "offset": 0,
+   "bytes": 924998
+  },
+  "media/dl13.webp": {
+   "package": "Garage-3.bin",
+   "offset": 316362,
+   "bytes": 23166
+  },
+  "media/dr13.webp": {
+   "package": "Garage-3.bin",
+   "offset": 411516,
+   "bytes": 22664
+  },
+  "media/far13.bin": {
+   "package": "Mesh-2.bin",
+   "offset": 404482,
+   "bytes": 126403
+  },
+  "media/finish/013.webp": {
+   "package": "Start-13.bin",
+   "offset": 924998,
+   "bytes": 155858
+  },
+  "media/finish/113.webp": {
+   "package": "Start-13.bin",
+   "offset": 1080856,
+   "bytes": 157336
+  },
+  "media/finish/13.webp": {
+   "package": "Start-03.bin",
+   "offset": 900802,
+   "bytes": 165958
+  },
+  "media/finish/213.webp": {
+   "package": "Start-13.bin",
+   "offset": 1238192,
+   "bytes": 155942
+  },
+  "media/grid/013.mp4": {
+   "package": "Start-13.bin",
+   "offset": 1394134,
+   "bytes": 468147
+  },
+  "media/grid/013s.bin": {
+   "package": "Start-13.bin",
+   "offset": 1862281,
+   "bytes": 190463
+  },
+  "media/grid/113.mp4": {
+   "package": "Start-13.bin",
+   "offset": 2052744,
+   "bytes": 462815
+  },
+  "media/grid/113s.bin": {
+   "package": "Start-13.bin",
+   "offset": 2515559,
+   "bytes": 190071
+  },
+  "media/grid/13.mp4": {
+   "package": "Start-03.bin",
+   "offset": 1884568,
+   "bytes": 457043
+  },
+  "media/grid/13s.bin": {
+   "package": "Start-03.bin",
+   "offset": 2341611,
+   "bytes": 192677
+  },
+  "media/grid/213.mp4": {
+   "package": "Start-13.bin",
+   "offset": 2705630,
+   "bytes": 459622
+  },
+  "media/grid/213s.bin": {
+   "package": "Start-13.bin",
+   "offset": 3165252,
+   "bytes": 189305
+  },
+  "media/show13.webp": {
+   "package": "Garage-3.bin",
+   "offset": 559782,
+   "bytes": 73116
+  },
+  "media/tail13.webp": {
+   "package": "Garage-3.bin",
+   "offset": 811036,
+   "bytes": 25520
+  },
+  "media/tint/aft13.webp": {
+   "package": "Garage-3.bin",
+   "offset": 900086,
+   "bytes": 20080
+  },
+  "media/tint/dl13.webp": {
+   "package": "Garage-3.bin",
+   "offset": 965530,
+   "bytes": 7302
+  },
+  "media/tint/dr13.webp": {
+   "package": "Garage-3.bin",
+   "offset": 995332,
+   "bytes": 7172
+  },
+  "media/tint/show13.webp": {
+   "package": "Garage-3.bin",
+   "offset": 1037692,
+   "bytes": 22882
+  },
+  "media/tint/tail13.webp": {
+   "package": "Garage-3.bin",
+   "offset": 1109630,
+   "bytes": 7436
+  },
+  "media/tint/tl13.webp": {
+   "package": "Garage-3.bin",
+   "offset": 1137010,
+   "bytes": 5324
+  },
+  "media/tint/tr13.webp": {
+   "package": "Garage-3.bin",
+   "offset": 1159220,
+   "bytes": 5272
+  },
+  "media/tl13.webp": {
+   "package": "Garage-3.bin",
+   "offset": 1193606,
+   "bytes": 17452
+  },
+  "media/tr13.webp": {
+   "package": "Garage-3.bin",
+   "offset": 1264342,
+   "bytes": 17712
+  }
+ },
+ "references": [
+  {
+   "file": "game.js",
+   "line": 26,
+   "why": "custom rim support list",
+   "excerpt": "const CUSTOM_RIM_IDS=new Set([1,2,3,4,5,6,7,8,9,10,13,16,17,19,20,21,22,23]);"
+  },
+  {
+   "file": "engine.js",
+   "line": 1067,
+   "why": "car id 13 special case",
+   "excerpt": "// Exact, audited ID13/19 near/far rotating stock disc records, independent of"
+  },
+  {
+   "file": "engine.js",
+   "line": 1071,
+   "why": "car id 13 special case",
+   "excerpt": "if(id!==13&&id!==19)return null;"
+  },
+  {
+   "file": "track.js",
+   "line": 20,
+   "why": "carlist entry",
+   "excerpt": "['HURACÁN','EVO','LAMBORGHINI','AWD',363,2.7,77,'#a4e326',.340,.89,1.263,'萊姆綠',true],"
+  },
+  {
+   "file": "practice-worker.js",
+   "line": 20,
+   "why": "carlist entry",
+   "excerpt": "['HURACÁN','EVO','LAMBORGHINI','AWD',363,2.7,77,'#a4e326',.340,.89,1.263,'萊姆綠',true],"
+  }
+ ],
+ "official": {
+  "length": 4520,
+  "width": 1933,
+  "widthMirrors": 2236,
+  "height": 1165,
+  "wheelbase": 2620,
+  "trackFront": 1668,
+  "trackRear": 1620,
+  "tyreFront": "245/30 R20",
+  "tyreRear": "305/30 R20",
+  "rimFront": "8.5J x 20 ET42",
+  "rimRear": "11J x 20 ET40",
+  "tyreDiaFront": 655.0,
+  "tyreDiaRear": 691.0
+ },
+ "officialSource": "Lamborghini Huracan EVO press kit (preview.thenewsmarket.com/Previews/lamb/DocumentAssets/529455_v3.pdf), DIMENSIONS section; rim offsets ET42/ET40 from wheel-size.com / Lamborghini Talk fitment guide (third-party)",
+ "model": {
+  "near": {
+   "lengthMm": 4502.3,
+   "widthInclMirrorsMm": 2134.4,
+   "widthExclMirrorsMm": 1977.6,
+   "heightMm": 1165.0,
+   "bodyMinZMm": 63.0,
+   "trackFrontMm": 1662.2,
+   "tyreWidthFrontMm": 236.2,
+   "tyreDiaFrontMm": 683.1,
+   "wheelCentreYFront": -1.31,
+   "trackRearMm": 1613.4,
+   "tyreWidthRearMm": 266.2,
+   "tyreDiaRearMm": 683.1,
+   "wheelCentreYRear": 1.31,
+   "widthExclMirrorsInclRearLowerTrimMm": 1977.6,
+   "bodyWidthMainSideMm": 1936.8,
+   "wheelbaseMm": 2620.0
+  },
+  "far": {
+   "lengthMm": 4502.0,
+   "widthInclMirrorsMm": 2129.4,
+   "widthExclMirrorsMm": 1963.6,
+   "heightMm": 1165.0,
+   "bodyMinZMm": 63.0,
+   "trackFrontMm": 1662.2,
+   "tyreWidthFrontMm": 236.2,
+   "tyreDiaFrontMm": 683.1,
+   "wheelCentreYFront": -1.31,
+   "trackRearMm": 1613.4,
+   "tyreWidthRearMm": 266.2,
+   "tyreDiaRearMm": 683.1,
+   "wheelCentreYRear": 1.31,
+   "widthExclMirrorsInclRearLowerTrimMm": 1963.6,
+   "bodyWidthMainSideMm": 1926.2,
+   "wheelbaseMm": 2620.0
+  }
+ }
+}
