@@ -35,7 +35,7 @@ function sanitizeQuickCars(value,selected=0){
   seen.add(id);return id
  })
 }
-const saveDefaults=()=>({car:0,track:0,level:1,aiMixed:true,mode:0,lapsTarget:1,camera:0,sound:true,quality:1,bests:{},total:0,wins:0,crowns:0,jumps:0,top:0,savedCup:null,help:false,auto:true,touchMode:1,tiltSensitivity:1,rigidTest:true,rayTrace:false,rims:[],quickCars:null});
+const saveDefaults=()=>({car:0,track:0,level:1,aiMixed:true,mode:0,lapsTarget:1,camera:0,sound:true,quality:1,bests:{},total:0,wins:0,crowns:0,jumps:0,top:0,savedCup:null,help:false,auto:true,touchMode:1,tiltSensitivity:1,rigidTest:true,rayTrace:false,rims:[],nitroUpgrades:[],quickCars:null});
 // Portable saves use the game's original JSON shape. Only these fields cross
 // the file boundary. Session storage and the local music library stay separate.
 function readPortableSave(raw){
@@ -65,6 +65,8 @@ function readPortableSave(raw){
  if(Object.hasOwn(file,'paint'))requireValue(Array.isArray(file.paint)&&file.paint.length<=carlist.length);
  if(Object.hasOwn(file,'rims'))requireValue(Array.isArray(file.rims)&&file.rims.length<=carlist.length&&file.rims.every(x=>Number.isInteger(x)&&x>=0&&x<=3));
  save.rims=sanitizeRims(file.rims,carlist);
+ if(Object.hasOwn(file,'nitroUpgrades'))requireValue(Array.isArray(file.nitroUpgrades)&&file.nitroUpgrades.length<=carlist.length&&file.nitroUpgrades.every(x=>nitroUpgradeLevel(x)===x));
+ save.nitroUpgrades=carlist.map((_,i)=>nitroUpgradeLevel(file.nitroUpgrades?.[i]));
  // Omitted field migrates legacy saves without changing the selected car.
  if(Object.hasOwn(file,'quickCars')){
   requireValue(Array.isArray(file.quickCars)&&file.quickCars.length<=QUICK_CAR_SLOTS);
@@ -120,7 +122,7 @@ pref.track=legacyTrackIndex(pref.track);pref.lapsTarget=validLapCount(pref.lapsT
 if(!Number.isInteger(pref.car)||!carlist[pref.car])pref.car=0;
 pref.quickCars=sanitizeQuickCars(pref.quickCars,pref.car);
 if(!Number.isInteger(pref.quality)||pref.quality<0||pref.quality>4)pref.quality=1;
-pref.rayTrace=pref.rayTrace===true;pref.aiMixed=pref.aiMixed!==false;pref.rims=sanitizeRims(pref.rims,carlist);
+pref.rayTrace=pref.rayTrace===true;pref.aiMixed=pref.aiMixed!==false;pref.rims=sanitizeRims(pref.rims,carlist);pref.nitroUpgrades=carlist.map((_,i)=>nitroUpgradeLevel(pref.nitroUpgrades?.[i]));
  var rimUI;
 if(!Number.isInteger(pref.touchMode)||pref.touchMode<0||pref.touchMode>2)pref.touchMode=1;
 if(!Number.isInteger(pref.tiltSensitivity)||pref.tiltSensitivity<0||pref.tiltSensitivity>2)pref.tiltSensitivity=1;
@@ -953,7 +955,7 @@ function begin(){
  if(pref.mode===2){
   if(pref.savedCup)cup=pref.savedCup;
   else{
-   const lineup=pref.aiMixed?randomRaceLineup(carlist[pref.car],livery(carlist[pref.car],paint[pref.car],pref.plate)):null;
+   const lineup=pref.aiMixed?randomRaceLineup(carlist[pref.car],livery(carlist[pref.car],paint[pref.car],pref.plate,pref.nitroUpgrades[pref.car])):null;
    cup={round:0,car:pref.car,lapsTarget:validLapCount(pref.lapsTarget),level:pref.aiMixed?1:pref.level,roster:lineup?lineup.map(v=>v.model):raceGrid(carlist[pref.car]),drivers:carlist.map(()=>({pts:0,time:0})),...(lineup?{lineup}:{})};
    pref.savedCup=cup;persist();
   }
@@ -1001,7 +1003,7 @@ async function startRace(netRace=null,trial=false,environmentOverride=null,repla
  closePanel();clearKeys();touchLane=0;resetTilt();state='loading';let t=netRace?.track||(trial?.longRoute?trial:trial?speedTrialTrack:tracks[cup?cup.round:pref.track]);
  const lineup=cup?.lineup||validRaceLineup(replayLineup,carlist[pref.car]);
  const roster=cup?.roster||(lineup?lineup.map(v=>v.model):pref.aiMixed?undefined:raceGrid(carlist[pref.car]));
- sim=netRace||newRace(carlist[pref.car],t,trial?.sprint?(pref.mode===1?1:0):trial?.longRoute?(pref.mode===0?0:pref.mode===1?1:3):trial?3:real&&pref.mode===3?0:pref.mode,cup?cup.level:pref.level,roster,livery(carlist[pref.car],paint[pref.car],pref.plate),lineup,cup?.lapsTarget??lapsOverride??(pref.mode===0||pref.mode===2?pref.lapsTarget:1));
+ sim=netRace||newRace(carlist[pref.car],t,trial?.sprint?(pref.mode===1?1:0):trial?.longRoute?(pref.mode===0?0:pref.mode===1?1:3):trial?3:real&&pref.mode===3?0:pref.mode,cup?cup.level:pref.level,roster,livery(carlist[pref.car],paint[pref.car],pref.plate,pref.nitroUpgrades[pref.car]),lineup,cup?.lapsTarget??lapsOverride??(pref.mode===0||pref.mode===2?pref.lapsTarget:1));
  if(!netRace&&sim.mode===3&&trial!==true)sim.count=3;
  if(!netRace)sim.raceEnvironment=validRaceEnvironment(environmentOverride)?{time:environmentOverride.time,weather:environmentOverride.weather,seed:environmentOverride.seed}:randomRaceEnvironment();
 
@@ -1246,7 +1248,7 @@ function hud(s){
  if($('record').textContent!==info)$('record').textContent=info;
  let rank=s.mode===3?'<b>'+s.km.toFixed(s.km<10?2:s.km<100?1:0)+'</b> KM':s.mode===1?'<b>1</b> / 1':'<b>'+s.rank+'</b> / '+s.cars.length;if($('placing').innerHTML!==rank)$('placing').innerHTML=rank;
  $('speed').textContent=round(m.v*3.6);$('timer').textContent=fmt(m.finish??s.elapsed);
- const tier=m.firing?nitroVisual(m):1;$('race').dataset.nitroTier=String(tier);$('tank').style.width=s.nitro*100+'%';let progress=limit((s.mode===3?m.d:Number.isFinite(m.raceDistance)?m.raceDistance:s.rigid?s.realProgress:m.d)/((s.track.sprint?s.track.finishDistance:s.track.L)*(s.mode===3?1:validLapCount(s.lapsTarget)))*100,0,100);
+ const tier=m.firing?nitroVisual(m):1;$('race').dataset.nitroTier=String(tier);$('tank').style.width=s.nitro*100+'%';const tankTotal=s.nitroCapacity??nitroCapacityUnits(m.model.i,m.livery?.nitroUpgrade);$('boostIcon').title='氮氣 '+round(s.nitro*tankTotal)+' / '+tankTotal+' U';let progress=limit((s.mode===3?m.d:Number.isFinite(m.raceDistance)?m.raceDistance:s.rigid?s.realProgress:m.d)/((s.track.sprint?s.track.finishDistance:s.track.L)*(s.mode===3?1:validLapCount(s.lapsTarget)))*100,0,100);
  $('metres').style.width=progress+'%';$('progress').textContent=floor(progress)+'%';
  let center=!s.over&&s.manual&&m.v<.4&&s.count<=0?(matchMedia('(pointer:coarse),(max-width:900px)').matches?'按住油門':'按 W 起步'):s.over?'FINISH':s.count>0?min(3,Math.ceil(s.count))+'<small>'+s.track.name+'　'+((s.track.sprint?s.track.finishDistance:s.track.L)*(s.mode===3?1:validLapCount(s.lapsTarget))/1000).toFixed(2)+' km</small>':s.elapsed<.64?'GO':'';
  if($('centerMsg').innerHTML!==center)$('centerMsg').innerHTML=center;$('centerMsg').classList.toggle('pedalHint',s.manual&&m.v<.4&&s.count<=0);
@@ -1802,7 +1804,7 @@ select(pref.car);setSound();resize();introFilm.bind(async advance=>{
     const car=carlist[pref.car];
     const summary=node('div','customizeCarSummary');
     summary.append(node('small','customizeCarEyebrow','目前座駕'),node('strong','customizeCarModel',car?.full||'目前車輛'));
-    page.append(summary,node('p','customizeCarHint','選擇要調整的項目。原有烤漆、輪圈和車牌工坊會開啟；變更仍由原工坊儲存。'));
+    page.append(summary,node('p','customizeCarHint','選擇要調整的項目。烤漆、輪圈、車牌與氮氣容量均可自訂。'));
     const list=node('div','customizeCarList');
     for(const def of ids){
       const original=q(def.trigger);
@@ -1840,10 +1842,27 @@ select(pref.car);setSound();resize();introFilm.bind(async advance=>{
       if(disabled)card.setAttribute('aria-label',def.title+'，'+(original.title||'目前不支援'));
       list.append(card);
     }
+    const capacityCard=btn('customizeCategory',undefined,()=>{closePanel();openNitro()});
+    capacityCard.dataset.customizeCategory='nitro';capacityCard.append(node('span','customizeCategoryIcon','⚡'));
+    const capacityMiddle=node('div','customizeCategoryText');capacityMiddle.append(node('strong','customizeCategoryTitle','氮氣容量'),node('small','customizeCategoryDetail','獨立車型儲備與容量升級'));
+    capacityCard.append(capacityMiddle,node('span','customizeCategoryValue',nitroCapacityUnits(pref.car,pref.nitroUpgrades[pref.car])+' U'),node('span','customizeCategoryArrow','›'));list.append(capacityCard);
     page.append(list);
     const exit=btn('customizeExit','返回車庫',closeHub);page.append(exit);
     const choices=[...list.querySelectorAll('button:not(:disabled)')];
     (choices.find(b=>b.dataset.customizeCategory===restoreKey)||choices[0]||exit).focus({preventScroll:true});
+  }
+  function openNitro(){
+    const carId=pref.car,car=carlist[carId],original=nitroUpgradeLevel(pref.nitroUpgrades[carId]);let selected=original;
+    const back=()=>{closePanel();openHub('nitro')};
+    dialog('氮氣容量升級','<div id="nitroUpgradePage" class="customizeCarPage"></div>',back);
+    const page=q('nitroUpgradePage'),summary=node('div','customizeCarSummary'),stat=node('strong','customizeCarModel');
+    summary.append(node('small','customizeCarEyebrow',car.full+' · 原廠容量 '+nitroCapacityUnits(carId)+' U'),stat);
+    page.append(summary,node('p','customizeCarHint','升級增加儲備量，不改變氮氣階段推力。賽中依實際消耗補充；三階仍比一階消耗快。多人容量依伺服器版本支援。'));
+    const choices=node('div','customizeCarList');const buttons=[];
+    function refresh(){stat.textContent=nitroCapacityUnits(carId,selected)+' U · '+(selected===0?'標準':('Lv. '+selected));buttons.forEach((b,i)=>{b.classList.toggle('on',i===selected);b.setAttribute('aria-pressed',String(i===selected));b.style.borderColor=i===selected?'var(--accent)':'';})}
+    NITRO_CAPACITY_UPGRADE.forEach((mul,i)=>{const b=btn('customizeCategory',undefined,()=>{selected=i;refresh()});b.dataset.nitroUpgrade=String(i);b.append(node('span','customizeCategoryIcon',i===0?'0':String(i)));const middle=node('div','customizeCategoryText');middle.append(node('strong','customizeCategoryTitle',i===0?'標準容量':'升級 Lv. '+i),node('small','customizeCategoryDetail',i===0?'車型原始配置':'容量 +'+Math.round((mul-1)*100)+'%'));b.append(middle,node('span','customizeCategoryValue',nitroCapacityUnits(carId,i)+' U'),node('span','customizeCategoryArrow','›'));buttons.push(b);choices.append(b)});
+    page.append(choices);const actions=node('div','actions');actions.style.display='flex';actions.style.gap='10px';
+    actions.append(btn('secondary','取消',back),btn('primary','套用容量',()=>{pref.nitroUpgrades[carId]=selected;persist();back()}));page.append(actions);refresh()
   }
   function install(){
     const colors=q('colors');

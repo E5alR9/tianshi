@@ -35,6 +35,12 @@ const carlist=[
  ({name,id,style,drive,speed,acc,grip,color,r,driftBias,pitch,paintName,replica,i,full:id?name+' '+id:name}));
 Object.assign(carlist[25],{externalPBR:2,stockRimsOnly:true,fixedSourcePlate:true,sourceViewScale:.72,assetRevision:"x5-v7-28dcb531-4b34c7a5-f743e5ac",prototype:true});
 Object.assign(carlist[26],{externalPBR:2,stockRimsOnly:true,fixedSourcePlate:false,sourceViewScale:.96,assetRevision:"e30-f-6a0d014c-e34c539b-4ebed5b3",prototype:true});
+// Fictional in-game tank units, not OEM vehicle fuel specifications.
+const NITRO_BASE_CAPACITY=Object.freeze([110,122,134,94,136,116,104,132,120,90,112,96,108,100,124,118,98,106,114,102,140,142,128,126,130,146,92]);
+const NITRO_CAPACITY_UPGRADE=Object.freeze([1,1.15,1.30,1.45]);
+function nitroUpgradeLevel(v){return Number.isInteger(v)&&v>=0&&v<NITRO_CAPACITY_UPGRADE.length?v:0}
+function nitroCapacityUnits(id,level=0){return round((NITRO_BASE_CAPACITY[id]??100)*NITRO_CAPACITY_UPGRADE[nitroUpgradeLevel(level)])}
+function nitroFraction(units,capacity){return units*100/(Number.isFinite(capacity)&&capacity>0?capacity:100)}
 const raceTimes=Object.freeze(['dawn','day','sunset','night']),raceWeathers=Object.freeze(['clear','cloudy','rain','fog']);
 function validRaceEnvironment(v){return !!v&&raceTimes.includes(v.time)&&raceWeathers.includes(v.weather)&&Number.isInteger(v.seed)&&v.seed>=0&&v.seed<=0xffffffff}
 function randomRaceEnvironment(){
@@ -230,8 +236,9 @@ function rollPlate(){
  const abc='ABCDEFGHJKLMNPQRSTUVWXYZ',pick=()=>abc[floor(Math.random()*abc.length)];
  return pick()+pick()+'-'+String(floor(Math.random()*10000)).padStart(4,'0')
 }
-function livery(model,paint,plate){
- return {v:1,model:model.i,paint:typeof paint==='string'&&/^#[0-9a-f]{6}$/i.test(paint)?paint.toUpperCase():model.color.toUpperCase(),plate:cleanPlate(plate)||('TS-'+pad(model.i+1))}
+function livery(model,paint,plate,upgrade=0){
+ const out={v:1,model:model.i,paint:typeof paint==='string'&&/^#[0-9a-f]{6}$/i.test(paint)?paint.toUpperCase():model.color.toUpperCase(),plate:cleanPlate(plate)||('TS-'+pad(model.i+1))};
+ if(nitroUpgradeLevel(upgrade))out.nitroUpgrade=nitroUpgradeLevel(upgrade);return out
 }
 // Formal offline races draw distinct models and independently assigned skill
 // from the full roster once. Lineups are serializable, reproducible on retry,
@@ -240,7 +247,7 @@ const AI_TIER_LABELS=Object.freeze(['新手','業餘','熟練','高手','大師'
 const AI_PAINTS=Object.freeze(['#D9DEE4','#252C35','#B92631','#2768A4','#245D4B','#CDA44A','#A5ABB3','#F0F0EA','#764D91','#CF6B22','#5D7186','#8B9A35']);
 function shuffledRacePool(list,rng=Math.random){const a=list.slice();for(let i=a.length-1;i>0;i--){const j=Math.min(i,Math.max(0,floor(rng()*(i+1))));[a[i],a[j]]=[a[j],a[i]]}return a}
 function randomRaceLineup(car,localLook=null,rng=Math.random){
- const first=livery(car,localLook?.paint,localLook?.plate),used=new Set([first.plate]);
+ const first=livery(car,localLook?.paint,localLook?.plate,localLook?.nitroUpgrade),used=new Set([first.plate]);
  const ids=shuffledRacePool(carlist.filter(c=>c.i!==car.i).map(c=>c.i),rng).slice(0,4),skills=shuffledRacePool([0,1,2,3,4],rng).slice(0,ids.length),colors=shuffledRacePool(AI_PAINTS,rng);
  return [{...first,skill:null},...ids.map((id,i)=>{
   const abc='ABCDEFGHJKLMNPQRSTUVWXYZ',pick=()=>abc[Math.min(abc.length-1,floor(rng()*abc.length))];
@@ -253,7 +260,7 @@ function validRaceLineup(lineup,car,roster=null){
  if(!Array.isArray(lineup)||lineup.length!==5||lineup[0]?.model!==car.i||new Set(lineup.map(v=>v?.model)).size!==5||new Set(lineup.map(v=>v?.plate)).size!==5)return null;
  if(roster&&lineup.some((v,i)=>v?.model!==roster[i]))return null;
  const tiers=new Set();for(let i=0;i<lineup.length;i++){const v=lineup[i];if(!v||v.v!==1||!Number.isInteger(v.model)||!carlist[v.model]||typeof v.paint!=='string'||!/^#[0-9a-f]{6}$/i.test(v.paint)||cleanPlate(v.plate)!==v.plate)return null;if(i){if(!Number.isInteger(v.skill)||v.skill<0||v.skill>4||tiers.has(v.skill))return null;tiers.add(v.skill)}else if(v.skill!==null)return null}
- return lineup.map(v=>({...livery(carlist[v.model],v.paint,v.plate),skill:v.skill}))
+ return lineup.map((v,i)=>({...livery(carlist[v.model],v.paint,v.plate,i===0?v.nitroUpgrade:0),skill:v.skill}))
 }
 const LAP_OPTIONS=Object.freeze([1,2,3,5,10]);
 function validLapCount(value){return LAP_OPTIONS.includes(value)?value:1}
@@ -265,11 +272,11 @@ function newRace(car,track,mode,level,roster=undefined,localLook=null,lineup=nul
  const usedPlates=new Set();
  for(const c of cars){
   const appearance=mixed?mixed[c.i]:c.i?null:localLook;
-  c.livery=livery(c.model,appearance?.paint,appearance?.plate);
+  c.livery=livery(c.model,appearance?.paint,appearance?.plate,c.i?0:(localLook?.nitroUpgrade??appearance?.nitroUpgrade));c.nitroCapacity=nitroCapacityUnits(c.model.i,c.livery.nitroUpgrade);if(c.i)c.aiNitro=.66;
   if(c.i&&usedPlates.has(c.livery.plate)){let n=c.i;do{c.livery.plate='AI-'+pad(n++)}while(usedPlates.has(c.livery.plate))}usedPlates.add(c.livery.plate);
   if(mixed&&c.i){c.aiSkill=appearance.skill;c.aiSkillLabel=AI_TIER_LABELS[c.aiSkill];c.aiNitro=.66}
  }
- return {track,cars,me:cars[0],mode,lapsTarget:targetLaps(track,mode,lapsTarget),level:mixed?1:level,mixedAI:!!mixed,raceLineup:mixed,elapsed:0,count:mode===3?0:3,km:0,laps:0,combo:0,points:0,streak:0,steerX:0,followX:0,followH:0,followGrade:track.view(0).g,zoom:0,pitch:0,nitro:.66,shake:0,fly:0,top:0,drift:0,pass:0,air:0,cam:0,timer:0,msg:'',sparks:[],jumps:0,rank:list.length,over:false,elapsedFinish:0}
+ return {track,cars,me:cars[0],mode,lapsTarget:targetLaps(track,mode,lapsTarget),level:mixed?1:level,mixedAI:!!mixed,raceLineup:mixed,elapsed:0,count:mode===3?0:3,km:0,laps:0,combo:0,points:0,streak:0,steerX:0,followX:0,followH:0,followGrade:track.view(0).g,zoom:0,pitch:0,nitro:.66,nitroCapacity:cars[0].nitroCapacity,shake:0,fly:0,top:0,drift:0,pass:0,air:0,cam:0,timer:0,msg:'',sparks:[],jumps:0,rank:list.length,over:false,elapsedFinish:0}
 }
 function isTunnel(t,d){
  if(t.speedTrial)return false;
@@ -408,7 +415,7 @@ function step(sim,keys,dt,sfx=()=>{}){
    steer=limit((target-c.x)*(.18+c.aiSkill*.015),-1,1);
    const traffic=cars.some(v=>v!==c&&physicalGap(v.d,c.d)>0&&physicalGap(v.d,c.d)<Math.max(20,c.v*.62)&&abs(v.x-c.x)<2.9);
    gas=c.aiSkill>=2&&!traffic&&turn<.0017&&abs(steer)<.22&&c.v>26&&(c.aiNitro??.66)>(c.firing?.015:.13)&&c.v<top+20;
-   c.aiNitro=limit((c.aiNitro??.66)+(gas?-.272:.011)*dt,0,1);
+   c.aiNitro=limit((c.aiNitro??.66)+nitroFraction((gas?-.272:.011)*dt,c.nitroCapacity??nitroCapacityUnits(m.i)),0,1);
    goal=top*skill*(1-min(.35,turn*28));
    if(traffic){let nextCar=cars.filter(v=>v!==c&&physicalGap(v.d,c.d)>0&&physicalGap(v.d,c.d)<Math.max(20,c.v*.62)&&abs(v.x-c.x)<2.9).sort((a,b)=>physicalGap(a.d,c.d)-physicalGap(b.d,c.d))[0];goal=min(goal,nextCar.v+max(0,(physicalGap(nextCar.d,c.d)-6)*.4))}
   }else if(!own){
@@ -422,21 +429,21 @@ function step(sim,keys,dt,sfx=()=>{}){
     if(abs(v.x-target)<2.65)target+=v.x>0?-3.6:3.6
    }
    steer=limit((limit(target,-6.8,6.8)-c.x)*.24,-1,1);
-   gas=sin(phase*1.6)>.87&&c.v>44;
+   gas=sin(phase*1.6)>.87&&c.v>44&&(c.aiNitro??.66)>.015;c.aiNitro=limit((c.aiNitro??.66)+nitroFraction((gas?-.272:.011)*dt,c.nitroCapacity??nitroCapacityUnits(m.i)),0,1);
    let adjust=limit(((sim.rundown?sim.finishReferenceD:me.d)-c.d)/1850,-.056,.047);
    goal=(84+i*1.03+sin(phase)*4)*(skill+adjust)*(1-min(.30,max(k,abs(next.k)*.81)*26));
   }else{
    let chase=cars.some(o=>o!==me&&physicalGap(o.d,me.d)>4.25&&physicalGap(o.d,me.d)<27&&abs(o.x-me.x)<1.95);
    c.draft=chase?min(3,c.draft+dt):0;
    if(chase&&c.draft>1&&c.draft-dt<=1)msg('尾流加速');
-   sim.nitro=limit(sim.nitro+(gas?-.272*NITRO_DRAIN_SCALE[requestedNitroTier(keys)]:chase?.123:.011)*dt,0,1);
+   sim.nitro=limit(sim.nitro+nitroFraction((gas?-.272*NITRO_DRAIN_SCALE[requestedNitroTier(keys)]:chase?.123:.011)*dt,sim.nitroCapacity??nitroCapacityUnits(m.i)),0,1);
    if(gas){sim.nitroIgnited=true;if(sim.nitro<.004){sim.nitro=0;sim.nitroEmpty=true;}}
    if(!gas)c.firing=false;
    drive(c,!!throttle,dt,sfx);
    if(gas&&!c.firing)sfx('jet');
    if(measuredSlide){
     sim.drift+=c.v*dt;c.drift+=dt;
-    sim.nitro=min(1,sim.nitro+dt*(m.i===1?.32:m.i===7?.35:.219));
+    sim.nitro=min(1,sim.nitro+nitroFraction(dt*(m.i===1?.32:m.i===7?.35:.219),sim.nitroCapacity??nitroCapacityUnits(m.i)));
    }else if(c.drift>0){
     // Drift exit is regrip, not a synthetic automatic boost. Physical track pads still boost.
     c.drift=0;
@@ -506,14 +513,14 @@ function step(sim,keys,dt,sfx=()=>{}){
    if(!own)c.burst=.68; // airborne landing awards resource, not automatic player boost
    if(own){
     sim.shake=limit(motion.impact*.006,.025,.09);sim.air+=motion.airTime;sim.jumps++;
-    msg('飛躍  '+motion.airTime.toFixed(2)+' 秒');sim.nitro=min(1,sim.nitro+.27);sfx('land')
+    msg('飛躍  '+motion.airTime.toFixed(2)+' 秒');sim.nitro=min(1,sim.nitro+nitroFraction(.27,sim.nitroCapacity??nitroCapacityUnits(me.model.i)));sfx('land')
    }
   }
   for(let it of t.items){
    let at=it.d-(it.typ==='ramp'?4:6);if(!sim.online&&!t.sprint&&!t.speedTrial){at+=floor(prev/t.L)*t.L;if(at<prev)at+=t.L}
    if(prev<=at&&c.d>at&&abs(it.x-c.x)<(it.typ==='cell'?2.08:3.2)&&c.y<.3){
     if(it.typ==='pad'){c.burst=1.22;if(own){msg('加速帶');sfx('jet')}}
-    if(it.typ==='cell'&&own){sim.nitro=min(1,sim.nitro+.394);msg('氮氣補給');sfx('pickup')}
+    if(it.typ==='cell'&&own){sim.nitro=min(1,sim.nitro+nitroFraction(.394,sim.nitroCapacity??nitroCapacityUnits(me.model.i)));msg('氮氣補給');sfx('pickup')}
    }
   }
   if(own){
@@ -555,7 +562,7 @@ function step(sim,keys,dt,sfx=()=>{}){
   a.lateral=sign*2;b.lateral=-sign*2;
  }
  const pos=sim.online?1+cars.filter(c=>c.d>me.d).length:1+cars.filter(c=>c!==me&&(me.finish!==null?c.finish!==null&&c.finish<me.finish:c.finish!==null||c.raceDistance>me.raceDistance)).length;
- if(pos<sim.rank&&sim.elapsed>2){sim.pass++;sim.nitro=min(1,sim.nitro+.079)}
+ if(pos<sim.rank&&sim.elapsed>2){sim.pass++;sim.nitro=min(1,sim.nitro+nitroFraction(.079,sim.nitroCapacity??nitroCapacityUnits(me.model.i)))}
  sim.rank=pos;sim.top=max(sim.top,me.v);
  if(!sim.rundown&&me.finish!==null){sim.over=true;sfx('win')}
 }
@@ -685,7 +692,7 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
  const send=(w,data)=>{if(w)try{w.send(JSON.stringify(data))}catch{}};
  const tell=(r,data)=>{const raw=JSON.stringify(data);for(const p of r.players)if(p.w)try{p.w.send(raw)}catch{}};
  function status(r){
-  return {t:'room',ts:now(),code:r.code,mode:r.mode,track:r.track,lapVersion:1,lapsTarget:r.lapsTarget||1,nitroVersion:1,quick:r.quick,host:r.host,phase:r.phase,
+  return {t:'room',ts:now(),code:r.code,mode:r.mode,track:r.track,lapVersion:1,lapsTarget:r.lapsTarget||1,nitroVersion:1,nitroCapacityVersion:1,quick:r.quick,host:r.host,phase:r.phase,
    queueAt:r.queueAt,queueVersion:r.quick&&r.publicReadyVersion===1?2:1,publicReadyVersion:r.quick?r.publicReadyVersion||0:0,queueCapacity:cap,queueTarget:r.quick&&r.mode===0?cap:2,queueWaitMs:r.quick&&r.mode===0?30000:2600,startAt:r.startAt,round:r.round,endAt:r.endAt,environmentVersion:1,environmentCompatible:compatible(r),environmentOptions:r.quick?randomOptions():(environmentOptions(r.environmentOptions)||randomOptions()),raceEnvironment:r.raceEnvironment??null,loadingVersion:1,loadingCompatible:loadCompatible(r),postFinishVersion:1,contactVersion:1,loadingDeadline:r.loadingDeadline||0,loadingError:r.loadingError||null,leaders:r.phase==='results'&&!r.mode&&(r.lapsTarget||1)===1?records[r.track]:[],
    players:r.players.map(p=>({id:p.id,livery:p.look,online:!!p.w,manual:p.manual,ready:p.ready,loaded:!!p.loaded,slot:p.slot,dnf:p.dnf,finish:p.finish,rank:p.rank,lap:p.finish!=null?(r.lapsTarget||1):p.s?.laps||0,lapTimes:p.lapTimes||[],pingMs:p.w&&Number.isInteger(p.pingMs)?p.pingMs:null,pingAt:p.w&&p.pingAt||0}))}
  }
@@ -777,7 +784,7 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
    if(old){peers.delete(old);try{old.close(4003,'REPLACED')}catch{}}
    p.keys={};p.nitroGesture=createNitroGesture();p.lastInput=now();p.seq=-1
   }else{
-   if(!Number.isInteger(look?.model)||!carlist[look.model]||!cleanPlate(look.plate)||typeof look.paint!=='string'||!/^#[0-9a-fA-F]{6}$/.test(look.paint))return fail(w,'LOOK',true);
+   if((look?.nitroUpgrade!==undefined&&nitroUpgradeLevel(look.nitroUpgrade)!==look.nitroUpgrade)||!Number.isInteger(look?.model)||!carlist[look.model]||!cleanPlate(look.plate)||typeof look.paint!=='string'||!/^#[0-9a-fA-F]{6}$/.test(look.paint))return fail(w,'LOOK',true);
    if(kind!=='join'){
     if(any){const random=crypto.getRandomValues(new Uint32Array(1));track=random[0]%Math.min(3,tracks.length);mode=0;}
     if(!Number.isInteger(track)||!tracks[track]||![0,3].includes(mode))return fail(w,'PROTOCOL',true);
@@ -795,7 +802,7 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
    if(r.quick)syncQueue(r);
    const id=crypto.randomUUID().slice(0,8);
    if(!r.host)r.host=id;
-   p={id,token:crypto.randomUUID(),ready:!r.quick&&id===r.host,readyProtocol:r.quick?readyVersion:0,look:livery(carlist[look.model],look.paint,look.plate),keys:{},manual:!!a.manual,environmentProtocol:protocol,loadingProtocol,postProtocol:a.postFinishProtocol===1?1:0,loaded:false,quit:false,dnf:false,finish:null,rank:0};
+   p={id,token:crypto.randomUUID(),ready:!r.quick&&id===r.host,readyProtocol:r.quick?readyVersion:0,look:livery(carlist[look.model],look.paint,look.plate,look.nitroUpgrade),keys:{},manual:!!a.manual,environmentProtocol:protocol,loadingProtocol,postProtocol:a.postFinishProtocol===1?1:0,loaded:false,quit:false,dnf:false,finish:null,rank:0};
    r.players.push(p)
   }
   p.w=w;c.r=r;c.p=p;p.lost=0;p.pingMs=null;p.pingAt=0;c.pingProtocol=a.pingProtocol===1;

@@ -1883,47 +1883,54 @@ function countdownGridPoses(s){
 function countdownGridSubjects(s,beat){
  const all=countdownGridPoses(s),player=all.find(v=>v.c===s.me),rivals=all.filter(v=>v.c!==s.me);if(!player||!rivals.length)return all;
  const L=s.track.L,delta=v=>s.track.sprint?v.c.d-s.me.d:mod(v.c.d-s.me.d+L*.5,L)-L*.5;
- if(beat===3)return all;
- if(beat===2){const lead=rivals.slice().sort((a,b)=>delta(b)-delta(a)||a.c.i-b.c.i)[0];return rivals.filter(v=>abs(delta(v)-delta(lead))<5.5).sort((a,b)=>a.c.i-b.c.i).slice(0,2)}
- const adjacent=rivals.slice().sort((a,b)=>hypot(a.p.x-player.p.x,a.p.z-player.p.z)-hypot(b.p.x-player.p.x,b.p.z-player.p.z)||a.c.i-b.c.i)[0];return [player,adjacent];
+ const ordered=all.slice().sort((a,b)=>delta(b)-delta(a)||a.c.i-b.c.i),front=ordered[0],others=ordered.filter(v=>v.c!==s.me);
+ if(beat===3)return ordered.filter(v=>abs(delta(v)-delta(front))<5.4).slice(0,2);
+ if(beat===2)return [others[Math.floor((others.length-1)*.5)]||front];
+ return [player]
 }
 function countdownGridMontage(s,chase,width,height){
- const t=s.track,beat=limit(Math.ceil(s.count),1,3),u=limit(beat-s.count,0,1),ease=v=>v*v*(3-2*v),k=.62*u+.38*ease(u),tall=width<height;
- const all=countdownGridPoses(s),subjects=countdownGridSubjects(s,beat);if(all.length<2||!subjects.length)return null;
+ const t=s.track,beat=limit(Math.ceil(s.count),1,3),u=limit(beat-s.count,0,1),ease=v=>v*v*(3-2*v),k=.76*u+.24*ease(u),tall=width<height;
+ const all=countdownGridPoses(s);if(all.length<2)return null;
  const m=s.me,L=t.L,delta=v=>t.sprint?v.c.d-m.d:mod(v.c.d-m.d+L*.5,L)-L*.5;
+ const player=all.find(v=>v.c===m),ordered=all.slice().sort((a,b)=>delta(b)-delta(a)||a.c.i-b.c.i);
+ const front=ordered[0],row=ordered.filter(v=>abs(delta(v)-delta(front))<5.4),rivals=ordered.filter(v=>v.c!==m);
+ const mid=rivals[Math.floor((rivals.length-1)*.5)]||front;
+ const partner=all.filter(v=>v!==mid&&abs(delta(v)-delta(mid))<5.5).sort((a,b)=>abs(a.c.x-mid.c.x)-abs(b.c.x-mid.c.x))[0];
+ const subjects=beat===3?(tall?[front]:row.slice(0,2)):beat===2?[mid]:[player||front];
+ const d=m.d+subjects.reduce((a,v)=>a+delta(v)/subjects.length,0),mx=subjects.reduce((a,v)=>a+v.c.x/subjects.length,0);
  const center=subjects.reduce((a,v)=>({x:a.x+v.p.x/subjects.length,y:a.y+v.p.y/subjects.length,z:a.z+v.p.z/subjects.length}),{x:0,y:0,z:0});
- const d=m.d+subjects.reduce((a,v)=>a+delta(v)/subjects.length,0),road=t.view(d),span=max(...subjects.map(delta))-min(...subjects.map(delta)),sideRoom=t.width*.77;
- const pose=(along,lateral,lift)=>{const pp=t.view(d+along,limit(lateral,-sideRoom,sideRoom));return {x:pp.x,z:pp.z,y:max(pp.y+lift,...subjects.map(v=>v.p.y+lift*.78))}};
- const target={x:center.x,y:center.y+.70,z:center.z};
- function aim(p,baseLens,horiz,reserve,subjectsFit=subjects){
-  let yaw=atan2(target.x-p.x,target.z-p.z),pitch=atan2(target.y-p.y,hypot(target.x-p.x,target.z-p.z));
-  const sy=sin(yaw),cy=cos(yaw),sp=sin(pitch),cp=cos(pitch),R=[cy,0,-sy],U=[-sy*sp,cp,-cy*sp],F=[sy*cp,sp,cy*cp];let focus=baseLens;
-  // Fit actual car chassis-sized bounding spheres, leaving room for the world
-  // numeral above and the screen's lower edge. Conservative for all models.
-  for(const v of subjectsFit){const a=[v.p.x-p.x,v.p.y+.66-p.y,v.p.z-p.z],z=max(.8,dot(a,F)-2.6),rx=abs(dot(a,R))+2.6,uy=dot(a,U);focus=min(focus,width*.455*z/rx,(horiz-height*reserve)*z/max(.7,uy+1.50),(height*.95-horiz)*z/max(.7,1.50-uy));}
-  return {p,y:yaw,pitch,focus,origin:width*.5,horiz,sceneD:d,shotMode:beat===3?'grid-lineup':beat===2?'grid-rivals':'grid-player'};
+ const road=t.view(d),side=beat===2?(Math.sign(mid.c.x)||1):-1,edge=t.width*.85;
+ const target={x:center.x,y:center.y+(beat===3?.66:beat===2?.63:.76),z:center.z};
+ function pos(extra=0,lift=0,flip=1){
+  const sign=side*flip;
+  let along=beat===3?7.6-1.3*k+extra:beat===2?5.2-2.25*k+extra:-5.8-1.7*k-extra;
+  let lateral=beat===3?mx+sign*(tall?3.8:4.7)+sign*.65*k:beat===2?mx+sign*(tall?4.0:4.4)+sign*.3*k:mx+sign*(2.7-1.25*k);
+  lateral=limit(lateral,-edge,edge);
+  let depth=d+along;if(t.sprint)depth=limit(depth,2.5,t.L-2.5);
+  const p=t.view(depth,lateral),h=beat===3?1.22+.22*k:beat===2?.92+.24*k:1.36+.52*k;
+  return {x:p.x,y:p.y+h+lift,z:p.z}
  }
- function safe(p){
-  const from={...target,y:max(target.y+1.25,road.y+2.1)};
-  for(let j=0;j<6;j++){const q={...p,y:p.y+j*1.2};const room=all.every(v=>hypot(q.x-v.p.x,q.y-v.p.y-.7,q.z-v.p.z)>3.1);if(room&&(!s.rigid?.cameraClearance||s.rigid.cameraClearance(from,q)>.995))return q}
-  return {...p,y:p.y+7.2};
+ function clear(p){if(all.some(v=>hypot(v.p.x-p.x,v.p.z-p.z)<2.85&&abs(p.y-v.p.y-.65)<1.8))return false;
+  return !s.rigid?.cameraClearance||s.rigid.cameraClearance({...target,y:max(target.y,road.y+.8)},p)>.985
  }
- if(beat===3){
-  const p=safe(pose(span*.5+12+2.4*k,-sideRoom*.88+1.6*k,max(8.2,span*.39)+2.3*k));
-  return aim(p,min(width*.84,height*1.30),height*.635,.36);
+ const p=[[0,0,1],[1.4,.25,1],[2.6,.65,1],[1.4,.6,-1],[3.7,1.25,-1],[4.5,2.6,1]].map(v=>pos(...v)).find(clear)||pos(4.5,3.6);
+ let yaw=atan2(target.x-p.x,target.z-p.z),pitch=atan2(target.y-p.y,hypot(target.x-p.x,target.z-p.z));
+ const R=[cos(yaw),0,-sin(yaw)],U=[-sin(yaw)*sin(pitch),cos(pitch),-cos(yaw)*sin(pitch)],F=[sin(yaw)*cos(pitch),sin(pitch),cos(yaw)*cos(pitch)];
+ const horiz=height*(tall?.60:.665),origin=width*.5;
+ let focus=min(width*(tall?1.2:1.15),height*(beat===2?1.55:1.40));
+ // Fit the real rectangular vehicle volume, rather than the old oversized
+ // spheres. Keep a lower third car composition and upper sky for the numeral.
+ for(const v of subjects){
+  const spec=s.rigid?.entries?.find(e=>e.c===v.c)?.vehicle?.spec,heading=v.c.phys?.heading??t.view(v.c.d,v.c.x).h;
+  const sy=sin(heading),cy=cos(heading),w=(spec?.width||2.05)*.5+.10,l=(spec?.length||4.85)*.5+.13,h=(spec?.height||1.48)+.06;
+  for(const x of [-w,w])for(const z of [-l,l])for(const yy of [.03,h]){
+   const q=[v.p.x+x*cy+z*sy-p.x,v.p.y+yy-p.y,v.p.z-x*sy+z*cy-p.z],depth=max(.55,dot(q,F)),rx=dot(q,R),uy=dot(q,U);
+   focus=min(focus,width*.465*depth/max(.05,abs(rx)),uy>0?(horiz-height*.32)*depth/max(.05,uy):(height*.965-horiz)*depth/max(.05,-uy));
+  }
  }
- if(beat===2){
-  const meanX=subjects.reduce((a,v)=>a+v.c.x/subjects.length,0),side=meanX>0?-1:1;
-  const p=safe(pose(7.5-5.2*k,side*sideRoom,max(3.2,3.7+1.3*k)));
-  return aim(p,min(width*1.12,height*1.22),height*.64,.36);
- }
- // Start with the player's nearest real grid neighbour in the rear quarter;
- // the final 0.72 s converges to the exact existing chase transform and lens.
- const p=safe(pose(-span*.5-10.7+1.1*k,-sideRoom*.67,5.2-.5*k));
- const from=aim(p,min(width*.87,height*1.1),height*.64,.36),w=ease(limit((u-.22)/.78,0,1));
- for(const a of ['x','y','z'])from.p[a]=mix(from.p[a],chase.p[a],w);
- for(const a of ['pitch','focus','horiz','origin'])from[a]=mix(from[a],chase[a],w);
- from.y+=ang(chase.y-from.y)*w;from.sceneD=m.d+delta(subjects[subjects.length-1])*.5*(1-w);return from;
+ const shot={p,y:yaw,pitch,focus,origin,horiz,sceneD:d,shotMode:beat===3?'grid-lineup':beat===2?'grid-rivals':'grid-player'};
+ if(beat===1){const w=ease(limit((u-.42)/.58,0,1));for(const a of ['x','y','z'])shot.p[a]=mix(shot.p[a],chase.p[a],w);for(const a of ['pitch','focus','horiz','origin'])shot[a]=mix(shot[a],chase[a],w);shot.y+=ang(chase.y-shot.y)*w;shot.sceneD=m.d}
+ return shot;
 }
 // Stage the three start-line moves in the selected car's road frame. The last
 // one converges on the player's chase lens and position, including the HUD inset.
@@ -2107,7 +2114,7 @@ function loadingGridCamera(s,width=W,height=H){
   let along,lateral,h;const sg=side*reverse;
   if(phase===0){
    along=span*.5+(solo?5.7:8.3)+(solo?1.2:2.2)*v+extra;
-   lateral=sg*min(edge,solo?abs(mx)+3.2:edge*.91)-sg*.34*v;h=(solo?1.35:min(3.6,2.0+span*(tall?.065:.055)))+.46*v;
+   lateral=sg*min(edge,solo?abs(mx)+3.2:edge*.91)-sg*.34*v;h=(solo?1.35:min(2.35,1.35+span*(tall?.04:.028)))+.46*v;
   }else if(phase===1){
    along=5.8-1.38*v+extra;lateral=mx+sg*(3.45+.55*v);h=.82+.26*v;
   }else if(phase===2){
@@ -2150,7 +2157,7 @@ function loadingGridCamera(s,width=W,height=H){
  // Tight hero views track visible car volume, not a giant isotropic sphere.
  s.loadingCinemaLast=p;const y=atan2(target.x-p.x,target.z-p.z),pitch=atan2(target.y-p.y,hypot(target.x-p.x,target.z-p.z));
  const R=[cos(y),0,-sin(y)],U=[-sin(y)*sin(pitch),cos(pitch),-cos(y)*sin(pitch)],F=[sin(y)*cos(pitch),sin(pitch),cos(y)*cos(pitch)];
- const horiz=height*(tall?.505:.435),origin=width*.5;
+ const horiz=height*(tall?.54:.50),origin=width*.5;
  let focus=phase===0?min(width*.97,height*1.16):min(width*(tall?1.28:1.03),height*1.39);
  // Project eight actual-size corners, reserving lower 27% for the real load panel.
  for(const v0 of subjects){
@@ -2421,11 +2428,11 @@ const countdownWorld=(()=>{
  uniform vec3 eye,sun;uniform float night;
  void main(){vec3 N=normalize(normal),L=normalize(sun),E=normalize(eye-worldPoint),H=normalize(L+E);
  float nl=max(0.,dot(N,L)),spec=pow(max(0.,dot(N,H)),38.),edge=pow(1.-max(0.,dot(N,E)),3.);
- vec3 paint=mix(vec3(.74,.80,.84),vec3(.98,.99,1.),clamp(local.y,0.,1.));
+ vec3 paint=mix(vec3(.95,.64,.15),vec3(1.,.96,.68),clamp(local.y,0.,1.));
  // Satin silver-white face, polished bevel and thick blue-silver sides.
  vec3 col=paint*(.78+.20*nl)+vec3(.32,.35,.40)*spec;
- if(material>.5&&material<1.5)col=vec3(.88,.93,1.)*(.58+.40*nl)+vec3(.50,.56,.63)*spec+vec3(.23,.25,.29)*edge;
- if(material>1.5&&material<2.5)col=vec3(.33,.41,.49)*(.64+.40*nl)+vec3(.42,.47,.52)*spec+vec3(.16,.21,.27)*edge;
+ if(material>.5&&material<1.5)col=vec3(1.,.85,.34)*(.72+.28*nl)+vec3(.50,.56,.63)*spec+vec3(.23,.25,.29)*edge;
+ if(material>1.5&&material<2.5)col=vec3(.42,.20,.035)*(.74+.26*nl)+vec3(.42,.47,.52)*spec+vec3(.16,.21,.27)*edge;
  if(material>2.5)col=vec3(.16,.19,.24)*(.46+.64*nl)+vec3(.14,.16,.18)*spec;
  if(material<.5)col=mix(col,max(col,paint*.94),night*.8);
  gl_FragColor=vec4(clamp(col,0.,1.),1.);}`;
