@@ -573,6 +573,7 @@ void main(){
    if(g.shadow.w!==profile.shadow){dispose(g.shadow);g.shadow=target(profile.shadow,profile.shadow);g.shadowVehicle=null;}
    gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.BLEND);gl.disable(gl.CULL_FACE);
    const accent=pref.quality>=3?[.05,.38,.89]:[.10,.27,.60];captureEnvironment(g,id,accent);const nativeRoom=id===0&&pref.quality===4&&!externalMobile()&&g.half&&ensureHDR(g)?sourceNativeProbe(g,id):null;
+   if(nativeRoom)requestNativeGlassProgram(nativeRoom);
    shadowPass(g,id);
    if(g.mirror){
     gl.bindFramebuffer(gl.FRAMEBUFFER,g.mirror.fb);gl.viewport(0,0,w,h);
@@ -793,13 +794,13 @@ function program(v,f){
 // Driver link validation can block the main thread for seconds on a cold
  // ANGLE shader cache. Only boot's known CP/WP pair uses asynchronous compile.
  // The shader sources, checked status, and renderer ready gate remain identical.
- async function bootPrograms(v,f,generation){
+ async function bootPrograms(v,f,generation,onlyCoach=false){
   const context=gl,extension=context.getExtension('KHR_parallel_shader_compile');
   const valid=()=>generation===glGeneration&&gl===context&&!context.isContextLost();
-  if(!extension)return [program(v,f),program(envV,envF)];
+  if(!extension&&!onlyCoach)return [program(v,f),program(envV,envF)];
   const jobs=[];let success=false;
   try{
-   for(const [vert,frag] of [[v,f],[envV,envF]]){
+   for(const [vert,frag] of onlyCoach?[[v,f]]:[[v,f],[envV,envF]]){
     const p=context.createProgram(),job={p,shaders:[]};jobs.push(job);
     if(!p)throw Error('Shader program unavailable');
     for(const [type,source] of [[context.VERTEX_SHADER,vert],[context.FRAGMENT_SHADER,frag]]){
@@ -809,7 +810,7 @@ function program(v,f){
     context.linkProgram(p)
    }
    const start=performance.now();
-   while(valid()){
+   while(extension&&valid()){
     let done=true;
     try{done=jobs.every(({p})=>context.getProgramParameter(p,extension.COMPLETION_STATUS_KHR))}
     catch{break} // A problematic extension still takes the checked path below.
@@ -833,6 +834,25 @@ function program(v,f){
    }
   }
  }
+// Only the verified native studio VANTA Q4 path requests the more expensive
+// coach variant. The main coach/road/RT shaders never compile its AA loops.
+// A compile failure stays on the inexpensive dielectric Fresnel program for
+// this context, without repeated compilation or disabling the native probe.
+function requestNativeGlassProgram(room){
+ if(!room||room.glassProgram||room.glassPending||room.glassFailed)return;
+ const generation=glGeneration,context=gl;
+ const valid=()=>generation===glGeneration&&gl===context&&!context.isContextLost();
+ room.glassPending=bootShaderSource().then(([v,f])=>{
+  if(!valid())return null;
+  return bootPrograms(v,'#define TIANSHI_NATIVE_GLASS_AA 1\n'+f,generation,true)
+ }).then(pair=>{
+  if(!pair||!valid())return;
+  const p=pair[0];p.use();p.unit('uStreet',0);p.unit('uPlate',1);p.unit('uLocalEnv',3);p.unit('uGarageSky',4);
+  room.glassProgram=p;dirty=true;
+ }).catch(error=>{
+  if(valid()){room.glassFailed=true;dirty=true;console.warn('Native windshield AA fallback',error)}
+ }).finally(()=>{room.glassPending=null});
+}
 /* Opt-in hybrid rays: actual existing far-LOD triangle BVH, bounded stackless
  traversal on WebGL float textures. No extra CPU or GPU work while disabled. */
 const rtGLSL=`
@@ -1596,7 +1616,7 @@ function renderCar(id,r,u,d,center,lens,wheel=0,brake=0,jet=0,night=0,reflection
  const damage=damagedGeometry(distant?entry.far:base,driver,distant,ai),buf=damage.mesh;
  const rimStyle=currentCustomRim(id,driver,ai),customRim=rimStyle?getRimDraw(buf,id,rimStyle):null;
  if(!distant&&!entry.near)wantNear(id);
- let ext=null,p=CP;const v2=externalRecords.get(id)?.desc?.v===2;
+ let ext=null,p=studioNative&&!driver&&id===0&&pref.quality===4&&!externalMobile()?studioNative.glassProgram||CP:CP;const v2=externalRecords.get(id)?.desc?.v===2;
  if(v2){ext=externalFor(id,buf,entry,ai,distant);if(ext){const alt=ext2Program();if(alt)p=alt;else ext=null;}}
  p.use();gl.bindBuffer(gl.ARRAY_BUFFER,buf.v);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,buf.i);
  p.a('aPos',3,gl.SHORT,false,12,0);p.a('aNor',3,gl.BYTE,true,12,6);p.a('aMat',2,gl.UNSIGNED_BYTE,false,12,9);

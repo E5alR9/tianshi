@@ -109,6 +109,13 @@ float studioGrain(vec3 x){
 vec3 studioWorld(vec3 v){
  vec3 r=v.x*uRight+v.y*uUp+v.z*uLook;r.z*=uWheel.w;return normalize(r);
 }
+// Unpolarized dielectric Fresnel for the source-authored opaque pane (IOR 1.5).
+// At its real grazing angles Schlick underestimates the reflected energy.
+float studioSourceDielectricF(float v){
+ v=clamp(v,0.,1.);float g=sqrt(1.25+v*v);
+ float rs=(g-v)/(g+v),rp=(v*(g+v)-1.)/(v*(g-v)+1.);
+ return .5*rs*rs*(1.+rp*rp);
+}
 vec3 studioF(vec3 f0,float v){return f0+(1.-f0)*pow(1.-clamp(v,0.,1.),5.);}
 float studioD(float nh,float r){float a=r*r,a2=a*a,d=nh*nh*(a2-1.)+1.;return a2/max(.0001,3.14159*d*d);}
 float studioG(float nv,float nl,float r){float k=(r+1.)*(r+1.)*.125;return nv/(nv*(1.-k)+k)*nl/(nl*(1.-k)+k);}
@@ -266,6 +273,58 @@ vec3 studioSourceBaseGGX(vec3 P,vec3 n,vec3 v,vec3 pos,vec3 U,vec3 W,vec3 power,
  }
  return result*power*(485./3.14159265);
 }
+#ifdef TIANSHI_NATIVE_GLASS_AA
+// 64 deterministic Hammersley GGX half vectors per lobe.
+// Integrates actual finite area source radiance, Smith height-correlated
+// masking and authored dielectric Fresnel. No view/screen gain.
+float studioRadical64(float x){
+ float r=0.,f=.5;
+ for(int b=0;b<6;b++){r+=mod(x,2.)*f;x=floor(x*.5);f*=.5;}
+ return r+.5/64.;
+}
+// The uniform unit-disk marginal integral. Each NDF importance sample owns
+// a finite solid-angle footprint; project its two local derivatives onto
+// the actual area emitter axes, avoiding staircase highlights from hard hits.
+float studioDiskCDF(float x){
+ x=clamp(x,-1.,1.);return .5+(asin(x)+x*sqrt(max(0.,1.-x*x)))/3.14159265359;
+}
+float studioSourceSampleCoverage(vec3 l,vec3 face,float den,vec3 h,vec3 v,float vh,float dis,vec3 x,vec3 axis,float halfSize,float angularRadius){
+ vec3 A=axis-face*(dot(l,axis)/den);
+ vec3 grad=2.*dis*(dot(A,h)*v+vh*A);grad-=dot(grad,h)*h;
+ float radius=max(.0000001,angularRadius*length(grad)),coord=dot(x,axis);
+ return studioDiskCDF((halfSize-coord)/radius)-studioDiskCDF((-halfSize-coord)/radius);
+}
+vec3 studioSourceGlassGGX(vec3 P,vec3 n,vec3 v,vec3 pos,vec3 U,vec3 W,vec3 power,vec3 base,float metal,float rough){
+ vec3 face=normalize(cross(U,W));if(dot(face,-pos)<0.)face=-face;
+ vec2 hs=vec2(length(U),length(W));vec3 axisU=U/hs.x,axisV=W/hs.y;
+ vec3 tangent=normalize(cross(abs(n.z)<.99?vec3(0.,0.,1.):vec3(0.,1.,0.),n)),bitangent=cross(n,tangent);
+ float nv=max(.0001,dot(n,v)),alpha=rough*rough,a2=alpha*alpha;
+ vec3 result=vec3(0.);
+ for(int k=0;k<64;k++){
+  float phi=6.28318530718*(float(k)+.5)/64.,xi=studioRadical64(float(k));
+  float t=alpha*sqrt(xi/(1.-xi)),nh=inversesqrt(1.+t*t),sinH=t*nh;
+  vec3 h=nh*n+sinH*(cos(phi)*tangent+sin(phi)*bitangent);float vh=dot(v,h);
+  vec3 l=2.*vh*h-v;float nl=dot(n,l),den=dot(l,face);
+  if(vh>0.&&nl>0.&&den<-.00001){
+   float dis=dot(pos-P,face)/den;
+   if(dis>0.){
+    vec3 x=P+l*dis-pos;
+    // GGX NDF density D(h)*n.h. One of 64 equal-probability samples
+    // represents 1/(64*pdf) steradians in half-vector space.
+    float dd=nh*nh*(a2-1.)+1.;
+    float angularRadius=inversesqrt(64.*a2*nh/(dd*dd));
+    float coverage=studioSourceSampleCoverage(l,face,den,h,v,vh,dis,x,axisU,hs.x,angularRadius)*studioSourceSampleCoverage(l,face,den,h,v,vh,dis,x,axisV,hs.y,angularRadius);
+    if(coverage>0.){
+     float G=2.*nv*nl/(nl*sqrt(a2+(1.-a2)*nv*nv)+nv*sqrt(a2+(1.-a2)*nl*nl));
+     vec3 F=mix(vec3(studioSourceDielectricF(vh)),studioF(base,vh),metal);
+     result+=F*(G*vh/(nv*nh))*coverage;
+    }
+   }
+  }
+ }
+ return result*(power*(485./3.14159265)/(64.*4.*hs.x*hs.y));
+}
+#endif
 vec3 studioDecode(vec4 tex){return uGarageEnvHDR>1.5?tex.rgb:uGarageEnvHDR>.5?tex.rgb*tex.a*8.:pow(tex.rgb,vec3(2.2))*1.7;}
 
 float studioProbeWeight(vec3 point,vec3 origin,float radius){
@@ -345,11 +404,13 @@ vec3 studioFinish(vec3 N,vec3 V,vec3 R,float m,vec3 existing){
  if(painted||metallic||uCinema>.5||uExternal>.5||uStudioSource>.5)f0=mix(vec3(.04),base,metal);
  vec3 c=base*(.15+.12*max(n.z,0.))*(rubber?.86:1.);
  vec3 coatF=studioF(vec3(.04),nv);
+ if(uStudioSource>.5&&m==2.&&uExternal<.5)coatF=vec3(studioSourceDielectricF(nv));
  vec4 envTex=textureCube(uLocalEnv,r,uStudioSource>.5?rough*7.:rough*6.);
  vec4 sharpTex=textureCube(uLocalEnv,r,uStudioSource>.5?.7:.45+1.2*macro);
  vec3 env=uStudioSource>.5?studioProbeRadiance(r,rough*7.):studioDecode(envTex);
  vec3 sharp=uStudioSource>.5?studioProbeRadiance(r,.7):uGarageEnvHDR>1.5?sharpTex.rgb:uGarageEnvHDR>.5?sharpTex.rgb*sharpTex.a*8.:pow(sharpTex.rgb,vec3(2.2))*2.;
  vec3 F=studioF(f0,nv);
+ if(uStudioSource>.5&&m==2.&&uExternal<.5)F=mix(vec3(studioSourceDielectricF(nv)),studioF(base,nv),metal);
  // Real geometry is present in the captured environment. Stronger reflected
  // area-light shapes occur only where the normal reflects those lights.
  float Fc=coatF.x*coat;
@@ -380,6 +441,12 @@ vec3 studioFinish(vec3 N,vec3 V,vec3 R,float m,vec3 existing){
    float broader=smoothstep(.16,.30,rough);
    if(broader>.001)sourceBase=mix(sourceBase,studioSourceBaseGGX(p,n,v,lp,U,W,rgb,f0,rough),broader);
    vec3 sourceCoat=studioSourceAreaSpec(p,r,lp,U,W,rgb,area,vec3(0.),Fc,rough)*(485./3.14159265);
+#ifdef TIANSHI_NATIVE_GLASS_AA
+   if(m==2.&&uExternal<.5){
+    sourceBase=studioSourceGlassGGX(p,n,v,lp,U,W,rgb,base,metal,rough);
+    sourceCoat=studioSourceGlassGGX(p,n,v,lp,U,W,rgb,vec3(.04),0.,.10)*coat;
+   }
+#endif
    c+=(sourceBase*(1.-Fc)+sourceCoat)*visibility;
    continue;
   }
