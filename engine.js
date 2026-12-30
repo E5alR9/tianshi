@@ -1818,17 +1818,30 @@ function glow(x,y,r,rgb,amp){
  g.addColorStop(0,'rgba('+rgb+','+amp+')');g.addColorStop(.24,'rgba('+rgb+','+amp*.4+')');g.addColorStop(1,'rgba('+rgb+',0)');
  ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2)
 }
+// Perspective follows measured physical speed. 0–1 is an eased rendering
+// parameter only, never a speed multiplier or simulation time change.
+function raceSpeedCue(s){if(s.count>0||s.loadingScene||s.postFinish||!s.me)return 0;const x=limit((Math.abs(s.me.v||0)-27.78)/(83.33-27.78),0,1);return x*x*(3-2*x)}
 function chaseCamera(s,film=false,width=W,height=H){
  const W=film?896:width,H=film?504:height;
  const t=s.track,m=s.me,narrow=W<H,factor=film||pref.camera!==1?1:1.22;
  if(s.rigid&&m.phys&&!film){
-  const actual=m.phys.heading,far=(narrow?7.5:7.2)*factor,alt=(narrow?3.:2.45)*factor,a=m.phys.origin;
+  const actual=m.phys.heading,a=m.phys.origin,pace=raceSpeedCue(s);
+  const far=(narrow?7.5:7.2)*factor*(1-.115*pace),alt=(narrow?3.:2.45)*factor*(1-.14*pace);
   // Dampen camera rotation only; all chassis and wheel transforms stay physical.
   const stamp=s.elapsed||0,prev=s.rigidChase;
   const h=prev&&stamp>=prev.time?prev.heading+ang(actual-prev.heading)*(1-exp(-min(.15,stamp-prev.time)*11)):actual;
-  s.rigidChase={heading:h,time:stamp};
-  let p={x:a.x-sin(h)*far,y:max(a.y+alt,t.view(m.d,m.x).y+1.65),z:a.z-cos(h)*far};
-  const target={x:a.x,y:max(a.y+.86,t.view(m.d,m.x).y+rampContact(t,m.d,m.x).height+1.08),z:a.z};
+  // Camera boom is attached to the live chassis, using a filtered
+  // local pitch/up vector. It follows elevation, suspension and jump arc;
+  // the world-up blend prevents a full roll from putting the lens underground.
+  const basis=m.phys.basis,rawPitch=limit(-(basis?.[1]?.[1]||0),-.55,.55),bodyUp=basis?.[2]||[0,1,0];
+  const tilt=prev&&stamp>=prev.time?mix(prev.tilt??rawPitch,rawPitch,1-exp(-min(.15,stamp-prev.time)*7)):rawPitch;
+  s.rigidChase={heading:h,time:stamp,tilt};
+  const road=t.view(m.d,m.x),aligned=cos(ang(h-road.h))>=0?1:-1,behind=t.view(m.d-far*aligned,m.x);
+  let p={x:a.x-sin(h)*far+(bodyUp[0]||0)*alt*.22,y:a.y+alt-far*tilt*.38,z:a.z-cos(h)*far+(bodyUp[2]||0)*alt*.22};
+  // Clearance is sampled at the camera's own road point, not the car's
+  // ground plane. Airborne vehicles therefore keep the same relative boom.
+  p.y=max(p.y,behind.y+.67);
+  const target={x:a.x,y:a.y+.78+tilt*.8,z:a.z};
   if(s.rigid.cameraClearance){
    // Prefer lifting behind the car over shortening the boom into its body.
    // A swept sphere includes the camera near plane; no car or simulation moves.
@@ -1839,8 +1852,8 @@ function chaseCamera(s,film=false,width=W,height=H){
    }
    p=desired;
   }
-  const actualFar=hypot(a.x-p.x,a.z-p.z),focus=narrow?min(W*1.08,H*.82):min(W*.86,H*.99);
-  return {p,y:h,pitch:atan2(a.y+.55-p.y,actualFar+8),focus,origin:W*.5,horiz:H*(narrow?.52:.50)}
+  const actualFar=hypot(a.x-p.x,a.z-p.z),focus=(narrow?min(W*1.08,H*.82):min(W*.86,H*.99))*(1-.17*pace);
+  return {p,y:h,pitch:atan2(target.y-p.y,actualFar+8+2*pace),focus,origin:W*.5,horiz:H*(narrow?.52:.50)}
  }
  const pull=limit(s.elapsed/.86,0,1),shift=pull*pull*(3-2*pull);
  let far=(narrow?6.98-.53*shift:7.75-1.01*shift)*factor,up=(narrow?3.02-.64*shift:2.38-.49*shift)*factor;
@@ -1870,7 +1883,7 @@ function chaseCamera(s,film=false,width=W,height=H){
   focus=min(focus,max(H*.283,(space-.356*H)/slope));
   horiz=min(horiz,max(.319*H,space-focus*slope))
  }
- focus*=1-s.zoom;
+ focus*=(1-s.zoom)*(film?1:1-.15*raceSpeedCue(s));
  horiz+=sin(s.elapsed*37)*s.shake*H*.026;
  let origin=W*.5+sin(s.elapsed*31)*s.shake*W*.009;
  return {p,y,pitch,focus,origin,horiz}
@@ -2195,7 +2208,7 @@ function firstPersonCamera(s,width,height){
  const position=[0,1,2].map(i=>[a.x,a.y,a.z][i]+axes[0][i]*eye[0]+axes[1][i]*eye[1]+axes[2][i]*eye[2]);
  const r=axes[0].map(x=>-x),f0=axes[1].map(x=>-x),u0=axes[2],tilt=cabin?-.075:-.055;
  const f=f0.map((x,i)=>x*cos(tilt)+u0[i]*sin(tilt)),u=u0.map((x,i)=>x*cos(tilt)-f0[i]*sin(tilt));
- return {p:{x:position[0],y:position[1],z:position[2]},r,u,f,y:atan2(f[0],f[2]),pitch:Math.asin(limit(f[1],-1,1)),focus:width<height?height*.72:min(width*.73,height*.83),origin:width*.5,horiz:height*.5,firstPerson:true,cabin,shotMode:cabin?'cockpit':'hood'};
+ return {p:{x:position[0],y:position[1],z:position[2]},r,u,f,y:atan2(f[0],f[2]),pitch:Math.asin(limit(f[1],-1,1)),focus:(width<height?height*.72:min(width*.73,height*.83))*(1-.12*raceSpeedCue(s)),origin:width*.5,horiz:height*.5,firstPerson:true,cabin,shotMode:cabin?'cockpit':'hood'};
 }
 function cabinWheelAngle(c){
  if(!c)return 0;
@@ -2588,7 +2601,7 @@ const rigidNitroFX=(()=>{
   try{gl.depthMask(false);gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.disable(gl.CULL_FACE);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE,gl.ZERO,gl.ONE);material.use();material.u('eye',cam.p.x,cam.p.y,cam.p.z);material.u('rt',...cam.r);material.u('up',...cam.u);material.u('fw',...cam.f);material.u('lens',...cam.lens);material.u('tick',time%120);gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,data.subarray(0,n*9),gl.DYNAMIC_DRAW);material.a('p',3,gl.FLOAT,false,36,0);material.a('st',4,gl.FLOAT,false,36,12);material.a('jet',2,gl.FLOAT,false,36,28);gl.drawArrays(gl.TRIANGLES,0,n)}finally{material.off('p');material.off('st');material.off('jet');gl.depthMask(depth);if(!test)gl.disable(gl.DEPTH_TEST);if(!blend)gl.disable(gl.BLEND);if(cull)gl.enable(gl.CULL_FACE);gl.blendFuncSeparate(srcRGB,dstRGB,srcA,dstA)}
   return true
  }
- function speedLines(s,cam){const m=s.me;if(!m.firing||m.braking||m.turbo<.035||cam.grid)return;const p=limit(m.turbo,0,1),speed=limit(m.v/72,0,1),now=s.elapsed;ctx.save();ctx.globalCompositeOperation='lighter';ctx.translate(W/2,H*.44);ctx.scale(W,H);ctx.lineCap='round';for(let i=0;i<(light||pref.quality===0?12:24);i++){const f=mod(now*(1.7+rnd(i)*.8)+rnd(-i),1),a=rnd(i+451)*TAU,r=.46+.24*f,d=(.02+.066*p)*f*speed;ctx.strokeStyle='rgba('+(nitroVisual(m)===1?'123,219,255':nitroColors(m).lines)+','+(.40*p*f*speed)+')';ctx.lineWidth=.0007+rnd(i)*.0007;ctx.beginPath();ctx.moveTo(cos(a)*r,sin(a)*r);ctx.lineTo(cos(a)*(r+d),sin(a)*(r+d));ctx.stroke()}ctx.restore()}
+ function speedLines(s,cam){const m=s.me;if(cam.grid||s.loadingScene||s.postFinish)return;const boost=m.firing&&!m.braking?limit(m.turbo,0,1):0,pace=raceSpeedCue(s);if(boost<.035&&pace<.10)return;const p=max(boost,pace*.22),speed=limit(m.v/83.33,0,1),now=s.elapsed;ctx.save();ctx.globalCompositeOperation='lighter';ctx.translate(W/2,H*.44);ctx.scale(W,H);ctx.lineCap='round';for(let i=0;i<(light||pref.quality===0?12:24);i++){const f=mod(now*(1.7+rnd(i)*.8)+rnd(-i),1),a=rnd(i+451)*TAU,r=.46+.24*f,d=(.02+.066*p)*f*speed;ctx.strokeStyle='rgba('+(boost<.035?'218,223,230':nitroVisual(m)===1?'123,219,255':nitroColors(m).lines)+','+(.40*p*f*speed)+')';ctx.lineWidth=.0007+rnd(i)*.0007;ctx.beginPath();ctx.moveTo(cos(a)*r,sin(a)*r);ctx.lineTo(cos(a)*(r+d),sin(a)*(r+d));ctx.stroke()}ctx.restore()}
  return {draw,speedLines,status:()=>last}
 })();
 
