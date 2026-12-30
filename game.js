@@ -35,7 +35,16 @@ function sanitizeQuickCars(value,selected=0){
   seen.add(id);return id
  })
 }
-const saveDefaults=()=>({car:0,track:0,level:1,aiMixed:true,mode:0,lapsTarget:1,camera:0,sound:true,quality:1,bests:{},total:0,wins:0,crowns:0,jumps:0,top:0,savedCup:null,help:false,auto:true,touchMode:1,tiltSensitivity:1,rigidTest:true,rayTrace:false,rims:[],nitroUpgrades:[],quickCars:null});
+const TOUCH_LAYOUT_ACTIONS=['left','right','brake','throttle','drift','nitro'];
+function sanitizeTouchLayouts(value){
+ const out={};if(!value||typeof value!=='object'||Array.isArray(value))return out;
+ for(const mode of ['0','1','2'])for(const orientation of ['landscape','portrait']){
+  const input=value[mode]?.[orientation];if(!input||typeof input!=='object')continue;const config={};
+  for(const a of TOUCH_LAYOUT_ACTIONS){const v=input[a];if(v&&[v.x,v.y,v.size].every(Number.isFinite)&&v.x>=0&&v.x<=1&&v.y>=0&&v.y<=1&&v.size>=.085&&v.size<=.27)config[a]={x:v.x,y:v.y,size:v.size}}
+  if(Object.keys(config).length){out[mode]??={};out[mode][orientation]=config}
+ }return out
+}
+const saveDefaults=()=>({car:0,track:0,level:1,aiMixed:true,mode:0,lapsTarget:1,camera:0,sound:true,quality:1,bests:{},total:0,wins:0,crowns:0,jumps:0,top:0,savedCup:null,help:false,auto:true,touchMode:1,tiltSensitivity:1,rigidTest:true,rayTrace:false,rims:[],nitroUpgrades:[],touchLayouts:{},quickCars:null});
 // Portable saves use the game's original JSON shape. Only these fields cross
 // the file boundary. Session storage and the local music library stay separate.
 function readPortableSave(raw){
@@ -67,6 +76,7 @@ function readPortableSave(raw){
  save.rims=sanitizeRims(file.rims,carlist);
  if(Object.hasOwn(file,'nitroUpgrades'))requireValue(Array.isArray(file.nitroUpgrades)&&file.nitroUpgrades.length<=carlist.length&&file.nitroUpgrades.every(x=>nitroUpgradeLevel(x)===x));
  save.nitroUpgrades=carlist.map((_,i)=>nitroUpgradeLevel(file.nitroUpgrades?.[i]));
+ save.touchLayouts=sanitizeTouchLayouts(file.touchLayouts);if(Object.hasOwn(file,'touchLayouts'))requireValue(file.touchLayouts&&typeof file.touchLayouts==='object'&&!Array.isArray(file.touchLayouts));
  // Omitted field migrates legacy saves without changing the selected car.
  if(Object.hasOwn(file,'quickCars')){
   requireValue(Array.isArray(file.quickCars)&&file.quickCars.length<=QUICK_CAR_SLOTS);
@@ -92,7 +102,7 @@ function readPortableSave(raw){
   const car=card(cup.car),round=number(cup.round,lastTrack,true),level=number(cup.level,2,true);
   let roster=cup.roster;
   if(!Object.hasOwn(cup,'roster')&&car<5)roster=[car,...[0,1,2,3,4].filter(id=>id!==car)];
-  requireValue(Array.isArray(roster)&&roster.length===5&&roster[0]===car&&new Set(roster).size===5);
+  requireValue(Array.isArray(roster)&&[5,OFFLINE_AI_OPPONENTS+1].includes(roster.length)&&roster[0]===car&&new Set(roster).size===roster.length);
   roster=roster.map(card);
   requireValue(Array.isArray(cup.drivers)&&cup.drivers.length<=carlist.length&&roster.every(id=>id<cup.drivers.length));
   const drivers=carlist.map((_,i)=>{
@@ -122,7 +132,7 @@ pref.track=legacyTrackIndex(pref.track);pref.lapsTarget=validLapCount(pref.lapsT
 if(!Number.isInteger(pref.car)||!carlist[pref.car])pref.car=0;
 pref.quickCars=sanitizeQuickCars(pref.quickCars,pref.car);
 if(!Number.isInteger(pref.quality)||pref.quality<0||pref.quality>4)pref.quality=1;
-pref.rayTrace=pref.rayTrace===true;pref.aiMixed=pref.aiMixed!==false;pref.rims=sanitizeRims(pref.rims,carlist);pref.nitroUpgrades=carlist.map((_,i)=>nitroUpgradeLevel(pref.nitroUpgrades?.[i]));
+pref.rayTrace=pref.rayTrace===true;pref.aiMixed=pref.aiMixed!==false;pref.rims=sanitizeRims(pref.rims,carlist);pref.nitroUpgrades=carlist.map((_,i)=>nitroUpgradeLevel(pref.nitroUpgrades?.[i]));pref.touchLayouts=sanitizeTouchLayouts(pref.touchLayouts);
  var rimUI;
 if(!Number.isInteger(pref.touchMode)||pref.touchMode<0||pref.touchMode>2)pref.touchMode=1;
 if(!Number.isInteger(pref.tiltSensitivity)||pref.tiltSensitivity<0||pref.tiltSensitivity>2)pref.tiltSensitivity=1;
@@ -786,7 +796,7 @@ function openTracks(){
  const scroll=$('panel').dataset.dialogLayout==='routes'?$('panel').querySelector('.dialogBody')?.scrollTop||0:0;
  let mode=pref.mode;
  const lapChoice=mode===0||mode===2?(mode===2&&pref.savedCup?'<p>已保存巡迴賽：每站 '+validLapCount(pref.savedCup.lapsTarget)+' 圈。重新開賽才能變更。</p>':'<div class="row"><b>每場圈數</b></div>'+switchset('lapPick',LAP_OPTIONS.map(v=>v+' 圈'),LAP_OPTIONS.indexOf(validLapCount(pref.lapsTarget)))):'';
- dialog('選擇賽事' ,switchset('typePick',modes.map((label,i)=>i===2?'生涯・巡迴賽':label),mode,'tabs')+'<p>'+['和四名車手跑完指定圈數，率先衝過終點。','獨自挑戰單圈紀錄，找出每個彎的最佳路線。','跑完三站，依名次取得 10、7、5、3、1 分。總分相同時，比較三站總用時。','不限圈數，沒有對手。沿途衝過測速區、練習甩尾或探索海岸，暫停就能回車庫。'][mode]+'</p>'+lapChoice+'<div id="locations">'+tracks.map((t,i)=>'<button class="item '+(mode!==2&&pref.track===i?'on':'')+'">'+trackIcon(t)+'<span class="detail"><strong>'+t.name+'</strong><small>'+t.weather+' · '+(t.L/1000).toFixed(2)+' km</small></span><span class="mono">'+(mode===2?'第 '+(i+1)+' 站':fmt(pref.bests[i]))+'</span></button>').join('')+'</div><div class="actions">'+(mode===2&&pref.savedCup?'<button class="secondary" id="newcup">重新開賽</button>':'')+'<button class="primary" id="accept">確定</button></div>');
+ dialog('選擇賽事' ,switchset('typePick',modes.map((label,i)=>i===2?'生涯・巡迴賽':label),mode,'tabs')+'<p>'+['和十二名 AI 車手跑完指定圈數，率先衝過終點。','獨自挑戰單圈紀錄，找出每個彎的最佳路線。','跑完三站，依名次取得 10、7、5、3、1 分。總分相同時，比較三站總用時。','不限圈數，沒有對手。沿途衝過測速區、練習甩尾或探索海岸，暫停就能回車庫。'][mode]+'</p>'+lapChoice+'<div id="locations">'+tracks.map((t,i)=>'<button class="item '+(mode!==2&&pref.track===i?'on':'')+'">'+trackIcon(t)+'<span class="detail"><strong>'+t.name+'</strong><small>'+t.weather+' · '+(t.L/1000).toFixed(2)+' km</small></span><span class="mono">'+(mode===2?'第 '+(i+1)+' 站':fmt(pref.bests[i]))+'</span></button>').join('')+'</div><div class="actions">'+(mode===2&&pref.savedCup?'<button class="secondary" id="newcup">重新開賽</button>':'')+'<button class="primary" id="accept">確定</button></div>');
  listen('typePick',i=>{pref.mode=i;persist();eventLabel();openTracks()});
  if($('lapPick'))listen('lapPick',i=>{pref.lapsTarget=LAP_OPTIONS[i];persist();eventLabel();openTracks()});
  listen('locations',i=>{if(mode===2){toast('巡迴賽依三站順序進行');return}pref.track=i;persist();eventLabel();closePanel()});
@@ -825,13 +835,13 @@ function config(back=closePanel){
  const scroll=$('panel').dataset.dialogLayout==='settings'?$('panel').querySelector('.dialogBody')?.scrollTop||0:0;
  const row=(label,key,opt,n)=>'<div class="row"><span>'+label+'</span>'+switchset(key,opt,n)+'</div>';
  dialog('遊戲設定','<div class="row"><span>全螢幕</span><div class="choices"><button id="settingsFullscreen" type="button">開啟全螢幕</button></div></div>'+(!sim?row('AI 對手','level',['混合隨機','入門測試','挑戰測試','高手測試'],pref.aiMixed?0:pref.level+1):'')+row('畫質','quality',['低','中','高','極高','最高'],pref.quality)+row('全局混合光追（最高畫質）','rayTraceToggle',['關閉','開啟'],+(pref.rayTrace&&pref.quality===4))+row('視角','cam',['追車','廣角',(sim?.me?.model?.i??pref.car)===24?'第一人稱座艙':'引擎蓋（無座艙）'],pref.camera)+row('音效','snd',['關閉','開啟'],+pref.sound)+
- row('真實物理（測試）','realPhysics',['關閉','開啟'],+!!pref.rigidTest)+row(pref.touchMode===0?'一般油門（非 TouchDrive）':'油門','driveStyle',['手動','自動'],+pref.auto)+row('駕駛輔助／觸控','touchDriveMode',['TouchDrive','重力感應','點擊轉向'],pref.touchMode)+(pref.touchMode===1?row('重力感應靈敏度','tiltSensitivity',['低','中','高'],pref.tiltSensitivity)+'<div class="row"><span>重力感應校正</span><div class="choices"><button id="tiltCalibration">啟用／校正</button></div></div>':'')+row('顯示 FPS','perfToggle',['關閉','開啟'],+!!pref.fps)+'<div class="row"><span>背景音樂</span><div class="choices"><button id="radioSettings">車載音樂</button></div></div><p class="device"><span id="renderDebug" hidden><b id="resolution"></b><br><span id="renderer"></span><br></span><span id="rayStatus"></span></p>'+
+ row('真實物理（測試）','realPhysics',['關閉','開啟'],+!!pref.rigidTest)+row(pref.touchMode===0?'一般油門（非 TouchDrive）':'油門','driveStyle',['手動','自動'],+pref.auto)+row('駕駛輔助／觸控','touchDriveMode',['TouchDrive','重力感應','點擊轉向'],pref.touchMode)+'<div class="row"><span>觸控按鍵配置</span><div class="choices"><button id="touchLayoutSettings">自訂大小與位置</button></div></div>'+(pref.touchMode===1?row('重力感應靈敏度','tiltSensitivity',['低','中','高'],pref.tiltSensitivity)+'<div class="row"><span>重力感應校正</span><div class="choices"><button id="tiltCalibration">啟用／校正</button></div></div>':'')+row('顯示 FPS','perfToggle',['關閉','開啟'],+!!pref.fps)+'<div class="row"><span>背景音樂</span><div class="choices"><button id="radioSettings">車載音樂</button></div></div><p class="device"><span id="renderDebug" hidden><b id="resolution"></b><br><span id="renderer"></span><br></span><span id="rayStatus"></span></p>'+
  '<p><b>全局混合光追（實驗）</b>　車庫：以原車遠景三角網格運算主燈投影；賽道：鄰近車輛及局部路面光線交點。仍保留一般渲染、平面反射和其他環境光；不是完整硬體光追。不相容或網格不符時自動回退。<br><a href="lab/raytrace/?w=640&amp;mesh=medium&amp;spp=24" target="_blank" rel="noopener" style="color:inherit">獨立 WebGPU 車庫光追展示</a></p><p><b>真實物理</b>　開啟後以實際物理引擎進行全部離線賽事，自由掉頭、倒車與真實碰撞。多人連線仍使用原本伺服器，直至新版驗證完成。<br></p><p><b>操作</b>　左右方向鍵或 A、D 轉向，按住空白鍵配合轉向甩尾，放開後出彎加速。手動油門用 W 或 ↑，Shift 使用氮氣，S 煞車，C 換視角，Esc 暫停。</p><p><b>觸控</b>　TouchDrive：自動加速與車道輔助，左右滑動選車道。重力感應：傾斜手機轉向，左半屏甩尾、右半屏按住氮氣。點擊轉向：左／右半屏轉向，另有甩尾與氮氣控制。未允許感應時仍可使用方向鍵。藍色晶體補充氮氣，藍色加速帶衝刺，橘色斜坡飛躍。</p><div class="actions">'+(!sim?'<button class="secondary" id="againMovie">重播車剪</button>':'')+'<button class="primary" id="done">完成</button></div>',back);
  $('renderDebug').hidden=new URLSearchParams(location.search).get('debug')!=='1';
  $('renderer').textContent=gpuInfo()+' · '+qualityProfile().label+(pref.quality===4?' · '+ '高階硬體目標':'');$('resolution').textContent='渲染解析度　'+renderSize();
  refreshRayStatus();
  $('settingsFullscreen').onclick=toggleFullscreen;syncFullscreenButton();
- $('radioSettings').onclick=()=>radio.show(()=>config(back));
+ $('radioSettings').onclick=()=>radio.show(()=>config(back));$('touchLayoutSettings').onclick=()=>openTouchLayoutEditor(()=>config(back));
  const credits=document.createElement('button');credits.className='secondary';credits.id='assetCredits';credits.textContent='關於・模型授權';$('done').parentElement.insertBefore(credits,$('done'));credits.onclick=()=>{dialog('模型來源及授權',"<p><b>PULSE LT / LC-LMDH</b><br>原始模型 <a href=\"https://sketchfab.com/3d-models/porsche-963-lmdh-hypercar-d786aa263a804254aa92543dda11dba0\" target=\"_blank\" rel=\"noopener\">Porsche 963 LMDh Hypercar</a>，作者 <a href=\"https://sketchfab.com/kilianhoffmann13\" target=\"_blank\" rel=\"noopener\">kilianhoffmann13</a>。採用 <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0 國際授權</a>。</p><p>LibreCorsa 衍生版本 LC-LMDH：優化、重新塗裝、移除原有塗裝編號與標誌、獨立車輪和轉向組件、移除空氣千斤頂動畫。<a href=\"https://github.com/librecorsa/librecorsa/blob/main/CREDITS.md\" target=\"_blank\" rel=\"noopener\">LibreCorsa 授權來源</a>。</p><p>天馳修改：轉換座標與遊戲網格格式、分級簡化、保留材質 UV、煞車卡鉗與虛構車牌、車輪尺寸對應物理、重新繪製預覽。不代表原作者、Porsche 或 LibreCorsa 贊助或認可本遊戲。</p><p><b>BMW X5 G05</b><br>BMW Car IT GmbH / BMW, <a href=\"https://github.com/bmwcarit/digital-car-3d/releases/tag/v1.0.0\" target=\"_blank\" rel=\"noopener\">digital-car-3d v1.0.0</a> · <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>。本遊戲修改模型LOD、輪罩、材質映射及估算碰撞/懸吊；非BMW官方認證。原模車牌固定（玩家名牌仍可修改），僅原廠輪圈。性能為工程估算。</p><p><b>BMW M3 E30</b><br>Martin Trafas (Bexxie/TinoD2), <a href=\"https://sketchfab.com/3d-models/free-bmw-m3-e30-ac3c7013434e403e8faff87948caf422\" target=\"_blank\" rel=\"noopener\">[FREE] BMW M3 E30</a> · <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>。由 auto-atlas 衍生來源重新編組車輪、修正內輪罩及卡鉗、LOD、材質和遊戲物理。工程估算，非 BMW 官方認證；原廠輪圈、後車牌。原外殼相連，未實裝可拆車身板件。</p><div class=\"actions\"><button class=\"primary\" id=\"creditsBack\">返回設定</button></div>",()=>config(back));$('creditsBack').onclick=()=>config(back)};
  if($('againMovie'))$('againMovie').onclick=()=>{closePanel();introFilm.show(true)};
  listen('realPhysics',i=>{pref.rigidTest=!!i;persist();config(back);toast(pref.rigidTest?'下次開始將使用真實物理':'下次開始將回到正式賽事')});
@@ -955,7 +965,7 @@ function begin(){
  if(pref.mode===2){
   if(pref.savedCup)cup=pref.savedCup;
   else{
-   const lineup=pref.aiMixed?randomRaceLineup(carlist[pref.car],livery(carlist[pref.car],paint[pref.car],pref.plate,pref.nitroUpgrades[pref.car])):null;
+   const lineup=randomRaceLineup(carlist[pref.car],livery(carlist[pref.car],paint[pref.car],pref.plate,pref.nitroUpgrades[pref.car]),Math.random,OFFLINE_AI_OPPONENTS,pref.aiMixed?null:[0,2,4][pref.level]);
    cup={round:0,car:pref.car,lapsTarget:validLapCount(pref.lapsTarget),level:pref.aiMixed?1:pref.level,roster:lineup?lineup.map(v=>v.model):raceGrid(carlist[pref.car]),drivers:carlist.map(()=>({pts:0,time:0})),...(lineup?{lineup}:{})};
    pref.savedCup=cup;persist();
   }
@@ -1001,7 +1011,9 @@ async function startRace(netRace=null,trial=false,environmentOverride=null,repla
  if(sim?.rigid)sim.rigid.dispose();clearDamageGeometry();document.body.classList.remove('post-finish');
  renderScale=1;light=false;lowTime=fastTime=0;fpsStart=0;fpsFrames=0;$('perf').hidden=true;
  closePanel();clearKeys();touchLane=0;resetTilt();state='loading';let t=netRace?.track||(trial?.longRoute?trial:trial?speedTrialTrack:tracks[cup?cup.round:pref.track]);
- const lineup=cup?.lineup||validRaceLineup(replayLineup,carlist[pref.car]);
+ const selected=carlist[pref.car],look=livery(selected,paint[pref.car],pref.plate,pref.nitroUpgrades[pref.car]);
+ const competitive=!netRace&&!cup&&pref.mode!==1&&pref.mode!==3&&(!trial||trial?.sprint);
+ const lineup=cup?.lineup||validRaceLineup(replayLineup,selected)||(competitive?randomRaceLineup(selected,look,Math.random,OFFLINE_AI_OPPONENTS,pref.aiMixed?null:[0,2,4][pref.level]):null);
  const roster=cup?.roster||(lineup?lineup.map(v=>v.model):pref.aiMixed?undefined:raceGrid(carlist[pref.car]));
  sim=netRace||newRace(carlist[pref.car],t,trial?.sprint?(pref.mode===1?1:0):trial?.longRoute?(pref.mode===0?0:pref.mode===1?1:3):trial?3:real&&pref.mode===3?0:pref.mode,cup?cup.level:pref.level,roster,livery(carlist[pref.car],paint[pref.car],pref.plate,pref.nitroUpgrades[pref.car]),lineup,cup?.lapsTarget??lapsOverride??(pref.mode===0||pref.mode===2?pref.lapsTarget:1));
  if(!netRace&&sim.mode===3&&trial!==true)sim.count=3;
@@ -1150,7 +1162,7 @@ function finalizeResult(s){
  const r=s.resultState;if(!r||r.closed)return;
  r.closed=true;s.postResultsClosed=true;r.rows=finishRows(s);
  if(r.cup){
-  r.rows.forEach((c,i)=>{const a=r.cup.drivers[c.id];if(c.finish!==null){a.pts+=points[i];a.time+=c.finish}else a.dnf=(a.dnf||0)+1});
+  r.rows.forEach((c,i)=>{const a=r.cup.drivers[c.id];if(c.finish!==null){a.pts+=points[i]??0;a.time+=c.finish}else a.dnf=(a.dnf||0)+1});
   r.standings=r.cup.roster.map(id=>({...r.cup.drivers[id],id})).sort((a,b)=>b.pts-a.pts||(a.dnf||0)-(b.dnf||0)||a.time-b.time);
   r.cup.round++;r.final=r.cup.round===3;pref.savedCup=r.final?null:r.cup;
   if(r.final&&r.standings[0].id===r.cup.car)pref.crowns++;
@@ -1163,7 +1175,7 @@ function resultHTML(s){
  const entry=(id,place,label,pts)=>'<div class="score '+(id===r.playerId?'me':'')+'"><span class="mono">'+place+'</span><strong>'+carlist[id].full+(id===r.playerId?' · 你':'')+'</strong><b>'+label+'</b>'+(r.cup?'<small>'+pts+' 分</small>':'')+'</div>';
  let html='<p><b>'+s.track.name+'</b>　'+(s.lapsTarget>1?s.lapsTarget+' 圈總成績 · ':'')+fmt(mine)+(r.pb&&!isSolo?'　個人新紀錄':'')+'</p>';
  if(!isSolo){
-  html+=rows.map((c,i)=>entry(c.id,c.finish===null?'—':pad(i+1),c.finish===null?(r.closed?'未完賽 (DNF)':'行駛中'):fmt(c.finish),r.cup?(r.closed?r.cup.drivers[c.id].pts:(r.cup.drivers[c.id].pts+(c.finish===null?0:points[i]))):0)).join('');
+  html+=rows.map((c,i)=>entry(c.id,c.finish===null?'—':pad(i+1),c.finish===null?(r.closed?'未完賽 (DNF)':'行駛中'):fmt(c.finish),r.cup?(r.closed?r.cup.drivers[c.id].pts:(r.cup.drivers[c.id].pts+(c.finish===null?0:(points[i]??0)))):0)).join('');
   if(r.final)html+='<p>三場總積分 · 同分先比未完賽次數，再比實際完賽總時間</p>'+r.standings.map((a,i)=>entry(a.id,pad(i+1),(a.dnf===3?'無完賽時間':fmt(a.time))+(a.dnf?' · DNF × '+a.dnf:''),a.pts)).join('');
   if(!r.closed&&rows.some(c=>c.finish===null))html+='<p>'+(r.cup?'等待實際完賽中 · 剩餘 '+Math.max(0,Math.ceil(resultWait(s)-s.postElapsed))+' 秒；離開會將未完成車手列為 DNF。':'其餘車手仍在行駛，通過終點後才顯示成績。')+'</p>';
  }else if(!s.track.longRoute)html+='<div class="row">最佳成績<b class="mono">'+fmt(pref.bests[s.track.index])+'</b></div><div class="row">上次最佳<b class="mono">'+fmt(r.old)+'</b></div>';
@@ -1266,9 +1278,77 @@ function hold(id,act){
  if(was!==down&&sim?.online&&!sim.rigidRemote)online.nitroEdge?.(sim,touchInputs(keys));
  document.querySelectorAll('[data-action],[data-touch-action]').forEach(b=>b.classList.toggle('held',!!keys[b.dataset.action||b.dataset.driveAction||b.dataset.touchAction]))
 }
+// Slide-to-switch uses one captured pointer and keeps the other thumb's
+// independently held action intact. It is not a synthetic nitro double tap.
+function touchLayoutOrientation(w,h){return w>=h?'landscape':'portrait'}
+function touchLayoutDefaults(mode,w,h){
+ const unit=min(w,h),large=limit(unit*(w<h?.15:.135),w<h?48:52,w<h?72:90),small=limit(unit*(w<h?.125:.108),w<h?42:44,w<h?62:74),gap=limit(unit*.018,6,13),left=w*.04,right=w-left,bottom=max(h*.04,10),low=h-bottom;
+ const raw={drift:[left+large/2,low-large/2,large],nitro:[right-large/2,low-large/2,large],brake:[right-large-gap-small/2,low-small/2,small],throttle:[right-large-small-2*gap-small/2,low-small/2,small],left:[left+large/2,low-large/2,large],right:[left+large+gap+large/2,low-large/2,large]};
+ if(mode===2){raw.brake=[right-small/2,low-small/2,small];raw.throttle=[right-small-gap-small/2,low-small/2,small];raw.nitro=[right-large/2,low-small-gap-large/2,large];raw.drift=[right-small-gap-small/2,low-small-gap-small/2,small]}
+ if(mode===1){raw.left[1]-=large+gap;raw.right[1]-=large+gap}
+ return Object.fromEntries(Object.entries(raw).map(([a,[x,y,z]])=>[a,{x:x/w,y:y/h,size:limit(z/unit,.085,.27)}]))
+}
+function applyTouchLayout(){
+ const race=$('race');if(!race)return;const box=race.getBoundingClientRect(),buttons=[...race.querySelectorAll('[data-action]')];
+ for(const b of buttons){b.style.removeProperty('translate');b.style.removeProperty('width');b.style.removeProperty('height')}
+ if(box.width<10||box.height<10||!matchMedia('(pointer:coarse),(any-pointer:coarse),(max-width:900px)').matches)return;
+ const cfg=pref.touchLayouts?.[pref.touchMode]?.[touchLayoutOrientation(box.width,box.height)];if(!cfg)return;
+ for(const b of buttons){const v=cfg[b.dataset.action];if(!v||!b.getBoundingClientRect().width)continue;const z=limit(v.size*min(box.width,box.height),42,min(box.width,box.height)*.28);b.style.width=z+'px';b.style.height=z+'px'}
+ for(const b of buttons){const v=cfg[b.dataset.action],r=b.getBoundingClientRect();if(!v||!r.width)continue;const x=box.left+limit(v.x*box.width,r.width/2+4,box.width-r.width/2-4),y=box.top+limit(v.y*box.height,r.height/2+4,box.height-r.height/2-4);b.style.translate=(x-r.left-r.width/2)+'px '+(y-r.top-r.height/2)+'px'}
+}
+function openTouchLayoutEditor(back){
+ let mode=pref.touchMode,orientation=touchLayoutOrientation(innerWidth,innerHeight),selected='nitro',draft=sanitizeTouchLayouts(pref.touchLayouts);
+ const labels={left:'左轉',right:'右轉',drift:'甩尾',nitro:'氮氣',brake:'煞車',throttle:'油門'};
+ const actionList=()=>mode===0?['drift','nitro','brake']:['left','right','drift','nitro','brake','throttle'];
+ dialog('自訂觸控按鍵','<div id="touchLayoutEditor"><p>拖曳按鍵到你習慣的位置。點選按鍵，再用下方按鈕調整大小。</p><div id="layoutModes" class="choices"></div><div id="layoutOrients" class="choices"></div><div id="layoutPreview"></div><div class="layoutSizeRow"><button class="secondary" id="layoutSmaller" type="button">−</button><strong id="layoutSizeLabel"></strong><button class="secondary" id="layoutLarger" type="button">＋</button></div><div class="actions"><button class="secondary" id="layoutReset">恢復本配置預設</button><button class="secondary" id="layoutCancel">取消</button><button class="primary" id="layoutApply">儲存配置</button></div></div>',back);
+ const stage=$('layoutPreview'),modes=$('layoutModes'),orients=$('layoutOrients');let drag=null;
+ function configFor(){draft[mode]??={};return draft[mode][orientation]??={}}
+ function values(){const box=gameViewportBox(),short=min(box.width,box.height),long=max(box.width,box.height),w=orientation==='landscape'?long:short,h=orientation==='landscape'?short:long;return {...touchLayoutDefaults(mode,w,h),...configFor()}}
+ function updateSize(){const v=values()[selected];$('layoutSizeLabel').textContent=labels[selected]+' · '+Math.round(v.size*100)+'% 短邊'}
+ function menu(){
+  modes.innerHTML=['TouchDrive','重力感應','點擊轉向'].map((name,i)=>'<button type="button" data-layout-mode="'+i+'" class="'+(i===mode?'on':'')+'">'+name+'</button>').join('');
+  orients.innerHTML=['landscape','portrait'].map((v,i)=>'<button type="button" data-layout-orientation="'+v+'" class="'+(v===orientation?'on':'')+'">'+(i?'直向':'橫向')+'</button>').join('');
+  modes.querySelectorAll('button').forEach(b=>b.onclick=()=>{mode=+b.dataset.layoutMode;selected='nitro';menu();render()});
+  orients.querySelectorAll('button').forEach(b=>b.onclick=()=>{orientation=b.dataset.layoutOrientation;menu();render()})
+ }
+ function updateButtons(){const r=stage.getBoundingClientRect(),v=values();for(const b of stage.querySelectorAll('button')){const val=v[b.dataset.layoutAction],size=limit(val.size*min(r.width,r.height),26,min(r.width,r.height)*.28);b.style.left=limit(val.x*r.width,size/2,r.width-size/2)+'px';b.style.top=limit(val.y*r.height,size/2,r.height-size/2)+'px';b.style.width=b.style.height=size+'px';b.classList.toggle('on',b.dataset.layoutAction===selected);b.setAttribute('aria-pressed',String(b.dataset.layoutAction===selected))}updateSize()}
+ function render(){
+  stage.dataset.orientation=orientation;stage.innerHTML='';
+  for(const a of actionList()){
+   const b=document.createElement('button');b.className='layoutPreviewButton';b.dataset.layoutAction=a;b.type='button';b.title=labels[a];b.setAttribute('aria-label',labels[a]);b.innerHTML=svg(a);stage.append(b);
+   b.onpointerdown=e=>{e.preventDefault();selected=a;const v=values()[a],r=stage.getBoundingClientRect();drag={id:e.pointerId,a,dx:e.clientX-r.left-v.x*r.width,dy:e.clientY-r.top-v.y*r.height};b.setPointerCapture(e.pointerId);updateButtons()};
+   b.onpointermove=e=>{if(drag?.id!==e.pointerId||drag.a!==a)return;const r=stage.getBoundingClientRect(),v=values()[a],half=v.size*min(r.width,r.height)/2;configFor()[a]={...v,x:limit((e.clientX-r.left-drag.dx)/r.width,half/r.width,1-half/r.width),y:limit((e.clientY-r.top-drag.dy)/r.height,half/r.height,1-half/r.height)};updateButtons()};
+   b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>{drag=null};b.onclick=()=>{selected=a;updateButtons()}
+  }updateButtons()
+ }
+ function adjust(step){const v=values()[selected];configFor()[selected]={...v,size:limit(v.size+step,.085,.27)};updateButtons()}
+ $('layoutSmaller').onclick=()=>adjust(-.015);$('layoutLarger').onclick=()=>adjust(.015);$('layoutReset').onclick=()=>{delete draft[mode]?.[orientation];render()};$('layoutCancel').onclick=back;
+ $('layoutApply').onclick=()=>{pref.touchLayouts=sanitizeTouchLayouts(draft);persist();applyTouchLayout();back();toast('已儲存觸控配置')};
+ menu();render()
+}
+function slideButtonAction(origin,x,y){
+ const action=origin.dataset.action,group=['left','right'].includes(action)?['left','right']:['drift','nitro'].includes(action)?['drift','nitro']:null;
+ if(!group)return action;
+ const candidates=group.map(a=>document.querySelector('#race [data-action="'+a+'"]')).filter(b=>b&&b.getBoundingClientRect().width&&getComputedStyle(b).visibility==='visible');
+ const hit=candidates.find(b=>{const q=b.getBoundingClientRect();return x>=q.left&&x<=q.right&&y>=q.top&&y<=q.bottom});
+ if(hit)return hit.dataset.action;
+ if(group[0]==='left'&&candidates.length===2){
+  const [l,r]=candidates.map(b=>b.getBoundingClientRect()),a={x:l.left+l.width/2,y:l.top+l.height/2},b={x:r.left+r.width/2,y:r.top+r.height/2},dx=b.x-a.x,dy=b.y-a.y;
+  const u=limit(((x-a.x)*dx+(y-a.y)*dy)/max(1,dx*dx+dy*dy),0,1);
+  if(hypot(x-a.x-u*dx,y-a.y-u*dy)<=min(l.width,r.width)*.5+10)return u<.5?'left':'right'
+ }
+ return null
+}
 for(let b of document.querySelectorAll('[data-action]')){
  b.innerHTML=svg(b.dataset.action);
  b.onpointerdown=e=>{e.preventDefault();if(state!=='racing'||!sim||!$('modal').hidden||e.button!==0)return;touchActive=true;b.setPointerCapture(e.pointerId);hold(e.pointerId,b.dataset.action)};
+ b.onpointermove=e=>{
+  if(!b.hasPointerCapture(e.pointerId)||state!=='racing'||!sim)return;
+  const act=slideButtonAction(b,e.clientX,e.clientY);if((pressed[e.pointerId]||null)===act)return;
+  // Returning to nitro by sliding starts standard boost, not a fake tap chain.
+  if(act==='nitro'&&!keys.nitro)nitroGesture=createNitroGesture();
+  hold(e.pointerId,act)
+ };
  b.onpointerup=b.onlostpointercapture=b.onpointercancel=e=>hold(e.pointerId,null)
 }
 // Three phone schemes share one input state and the authoritative race protocol.
@@ -1309,7 +1389,7 @@ function applyTouchMode(){
   const zone=zones[i],a=m===2?(i?'right':'left'):(i?'nitro':'drift');
   zone.dataset.driveAction=a;zone.querySelector('span').innerHTML=svg(a)+(m===2?(i?'按住右轉':'按住左轉'):(i?'按住氮氣':'按住甩尾'))
  }
- const hint=$('driveHint');
+ applyTouchLayout();const hint=$('driveHint');
  hint.textContent=m===0?'TouchDrive · 滑動選車道':m===1?(sensorFresh()?'傾斜手機轉向':'重力感應未啟用 · 可用方向鍵'):'按住左下方向箭頭轉向' ;
 }
 function updateDriveHint(){
@@ -1492,7 +1572,7 @@ function scheduleViewportRefresh(force=false){
  viewportRefreshFrame=requestAnimationFrame(()=>{
   viewportRefreshFrame=0;fitGrantedFullscreenViewport();const box=gameViewportBox();
   const redraw=viewportRefreshForce||W!==box.width||H!==box.height||gameViewportLeft!==box.left||gameViewportTop!==box.top;viewportRefreshForce=false;
-  if(!redraw)return;resize();rasterBay();if((state==='pause'||state==='finish')&&sim)viewRace(sim,0)
+  if(!redraw)return;resize();applyTouchLayout();rasterBay();if((state==='pause'||state==='finish')&&sim)viewRace(sim,0)
  })
 }
 window.addEventListener('resize',()=>scheduleViewportRefresh(true));

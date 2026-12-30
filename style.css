@@ -788,3 +788,31 @@ body:-webkit-full-screen{position:fixed;inset:0;width:100%;height:100%;max-width
  #race #speedo,#race.manual #speedo{width:30vw;bottom:calc(var(--drive-bottom) + var(--drive-button) + 15px)}
  #race #driveHint,#race[data-touch-mode="2"] #driveHint{bottom:calc(var(--drive-bottom) + var(--drive-button) + 96px)}
 }
+
+#touchLayoutEditor{display:grid;gap:12px;max-width:720px;margin:auto}
+#touchLayoutEditor p{margin:0}
+#layoutModes,#layoutOrients{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+#layoutPreview{position:relative;width:min(100%,580px);aspect-ratio:16/9;margin:auto;border:1px solid #6e91b6;border-radius:14px;overflow:hidden;touch-action:none;background:linear-gradient(162deg,#284663 0%,#517c99 38%,#414a58 39%,#151e2d 100%);box-shadow:inset 0 0 0 5px #111c30,0 8px 28px #0006}
+#layoutPreview[data-orientation=portrait]{width:min(52%,206px);aspect-ratio:9/16}
+#layoutPreview::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49%,#f5f5f54d 49.6%,#f5f5f54d 50.4%,transparent 51%);pointer-events:none}
+.layoutPreviewButton{position:absolute;translate:-50% -50%;display:grid;place-items:center;border-radius:50%;border:2px solid #b7c7de;background:#0c1b2cb8;color:white;touch-action:none;cursor:grab;font-size:clamp(15px,3vmin,25px)}
+.layoutPreviewButton[data-layout-action=left],.layoutPreviewButton[data-layout-action=right]{border-radius:12px}
+.layoutPreviewButton[data-layout-action=nitro]{color:#9afaff}
+.layoutPreviewButton.on{border-color:var(--accent);box-shadow:0 0 0 3px #fbd2414a;z-index:2}
+.layoutSizeRow{display:flex;align-items:center;justify-content:center;gap:14px}
+.layoutSizeRow button{min-width:50px;min-height:40px}
+#touchLayoutEditor .actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+@media(max-width:480px){#layoutPreview{width:100%}#touchLayoutEditor .actions button{flex:1 1 100px}}
+@media(orientation:landscape) and (max-height:600px){
+ #panel:has(#touchLayoutEditor){width:min(94vw,840px);max-height:94vh;padding:12px 16px}
+ #touchLayoutEditor{grid-template-columns:minmax(145px,1fr) minmax(220px,1.65fr);grid-template-areas:"intro preview" "modes preview" "orient preview" "size preview" "actions actions";gap:7px 12px;align-items:center}
+ #touchLayoutEditor>p{grid-area:intro;font-size:12px;line-height:1.35}
+ #layoutModes{grid-area:modes;justify-content:flex-start;gap:4px}
+ #layoutOrients{grid-area:orient;justify-content:flex-start;gap:4px}
+ #layoutModes button,#layoutOrients button{font-size:11px;padding:5px 7px}
+ #layoutPreview{grid-area:preview;width:min(100%,calc(47vh * 16 / 9))}
+ #layoutPreview[data-orientation=portrait]{width:min(100%,calc(47vh * 9 / 16))}
+ .layoutSizeRow{grid-area:size;gap:7px;font-size:12px;justify-content:flex-start}
+ #touchLayoutEditor .actions{grid-area:actions;margin:0}
+ #touchLayoutEditor .actions button{min-height:40px;padding:6px 10px}
+}
