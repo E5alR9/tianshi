@@ -1,0 +1,4516 @@
+{
+  "near": {
+    "restoredVertexCount": 770,
+    "variants": {
+      "R2": {
+        "static": {
+          "g1": {
+            "sourceLabel": "FL",
+            "tyreRadiusMm": 350.3,
+            "widthMm": 275.0,
+            "hx": -0.8135,
+            "hy": -1.4835,
+            "hz": 0.3503,
+            "topLip": {
+              "radiusMm": 454.5,
+              "gapMm": 104.2,
+              "heightAboveCentreMm": 453.2,
+              "part": "role1",
+              "x": -0.876,
+              "y": -1.518,
+              "z": 0.803
+            }
+          },
+          "g2": {
+            "sourceLabel": "FR",
+            "tyreRadiusMm": 350.3,
+            "widthMm": 275.0,
+            "hx": 0.8135,
+            "hy": -1.4835,
+            "hz": 0.3503,
+            "topLip": {
+              "radiusMm": 454.5,
+              "gapMm": 104.2,
+              "heightAboveCentreMm": 453.2,
+              "part": "role1",
+              "x": 0.876,
+              "y": -1.518,
+              "z": 0.803
+            }
+          },
+          "g3": {
+            "sourceLabel": "RL",
+            "tyreRadiusMm": 353.81,
+            "widthMm": 285.0,
+            "hx": -0.816,
+            "hy": 1.3435,
+            "hz": 0.3538,
+            "topLip": {
+              "radiusMm": 441.8,
+              "gapMm": 88.0,
+              "heightAboveCentreMm": 441.6,
+              "part": "role1",
+              "x": -0.873,
+              "y": 1.356,
+              "z": 0.795
+            }
+          },
+          "g4": {
+            "sourceLabel": "RR",
+            "tyreRadiusMm": 353.81,
+            "widthMm": 285.0,
+            "hx": 0.816,
+            "hy": 1.3435,
+            "hz": 0.3538,
+            "topLip": {
+              "radiusMm": 441.8,
+              "gapMm": 88.0,
+              "heightAboveCentreMm": 441.6,
+              "part": "role1",
+              "x": 0.873,
+              "y": 1.356,
+              "z": 0.795
+            }
+          }
+        },
+        "dynamic": {
+          "g1": [
+            {
+              "restClearMm": 91.39,
+              "maxCompressionMm": 104.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 105.0,
+                "clearanceMm": -0.36,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 96.1,
+                  "x": -0.877,
+                  "y": -1.521,
+                  "z": 0.806
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 0.0,
+              "yawSign": 0,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 87.1,
+              "maxCompressionMm": 104.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 105.0,
+                "clearanceMm": -0.86,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 96.1,
+                  "x": -0.877,
+                  "y": -1.521,
+                  "z": 0.806
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 5.0,
+              "yawSign": 1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 92.34,
+              "maxCompressionMm": 104.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 105.0,
+                "clearanceMm": -0.15,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 80.0,
+                  "x": -0.877,
+                  "y": -1.422,
+                  "z": 0.802
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 5.0,
+              "yawSign": -1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 79.5,
+              "maxCompressionMm": 103.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 104.0,
+                "clearanceMm": -0.29,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 96.0,
+                  "x": -0.877,
+                  "y": -1.521,
+                  "z": 0.806
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 10.0,
+              "yawSign": 1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 89.93,
+              "maxCompressionMm": 104.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 105.0,
+                "clearanceMm": -0.81,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 80.0,
+                  "x": -0.877,
+                  "y": -1.422,
+                  "z": 0.802
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 10.0,
+              "yawSign": -1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 88.91,
+              "maxCompressionMm": 103.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 104.0,
+                "clearanceMm": -0.63,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 96.0,
+                  "x": -0.877,
+                  "y": -1.521,
+                  "z": 0.806
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 15.0,
+              "yawSign": 1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 84.2,
+              "maxCompressionMm": 103.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 104.0,
+                "clearanceMm": -0.5,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 80.0,
+                  "x": -0.877,
+                  "y": -1.422,
+                  "z": 0.802
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 15.0,
+              "yawSign": -1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 93.87,
+              "maxCompressionMm": 101.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 102.0,
+                "clearanceMm": -0.92,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 112.8,
+                  "x": -0.873,
+                  "y": -1.625,
+                  "z": 0.789
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 20.0,
+              "yawSign": 1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 75.17,
+              "maxCompressionMm": 102.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 103.0,
+                "clearanceMm": -0.23,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 81.0,
+                  "x": -0.874,
+                  "y": -1.428,
+                  "z": 0.803
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 20.0,
+              "yawSign": -1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 92.45,
+              "maxCompressionMm": 97.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 98.0,
+                "clearanceMm": -0.43,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 112.5,
+                  "x": -0.873,
+                  "y": -1.625,
+                  "z": 0.789
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 25.0,
+              "yawSign": 1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 83.25,
+              "maxCompressionMm": 99.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 100.0,
+                "clearanceMm": -0.84,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 56.2,
+                  "x": -0.872,
+                  "y": -1.277,
+                  "z": 0.759
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 25.0,
+              "yawSign": -1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 91.49,
+              "maxCompressionMm": 96.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 97.0,
+                "clearanceMm": -0.25,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 111.3,
+                  "x": -0.873,
+                  "y": -1.617,
+                  "z": 0.79
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 26.18,
+              "yawSign": 1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 86.46,
+              "maxCompressionMm": 99.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 100.0,
+                "clearanceMm": -0.88,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 62.2,
+                  "x": -0.881,
+                  "y": -1.309,
+                  "z": 0.781
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 26.18,
+              "yawSign": -1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 90.84,
+              "maxCompressionMm": 94.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 95.0,
+                "clearanceMm": -0.83,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 111.2,
+                  "x": -0.873,
+                  "y": -1.617,
+                  "z": 0.79
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 30.0,
+              "yawSign": 1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 89.9,
+              "maxCompressionMm": 96.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 97.0,
+                "clearanceMm": -0.8,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 63.5,
+                  "x": -0.879,
+                  "y": -1.317,
+                  "z": 0.782
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 30.0,
+              "yawSign": -1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 88.46,
+              "maxCompressionMm": 91.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 92.0,
+                "clearanceMm": -0.75,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 111.0,
+                  "x": -0.873,
+                  "y": -1.617,
+                  "z": 0.79
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 34.43,
+              "yawSign": 1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 89.78,
+              "maxCompressionMm": 94.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 95.0,
+                "clearanceMm": -0.35,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 65.5,
+                  "x": -0.871,
+                  "y": -1.329,
+                  "z": 0.785
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 34.43,
+              "yawSign": -1,
+              "sourceLabel": "FL",
+              "group": 1
+            }
+          ],
+          "g2": [
+            {
+              "restClearMm": 91.39,
+              "maxCompressionMm": 104.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 105.0,
+                "clearanceMm": -0.36,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 96.2,
+                  "x": 0.874,
+                  "y": -1.521,
+                  "z": 0.806
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 0.0,
+              "yawSign": 0,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 92.34,
+              "maxCompressionMm": 104.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 105.0,
+                "clearanceMm": -0.15,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 80.9,
+                  "x": 0.874,
+                  "y": -1.428,
+                  "z": 0.802
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 5.0,
+              "yawSign": 1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 87.1,
+              "maxCompressionMm": 104.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 105.0,
+                "clearanceMm": -0.86,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 96.2,
+                  "x": 0.874,
+                  "y": -1.521,
+                  "z": 0.806
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 5.0,
+              "yawSign": -1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 89.93,
+              "maxCompressionMm": 104.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 105.0,
+                "clearanceMm": -0.81,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 80.9,
+                  "x": 0.874,
+                  "y": -1.428,
+                  "z": 0.802
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 10.0,
+              "yawSign": 1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 79.5,
+              "maxCompressionMm": 103.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 104.0,
+                "clearanceMm": -0.29,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 96.1,
+                  "x": 0.874,
+                  "y": -1.521,
+                  "z": 0.806
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 10.0,
+              "yawSign": -1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 84.2,
+              "maxCompressionMm": 103.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 104.0,
+                "clearanceMm": -0.5,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 80.0,
+                  "x": 0.877,
+                  "y": -1.422,
+                  "z": 0.802
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 15.0,
+              "yawSign": 1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 88.91,
+              "maxCompressionMm": 103.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 104.0,
+                "clearanceMm": -0.63,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 96.1,
+                  "x": 0.874,
+                  "y": -1.521,
+                  "z": 0.806
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 15.0,
+              "yawSign": -1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 75.17,
+              "maxCompressionMm": 102.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 103.0,
+                "clearanceMm": -0.23,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 81.0,
+                  "x": 0.874,
+                  "y": -1.428,
+                  "z": 0.802
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 20.0,
+              "yawSign": 1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 93.87,
+              "maxCompressionMm": 101.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 102.0,
+                "clearanceMm": -0.92,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 112.9,
+                  "x": 0.87,
+                  "y": -1.625,
+                  "z": 0.787
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 20.0,
+              "yawSign": -1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 81.87,
+              "maxCompressionMm": 99.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 100.0,
+                "clearanceMm": -0.84,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 56.7,
+                  "x": 0.87,
+                  "y": -1.278,
+                  "z": 0.762
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 25.0,
+              "yawSign": 1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 92.45,
+              "maxCompressionMm": 97.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 98.0,
+                "clearanceMm": -0.43,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 112.7,
+                  "x": 0.87,
+                  "y": -1.625,
+                  "z": 0.787
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 25.0,
+              "yawSign": -1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 86.12,
+              "maxCompressionMm": 99.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 100.0,
+                "clearanceMm": -0.88,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 61.7,
+                  "x": 0.874,
+                  "y": -1.308,
+                  "z": 0.775
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 26.18,
+              "yawSign": 1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 91.49,
+              "maxCompressionMm": 96.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 97.0,
+                "clearanceMm": -0.25,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 112.6,
+                  "x": 0.87,
+                  "y": -1.625,
+                  "z": 0.787
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 26.18,
+              "yawSign": -1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 89.9,
+              "maxCompressionMm": 96.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 97.0,
+                "clearanceMm": -0.8,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 61.9,
+                  "x": 0.874,
+                  "y": -1.308,
+                  "z": 0.775
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 30.0,
+              "yawSign": 1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 90.84,
+              "maxCompressionMm": 94.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 95.0,
+                "clearanceMm": -0.83,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 112.5,
+                  "x": 0.87,
+                  "y": -1.625,
+                  "z": 0.787
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 30.0,
+              "yawSign": -1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 89.78,
+              "maxCompressionMm": 94.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 95.0,
+                "clearanceMm": -0.35,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 66.5,
+                  "x": 0.875,
+                  "y": -1.335,
+                  "z": 0.787
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 34.43,
+              "yawSign": 1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 88.46,
+              "maxCompressionMm": 91.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 92.0,
+                "clearanceMm": -0.75,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 114.9,
+                  "x": 0.87,
+                  "y": -1.641,
+                  "z": 0.781
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 34.43,
+              "yawSign": -1,
+              "sourceLabel": "FR",
+              "group": 2
+            }
+          ],
+          "g3": [
+            {
+              "restClearMm": 82.47,
+              "maxCompressionMm": 85.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 86.0,
+                "clearanceMm": -0.66,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 107.0,
+                  "x": -0.872,
+                  "y": 1.24,
+                  "z": 0.78
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 0.0,
+              "yawSign": 0,
+              "sourceLabel": "RL",
+              "group": 3
+            }
+          ],
+          "g4": [
+            {
+              "restClearMm": 82.47,
+              "maxCompressionMm": 85.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 86.0,
+                "clearanceMm": -0.66,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 107.0,
+                  "x": 0.872,
+                  "y": 1.24,
+                  "z": 0.78
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 0.0,
+              "yawSign": 0,
+              "sourceLabel": "RR",
+              "group": 4
+            }
+          ]
+        }
+      },
+      "restored18": {
+        "static": {
+          "g1": {
+            "sourceLabel": "FL",
+            "tyreRadiusMm": 350.3,
+            "widthMm": 275.0,
+            "hx": -0.8135,
+            "hy": -1.4835,
+            "hz": 0.3503,
+            "topLip": {
+              "radiusMm": 436.6,
+              "gapMm": 86.4,
+              "heightAboveCentreMm": 435.3,
+              "part": "role1",
+              "x": -0.876,
+              "y": -1.518,
+              "z": 0.786
+            }
+          },
+          "g2": {
+            "sourceLabel": "FR",
+            "tyreRadiusMm": 350.3,
+            "widthMm": 275.0,
+            "hx": 0.8135,
+            "hy": -1.4835,
+            "hz": 0.3503,
+            "topLip": {
+              "radiusMm": 436.6,
+              "gapMm": 86.4,
+              "heightAboveCentreMm": 435.3,
+              "part": "role1",
+              "x": 0.876,
+              "y": -1.518,
+              "z": 0.786
+            }
+          },
+          "g3": {
+            "sourceLabel": "RL",
+            "tyreRadiusMm": 353.81,
+            "widthMm": 285.0,
+            "hx": -0.816,
+            "hy": 1.3435,
+            "hz": 0.3538,
+            "topLip": {
+              "radiusMm": 441.8,
+              "gapMm": 88.0,
+              "heightAboveCentreMm": 441.6,
+              "part": "role1",
+              "x": -0.873,
+              "y": 1.356,
+              "z": 0.795
+            }
+          },
+          "g4": {
+            "sourceLabel": "RR",
+            "tyreRadiusMm": 353.81,
+            "widthMm": 285.0,
+            "hx": 0.816,
+            "hy": 1.3435,
+            "hz": 0.3538,
+            "topLip": {
+              "radiusMm": 441.8,
+              "gapMm": 88.0,
+              "heightAboveCentreMm": 441.6,
+              "part": "role1",
+              "x": 0.873,
+              "y": 1.356,
+              "z": 0.795
+            }
+          }
+        },
+        "dynamic": {
+          "g1": [
+            {
+              "restClearMm": 86.35,
+              "maxCompressionMm": 86.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 87.0,
+                "clearanceMm": -0.31,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 96.1,
+                  "x": -0.877,
+                  "y": -1.521,
+                  "z": 0.789
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 0.0,
+              "yawSign": 0,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 85.95,
+              "maxCompressionMm": 86.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 87.0,
+                "clearanceMm": -0.81,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 96.1,
+                  "x": -0.877,
+                  "y": -1.521,
+                  "z": 0.789
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 5.0,
+              "yawSign": 1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 86.45,
+              "maxCompressionMm": 86.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 87.0,
+                "clearanceMm": -0.06,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 80.0,
+                  "x": -0.877,
+                  "y": -1.422,
+                  "z": 0.784
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 5.0,
+              "yawSign": -1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 79.5,
+              "maxCompressionMm": 85.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 86.0,
+                "clearanceMm": -0.24,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 96.0,
+                  "x": -0.877,
+                  "y": -1.521,
+                  "z": 0.789
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 10.0,
+              "yawSign": 1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 85.83,
+              "maxCompressionMm": 86.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 87.0,
+                "clearanceMm": -0.71,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 80.9,
+                  "x": -0.874,
+                  "y": -1.428,
+                  "z": 0.785
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 10.0,
+              "yawSign": -1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 82.23,
+              "maxCompressionMm": 85.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 86.0,
+                "clearanceMm": -0.58,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 96.0,
+                  "x": -0.877,
+                  "y": -1.521,
+                  "z": 0.789
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 15.0,
+              "yawSign": 1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 80.04,
+              "maxCompressionMm": 85.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 86.0,
+                "clearanceMm": -0.37,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 81.0,
+                  "x": -0.874,
+                  "y": -1.428,
+                  "z": 0.785
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 15.0,
+              "yawSign": -1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 79.65,
+              "maxCompressionMm": 83.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 84.0,
+                "clearanceMm": -0.0,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 112.7,
+                  "x": -0.873,
+                  "y": -1.625,
+                  "z": 0.772
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 20.0,
+              "yawSign": 1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 75.17,
+              "maxCompressionMm": 84.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 85.0,
+                "clearanceMm": -0.07,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 81.0,
+                  "x": -0.874,
+                  "y": -1.428,
+                  "z": 0.785
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 20.0,
+              "yawSign": -1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 76.98,
+              "maxCompressionMm": 80.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 81.0,
+                "clearanceMm": -0.45,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 112.5,
+                  "x": -0.873,
+                  "y": -1.625,
+                  "z": 0.772
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 25.0,
+              "yawSign": 1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 75.28,
+              "maxCompressionMm": 82.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 83.0,
+                "clearanceMm": -0.1,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 56.3,
+                  "x": -0.872,
+                  "y": -1.277,
+                  "z": 0.743
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 25.0,
+              "yawSign": -1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 76.35,
+              "maxCompressionMm": 79.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 80.0,
+                "clearanceMm": -0.27,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 111.3,
+                  "x": -0.873,
+                  "y": -1.617,
+                  "z": 0.773
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 26.18,
+              "yawSign": 1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 76.48,
+              "maxCompressionMm": 82.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 83.0,
+                "clearanceMm": -0.66,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 62.3,
+                  "x": -0.881,
+                  "y": -1.309,
+                  "z": 0.764
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 26.18,
+              "yawSign": -1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 74.31,
+              "maxCompressionMm": 77.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 78.0,
+                "clearanceMm": -0.85,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 111.2,
+                  "x": -0.873,
+                  "y": -1.617,
+                  "z": 0.773
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 30.0,
+              "yawSign": 1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 75.77,
+              "maxCompressionMm": 79.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 80.0,
+                "clearanceMm": -0.6,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 63.6,
+                  "x": -0.879,
+                  "y": -1.317,
+                  "z": 0.765
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 30.0,
+              "yawSign": -1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 72.0,
+              "maxCompressionMm": 74.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 75.0,
+                "clearanceMm": -0.77,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 111.1,
+                  "x": -0.873,
+                  "y": -1.617,
+                  "z": 0.773
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 34.43,
+              "yawSign": 1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 75.15,
+              "maxCompressionMm": 77.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 78.0,
+                "clearanceMm": -0.27,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 65.4,
+                  "x": -0.876,
+                  "y": -1.327,
+                  "z": 0.769
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 34.43,
+              "yawSign": -1,
+              "sourceLabel": "FL",
+              "group": 1
+            }
+          ],
+          "g2": [
+            {
+              "restClearMm": 86.35,
+              "maxCompressionMm": 86.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 87.0,
+                "clearanceMm": -0.31,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 96.2,
+                  "x": 0.874,
+                  "y": -1.521,
+                  "z": 0.788
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 0.0,
+              "yawSign": 0,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 86.45,
+              "maxCompressionMm": 86.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 87.0,
+                "clearanceMm": -0.06,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 80.9,
+                  "x": 0.874,
+                  "y": -1.428,
+                  "z": 0.785
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 5.0,
+              "yawSign": 1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 85.95,
+              "maxCompressionMm": 86.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 87.0,
+                "clearanceMm": -0.81,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 96.2,
+                  "x": 0.874,
+                  "y": -1.521,
+                  "z": 0.788
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 5.0,
+              "yawSign": -1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 85.83,
+              "maxCompressionMm": 86.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 87.0,
+                "clearanceMm": -0.71,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 80.0,
+                  "x": 0.877,
+                  "y": -1.422,
+                  "z": 0.784
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 10.0,
+              "yawSign": 1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 79.5,
+              "maxCompressionMm": 85.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 86.0,
+                "clearanceMm": -0.24,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 96.1,
+                  "x": 0.874,
+                  "y": -1.521,
+                  "z": 0.788
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 10.0,
+              "yawSign": -1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 80.04,
+              "maxCompressionMm": 85.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 86.0,
+                "clearanceMm": -0.37,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 80.0,
+                  "x": 0.877,
+                  "y": -1.422,
+                  "z": 0.784
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 15.0,
+              "yawSign": 1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 82.23,
+              "maxCompressionMm": 85.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 86.0,
+                "clearanceMm": -0.58,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 96.1,
+                  "x": 0.874,
+                  "y": -1.521,
+                  "z": 0.788
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 15.0,
+              "yawSign": -1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 75.17,
+              "maxCompressionMm": 84.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 85.0,
+                "clearanceMm": -0.07,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 81.0,
+                  "x": 0.874,
+                  "y": -1.428,
+                  "z": 0.785
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 20.0,
+              "yawSign": 1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 79.65,
+              "maxCompressionMm": 83.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 84.0,
+                "clearanceMm": -0.0,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 112.9,
+                  "x": 0.87,
+                  "y": -1.625,
+                  "z": 0.77
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 20.0,
+              "yawSign": -1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 75.28,
+              "maxCompressionMm": 82.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 83.0,
+                "clearanceMm": -0.1,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 56.8,
+                  "x": 0.87,
+                  "y": -1.278,
+                  "z": 0.746
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 25.0,
+              "yawSign": 1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 76.98,
+              "maxCompressionMm": 80.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 81.0,
+                "clearanceMm": -0.45,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 112.7,
+                  "x": 0.87,
+                  "y": -1.625,
+                  "z": 0.77
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 25.0,
+              "yawSign": -1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 76.48,
+              "maxCompressionMm": 82.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 83.0,
+                "clearanceMm": -0.66,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 61.7,
+                  "x": 0.874,
+                  "y": -1.308,
+                  "z": 0.758
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 26.18,
+              "yawSign": 1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 76.35,
+              "maxCompressionMm": 79.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 80.0,
+                "clearanceMm": -0.27,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 112.6,
+                  "x": 0.87,
+                  "y": -1.625,
+                  "z": 0.77
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 26.18,
+              "yawSign": -1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 75.76,
+              "maxCompressionMm": 79.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 80.0,
+                "clearanceMm": -0.6,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 61.9,
+                  "x": 0.874,
+                  "y": -1.308,
+                  "z": 0.758
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 30.0,
+              "yawSign": 1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 74.31,
+              "maxCompressionMm": 77.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 78.0,
+                "clearanceMm": -0.85,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 112.5,
+                  "x": 0.87,
+                  "y": -1.625,
+                  "z": 0.77
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 30.0,
+              "yawSign": -1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 75.15,
+              "maxCompressionMm": 77.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 78.0,
+                "clearanceMm": -0.27,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 66.5,
+                  "x": 0.875,
+                  "y": -1.335,
+                  "z": 0.77
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 34.43,
+              "yawSign": 1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 72.0,
+              "maxCompressionMm": 74.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 75.0,
+                "clearanceMm": -0.77,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 112.3,
+                  "x": 0.87,
+                  "y": -1.625,
+                  "z": 0.77
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 34.43,
+              "yawSign": -1,
+              "sourceLabel": "FR",
+              "group": 2
+            }
+          ],
+          "g3": [
+            {
+              "restClearMm": 82.47,
+              "maxCompressionMm": 85.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 86.0,
+                "clearanceMm": -0.66,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 107.0,
+                  "x": -0.872,
+                  "y": 1.24,
+                  "z": 0.78
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 0.0,
+              "yawSign": 0,
+              "sourceLabel": "RL",
+              "group": 3
+            }
+          ],
+          "g4": [
+            {
+              "restClearMm": 82.47,
+              "maxCompressionMm": 85.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 86.0,
+                "clearanceMm": -0.66,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 107.0,
+                  "x": 0.872,
+                  "y": 1.24,
+                  "z": 0.78
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 0.0,
+              "yawSign": 0,
+              "sourceLabel": "RR",
+              "group": 4
+            }
+          ]
+        }
+      }
+    }
+  },
+  "far": {
+    "restoredVertexCount": 176,
+    "variants": {
+      "R2": {
+        "static": {
+          "g1": {
+            "sourceLabel": "FL",
+            "tyreRadiusMm": 350.28,
+            "widthMm": 275.0,
+            "hx": -0.8135,
+            "hy": -1.4835,
+            "hz": 0.3503,
+            "topLip": {
+              "radiusMm": 457.9,
+              "gapMm": 107.6,
+              "heightAboveCentreMm": 457.3,
+              "part": "role1",
+              "x": -0.876,
+              "y": -1.507,
+              "z": 0.808
+            }
+          },
+          "g2": {
+            "sourceLabel": "FR",
+            "tyreRadiusMm": 350.28,
+            "widthMm": 275.0,
+            "hx": 0.8135,
+            "hy": -1.4835,
+            "hz": 0.3503,
+            "topLip": {
+              "radiusMm": 457.9,
+              "gapMm": 107.6,
+              "heightAboveCentreMm": 457.3,
+              "part": "role1",
+              "x": 0.876,
+              "y": -1.507,
+              "z": 0.808
+            }
+          },
+          "g3": {
+            "sourceLabel": "RL",
+            "tyreRadiusMm": 353.77,
+            "widthMm": 285.0,
+            "hx": -0.816,
+            "hy": 1.3435,
+            "hz": 0.3538,
+            "topLip": {
+              "radiusMm": 441.0,
+              "gapMm": 87.2,
+              "heightAboveCentreMm": 440.8,
+              "part": "role1",
+              "x": -0.876,
+              "y": 1.356,
+              "z": 0.795
+            }
+          },
+          "g4": {
+            "sourceLabel": "RR",
+            "tyreRadiusMm": 353.77,
+            "widthMm": 285.0,
+            "hx": 0.816,
+            "hy": 1.3435,
+            "hz": 0.3538,
+            "topLip": {
+              "radiusMm": 441.0,
+              "gapMm": 87.2,
+              "heightAboveCentreMm": 440.8,
+              "part": "role1",
+              "x": 0.876,
+              "y": 1.356,
+              "z": 0.795
+            }
+          }
+        },
+        "dynamic": {
+          "g1": [
+            {
+              "restClearMm": 102.96,
+              "maxCompressionMm": 107.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 108.0,
+                "clearanceMm": -0.2,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 94.3,
+                  "x": -0.889,
+                  "y": -1.51,
+                  "z": 0.814
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 0.0,
+              "yawSign": 0,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 94.03,
+              "maxCompressionMm": 107.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 108.0,
+                "clearanceMm": -0.51,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 94.3,
+                  "x": -0.889,
+                  "y": -1.51,
+                  "z": 0.814
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 5.0,
+              "yawSign": 1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 102.64,
+              "maxCompressionMm": 108.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 109.0,
+                "clearanceMm": -0.9,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 94.3,
+                  "x": -0.889,
+                  "y": -1.51,
+                  "z": 0.814
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 5.0,
+              "yawSign": -1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 90.04,
+              "maxCompressionMm": 107.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 108.0,
+                "clearanceMm": -0.83,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 94.3,
+                  "x": -0.889,
+                  "y": -1.51,
+                  "z": 0.814
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 10.0,
+              "yawSign": 1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 96.53,
+              "maxCompressionMm": 108.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 109.0,
+                "clearanceMm": -0.6,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 94.3,
+                  "x": -0.889,
+                  "y": -1.51,
+                  "z": 0.814
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 10.0,
+              "yawSign": -1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 92.69,
+              "maxCompressionMm": 104.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 105.0,
+                "clearanceMm": -0.52,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 115.8,
+                  "x": -0.871,
+                  "y": -1.641,
+                  "z": 0.781
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 15.0,
+              "yawSign": 1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 94.91,
+              "maxCompressionMm": 107.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 108.0,
+                "clearanceMm": -0.4,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 79.0,
+                  "x": -0.888,
+                  "y": -1.414,
+                  "z": 0.812
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 15.0,
+              "yawSign": -1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 94.66,
+              "maxCompressionMm": 101.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 102.0,
+                "clearanceMm": -0.91,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 115.6,
+                  "x": -0.871,
+                  "y": -1.641,
+                  "z": 0.781
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 20.0,
+              "yawSign": 1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 88.29,
+              "maxCompressionMm": 106.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 107.0,
+                "clearanceMm": -0.4,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 79.0,
+                  "x": -0.888,
+                  "y": -1.414,
+                  "z": 0.812
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 20.0,
+              "yawSign": -1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 93.38,
+              "maxCompressionMm": 97.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 98.0,
+                "clearanceMm": -0.41,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 115.3,
+                  "x": -0.871,
+                  "y": -1.641,
+                  "z": 0.781
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 25.0,
+              "yawSign": 1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 91.78,
+              "maxCompressionMm": 101.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 102.0,
+                "clearanceMm": -0.7,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 59.3,
+                  "x": -0.889,
+                  "y": -1.29,
+                  "z": 0.779
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 25.0,
+              "yawSign": -1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 92.71,
+              "maxCompressionMm": 96.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 97.0,
+                "clearanceMm": -0.24,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 115.2,
+                  "x": -0.871,
+                  "y": -1.641,
+                  "z": 0.781
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 26.18,
+              "yawSign": 1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 93.64,
+              "maxCompressionMm": 100.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 101.0,
+                "clearanceMm": -0.67,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 59.4,
+                  "x": -0.889,
+                  "y": -1.29,
+                  "z": 0.779
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 26.18,
+              "yawSign": -1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 90.32,
+              "maxCompressionMm": 94.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 95.0,
+                "clearanceMm": -0.82,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 115.1,
+                  "x": -0.871,
+                  "y": -1.641,
+                  "z": 0.781
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 30.0,
+              "yawSign": 1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 94.48,
+              "maxCompressionMm": 98.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 99.0,
+                "clearanceMm": -0.17,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 64.5,
+                  "x": -0.889,
+                  "y": -1.319,
+                  "z": 0.793
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 30.0,
+              "yawSign": -1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 88.09,
+              "maxCompressionMm": 91.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 92.0,
+                "clearanceMm": -0.87,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 114.9,
+                  "x": -0.871,
+                  "y": -1.641,
+                  "z": 0.781
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 34.43,
+              "yawSign": 1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 92.04,
+              "maxCompressionMm": 98.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 99.0,
+                "clearanceMm": -0.36,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 64.5,
+                  "x": -0.889,
+                  "y": -1.319,
+                  "z": 0.793
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 34.43,
+              "yawSign": -1,
+              "sourceLabel": "FL",
+              "group": 1
+            }
+          ],
+          "g2": [
+            {
+              "restClearMm": 102.96,
+              "maxCompressionMm": 107.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 108.0,
+                "clearanceMm": -0.2,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 90.6,
+                  "x": 0.888,
+                  "y": -1.487,
+                  "z": 0.815
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 0.0,
+              "yawSign": 0,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 102.64,
+              "maxCompressionMm": 108.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 109.0,
+                "clearanceMm": -0.9,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 90.6,
+                  "x": 0.888,
+                  "y": -1.487,
+                  "z": 0.815
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 5.0,
+              "yawSign": 1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 94.03,
+              "maxCompressionMm": 107.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 108.0,
+                "clearanceMm": -0.51,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 90.6,
+                  "x": 0.888,
+                  "y": -1.487,
+                  "z": 0.815
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 5.0,
+              "yawSign": -1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 96.53,
+              "maxCompressionMm": 108.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 109.0,
+                "clearanceMm": -0.6,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 90.6,
+                  "x": 0.888,
+                  "y": -1.487,
+                  "z": 0.815
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 10.0,
+              "yawSign": 1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 90.04,
+              "maxCompressionMm": 107.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 108.0,
+                "clearanceMm": -0.83,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 90.6,
+                  "x": 0.888,
+                  "y": -1.487,
+                  "z": 0.815
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 10.0,
+              "yawSign": -1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 94.97,
+              "maxCompressionMm": 107.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 108.0,
+                "clearanceMm": -0.4,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 79.0,
+                  "x": 0.888,
+                  "y": -1.414,
+                  "z": 0.812
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 15.0,
+              "yawSign": 1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 92.69,
+              "maxCompressionMm": 104.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 105.0,
+                "clearanceMm": -0.52,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 115.8,
+                  "x": 0.871,
+                  "y": -1.641,
+                  "z": 0.781
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 15.0,
+              "yawSign": -1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 88.29,
+              "maxCompressionMm": 106.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 107.0,
+                "clearanceMm": -0.4,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 79.0,
+                  "x": 0.888,
+                  "y": -1.414,
+                  "z": 0.812
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 20.0,
+              "yawSign": 1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 94.66,
+              "maxCompressionMm": 101.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 102.0,
+                "clearanceMm": -0.91,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 115.6,
+                  "x": 0.871,
+                  "y": -1.641,
+                  "z": 0.781
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 20.0,
+              "yawSign": -1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 91.78,
+              "maxCompressionMm": 101.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 102.0,
+                "clearanceMm": -0.7,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 59.3,
+                  "x": 0.889,
+                  "y": -1.29,
+                  "z": 0.779
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 25.0,
+              "yawSign": 1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 93.38,
+              "maxCompressionMm": 97.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 98.0,
+                "clearanceMm": -0.41,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 115.3,
+                  "x": 0.871,
+                  "y": -1.641,
+                  "z": 0.781
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 25.0,
+              "yawSign": -1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 93.64,
+              "maxCompressionMm": 100.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 101.0,
+                "clearanceMm": -0.67,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 59.4,
+                  "x": 0.889,
+                  "y": -1.29,
+                  "z": 0.779
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 26.18,
+              "yawSign": 1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 92.71,
+              "maxCompressionMm": 96.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 97.0,
+                "clearanceMm": -0.24,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 115.2,
+                  "x": 0.871,
+                  "y": -1.641,
+                  "z": 0.781
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 26.18,
+              "yawSign": -1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 94.48,
+              "maxCompressionMm": 98.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 99.0,
+                "clearanceMm": -0.17,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 64.5,
+                  "x": 0.889,
+                  "y": -1.319,
+                  "z": 0.793
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 30.0,
+              "yawSign": 1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 90.32,
+              "maxCompressionMm": 94.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 95.0,
+                "clearanceMm": -0.82,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 115.1,
+                  "x": 0.871,
+                  "y": -1.641,
+                  "z": 0.781
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 30.0,
+              "yawSign": -1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 92.04,
+              "maxCompressionMm": 98.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 99.0,
+                "clearanceMm": -0.36,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 64.5,
+                  "x": 0.889,
+                  "y": -1.319,
+                  "z": 0.793
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 34.43,
+              "yawSign": 1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 88.09,
+              "maxCompressionMm": 91.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 92.0,
+                "clearanceMm": -0.87,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 114.9,
+                  "x": 0.871,
+                  "y": -1.641,
+                  "z": 0.781
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 34.43,
+              "yawSign": -1,
+              "sourceLabel": "FR",
+              "group": 2
+            }
+          ],
+          "g3": [
+            {
+              "restClearMm": 86.46,
+              "maxCompressionMm": 87.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 88.0,
+                "clearanceMm": -0.77,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 90.2,
+                  "x": -0.886,
+                  "y": 1.343,
+                  "z": 0.804
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 0.0,
+              "yawSign": 0,
+              "sourceLabel": "RL",
+              "group": 3
+            }
+          ],
+          "g4": [
+            {
+              "restClearMm": 86.46,
+              "maxCompressionMm": 87.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 88.0,
+                "clearanceMm": -0.77,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 86.1,
+                  "x": 0.886,
+                  "y": 1.368,
+                  "z": 0.803
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 0.0,
+              "yawSign": 0,
+              "sourceLabel": "RR",
+              "group": 4
+            }
+          ]
+        }
+      },
+      "restored18": {
+        "static": {
+          "g1": {
+            "sourceLabel": "FL",
+            "tyreRadiusMm": 350.28,
+            "widthMm": 275.0,
+            "hx": -0.8135,
+            "hy": -1.4835,
+            "hz": 0.3503,
+            "topLip": {
+              "radiusMm": 440.0,
+              "gapMm": 89.7,
+              "heightAboveCentreMm": 439.4,
+              "part": "role1",
+              "x": -0.876,
+              "y": -1.507,
+              "z": 0.79
+            }
+          },
+          "g2": {
+            "sourceLabel": "FR",
+            "tyreRadiusMm": 350.28,
+            "widthMm": 275.0,
+            "hx": 0.8135,
+            "hy": -1.4835,
+            "hz": 0.3503,
+            "topLip": {
+              "radiusMm": 440.0,
+              "gapMm": 89.7,
+              "heightAboveCentreMm": 439.4,
+              "part": "role1",
+              "x": 0.876,
+              "y": -1.507,
+              "z": 0.79
+            }
+          },
+          "g3": {
+            "sourceLabel": "RL",
+            "tyreRadiusMm": 353.77,
+            "widthMm": 285.0,
+            "hx": -0.816,
+            "hy": 1.3435,
+            "hz": 0.3538,
+            "topLip": {
+              "radiusMm": 441.0,
+              "gapMm": 87.2,
+              "heightAboveCentreMm": 440.8,
+              "part": "role1",
+              "x": -0.876,
+              "y": 1.356,
+              "z": 0.795
+            }
+          },
+          "g4": {
+            "sourceLabel": "RR",
+            "tyreRadiusMm": 353.77,
+            "widthMm": 285.0,
+            "hx": 0.816,
+            "hy": 1.3435,
+            "hz": 0.3538,
+            "topLip": {
+              "radiusMm": 441.0,
+              "gapMm": 87.2,
+              "heightAboveCentreMm": 440.8,
+              "part": "role1",
+              "x": 0.876,
+              "y": 1.356,
+              "z": 0.795
+            }
+          }
+        },
+        "dynamic": {
+          "g1": [
+            {
+              "restClearMm": 88.73,
+              "maxCompressionMm": 89.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 90.0,
+                "clearanceMm": -0.12,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 94.3,
+                  "x": -0.889,
+                  "y": -1.51,
+                  "z": 0.796
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 0.0,
+              "yawSign": 0,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 86.84,
+              "maxCompressionMm": 89.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 90.0,
+                "clearanceMm": -0.42,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 94.3,
+                  "x": -0.889,
+                  "y": -1.51,
+                  "z": 0.796
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 5.0,
+              "yawSign": 1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 90.04,
+              "maxCompressionMm": 90.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 91.0,
+                "clearanceMm": -0.83,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 94.3,
+                  "x": -0.889,
+                  "y": -1.51,
+                  "z": 0.796
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 5.0,
+              "yawSign": -1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 84.66,
+              "maxCompressionMm": 89.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 90.0,
+                "clearanceMm": -0.74,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 94.3,
+                  "x": -0.889,
+                  "y": -1.51,
+                  "z": 0.796
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 10.0,
+              "yawSign": 1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 88.02,
+              "maxCompressionMm": 90.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 91.0,
+                "clearanceMm": -0.54,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 94.3,
+                  "x": -0.889,
+                  "y": -1.51,
+                  "z": 0.796
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 10.0,
+              "yawSign": -1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 82.25,
+              "maxCompressionMm": 87.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 88.0,
+                "clearanceMm": -0.53,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 115.8,
+                  "x": -0.871,
+                  "y": -1.641,
+                  "z": 0.764
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 15.0,
+              "yawSign": 1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 85.98,
+              "maxCompressionMm": 89.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 90.0,
+                "clearanceMm": -0.19,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 79.0,
+                  "x": -0.888,
+                  "y": -1.414,
+                  "z": 0.794
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 15.0,
+              "yawSign": -1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 79.67,
+              "maxCompressionMm": 84.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 85.0,
+                "clearanceMm": -0.92,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 115.6,
+                  "x": -0.871,
+                  "y": -1.641,
+                  "z": 0.764
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 20.0,
+              "yawSign": 1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 81.69,
+              "maxCompressionMm": 88.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 89.0,
+                "clearanceMm": -0.14,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 79.0,
+                  "x": -0.888,
+                  "y": -1.414,
+                  "z": 0.794
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 20.0,
+              "yawSign": -1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 77.0,
+              "maxCompressionMm": 80.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 81.0,
+                "clearanceMm": -0.43,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 115.3,
+                  "x": -0.871,
+                  "y": -1.641,
+                  "z": 0.764
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 25.0,
+              "yawSign": 1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 78.26,
+              "maxCompressionMm": 84.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 85.0,
+                "clearanceMm": -0.09,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 59.8,
+                  "x": -0.889,
+                  "y": -1.29,
+                  "z": 0.769
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 25.0,
+              "yawSign": -1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 76.37,
+              "maxCompressionMm": 79.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 80.0,
+                "clearanceMm": -0.26,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 115.2,
+                  "x": -0.871,
+                  "y": -1.641,
+                  "z": 0.764
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 26.18,
+              "yawSign": 1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 78.06,
+              "maxCompressionMm": 83.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 84.0,
+                "clearanceMm": -0.17,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 59.9,
+                  "x": -0.889,
+                  "y": -1.29,
+                  "z": 0.769
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 26.18,
+              "yawSign": -1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 74.21,
+              "maxCompressionMm": 77.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 78.0,
+                "clearanceMm": -0.84,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 115.1,
+                  "x": -0.871,
+                  "y": -1.641,
+                  "z": 0.764
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 30.0,
+              "yawSign": 1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 78.32,
+              "maxCompressionMm": 82.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 83.0,
+                "clearanceMm": -0.9,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 64.8,
+                  "x": -0.889,
+                  "y": -1.319,
+                  "z": 0.782
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 30.0,
+              "yawSign": -1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 71.66,
+              "maxCompressionMm": 74.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 75.0,
+                "clearanceMm": -0.78,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 114.9,
+                  "x": -0.871,
+                  "y": -1.641,
+                  "z": 0.764
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 34.43,
+              "yawSign": 1,
+              "sourceLabel": "FL",
+              "group": 1
+            },
+            {
+              "restClearMm": 79.31,
+              "maxCompressionMm": 81.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 82.0,
+                "clearanceMm": -0.34,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 64.8,
+                  "x": -0.889,
+                  "y": -1.319,
+                  "z": 0.782
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 34.43,
+              "yawSign": -1,
+              "sourceLabel": "FL",
+              "group": 1
+            }
+          ],
+          "g2": [
+            {
+              "restClearMm": 88.73,
+              "maxCompressionMm": 89.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 90.0,
+                "clearanceMm": -0.12,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 90.6,
+                  "x": 0.888,
+                  "y": -1.487,
+                  "z": 0.797
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 0.0,
+              "yawSign": 0,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 90.04,
+              "maxCompressionMm": 90.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 91.0,
+                "clearanceMm": -0.83,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 90.6,
+                  "x": 0.888,
+                  "y": -1.487,
+                  "z": 0.797
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 5.0,
+              "yawSign": 1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 86.84,
+              "maxCompressionMm": 89.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 90.0,
+                "clearanceMm": -0.42,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 90.6,
+                  "x": 0.888,
+                  "y": -1.487,
+                  "z": 0.797
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 5.0,
+              "yawSign": -1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 88.02,
+              "maxCompressionMm": 90.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 91.0,
+                "clearanceMm": -0.54,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 90.6,
+                  "x": 0.888,
+                  "y": -1.487,
+                  "z": 0.797
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 10.0,
+              "yawSign": 1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 84.66,
+              "maxCompressionMm": 89.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 90.0,
+                "clearanceMm": -0.74,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 90.6,
+                  "x": 0.888,
+                  "y": -1.487,
+                  "z": 0.797
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 10.0,
+              "yawSign": -1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 85.98,
+              "maxCompressionMm": 89.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 90.0,
+                "clearanceMm": -0.19,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 79.0,
+                  "x": 0.888,
+                  "y": -1.414,
+                  "z": 0.794
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 15.0,
+              "yawSign": 1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 82.25,
+              "maxCompressionMm": 87.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 88.0,
+                "clearanceMm": -0.53,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 115.8,
+                  "x": 0.871,
+                  "y": -1.641,
+                  "z": 0.764
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 15.0,
+              "yawSign": -1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 81.69,
+              "maxCompressionMm": 88.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 89.0,
+                "clearanceMm": -0.14,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 79.0,
+                  "x": 0.888,
+                  "y": -1.414,
+                  "z": 0.794
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 20.0,
+              "yawSign": 1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 79.67,
+              "maxCompressionMm": 84.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 85.0,
+                "clearanceMm": -0.92,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 115.6,
+                  "x": 0.871,
+                  "y": -1.641,
+                  "z": 0.764
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 20.0,
+              "yawSign": -1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 78.26,
+              "maxCompressionMm": 84.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 85.0,
+                "clearanceMm": -0.09,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 59.8,
+                  "x": 0.889,
+                  "y": -1.29,
+                  "z": 0.769
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 25.0,
+              "yawSign": 1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 77.0,
+              "maxCompressionMm": 80.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 81.0,
+                "clearanceMm": -0.43,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 115.3,
+                  "x": 0.871,
+                  "y": -1.641,
+                  "z": 0.764
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 25.0,
+              "yawSign": -1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 78.06,
+              "maxCompressionMm": 83.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 84.0,
+                "clearanceMm": -0.17,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 59.9,
+                  "x": 0.889,
+                  "y": -1.29,
+                  "z": 0.769
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 26.18,
+              "yawSign": 1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 76.37,
+              "maxCompressionMm": 79.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 80.0,
+                "clearanceMm": -0.26,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 115.2,
+                  "x": 0.871,
+                  "y": -1.641,
+                  "z": 0.764
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 26.18,
+              "yawSign": -1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 78.32,
+              "maxCompressionMm": 82.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 83.0,
+                "clearanceMm": -0.9,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 64.8,
+                  "x": 0.889,
+                  "y": -1.319,
+                  "z": 0.782
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 30.0,
+              "yawSign": 1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 74.21,
+              "maxCompressionMm": 77.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 78.0,
+                "clearanceMm": -0.84,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 115.1,
+                  "x": 0.871,
+                  "y": -1.641,
+                  "z": 0.764
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 30.0,
+              "yawSign": -1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 79.31,
+              "maxCompressionMm": 81.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 82.0,
+                "clearanceMm": -0.34,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 64.8,
+                  "x": 0.889,
+                  "y": -1.319,
+                  "z": 0.782
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 34.43,
+              "yawSign": 1,
+              "sourceLabel": "FR",
+              "group": 2
+            },
+            {
+              "restClearMm": 71.66,
+              "maxCompressionMm": 74.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 75.0,
+                "clearanceMm": -0.78,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 114.9,
+                  "x": 0.871,
+                  "y": -1.641,
+                  "z": 0.764
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 34.43,
+              "yawSign": -1,
+              "sourceLabel": "FR",
+              "group": 2
+            }
+          ],
+          "g3": [
+            {
+              "restClearMm": 86.46,
+              "maxCompressionMm": 87.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 88.0,
+                "clearanceMm": -0.77,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 90.2,
+                  "x": -0.886,
+                  "y": 1.343,
+                  "z": 0.804
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 0.0,
+              "yawSign": 0,
+              "sourceLabel": "RL",
+              "group": 3
+            }
+          ],
+          "g4": [
+            {
+              "restClearMm": 86.46,
+              "maxCompressionMm": 87.0,
+              "compressionLimited": true,
+              "maxDroopMm": 220.0,
+              "droopLimited": false,
+              "firstCompressionContact": {
+                "contact": true,
+                "bumpMm": 88.0,
+                "clearanceMm": -0.77,
+                "part": "role1",
+                "location": {
+                  "angleDeg": 86.1,
+                  "x": 0.886,
+                  "y": 1.368,
+                  "z": 0.803
+                },
+                "kind": "compression"
+              },
+              "firstDroopContact": {
+                "contact": false,
+                "withinLimit": true,
+                "note": "在 ±220 mm 內未接觸"
+              },
+              "steerDeg": 0.0,
+              "yawSign": 0,
+              "sourceLabel": "RR",
+              "group": 4
+            }
+          ]
+        }
+      }
+    }
+  }
+}

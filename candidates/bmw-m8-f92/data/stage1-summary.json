@@ -1,0 +1,409 @@
+{
+  "year": "2019 pre-facelift",
+  "innerAckermannDeg": 34.43,
+  "outerAckermannDeg": 26.18,
+  "steerAnglesDeg": [
+    0.0,
+    5.0,
+    10.0,
+    15.0,
+    20.0,
+    25.0,
+    26.18,
+    30.0,
+    34.43
+  ],
+  "stepMm": 1,
+  "bumpRangeMm": [
+    -220,
+    220
+  ],
+  "marginMm": 7.0,
+  "steeringWheel": {
+    "sourceX": -0.37,
+    "side": "-X",
+    "required": "+X 為左駕",
+    "action": "第二階段修正，本階段不移動"
+  },
+  "labels": [
+    {
+      "group": 1,
+      "sourceLabel": "FL",
+      "sourceCenterX": -0.8135,
+      "engineSide": "engine -X（若 +X 為駕駛左側，則此側是駕駛右側）",
+      "note": "只做標籤對照，不鏡像幾何。"
+    },
+    {
+      "group": 2,
+      "sourceLabel": "FR",
+      "sourceCenterX": 0.8135,
+      "engineSide": "engine +X（駕駛左側）",
+      "note": "只做標籤對照，不鏡像幾何。"
+    },
+    {
+      "group": 3,
+      "sourceLabel": "RL",
+      "sourceCenterX": -0.816,
+      "engineSide": "engine -X（若 +X 為駕駛左側，則此側是駕駛右側）",
+      "note": "只做標籤對照，不鏡像幾何。"
+    },
+    {
+      "group": 4,
+      "sourceLabel": "RR",
+      "sourceCenterX": 0.816,
+      "engineSide": "engine +X（駕駛左側）",
+      "note": "只做標籤對照，不鏡像幾何。"
+    }
+  ],
+  "plate": {
+    "near": {
+      "source": "/workspace/tianshi/bmw-m8/source/extracted/near-m8.bin",
+      "dest": "/workspace/tianshi/bmw-m8/candidates/bmw-m8-f92/models/near-m8-plate.bin",
+      "addedVertices": 4,
+      "addedTriangles": 2,
+      "frontPlateY": -2.4399,
+      "sha256": "495731e3c06af3e3261881c54f54de6345a41b3a468b21203f3d4fdc32669624",
+      "bytes": 1304582
+    },
+    "far": {
+      "source": "/workspace/tianshi/bmw-m8/source/extracted/far-m8.bin",
+      "dest": "/workspace/tianshi/bmw-m8/candidates/bmw-m8-f92/models/far-m8-plate.bin",
+      "addedVertices": 4,
+      "addedTriangles": 2,
+      "frontPlateY": -2.4399,
+      "sha256": "ca427011fcfa5fd7f52292660dbbdf29be942a9979eb0dd8e2edd76dab4d0538",
+      "bytes": 251426
+    },
+    "cinema": {
+      "source": "/workspace/tianshi/bmw-m8/source/extracted/cinema-m8.bin",
+      "dest": "/workspace/tianshi/bmw-m8/candidates/bmw-m8-f92/models/cinema-m8-plate.bin",
+      "addedVertices": 4,
+      "addedTriangles": 2,
+      "frontPlateY": -2.4399,
+      "sha256": "21d6b8e4d0ac66a268a3d743b5797488255cc1f22121875d23c047eaee0b4e68",
+      "bytes": 5725748
+    }
+  },
+  "normals": {
+    "near": {
+      "lod": "near",
+      "zeroLength": 0,
+      "shorterThan0_5": 322,
+      "shortNonZero": 322,
+      "byRole": {
+        "3": 98,
+        "5": 220,
+        "9": 4
+      }
+    },
+    "far": {
+      "lod": "far",
+      "zeroLength": 0,
+      "shorterThan0_5": 2,
+      "shortNonZero": 2,
+      "byRole": {
+        "3": 2
+      }
+    },
+    "cinema": {
+      "lod": "cinema",
+      "zeroLength": 0,
+      "shorterThan0_5": 0,
+      "shortNonZero": 0,
+      "byRole": {}
+    }
+  },
+  "photo": {
+    "source": "BMW Group PressClub photo compilation T0296150EN, local inventory/refs/p4.jpg (blue M8 Competition Coupé, near-side profile)",
+    "sourcePage": "https://www.press.bmwgroup.com/global/photo/compilation/T0296150EN/",
+    "method": "近側面照。輪拱外唇取車身藍色下緣；輪胎頂取唇下暗縫之後亮度回升處；輪胎底取接地前最後暗像素。比例一：前後輪外緣中心距對應軸距 2827 mm。比例二：垂直輪胎像素直徑對應名目外徑 275/35R20=700.5 mm、285/35R20=707.5 mm。照片非完全正交，兩種比例並列作為工程估計。",
+    "wheelbasePx": 1871.5,
+    "mmPerPxByWheelbase": 1.5106,
+    "front": {
+      "samples": 11,
+      "medianGapPx": 26.0,
+      "medianDiaPx": 450.0,
+      "gapMmByWheelbase": 39.3,
+      "gapMmByTyreDiameter": 40.5,
+      "rows": [
+        {
+          "x": 1550,
+          "lip": 1917,
+          "tyreTop": 1945,
+          "tyreBottom": 2392,
+          "gapPx": 28,
+          "diaPx": 447
+        },
+        {
+          "x": 1560,
+          "lip": 1916,
+          "tyreTop": 1944,
+          "tyreBottom": 2393,
+          "gapPx": 28,
+          "diaPx": 449
+        },
+        {
+          "x": 1570,
+          "lip": 1915,
+          "tyreTop": 1943,
+          "tyreBottom": 2393,
+          "gapPx": 28,
+          "diaPx": 450
+        },
+        {
+          "x": 1580,
+          "lip": 1915,
+          "tyreTop": 1942,
+          "tyreBottom": 2392,
+          "gapPx": 27,
+          "diaPx": 450
+        },
+        {
+          "x": 1590,
+          "lip": 1915,
+          "tyreTop": 1941,
+          "tyreBottom": 2393,
+          "gapPx": 26,
+          "diaPx": 452
+        },
+        {
+          "x": 1600,
+          "lip": 1915,
+          "tyreTop": 1941,
+          "tyreBottom": 2394,
+          "gapPx": 26,
+          "diaPx": 453
+        },
+        {
+          "x": 1610,
+          "lip": 1916,
+          "tyreTop": 1942,
+          "tyreBottom": 2394,
+          "gapPx": 26,
+          "diaPx": 452
+        },
+        {
+          "x": 1620,
+          "lip": 1917,
+          "tyreTop": 1943,
+          "tyreBottom": 2393,
+          "gapPx": 26,
+          "diaPx": 450
+        },
+        {
+          "x": 1630,
+          "lip": 1919,
+          "tyreTop": 1943,
+          "tyreBottom": 2393,
+          "gapPx": 24,
+          "diaPx": 450
+        },
+        {
+          "x": 1640,
+          "lip": 1921,
+          "tyreTop": 1946,
+          "tyreBottom": 2393,
+          "gapPx": 25,
+          "diaPx": 447
+        },
+        {
+          "x": 1650,
+          "lip": 1923,
+          "tyreTop": 1948,
+          "tyreBottom": 2392,
+          "gapPx": 25,
+          "diaPx": 444
+        }
+      ]
+    },
+    "rear": {
+      "samples": 13,
+      "medianGapPx": 19.0,
+      "medianDiaPx": 462.0,
+      "gapMmByWheelbase": 28.7,
+      "gapMmByTyreDiameter": 29.1,
+      "rows": [
+        {
+          "x": 3400,
+          "lip": 1937,
+          "tyreTop": 1954,
+          "tyreBottom": 2413,
+          "gapPx": 17,
+          "diaPx": 459
+        },
+        {
+          "x": 3410,
+          "lip": 1935,
+          "tyreTop": 1953,
+          "tyreBottom": 2412,
+          "gapPx": 18,
+          "diaPx": 459
+        },
+        {
+          "x": 3420,
+          "lip": 1933,
+          "tyreTop": 1951,
+          "tyreBottom": 2412,
+          "gapPx": 18,
+          "diaPx": 461
+        },
+        {
+          "x": 3430,
+          "lip": 1931,
+          "tyreTop": 1949,
+          "tyreBottom": 2411,
+          "gapPx": 18,
+          "diaPx": 462
+        },
+        {
+          "x": 3440,
+          "lip": 1930,
+          "tyreTop": 1949,
+          "tyreBottom": 2413,
+          "gapPx": 19,
+          "diaPx": 464
+        },
+        {
+          "x": 3450,
+          "lip": 1930,
+          "tyreTop": 1948,
+          "tyreBottom": 2412,
+          "gapPx": 18,
+          "diaPx": 464
+        },
+        {
+          "x": 3460,
+          "lip": 1929,
+          "tyreTop": 1949,
+          "tyreBottom": 2413,
+          "gapPx": 20,
+          "diaPx": 464
+        },
+        {
+          "x": 3470,
+          "lip": 1930,
+          "tyreTop": 1949,
+          "tyreBottom": 2413,
+          "gapPx": 19,
+          "diaPx": 464
+        },
+        {
+          "x": 3480,
+          "lip": 1930,
+          "tyreTop": 1949,
+          "tyreBottom": 2412,
+          "gapPx": 19,
+          "diaPx": 463
+        },
+        {
+          "x": 3490,
+          "lip": 1931,
+          "tyreTop": 1950,
+          "tyreBottom": 2412,
+          "gapPx": 19,
+          "diaPx": 462
+        },
+        {
+          "x": 3500,
+          "lip": 1932,
+          "tyreTop": 1952,
+          "tyreBottom": 2414,
+          "gapPx": 20,
+          "diaPx": 462
+        },
+        {
+          "x": 3510,
+          "lip": 1933,
+          "tyreTop": 1954,
+          "tyreBottom": 2412,
+          "gapPx": 21,
+          "diaPx": 458
+        },
+        {
+          "x": 3520,
+          "lip": 1936,
+          "tyreTop": 1939,
+          "tyreBottom": 2411,
+          "gapPx": 3,
+          "diaPx": 472
+        }
+      ]
+    }
+  },
+  "suggestions": {
+    "R2": {
+      "minMaxCompressionMm": 85.0,
+      "compressionCase": {
+        "lod": "near",
+        "wheel": "RL",
+        "steerDeg": 0.0,
+        "yawSign": 0
+      },
+      "suggestedCompressionMm": 78.0,
+      "minMaxDroopMm": 220.0,
+      "droopCase": {
+        "lod": "near",
+        "wheel": "FL",
+        "steerDeg": 0.0,
+        "yawSign": 0
+      },
+      "suggestedDroopMm": 213.0,
+      "marginMm": 7.0,
+      "physics0TravelLimitMm": 220.0,
+      "physics0SteerLimitRad": 0.52
+    },
+    "restored18": {
+      "minMaxCompressionMm": 74.0,
+      "compressionCase": {
+        "lod": "near",
+        "wheel": "FL",
+        "steerDeg": 34.43,
+        "yawSign": 1
+      },
+      "suggestedCompressionMm": 67.0,
+      "minMaxDroopMm": 220.0,
+      "droopCase": {
+        "lod": "near",
+        "wheel": "FL",
+        "steerDeg": 0.0,
+        "yawSign": 0
+      },
+      "suggestedDroopMm": 213.0,
+      "marginMm": 7.0,
+      "physics0TravelLimitMm": 220.0,
+      "physics0SteerLimitRad": 0.52
+    }
+  },
+  "progressiveBumpStop": {
+    "note": "工程估計，非官方。緩衝塊在建議行程前開始漸進介入，到建議行程時限制繼續壓縮。",
+    "engageStartMm": 53.0,
+    "fullMm": 78.0,
+    "curve": [
+      {
+        "compressionMm": 53.0,
+        "relativeRate": 0.0
+      },
+      {
+        "compressionMm": 63.0,
+        "relativeRate": 0.35
+      },
+      {
+        "compressionMm": 71.0,
+        "relativeRate": 0.7
+      },
+      {
+        "compressionMm": 78.0,
+        "relativeRate": 1.0
+      }
+    ]
+  },
+  "restoredVertexCount": {
+    "near": 770,
+    "far": 176
+  },
+  "sourceSha256": {
+    "near": "f4eccf790f7e1f4646547eeabd5b973ea18c2fd221c88c223271463ed1ec37a4",
+    "far": "58c8abbef2209c73ec49ac3afbb27f51821d90da6f83b27df6ad2df97589afcf",
+    "cinema": "833fa51a2cbed45076d5c09bf18d07c36e8835a7cb19201105d9b3fceadc4f91"
+  }
+}

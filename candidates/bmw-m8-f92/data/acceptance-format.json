@@ -1,0 +1,128 @@
+{
+  "near": {
+    "vertices": 56057,
+    "triangles": 105313,
+    "indexBits": 16,
+    "groups": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "role12": 0,
+    "plateVertices": 8,
+    "plateTriangles": 4,
+    "zeroNormals": 0,
+    "shortNormals": 322,
+    "degenerate": 0,
+    "badIndices": 0,
+    "mixedGroupTriangles": 0,
+    "bbox": [
+      [
+        -1.0658,
+        -2.4399,
+        0.0
+      ],
+      [
+        1.0658,
+        2.4475,
+        1.362
+      ]
+    ],
+    "sha256": "495731e3c06af3e3261881c54f54de6345a41b3a468b21203f3d4fdc32669624",
+    "header": [
+      1.4835,
+      1.3435,
+      0.352
+    ]
+  },
+  "far": {
+    "vertices": 10988,
+    "triangles": 19925,
+    "indexBits": 16,
+    "groups": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "role12": 0,
+    "plateVertices": 8,
+    "plateTriangles": 4,
+    "zeroNormals": 0,
+    "shortNormals": 2,
+    "degenerate": 0,
+    "badIndices": 0,
+    "mixedGroupTriangles": 0,
+    "bbox": [
+      [
+        -1.0403,
+        -2.4399,
+        0.001
+      ],
+      [
+        1.0403,
+        2.4475,
+        1.3616
+      ]
+    ],
+    "sha256": "ca427011fcfa5fd7f52292660dbbdf29be942a9979eb0dd8e2edd76dab4d0538",
+    "header": [
+      1.4835,
+      1.3435,
+      0.352
+    ]
+  },
+  "cinema": {
+    "vertices": 171500,
+    "triangles": 305644,
+    "indexBits": 32,
+    "groups": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "role12": 0,
+    "plateVertices": 8,
+    "plateTriangles": 4,
+    "zeroNormals": 0,
+    "shortNormals": 0,
+    "degenerate": 0,
+    "badIndices": 0,
+    "mixedGroupTriangles": 0,
+    "bbox": [
+      [
+        -1.067,
+        -2.4399,
+        -0.0007
+      ],
+      [
+        1.067,
+        2.4475,
+        1.3621
+      ]
+    ],
+    "sha256": "21d6b8e4d0ac66a268a3d743b5797488255cc1f22121875d23c047eaee0b4e68",
+    "header": [
+      1.4835,
+      1.3435,
+      0.352
+    ]
+  }
+}

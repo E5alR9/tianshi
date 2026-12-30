@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320">
+<rect width="100%" height="100%" fill="white"/>
+<text x="20" y="24" font-size="14" font-family="sans-serif">near arch-top gap mm, photo vs model</text>
+<rect x="40" y="190.0" width="70" height="80.0" fill="#888"/>
+<text x="40" y="184.0" font-size="12" font-family="sans-serif">40</text>
+<text x="34" y="288" font-size="11" font-family="sans-serif">photo front</text>
+<rect x="155" y="61.6" width="70" height="208.4" fill="#1f4e79"/>
+<text x="155" y="55.6" font-size="12" font-family="sans-serif">104.2</text>
+<text x="149" y="288" font-size="11" font-family="sans-serif">R2 front</text>
+<rect x="270" y="97.2" width="70" height="172.8" fill="#c45911"/>
+<text x="270" y="91.2" font-size="12" font-family="sans-serif">86.4</text>
+<text x="264" y="288" font-size="11" font-family="sans-serif">restored front</text>
+<rect x="385" y="212.0" width="70" height="58.0" fill="#bbb"/>
+<text x="385" y="206.0" font-size="12" font-family="sans-serif">29</text>
+<text x="379" y="288" font-size="11" font-family="sans-serif">photo rear</text>
+<rect x="500" y="94.0" width="70" height="176.0" fill="#548235"/>
+<text x="500" y="88.0" font-size="12" font-family="sans-serif">88</text>
+<text x="494" y="288" font-size="11" font-family="sans-serif">R2 rear</text>
+</svg>
