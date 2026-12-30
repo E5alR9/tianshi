@@ -55,7 +55,7 @@ const online=(()=>{
   lounge.open()
  }
  function practice(){
-  const worker=new SharedWorker('practice-worker.js?v=868353b529b0da00','tianshi-v5-868353b529b0da00'),port=worker.port;
+  const worker=new SharedWorker('practice-worker.js?v=1614f589c53fefd5','tianshi-v5-1614f589c53fefd5'),port=worker.port;
   const sock={worker,readyState:0,send:s=>port.postMessage(s),close(){port.close();this.readyState=3}};
   worker.onerror=()=>sock.onclose?.({code:4100});
   port.onmessage=({data})=>typeof data==='string'?sock.onmessage({data}):sock.onclose(data);
@@ -93,7 +93,7 @@ const online=(()=>{
   handTimer=setTimeout(()=>{if(wire===w)lost(0)},until?min(7000,max(1,until-Date.now())):7000);
   w.onopen=()=>{
    if(w!==wire)return;
-   send({...hello,t:'hello',environmentProtocol:1,loadingProtocol:1,postFinishProtocol:1,pingProtocol:1,...(rigidTransport()?{compact:1}:{})});alive=Date.now();send({t:'ping',at:alive,ts:alive});
+   send({...hello,t:'hello',environmentProtocol:1,loadingProtocol:1,postFinishProtocol:1,pingProtocol:1,lapProtocol:1,...(rigidTransport()?{compact:1}:{})});alive=Date.now();send({t:'ping',at:alive,ts:alive});
    timer=setInterval(()=>{
     if(Date.now()-alive>9500)return lost(0);
     const stamp=Date.now();send({t:'ping',at:stamp,ts:stamp});remember()
@@ -151,6 +151,7 @@ const online=(()=>{
   if(!identity)return;
   if(d.t==='room'){
    if(handshake?.kind==='matchAny'&&d.mode!==0)return fail(messages.PROTOCOL);
+   if(['create','match','matchAny'].includes(handshake?.kind)&&(handshake.lapsTarget||1)>1&&(d.lapVersion!==1||d.lapsTarget!==handshake.lapsTarget))return fail('伺服器尚未支援所選圈數，請改為一圈。');
    const id=identity.id,me=d.players.find(p=>p.id===id);
    if(!me)return fail(messages.EXPIRED);
    room=d;
@@ -175,7 +176,7 @@ const online=(()=>{
     if(sim?.online&&state==='racing'){
      if(me.finish!=null&&!local){
       pref.total++;if(me.rank===1)pref.wins++;
-      pref.bests[d.track]=min(pref.bests[d.track]??Infinity,me.finish);
+      if((d.lapsTarget||1)===1)pref.bests[d.track]=min(pref.bests[d.track]??Infinity,me.finish);
       pref.top=max(pref.top,round(sim.top*3.6));pref.jumps+=sim.jumps;persist()
      }
      state='finish';radio.dim();soundFrame();clearKeys();sfx(me.finish?'win':'tap')
@@ -205,11 +206,11 @@ const online=(()=>{
   s.me.finish=me.finish;s.over=true;s.rank=me.rank;s.onlinePostFinish=true;s.postFinish=true;s.postElapsed=0;s.finishCamera=null;
   // Anchor continuation at the live predicted position, not a newly wrapped
   // snapshot. On a fresh reconnect there is no existing pose to preserve.
-  s.me.netDistance=s.aligned?s.laps*s.track.L+s.me.d:null;s.me.netPost=true;accum=0;
+  s.me.netDistance=s.aligned?s.laps*s.track.L+s.me.d:null;s.me.lap=s.lapsTarget||1;s.me.raceDistance=(s.lapsTarget||1)*s.track.L;s.me.netPost=true;accum=0;
   if(!local){
    const stamp='tianshi.post-result.'+identity.code+'.'+d.round+'.'+identity.id;let recorded=false;
    try{recorded=sessionStorage.getItem(stamp)==='1';if(!recorded)sessionStorage.setItem(stamp,'1')}catch{}
-   if(!recorded){pref.total++;if(me.rank===1)pref.wins++;pref.bests[d.track]=min(pref.bests[d.track]??Infinity,me.finish);pref.top=max(pref.top,round(s.top*3.6));pref.jumps+=s.jumps;persist()}
+   if(!recorded){pref.total++;if(me.rank===1)pref.wins++;if((d.lapsTarget||1)===1)pref.bests[d.track]=min(pref.bests[d.track]??Infinity,me.finish);pref.top=max(pref.top,round(s.top*3.6));pref.jumps+=s.jumps;persist()}
   }
   state='finish';radio.dim();soundFrame();clearKeys();sfx('win');document.body.classList.add('post-finish');
   lounge.results(d,identity.id)
@@ -218,7 +219,7 @@ const online=(()=>{
  function onlineRace(d,me){
   const t=tracks[d.track],n=d.players.length;
   const spawn=p=>newRace(carlist[p.livery.model],t,d.mode===3?3:1,1,undefined,p.livery);
-  const s=spawn(me);s.mode=d.mode;const environment=validatedEnvironment(d.raceEnvironment);if(environment)s.raceEnvironment=environment;s.online=true;s.local=local;s.round=d.round;s.manual=typeof me.manual==='boolean'?me.manual:!pref.auto;
+  const s=spawn(me);s.mode=d.mode;s.lapsTarget=d.mode===0&&[1,2,3,5,10].includes(d.lapsTarget)?d.lapsTarget:1;const environment=validatedEnvironment(d.raceEnvironment);if(environment)s.raceEnvironment=environment;s.online=true;s.local=local;s.round=d.round;s.manual=typeof me.manual==='boolean'?me.manual:!pref.auto;
   if(rigidTransport()){s.rigidRemote=true;s.rigid={remote:true,dispose(){},assist(lane){const c=s.me,look=t.view(c.d+max(10,c.v*.65));const err=ang(look.h-(c.phys?.heading??look.h));return limit(err*2.35+(lane*4.5-c.x)*.16,-1,1)}}}
   s.cars=[me,...d.players.filter(p=>p!==me)].map((p,i)=>{
    const c=i?spawn(p).me:s.me;
@@ -261,9 +262,10 @@ const online=(()=>{
    const speed=mix(a[7],b[7],k),next=c.netDistance+speed*dt;
    dist=next+limit((dist-next)*(1-exp(-dt*18)),-max(.5,speed*.8)*dt,max(12,speed*.8)*dt)
   }
-  c.netDistance=dist=s.mode===3||post||s.onlinePostFinish?dist:min(L,dist);
+  c.netDistance=dist=s.mode===3||post||s.onlinePostFinish?dist:min(L*(s.lapsTarget||1),dist);
   c.netAlpha=c.netAlpha===undefined?visibility:min(visibility,c.netAlpha+dt*6);
-  if(s.mode===3||post||s.onlinePostFinish)dist=s.me.d+mod(dist-s.me.d+L/2,L)-L/2;
+  c.raceDistance=b[2]!=null?(s.lapsTarget||1)*L:b[4]*L+b[5];c.lap=b[2]!=null?(s.lapsTarget||1):b[4];
+  if(s.mode===3||post||s.onlinePostFinish||(s.lapsTarget||1)>1)dist=s.me.d+mod(dist-s.me.d+L/2,L)-L/2;
   c.d=dist;
   for(const i in fields)c[fields[i]]=mix(a[i],b[i],k);
   c.gear=b[20];c.finish=b[2];c.braking=!!b[17];c.dnf=!!b[3];c.firing=c.turbo>.10;
@@ -292,7 +294,8 @@ const online=(()=>{
   const weight=hard?1:1-exp(-dt*9);
   const correction=hard?error:limit(weight*error,-max(.8,c.v*.60)*dt,max(8,c.v*.75)*dt);
   const distance=limit(s.laps*L+c.d+correction,0,s.mode===3||room.postFinishVersion===1?Infinity:L);
-  s.laps=s.mode===3?floor(distance/L):0;c.d=distance-s.laps*L;
+  s.laps=s.mode===3||((s.lapsTarget||1)>1)?(s.mode===3?floor(distance/L):min((s.lapsTarget||1)-1,floor(distance/L))):0;c.d=distance-s.laps*L;
+  c.raceDistance=m[2]!=null?(s.lapsTarget||1)*L:m[4]*L+m[5];c.lap=m[2]!=null?(s.lapsTarget||1):m[4];
   if(s.mode===3)s.km=distance/1000;
   if(hard){
    for(const i in fields)c[fields[i]]=m[i];
@@ -413,7 +416,10 @@ const online=(()=>{
    const cars=s.cars,rank=s.rank;s.cars=[s.me];s.rank=1;
    accum+=min(dt,max(0,(at-room.startAt)/1000));
    while(accum>=1/120&&!s.over){
+    const beforeLap=s.laps;
     step(s,predicted,1/120,name=>{if(name!=='win')sfx(name)});
+    if((s.lapsTarget||1)>1&&s.laps===beforeLap&&s.laps+1<s.lapsTarget&&s.me.d>=s.track.L){s.laps++;s.me.d-=s.track.L;s.me.finish=null;s.over=false}
+
     if(s.me.contactYawRate){s.me.contactYawRate*=exp(-3.5/120);if(abs(s.me.contactYawRate)<.001)s.me.contactYawRate=0;s.me.slip=limit(s.me.slip+s.me.contactYawRate/120,-1.15,1.15);}
     accum-=1/120;
     // Crossing predicted locally is visual only. Keep motion continuous until

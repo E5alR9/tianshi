@@ -251,10 +251,13 @@ function validRaceLineup(lineup,car,roster=null){
  const tiers=new Set();for(let i=0;i<lineup.length;i++){const v=lineup[i];if(!v||v.v!==1||!Number.isInteger(v.model)||!carlist[v.model]||typeof v.paint!=='string'||!/^#[0-9a-f]{6}$/i.test(v.paint)||cleanPlate(v.plate)!==v.plate)return null;if(i){if(!Number.isInteger(v.skill)||v.skill<0||v.skill>4||tiers.has(v.skill))return null;tiers.add(v.skill)}else if(v.skill!==null)return null}
  return lineup.map(v=>({...livery(carlist[v.model],v.paint,v.plate),skill:v.skill}))
 }
-function newRace(car,track,mode,level,roster=undefined,localLook=null,lineup=null){
+const LAP_OPTIONS=Object.freeze([1,2,3,5,10]);
+function validLapCount(value){return LAP_OPTIONS.includes(value)?value:1}
+function targetLaps(track,mode,value){return mode===0||mode===2?track.sprint||track.speedTrial?1:validLapCount(value):1}
+function newRace(car,track,mode,level,roster=undefined,localLook=null,lineup=null,lapsTarget=1){
  const solo=mode===1||mode===3,mixed=solo?null:validRaceLineup(lineup,car,roster)||(!roster?randomRaceLineup(car,localLook):null);
  const list=solo?[car]:(mixed?mixed.map(v=>v.model):roster||raceGrid(car)).map(id=>carlist[id]);
- const cars=list.map((model,i)=>({model,i,d:i?8+floor((i-1)/2)*8:0,x:i?[0,-3.5,3.5,-3.5,3.5][i]:0,v:0,ramp:0,spin:0,rack:0,load:0,pitch:0,steering:0,sliding:0,heave:0,damper:0,lateral:0,gear:1,rpm:.13,shift:0,braking:false,slip:0,y:0,climb:0,air:0,draft:0,hit:0,turbo:0,burst:0,finish:null,last:-1,drift:0,lean:0}));
+ const cars=list.map((model,i)=>({model,i,d:i?8+floor((i-1)/2)*8:0,x:i?[0,-3.5,3.5,-3.5,3.5][i]:0,v:0,ramp:0,spin:0,rack:0,load:0,pitch:0,steering:0,sliding:0,heave:0,damper:0,lateral:0,gear:1,rpm:.13,shift:0,braking:false,slip:0,y:0,climb:0,air:0,draft:0,hit:0,turbo:0,burst:0,finish:null,lap:0,checkpoint:0,raceDistance:i?8+floor((i-1)/2)*8:0,last:-1,drift:0,lean:0}));
  const usedPlates=new Set();
  for(const c of cars){
   const appearance=mixed?mixed[c.i]:c.i?null:localLook;
@@ -262,7 +265,7 @@ function newRace(car,track,mode,level,roster=undefined,localLook=null,lineup=nul
   if(c.i&&usedPlates.has(c.livery.plate)){let n=c.i;do{c.livery.plate='AI-'+pad(n++)}while(usedPlates.has(c.livery.plate))}usedPlates.add(c.livery.plate);
   if(mixed&&c.i){c.aiSkill=appearance.skill;c.aiSkillLabel=AI_TIER_LABELS[c.aiSkill];c.aiNitro=.66}
  }
- return {track,cars,me:cars[0],mode,level:mixed?1:level,mixedAI:!!mixed,raceLineup:mixed,elapsed:0,count:mode===3?0:3,km:0,laps:0,combo:0,points:0,streak:0,steerX:0,followX:0,followH:0,followGrade:track.view(0).g,zoom:0,pitch:0,nitro:.66,shake:0,fly:0,top:0,drift:0,pass:0,air:0,cam:0,timer:0,msg:'',sparks:[],jumps:0,rank:list.length,over:false,elapsedFinish:0}
+ return {track,cars,me:cars[0],mode,lapsTarget:targetLaps(track,mode,lapsTarget),level:mixed?1:level,mixedAI:!!mixed,raceLineup:mixed,elapsed:0,count:mode===3?0:3,km:0,laps:0,combo:0,points:0,streak:0,steerX:0,followX:0,followH:0,followGrade:track.view(0).g,zoom:0,pitch:0,nitro:.66,shake:0,fly:0,top:0,drift:0,pass:0,air:0,cam:0,timer:0,msg:'',sparks:[],jumps:0,rank:list.length,over:false,elapsedFinish:0}
 }
 function isTunnel(t,d){
  if(t.speedTrial)return false;
@@ -274,6 +277,7 @@ const rampLength=12,rampHeight=1.75,rampGrade=(rampHeight-.04)/rampLength,gravit
 // Average the front and rear contact patches at the foot of the wedge. At the
 // lip the rear axle still supports the car, so continue its tangent into flight.
 function rampContact(track,d,x){
+ if(!track.sprint&&!track.speedTrial)d=mod(d,track.L);
  for(const it of track.items){
   if(it.typ!=='ramp')continue;
   const run=d-(it.d-16),side=limit((3.40-abs(it.x-x))/.80,0,1);
@@ -344,6 +348,9 @@ function step(sim,keys,dt,sfx=()=>{}){
  }
  if(sim.over)return;
  sim.elapsed+=dt;sim.timer-=dt;sim.shake*=exp(-dt*10);
+ const lapsTarget=targetLaps(t,sim.mode,sim.lapsTarget),raceLength=t.sprint?t.finishDistance:t.L;
+ const multi=!sim.online&&!t.sprint&&!t.speedTrial&&lapsTarget>1,physicalGap=(a,b)=>multi?mod(a-b+t.L/2,t.L)-t.L/2:a-b;
+ const nextItemGap=(d,item)=>!sim.online&&!t.sprint&&!t.speedTrial?mod(item-d,t.L):item-d;
  for(let car of cars){
   // In the isolated classic post-race clone, every driver keeps circulating.
   // Recorded finish timestamps remain immutable; the player is now AI-driven.
@@ -368,21 +375,21 @@ function step(sim,keys,dt,sfx=()=>{}){
    // player's location based power. The same nominal vehicle speed applies.
    const turn=Math.max(k,abs(next.k)*.81),lane=limit((i%2?1:-1)*2.35+limit(ahead.k*300,-2,2),-t.width+2,t.width-2);
    let target=lane;
-   for(const v of cars)if(v!==c&&v.d>c.d&&v.d-c.d<Math.max(18,c.v*.56)&&abs(v.x-target)<2.8)target=limit(target+(v.x>0?-3.6:3.6),-t.width+2,t.width-2);
+   for(const v of cars)if(v!==c&&physicalGap(v.d,c.d)>0&&physicalGap(v.d,c.d)<Math.max(18,c.v*.56)&&abs(v.x-target)<2.8)target=limit(target+(v.x>0?-3.6:3.6),-t.width+2,t.width-2);
    steer=limit((target-c.x)*(.18+c.aiSkill*.015),-1,1);
-   const traffic=cars.some(v=>v!==c&&v.d>c.d&&v.d-c.d<Math.max(20,c.v*.62)&&abs(v.x-c.x)<2.9);
+   const traffic=cars.some(v=>v!==c&&physicalGap(v.d,c.d)>0&&physicalGap(v.d,c.d)<Math.max(20,c.v*.62)&&abs(v.x-c.x)<2.9);
    gas=c.aiSkill>=2&&!traffic&&turn<.0017&&abs(steer)<.22&&c.v>26&&(c.aiNitro??.66)>(c.firing?.015:.13)&&c.v<top+20;
    c.aiNitro=limit((c.aiNitro??.66)+(gas?-.272:.011)*dt,0,1);
    goal=top*skill*(1-min(.35,turn*28));
-   if(traffic){let nextCar=cars.filter(v=>v!==c&&v.d>c.d&&v.d-c.d<Math.max(20,c.v*.62)&&abs(v.x-c.x)<2.9).sort((a,b)=>a.d-b.d)[0];goal=min(goal,nextCar.v+max(0,(nextCar.d-c.d-6)*.4))}
+   if(traffic){let nextCar=cars.filter(v=>v!==c&&physicalGap(v.d,c.d)>0&&physicalGap(v.d,c.d)<Math.max(20,c.v*.62)&&abs(v.x-c.x)<2.9).sort((a,b)=>physicalGap(a.d,c.d)-physicalGap(b.d,c.d))[0];goal=min(goal,nextCar.v+max(0,(physicalGap(nextCar.d,c.d)-6)*.4))}
   }else if(!own){
    const phase=sim.elapsed*.57+i*4.8;
    let target=(i%2?1:-1)*3.24+sin(phase)*2.1+limit(ahead.k*360,-2.7,2.7);
    if(i>2)target=sin(phase+1)*4.9;
-   let item=t.items.find(r=>r.d>c.d&&r.d-c.d<81);
+   let item=t.items.find(r=>nextItemGap(c.d,r.d)>0&&nextItemGap(c.d,r.d)<81);
    if(item&&((i+floor(item.d/147))%3===0))target=item.x;
    for(let v of cars){
-    if(v===c||v.d<c.d||v.d-c.d>17)continue;
+    if(v===c||physicalGap(v.d,c.d)<0||physicalGap(v.d,c.d)>17)continue;
     if(abs(v.x-target)<2.65)target+=v.x>0?-3.6:3.6
    }
    steer=limit((limit(target,-6.8,6.8)-c.x)*.24,-1,1);
@@ -390,7 +397,7 @@ function step(sim,keys,dt,sfx=()=>{}){
    let adjust=limit(((sim.rundown?sim.finishReferenceD:me.d)-c.d)/1850,-.056,.047);
    goal=(84+i*1.03+sin(phase)*4)*(skill+adjust)*(1-min(.30,max(k,abs(next.k)*.81)*26));
   }else{
-   let chase=cars.some(o=>o!==me&&o.d-me.d>4.25&&o.d-me.d<27&&abs(o.x-me.x)<1.95);
+   let chase=cars.some(o=>o!==me&&physicalGap(o.d,me.d)>4.25&&physicalGap(o.d,me.d)<27&&abs(o.x-me.x)<1.95);
    c.draft=chase?min(3,c.draft+dt):0;
    if(chase&&c.draft>1&&c.draft-dt<=1)msg('尾流加速');
    sim.nitro=limit(sim.nitro+(gas?-.272:chase?.123:.011)*dt,0,1);
@@ -471,7 +478,7 @@ function step(sim,keys,dt,sfx=()=>{}){
    }
   }
   for(let it of t.items){
-   let at=it.d-(it.typ==='ramp'?4:6);
+   let at=it.d-(it.typ==='ramp'?4:6);if(!sim.online&&!t.sprint&&!t.speedTrial){at+=floor(prev/t.L)*t.L;if(at<prev)at+=t.L}
    if(prev<=at&&c.d>at&&abs(it.x-c.x)<(it.typ==='cell'?2.08:3.2)&&c.y<.3){
     if(it.typ==='pad'){c.burst=1.22;if(own){msg('加速帶');sfx('jet')}}
     if(it.typ==='cell'&&own){sim.nitro=min(1,sim.nitro+.394);msg('氮氣補給');sfx('pickup')}
@@ -483,15 +490,27 @@ function step(sim,keys,dt,sfx=()=>{}){
    sim.followH=mix(sim.followH,c.y*.78+c.ramp*.70,1-exp(-dt*(c.air?5.2:7)));
    sim.followGrade=mix(sim.followGrade,.65*t.view(c.d+11).g+.35*start.g,1-exp(-dt*5.4));
    sim.zoom=mix(sim.zoom,c.turbo*.082+.028*min(1,c.v/98),1-exp(-dt*5.2));
-   if(!sim.rundown)for(const f of [.238,.527,.834])if(prev<t.L*f&&c.d>=t.L*f){
+   if(!sim.rundown)for(const f of [.238,.527,.834]){const at=t.L*((sim.online?0:floor(prev/t.L))+f);if(prev<at&&c.d>=at){
     let n=round(c.v*3.6);sim.points+=n;msg('測速區  '+n+' km/h',1.4);sfx('pickup')
-   }
+   }}
   }
-  if(sim.mode===3&&c.d>=t.L){c.d-=t.L;sim.laps++;msg('巡航  '+sim.km.toFixed(2)+' km');continue}
-  if(c.d>=t.L&&c.finish===null)c.finish=sim.elapsed-(c.d-t.L)/max(1,c.v);
+  if(sim.mode===3&&c.d>=t.L){c.d-=t.L;sim.laps++;c.lap=sim.laps;c.raceDistance=sim.laps*t.L+c.d;msg('巡航  '+sim.km.toFixed(2)+' km');continue}
+   if(sim.online){if(c.d>=t.L&&c.finish===null)c.finish=sim.elapsed-(c.d-t.L)/max(1,c.v);continue}
+   if(c.finish===null&&sim.mode!==3){
+    // Classic is constrained to the road coordinate; credit only the next
+    // ordered checkpoint crossed by this actual forward step, never a jump.
+    const n=Math.ceil(raceLength/80),span=raceLength/n,nextGate=c.lap*raceLength+(c.checkpoint+1)*span;
+    if(prev<nextGate&&c.d>=nextGate){
+     if(++c.checkpoint===n){c.checkpoint=0;c.lap++;if(own&&c.lap<lapsTarget)msg('第 '+(c.lap+1)+' / '+lapsTarget+' 圈',1.4)}
+    }
+    const from=c.lap*raceLength+c.checkpoint*span,to=from+span;
+    c.raceDistance=min(lapsTarget*raceLength,limit(c.d,from,to));
+    if(c.lap>=lapsTarget)c.finish=sim.elapsed-(c.d-lapsTarget*raceLength)/max(1,c.v);
+    if(own)sim.laps=c.lap;
+   }else if(sim.mode===3)c.raceDistance=sim.laps*t.L+c.d;
  }
  for(let i=0;i<cars.length;i++)for(let j=i+1;j<cars.length;j++){
-  let a=cars[i],b=cars[j],dx=a.x-b.x,ds=a.d-b.d;
+  let a=cars[i],b=cars[j],dx=a.x-b.x,ds=physicalGap(a.d,b.d);
   if(abs(ds)>4.19||abs(dx)>1.979||abs(a.y-b.y)>.91)continue;
   let sign=dx===0?(j%2?-1:1):Math.sign(dx);
   if(!i&&a.hit===0){sfx('tap');sim.shake=.097;a.hit=.36;if(a.turbo>.62){msg('突破');b.v*=.875}}
@@ -503,7 +522,7 @@ function step(sim,keys,dt,sfx=()=>{}){
   }
   a.lateral=sign*2;b.lateral=-sign*2;
  }
- const pos=1+cars.filter(c=>c.d>me.d).length;
+ const pos=sim.online?1+cars.filter(c=>c.d>me.d).length:1+cars.filter(c=>c!==me&&(me.finish!==null?c.finish!==null&&c.finish<me.finish:c.finish!==null||c.raceDistance>me.raceDistance)).length;
  if(pos<sim.rank&&sim.elapsed>2){sim.pass++;sim.nitro=min(1,sim.nitro+.079)}
  sim.rank=pos;sim.top=max(sim.top,me.v);
  if(!sim.rundown&&me.finish!==null){sim.over=true;sfx('win')}
@@ -602,6 +621,10 @@ const onlineContactSpecs=[[1450,2.376,1.176,1.2597,0.036],[1370,2.382,1.127,1.25
   }
  }
 
+// Shared additive multi-lap protocol; missing metadata means legacy one-lap.
+const networkLapChoices=[1,2,3,5,10];
+const networkLaps=(mode,track,value)=>mode===0&&!tracks[track]?.sprint&&networkLapChoices.includes(value)?value:1;
+const networkLapSuffix=n=>n>1?'-laps'+n:'';
 function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
  const rooms=new Map(),peers=new Map(),records=tracks.map(()=>[]);
  const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -630,9 +653,9 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
  const send=(w,data)=>{if(w)try{w.send(JSON.stringify(data))}catch{}};
  const tell=(r,data)=>{const raw=JSON.stringify(data);for(const p of r.players)if(p.w)try{p.w.send(raw)}catch{}};
  function status(r){
-  return {t:'room',ts:now(),code:r.code,mode:r.mode,track:r.track,quick:r.quick,host:r.host,phase:r.phase,
-   queueAt:r.queueAt,startAt:r.startAt,round:r.round,endAt:r.endAt,environmentVersion:1,environmentCompatible:compatible(r),environmentOptions:r.quick?randomOptions():(environmentOptions(r.environmentOptions)||randomOptions()),raceEnvironment:r.raceEnvironment??null,loadingVersion:1,loadingCompatible:loadCompatible(r),postFinishVersion:1,contactVersion:1,loadingDeadline:r.loadingDeadline||0,loadingError:r.loadingError||null,leaders:r.phase==='results'&&!r.mode?records[r.track]:[],
-   players:r.players.map(p=>({id:p.id,livery:p.look,online:!!p.w,manual:p.manual,ready:p.ready,loaded:!!p.loaded,slot:p.slot,dnf:p.dnf,finish:p.finish,rank:p.rank,pingMs:p.w&&Number.isInteger(p.pingMs)?p.pingMs:null,pingAt:p.w&&p.pingAt||0}))}
+  return {t:'room',ts:now(),code:r.code,mode:r.mode,track:r.track,lapVersion:1,lapsTarget:r.lapsTarget||1,quick:r.quick,host:r.host,phase:r.phase,
+   queueAt:r.queueAt,startAt:r.startAt,round:r.round,endAt:r.endAt,environmentVersion:1,environmentCompatible:compatible(r),environmentOptions:r.quick?randomOptions():(environmentOptions(r.environmentOptions)||randomOptions()),raceEnvironment:r.raceEnvironment??null,loadingVersion:1,loadingCompatible:loadCompatible(r),postFinishVersion:1,contactVersion:1,loadingDeadline:r.loadingDeadline||0,loadingError:r.loadingError||null,leaders:r.phase==='results'&&!r.mode&&(r.lapsTarget||1)===1?records[r.track]:[],
+   players:r.players.map(p=>({id:p.id,livery:p.look,online:!!p.w,manual:p.manual,ready:p.ready,loaded:!!p.loaded,slot:p.slot,dnf:p.dnf,finish:p.finish,rank:p.rank,lap:p.finish!=null?(r.lapsTarget||1):p.s?.laps||0,lapTimes:p.lapTimes||[],pingMs:p.w&&Number.isInteger(p.pingMs)?p.pingMs:null,pingAt:p.w&&p.pingAt||0}))}
  }
  function announce(r){tell(r,status(r))}
  function fail(w,error,fatal=false){
@@ -674,23 +697,24 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
   if(peers.size>=capacity){w.close(1013,'FULL');return false}
   peers.set(w,{last:now(),lastAction:-Infinity,meter:now(),packets:0});return true
  }
- function fresh(mode,track,quick,options,protocol,loadingProtocol){
+ function fresh(mode,track,quick,options,protocol,loadingProtocol,lapsTarget){
   if(rooms.size>=64)return;
   for(let i=0;i<6;i++){
    const code=codeGen();
    if(rooms.has(code))continue;
-   const r={code,track,mode,quick,players:[],host:'',phase:'lobby',queueAt:0,round:0,startAt:0,endAt:0,born:now(),environmentOptions:quick?randomOptions():options,raceEnvironment:null,environmentProtocol:protocol,loadingProtocol,loadingEnabled:false,loadingDeadline:0,loadingError:null};
+   const r={code,track,mode,quick,lapsTarget,players:[],host:'',phase:'lobby',queueAt:0,round:0,startAt:0,endAt:0,born:now(),environmentOptions:quick?randomOptions():options,raceEnvironment:null,environmentProtocol:protocol,loadingProtocol,loadingEnabled:false,loadingDeadline:0,loadingError:null};
    rooms.set(code,r);return r
   }
  }
  function greet(w,c,a){
-  const {kind,code,livery:look}=a;let {track,mode}=a;const any=kind==='matchAny',quick=kind==='match'||any,protocol=a.environmentProtocol===1?1:0,loadingProtocol=loadProtocol(a);
+  const {kind,code,livery:look}=a;let {track,mode}=a;const any=kind==='matchAny',quick=kind==='match'||any,lapProtocol=a.lapProtocol===1,protocol=a.environmentProtocol===1?1:0,loadingProtocol=loadProtocol(a);
   if(!['create','match','matchAny','join','resume'].includes(kind))return fail(w,'PROTOCOL',true);
   if((kind==='join'||kind==='resume')&&!/^[A-Z0-9]{6}$/.test(code))return fail(w,'NO_ROOM',true);
   let r=rooms.get(code),p;
   if(kind==='resume'){
    p=r?.players.find(q=>!q.quit&&q.token&&q.token===a.token);
    if(!p||(!p.w&&now()-p.lost>rejoinMs))return fail(w,'EXPIRED',true);
+   if((r.lapsTarget||1)>1&&!lapProtocol)return fail(w,'PROTOCOL',true);
    if(r.phase==='race'&&r.raceEnvironment&&protocol!==1)return fail(w,'PROTOCOL',true);
    if((r.phase==='loading'||r.phase==='race'&&r.loadingEnabled)&&loadingProtocol!==1)return fail(w,'PROTOCOL',true);
    if(r.phase==='lobby'&&r.quick&&((r.environmentProtocol||0)!==protocol||(r.loadingProtocol||0)!==loadingProtocol))return fail(w,'PROTOCOL',true);
@@ -703,12 +727,14 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
    if(kind!=='join'){
     if(any){const random=crypto.getRandomValues(new Uint32Array(1));track=random[0]%Math.min(3,tracks.length);mode=0;}
     if(!Number.isInteger(track)||!tracks[track]||![0,3].includes(mode))return fail(w,'PROTOCOL',true);
-    r=quick&&Array.from(rooms.values()).find(q=>q.phase==='lobby'&&q.quick&&(q.environmentProtocol||0)===protocol&&(q.loadingProtocol||0)===loadingProtocol&&(any?q.track>=0&&q.track<Math.min(3,tracks.length)&&q.mode===0:q.track===track&&q.mode===mode)&&q.players.length>0&&q.players.length<cap&&q.players.every(x=>x.w)&&(!any||!q.queueAt||q.queueAt>now()));
+    const lapsTarget=networkLaps(mode,track,lapProtocol?a.lapsTarget:1);
+    r=quick&&Array.from(rooms.values()).find(q=>(q.lapsTarget||1)===lapsTarget&&q.phase==='lobby'&&q.quick&&(q.environmentProtocol||0)===protocol&&(q.loadingProtocol||0)===loadingProtocol&&(any?q.track>=0&&q.track<Math.min(3,tracks.length)&&q.mode===0:q.track===track&&q.mode===mode)&&q.players.length>0&&q.players.length<cap&&q.players.every(x=>x.w)&&(!any||!q.queueAt||q.queueAt>now()));
     const options=quick?randomOptions():environmentOptions(a.environmentOptions);
     if(!options)return fail(w,'ENV',true);
-    if(!r)r=fresh(mode,track,quick,options,protocol,loadingProtocol)
+    if(!r)r=fresh(mode,track,quick,options,protocol,loadingProtocol,lapsTarget)
    }
    if(!r)return fail(w,kind==='join'?'NO_ROOM':'FULL',true);
+   if((r.lapsTarget||1)>1&&!lapProtocol)return fail(w,'PROTOCOL',true);
    if(r.phase!=='lobby')return fail(w,'STARTED',true);
    if(r.players.length>=cap)return fail(w,'FULL',true);
    const id=crypto.randomUUID().slice(0,8);
@@ -725,17 +751,17 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
  function begin(r){
   r.queueAt=0;r.startAt=0;r.endAt=0;r.round++;r.steps=0;r.raceEnvironment=chooseRaceEnvironment(r);
   r.loadingError=null;r.loadingEnabled=loadCompatible(r);
-  r.players.forEach((p,i)=>{p.slot=i;p.seq=-1;p.keys={};p.s=null;p.post=null;p.finish=null;p.dnf=false;p.rank=i+1;p.loaded=false});
+  r.players.forEach((p,i)=>{p.slot=i;p.seq=-1;p.keys={};p.s=null;p.post=null;p.finish=null;p.dnf=false;p.rank=i+1;p.loaded=false;p.lapTimes=[]});
   if(r.loadingEnabled){r.phase='loading';r.loadingDeadline=now()+loadLimit;announce(r)}
   else launch(r)
  }
  function launch(r){
-  r.phase='race';r.startAt=now()+3300;r.endAt=r.mode===3?0:r.startAt+210000;r.loadingDeadline=0;
+  r.phase='race';r.startAt=now()+3300;r.endAt=r.mode===3?0:r.startAt+210000*(r.lapsTarget||1);r.loadingDeadline=0;
   const n=r.players.length;
   for(let i=0;i<n;i++){
    const p=r.players[i];p.lastInput=now();
    const s=p.s=newRace(carlist[p.look.model],tracks[r.track],r.mode===3?3:1,1,undefined,p.look);
-   s.manual=p.manual;s.count=0;s.raceEnvironment=r.raceEnvironment;
+   s.online=true;s.manual=p.manual;s.count=0;s.raceEnvironment=r.raceEnvironment;
    s.me.x=s.followX=(i-(n-1)/2)*min(3.82,15.5/(n-1))
   }
   announce(r);if(!storage?.manualFrames)tell(r,frame(r))
@@ -816,7 +842,7 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
   // The exact crossing pose, velocity, steering, wheel spin and boost tail
   // are carried to the separate continuation. Frozen race row stays intact.
   car.d=mod(car.d,L);
-  p.post={car,laps:Math.max(1,floor(frozen.me.d/L)),elapsed:0,entrySteer:car.steering,entryThrottle:!frozen.manual||!!p.keys?.throttle||!!p.keys?.nitro};
+  p.post={car,laps:Math.max(1,frozen.laps+floor(frozen.me.d/L)),elapsed:0,entrySteer:car.steering,entryThrottle:!frozen.manual||!!p.keys?.throttle||!!p.keys?.nitro};
  }
  function stepPost(p){
   if(!p.s||p.finish==null||p.dnf)return;
@@ -864,10 +890,15 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
     // Record only after actual per-tick positions have been resolved.
     if(c.finish!=null&&c.d<s.track.L){c.finish=null;s.over=false}
     if(c.finish==null&&s.mode!==3&&c.d>=s.track.L){c.finish=s.elapsed;s.over=true}
+    if(c.finish!==null&&(r.lapsTarget||1)>1&&s.laps+1<r.lapsTarget){
+     // Existing step simulates a single lap; continue the same car in the same
+     // world across the physical closed-course seam after contact resolution.
+     p.lapTimes.push(round3(c.finish));s.laps++;c.d-=s.track.L;c.finish=null;s.over=false;changed=true;
+    }
     if(c.finish!==null){
-    p.finish=round3(c.finish);changed=true;if(postEnabled(r))seedPost(p);
+    p.lapTimes??=[];p.lapTimes.push(round3(c.finish));p.finish=round3(c.finish);changed=true;if(postEnabled(r))seedPost(p);
     const board=records[r.track];
-    board.push({plate:p.look.plate,time:p.finish,model:p.look.model});board.sort((a,b)=>a.time-b.time);if(board.length>10)board.pop();
+    if((r.lapsTarget||1)===1){board.push({plate:p.look.plate,time:p.finish,model:p.look.model});board.sort((a,b)=>a.time-b.time);if(board.length>10)board.pop();}
     r.endAt=min(r.endAt,t+30000)
     }
    }

@@ -21,7 +21,7 @@ const lounge=(()=>{
  const leave=()=>online.leave();
  const esc=value=>String(value??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
  const clean=value=>String(value).replace(/[^a-zA-Z0-9]/g,'').toUpperCase().slice(0,6);
- const modeLabel=mode=>mode===3?'自由巡航':'單圈競速';
+ const modeLabel=mode=>mode===3?'自由巡航':'賽道競速';
  const models=new Map(),portraits=new Map();
  function cached(map,key,capacity,load){
   let value=map.get(key);
@@ -46,7 +46,8 @@ const lounge=(()=>{
    return draw(color)
   })
  }
- let mode,track,lastCode='';
+ let mode,track,lastCode='',lapsTarget=1;
+ const selectedLaps=()=>mode===0&&!tracks[track]?.sprint?lapsTarget:1;
  const envTimes={random:'隨機',dawn:'清晨',day:'白天',sunset:'黃昏',night:'夜晚'};
  const envWeather={random:'隨機',clear:'晴天',cloudy:'多雲',rain:'下雨',fog:'霧天'};
  const randomEnvironmentOptions=()=>({time:'random',weather:'random'});
@@ -96,10 +97,10 @@ const lounge=(()=>{
    `data-model="${n}" data-paint="${swatch.toUpperCase()}"`;
   return `<img alt="" ${attr}><div class="netCar"><strong>${esc(style.plate)}</strong><small><i style="background:${swatch}"></i>${esc(carlist[n].full)}</small></div>`;
  }
- function randomMatch(){lastCode='';online.connect({kind:'matchAny',mode:0})}
+ function randomMatch(laps=1){lastCode='';online.connect({kind:'matchAny',mode:0,lapsTarget:[1,2,3,5,10].includes(laps)?laps:1})}
  function open(code=''){
   $('netEntryLabel').textContent=online.local?'內部連線測試':'多人連線';
-  lastCode=clean(code);createEnvironment=randomEnvironmentOptions();
+  lastCode=clean(code);createEnvironment=randomEnvironmentOptions();lapsTarget=1;
   mode=pref.mode===3?3:0;
   track=tracks[pref.track]?pref.track:0;
   menu();
@@ -120,6 +121,7 @@ const lounge=(()=>{
    </form>
    <div id="netMode" class="tabs">${[0,3].map(m=>`<button data-mode="${m}" aria-pressed="${m===mode}">${modeLabel(m)}</button>`).join('')}</div>
    <div id="netCourses">${tracks.map((t,i)=>`<button data-course="${i}" aria-pressed="${i===track}">${trackIcon(t)}<strong>${esc(t.name)}</strong><small>${(t.L/1000).toFixed(2)} km</small></button>`).join('')}</div>
+   <section class="netEnvironment" id="netLapSection" aria-label="比賽圈數"><div class="netEnvRow"><span>圈數</span><div id="netLaps">${[1,2,3,5,10].map(n=>`<button type="button" data-laps="${n}" aria-pressed="${n===selectedLaps()}">${n} 圈</button>`).join('')}</div></div><small>自由巡航及衝刺固定一圈；快速配對依選定圈數。</small></section>
    ${environmentEditor(createEnvironment)}
    <div class="actions"><button id="netCreate" class="secondary">建立房間</button><button id="netMatch" class="primary">${riders}快速配對</button><button id="netRandomMatch" class="secondary" type="button">隨機匹配</button></div>${switchButton()}`,closePanel,'menu');
   bindSwitch();
@@ -146,12 +148,14 @@ const lounge=(()=>{
     buttons.forEach(el=>el.setAttribute('aria-pressed',String(el===b)));
    });
   };
-  pick('netMode','mode',m=>mode=m);
-  pick('netCourses','course',i=>track=i);
+  const refreshLaps=()=>{$('netLapSection').hidden=mode!==0||!!tracks[track]?.sprint;};
+  pick('netMode','mode',m=>{mode=m;refreshLaps()});
+  pick('netCourses','course',i=>{track=i;refreshLaps()});
+  pick('netLaps','laps',n=>lapsTarget=n);refreshLaps();
   bindEnvironment(createEnvironment,e=>createEnvironment=e);
-  $('netCreate').onclick=()=>{lastCode='';online.connect({kind:'create',mode,track,environmentOptions:createEnvironment})};
-  $('netMatch').onclick=()=>{lastCode='';online.connect({kind:'match',mode,track})};
-  $('netRandomMatch').onclick=randomMatch;
+  $('netCreate').onclick=()=>{lastCode='';online.connect({kind:'create',mode,track,lapsTarget:selectedLaps(),environmentOptions:createEnvironment})};
+  $('netMatch').onclick=()=>{lastCode='';online.connect({kind:'match',mode,track,lapsTarget:selectedLaps()})};
+  $('netRandomMatch').onclick=()=>randomMatch(selectedLaps());
  }
  function busy(message){
   panel(online.local?'內部連線測試':'多人連線',`<div class="netWait" role="status"><i></i>${esc(message)}</div><button class="secondary netWide" id="netCancel">取消連線</button>`);
@@ -226,7 +230,7 @@ const lounge=(()=>{
   const scroll=oldList?.dataset.code===r.code?oldList.scrollTop:0;
   const bodyScroll=oldList?.dataset.code===r.code?oldList.closest('.netScrollBody')?.scrollTop||0:0;
   panel(ended?(cruise?'巡航結束':'比賽成績'):r.quick?'快速配對':online.local?'練習房間':'好友房間',`
-    <div class="netLocation">${trackIcon(trackInfo)}<strong>${esc(trackInfo.name)}</strong><small>${modeLabel(r.mode)}</small><span>${ended?players.length+' 人':players.length+' / 8 席'}<small id="netScrollNote" hidden>滑動名單</small></span></div>
+    <div class="netLocation">${trackIcon(trackInfo)}<strong>${esc(trackInfo.name)}</strong><small>${modeLabel(r.mode)}${r.mode===0?' ・ '+(r.lapsTarget||1)+' 圈':''}</small><span>${ended?players.length+' 人':players.length+' / 8 席'}<small id="netScrollNote" hidden>滑動名單</small></span></div>
     ${invite}
     ${envBlock}
     <div class="netList${players.length>4?' netFullGrid':''}" data-code="${clean(r.code)}" role="list" aria-label="車手名單">${players.map(row).join('')}</div>

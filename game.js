@@ -26,7 +26,7 @@ const saveKey='tianshi.v1',backupKey='tianshi.v1.backup',saveFileLimit=64*1024;
 const CUSTOM_RIM_IDS=new Set([1,2,3,4,5,6,7,8,9,10,13,16,17,19,20,21,22,23]);
 function customRimSupported(id){return CUSTOM_RIM_IDS.has(id)}
 function sanitizeRims(value,models){return models.map((c,i)=>customRimSupported(c.i??i)&&Array.isArray(value)&&Number.isInteger(value[i])&&value[i]>=0&&value[i]<=3?value[i]:0)}
-const saveDefaults=()=>({car:0,track:0,level:1,aiMixed:true,mode:0,camera:0,sound:true,quality:1,bests:{},total:0,wins:0,crowns:0,jumps:0,top:0,savedCup:null,help:false,auto:true,touchMode:1,rigidTest:true,rayTrace:false,rims:[]});
+const saveDefaults=()=>({car:0,track:0,level:1,aiMixed:true,mode:0,lapsTarget:1,camera:0,sound:true,quality:1,bests:{},total:0,wins:0,crowns:0,jumps:0,top:0,savedCup:null,help:false,auto:true,touchMode:1,rigidTest:true,rayTrace:false,rims:[]});
 // Portable saves use the game's original JSON shape. Only these fields cross
 // the file boundary. Session storage and the local music library stay separate.
 function readPortableSave(raw){
@@ -44,6 +44,7 @@ function readPortableSave(raw){
  for(const [key,hi] of Object.entries(ranges)){
   if(Object.hasOwn(file,key))save[key]=number(file[key],hi,true)
  }
+ if(Object.hasOwn(file,'lapsTarget')){requireValue(LAP_OPTIONS.includes(file.lapsTarget));save.lapsTarget=file.lapsTarget}
  for(const key of ['sound','auto','help','fps','bgm','rigidTest','rayTrace','aiMixed']){
   if(Object.hasOwn(file,key)){requireValue(typeof file[key]==='boolean');save[key]=file[key]}
  }
@@ -68,7 +69,8 @@ function readPortableSave(raw){
  }
  if(Object.hasOwn(file,'savedCup')&&file.savedCup!==null){
   const cup=file.savedCup;
-  fields(cup,['round','car','level','roster','drivers','lineup']);
+  fields(cup,['round','car','level','roster','drivers','lineup','lapsTarget']);
+  if(Object.hasOwn(cup,'lapsTarget'))requireValue(LAP_OPTIONS.includes(cup.lapsTarget));
   const car=card(cup.car),round=number(cup.round,lastTrack,true),level=number(cup.level,2,true);
   let roster=cup.roster;
   if(!Object.hasOwn(cup,'roster')&&car<5)roster=[car,...[0,1,2,3,4].filter(id=>id!==car)];
@@ -82,7 +84,7 @@ function readPortableSave(raw){
   });
   const lineup=cup.lineup===undefined?null:validRaceLineup(cup.lineup,carlist[car],roster);
   requireValue(cup.lineup===undefined||lineup!==null);
-  save.savedCup={car,round,level,roster,drivers,...(lineup?{lineup}:{})}
+  save.savedCup={car,round,level,roster,drivers,lapsTarget:validLapCount(cup.lapsTarget),...(lineup?{lineup}:{})}
  }
  return save
 }
@@ -98,7 +100,7 @@ const getSave=()=>{try{return JSON.parse(localStorage.getItem(saveKey))||{}}catc
 // pref.track is the legacy three-course selector, never a physical route ID.
 const legacyTrackIndex=value=>Number.isInteger(value)&&tracks[value]?value:0;
 let pref=Object.assign(saveDefaults(),getSave());
-pref.track=legacyTrackIndex(pref.track);
+pref.track=legacyTrackIndex(pref.track);pref.lapsTarget=validLapCount(pref.lapsTarget);
 if(!Number.isInteger(pref.car)||!carlist[pref.car])pref.car=0;
 if(!Number.isInteger(pref.quality)||pref.quality<0||pref.quality>4)pref.quality=1;
 pref.rayTrace=pref.rayTrace===true;pref.aiMixed=pref.aiMixed!==false;pref.rims=sanitizeRims(pref.rims,carlist);
@@ -112,7 +114,7 @@ paint=carlist.map(({i})=>{
 });
 // Original five-car saves stored results by model ID but no starting order.
 if(pref.savedCup){
- const saved=pref.savedCup;
+ const saved=pref.savedCup;saved.lapsTarget=validLapCount(saved.lapsTarget);
  if(!saved.roster)saved.roster=[saved.car,...[0,1,2,3,4].filter(id=>id!==saved.car)];
  saved.drivers=carlist.map(({i})=>saved.drivers[i]||{pts:0,time:0});
   if(saved.lineup){const lineup=validRaceLineup(saved.lineup,carlist[saved.car],saved.roster);if(lineup)saved.lineup=lineup;else delete saved.lineup}
@@ -556,7 +558,7 @@ const gridMovie=(()=>{
 function eventLabel(){
  gridMovie.warm();
  const t=tracks[pref.mode===2?0:legacyTrackIndex(pref.track)];
- $('mode').textContent=modes[pref.mode]+'  ·  '+(pref.mode===3?'不限圈數':pref.mode===2?'三站積分制':(t.L/1000).toFixed(2)+' km');
+ $('mode').textContent=modes[pref.mode]+'  ·  '+(pref.mode===3?'不限圈數':pref.mode===2?'三站 · 每站 '+validLapCount(pref.savedCup?.lapsTarget??pref.lapsTarget)+' 圈':pref.mode===0?validLapCount(pref.lapsTarget)+' 圈 · '+(t.L*validLapCount(pref.lapsTarget)/1000).toFixed(2)+' km':(t.L/1000).toFixed(2)+' km');
  $('route').textContent=pref.mode===2?'天駛巡迴盃':t.name;
  $('plan').innerHTML=trackIcon(t);$('startText').textContent=pref.mode===3?'出發巡航':pref.mode===2&&pref.savedCup?'繼續巡迴賽':'開始競速'
 }
@@ -689,8 +691,10 @@ function listen(id,fn){[...$(id).children].forEach((v,i)=>v.onclick=()=>fn(i))}
 function openTracks(){
  const scroll=$('panel').dataset.dialogLayout==='routes'?$('panel').querySelector('.dialogBody')?.scrollTop||0:0;
  let mode=pref.mode;
- dialog('選擇賽事',switchset('typePick',modes.map((label,i)=>i===2?'生涯・巡迴賽':label),mode,'tabs')+'<p>'+['和四名車手跑一圈，率先衝過終點。','獨自挑戰單圈紀錄，找出每個彎的最佳路線。','跑完三站，依名次取得 10、7、5、3、1 分。總分相同時，比較三站總用時。','不限圈數，沒有對手。沿途衝過測速區、練習甩尾或探索海岸，暫停就能回車庫。'][mode]+'</p><div id="locations">'+tracks.map((t,i)=>'<button class="item '+(mode!==2&&pref.track===i?'on':'')+'">'+trackIcon(t)+'<span class="detail"><strong>'+t.name+'</strong><small>'+t.weather+' · '+(t.L/1000).toFixed(2)+' km</small></span><span class="mono">'+(mode===2?'第 '+(i+1)+' 站':fmt(pref.bests[i]))+'</span></button>').join('')+'</div><div class="actions">'+(mode===2&&pref.savedCup?'<button class="secondary" id="newcup">重新開賽</button>':'')+'<button class="primary" id="accept">確定</button></div>');
+ const lapChoice=mode===0||mode===2?(mode===2&&pref.savedCup?'<p>已保存巡迴賽：每站 '+validLapCount(pref.savedCup.lapsTarget)+' 圈。重新開賽才能變更。</p>':'<div class="row"><b>每場圈數</b></div>'+switchset('lapPick',LAP_OPTIONS.map(v=>v+' 圈'),LAP_OPTIONS.indexOf(validLapCount(pref.lapsTarget)))):'';
+ dialog('選擇賽事' ,switchset('typePick',modes.map((label,i)=>i===2?'生涯・巡迴賽':label),mode,'tabs')+'<p>'+['和四名車手跑完指定圈數，率先衝過終點。','獨自挑戰單圈紀錄，找出每個彎的最佳路線。','跑完三站，依名次取得 10、7、5、3、1 分。總分相同時，比較三站總用時。','不限圈數，沒有對手。沿途衝過測速區、練習甩尾或探索海岸，暫停就能回車庫。'][mode]+'</p>'+lapChoice+'<div id="locations">'+tracks.map((t,i)=>'<button class="item '+(mode!==2&&pref.track===i?'on':'')+'">'+trackIcon(t)+'<span class="detail"><strong>'+t.name+'</strong><small>'+t.weather+' · '+(t.L/1000).toFixed(2)+' km</small></span><span class="mono">'+(mode===2?'第 '+(i+1)+' 站':fmt(pref.bests[i]))+'</span></button>').join('')+'</div><div class="actions">'+(mode===2&&pref.savedCup?'<button class="secondary" id="newcup">重新開賽</button>':'')+'<button class="primary" id="accept">確定</button></div>');
  listen('typePick',i=>{pref.mode=i;persist();eventLabel();openTracks()});
+ if($('lapPick'))listen('lapPick',i=>{pref.lapsTarget=LAP_OPTIONS[i];persist();eventLabel();openTracks()});
  listen('locations',i=>{if(mode===2){toast('巡迴賽依三站順序進行');return}pref.track=i;persist();eventLabel();closePanel()});
  $('accept').onclick=closePanel;
  const trialButton=document.createElement('button');trialButton.className='secondary';trialButton.id='speedTrial';trialButton.textContent='極速試驗場・4 km 直線';$('accept').parentElement.insertBefore(trialButton,$('accept'));trialButton.onclick=()=>{enableSound();startRace(null,true)};
@@ -847,7 +851,7 @@ function begin(){
   if(pref.savedCup)cup=pref.savedCup;
   else{
    const lineup=pref.aiMixed?randomRaceLineup(carlist[pref.car],livery(carlist[pref.car],paint[pref.car],pref.plate)):null;
-   cup={round:0,car:pref.car,level:pref.aiMixed?1:pref.level,roster:lineup?lineup.map(v=>v.model):raceGrid(carlist[pref.car]),drivers:carlist.map(()=>({pts:0,time:0})),...(lineup?{lineup}:{})};
+   cup={round:0,car:pref.car,lapsTarget:validLapCount(pref.lapsTarget),level:pref.aiMixed?1:pref.level,roster:lineup?lineup.map(v=>v.model):raceGrid(carlist[pref.car]),drivers:carlist.map(()=>({pts:0,time:0})),...(lineup?{lineup}:{})};
    pref.savedCup=cup;persist();
   }
   if(pref.car!==cup.car){select(cup.car);toast('巡迴賽沿用 '+carlist[cup.car].full)}
@@ -880,7 +884,7 @@ function activatePreparedRace(s,count=null){
  if(!s.online&&!s.loadingReal)gridMovie.start(s);
  if(s.count>0)sfx('tick');return true;
 }
-async function startRace(netRace=null,trial=false,environmentOverride=null,replayLineup=null,holdForRoom=false){
+async function startRace(netRace=null,trial=false,environmentOverride=null,replayLineup=null,holdForRoom=false,lapsOverride=null){
  if(state==='loading')return null;
  pref.track=legacyTrackIndex(pref.track);
  if(!netRace?.online)netRace=null;else cup=null;
@@ -894,7 +898,7 @@ async function startRace(netRace=null,trial=false,environmentOverride=null,repla
  closePanel();clearKeys();touchLane=0;tiltBase=null;tiltAxis=0;state='loading';let t=netRace?.track||(trial?.longRoute?trial:trial?speedTrialTrack:tracks[cup?cup.round:pref.track]);
  const lineup=cup?.lineup||validRaceLineup(replayLineup,carlist[pref.car]);
  const roster=cup?.roster||(lineup?lineup.map(v=>v.model):pref.aiMixed?undefined:raceGrid(carlist[pref.car]));
- sim=netRace||newRace(carlist[pref.car],t,trial?.sprint?(pref.mode===1?1:0):trial?.longRoute?(pref.mode===0?0:pref.mode===1?1:3):trial?3:real&&pref.mode===3?0:pref.mode,cup?cup.level:pref.level,roster,livery(carlist[pref.car],paint[pref.car],pref.plate),lineup);
+ sim=netRace||newRace(carlist[pref.car],t,trial?.sprint?(pref.mode===1?1:0):trial?.longRoute?(pref.mode===0?0:pref.mode===1?1:3):trial?3:real&&pref.mode===3?0:pref.mode,cup?cup.level:pref.level,roster,livery(carlist[pref.car],paint[pref.car],pref.plate),lineup,cup?.lapsTarget??lapsOverride??(pref.mode===0||pref.mode===2?pref.lapsTarget:1));
  if(!netRace&&sim.mode===3&&trial!==true)sim.count=3;
  if(!netRace)sim.raceEnvironment=validRaceEnvironment(environmentOverride)?{time:environmentOverride.time,weather:environmentOverride.weather,seed:environmentOverride.seed}:randomRaceEnvironment();
 
@@ -971,7 +975,7 @@ function paused(){
  if(sim?.online){online.pause();return}
  if(!sim||sim.over)return;
  state='pause';gridMovie.pause();soundFrame();radio.dim();dialog('暫停','<p>'+sim.track.name+'　·　'+modes[sim.mode]+'　·　'+fmt(sim.elapsed)+'</p><div class="actions"><button class="primary" id="continue">'+(sim.mode===3?'繼續巡航':'繼續比賽')+'</button></div><div class="actions"><button class="secondary" id="retry">重新開始</button><button class="secondary" id="tune">設定</button><button class="secondary" id="home">回車庫</button></div>',resume);
- $('continue').onclick=resume;$('tune').onclick=()=>config(paused);$('home').onclick=garage;$('retry').onclick=()=>startRace(null,sim?.track.longRoute||sim?.track.sprint?sim.track:!!sim?.track.speedTrial,sim?.raceEnvironment,sim?.raceLineup)
+ $('continue').onclick=resume;$('tune').onclick=()=>config(paused);$('home').onclick=garage;$('retry').onclick=()=>startRace(null,sim?.track.longRoute||sim?.track.sprint?sim.track:!!sim?.track.speedTrial,sim?.raceEnvironment,sim?.raceLineup,false,sim?.lapsTarget)
 }
 function resume(){if(!sim||sim.over)return;closePanel();clearKeys();state='racing';gridMovie.resume();radio.dim();enableSound();fpsStart=0;last=performance.now();elapsed=0}
 $('pause').onclick=paused;
@@ -981,6 +985,7 @@ function requestRecovery(){if(state!=='racing'||!sim?.rigid?.requestRecovery||si
 $('recover').onclick=requestRecovery;
 // Result rows are observations, never an accelerated simulation of the future.
 const RESULT_WAIT=45;
+const resultWait=s=>RESULT_WAIT*validLapCount(s.lapsTarget);
 function finishRows(s){
  const r=s.resultState,source=r.legacy?r.legacy.cars:s.cars;
  return source.map(c=>({i:c.i,id:c.model.i,finish:c.finish})).sort((a,b)=>(a.finish??Infinity)-(b.finish??Infinity)||a.i-b.i);
@@ -1000,33 +1005,33 @@ function resultHTML(s){
  const r=s.resultState,rows=r.closed?r.rows:finishRows(s),isSolo=s.mode===1,mine=r.mine;
  const title=r.final?'錦標賽總排名':r.title;
  const entry=(id,place,label,pts)=>'<div class="score '+(id===r.playerId?'me':'')+'"><span class="mono">'+place+'</span><strong>'+carlist[id].full+(id===r.playerId?' · 你':'')+'</strong><b>'+label+'</b>'+(r.cup?'<small>'+pts+' 分</small>':'')+'</div>';
- let html='<p><b>'+s.track.name+'</b>　'+fmt(mine)+(r.pb&&!isSolo?'　個人新紀錄':'')+'</p>';
+ let html='<p><b>'+s.track.name+'</b>　'+(s.lapsTarget>1?s.lapsTarget+' 圈總成績 · ':'')+fmt(mine)+(r.pb&&!isSolo?'　個人新紀錄':'')+'</p>';
  if(!isSolo){
   html+=rows.map((c,i)=>entry(c.id,c.finish===null?'—':pad(i+1),c.finish===null?(r.closed?'未完賽 (DNF)':'行駛中'):fmt(c.finish),r.cup?(r.closed?r.cup.drivers[c.id].pts:(r.cup.drivers[c.id].pts+(c.finish===null?0:points[i]))):0)).join('');
   if(r.final)html+='<p>三場總積分 · 同分先比未完賽次數，再比實際完賽總時間</p>'+r.standings.map((a,i)=>entry(a.id,pad(i+1),(a.dnf===3?'無完賽時間':fmt(a.time))+(a.dnf?' · DNF × '+a.dnf:''),a.pts)).join('');
-  if(!r.closed&&rows.some(c=>c.finish===null))html+='<p>'+(r.cup?'等待實際完賽中 · 剩餘 '+Math.max(0,Math.ceil(RESULT_WAIT-s.postElapsed))+' 秒；離開會將未完成車手列為 DNF。':'其餘車手仍在行駛，通過終點後才顯示成績。')+'</p>';
+  if(!r.closed&&rows.some(c=>c.finish===null))html+='<p>'+(r.cup?'等待實際完賽中 · 剩餘 '+Math.max(0,Math.ceil(resultWait(s)-s.postElapsed))+' 秒；離開會將未完成車手列為 DNF。':'其餘車手仍在行駛，通過終點後才顯示成績。')+'</p>';
  }else if(!s.track.longRoute)html+='<div class="row">最佳成績<b class="mono">'+fmt(pref.bests[s.track.index])+'</b></div><div class="row">上次最佳<b class="mono">'+fmt(r.old)+'</b></div>';
  html+='<p>極速 '+round(s.top*3.6)+' km/h　甩尾 '+floor(s.drift)+' m　飛躍 '+s.jumps+' 次</p><div class="actions"><button class="secondary" id="home">返回車庫</button><button class="primary" id="again">'+(r.cup&&!r.final?(!r.closed&&r.cup.round===2?'結算並再跑':'下一場'):'再跑一次')+'</button></div>';
  return {title,html};
 }
 function refreshResults(s,force=false){
  const r=s.resultState;if(!r)return;
- const rows=finishRows(s),complete=rows.every(c=>c.finish!==null),expired=r.cup&&s.postElapsed>=RESULT_WAIT;
+ const rows=finishRows(s),complete=rows.every(c=>c.finish!==null),expired=r.cup&&s.postElapsed>=resultWait(s);
  if(!r.closed&&(complete||expired))finalizeResult(s);
  // Rebuild only after the modal is open and a result/status/countdown changes.
  if(!r.shown)return;
- const signature=JSON.stringify([r.closed,r.final,rows.map(c=>c.finish),r.cup&&!r.closed?Math.max(0,Math.ceil(RESULT_WAIT-s.postElapsed)):0]);
+ const signature=JSON.stringify([r.closed,r.final,rows.map(c=>c.finish),r.cup&&!r.closed?Math.max(0,Math.ceil(resultWait(s)-s.postElapsed)):0]);
  if(!force&&signature===r.signature)return;r.signature=signature;
  const {title,html}=resultHTML(s),panel=$('panel'),scroll=panel.scrollTop;
  dialog(title,html,null);panel.scrollTop=scroll;
- $('home').onclick=()=>{finalizeResult(s);garage()};$('again').onclick=()=>{finalizeResult(s);if(s.resultState.cup){begin();return}if(s.raceLineup){startRace(null,s.track.longRoute||s.track.sprint?s.track:false,s.raceEnvironment,s.raceLineup);return}s.track.longRoute?startRace(null,s.track):begin()};
+ $('home').onclick=()=>{finalizeResult(s);garage()};$('again').onclick=()=>{finalizeResult(s);if(s.resultState.cup){begin();return}if(s.raceLineup){startRace(null,s.track.longRoute||s.track.sprint?s.track:false,s.raceEnvironment,s.raceLineup,false,s.lapsTarget);return}startRace(null,s.track.longRoute||s.track.sprint?s.track:false,s.raceEnvironment,null,false,s.lapsTarget)};
 }
 function endRace(s){
  if(s.resultState||s.track.speedTrial)return;
  state='finish';radio.dim();soundFrame();clearKeys();
  const mine=s.me.finish,t=s.track,old=t.longRoute?Infinity:pref.bests[t.index]??Infinity,isSolo=s.mode===1;
  const rank=s.cars.filter(c=>c.finish!==null&&(c.finish<mine||(c.finish===mine&&c.i===0))).length;
- const pb=!t.longRoute&&mine<old;
+ const pb=!t.longRoute&&validLapCount(s.lapsTarget)===1&&mine<old;
  if(!t.longRoute){pref.top=max(pref.top,round(s.top*3.6));pref.jumps+=s.jumps;pref.total++;
  if(rank===1&&!isSolo)pref.wins++;
  if(pb)pref.bests[t.index]=mine;}
@@ -1082,13 +1087,14 @@ function hud(s){
  if(s.track.speedTrial)info='MAX '+round(s.top*3.6)+' km/h';
  if(s.online)info=(s.mode===3?'第 '+(s.laps+1)+' 圈 · ':'')+(s.local?'同機練習':(s.ping??'–')+' ms');
  else if(s.points>0||s.combo>0)info+='  '+round(s.points+s.combo)+' PT';
+ if(s.mode!==3&&!s.track.speedTrial){const count=validLapCount(s.lapsTarget),done=Number.isInteger(m.lap)?m.lap:s.laps||0;info='第 '+min(count,done+1)+' / '+count+' 圈 · '+info}
  if(validRaceEnvironment(s.raceEnvironment))info+=' · '+raceEnvironmentLabel(s);
  if($('record').textContent!==info)$('record').textContent=info;
  let rank=s.mode===3?'<b>'+s.km.toFixed(s.km<10?2:s.km<100?1:0)+'</b> KM':s.mode===1?'<b>1</b> / 1':'<b>'+s.rank+'</b> / '+s.cars.length;if($('placing').innerHTML!==rank)$('placing').innerHTML=rank;
  $('speed').textContent=round(m.v*3.6);$('timer').textContent=fmt(m.finish??s.elapsed);
- $('tank').style.width=s.nitro*100+'%';let progress=limit((s.rigid&&s.mode!==3?s.realProgress:m.d)/(s.track.sprint?s.track.finishDistance:s.track.L)*100,0,100);
+ $('tank').style.width=s.nitro*100+'%';let progress=limit((s.mode===3?m.d:Number.isFinite(m.raceDistance)?m.raceDistance:s.rigid?s.realProgress:m.d)/((s.track.sprint?s.track.finishDistance:s.track.L)*(s.mode===3?1:validLapCount(s.lapsTarget)))*100,0,100);
  $('metres').style.width=progress+'%';$('progress').textContent=floor(progress)+'%';
- let center=!s.over&&s.manual&&m.v<.4&&s.count<=0?(matchMedia('(pointer:coarse),(max-width:900px)').matches?'按住油門':'按 W 起步'):s.over?'FINISH':s.count>0?min(3,Math.ceil(s.count))+'<small>'+s.track.name+'　'+(s.track.L/1000).toFixed(2)+' km</small>':s.elapsed<.64?'GO':'';
+ let center=!s.over&&s.manual&&m.v<.4&&s.count<=0?(matchMedia('(pointer:coarse),(max-width:900px)').matches?'按住油門':'按 W 起步'):s.over?'FINISH':s.count>0?min(3,Math.ceil(s.count))+'<small>'+s.track.name+'　'+((s.track.sprint?s.track.finishDistance:s.track.L)*(s.mode===3?1:validLapCount(s.lapsTarget))/1000).toFixed(2)+' km</small>':s.elapsed<.64?'GO':'';
  if($('centerMsg').innerHTML!==center)$('centerMsg').innerHTML=center;$('centerMsg').classList.toggle('pedalHint',s.manual&&m.v<.4&&s.count<=0);
  $('feat').textContent=s.over?'':s.timer>0?s.msg:m.drift>.11?(s.rigid?'甩尾 + 氮氣':'甩尾  '+round(s.combo)+' PT'):m.firing?'氮氣加速':m.draft>.33?'尾流蓄氣':'';
  $('keyTips').style.opacity=s.elapsed>14?0:1;
@@ -1354,7 +1360,7 @@ function loop(now){
    if(sim.rigid?.postStep)sim.rigid.postStep(1/120);
    else if(sim.resultState.legacy){step(sim.resultState.legacy,{},1/120);sim.postElapsed+=1/120;sim.resultState.legacy.postElapsed=sim.postElapsed}
    elapsed-=1/120;
-   if(sim.resultState.cup&&!sim.resultState.closed&&sim.postElapsed>=RESULT_WAIT-1e-7)finalizeResult(sim);
+   if(sim.resultState.cup&&!sim.resultState.closed&&sim.postElapsed>=resultWait(sim)-1e-7)finalizeResult(sim);
   }adaptive(backgroundDt);viewRace(sim.resultState.legacy||sim,backgroundDt);refreshResults(sim)}
  }
  requestAnimationFrame(loop)
