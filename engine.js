@@ -1614,50 +1614,90 @@ function postFinishCamera(s,width=W,height=H){
 function loadingGridCamera(s,width=W,height=H){
  const t=s.track,all=countdownGridPoses(s);
  if(!all.length)return chaseCamera(s,false,width,height);
- const L=t.L,m=s.me,delta=v=>t.sprint?v.c.d-m.d:mod(v.c.d-m.d+L*.5,L)-L*.5;
- const ordered=all.slice().sort((a,b)=>delta(b)-delta(a)||a.c.i-b.c.i);
- // Actual grid is always shown first. During a long synchronisation wait,
- // cut between opposing moving angles and a rear grid shot, not an endless orbit.
- // The clock controls only the camera; loading progress and countdown keep their own clocks.
- const clock=s.steadyStart?0:max(0,s.loadingClock||0),duration=2.65,phase=floor(clock/duration)%4,u=clock/duration-floor(clock/duration),k=u*u*(3-2*u);
- const subjectCount=max(2,Math.ceil(all.length*.62));
- const subjects=phase===1?ordered.slice(0,subjectCount):phase===2?ordered.slice(-subjectCount):all;
- const center=subjects.reduce((a,v)=>({x:a.x+v.p.x/subjects.length,y:a.y+v.p.y/subjects.length,z:a.z+v.p.z/subjects.length}),{x:0,y:0,z:0});
- const d=m.d+subjects.reduce((a,v)=>a+delta(v)/subjects.length,0),middle=t.view(d),span=max(...subjects.map(delta))-min(...subjects.map(delta)),sideRoom=t.width*.73;
- const meanX=subjects.reduce((a,v)=>a+v.c.x/subjects.length,0);
- const target={x:center.x,y:center.y+.68,z:center.z};
- function pose(along,lateral,lift){
-  const q=t.view(d+along,limit(lateral,-sideRoom,sideRoom));
-  return {x:q.x,z:q.z,y:max(q.y+lift,...subjects.map(v=>v.p.y+lift*.76))};
+ const L=t.L,m=s.me,tall=width<height,delta=v=>t.sprint?v.c.d-m.d:mod(v.c.d-m.d+L*.5,L)-L*.5;
+ const ordered=all.slice().sort((a,b)=>delta(b)-delta(a)||a.c.i-b.c.i),rivals=ordered.filter(v=>v.c!==m);
+ const clock=s.steadyStart?0:max(0,s.loadingClock||0),duration=2.65,cut=floor(clock/duration),phase=cut%4,u=clock/duration-cut;
+ // Constant-speed trucks with mild ease at a cut, never a full orbit around a single car.
+ const k=.76*u+.24*u*u*(3-2*u),edge=t.width*.84;
+ const center=items=>({x:items.reduce((q,v)=>q+v.p.x/items.length,0),y:items.reduce((q,v)=>q+v.p.y/items.length,0),z:items.reduce((q,v)=>q+v.p.z/items.length,0)});
+ const roadD=items=>m.d+items.reduce((q,v)=>q+delta(v)/items.length,0);
+ const meanX=items=>items.reduce((q,v)=>q+v.c.x/items.length,0);
+ const heading=v=>v.c.phys?.heading??t.view(v.c.d,v.c.x).h;
+ const dims=v=>{
+  const spec=s.rigid?.entries?.find(e=>e.c===v.c)?.vehicle?.spec;
+  return {l:limit(spec?.length||4.75,3.6,5.7),w:limit(spec?.width||2.02,1.65,2.35),h:limit(spec?.height||1.48,.9,1.95)};
+ };
+ const bound=all.map(v=>({...v,...dims(v),hdir:heading(v)}));
+ const hero=phase===1?(rivals[cut>=4?(floor(cut/4)%rivals.length):0]||ordered[0]):phase===2?(rivals[rivals.length-1]||ordered[ordered.length-1]):(rivals[floor(rivals.length*.45+floor(cut/4))%rivals.length]||ordered[0]);
+ const partner=all.filter(v=>v!==hero&&abs(delta(v)-delta(hero))<6.2).sort((a,b)=>abs(delta(a)-delta(hero))-abs(delta(b)-delta(hero))||hypot(a.p.x-hero.p.x,a.p.z-hero.p.z)-hypot(b.p.x-hero.p.x,b.p.z-hero.p.z)||a.c.i-b.c.i)[0];
+ const subjects=phase===0?all:phase===2&&partner&&!tall?[hero,partner]:[hero];
+ const average=center(subjects),d=roadD(subjects),mx=meanX(subjects),span=max(...subjects.map(delta))-min(...subjects.map(delta)),solo=all.length===1;
+ // An exterior lane is selected for each close shot. Alternation between distinct
+ // rivals comes from actual grid order, not changing car identity or simulation.
+ const side=phase===0?(floor(cut/4)%2?1:-1):Math.sign(hero.c.x)||((cut%2)?1:-1);
+ const aimOffset=phase===1?.16:phase===2?-.24:phase===3?.10:0;
+ const road=t.view(d),target={x:average.x+sin(road.h)*aimOffset,y:average.y+(phase===0?.58:phase===2?.60:phase===3?.57:.63),z:average.z+cos(road.h)*aimOffset};
+ // Camera positions remain in actual road coordinates; grade/banking/ramp elevation
+ // is sampled locally. The ground/scene cast covers static obstacles such as gantries.
+ function requested(v,extra,lift,reverse=1){
+  let along,lateral,h;const sg=side*reverse;
+  if(phase===0){
+   along=span*.5+(solo?5.7:8.3)+(solo?1.2:2.2)*v+extra;
+   lateral=sg*min(edge,solo?abs(mx)+3.2:edge*.91)-sg*.34*v;h=(solo?1.35:min(3.6,2.0+span*(tall?.065:.055)))+.46*v;
+  }else if(phase===1){
+   along=5.8-1.38*v+extra;lateral=mx+sg*(3.45+.55*v);h=.82+.26*v;
+  }else if(phase===2){
+   along=-(span*.5+(tall?4.15:5.35)+1.05*v+extra);lateral=mx+sg*((tall?2.65:3.6)+.48*v);h=.84+.24*v;
+  }else{
+   along=(tall?3.1:2.35)-(tall?2.7:4.48)*v+extra*(.5-v);lateral=mx+sg*((tall?3.5:4.35)+extra*.35);h=.72+.17*v;
+  }
+  lateral=limit(lateral,-edge,edge);
+  // Never place a rear camera in the zero-distance start gantry or beyond a sprint road.
+  let cd=d+along;
+  if(t.sprint)cd=limit(cd,2.8,max(2.8,t.L-2.8));
+  const q=t.view(cd,lateral),surface=rampContact(t,cd,lateral).height||0;
+  return {x:q.x,z:q.z,y:q.y+surface+h+lift,cd};
  }
- function safe(p){
-  const from={...target,y:max(target.y+1.25,middle.y+2.1)};
-  for(let j=0;j<7;j++){const q={...p,y:p.y+j*1.15};if(all.every(v=>hypot(q.x-v.p.x,q.y-v.p.y-.7,q.z-v.p.z)>3.1)&&(!s.rigid?.cameraClearance||s.rigid.cameraClearance(from,q)>.995))return q}
-  return {...p,y:p.y+8.05};
+ function clear(p){
+  // Local road-space capsule excludes camera penetration into any actual car, even
+  // when no rigid runtime is present. Near plane + physical body pad is conservative.
+  for(const v of bound){
+   const dx=p.x-v.p.x,dz=p.z-v.p.z,sy=sin(v.hdir),cy=cos(v.hdir);
+   if(abs(dx*cy-dz*sy)<v.w*.5+.48&&abs(dx*sy+dz*cy)<v.l*.5+.48&&p.y>v.p.y-.4&&p.y<v.p.y+v.h+.42)return false;
+  }
+  if(s.rigid?.cameraClearance&&s.rigid.cameraClearance({...target,y:max(target.y,road.y+.77)},p)<.985)return false;
+  return true;
  }
- const tall=width<height,side=meanX>0?-1:1;
- let p,baseLens,shotMode;
- if(phase===0){
-  p=pose(span*.5+11.5+3*k,-sideRoom*.88+1.25*k,max(7.4,span*.36)+1.4*k);baseLens=min(width*.94,height*1.3);shotMode='loading-lineup';
- }else if(phase===1){
-  p=pose(span*.5+6.5-4.5*k,side*sideRoom,max(3.5,span*.18)+1.1*k);baseLens=min(width*1.18,height*1.15);shotMode='loading-lead-pack';
- }else if(phase===2){
-  p=pose(-span*.5-8+3*k,-side*sideRoom,max(3.9,span*.2)+1.1*k);baseLens=min(width*1.16,height*1.12);shotMode='loading-rear-pack';
- }else{
-  // Start gantries occupy the zero-distance segment; place the rear camera beyond them.
-  p=pose(max(-span*.5-15-2.5*k,3-d),sideRoom*.86-1.4*k,max(all.length===1?6.8:10.2,span*.42)+1.6*k);baseLens=min(width*.94,height*1.3);shotMode='loading-reverse-lineup';
+ // Validate a truck's start/middle/end once so one blocking object cannot flip the
+ // angle mid-shot. Only move to a higher/wider alternate if real geometry requires it.
+ const key=[cut,tall,subjects.map(v=>v.c.i).join(','),all.length].join(':');
+ let plan=s.loadingCinemaPlan;
+ if(!plan||plan.key!==key){
+  const options=[[0,0,1],[.9,0,1],[0,.42,1],[1.4,.48,1],[0,0,-1],[1.4,.58,-1],[1.9,1.15,1],[2.5,1.8,1],[3.5,2.7,-1],[5.,4.1,1]];
+  const choice=options.find(a=>[0,.25,.5,.75,1].every(v=>clear(requested(v,...a))));
+  plan={key,choice:choice||[5.,4.1,1]};s.loadingCinemaPlan=plan;
  }
- p=safe(p);
- const y=atan2(target.x-p.x,target.z-p.z),pitch=atan2(target.y-p.y,hypot(target.x-p.x,target.z-p.z));
- const right=[cos(y),0,-sin(y)],up=[-sin(y)*sin(pitch),cos(pitch),-cos(y)*sin(pitch)],forward=[sin(y)*cos(pitch),sin(pitch),cos(y)*cos(pitch)];
- // Lower UI stays readable on both landscape and portrait; fit real chassis-sized
- // bounding spheres above it. Wide shots include the complete field.
- const horiz=height*(tall?.405:.43);let focus=baseLens;
- for(const v of subjects){
-  const a=[v.p.x-p.x,v.p.y+.66-p.y,v.p.z-p.z],z=max(.8,dot(a,forward)-2.6),rx=abs(dot(a,right))+2.6,uy=dot(a,up);
-  focus=min(focus,width*.455*z/rx,(horiz-height*.055)*z/max(.7,uy+1.5),(height*.73-horiz)*z/max(.7,1.5-uy));
+ let p=requested(k,...plan.choice);
+ if(!clear(p)){
+  const opts=[[2.5,1.8,1],[3.5,2.7,1],[4.5,3.8,-1],[5.5,5.2,1]];
+  const alt=opts.map(a=>requested(k,...a)).find(clear);
+  if(alt)p=alt;else if(s.loadingCinemaLast&&clear(s.loadingCinemaLast))p=s.loadingCinemaLast;else return {...chaseCamera(s,false,width,height),sceneD:m.d,shotMode:'loading-safe-fallback'};
  }
- return {p,y,pitch,focus,origin:width*.5,horiz,sceneD:d,shotMode};
+ // Tight hero views track visible car volume, not a giant isotropic sphere.
+ s.loadingCinemaLast=p;const y=atan2(target.x-p.x,target.z-p.z),pitch=atan2(target.y-p.y,hypot(target.x-p.x,target.z-p.z));
+ const R=[cos(y),0,-sin(y)],U=[-sin(y)*sin(pitch),cos(pitch),-cos(y)*sin(pitch)],F=[sin(y)*cos(pitch),sin(pitch),cos(y)*cos(pitch)];
+ const horiz=height*(tall?.505:.435),origin=width*.5;
+ let focus=phase===0?min(width*.97,height*1.16):min(width*(tall?1.28:1.03),height*1.39);
+ // Project eight actual-size corners, reserving lower 27% for the real load panel.
+ for(const v0 of subjects){
+  const v=bound.find(q=>q.c===v0.c),sy=sin(v.hdir),cy=cos(v.hdir),w=v.w*.5+.11,l=v.l*.5+.13;
+  for(const a of [-w,w])for(const b of [-l,l])for(const z of [.04,v.h+.075]){
+   const q=[v.p.x+a*cy+b*sy-p.x,v.p.y+z-p.y,v.p.z-a*sy+b*cy-p.z],depth=max(.35,dot(q,F)),rx=dot(q,R),uy=dot(q,U);
+   focus=min(focus,width*.454*depth/max(.04,abs(rx)),uy>0?(horiz-height*.065)*depth/max(.04,uy):(height*(tall?.81:width/height>1.95?.675:.73)-horiz)*depth/max(.04,-uy));
+  }
+ }
+ const mode=['loading-broadcast-grid','loading-rival-nose','loading-rear-pair','loading-wheel-truck'][phase];
+ return {p,y,pitch,focus,origin,horiz,sceneD:d,shotMode:mode};
 }
 function cameraView(s,time,width=W,height=H){
  const film=Number.isFinite(time),W=film?896:width,H=film?504:height;
