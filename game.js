@@ -26,7 +26,16 @@ const saveKey='tianshi.v1',backupKey='tianshi.v1.backup',saveFileLimit=64*1024;
 const CUSTOM_RIM_IDS=new Set([1,2,3,4,5,6,7,8,9,10,13,16,17,19,20,21,22,23]);
 function customRimSupported(id){return CUSTOM_RIM_IDS.has(id)}
 function sanitizeRims(value,models){return models.map((c,i)=>customRimSupported(c.i??i)&&Array.isArray(value)&&Number.isInteger(value[i])&&value[i]>=0&&value[i]<=3?value[i]:0)}
-const saveDefaults=()=>({car:0,track:0,level:1,aiMixed:true,mode:0,lapsTarget:1,camera:0,sound:true,quality:1,bests:{},total:0,wins:0,crowns:0,jumps:0,top:0,savedCup:null,help:false,auto:true,touchMode:1,tiltSensitivity:1,rigidTest:true,rayTrace:false,rims:[]});
+const QUICK_CAR_SLOTS=5;
+function sanitizeQuickCars(value,selected=0){
+ const seen=new Set();
+ const list=Array.isArray(value)?value:[Number.isInteger(selected)&&carlist[selected]?selected:0];
+ return Array.from({length:QUICK_CAR_SLOTS},(_,i)=>{
+  const id=list[i];if(!Number.isInteger(id)||id<0||!carlist[id]||seen.has(id))return null;
+  seen.add(id);return id
+ })
+}
+const saveDefaults=()=>({car:0,track:0,level:1,aiMixed:true,mode:0,lapsTarget:1,camera:0,sound:true,quality:1,bests:{},total:0,wins:0,crowns:0,jumps:0,top:0,savedCup:null,help:false,auto:true,touchMode:1,tiltSensitivity:1,rigidTest:true,rayTrace:false,rims:[],quickCars:null});
 // Portable saves use the game's original JSON shape. Only these fields cross
 // the file boundary. Session storage and the local music library stay separate.
 function readPortableSave(raw){
@@ -56,6 +65,13 @@ function readPortableSave(raw){
  if(Object.hasOwn(file,'paint'))requireValue(Array.isArray(file.paint)&&file.paint.length<=carlist.length);
  if(Object.hasOwn(file,'rims'))requireValue(Array.isArray(file.rims)&&file.rims.length<=carlist.length&&file.rims.every(x=>Number.isInteger(x)&&x>=0&&x<=3));
  save.rims=sanitizeRims(file.rims,carlist);
+ // Omitted field migrates legacy saves without changing the selected car.
+ if(Object.hasOwn(file,'quickCars')){
+  requireValue(Array.isArray(file.quickCars)&&file.quickCars.length<=QUICK_CAR_SLOTS);
+  const ids=file.quickCars.filter(x=>x!==null);
+  requireValue(ids.every(id=>Number.isInteger(id)&&id>=0&&id<=lastCar&&!!carlist[id])&&new Set(ids).size===ids.length);
+ }
+ save.quickCars=sanitizeQuickCars(file.quickCars,save.car);
  save.paint=carlist.map((car,i)=>{
   if(i>=(file.paint?.length||0))return car.color.toUpperCase();
   const color=file.paint[i];
@@ -102,6 +118,7 @@ const legacyTrackIndex=value=>Number.isInteger(value)&&tracks[value]?value:0;
 let pref=Object.assign(saveDefaults(),getSave());
 pref.track=legacyTrackIndex(pref.track);pref.lapsTarget=validLapCount(pref.lapsTarget);
 if(!Number.isInteger(pref.car)||!carlist[pref.car])pref.car=0;
+pref.quickCars=sanitizeQuickCars(pref.quickCars,pref.car);
 if(!Number.isInteger(pref.quality)||pref.quality<0||pref.quality>4)pref.quality=1;
 pref.rayTrace=pref.rayTrace===true;pref.aiMixed=pref.aiMixed!==false;pref.rims=sanitizeRims(pref.rims,carlist);
  var rimUI;
@@ -388,7 +405,7 @@ rimUI=(()=>{
 function markSelected(button,selected){
  button.classList.toggle('on',selected);button.setAttribute('aria-pressed',String(selected))
 }
-const fleet=$('fleet'),pages=$('fleetPages'),perPage=5,numPages=Math.ceil(carlist.length/perPage);
+const fleet=$('fleet'),quickMenu=$('fleetPages');
 $('totalCars').textContent=pad(carlist.length);
 // New model thumbnails may be absent or still decoding; never let an optional image
 // prevent the entire garage from opening. Placeholder is labelled, not another real car.
@@ -406,53 +423,94 @@ function buildFleetCard(c){
  }catch{unavailable()}
  return b
 }
-fleet.replaceChildren(...carlist.map(buildFleetCard));
-pages.innerHTML=Array.from({length:numPages},(_,i)=>{
- const lo=pad(i*perPage+1),hi=pad(min(carlist.length,(i+1)*perPage));
- return '<button aria-controls="fleet" aria-label="車款 '+lo+' 至 '+hi+'">'+lo+'–'+hi+'</button>'
-}).join('');
-function pageTo(i){
- const page=mod(i,numPages);
- if(page!==floor(pref.car/perPage)){select(page*perPage);sfx('pick')}
+// The compact deck contains just five explicit favorites. Full roster stays in
+// Brand Garage; changing the current vehicle never silently overwrites a slot.
+fleet.setAttribute('aria-label','常用車位 1 至 5');
+fleet.classList.add('quickFleet');
+quickMenu.setAttribute('aria-label','常用車位管理');
+quickMenu.classList.add('quickFleetMenu');
+const quickManage=document.createElement('button');
+quickManage.type='button';quickManage.id='quickCarsManage';quickManage.textContent='設定常用';
+quickManage.setAttribute('aria-haspopup','dialog');quickManage.setAttribute('aria-label','設定常用車位');
+quickMenu.replaceChildren(quickManage);
+quickManage.onclick=()=>openQuickSettings();
+function renderQuickCars(){
+ const signature=pref.quickCars.map(id=>id===null?'_':id).join(',');
+ if(fleet.dataset.quickSignature!==signature){
+  const slots=pref.quickCars.map((id,i)=>{
+   const car=id===null?null:carlist[id];
+   const b=car?buildFleetCard(car):document.createElement('button');
+   b.type='button';b.classList.add('car','quickSlot');b.dataset.quickSlot=String(i);
+   b.setAttribute('aria-label',car?'常用車位 '+(i+1)+'：'+car.full:'常用車位 '+(i+1)+'：空位，設定車輛');
+   if(!car){
+    b.classList.add('quickEmpty');
+    const plus=document.createElement('strong'),label=document.createElement('span');
+    plus.className='quickPlus';plus.textContent='+';plus.setAttribute('aria-hidden','true');
+    label.textContent='空位';b.append(plus,label)
+   }
+   const badge=document.createElement('small');badge.className='quickBadge';badge.textContent=String(i+1);badge.setAttribute('aria-hidden','true');b.prepend(badge);
+   b.onclick=()=>useQuickSlot(i);
+   return b
+  });
+  fleet.replaceChildren(...slots);fleet.dataset.quickSignature=signature
+ }
+ for(const b of fleet.children){
+  const id=pref.quickCars[+b.dataset.quickSlot];
+  if(id!==null)markSelected(b,id===pref.car);
+  else{b.classList.remove('on');b.removeAttribute('aria-pressed')}
+ }
+ quickManage.title='已收藏 '+pref.quickCars.filter(id=>id!==null).length+' / '+QUICK_CAR_SLOTS
 }
-[...pages.children].forEach((b,i)=>{
- b.onclick=()=>pageTo(i);
- // Chrome can suppress the first synthetic click immediately after a swipe.
- b.onpointerup=e=>{
-  if(e.isPrimary&&e.pointerType==='touch'&&document.elementFromPoint(e.clientX,e.clientY)?.closest('button')===b)pageTo(i)
+function useQuickSlot(i){
+ if(state!=='garage'||!$('modal').hidden||!$('paintBooth').hidden||!$('plateBooth').hidden||rimUI?.open)return;
+ const id=pref.quickCars[i];
+ if(id===null){openQuickSettings(i);return}
+ if(carlist[id]){select(id);sfx('pick')}
+}
+function cycleQuickSlot(dir){
+ const filled=pref.quickCars.filter(id=>id!==null);if(!filled.length)return;
+ const at=filled.indexOf(pref.car);
+ select(filled[at<0?(dir>0?0:filled.length-1):mod(at+dir,filled.length)]);sfx('pick')
+}
+function setQuickSlot(slot,id){
+ if(!Number.isInteger(slot)||slot<0||slot>=QUICK_CAR_SLOTS)return;
+ const previous=pref.quickCars[slot],old=pref.quickCars.indexOf(id);
+ if(id!==null&&old>=0&&old!==slot)pref.quickCars[old]=previous;
+ pref.quickCars[slot]=id;
+ pref.quickCars=sanitizeQuickCars(pref.quickCars,pref.car);
+ renderQuickCars();persist();sfx('pick')
+}
+function openQuickSettings(initialSlot=-1){
+ if(state!=='garage'||!$('modal').hidden||!$('paintBooth').hidden||!$('plateBooth').hidden||rimUI?.open)return;
+ // Keep selected car fixed throughout this manager; the Brand Garage handles
+ // finding another model, and every slot replacement is an explicit action.
+ dialog('常用車位','<div id="quickSettings"><p id="quickCurrent"></p><p class="quickHelp">將目前座駕放入任一車位。已收藏的車會移動或交換；其他車款可從品牌車庫選擇。</p><div id="quickSettingsRows"></div><p class="quickHelp" id="quickStatus" role="status"></p><div class="actions"><button class="primary" id="quickDone">完成</button></div></div>',()=>{closePanel();quickManage.focus({preventScroll:true})});
+ $('quickCurrent').textContent='目前座駕：'+carlist[pref.car].full;
+ const root=$('quickSettingsRows'),rows=[];
+ for(let i=0;i<QUICK_CAR_SLOTS;i++){
+  const row=document.createElement('div'),description=document.createElement('div'),key=document.createElement('b'),name=document.createElement('strong');
+  row.className='quickSettingRow';description.className='quickSettingDesc';key.className='quickSettingNumber';key.textContent=String(i+1);description.append(key,name);
+  const put=document.createElement('button'),remove=document.createElement('button');
+  put.type=remove.type='button';put.className='quickPut';remove.className='quickRemove';put.id='quickPut'+i;remove.id='quickRemove'+i;
+  put.onclick=()=>{setQuickSlot(i,pref.car);refresh();$('quickStatus').textContent='已將目前座駕設為車位 '+(i+1);remove.focus({preventScroll:true})};
+  remove.onclick=()=>{setQuickSlot(i,null);refresh();$('quickStatus').textContent='已清除車位 '+(i+1);put.focus({preventScroll:true})};
+  rows.push({name,put,remove});row.append(description,put,remove);root.append(row)
  }
-});
-let swipe=null,swiped=false;
-fleet.onpointerdown=e=>{
- if(!e.isPrimary||e.button!==0)return;
- swiped=false;
- swipe={id:e.pointerId,x:e.clientX,y:e.clientY};
- (e.target.closest('button')||fleet).setPointerCapture(e.pointerId)
-};
-fleet.onpointercancel=fleet.onlostpointercapture=e=>{if(swipe?.id===e.pointerId)swipe=null};
-fleet.onpointerup=e=>{
- if(swipe?.id!==e.pointerId)return;
- const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;swipe=null;
- if(abs(dx)>32&&abs(dx)>1.3*abs(dy)){
-  swiped=true;pageTo(floor(pref.car/perPage)+(dx<0?1:-1))
+ function refresh(){
+  rows.forEach(({name,put,remove},i)=>{
+   const id=pref.quickCars[i],occupied=id!==null,current=id===pref.car,already=pref.quickCars.includes(pref.car);
+   name.textContent=occupied?carlist[id].full:'空位';
+   put.textContent=current?'目前已設':occupied?(already?'交換':'取代'):(already?'移至此位':'放入');
+   put.disabled=current;put.setAttribute('aria-label','車位 '+(i+1)+'：'+put.textContent+'目前座駕');
+   remove.textContent='清除';remove.disabled=!occupied;remove.setAttribute('aria-label','清除常用車位 '+(i+1))
+  })
  }
-};
-for(const b of fleet.children)b.onclick=e=>{
- if(swiped&&e.detail)return;
- select(+b.dataset.car);sfx('pick')
-};
+ refresh();$('quickDone').onclick=()=>{closePanel();quickManage.focus({preventScroll:true})};
+ if(initialSlot>=0)rows[initialSlot]?.put.focus({preventScroll:true})
+}
 function select(n,save=true){
- const oldPage=floor(pref.car/perPage);
  n=mod(n,carlist.length);pref.car=n;wantNear(n);
- const page=floor(n/perPage);
- [...pages.children].forEach((b,i)=>markSelected(b,i===page));
- [...fleet.children].forEach((b,i)=>{
-  b.hidden=floor(i/perPage)!==page;
-  markSelected(b,n===i)
- });
- if(page!==oldPage&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  fleet.animate?.([{transform:'translateX('+(page>oldPage?18:-18)+'px)',opacity:.5},{transform:'translateX(0)',opacity:1}],{duration:180,easing:'ease-out'})
- }
+ renderQuickCars();
  let car=carlist[n];
  $('replica').hidden=!car.replica;
  if(car.fixedSourcePlate){$('replica').title='原模車牌固定，玩家名牌可改；僅原廠輪圈。工程估算，非BMW官方認證。'}else $('replica').removeAttribute('title');
@@ -836,7 +894,7 @@ function previewSave(save,backup=null){
  dialog(restoring?'復原備份':'匯入存檔','<dl id="saveSummary"></dl><p id="replaceNote" role="status"></p><div class="actions"><button class="secondary" id="saveCancel">取消</button><button class="primary" id="saveConfirm">確認'+action+'</button></div>',cancel);
  const cup=save.savedCup,colors=save.paint.filter((color,i)=>color!==carlist[i].color.toUpperCase()).length;
  for(const [name,value] of [
-  ['車牌',save.plate],['座駕',carlist[save.car].full],['自訂烤漆',colors+' 輛'],
+  ['車牌',save.plate],['座駕',carlist[save.car].full],['自訂烤漆',colors+' 輛'],['常用車位',save.quickCars.filter(id=>id!==null).length+' / '+QUICK_CAR_SLOTS],
   ['完賽／勝利',save.total+' 場／'+save.wins+' 場'],['最佳圈速',Object.keys(save.bests).length+' 條賽道'],
   ['巡迴賽',cup?'第 '+(cup.round+1)+' 站待賽':'無進行中賽事'],
   ['背景音樂',save.bgm?'開啟 · '+Math.round(save.vol*100)+'%':'關閉']
@@ -1359,11 +1417,13 @@ addEventListener('keydown',e=>{
  }
  if(!$('modal').hidden)return;
  if(state==='garage'){
-  if(k==='ArrowLeft'||k==='ArrowRight'||k==='KeyA'||k==='KeyD'){
-   e.preventDefault();
-   select(pref.car+(k==='ArrowLeft'||k==='KeyA'?-1:1))
-  }
-  if(k==='PageUp'||k==='PageDown'){e.preventDefault();if(!e.repeat)pageTo(floor(pref.car/perPage)+(k==='PageDown'?1:-1))}
+   // Numeric quick slots are usable only in the unoccluded garage, never
+   // in a text field or during racing. Arrow/A/D cycle favorites only.
+   const target=e.target,typing=target?.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(target?.tagName||'');
+   if(!typing&&!rimUI?.open&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!e.shiftKey){
+    if(/^Digit[1-5]$/.test(k)||/^Numpad[1-5]$/.test(k)){e.preventDefault();if(!e.repeat)useQuickSlot(Number(k.at(-1))-1);return}
+    if(k==='ArrowLeft'||k==='ArrowRight'||k==='KeyA'||k==='KeyD'){e.preventDefault();if(!e.repeat)cycleQuickSlot(k==='ArrowLeft'||k==='KeyA'?-1:1);return}
+   }
   if(k==='Enter'&&!e.repeat&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();begin()}
  }else if(state==='racing'){
   if(bindings[k]){e.preventDefault();if(!e.repeat||(bindings[k]!=='nitro'&&pressed[k]!==bindings[k]))hold(k,bindings[k])}
@@ -1596,7 +1656,7 @@ select(pref.car);setSound();resize();introFilm.bind(async advance=>{
     const data=groups();
     dialog('品牌車庫','<div id="brandCatalog" class="brandCatalog"></div>',closeCatalogue);
     const root=document.getElementById('brandCatalog');
-    root.append(node('p','brandCatalogLead','按品牌瀏覽目前已可遊玩的車輛；原本的車庫分頁與選車方式仍保留。'));
+    root.append(node('p','brandCatalogLead','按品牌瀏覽所有可遊玩的車輛。選定座駕後，回車庫用「設定常用」放入快捷車位。'));
     // The category cards share the existing lazy packed thumbnail path.
     if('IntersectionObserver' in window)watch=new IntersectionObserver(entries=>{
       for(const e of entries)if(e.isIntersecting){watch?.unobserve(e.target);e.target._brandLoad?.();delete e.target._brandLoad}
@@ -1687,21 +1747,7 @@ select(pref.car);setSound();resize();introFilm.bind(async advance=>{
     b.id=buttonId;b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-label','開啟品牌車庫');
     const label=[...title.childNodes].find(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.includes('選擇車輛'));
     if(label)label.replaceWith(b);else title.insertBefore(b,title.querySelector('.count'));
-    // Range controls remain the original buttons; keep selected range visible
-    // if a larger future fleet needs horizontal scrolling on narrow displays.
-    const tabs=document.getElementById('fleetPages');
-    if(tabs&&'MutationObserver' in window){
-      const reveal=()=>{
-        const selected=tabs.querySelector('button.on,button[aria-pressed="true"]');
-        if(!selected||tabs.scrollWidth<=tabs.clientWidth)return;
-        const outer=tabs.getBoundingClientRect(),inner=selected.getBoundingClientRect();
-        if(inner.left<outer.left)tabs.scrollLeft-=outer.left-inner.left;
-        else if(inner.right>outer.right)tabs.scrollLeft+=inner.right-outer.right;
-      };
-      const observer=new MutationObserver(reveal);
-      observer.observe(tabs,{subtree:true,attributes:true,attributeFilter:['class','aria-pressed'],childList:true});
-      reveal();
-    }
+
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});
   else install();
