@@ -1,0 +1,33 @@
+{
+ "classification": "工程估計；非 BMW 官方懸吊數據，未套用至共用物理",
+ "basis": "所有 near/mid/far、左右輪及取樣轉向角的最差值",
+ "formula": "u = clamp((c-engage)/(hard-engage),0,1); F_bump = 2.25 * static_wheel_load * u^2",
+ "axles": {
+  "F": {
+   "name": "front",
+   "classification": "工程估計",
+   "geometric_compression_mm": 48.91,
+   "expanded_7mm_compression_mm": 40.21,
+   "bump_engage_mm": 20,
+   "compression_hard_mm": 40,
+   "droop_mm": -72,
+   "droop_expanded_limit_mm": -86.36,
+   "static_wheel_load_N": 3749.4,
+   "bump_force_at_hard_N": 8436.1,
+   "damping_ratio": 0.2
+  },
+  "R": {
+   "name": "rear",
+   "classification": "工程估計",
+   "geometric_compression_mm": 35.82,
+   "expanded_7mm_compression_mm": 28.81,
+   "bump_engage_mm": 14,
+   "compression_hard_mm": 28,
+   "droop_mm": -72,
+   "droop_expanded_limit_mm": -220.0,
+   "static_wheel_load_N": 3902.4,
+   "bump_force_at_hard_N": 8780.4,
+   "damping_ratio": 0.2
+  }
+ }
+}

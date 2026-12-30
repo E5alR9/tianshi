@@ -1,0 +1,90 @@
+{
+ "near": {
+  "F": {
+   "min_compression_mm": 51.0,
+   "worst_wheel": "FL",
+   "worst_rack_rad": 0.52,
+   "worst_steer_deg": 34.538,
+   "part": "B_ARCH inner return -1",
+   "min_margin_7mm_compression_mm": 42.3,
+   "max_droop_contact_mm": -167.05,
+   "rest_intersections": 0
+  },
+  "R": {
+   "min_compression_mm": 36.94,
+   "worst_wheel": "RL",
+   "worst_rack_rad": 0.0,
+   "worst_steer_deg": 0.0,
+   "part": "B_ARCH inner return -1",
+   "min_margin_7mm_compression_mm": 29.93,
+   "max_droop_contact_mm": -220.0,
+   "rest_intersections": 0
+  }
+ },
+ "mid": {
+  "F": {
+   "min_compression_mm": 49.88,
+   "worst_wheel": "FL",
+   "worst_rack_rad": 0.52,
+   "worst_steer_deg": 34.538,
+   "part": "B_ARCH inner return -1",
+   "min_margin_7mm_compression_mm": 41.17,
+   "max_droop_contact_mm": -160.27,
+   "rest_intersections": 0
+  },
+  "R": {
+   "min_compression_mm": 35.82,
+   "worst_wheel": "RL",
+   "worst_rack_rad": 0.0,
+   "worst_steer_deg": 0.0,
+   "part": "B_ARCH inner return -1",
+   "min_margin_7mm_compression_mm": 28.81,
+   "max_droop_contact_mm": -220.0,
+   "rest_intersections": 0
+  }
+ },
+ "far": {
+  "F": {
+   "min_compression_mm": 48.91,
+   "worst_wheel": "FL",
+   "worst_rack_rad": 0.52,
+   "worst_steer_deg": 34.538,
+   "part": "B_ARCH inner return -1",
+   "min_margin_7mm_compression_mm": 40.21,
+   "max_droop_contact_mm": -142.87,
+   "rest_intersections": 0
+  },
+  "R": {
+   "min_compression_mm": 36.27,
+   "worst_wheel": "RL",
+   "worst_rack_rad": 0.0,
+   "worst_steer_deg": 0.0,
+   "part": "B_ARCH inner return -1",
+   "min_margin_7mm_compression_mm": 29.01,
+   "max_droop_contact_mm": -220.0,
+   "rest_intersections": 0
+  }
+ },
+ "editable": {
+  "F": {
+   "min_compression_mm": 51.0,
+   "worst_wheel": "FL",
+   "worst_rack_rad": 0.52,
+   "worst_steer_deg": 34.538,
+   "part": "B_ARCH inner return -1",
+   "min_margin_7mm_compression_mm": 42.3,
+   "max_droop_contact_mm": -167.05,
+   "rest_intersections": 0
+  },
+  "R": {
+   "min_compression_mm": 36.94,
+   "worst_wheel": "RL",
+   "worst_rack_rad": 0.0,
+   "worst_steer_deg": 0.0,
+   "part": "B_ARCH inner return -1",
+   "min_margin_7mm_compression_mm": 29.93,
+   "max_droop_contact_mm": -220.0,
+   "rest_intersections": 0
+  }
+ }
+}

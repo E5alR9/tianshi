@@ -1,0 +1,4957 @@
+{
+  "BMW-i8-original-v1-LOD.glb": {
+    "sha256": "d9c16cd0e55a235636c915c49d617b83db433c8d57f7daf9493cfc3ecd96c172",
+    "meshCount": 28,
+    "triangles": 45062,
+    "frontToRearAxleM": 2.799999952316284,
+    "centers": {
+      "FL": [
+        -1.399999976158142,
+        -0.8220000267028809,
+        0.351500004529953
+      ],
+      "FR": [
+        -1.399999976158142,
+        0.8220000267028809,
+        0.351500004529953
+      ],
+      "RL": [
+        1.399999976158142,
+        -0.8604999780654907,
+        0.35074999928474426
+      ],
+      "RR": [
+        1.399999976158142,
+        0.8604999780654907,
+        0.35074999928474426
+      ]
+    },
+    "poses": [
+      {
+        "wheel": "FL",
+        "travelM": -0.22,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.22,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.22,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.22,
+        "steerRadians": 0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.22,
+        "steerRadians": 0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.22,
+        "steerRadians": 0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.22,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.22,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.22,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.1,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.1,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.1,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.1,
+        "steerRadians": 0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.1,
+        "steerRadians": 0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.1,
+        "steerRadians": 0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.1,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.1,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.1,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0,
+        "steerRadians": 0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0,
+        "steerRadians": 0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0,
+        "steerRadians": 0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.06,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.06,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 6,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 6
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.06,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 7,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 7
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.06,
+        "steerRadians": 0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.06,
+        "steerRadians": 0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.06,
+        "steerRadians": 0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.06,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.06,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.06,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.12,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 0,
+        "bodyTyrePairs": 77,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 62,
+          "BATCH_BODY_Satin exposed carbon": 15
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.12,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 85,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 64,
+          "BATCH_BODY_Satin exposed carbon": 21
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.12,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 81,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 65,
+          "BATCH_BODY_Satin exposed carbon": 16
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.12,
+        "steerRadians": 0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 112,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 67,
+          "BATCH_BODY_Ionic silver white": 45
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.12,
+        "steerRadians": 0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 115,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 64,
+          "BATCH_BODY_Ionic silver white": 51
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.12,
+        "steerRadians": 0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 108,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 64,
+          "BATCH_BODY_Ionic silver white": 44
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.12,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 0,
+        "bodyTyrePairs": 82,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 70,
+          "BATCH_BODY_Satin exposed carbon": 12
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.12,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 81,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 66,
+          "BATCH_BODY_Satin exposed carbon": 15
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.12,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 84,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 73,
+          "BATCH_BODY_Satin exposed carbon": 11
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.16,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 0,
+        "bodyTyrePairs": 135,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 121,
+          "BATCH_BODY_Satin exposed carbon": 14
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.16,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 142,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 121,
+          "BATCH_BODY_Satin exposed carbon": 21
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.16,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 139,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 125,
+          "BATCH_BODY_Satin exposed carbon": 14
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.16,
+        "steerRadians": 0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 193,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 113,
+          "BATCH_BODY_Satin exposed carbon": 80
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.16,
+        "steerRadians": 0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 184,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 111,
+          "BATCH_BODY_Satin exposed carbon": 73
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.16,
+        "steerRadians": 0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 191,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 111,
+          "BATCH_BODY_Satin exposed carbon": 80
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.16,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 0,
+        "bodyTyrePairs": 127,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 110,
+          "BATCH_BODY_Satin exposed carbon": 17
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.16,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 126,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 112,
+          "BATCH_BODY_Satin exposed carbon": 14
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.16,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 136,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 118,
+          "BATCH_BODY_Satin exposed carbon": 18
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.22,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.22,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.22,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.22,
+        "steerRadians": 0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.22,
+        "steerRadians": 0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.22,
+        "steerRadians": 0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.22,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.22,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.22,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.1,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.1,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.1,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.1,
+        "steerRadians": 0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.1,
+        "steerRadians": 0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.1,
+        "steerRadians": 0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.1,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.1,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.1,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0,
+        "steerRadians": 0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0,
+        "steerRadians": 0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0,
+        "steerRadians": 0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.06,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.06,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.06,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.06,
+        "steerRadians": 0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.06,
+        "steerRadians": 0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.06,
+        "steerRadians": 0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.06,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 0,
+        "bodyTyrePairs": 7,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 7
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.06,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 6,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 6
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.06,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.12,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 0,
+        "bodyTyrePairs": 81,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 68,
+          "BATCH_BODY_Satin exposed carbon": 13
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.12,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 75,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 63,
+          "BATCH_BODY_Satin exposed carbon": 12
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.12,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 84,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 67,
+          "BATCH_BODY_Satin exposed carbon": 17
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.12,
+        "steerRadians": 0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 107,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 61,
+          "BATCH_BODY_Ionic silver white": 46
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.12,
+        "steerRadians": 0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 110,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 65,
+          "BATCH_BODY_Ionic silver white": 45
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.12,
+        "steerRadians": 0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 106,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 59,
+          "BATCH_BODY_Ionic silver white": 47
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.12,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 0,
+        "bodyTyrePairs": 84,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 15,
+          "BATCH_BODY_Ionic silver white": 69
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.12,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 89,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 75,
+          "BATCH_BODY_Satin exposed carbon": 14
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.12,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 82,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 15,
+          "BATCH_BODY_Ionic silver white": 67
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.16,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 0,
+        "bodyTyrePairs": 126,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 113,
+          "BATCH_BODY_Satin exposed carbon": 13
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.16,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 129,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 108,
+          "BATCH_BODY_Satin exposed carbon": 21
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.16,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 126,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 112,
+          "BATCH_BODY_Satin exposed carbon": 14
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.16,
+        "steerRadians": 0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 180,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 106,
+          "BATCH_BODY_Satin exposed carbon": 74
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.16,
+        "steerRadians": 0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 172,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 106,
+          "BATCH_BODY_Satin exposed carbon": 66
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.16,
+        "steerRadians": 0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 181,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 110,
+          "BATCH_BODY_Satin exposed carbon": 71
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.16,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 0,
+        "bodyTyrePairs": 144,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 126,
+          "BATCH_BODY_Satin exposed carbon": 18
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.16,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 138,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 124,
+          "BATCH_BODY_Satin exposed carbon": 14
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.16,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 132,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 119,
+          "BATCH_BODY_Satin exposed carbon": 13
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": -0.22,
+        "steerRadians": 0.0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": -0.22,
+        "steerRadians": 0.0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": -0.22,
+        "steerRadians": 0.0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": -0.1,
+        "steerRadians": 0.0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": -0.1,
+        "steerRadians": 0.0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": -0.1,
+        "steerRadians": 0.0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": 0,
+        "steerRadians": 0.0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": 0,
+        "steerRadians": 0.0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": 0,
+        "steerRadians": 0.0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": 0.06,
+        "steerRadians": 0.0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 76,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 57,
+          "BATCH_BODY_Satin exposed carbon": 19
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": 0.06,
+        "steerRadians": 0.0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 83,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 65,
+          "BATCH_BODY_Satin exposed carbon": 18
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": 0.06,
+        "steerRadians": 0.0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 77,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 57,
+          "BATCH_BODY_Satin exposed carbon": 20
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": 0.12,
+        "steerRadians": 0.0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 99,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 90,
+          "BATCH_BODY_Satin exposed carbon": 9
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": 0.12,
+        "steerRadians": 0.0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 98,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 89,
+          "BATCH_BODY_Satin exposed carbon": 9
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": 0.12,
+        "steerRadians": 0.0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 98,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 92,
+          "BATCH_BODY_Satin exposed carbon": 6
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": 0.16,
+        "steerRadians": 0.0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 170,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 149,
+          "BATCH_BODY_Satin exposed carbon": 19,
+          "BATCH_BODY_Electric blue accent": 2
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": 0.16,
+        "steerRadians": 0.0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 169,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 148,
+          "BATCH_BODY_Satin exposed carbon": 18,
+          "BATCH_BODY_Electric blue accent": 3
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": 0.16,
+        "steerRadians": 0.0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 170,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 149,
+          "BATCH_BODY_Satin exposed carbon": 18,
+          "BATCH_BODY_Electric blue accent": 3
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": -0.22,
+        "steerRadians": 0.0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": -0.22,
+        "steerRadians": 0.0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": -0.22,
+        "steerRadians": 0.0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": -0.1,
+        "steerRadians": 0.0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": -0.1,
+        "steerRadians": 0.0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": -0.1,
+        "steerRadians": 0.0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": 0,
+        "steerRadians": 0.0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": 0,
+        "steerRadians": 0.0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": 0,
+        "steerRadians": 0.0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": 0.06,
+        "steerRadians": 0.0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 76,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 59,
+          "BATCH_BODY_Satin exposed carbon": 17
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": 0.06,
+        "steerRadians": 0.0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 82,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 60,
+          "BATCH_BODY_Satin exposed carbon": 22
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": 0.06,
+        "steerRadians": 0.0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 86,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 63,
+          "BATCH_BODY_Satin exposed carbon": 23
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": 0.12,
+        "steerRadians": 0.0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 99,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 89,
+          "BATCH_BODY_Satin exposed carbon": 10
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": 0.12,
+        "steerRadians": 0.0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 98,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 89,
+          "BATCH_BODY_Satin exposed carbon": 9
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": 0.12,
+        "steerRadians": 0.0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 99,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 92,
+          "BATCH_BODY_Satin exposed carbon": 7
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": 0.16,
+        "steerRadians": 0.0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 167,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 149,
+          "BATCH_BODY_Satin exposed carbon": 16,
+          "BATCH_BODY_Electric blue accent": 2
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": 0.16,
+        "steerRadians": 0.0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 170,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 147,
+          "BATCH_BODY_Satin exposed carbon": 21,
+          "BATCH_BODY_Electric blue accent": 2
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": 0.16,
+        "steerRadians": 0.0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 171,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 150,
+          "BATCH_BODY_Satin exposed carbon": 18,
+          "BATCH_BODY_Electric blue accent": 3
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      }
+    ],
+    "total": 144,
+    "bodyTyreOverlapPoses": 58,
+    "bodyCaliperOverlapPoses": 0,
+    "tyreCaliperOverlapPoses": 0
+  },
+  "BMW-i8-original-v1-LOD2.glb": {
+    "sha256": "0d617cf79e304943f25af06bb533db408b86d0b6821ce175675aca82b07fa25b",
+    "meshCount": 28,
+    "triangles": 22323,
+    "frontToRearAxleM": 2.799999952316284,
+    "centers": {
+      "FL": [
+        -1.399999976158142,
+        -0.8220000267028809,
+        0.351500004529953
+      ],
+      "FR": [
+        -1.399999976158142,
+        0.8220000267028809,
+        0.351500004529953
+      ],
+      "RL": [
+        1.399999976158142,
+        -0.8604999780654907,
+        0.35074999928474426
+      ],
+      "RR": [
+        1.399999976158142,
+        0.8604999780654907,
+        0.35074999928474426
+      ]
+    },
+    "poses": [
+      {
+        "wheel": "FL",
+        "travelM": -0.22,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.22,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.22,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.22,
+        "steerRadians": 0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.22,
+        "steerRadians": 0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.22,
+        "steerRadians": 0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.22,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.22,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.22,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.1,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.1,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.1,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.1,
+        "steerRadians": 0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.1,
+        "steerRadians": 0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.1,
+        "steerRadians": 0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.1,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.1,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.1,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0,
+        "steerRadians": 0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0,
+        "steerRadians": 0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0,
+        "steerRadians": 0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.06,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.06,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.06,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.06,
+        "steerRadians": 0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.06,
+        "steerRadians": 0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.06,
+        "steerRadians": 0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.06,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.06,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.06,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.12,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 0,
+        "bodyTyrePairs": 45,
+        "bodyTyreParts": {
+          "LOD2_BODY_Satin exposed carbon": 3,
+          "LOD2_BODY_Ionic silver white": 42
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.12,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 43,
+        "bodyTyreParts": {
+          "LOD2_BODY_Satin exposed carbon": 5,
+          "LOD2_BODY_Ionic silver white": 38
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.12,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 45,
+        "bodyTyreParts": {
+          "LOD2_BODY_Satin exposed carbon": 3,
+          "LOD2_BODY_Ionic silver white": 42
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.12,
+        "steerRadians": 0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 56,
+        "bodyTyreParts": {
+          "LOD2_BODY_Satin exposed carbon": 20,
+          "LOD2_BODY_Ionic silver white": 36
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.12,
+        "steerRadians": 0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 60,
+        "bodyTyreParts": {
+          "LOD2_BODY_Satin exposed carbon": 22,
+          "LOD2_BODY_Ionic silver white": 38
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.12,
+        "steerRadians": 0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 56,
+        "bodyTyreParts": {
+          "LOD2_BODY_Satin exposed carbon": 20,
+          "LOD2_BODY_Ionic silver white": 36
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.12,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 0,
+        "bodyTyrePairs": 43,
+        "bodyTyreParts": {
+          "LOD2_BODY_Satin exposed carbon": 3,
+          "LOD2_BODY_Ionic silver white": 40
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.12,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 43,
+        "bodyTyreParts": {
+          "LOD2_BODY_Satin exposed carbon": 2,
+          "LOD2_BODY_Ionic silver white": 41
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.12,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 43,
+        "bodyTyreParts": {
+          "LOD2_BODY_Satin exposed carbon": 3,
+          "LOD2_BODY_Ionic silver white": 40
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.16,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 0,
+        "bodyTyrePairs": 73,
+        "bodyTyreParts": {
+          "LOD2_BODY_Satin exposed carbon": 4,
+          "LOD2_BODY_Ionic silver white": 69
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.16,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 73,
+        "bodyTyreParts": {
+          "LOD2_BODY_Satin exposed carbon": 3,
+          "LOD2_BODY_Ionic silver white": 70
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.16,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 71,
+        "bodyTyreParts": {
+          "LOD2_BODY_Satin exposed carbon": 4,
+          "LOD2_BODY_Ionic silver white": 67
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.16,
+        "steerRadians": 0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 96,
+        "bodyTyreParts": {
+          "LOD2_BODY_Satin exposed carbon": 32,
+          "LOD2_BODY_Ionic silver white": 64
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.16,
+        "steerRadians": 0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 95,
+        "bodyTyreParts": {
+          "LOD2_BODY_Satin exposed carbon": 27,
+          "LOD2_BODY_Ionic silver white": 68
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.16,
+        "steerRadians": 0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 95,
+        "bodyTyreParts": {
+          "LOD2_BODY_Satin exposed carbon": 31,
+          "LOD2_BODY_Ionic silver white": 64
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.16,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 0,
+        "bodyTyrePairs": 68,
+        "bodyTyreParts": {
+          "LOD2_BODY_Ionic silver white": 66,
+          "LOD2_BODY_Satin exposed carbon": 2
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.16,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 71,
+        "bodyTyreParts": {
+          "LOD2_BODY_Ionic silver white": 70,
+          "LOD2_BODY_Satin exposed carbon": 1
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.16,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 67,
+        "bodyTyreParts": {
+          "LOD2_BODY_Ionic silver white": 65,
+          "LOD2_BODY_Satin exposed carbon": 2
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.22,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.22,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.22,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.22,
+        "steerRadians": 0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.22,
+        "steerRadians": 0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.22,
+        "steerRadians": 0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.22,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.22,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.22,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.1,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.1,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.1,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.1,
+        "steerRadians": 0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.1,
+        "steerRadians": 0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.1,
+        "steerRadians": 0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.1,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.1,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.1,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0,
+        "steerRadians": 0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0,
+        "steerRadians": 0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0,
+        "steerRadians": 0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.06,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.06,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.06,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.06,
+        "steerRadians": 0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.06,
+        "steerRadians": 0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.06,
+        "steerRadians": 0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.06,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.06,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.06,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.12,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 0,
+        "bodyTyrePairs": 42,
+        "bodyTyreParts": {
+          "LOD2_BODY_Ionic silver white": 41,
+          "LOD2_BODY_Satin exposed carbon": 1
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.12,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 42,
+        "bodyTyreParts": {
+          "LOD2_BODY_Ionic silver white": 40,
+          "LOD2_BODY_Satin exposed carbon": 2
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.12,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 42,
+        "bodyTyreParts": {
+          "LOD2_BODY_Ionic silver white": 41,
+          "LOD2_BODY_Satin exposed carbon": 1
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.12,
+        "steerRadians": 0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 57,
+        "bodyTyreParts": {
+          "LOD2_BODY_Ionic silver white": 36,
+          "LOD2_BODY_Satin exposed carbon": 21
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.12,
+        "steerRadians": 0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 61,
+        "bodyTyreParts": {
+          "LOD2_BODY_Ionic silver white": 37,
+          "LOD2_BODY_Satin exposed carbon": 24
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.12,
+        "steerRadians": 0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 57,
+        "bodyTyreParts": {
+          "LOD2_BODY_Ionic silver white": 36,
+          "LOD2_BODY_Satin exposed carbon": 21
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.12,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 0,
+        "bodyTyrePairs": 48,
+        "bodyTyreParts": {
+          "LOD2_BODY_Ionic silver white": 40,
+          "LOD2_BODY_Satin exposed carbon": 8
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.12,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 45,
+        "bodyTyreParts": {
+          "LOD2_BODY_Ionic silver white": 41,
+          "LOD2_BODY_Satin exposed carbon": 4
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.12,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 48,
+        "bodyTyreParts": {
+          "LOD2_BODY_Ionic silver white": 41,
+          "LOD2_BODY_Satin exposed carbon": 7
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.16,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 0,
+        "bodyTyrePairs": 75,
+        "bodyTyreParts": {
+          "LOD2_BODY_Ionic silver white": 73,
+          "LOD2_BODY_Satin exposed carbon": 2
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.16,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 73,
+        "bodyTyreParts": {
+          "LOD2_BODY_Ionic silver white": 71,
+          "LOD2_BODY_Satin exposed carbon": 2
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.16,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 75,
+        "bodyTyreParts": {
+          "LOD2_BODY_Ionic silver white": 73,
+          "LOD2_BODY_Satin exposed carbon": 2
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.16,
+        "steerRadians": 0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 93,
+        "bodyTyreParts": {
+          "LOD2_BODY_Ionic silver white": 63,
+          "LOD2_BODY_Satin exposed carbon": 30
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.16,
+        "steerRadians": 0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 86,
+        "bodyTyreParts": {
+          "LOD2_BODY_Ionic silver white": 62,
+          "LOD2_BODY_Satin exposed carbon": 24
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.16,
+        "steerRadians": 0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 93,
+        "bodyTyreParts": {
+          "LOD2_BODY_Ionic silver white": 63,
+          "LOD2_BODY_Satin exposed carbon": 30
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.16,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 0,
+        "bodyTyrePairs": 73,
+        "bodyTyreParts": {
+          "LOD2_BODY_Ionic silver white": 69,
+          "LOD2_BODY_Satin exposed carbon": 4
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.16,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 68,
+        "bodyTyreParts": {
+          "LOD2_BODY_Ionic silver white": 64,
+          "LOD2_BODY_Satin exposed carbon": 4
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.16,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 73,
+        "bodyTyreParts": {
+          "LOD2_BODY_Ionic silver white": 69,
+          "LOD2_BODY_Satin exposed carbon": 4
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": -0.22,
+        "steerRadians": 0.0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": -0.22,
+        "steerRadians": 0.0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": -0.22,
+        "steerRadians": 0.0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": -0.1,
+        "steerRadians": 0.0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": -0.1,
+        "steerRadians": 0.0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": -0.1,
+        "steerRadians": 0.0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": 0,
+        "steerRadians": 0.0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": 0,
+        "steerRadians": 0.0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": 0,
+        "steerRadians": 0.0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": 0.06,
+        "steerRadians": 0.0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 58,
+        "bodyTyreParts": {
+          "LOD2_BODY_Ionic silver white": 49,
+          "LOD2_BODY_Satin exposed carbon": 9
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": 0.06,
+        "steerRadians": 0.0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 55,
+        "bodyTyreParts": {
+          "LOD2_BODY_Ionic silver white": 51,
+          "LOD2_BODY_Satin exposed carbon": 4
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": 0.06,
+        "steerRadians": 0.0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 58,
+        "bodyTyreParts": {
+          "LOD2_BODY_Ionic silver white": 49,
+          "LOD2_BODY_Satin exposed carbon": 9
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": 0.12,
+        "steerRadians": 0.0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 65,
+        "bodyTyreParts": {
+          "LOD2_BODY_Ionic silver white": 59,
+          "LOD2_BODY_Satin exposed carbon": 6
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": 0.12,
+        "steerRadians": 0.0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 68,
+        "bodyTyreParts": {
+          "LOD2_BODY_Ionic silver white": 64,
+          "LOD2_BODY_Satin exposed carbon": 4
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": 0.12,
+        "steerRadians": 0.0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 65,
+        "bodyTyreParts": {
+          "LOD2_BODY_Ionic silver white": 59,
+          "LOD2_BODY_Satin exposed carbon": 6
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": 0.16,
+        "steerRadians": 0.0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 99,
+        "bodyTyreParts": {
+          "LOD2_BODY_Ionic silver white": 86,
+          "LOD2_BODY_Satin exposed carbon": 10,
+          "LOD2_BODY_Electric blue accent": 3
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": 0.16,
+        "steerRadians": 0.0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 101,
+        "bodyTyreParts": {
+          "LOD2_BODY_Ionic silver white": 93,
+          "LOD2_BODY_Satin exposed carbon": 8
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": 0.16,
+        "steerRadians": 0.0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 100,
+        "bodyTyreParts": {
+          "LOD2_BODY_Ionic silver white": 87,
+          "LOD2_BODY_Satin exposed carbon": 10,
+          "LOD2_BODY_Electric blue accent": 3
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": -0.22,
+        "steerRadians": 0.0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": -0.22,
+        "steerRadians": 0.0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": -0.22,
+        "steerRadians": 0.0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": -0.1,
+        "steerRadians": 0.0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": -0.1,
+        "steerRadians": 0.0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": -0.1,
+        "steerRadians": 0.0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": 0,
+        "steerRadians": 0.0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": 0,
+        "steerRadians": 0.0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": 0,
+        "steerRadians": 0.0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": 0.06,
+        "steerRadians": 0.0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 53,
+        "bodyTyreParts": {
+          "LOD2_BODY_Ionic silver white": 48,
+          "LOD2_BODY_Satin exposed carbon": 5
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": 0.06,
+        "steerRadians": 0.0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 51,
+        "bodyTyreParts": {
+          "LOD2_BODY_Ionic silver white": 47,
+          "LOD2_BODY_Satin exposed carbon": 4
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": 0.06,
+        "steerRadians": 0.0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 53,
+        "bodyTyreParts": {
+          "LOD2_BODY_Ionic silver white": 48,
+          "LOD2_BODY_Satin exposed carbon": 5
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": 0.12,
+        "steerRadians": 0.0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 60,
+        "bodyTyreParts": {
+          "LOD2_BODY_Ionic silver white": 57,
+          "LOD2_BODY_Satin exposed carbon": 3
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": 0.12,
+        "steerRadians": 0.0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 65,
+        "bodyTyreParts": {
+          "LOD2_BODY_Ionic silver white": 60,
+          "LOD2_BODY_Satin exposed carbon": 5
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": 0.12,
+        "steerRadians": 0.0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 60,
+        "bodyTyreParts": {
+          "LOD2_BODY_Ionic silver white": 57,
+          "LOD2_BODY_Satin exposed carbon": 3
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": 0.16,
+        "steerRadians": 0.0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 99,
+        "bodyTyreParts": {
+          "LOD2_BODY_Ionic silver white": 91,
+          "LOD2_BODY_Satin exposed carbon": 8
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": 0.16,
+        "steerRadians": 0.0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 105,
+        "bodyTyreParts": {
+          "LOD2_BODY_Ionic silver white": 91,
+          "LOD2_BODY_Satin exposed carbon": 11,
+          "LOD2_BODY_Electric blue accent": 3
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": 0.16,
+        "steerRadians": 0.0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 99,
+        "bodyTyreParts": {
+          "LOD2_BODY_Ionic silver white": 91,
+          "LOD2_BODY_Satin exposed carbon": 8
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      }
+    ],
+    "total": 144,
+    "bodyTyreOverlapPoses": 54,
+    "bodyCaliperOverlapPoses": 0,
+    "tyreCaliperOverlapPoses": 0
+  },
+  "BMW-i8-original-v1.glb": {
+    "sha256": "c9ed4b47a752472227bae7e7b6c40c97e73030df2ad830343f3563d3a9d9a23b",
+    "meshCount": 28,
+    "triangles": 94304,
+    "frontToRearAxleM": 2.799999952316284,
+    "centers": {
+      "FL": [
+        -1.399999976158142,
+        -0.8220000267028809,
+        0.351500004529953
+      ],
+      "FR": [
+        -1.399999976158142,
+        0.8220000267028809,
+        0.351500004529953
+      ],
+      "RL": [
+        1.399999976158142,
+        -0.8604999780654907,
+        0.35074999928474426
+      ],
+      "RR": [
+        1.399999976158142,
+        0.8604999780654907,
+        0.35074999928474426
+      ]
+    },
+    "poses": [
+      {
+        "wheel": "FL",
+        "travelM": -0.22,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.22,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.22,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.22,
+        "steerRadians": 0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.22,
+        "steerRadians": 0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.22,
+        "steerRadians": 0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.22,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.22,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.22,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.1,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.1,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.1,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.1,
+        "steerRadians": 0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.1,
+        "steerRadians": 0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.1,
+        "steerRadians": 0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.1,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.1,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": -0.1,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0,
+        "steerRadians": 0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0,
+        "steerRadians": 0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0,
+        "steerRadians": 0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.06,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 0,
+        "bodyTyrePairs": 6,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 6
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.06,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 6,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 6
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.06,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 6,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 6
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.06,
+        "steerRadians": 0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.06,
+        "steerRadians": 0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.06,
+        "steerRadians": 0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.06,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 0,
+        "bodyTyrePairs": 5,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 5
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.06,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 5,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 5
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.06,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 5,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 5
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.12,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 0,
+        "bodyTyrePairs": 126,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 22,
+          "BATCH_BODY_Ionic silver white": 104
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.12,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 126,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 22,
+          "BATCH_BODY_Ionic silver white": 104
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.12,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 126,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 22,
+          "BATCH_BODY_Ionic silver white": 104
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.12,
+        "steerRadians": 0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 188,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 93,
+          "BATCH_BODY_Ionic silver white": 95
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.12,
+        "steerRadians": 0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 188,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 93,
+          "BATCH_BODY_Ionic silver white": 95
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.12,
+        "steerRadians": 0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 188,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 93,
+          "BATCH_BODY_Ionic silver white": 95
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.12,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 0,
+        "bodyTyrePairs": 115,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 12,
+          "BATCH_BODY_Ionic silver white": 103
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.12,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 115,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 12,
+          "BATCH_BODY_Ionic silver white": 103
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.12,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 115,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 12,
+          "BATCH_BODY_Ionic silver white": 103
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.16,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 0,
+        "bodyTyrePairs": 189,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 18,
+          "BATCH_BODY_Ionic silver white": 171
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.16,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 189,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 18,
+          "BATCH_BODY_Ionic silver white": 171
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.16,
+        "steerRadians": -0.455752889836695,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 189,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 18,
+          "BATCH_BODY_Ionic silver white": 171
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.16,
+        "steerRadians": 0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 274,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 94,
+          "BATCH_BODY_Ionic silver white": 180
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.16,
+        "steerRadians": 0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 274,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 94,
+          "BATCH_BODY_Ionic silver white": 180
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.16,
+        "steerRadians": 0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 274,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 94,
+          "BATCH_BODY_Ionic silver white": 180
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.16,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 0,
+        "bodyTyrePairs": 187,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 165,
+          "BATCH_BODY_Satin exposed carbon": 22
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.16,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 187,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 165,
+          "BATCH_BODY_Satin exposed carbon": 22
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FL",
+        "travelM": 0.16,
+        "steerRadians": 0.6027950327984003,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 187,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 165,
+          "BATCH_BODY_Satin exposed carbon": 22
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.22,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.22,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.22,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.22,
+        "steerRadians": 0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.22,
+        "steerRadians": 0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.22,
+        "steerRadians": 0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.22,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.22,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.22,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.1,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.1,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.1,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.1,
+        "steerRadians": 0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.1,
+        "steerRadians": 0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.1,
+        "steerRadians": 0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.1,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.1,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": -0.1,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0,
+        "steerRadians": 0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0,
+        "steerRadians": 0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0,
+        "steerRadians": 0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.06,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 0,
+        "bodyTyrePairs": 6,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 6
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.06,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 6,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 6
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.06,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 6,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 6
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.06,
+        "steerRadians": 0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.06,
+        "steerRadians": 0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.06,
+        "steerRadians": 0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.06,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 0,
+        "bodyTyrePairs": 5,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 5
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.06,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 5,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 5
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.06,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 5,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 5
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.12,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 0,
+        "bodyTyrePairs": 122,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 110,
+          "BATCH_BODY_Satin exposed carbon": 12
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.12,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 122,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 110,
+          "BATCH_BODY_Satin exposed carbon": 12
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.12,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 122,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 110,
+          "BATCH_BODY_Satin exposed carbon": 12
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.12,
+        "steerRadians": 0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 188,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 92,
+          "BATCH_BODY_Ionic silver white": 96
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.12,
+        "steerRadians": 0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 188,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 92,
+          "BATCH_BODY_Ionic silver white": 96
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.12,
+        "steerRadians": 0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 188,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 92,
+          "BATCH_BODY_Ionic silver white": 96
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.12,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 0,
+        "bodyTyrePairs": 120,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 98,
+          "BATCH_BODY_Satin exposed carbon": 22
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.12,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 120,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 98,
+          "BATCH_BODY_Satin exposed carbon": 22
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.12,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 120,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 98,
+          "BATCH_BODY_Satin exposed carbon": 22
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.16,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 0,
+        "bodyTyrePairs": 197,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 176,
+          "BATCH_BODY_Satin exposed carbon": 21
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.16,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 197,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 176,
+          "BATCH_BODY_Satin exposed carbon": 21
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.16,
+        "steerRadians": -0.6027950327984003,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 197,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 176,
+          "BATCH_BODY_Satin exposed carbon": 21
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.16,
+        "steerRadians": 0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 272,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 180,
+          "BATCH_BODY_Satin exposed carbon": 92
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.16,
+        "steerRadians": 0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 272,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 180,
+          "BATCH_BODY_Satin exposed carbon": 92
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.16,
+        "steerRadians": 0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 272,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 180,
+          "BATCH_BODY_Satin exposed carbon": 92
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.16,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 0,
+        "bodyTyrePairs": 183,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 164,
+          "BATCH_BODY_Satin exposed carbon": 19
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.16,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 183,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 164,
+          "BATCH_BODY_Satin exposed carbon": 19
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "FR",
+        "travelM": 0.16,
+        "steerRadians": 0.455752889836695,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 183,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 164,
+          "BATCH_BODY_Satin exposed carbon": 19
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": -0.22,
+        "steerRadians": 0.0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": -0.22,
+        "steerRadians": 0.0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": -0.22,
+        "steerRadians": 0.0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": -0.1,
+        "steerRadians": 0.0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": -0.1,
+        "steerRadians": 0.0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": -0.1,
+        "steerRadians": 0.0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": 0,
+        "steerRadians": 0.0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": 0,
+        "steerRadians": 0.0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": 0,
+        "steerRadians": 0.0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": 0.06,
+        "steerRadians": 0.0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 122,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 28,
+          "BATCH_BODY_Ionic silver white": 94
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": 0.06,
+        "steerRadians": 0.0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 122,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 28,
+          "BATCH_BODY_Ionic silver white": 94
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": 0.06,
+        "steerRadians": 0.0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 122,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 28,
+          "BATCH_BODY_Ionic silver white": 94
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": 0.12,
+        "steerRadians": 0.0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 185,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 175,
+          "BATCH_BODY_Satin exposed carbon": 10
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": 0.12,
+        "steerRadians": 0.0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 186,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 176,
+          "BATCH_BODY_Satin exposed carbon": 10
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": 0.12,
+        "steerRadians": 0.0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 185,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 175,
+          "BATCH_BODY_Satin exposed carbon": 10
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": 0.16,
+        "steerRadians": 0.0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 297,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 22,
+          "BATCH_BODY_Ionic silver white": 273,
+          "BATCH_BODY_Electric blue accent": 2
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": 0.16,
+        "steerRadians": 0.0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 297,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 22,
+          "BATCH_BODY_Ionic silver white": 273,
+          "BATCH_BODY_Electric blue accent": 2
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RL",
+        "travelM": 0.16,
+        "steerRadians": 0.0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 297,
+        "bodyTyreParts": {
+          "BATCH_BODY_Satin exposed carbon": 22,
+          "BATCH_BODY_Ionic silver white": 273,
+          "BATCH_BODY_Electric blue accent": 2
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": -0.22,
+        "steerRadians": 0.0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": -0.22,
+        "steerRadians": 0.0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": -0.22,
+        "steerRadians": 0.0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": -0.1,
+        "steerRadians": 0.0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": -0.1,
+        "steerRadians": 0.0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": -0.1,
+        "steerRadians": 0.0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": 0,
+        "steerRadians": 0.0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": 0,
+        "steerRadians": 0.0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": 0,
+        "steerRadians": 0.0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 0,
+        "bodyTyreParts": {},
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": 0.06,
+        "steerRadians": 0.0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 122,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 93,
+          "BATCH_BODY_Satin exposed carbon": 29
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": 0.06,
+        "steerRadians": 0.0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 123,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 94,
+          "BATCH_BODY_Satin exposed carbon": 29
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": 0.06,
+        "steerRadians": 0.0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 122,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 93,
+          "BATCH_BODY_Satin exposed carbon": 29
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": 0.12,
+        "steerRadians": 0.0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 185,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 175,
+          "BATCH_BODY_Satin exposed carbon": 10
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": 0.12,
+        "steerRadians": 0.0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 185,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 175,
+          "BATCH_BODY_Satin exposed carbon": 10
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": 0.12,
+        "steerRadians": 0.0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 185,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 175,
+          "BATCH_BODY_Satin exposed carbon": 10
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": 0.16,
+        "steerRadians": 0.0,
+        "spinRadians": 0,
+        "bodyTyrePairs": 297,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 272,
+          "BATCH_BODY_Satin exposed carbon": 23,
+          "BATCH_BODY_Electric blue accent": 2
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": 0.16,
+        "steerRadians": 0.0,
+        "spinRadians": 0.7853981633974483,
+        "bodyTyrePairs": 297,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 272,
+          "BATCH_BODY_Satin exposed carbon": 23,
+          "BATCH_BODY_Electric blue accent": 2
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      },
+      {
+        "wheel": "RR",
+        "travelM": 0.16,
+        "steerRadians": 0.0,
+        "spinRadians": 1.5707963267948966,
+        "bodyTyrePairs": 297,
+        "bodyTyreParts": {
+          "BATCH_BODY_Ionic silver white": 272,
+          "BATCH_BODY_Satin exposed carbon": 23,
+          "BATCH_BODY_Electric blue accent": 2
+        },
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 0
+      }
+    ],
+    "total": 144,
+    "bodyTyreOverlapPoses": 66,
+    "bodyCaliperOverlapPoses": 0,
+    "tyreCaliperOverlapPoses": 0
+  }
+}

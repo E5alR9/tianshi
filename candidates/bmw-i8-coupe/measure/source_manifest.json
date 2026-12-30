@@ -1,0 +1,20 @@
+{
+  "slack_archive": "i8-Coupe-original-Grok-handoff.zip",
+  "slack_archive_sha256": "c87acef857c33eb39e2a218b2338e822fb09c8a2bfc4a41338d14be3f657b60a",
+  "drive_archive": "04_Original-BMW-classic-and-i8_5-models.zip",
+  "drive_archive_sha256": "5830c62e550f73b2b1bbef61697427ee9e1d94e7161e10dadcdbc19bbc553d0d",
+  "comparison": "Slack 與 Drive 04 中的 i8 解壓內容逐檔相同",
+  "excluded": "09_Licensed-Artec-BMW-i8-Roadster-rigged.zip",
+  "base_commit": "7104ab9fa16b1f8a2e1c9ae71b407ffef2698b89",
+  "files": {
+    "source/BMW-i8-original-v1-LOD.glb": "d9c16cd0e55a235636c915c49d617b83db433c8d57f7daf9493cfc3ecd96c172",
+    "source/BMW-i8-original-v1-LOD2.glb": "0d617cf79e304943f25af06bb533db408b86d0b6821ce175675aca82b07fa25b",
+    "source/BMW-i8-original-v1-editable.glb": "827a4199e729a4e76617267669323adb3e8ba6d86105013fd63b1167f4540898",
+    "source/BMW-i8-original-v1.blend": "b93788e8a7f58c78677809a9cf910d144603e5f7c88d9e54887042bb583eab86",
+    "source/BMW-i8-original-v1.glb": "c9ed4b47a752472227bae7e7b6c40c97e73030df2ad830343f3563d3a9d9a23b",
+    "source/README.md": "5e00cdf942262e0dc4c591b8e9f5649122cd706b02d81d402a2673890777b4b6",
+    "source/build_i8.py": "8e38f6ec35614ae9c40a4fe941d24c10a3b2bac90cf3781b120d2804a7a00c04",
+    "source/jounce-qa.json": "6ed32886db16c7729aa479d4297dc10d8de82ad704516fe6b2731bbce938af2e",
+    "source/jounce_qa.py": "6174a20117b0bc297505b6d4a320b548ba4e37bf42d0973cbf32661bee917b5a"
+  }
+}

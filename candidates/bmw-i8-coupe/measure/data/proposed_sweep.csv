@@ -1,0 +1,13 @@
+lod,wheel,poses,collisions,continuous_colliding_steers,steering_cases,contact_bracket_checks,min_clearance_mm,min_compression_mm,min_steer_deg,min_batch,min_centroid_m
+near,FL,3051,0,0,27,54,10.98,40,34.538,BATCH_BODY_Satin exposed carbon,"[0.8986, -1.3238, 0.7555]"
+near,FR,3051,0,0,27,54,10.98,40,-34.538,BATCH_BODY_Satin exposed carbon,"[-0.8986, -1.3238, 0.7555]"
+near,RL,101,0,0,1,2,8.92,28,0.0,BATCH_BODY_Satin exposed carbon,"[0.9204, 1.3666, 0.7396]"
+near,RR,101,0,0,1,2,8.92,28,0.0,BATCH_BODY_Satin exposed carbon,"[-0.9204, 1.3666, 0.7396]"
+mid,FL,3051,0,0,27,54,9.86,40,34.538,BATCH_BODY_Satin exposed carbon,"[0.8984, -1.3149, 0.7537]"
+mid,FR,3051,0,0,27,54,9.86,40,-34.538,BATCH_BODY_Satin exposed carbon,"[-0.8984, -1.3149, 0.7537]"
+mid,RL,101,0,0,1,2,7.81,28,0.0,BATCH_BODY_Satin exposed carbon,"[0.9204, 1.367, 0.7396]"
+mid,RR,101,0,0,1,2,7.81,28,0.0,BATCH_BODY_Satin exposed carbon,"[-0.9204, 1.367, 0.7396]"
+far,FL,3051,0,0,27,54,8.89,40,34.538,LOD2_BODY_Satin exposed carbon,"[0.8986, -1.3238, 0.7555]"
+far,FR,3051,0,0,27,54,8.89,40,-34.538,LOD2_BODY_Satin exposed carbon,"[-0.8986, -1.3238, 0.7555]"
+far,RL,101,0,0,1,2,7.98,28,0.0,LOD2_BODY_Satin exposed carbon,"[0.9171, 1.5008, 0.7279]"
+far,RR,101,0,0,1,2,7.98,28,0.0,LOD2_BODY_Satin exposed carbon,"[-0.9171, 1.5008, 0.7279]"

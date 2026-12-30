@@ -1,0 +1,457 @@
+{
+ "conversions": {
+  "near": {
+   "file": "BMW-i8-near-engine.glb",
+   "sha256": "40ecce3c7cd37620825d7547cc62425be6332ca787b91120406c8b7d93e89b09",
+   "source_sha256": "c9ed4b47a752472227bae7e7b6c40c97e73030df2ad830343f3563d3a9d9a23b",
+   "max_coordinate_error_m": 0.0,
+   "materials_preserved": 14,
+   "binary_chunk_identical": true,
+   "hubs": {
+    "FL": [
+     0.8220000267028809,
+     -1.399999976158142,
+     0.351500004529953
+    ],
+    "FR": [
+     -0.8220000267028809,
+     -1.399999976158142,
+     0.351500004529953
+    ],
+    "RL": [
+     0.8604999780654907,
+     1.399999976158142,
+     0.35074999928474426
+    ],
+    "RR": [
+     -0.8604999780654907,
+     1.399999976158142,
+     0.35074999928474426
+    ]
+   },
+   "identical_to_delivered": true
+  },
+  "mid": {
+   "file": "BMW-i8-mid-engine.glb",
+   "sha256": "d01e33d3ebb8e3a383111d847ff178a3170eeb0c65c94a79a8e8f378d04ee9c1",
+   "source_sha256": "d9c16cd0e55a235636c915c49d617b83db433c8d57f7daf9493cfc3ecd96c172",
+   "max_coordinate_error_m": 0.0,
+   "materials_preserved": 14,
+   "binary_chunk_identical": true,
+   "hubs": {
+    "FL": [
+     0.8220000267028809,
+     -1.399999976158142,
+     0.351500004529953
+    ],
+    "FR": [
+     -0.8220000267028809,
+     -1.399999976158142,
+     0.351500004529953
+    ],
+    "RL": [
+     0.8604999780654907,
+     1.399999976158142,
+     0.35074999928474426
+    ],
+    "RR": [
+     -0.8604999780654907,
+     1.399999976158142,
+     0.35074999928474426
+    ]
+   },
+   "identical_to_delivered": true
+  },
+  "far": {
+   "file": "BMW-i8-far-engine.glb",
+   "sha256": "e726414b40285ceb6da1fcc7c964884143b96f273f9e84a87fd9156944195dcc",
+   "source_sha256": "0d617cf79e304943f25af06bb533db408b86d0b6821ce175675aca82b07fa25b",
+   "max_coordinate_error_m": 0.0,
+   "materials_preserved": 14,
+   "binary_chunk_identical": true,
+   "hubs": {
+    "FL": [
+     0.8220000267028809,
+     -1.399999976158142,
+     0.351500004529953
+    ],
+    "FR": [
+     -0.8220000267028809,
+     -1.399999976158142,
+     0.351500004529953
+    ],
+    "RL": [
+     0.8604999780654907,
+     1.399999976158142,
+     0.35074999928474426
+    ],
+    "RR": [
+     -0.8604999780654907,
+     1.399999976158142,
+     0.35074999928474426
+    ]
+   },
+   "identical_to_delivered": true
+  }
+ },
+ "sweep": [
+  {
+   "lod": "near",
+   "wheel": "FL",
+   "poses": 3051,
+   "collisions": 0,
+   "continuous_colliding_steers": 0,
+   "steering_cases": 27,
+   "contact_bracket_checks": 54,
+   "min_clearance_mm": 10.98,
+   "min_compression_mm": 40,
+   "min_steer_deg": 34.538,
+   "min_location": {
+    "batch": "BATCH_BODY_Satin exposed carbon",
+    "centroid_m": [
+     0.8986,
+     -1.3238,
+     0.7555
+    ]
+   }
+  },
+  {
+   "lod": "near",
+   "wheel": "FR",
+   "poses": 3051,
+   "collisions": 0,
+   "continuous_colliding_steers": 0,
+   "steering_cases": 27,
+   "contact_bracket_checks": 54,
+   "min_clearance_mm": 10.98,
+   "min_compression_mm": 40,
+   "min_steer_deg": -34.538,
+   "min_location": {
+    "batch": "BATCH_BODY_Satin exposed carbon",
+    "centroid_m": [
+     -0.8986,
+     -1.3238,
+     0.7555
+    ]
+   }
+  },
+  {
+   "lod": "near",
+   "wheel": "RL",
+   "poses": 101,
+   "collisions": 0,
+   "continuous_colliding_steers": 0,
+   "steering_cases": 1,
+   "contact_bracket_checks": 2,
+   "min_clearance_mm": 8.92,
+   "min_compression_mm": 28,
+   "min_steer_deg": 0.0,
+   "min_location": {
+    "batch": "BATCH_BODY_Satin exposed carbon",
+    "centroid_m": [
+     0.9204,
+     1.3666,
+     0.7396
+    ]
+   }
+  },
+  {
+   "lod": "near",
+   "wheel": "RR",
+   "poses": 101,
+   "collisions": 0,
+   "continuous_colliding_steers": 0,
+   "steering_cases": 1,
+   "contact_bracket_checks": 2,
+   "min_clearance_mm": 8.92,
+   "min_compression_mm": 28,
+   "min_steer_deg": 0.0,
+   "min_location": {
+    "batch": "BATCH_BODY_Satin exposed carbon",
+    "centroid_m": [
+     -0.9204,
+     1.3666,
+     0.7396
+    ]
+   }
+  },
+  {
+   "lod": "mid",
+   "wheel": "FL",
+   "poses": 3051,
+   "collisions": 0,
+   "continuous_colliding_steers": 0,
+   "steering_cases": 27,
+   "contact_bracket_checks": 54,
+   "min_clearance_mm": 9.86,
+   "min_compression_mm": 40,
+   "min_steer_deg": 34.538,
+   "min_location": {
+    "batch": "BATCH_BODY_Satin exposed carbon",
+    "centroid_m": [
+     0.8984,
+     -1.3149,
+     0.7537
+    ]
+   }
+  },
+  {
+   "lod": "mid",
+   "wheel": "FR",
+   "poses": 3051,
+   "collisions": 0,
+   "continuous_colliding_steers": 0,
+   "steering_cases": 27,
+   "contact_bracket_checks": 54,
+   "min_clearance_mm": 9.86,
+   "min_compression_mm": 40,
+   "min_steer_deg": -34.538,
+   "min_location": {
+    "batch": "BATCH_BODY_Satin exposed carbon",
+    "centroid_m": [
+     -0.8984,
+     -1.3149,
+     0.7537
+    ]
+   }
+  },
+  {
+   "lod": "mid",
+   "wheel": "RL",
+   "poses": 101,
+   "collisions": 0,
+   "continuous_colliding_steers": 0,
+   "steering_cases": 1,
+   "contact_bracket_checks": 2,
+   "min_clearance_mm": 7.81,
+   "min_compression_mm": 28,
+   "min_steer_deg": 0.0,
+   "min_location": {
+    "batch": "BATCH_BODY_Satin exposed carbon",
+    "centroid_m": [
+     0.9204,
+     1.367,
+     0.7396
+    ]
+   }
+  },
+  {
+   "lod": "mid",
+   "wheel": "RR",
+   "poses": 101,
+   "collisions": 0,
+   "continuous_colliding_steers": 0,
+   "steering_cases": 1,
+   "contact_bracket_checks": 2,
+   "min_clearance_mm": 7.81,
+   "min_compression_mm": 28,
+   "min_steer_deg": 0.0,
+   "min_location": {
+    "batch": "BATCH_BODY_Satin exposed carbon",
+    "centroid_m": [
+     -0.9204,
+     1.367,
+     0.7396
+    ]
+   }
+  },
+  {
+   "lod": "far",
+   "wheel": "FL",
+   "poses": 3051,
+   "collisions": 0,
+   "continuous_colliding_steers": 0,
+   "steering_cases": 27,
+   "contact_bracket_checks": 54,
+   "min_clearance_mm": 8.89,
+   "min_compression_mm": 40,
+   "min_steer_deg": 34.538,
+   "min_location": {
+    "batch": "LOD2_BODY_Satin exposed carbon",
+    "centroid_m": [
+     0.8986,
+     -1.3238,
+     0.7555
+    ]
+   }
+  },
+  {
+   "lod": "far",
+   "wheel": "FR",
+   "poses": 3051,
+   "collisions": 0,
+   "continuous_colliding_steers": 0,
+   "steering_cases": 27,
+   "contact_bracket_checks": 54,
+   "min_clearance_mm": 8.89,
+   "min_compression_mm": 40,
+   "min_steer_deg": -34.538,
+   "min_location": {
+    "batch": "LOD2_BODY_Satin exposed carbon",
+    "centroid_m": [
+     -0.8986,
+     -1.3238,
+     0.7555
+    ]
+   }
+  },
+  {
+   "lod": "far",
+   "wheel": "RL",
+   "poses": 101,
+   "collisions": 0,
+   "continuous_colliding_steers": 0,
+   "steering_cases": 1,
+   "contact_bracket_checks": 2,
+   "min_clearance_mm": 7.98,
+   "min_compression_mm": 28,
+   "min_steer_deg": 0.0,
+   "min_location": {
+    "batch": "LOD2_BODY_Satin exposed carbon",
+    "centroid_m": [
+     0.9171,
+     1.5008,
+     0.7279
+    ]
+   }
+  },
+  {
+   "lod": "far",
+   "wheel": "RR",
+   "poses": 101,
+   "collisions": 0,
+   "continuous_colliding_steers": 0,
+   "steering_cases": 1,
+   "contact_bracket_checks": 2,
+   "min_clearance_mm": 7.98,
+   "min_compression_mm": 28,
+   "min_steer_deg": 0.0,
+   "min_location": {
+    "batch": "LOD2_BODY_Satin exposed carbon",
+    "centroid_m": [
+     -0.9171,
+     1.5008,
+     0.7279
+    ]
+   }
+  }
+ ],
+ "assets": {
+  "near": {
+   "triangles": 94304,
+   "unique_positions": 48452,
+   "degenerate_triangles": 1404,
+   "finite": true,
+   "bounds_min": [
+    -1.04,
+    -2.3445,
+    0.0
+   ],
+   "bounds_max": [
+    1.04,
+    2.3445,
+    1.293
+   ]
+  },
+  "mid": {
+   "triangles": 45102,
+   "unique_positions": 24848,
+   "degenerate_triangles": 1044,
+   "finite": true,
+   "bounds_min": [
+    -1.04,
+    -2.34451,
+    -0.001075
+   ],
+   "bounds_max": [
+    1.04,
+    2.344506,
+    1.293
+   ]
+  },
+  "far": {
+   "triangles": 22363,
+   "unique_positions": 14756,
+   "degenerate_triangles": 756,
+   "finite": true,
+   "bounds_min": [
+    -1.02175,
+    -2.344515,
+    -0.001675
+   ],
+   "bounds_max": [
+    1.02175,
+    2.344593,
+    1.293
+   ]
+  }
+ },
+ "mechanical": {
+  "near": {
+   "proposed": {
+    "poses": 60,
+    "body_caliper": 0,
+    "body_tyre": 0,
+    "body_rim": 0,
+    "body_disc": 0,
+    "tyre_caliper": 0,
+    "rim_caliper": 0,
+    "disc_caliper": 60
+   },
+   "all": {
+    "poses": 132,
+    "body_caliper": 0,
+    "body_tyre": 46,
+    "body_rim": 24,
+    "body_disc": 0,
+    "tyre_caliper": 0,
+    "rim_caliper": 0,
+    "disc_caliper": 132
+   }
+  },
+  "mid": {
+   "proposed": {
+    "poses": 60,
+    "body_caliper": 0,
+    "body_tyre": 0,
+    "body_rim": 0,
+    "body_disc": 0,
+    "tyre_caliper": 0,
+    "rim_caliper": 60,
+    "disc_caliper": 60
+   },
+   "all": {
+    "poses": 132,
+    "body_caliper": 0,
+    "body_tyre": 46,
+    "body_rim": 12,
+    "body_disc": 0,
+    "tyre_caliper": 0,
+    "rim_caliper": 132,
+    "disc_caliper": 132
+   }
+  },
+  "far": {
+   "proposed": {
+    "poses": 60,
+    "body_caliper": 0,
+    "body_tyre": 0,
+    "body_rim": 0,
+    "body_disc": 0,
+    "tyre_caliper": 0,
+    "rim_caliper": 10,
+    "disc_caliper": 60
+   },
+   "all": {
+    "poses": 132,
+    "body_caliper": 0,
+    "body_tyre": 39,
+    "body_rim": 16,
+    "body_disc": 0,
+    "tyre_caliper": 0,
+    "rim_caliper": 22,
+    "disc_caliper": 132
+   }
+  }
+ }
+}
