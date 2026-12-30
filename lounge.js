@@ -192,14 +192,14 @@ const lounge=(()=>{
   const me=r.players.find(p=>p.id===id);
   const host=r.host===id;
   const trackInfo=tracks[r.track];
-  const cruise=r.mode===3;
+  const cruise=r.mode===3,pending=ended&&r.phase!=='results';
   const players=[...r.players];
   const active=players.filter(p=>p.online);
   const allReady=active.length>=2&&players.every(p=>p.online&&(p.ready||p.id===r.host));
   if(ended&&!cruise)players.sort((a,b)=>(a.rank||Infinity)-(b.rank||Infinity)||(a.finish??Infinity)-(b.finish??Infinity));
   function row(p){
    const rank=ended&&!cruise?`<b class="netRank">${Number.isInteger(p.rank)&&p.rank>0?p.rank:'–'}</b>`:'';
-   const state=ended?(cruise?(p.dnf?'已離開':'已結束'):(p.dnf||p.finish==null?'未完賽':fmt(p.finish))):
+   const state=ended?(cruise?(p.dnf?'已離開':'已結束'):(p.dnf?'未完成 (DNF)':p.finish==null?(pending?'比賽中':'未完成'):fmt(p.finish))):
     !p.online?'離線':r.quick?'已加入':p.id===r.host?'房主':p.ready?'已準備':'準備中';
    const lit=ended?p.rank===1&&!cruise:p.online&&(p.ready||r.quick||p.id===r.host);
    return `<div role="listitem" class="netDriver${p.id===id?' netSelf':''}">${rank}${driver(p.livery)}${p.id===id?'<em>你</em>':''}<span class="netState${lit?' lit':''}">${state}</span></div>`;
@@ -209,7 +209,7 @@ const lounge=(()=>{
   const tied=Number.isFinite(best?.time)&&r.leaders.some(entry=>entry.time===best.time&&entry.plate!==best.plate);
   const record=Number.isFinite(best?.time)?'<div class="netHint">賽道最快單圈　'+(tied?'並列':esc(best.plate))+'　'+fmt(best.time)+'</div>':'';
   const action=ended?'再來一場':host?(cruise?'出發巡航':'開始競速'):me?.ready?'取消準備':'準備就緒';
-  const actionButton=!ended&&r.quick?'':`<button class="primary" id="netGo" ${!ended&&host&&!allReady?'disabled':''}>${action}</button>`;
+  const actionButton=pending||!ended&&r.quick?'':`<button class="primary" id="netGo" ${!ended&&host&&!allReady?'disabled':''}>${action}</button>`;
   const invite=!ended&&!r.quick?`
     <div class="netShare">
      <button id="netCopy" aria-label="複製房號">房號 <strong>${clean(r.code)}</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg></button>
@@ -230,7 +230,7 @@ const lounge=(()=>{
     ${invite}
     ${envBlock}
     <div class="netList${players.length>4?' netFullGrid':''}" data-code="${clean(r.code)}" role="list" aria-label="車手名單">${players.map(row).join('')}</div>
-    ${ended?record:`<div class="netHint" role="status">${hint}</div>`}
+    ${ended?(pending?'<div class="netHint">其他車手仍在比賽，實際通過終點才更新成績。</div>':record):`<div class="netHint" role="status">${hint}</div>`}
     <div class="actions"><button class="secondary" id="netLeave">${!ended&&r.quick?'取消配對':'離開房間'}</button>${actionButton}</div>`,null,ended?'':'room');
   $('panel').querySelector('.netList').scrollTop=scroll;
   const body=$('panel').querySelector('.netScrollBody');if(body)body.scrollTop=bodyScroll;

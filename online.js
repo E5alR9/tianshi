@@ -55,7 +55,7 @@ const online=(()=>{
   lounge.open()
  }
  function practice(){
-  const worker=new SharedWorker('practice-worker.js?v=d8c515ff6ca79b99','tianshi-v5-d8c515ff6ca79b99'),port=worker.port;
+  const worker=new SharedWorker('practice-worker.js?v=3ac192b776ef2dc8','tianshi-v5-3ac192b776ef2dc8'),port=worker.port;
   const sock={worker,readyState:0,send:s=>port.postMessage(s),close(){port.close();this.readyState=3}};
   worker.onerror=()=>sock.onclose?.({code:4100});
   port.onmessage=({data})=>typeof data==='string'?sock.onmessage({data}):sock.onclose(data);
@@ -78,7 +78,7 @@ const online=(()=>{
   if(!identity)return fail(local?'內部連線測試無法啟動，請重新整理網頁。':'無法連上賽道伺服器，請稍後再試。',true);
   if(!until)until=Date.now()+30000;
   if(Date.now()>=until)return fail(messages.EXPIRED);
-  if(sim?.online&&(state==='racing'||state==='loading'))note('連線中斷，正在重連…');
+  if(sim?.online&&(state==='racing'||state==='loading'||state==='finish'&&sim.onlinePostFinish))note('連線中斷，正在重連…');
   else lounge.busy('正在重新連線…');
   const delay=min(3000,350*2**attempt++)*(.8+Math.random()*.4);
   retry=setTimeout(dial,min(delay,max(0,until-Date.now())))
@@ -93,7 +93,7 @@ const online=(()=>{
   handTimer=setTimeout(()=>{if(wire===w)lost(0)},until?min(7000,max(1,until-Date.now())):7000);
   w.onopen=()=>{
    if(w!==wire)return;
-   send({...hello,t:'hello',environmentProtocol:1,loadingProtocol:1,...(rigidTransport()?{compact:1}:{})});alive=Date.now();send({t:'ping',at:alive,ts:alive});
+   send({...hello,t:'hello',environmentProtocol:1,loadingProtocol:1,postFinishProtocol:1,...(rigidTransport()?{compact:1}:{})});alive=Date.now();send({t:'ping',at:alive,ts:alive});
    timer=setInterval(()=>{
     if(Date.now()-alive>9500)return lost(0);
     const stamp=Date.now();send({t:'ping',at:stamp,ts:stamp});remember()
@@ -164,7 +164,12 @@ const online=(()=>{
      sim.cars=sim.cars.filter(c=>d.players.some(p=>p.id===c.pid));
      sim.cars.forEach((c,i)=>{let p=d.players.find(p=>p.id===c.pid);c.i=i;c.offline=!p.online;c.dnf=p.dnf})
     }
+    if(me.finish!=null&&d.postFinishVersion===1&&sim?.online&&state==='racing'&&!sim.rigidRemote)beginOnlinePost(d,me);
+    else if(sim?.onlinePostFinish&&state==='finish')lounge.results(d,id);
    }else if(d.phase==='results'){
+    if((!sim?.online||sim.round!==d.round)&&d.postFinishVersion===1&&me.finish!=null&&!rigidTransport()){enter(d,me);return}
+    if(state==='loading'&&d.postFinishVersion===1&&me.finish!=null)return;
+    if(sim?.online&&d.postFinishVersion===1&&!sim.rigidRemote&&me.finish!=null&&state==='racing')beginOnlinePost(d,me);
     if(sim?.online&&state==='racing'){
      if(me.finish!=null&&!local){
       pref.total++;if(me.rank===1)pref.wins++;
@@ -176,14 +181,14 @@ const online=(()=>{
     note('');lounge.results(d,id)
    }
   }
-  if(d.t==='frame'&&sim?.online&&sim.rigidRemote&&d.round===sim.round&&state==='racing'&&Array.isArray(d.players)){
+  if(d.t==='frame'&&sim?.online&&sim.rigidRemote&&d.round===sim.round&&(state==='racing'||state==='finish'&&sim.onlinePostFinish)&&Array.isArray(d.players)){
    const last=rigFrames.at(-1);
    if(last&&d.tick<last.tick)return;
    if(last&&d.ts>last.ts)framePeriod=mix(framePeriod,limit(d.ts-last.ts,20,300),.17);
    d.byId=new Map(d.players.map(p=>[p.id,p]));rigFrames.push(d);if(rigFrames.length>12)rigFrames.shift();room.endAt=d.endAt??room.endAt;
    return
   }
-  if(d.t==='frame'&&sim?.online&&d.round===sim.round&&state==='racing'){
+  if(d.t==='frame'&&sim?.online&&d.round===sim.round&&(state==='racing'||state==='finish'&&sim.onlinePostFinish)){
    if(goal){
     if(d.ts<=goal.ts)return;
     const gap=limit(d.ts-goal.ts,16,650);
@@ -192,6 +197,17 @@ const online=(()=>{
    d.byId=new Map(d.cars.map(v=>[v[0],v]));room.endAt=d.endAt;
    buffer.push(d);if(buffer.length>8)buffer.shift();goal=d
   }
+ }
+ function beginOnlinePost(d,me){
+  const s=sim;if(!s?.online||s.onlinePostFinish||me.finish==null)return;
+  s.me.finish=me.finish;s.over=true;s.rank=me.rank;s.onlinePostFinish=true;s.postFinish=true;s.postElapsed=0;s.finishCamera=null;
+  if(!local){
+   const stamp='tianshi.post-result.'+identity.code+'.'+d.round+'.'+identity.id;let recorded=false;
+   try{recorded=sessionStorage.getItem(stamp)==='1';if(!recorded)sessionStorage.setItem(stamp,'1')}catch{}
+   if(!recorded){pref.total++;if(me.rank===1)pref.wins++;pref.bests[d.track]=min(pref.bests[d.track]??Infinity,me.finish);pref.top=max(pref.top,round(s.top*3.6));pref.jumps+=s.jumps;persist()}
+  }
+  state='finish';radio.dim();soundFrame();clearKeys();sfx('win');document.body.classList.add('post-finish');
+  lounge.results(d,identity.id)
  }
  function validatedEnvironment(e){return e&&['dawn','day','sunset','night'].includes(e.time)&&['clear','cloudy','rain','fog'].includes(e.weather)&&Number.isInteger(e.seed)&&e.seed>=0&&e.seed<=0xffffffff?{time:e.time,weather:e.weather,seed:e.seed}:null}
  function onlineRace(d,me){
@@ -207,7 +223,11 @@ const online=(()=>{
   seq=lastSend=accum=0;lastSent='';buffer=[];rigFrames=[];goal=null;
   return s
  }
- function enter(d,me){const s=onlineRace(d,me);startRace(s,null,null,null,true).then(p=>{if(p&&room?.phase==='race'&&room.round===d.round)activatePreparedRace(p,limit((room.startAt-now())*.001,0,3))})}
+ function enter(d,me){const s=onlineRace(d,me);startRace(s,null,null,null,true).then(p=>{
+  if(!p||room?.round!==d.round||!['race','results'].includes(room.phase))return;
+  const current=room.players.find(q=>q.id===identity?.id);
+  if(activatePreparedRace(p,room.phase==='results'?0:limit((room.startAt-now())*.001,0,3))&&current?.finish!=null&&room.postFinishVersion===1&&!s.rigidRemote)beginOnlinePost(room,current)
+ })}
  function prepareRound(d,me){
   const code=d.code||identity.code;
   if(!preparedRound||preparedRound.round!==d.round||preparedRound.code!==code){
@@ -225,18 +245,20 @@ const online=(()=>{
  const fields={6:'x',7:'v',8:'y',9:'slip',10:'rack',11:'lean',12:'ramp',13:'turbo',14:'drift',15:'heave',16:'climb',21:'burst',22:'lateral',23:'steering',24:'sliding',25:'rpm',26:'shift',27:'hit',28:'air'};
  function other(s,c,a,b,k,lead,dt,visibility,stamp,expiry){
   a=a||b;b=b||a;if(!b)return;
+  const post=Array.isArray(b[33])&&b[33].length===33&&b[2]!=null;
+  if(post){a=Array.isArray(a[33])&&a[33].length===33?a[33]:b[33];b=b[33]}
   if(c.netStamp!=null&&stamp-c.netStamp>expiry){c.netDistance=null;c.netAlpha=0}
   c.netStamp=stamp;
   if(!visibility){c.netAlpha=0;c.netDistance=null;return}
   const L=s.track.L;
-  let dist=mix(a[4]*L+a[5],b[4]*L+b[5],k)+(b[2]||b[3]?0:lead*b[7]);
-  if(Number.isFinite(c.netDistance)&&b[2]==null&&!b[3]){
+  let dist=mix(a[4]*L+a[5],b[4]*L+b[5],k)+(!post&&(b[2]||b[3])?0:lead*b[7]);
+  if(Number.isFinite(c.netDistance)&&(b[2]==null||post)&&!b[3]){
    const speed=mix(a[7],b[7],k),next=c.netDistance+speed*dt;
    dist=next+limit((dist-next)*(1-exp(-dt*18)),-max(.5,speed*.8)*dt,max(12,speed*.8)*dt)
   }
-  c.netDistance=dist=s.mode===3?dist:min(L,dist);
+  c.netDistance=dist=s.mode===3||post?dist:min(L,dist);
   c.netAlpha=c.netAlpha===undefined?visibility:min(visibility,c.netAlpha+dt*6);
-  if(s.mode===3)dist=s.me.d+mod(dist-s.me.d+L/2,L)-L/2;
+  if(s.mode===3||post||s.onlinePostFinish)dist=s.me.d+mod(dist-s.me.d+L/2,L)-L/2;
   c.d=dist;
   for(const i in fields)c[fields[i]]=mix(a[i],b[i],k);
   c.gear=b[20];c.finish=b[2];c.braking=!!b[17];c.dnf=!!b[3];c.firing=c.turbo>.10;
@@ -376,7 +398,7 @@ const online=(()=>{
   }
   s.elapsed=max(0,(at-room.startAt)/1000);
   if(!m)return;
-  if(!until)sync(s,m,dt,at);
+  if(!until&&!s.onlinePostFinish)sync(s,m,dt,at);
   const renderAt=at-limit(max(65+(latency||0)*.58,framePeriod+25+(latency||0)*.5),70,600);
   let a=buffer[0],b=goal;
   for(const frame of buffer){if(frame.ts<=renderAt)a=frame;else{b=frame;break}}
@@ -387,6 +409,12 @@ const online=(()=>{
   const weight=b.ts>a.ts?limit((renderAt-a.ts)/(b.ts-a.ts),0,1):1;
   const visibility=limit((expiry-(at-goal.ts))/160,0,1);
   const lead=limit((renderAt-b.ts)*.001,0,expiry*.001);
+  if(s.onlinePostFinish&&Array.isArray(m[33])){
+   const self=s.me;
+   if(!self.netPost){self.netDistance=null;self.netPost=true;self.d=mod(m[33][5],s.track.L)}
+   other(s,self,a.byId.get(self.pid),b.byId.get(self.pid),weight,lead,dt,1,goal.ts,expiry);
+   self.d=mod(self.d,s.track.L);s.followX=self.x;s.followH=self.y*.78+self.ramp*.70;
+  }
   for(const c of s.cars)if(c.i)other(s,c,a.byId.get(c.pid),b.byId.get(c.pid),weight,lead,dt,visibility,goal.ts,expiry);
   if(!until)note(at-goal.ts>1700?'等待連線恢復…':s.over?'已完賽 · 等待其他車手 '+max(0,Math.ceil((room.endAt-at)/1000))+' 秒':'')
  }

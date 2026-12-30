@@ -1820,7 +1820,7 @@ function visibleDrivers(s,cam){
  }
  if(s.loadingScene)return s.cars.filter(c=>!c.dnf).sort((a,b)=>cam.view(b.phys?.origin||s.track.view(b.d,b.x))[2]-cam.view(a.phys?.origin||s.track.view(a.d,a.x))[2]);
  if(s.rigid)return s.cars.filter(c=>c===m||c.phys&&cam.view(c.phys.origin)[2]>-.5&&cam.view(c.phys.origin)[2]<210).sort((a,b)=>cam.view(b.phys.origin)[2]-cam.view(a.phys.origin)[2]);
- if(!s.online&&Number.isFinite(cam.sceneD))return s.cars.filter(c=>{const o=s.track.view(c.d,c.x,c.y+c.ramp+.009),z=cam.view(o)[2];return z>-.5&&z<230}).sort((a,b)=>cam.view(s.track.view(b.d,b.x))[2]-cam.view(s.track.view(a.d,a.x))[2]);
+ if(s.onlinePostFinish||!s.online&&Number.isFinite(cam.sceneD))return s.cars.filter(c=>{const o=s.track.view(c.d,c.x,c.y+c.ramp+.009),z=cam.view(o)[2];return z>-.5&&z<230}).sort((a,b)=>cam.view(s.track.view(b.d,b.x))[2]-cam.view(s.track.view(a.d,a.x))[2]);
  if(!s.online)return s.cars.filter(c=>c===m||(c.d>m.d-(ready?3:1.15)&&c.d<m.d+198)).sort((a,b)=>b.d-a.d);
  const group=[m],near=cam.grid?cam.view(s.track.view(m.d,m.x))[2]:0;
  for(const c of s.cars){

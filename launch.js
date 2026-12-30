@@ -11,7 +11,7 @@ const introFilm=(()=>{
  const level=.26,ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  let filmCtx,filmGain,filmSource;
  let boot,loaded=false,active=false,skip=false,returning=false,seq=0;
- let tier=1,watch=null,mediaLast=0,lastTime=0,seekTo=0,bootStarted=0,frac=0,bootFailed=false;
+ let tier=1,watch=null,mediaLast=0,lastTime=0,seekTo=0,bootStarted=0,frac=0,bootFailed=false,seenFrame=false;
  function quality(){
   const c=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
   const type=String(c?.effectiveType||'').toLowerCase(),down=Number(c?.downlink),rtt=Number(c?.rtt);
@@ -112,9 +112,9 @@ const introFilm=(()=>{
  }
  function done(){loaded=true;advance(1);retryButton.hidden=true;if(skip)finish()}
  function failed(error){console.warn('Garage load failed',error);bootFailed=true;close();status()}
- function lowerOrSkip(){
+ function lowerOrSkip(firstFrameTimeout=false){
   if(!active||skip)return;
-  if(tier>0){seekTo=Math.max(0,Number(video.currentTime)||0);tier--;startVariant()}
+  if(tier>0){seekTo=Math.max(0,Number(video.currentTime)||0);tier=firstFrameTimeout?0:tier-1;startVariant()}
   else close()
  }
  function play(){
@@ -127,7 +127,7 @@ const introFilm=(()=>{
   })
  }
  function startVariant(){
-  stopBackdrop();seq++;video.pause();lastTime=seekTo;mediaLast=performance.now();
+  stopBackdrop();seq++;video.pause();lastTime=seekTo;seenFrame=false;mediaLast=performance.now();
   video.src=variants[tier];video.dataset.quality=['low','medium','high'][tier];video.hidden=false;
   // Resume the same timestamp when a connection slows, not the intro from scratch.
   const restore=seekTo;video.onloadedmetadata=()=>{if(!active||skip)return;if(restore>0)try{video.currentTime=Math.min(restore,Math.max(0,video.duration-.15))}catch{}};
@@ -138,9 +138,12 @@ const introFilm=(()=>{
   if(!loaded)status();
   if(skip||document.hidden)return;
   const now=performance.now(),time=Number(video.currentTime)||0;
-  if(Math.abs(time-lastTime)>.015){mediaLast=now;lastTime=time}
-  // Browser buffering can hang without any error event or resolved play() promise.
-  if(now-mediaLast>5000)lowerOrSkip()
+  if(video.readyState>=2&&!video.seeking&&Math.abs(time-lastTime)>.015){mediaLast=now;lastTime=time;seenFrame=true}
+  // No first frame on an optimistic bitrate means the connection estimate was
+  // wrong: jump straight to low, rather than wait through each bitrate.
+  // A low rendition still gets a little longer; then release bandwidth to boot.
+  const limit=tier===0?3000:(seenFrame?1800:2000);
+  if(now-mediaLast>=limit)lowerOrSkip(!seenFrame)
  }
  function show(replay=false){
   if(active||!boot)return;
@@ -149,7 +152,7 @@ const introFilm=(()=>{
   enter.hidden=true;tip.hidden=false;mute.hidden=false;skipButton.hidden=false;retryButton.hidden=true;film.classList.remove('skipMovie');film.classList.add('running');
   document.dispatchEvent(new Event('intro-start'));
   video.playsInline=true;video.defaultMuted=!pref.sound;sound(!pref.sound);startVariant();
-  clearInterval(watch);watch=setInterval(tick,250);
+  clearInterval(watch);watch=setInterval(tick,150);
   if(replay||loaded)done();
   else{advance(.01);Promise.resolve().then(()=>boot(advance)).then(done,failed)}
  }

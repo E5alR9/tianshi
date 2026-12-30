@@ -527,6 +527,8 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
  }
  const compatible=r=>r.players.length>0&&r.players.every(p=>p.environmentProtocol===1);
  const loadCompatible=r=>compatible(r)&&r.players.every(p=>p.loadingProtocol===1);
+ const postEnabled=r=>r.mode===0&&r.players.some(p=>p.w&&p.postProtocol===1);
+ const postRunning=r=>r.phase==='results'&&postEnabled(r)&&r.players.some(p=>p.finish!=null);
  const loadProtocol=a=>a.environmentProtocol===1&&a.loadingProtocol===1?1:0;
  function chooseRaceEnvironment(r){
   if(!compatible(r))return null;
@@ -538,7 +540,7 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
  const tell=(r,data)=>{const raw=JSON.stringify(data);for(const p of r.players)if(p.w)try{p.w.send(raw)}catch{}};
  function status(r){
   return {t:'room',ts:now(),code:r.code,mode:r.mode,track:r.track,quick:r.quick,host:r.host,phase:r.phase,
-   queueAt:r.queueAt,startAt:r.startAt,round:r.round,endAt:r.endAt,environmentVersion:1,environmentCompatible:compatible(r),environmentOptions:r.quick?randomOptions():(environmentOptions(r.environmentOptions)||randomOptions()),raceEnvironment:r.raceEnvironment??null,loadingVersion:1,loadingCompatible:loadCompatible(r),loadingDeadline:r.loadingDeadline||0,loadingError:r.loadingError||null,leaders:r.phase==='results'&&!r.mode?records[r.track]:[],
+   queueAt:r.queueAt,startAt:r.startAt,round:r.round,endAt:r.endAt,environmentVersion:1,environmentCompatible:compatible(r),environmentOptions:r.quick?randomOptions():(environmentOptions(r.environmentOptions)||randomOptions()),raceEnvironment:r.raceEnvironment??null,loadingVersion:1,loadingCompatible:loadCompatible(r),postFinishVersion:1,loadingDeadline:r.loadingDeadline||0,loadingError:r.loadingError||null,leaders:r.phase==='results'&&!r.mode?records[r.track]:[],
    players:r.players.map(p=>({id:p.id,livery:p.look,online:!!p.w,manual:p.manual,ready:p.ready,loaded:!!p.loaded,slot:p.slot,dnf:p.dnf,finish:p.finish,rank:p.rank}))}
  }
  function announce(r){tell(r,status(r))}
@@ -601,7 +603,7 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
    if(r.phase==='race'&&r.raceEnvironment&&protocol!==1)return fail(w,'PROTOCOL',true);
    if((r.phase==='loading'||r.phase==='race'&&r.loadingEnabled)&&loadingProtocol!==1)return fail(w,'PROTOCOL',true);
    if(r.phase==='lobby'&&r.quick&&((r.environmentProtocol||0)!==protocol||(r.loadingProtocol||0)!==loadingProtocol))return fail(w,'PROTOCOL',true);
-   p.environmentProtocol=protocol;p.loadingProtocol=loadingProtocol;if(r.phase==='loading')p.loaded=false;
+   p.environmentProtocol=protocol;p.loadingProtocol=loadingProtocol;p.postProtocol=a.postFinishProtocol===1?1:0;if(r.phase==='loading')p.loaded=false;
    const old=p.w;
    if(old){peers.delete(old);try{old.close(4003,'REPLACED')}catch{}}
    p.keys={};p.lastInput=now();p.seq=-1
@@ -620,19 +622,19 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
    if(r.players.length>=cap)return fail(w,'FULL',true);
    const id=crypto.randomUUID().slice(0,8);
    if(!r.host)r.host=id;
-   p={id,token:crypto.randomUUID(),ready:r.quick||id===r.host,look:livery(carlist[look.model],look.paint,look.plate),keys:{},manual:!!a.manual,environmentProtocol:protocol,loadingProtocol,loaded:false,quit:false,dnf:false,finish:null,rank:0};
+   p={id,token:crypto.randomUUID(),ready:r.quick||id===r.host,look:livery(carlist[look.model],look.paint,look.plate),keys:{},manual:!!a.manual,environmentProtocol:protocol,loadingProtocol,postProtocol:a.postFinishProtocol===1?1:0,loaded:false,quit:false,dnf:false,finish:null,rank:0};
    r.players.push(p)
   }
   p.w=w;c.r=r;c.p=p;p.lost=0;
   send(w,{t:'welcome',id:p.id,token:p.token,code:r.code,ts:now()});
-  govern(r);if(r.phase==='race'&&!storage?.manualFrames)send(w,frame(r))
+  govern(r);if((r.phase==='race'||postRunning(r))&&!storage?.manualFrames)send(w,frame(r))
  }
  // Stage a single immutable round (roster, slots, environment) before
  // accepting asset readiness. No simulation exists and startAt is zero.
  function begin(r){
   r.queueAt=0;r.startAt=0;r.endAt=0;r.round++;r.steps=0;r.raceEnvironment=chooseRaceEnvironment(r);
   r.loadingError=null;r.loadingEnabled=loadCompatible(r);
-  r.players.forEach((p,i)=>{p.slot=i;p.seq=-1;p.keys={};p.s=null;p.finish=null;p.dnf=false;p.rank=i+1;p.loaded=false});
+  r.players.forEach((p,i)=>{p.slot=i;p.seq=-1;p.keys={};p.s=null;p.post=null;p.finish=null;p.dnf=false;p.rank=i+1;p.loaded=false});
   if(r.loadingEnabled){r.phase='loading';r.loadingDeadline=now()+loadLimit;announce(r)}
   else launch(r)
  }
@@ -653,7 +655,7 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
   // cannot trigger an endless automatic retry. Remaining players may retry.
   r.quick=false;
   r.players=r.players.filter(p=>!p.quit);
-  for(const p of r.players){p.s=null;p.loaded=false;p.finish=null;p.dnf=false;p.rank=0;p.ready=p.id===r.host}
+  for(const p of r.players){p.s=null;p.post=null;p.loaded=false;p.finish=null;p.dnf=false;p.rank=0;p.ready=p.id===r.host}
   govern(r)
  }
  function input(w,raw){
@@ -687,7 +689,7 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
   if(r.phase==='results'&&a.t==='rematch'){
    r.phase='lobby';r.startAt=r.endAt=r.queueAt=r.loadingDeadline=0;r.raceEnvironment=null;r.loadingError=null;r.loadingEnabled=false;
    r.players=r.players.filter(q=>!q.quit&&(q.w||at-q.lost<=rejoinMs));
-   for(const q of r.players){q.s=null;q.loaded=false;q.finish=null;q.dnf=false;q.rank=0;q.ready=r.quick||q.id===r.host||p===q}
+   for(const q of r.players){q.s=null;q.post=null;q.loaded=false;q.finish=null;q.dnf=false;q.rank=0;q.ready=r.quick||q.id===r.host||p===q}
    govern(r);return
   }
   if(a.t==='environment'){
@@ -704,10 +706,29 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
   }
  }
  const round3=x=>round(x*1000)/1000;
+ // The finished race state remains frozen forever. Post-cruise is separate,
+ // follows the same classic step() with real dt and driver-independent lane assist.
+ // A legacy frame preserves all original 33 columns; modern clients read index33.
+ function stepPost(p){
+  if(!p.s||p.finish==null||p.dnf)return;
+  const frozen=p.s,L=frozen.track.L;
+  if(!p.post){const car={...frozen.me,finish:null,burst:0,turbo:0,firing:false,drift:0,sliding:0};car.d=mod(car.d,L);p.post={car,laps:Math.max(1,floor(frozen.me.d/L)),elapsed:0};}
+  const q=p.post,c=q.car;c.model=frozen.me.model;
+  const live={...frozen,me:c,cars:[c],mode:3,over:false,manual:true,count:0,rundown:false,elapsed:q.elapsed,laps:q.laps,points:0,combo:0,streak:0,nitro:0};
+  const lane=limit(c.x*.29+c.lateral*.055,-1,1);
+  const cruiseSpeed=min(28,c.model.speed/3.6*.48);
+  step(live,{axis:-lane,throttle:c.v<cruiseSpeed,brake:c.v>cruiseSpeed+8},dt);
+  q.elapsed=live.elapsed;q.laps=live.laps;c.finish=null;
+ }
+ function row(p,s,c,lap=s.laps){
+  return [p.id,p.rank,p.finish,p.dnf?1:0,lap,round3(c.d),round3(c.x),round3(c.v),round3(c.y),round3(c.slip),round3(c.rack),round3(c.lean),round3(c.ramp),round3(c.turbo),round3(c.drift),round3(c.heave),round3(c.climb),c.braking?1:0,round3(s.nitro),p.seq,c.gear,round3(c.burst),round3(c.lateral),round3(c.steering),round3(c.sliding),round3(c.rpm),round3(c.shift),round3(c.hit),round3(c.air),round3(c.load),round3(c.damper),round3(c.pitch),round3(c.spin)]
+ }
  function frame(r){
+  const post=postEnabled(r);
   return {t:'frame',ts:now(),round:r.round,elapsed:r.steps*dt,endAt:r.endAt,cars:r.players.map(p=>{
-   const s=p.s,c=s.me;
-   return [p.id,p.rank,p.finish,p.dnf?1:0,s.laps,round3(c.d),round3(c.x),round3(c.v),round3(c.y),round3(c.slip),round3(c.rack),round3(c.lean),round3(c.ramp),round3(c.turbo),round3(c.drift),round3(c.heave),round3(c.climb),c.braking?1:0,round3(s.nitro),p.seq,c.gear,round3(c.burst),round3(c.lateral),round3(c.steering),round3(c.sliding),round3(c.rpm),round3(c.shift),round3(c.hit),round3(c.air),round3(c.load),round3(c.damper),round3(c.pitch),round3(c.spin)]
+   const s=p.s,c=s.me,base=row(p,s,c);
+   if(post&&p.post)base.push(row(p,s,p.post.car,p.post.laps));
+   return base
   })}
  }
  function order(r){
@@ -719,7 +740,8 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
   let changed=false;
   const until=min(r.steps+60,max(0,floor((t-r.startAt)/1000/dt)));
   for(let i=r.steps;i<until;i++)for(const p of r.players){
-   if(p.dnf||p.finish)continue;
+   if(p.dnf)continue;
+   if(p.finish!=null){if(postEnabled(r))stepPost(p);continue;}
    const idle=!p.w||t-p.lastInput>1350;
    step(p.s,idle?{brake:true}:p.keys,dt);
    if(p.s.me.finish!==null){
@@ -733,7 +755,7 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
   if(r.endAt&&t>=r.endAt)for(const p of r.players)if(!p.finish)p.dnf=true;
   order(r);if(!storage?.manualFrames)tell(r,frame(r));
   if(r.players.every(p=>p.finish||p.dnf)){
-   r.phase='results';r.done=t;changed=true
+   r.phase='results';r.done=t;r.postAt=t;changed=true
   }
   if(changed)announce(r)
  }
@@ -754,7 +776,8 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
     govern(r)
    }
    if(r.queueAt&&r.queueAt<=t&&r.phase==='lobby')begin(r);
-   if(r.phase==='race')run(r,t)
+   if(r.phase==='race')run(r,t);
+   else if(postRunning(r)){const from=r.postAt??r.done??t,n=Math.min(60,Math.max(0,floor((t-from)/1000/dt)));for(let i=0;i<n;i++)for(const p of r.players)if(p.finish!=null&&!p.dnf)stepPost(p);r.postAt=from+n*dt*1000;if(t-r.postAt>500)r.postAt=t;if(n&&!storage?.manualFrames)tell(r,frame(r));}
   }
  }
  // Optional access for the D1 adapter to persist one authoritative room.

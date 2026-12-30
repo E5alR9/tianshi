@@ -1343,6 +1343,9 @@ function loop(now){
   if(sim.recoveryNotice){toast(sim.recoveryNotice);sim.recoveryNotice=null;clearRecoveryKeys()}
   drawStats(now);hud(sim);soundFrame();
   if(sim.over&&!sim.online)endRace(sim)
+ }else if(state==='finish'&&sim?.onlinePostFinish){
+  // Actual authoritative online scene, not local predictions or fake finish.
+  if(!document.hidden){const backgroundDt=min(.1,dt);online.frame(sim,{},backgroundDt);sim.postElapsed+=backgroundDt;adaptive(backgroundDt);viewRace(sim,backgroundDt)}
  }else if(state==='finish'&&sim?.postFinish&&sim.resultState){
   // Fixed-step live background only. Do not call the racing HUD, inputs,
   // scoring, persistence or endRace again. Hidden tabs do not catch up.
