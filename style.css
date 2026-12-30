@@ -942,3 +942,14 @@ body:-webkit-full-screen{position:fixed;inset:0;width:100%;height:100%;max-width
 #quickCurrentNote[hidden]{display:none!important}
 @media(max-width:390px){#quickCurrentNote{font-size:10px}}
 #paintBooth:has(#paintPresets):has(#paintFinishes){grid-template-rows:auto auto minmax(44px,1fr) auto auto auto auto}
+
+/* TouchDrive guidance belongs below the boost meter, not over the vehicle. */
+@media(pointer:coarse),(any-pointer:coarse),(max-width:900px){
+ #race[data-touch-mode="0"]{--touch-hint-bottom:max(4px,calc(env(safe-area-inset-bottom) + 3px));--touch-hint-line:clamp(16px,4.8vmin,23px)}
+ #race[data-touch-mode="0"] #driveHint{bottom:var(--touch-hint-bottom);line-height:var(--touch-hint-line);padding:0 6px;max-width:min(58vw,350px);z-index:6}
+ #race[data-touch-mode="0"] #speedo{bottom:max(var(--drive-bottom),calc(var(--touch-hint-bottom) + var(--touch-hint-line) + 5px))}
+}
+@media(max-width:490px) and (orientation:portrait){
+ #race[data-touch-mode="0"] #speedo{bottom:calc(var(--drive-bottom) + var(--drive-button) + 15px)}
+ #race[data-touch-mode="0"] #driveHint{bottom:calc(var(--drive-bottom) + var(--drive-button) + 10px - var(--touch-hint-line));max-width:75vw}
+}
