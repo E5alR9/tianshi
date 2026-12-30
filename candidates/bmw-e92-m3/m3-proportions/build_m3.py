@@ -202,12 +202,12 @@ PROFILE = [
     (-2.180, 0.560, 0.560, 0.595, 0.500),  # Rounded low BMW nose tip!
     (-2.060, 0.765, 0.695, 0.725, 0.685),  # Steeply sloping hood nose
     (-1.820, 0.865, 0.805, 0.835, 0.765),  # Front fender corner
-    (-1.380, 0.902, 0.870, 0.905, 0.790),  # Front axle M3 flare (1804 mm width!)
+    (-1.380, 0.884, 0.870, 0.905, 0.780),  # Front axle M3 flare (1804 mm width!)
     (-0.920, 0.862, 0.910, 0.945, 0.760),  # Rear of front fender
     (-0.740, 0.848, 0.925, 0.960, 0.750),  # Cowl / raked A-pillar base
     ( 0.050, 0.836, 0.942, 0.968, 0.745),  # Mid door
     ( 0.760, 0.864, 0.962, 0.980, 0.760),  # Rear quarter lead-in
-    ( 1.380, 0.902, 0.985, 1.000, 0.785),  # Rear axle M3 haunch flare (1804 mm!)
+    ( 1.380, 0.884, 0.985, 1.000, 0.775),  # Rear axle M3 haunch flare (1804 mm!)
     ( 1.960, 0.862, 0.990, 1.015, 0.760),  # Rear glass base -> short trunk start
     ( 2.260, 0.805, 0.975, 0.995, 0.720),  # Short sculpted trunk
     ( 2.380, 0.745, 0.940, 0.960, 0.675),  # Trunk trailing edge
@@ -314,8 +314,11 @@ def build_body_shell(lod):
                 pts.append(side_pt(y, z, s))
             make_tube(f"{pref} rolled arch lip", pts, 0.007, role=1, sides=10 if lod == "near" else 6)
 
-    # 2. Hood with Crisp Power Dome Ridges & Flanking Vents + Short Trunk Deck with Crisp Lip Spoiler
-    make_grid("hood", [[top_pt(y, u, with_dome=True) for u in seq(-1.0, 1.0, T * 2)] for y in seq(-2.06, -0.74, N)], role=1, thick=0.005)
+    # 2. Hood with Crisp Power Dome Ridges & Flanking Vents (extends cleanly to front nose crown at Y=-2.155 -> zero gap!)
+    hood_rows = []
+    for y in seq(-2.155, -0.74, N):
+        hood_rows.append([top_pt(y, u, with_dome=True) for u in seq(-1.0, 1.0, T * 2)])
+    make_grid("hood", hood_rows, role=1, thick=0.005)
     for s in (-1, 1):
         side_name = "L" if s > 0 else "R"
         vx = s * 0.40
@@ -375,9 +378,7 @@ def build_body_shell(lod):
         row = []
         for ui in range(nu_f + 1):
             u = -1.0 + 2.0 * ui / nu_f
-            z_top = top_pt(-2.06, u)[2]
-            # Smooth nose crown drop from hood (-2.06) to bumper lip (-2.18)
-            z_top_eff = 0.595 + (z_top - 0.595) * (abs(u) ** 1.35)
+            z_top_eff = top_pt(-2.155, u)[2] + 0.015
             z = 0.168 + (z_top_eff - 0.168) * fz
             x, y = front_base_xy(u, z)
             # Subtle chin tuck & rounded upper nose
@@ -505,38 +506,31 @@ def build_body_shell(lod):
             make_tube(f"{side_name} exhaust tip {idx+1}", [(px, 2.25, 0.255), (px, 2.462, 0.255)], 0.045, role=6, sides=22 if lod == "near" else 12)
             make_ell(f"{side_name} exhaust bore {idx+1}", (px, 2.464, 0.255), (0.036, 0.005, 0.036), role=16, segs=14, rings=6)
 
-    # E92 L-Shaped Wrap-Around Tail Lights following rounded rear corner
+    # E92 L-Shaped Wrap-Around Tail Lights seated cleanly proud of rounded rear bumper & quarter
     for s in (-1, 1):
         side_name = "L" if s > 0 else "R"
+        def rt(u, z, off=0.016):
+            rx, ry = rear_base_xy(s * u, z)
+            return (rx, ry + off, z)
         tv = [
-            (s * 0.335, rear_base_xy(s * 0.44, 0.87)[1] + 0.008, 0.875),
-            (s * 0.545, rear_base_xy(s * 0.72, 0.87)[1] + 0.008, 0.882),
-            (s * 0.730, rear_base_xy(s * 0.96, 0.87)[1] + 0.008, 0.878),
-            (side_pt(2.19, 0.87, s)[0] + s * 0.008, 2.190, 0.870),
-            (side_pt(2.18, 0.77, s)[0] + s * 0.008, 2.185, 0.770),
-            (s * 0.720, rear_base_xy(s * 0.95, 0.76)[1] + 0.008, 0.762),
-            (s * 0.540, rear_base_xy(s * 0.71, 0.76)[1] + 0.008, 0.768),
-            (s * 0.530, rear_base_xy(s * 0.70, 0.80)[1] + 0.008, 0.802),
-            (s * 0.335, rear_base_xy(s * 0.44, 0.80)[1] + 0.008, 0.806),
+            rt(0.45, 0.875),
+            rt(0.72, 0.882),
+            rt(0.97, 0.878),
+            (side_pt(2.19, 0.87, s)[0] + s * 0.012, 2.190, 0.870),
+            (side_pt(2.18, 0.77, s)[0] + s * 0.012, 2.185, 0.770),
+            rt(0.96, 0.762),
+            rt(0.71, 0.768),
+            rt(0.70, 0.802),
+            rt(0.45, 0.806),
         ]
         make_mesh(f"{side_name} tail lens", tv, [(0, 1, 2, 3, 4, 5, 6, 7, 8)], role=9, smooth=False)
-        rv = [
-            (s * 0.345, rear_base_xy(s * 0.45, 0.80)[1] + 0.010, 0.802),
-            (s * 0.525, rear_base_xy(s * 0.69, 0.80)[1] + 0.010, 0.799),
-            (s * 0.525, rear_base_xy(s * 0.69, 0.77)[1] + 0.010, 0.775),
-            (s * 0.345, rear_base_xy(s * 0.45, 0.77)[1] + 0.010, 0.778),
-        ]
+        rv = [rt(0.46, 0.802, 0.018), rt(0.69, 0.799, 0.018), rt(0.69, 0.775, 0.018), rt(0.46, 0.778, 0.018)]
         make_mesh(f"{side_name} tail reverse lens", rv, [(0, 1, 2, 3)], role=2, smooth=False)
         for zbar in (0.824, 0.854):
             make_tube(
                 f"{side_name} tail LED bar",
-                [
-                    (s * 0.355, rear_base_xy(s * 0.46, zbar)[1] + 0.013, zbar),
-                    (s * 0.545, rear_base_xy(s * 0.72, zbar)[1] + 0.013, zbar),
-                    (s * 0.725, rear_base_xy(s * 0.96, zbar)[1] + 0.013, zbar - 0.003),
-                    (side_pt(2.20, zbar, s)[0] + s * 0.011, 2.200, zbar - 0.008),
-                ],
-                0.0045, role=9, sides=6
+                [rt(0.47, zbar, 0.021), rt(0.72, zbar, 0.021), rt(0.97, zbar - 0.003, 0.021), (side_pt(2.20, zbar, s)[0] + s * 0.015, 2.200, zbar - 0.008)],
+                0.005, role=9, sides=6
             )
 
     # 7. Blueprint-Aligned Taller/Rearward E92 Coupe Greenhouse, Long Rear Glass, Hofmeister Kink & Chrome Surrounds
