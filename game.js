@@ -1311,7 +1311,12 @@ function touchInputs(base){
  if(sim.rigid)return {...base,axis:sim.rigid.assist(touchLane),throttle:true,touchDrive:true,assisted:true,manualPedal:!!base.throttle};
  const c=sim.me,t=sim.track,target=touchLane*min(4.5,t.width*.45);
  let axis=limit((target-c.x)*.29-c.lateral*.055,-1,1);
- if(base.drift&&abs(axis)<.17){const bend=t.view(c.d+26).k;if(abs(bend)>.00035)axis=.18*Math.sign(bend)}
+ if(base.drift&&!base.brake){
+  const bend=t.view(c.d+26).k,local=t.view(c.d+10).k,turn=abs(local)>abs(bend)?local:bend,tight=limit((abs(turn)-.002)/.009,0,1);
+  if(tight>0){const side=Math.sign(turn),margin=t.width-abs(c.x),risk=limit((4.6-margin)/3,0,1)*(c.x*side>0?1:0);
+   axis=limit(axis+side*(.18+.41*tight)*(1-risk),-1,1)}
+  else if(abs(axis)<.17&&abs(bend)>.00035)axis=.18*Math.sign(bend)
+ }
  return {...base,axis,throttle:true,touchDrive:true}
 }
 applyTouchMode();

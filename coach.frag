@@ -12,9 +12,10 @@ uniform vec4 uRaceVisual; // active, outdoor exposure, auto headlamp, distance f
 uniform vec3 uRaceHaze;
 uniform float uRoadTrim;
 uniform sampler2D uStreet,uPlate,uGarageSky;
-uniform samplerCube uLocalEnv;
+uniform samplerCube uLocalEnv,uStudioDiffuse,uStudioDoorEnv,uStudioRimEnv;
+uniform float uStudioLocal;
 uniform float uStudioShadow,uStudioShadowStep;
-uniform float uHasLocal,uPhoto,uStudioHDR,uCinema,uDetailMesh,uPhysical,uGarageEnvHDR;
+uniform float uHasLocal,uPhoto,uStudioHDR,uCinema,uDetailMesh,uPhysical,uGarageEnvHDR,uStudioSource;
 float sat(float x){return clamp(x,0.,1.);}
 float sq(float x){return x*x;}
 float fresnel(float v){float a=1.-v;return a*a*a*a*a;}
@@ -204,6 +205,85 @@ float studioKeyVisibility(vec3 pos,float cosLight){
  occ+=studioShadowTap(uv-vec2(0.,radius),z,bias)*.17;
  return 1.-.63*occ;
 }
+// Actual authored VANTA frame-59 rectangular emitters, in the same local metres.
+float studioRectCDF(float x){return x*inversesqrt(1.+x*x);}
+float studioRectCoverage(vec2 q,vec2 halfSize,float width){
+ vec2 a=(halfSize-q)/max(.015,width),b=(halfSize+q)/max(.015,width);
+ return clamp(.25*(studioRectCDF(a.x)+studioRectCDF(b.x))*(studioRectCDF(a.y)+studioRectCDF(b.y)),0.,1.);
+}
+void studioSourceLamp(int i,out vec3 pos,out vec3 axisU,out vec3 axisV,out vec3 radiance,out float area){
+ if(i==0){pos=vec3(-3.,-1.6,5.9);axisU=vec3(.47059,-.88235,0.)*2.55;axisV=vec3(.76450,.40773,.49930)*.65;radiance=vec3(.84,.915,1.)*(700./485.);}
+ else if(i==1){pos=vec3(4.4,.2,3.8);axisU=vec3(-.04541,.99897,0.)*2.4;axisV=vec3(-.58717,-.02669,.80902)*.31;radiance=vec3(.8,.91,1.)*(510./485.);}
+ else if(i==2){pos=vec3(.1,-5.9,1.76);axisU=vec3(.99986,.01695,0.)*3.;axisV=vec3(-.00354,.20879,.97795)*.125;radiance=vec3(.62,.86,1.)*(208./485.);}
+ else{pos=vec3(-1.,5.,2.);axisU=vec3(-.98058,-.19612,0.)*3.;axisV=vec3(.05872,-.29358,.95413)*.65;radiance=vec3(.072,.351,.99)*(910./485.);}
+ area=4.*length(axisU)*length(axisV);
+}
+// Four Gauss points of a uniformly luminous rectangular area emitter.
+ // rgb already carries the actual source total watts /485. Lambert emission
+ // and Lambert BRDF each divide by pi; use the common exposure calibration
+ // derived from native diffuse-direct passes (~.96-.99 measured/analytic).
+ vec3 studioSourceDiffuse(vec3 P,vec3 n,vec3 pos,vec3 U,vec3 W,vec3 rgb){
+  vec3 face=normalize(cross(U,W));if(dot(face,-pos)<0.)face=-face;
+  float integral=0.;
+  for(int k=0;k<4;k++){
+   vec3 q=pos+U*(k==0||k==2?-.57735:.57735)+W*(k<2?-.57735:.57735);
+   vec3 delta=q-P;float d2=max(.10,dot(delta,delta));vec3 l=delta*inversesqrt(d2);
+   integral+=max(0.,dot(n,l))*max(0.,dot(face,-l))/d2;
+  }
+  return rgb*integral*(485.*.25/(3.14159265*3.14159265));
+ }
+ vec3 studioSourceAreaSpec(vec3 P,vec3 ray,vec3 pos,vec3 U,vec3 W,vec3 radiance,float area,vec3 F,float Fc,float rough){
+ vec2 halfSize=vec2(length(U),length(W));vec3 u=U/halfSize.x,w=W/halfSize.y,normal=normalize(cross(u,w));
+ if(dot(normal,-pos)<0.)normal=-normal;
+ float denom=dot(ray,normal);
+ if(denom>=-.0001)return vec3(0.);
+ float t=dot(pos-P,normal)/denom;if(t<=0.)return vec3(0.);
+ vec3 x=P+ray*t-pos;vec2 xy=vec2(dot(x,u),dot(x,w));
+ float base=studioRectCoverage(xy,halfSize,t*rough*rough);
+ float coat=studioRectCoverage(xy,halfSize,t*.01);
+ return radiance/max(.02,area)*(base*F*(1.-Fc)+coat*Fc);
+}
+
+// 4x4 Gauss-Legendre rectangular source integral of the GGX base lobe.
+// Integrates P/(pi*A), physical emitter/surface cosine and inverse square.
+// Narrow smooth lobes use the analytic area projection instead of point alias.
+float sourceGLNode(int i){return i==0?-.8611363116:i==1?-.3399810436:i==2?.3399810436:.8611363116;}
+float sourceGLWeight(int i){return i==0||i==3?.1739274226:.3260725774;}
+vec3 studioSourceBaseGGX(vec3 P,vec3 n,vec3 v,vec3 pos,vec3 U,vec3 W,vec3 power,vec3 f0,float rough){
+ vec3 face=normalize(cross(U,W));if(dot(face,-pos)<0.)face=-face;
+ float nv=max(.015,dot(n,v));
+ vec3 result=vec3(0.);
+ for(int i=0;i<4;i++)for(int j=0;j<4;j++){
+  vec3 q=pos+U*sourceGLNode(i)+W*sourceGLNode(j);
+  vec3 dl=q-P;float d2=max(.10,dot(dl,dl));vec3 l=dl*inversesqrt(d2);
+  float nl=max(0.,dot(n,l)),emit=max(0.,dot(face,-l));
+  if(nl>0.&&emit>0.){
+   vec3 h=normalize(l+v);float nh=max(0.,dot(n,h)),vh=max(0.,dot(v,h));
+   vec3 F=studioF(f0,vh);float G=studioG(nv,nl,rough);
+   float D=studioD(nh,rough);
+   result+=F*(D*G/(4.*nv))*emit/d2*sourceGLWeight(i)*sourceGLWeight(j);
+  }
+ }
+ return result*power*(485./3.14159265);
+}
+vec3 studioDecode(vec4 tex){return uGarageEnvHDR>1.5?tex.rgb:uGarageEnvHDR>.5?tex.rgb*tex.a*8.:pow(tex.rgb,vec3(2.2))*1.7;}
+
+float studioProbeWeight(vec3 point,vec3 origin,float radius){
+ float d=length(point-origin),t=max(0.,1.-d/radius);
+ return t*t/max(.0001,d*d);
+}
+vec3 studioProbeRadiance(vec3 ray,float lod){
+ vec3 value=studioDecode(textureCube(uLocalEnv,ray,lod));
+ if(uStudioSource>.5&&uStudioLocal>.5){
+  float wd=studioProbeWeight(p,vec3(0.90963035,-0.25648538,0.55610406),0.98974084);
+  float wr=studioProbeWeight(p,vec3(0.97553840,-1.49325667,0.38120441),1.25081453);
+  float wc=1./max(.0001,dot(p-vec3(0.,0.,.85),p-vec3(0.,0.,.85)));
+  // Source has asymmetrical light colors. Never mirror an unmeasured probe.
+  // Compact support naturally vanishes before reaching opposite side.
+  if(wd>0.||wr>0.)value=(value*wc+textureCube(uStudioDoorEnv,ray,lod).rgb*wd+textureCube(uStudioRimEnv,ray,lod).rgb*wr)/(wc+wd+wr);
+ }
+ return value;
+}
 vec3 studioFinish(vec3 N,vec3 V,vec3 R,float m,vec3 existing){
  vec3 n=studioWorld(N),v=studioWorld(V),r=studioWorld(R);
  float nv=max(.035,dot(n,v)),fine=studioGrain(p*105.),macro=studioGrain(p*8.);
@@ -246,22 +326,41 @@ vec3 studioFinish(vec3 N,vec3 V,vec3 R,float m,vec3 existing){
   base=vec3(.018,.022,.028)*(.82+.27*macro+.07*fine);
   rough=.55+.19*macro;f0=vec3(.04);
  }
- if(uCinema>.5&&uExternal<.5){vec3 emission;filmProps(m,base,metal,rough,coat,emission);f0=mix(vec3(.04),base,metal);if(m==1.)rough+=.018*(fine-.5);}
+ if((uCinema>.5||uStudioSource>.5)&&uExternal<.5){vec3 emission;filmProps(m,base,metal,rough,coat,emission);f0=mix(vec3(.04),base,metal);if(m==1.)rough+=.018*(fine-.5);}
+ // A light solid pigment is not polished silver. Use the authored Snow
+ // dielectric-like base (.12 metal/.32 rough) and Vermilion pigment
+ // (.40 metal/.19 rough/.54 coat) as finish bounds, while keeping the
+ // chosen RGB unchanged in hue and retaining the actual liquid-silver finish.
+ if(uStudioSource>.5&&m==1.&&uExternal<.5){
+  float hi=max(max(uPaint.r,uPaint.g),uPaint.b),lo=min(min(uPaint.r,uPaint.g),uPaint.b);
+  float chroma=hi-lo;
+  float white=smoothstep(.93,.985,lo)*(1.-smoothstep(.025,.08,chroma));
+  float pigment=smoothstep(.12,.55,chroma);
+  base*=mix(1.,.88,white);
+  metal=mix(mix(metal,.12,white),.40,pigment);
+  rough=mix(mix(rough,.32,white),.19,pigment);
+  coat=mix(coat,.54,pigment);
+ }
  applyLivedSurface(m,livedSurface(m),base,rough,coat);
- if(painted||metallic||uCinema>.5||uExternal>.5)f0=mix(vec3(.04),base,metal);
+ if(painted||metallic||uCinema>.5||uExternal>.5||uStudioSource>.5)f0=mix(vec3(.04),base,metal);
  vec3 c=base*(.15+.12*max(n.z,0.))*(rubber?.86:1.);
  vec3 coatF=studioF(vec3(.04),nv);
- vec4 envTex=textureCube(uLocalEnv,r,rough*6.);
- vec4 sharpTex=textureCube(uLocalEnv,r,.45+1.2*macro);
- vec3 env=uGarageEnvHDR>.5?envTex.rgb*envTex.a*8.:pow(envTex.rgb,vec3(2.2))*1.7;
- vec3 sharp=uGarageEnvHDR>.5?sharpTex.rgb*sharpTex.a*8.:pow(sharpTex.rgb,vec3(2.2))*2.;
+ vec4 envTex=textureCube(uLocalEnv,r,uStudioSource>.5?rough*7.:rough*6.);
+ vec4 sharpTex=textureCube(uLocalEnv,r,uStudioSource>.5?.7:.45+1.2*macro);
+ vec3 env=uStudioSource>.5?studioProbeRadiance(r,rough*7.):studioDecode(envTex);
+ vec3 sharp=uStudioSource>.5?studioProbeRadiance(r,.7):uGarageEnvHDR>1.5?sharpTex.rgb:uGarageEnvHDR>.5?sharpTex.rgb*sharpTex.a*8.:pow(sharpTex.rgb,vec3(2.2))*2.;
  vec3 F=studioF(f0,nv);
  // Real geometry is present in the captured environment. Stronger reflected
  // area-light shapes occur only where the normal reflects those lights.
  float Fc=coatF.x*coat;
- c=c*(1.-Fc)+env*envSpec(f0,nv,rough)*(1.-Fc)+sharp*Fc;
- if(glass)c+=sharp*(.09+.23*pow(1.-nv,3.));
- if(m==2.&&uExternal<.5){
+ // Source PBR: metallic surfaces have no diffuse blanket. Normal-facing broad
+ // room radiance provides approximate irradiance, and the split-sum reflection
+ // supplies the remaining metal/clearcoat energy. No fixed texture/pigment.
+ float nativeKd=m==1.?(1.-(.04+.96/21.))*(1.-(.04+.96/21.)):(1.-Fc);
+ if(uStudioSource>.5)c=base*(1.-metal)*nativeKd*textureCube(uStudioDiffuse,n).rgb;
+ c=c*(uStudioSource>.5?1.:(1.-Fc))+env*envSpec(f0,nv,rough)*(1.-Fc)+sharp*Fc;
+ if(glass&&uStudioSource<.5)c+=sharp*(.09+.23*pow(1.-nv,3.));
+ if(m==2.&&uExternal<.5&&uStudioSource<.5){
   // Legacy tinted glazing remains an opaque shell until a real cabin is
   // verified. Retain finite-area lighting; a laminated pane returns a
   // small second-interface reflection and a low-luminance tinted backing.
@@ -270,6 +369,20 @@ vec3 studioFinish(vec3 N,vec3 V,vec3 R,float m,vec3 existing){
   c+=vec3(.014,.024,.036)*(1.-pane)*(.80+.20*macro);
  }
  for(int i=0;i<4;i++){
+  if(uStudioSource>.5){
+   vec3 lp,U,W,rgb;float area;studioSourceLamp(i,lp,U,W,rgb,area);
+   vec3 delta=lp-p,l=normalize(delta);float nl=max(dot(n,l),0.);
+   float visibility=i==0&&uStudioShadow>.5&&nl>.035?studioKeyVisibility(p,nl):1.;
+   // Integrate actual rectangular source diffuse energy and reflected
+   // angular coverage. No duplicate broadened point specular.
+   c+=studioSourceDiffuse(p,n,lp,U,W,rgb)*base*(1.-metal)*nativeKd*visibility;
+   vec3 sourceBase=studioSourceAreaSpec(p,r,lp,U,W,rgb,area,F,0.,rough)*(485./3.14159265);
+   float broader=smoothstep(.16,.30,rough);
+   if(broader>.001)sourceBase=mix(sourceBase,studioSourceBaseGGX(p,n,v,lp,U,W,rgb,f0,rough),broader);
+   vec3 sourceCoat=studioSourceAreaSpec(p,r,lp,U,W,rgb,area,vec3(0.),Fc,rough)*(485./3.14159265);
+   c+=(sourceBase*(1.-Fc)+sourceCoat)*visibility;
+   continue;
+  }
   vec3 lp;vec3 rgb;float power,area;
   if(i==0){lp=vec3(-3.,-1.6,5.9);rgb=vec3(.84,.915,1.);power=2.3;area=6.63;}
   else if(i==1){lp=vec3(4.4,.2,3.8);rgb=vec3(.8,.91,1.);power=1.9;area=2.98;}

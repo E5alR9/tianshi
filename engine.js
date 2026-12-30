@@ -161,7 +161,15 @@ void main(){
  }else gl_FragColor=vec4(outputMode>.5?c:present(c),1.);
 }`;
  const screenV=`attribute vec2 vertex;varying vec2 uv;void main(){uv=vertex*.5+.5;gl_Position=vec4(vertex,0.,1.);}`;
- const screenF=`precision highp float;varying vec2 uv;uniform sampler2D image,halo;uniform vec2 texel;uniform float pass,exposure,amount;`+transfer+`
+ const screenF=`precision highp float;varying vec2 uv;uniform sampler2D image,halo,sourceLUT;uniform vec2 texel;uniform float pass,exposure,amount,sourceAgX;`+transfer+`
+vec3 actualSourceAgX(vec3 c){
+ vec3 q=clamp(log2(vec3(1.)+max(c,vec3(0.))/.01)/log2(6401.),0.,1.)*32.;
+ float g0=floor(q.g),g1=min(32.,g0+1.);
+ vec2 a=vec2((q.r+33.*g0+.5)/1089.,(q.b+.5)/33.),b=vec2((q.r+33.*g1+.5)/1089.,(q.b+.5)/33.);
+ return mix(texture2D(sourceLUT,a).rgb,texture2D(sourceLUT,b).rgb,fract(q.g));
+}
+vec3 studioDisplay(vec3 c){return sourceAgX>.5?actualSourceAgX(c):present(c);}
+
 void main(){
  if(pass<.5){
   vec3 v=texture2D(image,uv).rgb*.25;
@@ -175,8 +183,8 @@ void main(){
   gl_FragColor=vec4(v,1.);return;
  }
  vec3 raw=texture2D(image,uv).rgb;
- vec3 m=present(raw),nw=present(texture2D(image,uv+texel*vec2(-1.,1.)).rgb),ne=present(texture2D(image,uv+texel*vec2(1.,1.)).rgb);
- vec3 sw=present(texture2D(image,uv+texel*vec2(-1.,-1.)).rgb),se=present(texture2D(image,uv+texel*vec2(1.,-1.)).rgb);
+ vec3 m=studioDisplay(raw),nw=studioDisplay(texture2D(image,uv+texel*vec2(-1.,1.)).rgb),ne=studioDisplay(texture2D(image,uv+texel*vec2(1.,1.)).rgb);
+ vec3 sw=studioDisplay(texture2D(image,uv+texel*vec2(-1.,-1.)).rgb),se=studioDisplay(texture2D(image,uv+texel*vec2(1.,-1.)).rgb);
  const vec3 L=vec3(.299,.587,.114);
  float lm=dot(m,L),lnw=dot(nw,L),lne=dot(ne,L),lsw=dot(sw,L),lse=dot(se,L);
  float low=min(lm,min(min(lnw,lne),min(lsw,lse))),high=max(lm,max(max(lnw,lne),max(lsw,lse)));
@@ -186,7 +194,7 @@ void main(){
   dir=clamp(dir/(min(abs(dir.x),abs(dir.y))+reduce),-6.,6.)*texel;
   raw=.5*(texture2D(image,uv+dir*(-.16667)).rgb+texture2D(image,uv+dir*.16667).rgb);
  }
- gl_FragColor=vec4(present(raw+texture2D(halo,uv).rgb*amount),1.);
+ gl_FragColor=vec4(sourceAgX>.5?actualSourceAgX(raw):present(raw+texture2D(halo,uv).rgb*amount),1.);
 }`;
  const shadowV=`attribute vec3 position;uniform vec3 center,bx,by,bz;varying float z;void main(){vec3 p=position*.0001-center;
  z=dot(p,bz)/20.;gl_Position=vec4(dot(p,bx)*.218,dot(p,by)*.218,z*2.-1.,1.);}`;
@@ -212,6 +220,55 @@ void main(){
   }
   mesh(floor,0,[.04,.05,.06]);const floorEnd=data.length/10;
   for(const s of source.strips)mesh(s,6,[1,1,1]);
+  // Fixed set fitted to the supplied intro frames, not part of its .blend.
+  // Set this flag to false before garage initialization for the older room.
+  if(globalThis.TIANSHI_FILM_ROOM!==false){
+   const bays=48,step=2*Math.PI/bays,half=10.11*Math.sin(step/2),face=10.11*Math.cos(step/2);
+   const top=6.82,lining=[.020,.025,.033],trim=[.096,.111,.135],back=[.046,.059,.078];
+   for(let i=0;i<bays;i++){
+    const a=(i+.5)*step+4.8*Math.PI/180,r=[Math.cos(a),Math.sin(a),0],t=[-r[1],r[0],0];
+    const at=(x,z,d=0)=>add(add(mul(t,x),mul(r,face-d)),[0,0,z]);
+    const band=(l,h,z0,z1,mat,col,d=0)=>quad(at(l,z0,d),at(h,z0,d),at(h,z1,d),at(l,z1,d),mat,col);
+    // The two frosted extrusions have a 9 mm crown. Interpolated vertex
+    // colours soften their shoulders equally in the room and both reflections.
+    function diffuser(z,h,light){
+     const shoulder=mul(light,.60);
+     const row=(height,d)=>[at(-w,height,d),at(w,height,d)];
+     const lo=row(z-h,.10),mid=row(z,.109),hi=row(z+h,.10);
+     for(const [near,far,l,r] of [[lo,mid,shoulder,light],[mid,hi,light,shoulder]]){
+      const n=unit(cross3(sub(near[1],near[0]),sub(far[0],near[0])));
+      for(const [p,c] of [[near[0],l],[near[1],l],[far[1],r],[near[0],l],[far[1],r],[far[0],r]])data.push(...p,...n,...c,3);
+     }
+     for(const j of [0,1])tri(lo[j],mid[j],hi[j],mul(t,j?1:-1),3,shoulder)
+    }
+    const w=half-.102,k=half-.021;
+    // Continuous backing behind the raised light channels. The roof and
+    // skirting meet the upright seams at the same chord endpoints.
+    for(const [lo,hi,col] of [[-half,-k,trim],[-k,k,lining],[k,half,trim]]){
+     band(lo,hi,floor.positions[2],.084,1,back);
+     band(lo,hi,.084,top,1,col);
+     tri(at(lo,top),at(hi,top),[0,0,top],[0,0,1],5,back);
+    }
+    for(const z of [.264,.62])quad(at(-w,z),at(w,z),at(w,z,.10),at(-w,z,.10),1,lining);
+    for(const x of [-w,w])quad(at(x,.264),at(x,.62),at(x,.62,.10),at(x,.264,.10),1,lining);
+    band(-w,w,.264,.306,1,lining,.10);
+    diffuser(.350,.044,[.135,.235,.360]);
+    band(-w,w,.394,.496,1,lining,.10);
+    diffuser(.525,.029,[.090,.157,.236]);
+    band(-w,w,.554,.62,1,lining,.10);
+   }
+   // Two fixed banks, four long diffusers each. The four source AREA lights
+   // remain invisible emitters with their original transforms and power.
+   const angle=17*Math.PI/180,u=[Math.cos(angle),Math.sin(angle),0],v=[-u[1],u[0],0];
+   for(const x of [5.05,-5.68]){
+    box(add(mul(u,x),[0,0,6.68]),mul(u,2.36),mul(v,5.61),[0,0,.14],2,back);
+    for(let j=0;j<4;j++){
+     const p=add(mul(u,x+(j-1.5)*1.19),[0,0,6.525]);
+     box(p,mul(u,.51),mul(v,5.55),[0,0,.025],3,[.063,.079,.105]);
+    }
+   }
+   return {data:new Float32Array(data),floorEnd,count:data.length/10}
+  }
   // Segmented metal liners, service reveals, recessed wall wash channels and
   // narrow standing ribs continue around the room, including behind the camera.
   for(let side=0;side<4;side++){
@@ -390,6 +447,57 @@ void main(){
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_CUBE_MAP,cube);gl.generateMipmap(gl.TEXTURE_CUBE_MAP);
   gl.activeTexture(gl.TEXTURE0);gl.deleteFramebuffer(fb);gl.deleteRenderbuffer(depth);g.env=cube
  }
+
+
+ // Actual native studio lighting data; room-only cubemaps and OCIO LUT.
+ // Lazy only after the qualifying Q4 model requests it. The existing
+ // Start-00 range manifest holds the data without adding a flat file.
+ let nativeStudioAsset=null,nativeStudioPending=null,nativeStudioFailed=false;
+ function requestNativeStudio(){
+  if(nativeStudioAsset||nativeStudioPending||nativeStudioFailed)return;
+  if(!assets.has('media/nativeStudio0.bin')||!globalThis.crypto?.subtle){nativeStudioFailed=true;return;}
+  nativeStudioPending=(async()=>{
+   const blob=await assets.read('media/nativeStudio0.bin',true);
+   if(blob.size!==2659112)throw Error('Native studio byte count');
+   const raw=await blob.arrayBuffer(),dv=new DataView(raw);
+   if(String.fromCharCode(...new Uint8Array(raw,0,8))!=='TSPROBE1'||dv.getUint32(8,true)!==1||dv.getUint32(12,true)!==128||dv.getUint32(16,true)!==16||dv.getUint32(20,true)!==33||dv.getUint32(24,true)!==0||dv.getUint32(28,true)!==raw.byteLength-32)throw Error('Native studio header');
+   const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),x=>x.toString(16).padStart(2,'0')).join('');
+   if(sha!=='d31059fe2f5ba347f4ea123f19bb30fb8daaf89b48f496ea9d5cb2bc99acb7fb')throw Error('Native studio source integrity');
+   let at=32;
+   const part=n=>{const ar=new Uint16Array(raw,at,n);at+=2*n;return ar};
+   const radiance=part(128*128*6*4),irradiance=part(16*16*6*4),door=part(128*128*6*4),rim=part(128*128*6*4),agx=part(33*33*33*4);
+   if(at!==raw.byteLength)throw Error('Native studio range layout');
+   nativeStudioAsset={radiance,irradiance,door,rim,agx};dirty=true;
+  })().catch(error=>{nativeStudioFailed=true;console.warn('Native studio asset fallback',error);}).finally(()=>nativeStudioPending=null);
+ }
+ function sourceNativeProbe(g,id){
+  if(id!==0||pref.quality!==4||externalMobile()||!g.half||g.filter!==gl.LINEAR||g.nativeProbeFailed)return null;
+  requestNativeStudio();const asset=nativeStudioAsset;if(!asset)return null;
+  if(g.nativeProbe)return g.nativeProbe;
+  const make=(size,bytes,mips)=>{
+   const out=gl.createTexture();gl.activeTexture(gl.TEXTURE6);gl.bindTexture(gl.TEXTURE_CUBE_MAP,out);
+   for(let f=0;f<6;f++){const face=bytes.subarray(f*size*size*4,(f+1)*size*size*4);gl.texImage2D(gl.TEXTURE_CUBE_MAP_POSITIVE_X+f,0,gl.RGBA,size,size,0,gl.RGBA,g.half,face);}
+   gl.texParameteri(gl.TEXTURE_CUBE_MAP,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+   gl.texParameteri(gl.TEXTURE_CUBE_MAP,gl.TEXTURE_MIN_FILTER,mips?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);
+   gl.texParameteri(gl.TEXTURE_CUBE_MAP,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_CUBE_MAP,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+   if(mips)gl.generateMipmap(gl.TEXTURE_CUBE_MAP);
+   if(gl.getError()!==gl.NO_ERROR){gl.deleteTexture(out);throw Error('Native room cubemap upload failed')}
+   return out;
+  };
+  const made=[];const flip=gl.getParameter(gl.UNPACK_FLIP_Y_WEBGL);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+  try{
+   const radiance=make(128,asset.radiance,true);made.push(radiance);
+   const irradiance=make(16,asset.irradiance,false);made.push(irradiance);
+   const door=make(128,asset.door,true);made.push(door);
+   const rim=make(128,asset.rim,true);made.push(rim);
+   gl.activeTexture(gl.TEXTURE6);
+   const agx=makeTexture(1089,33,asset.agx,gl.LINEAR,gl.CLAMP_TO_EDGE,g.half);made.push(agx);
+   if(gl.getError()!==gl.NO_ERROR)throw Error('Native AgX lookup upload failed');
+   g.nativeProbe={radiance,irradiance,door,rim,agx};
+  }catch(error){for(const tex of made)gl.deleteTexture(tex);g.nativeProbeFailed=true;console.warn('Native room probe fallback',error);}
+  finally{gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,flip);gl.activeTexture(gl.TEXTURE0)}
+  return g.nativeProbe??null;
+ }
  function ensureHDR(g){
   if(!qualityProfile().hdr||!g.half){
    dispose(g.hdr);dispose(g.bright);dispose(g.blur);g.hdr=g.bright=g.blur=null;return false
@@ -406,13 +514,14 @@ void main(){
    while(gl.getError()!==gl.NO_ERROR){};return false
   }
  }
- function postPass(g,dest,image,halo,pass,amount){
+ function postPass(g,dest,image,halo,pass,amount,nativeRoom=null){
   gl.bindFramebuffer(gl.FRAMEBUFFER,dest?.fb||null);
   gl.viewport(0,0,dest?.w||screenEl.width,dest?.h||screenEl.height);
   gl.disable(gl.DEPTH_TEST);gl.depthMask(false);gl.disable(gl.BLEND);
   const p=g.post;p.use();gl.bindBuffer(gl.ARRAY_BUFFER,g.quad);p.a('vertex',2,gl.FLOAT,false,8,0);
   bind(0,image.texture);bind(2,halo?.texture||g.white);
   p.unit('image',0);p.unit('halo',2);p.u('texel',1/image.w,1/image.h);p.u('pass',pass);p.u('exposure',.88);p.u('amount',amount);
+  bind(6,nativeRoom?.agx||g.white);p.unit('sourceLUT',6);p.u('sourceAgX',nativeRoom?1:0);
   gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.activeTexture(gl.TEXTURE0);gl.enable(gl.DEPTH_TEST);gl.depthMask(true)
  }
  function draw(id,right,up,forward,center,lens){
@@ -461,34 +570,36 @@ void main(){
    if(scale===0&&g.mirror){dispose(g.mirror);g.mirror=null}
    if(g.shadow.w!==profile.shadow){dispose(g.shadow);g.shadow=target(profile.shadow,profile.shadow);g.shadowVehicle=null;}
    gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.BLEND);gl.disable(gl.CULL_FACE);
-   const accent=pref.quality>=3?[.05,.38,.89]:[.10,.27,.60];captureEnvironment(g,id,accent);
+   const accent=pref.quality>=3?[.05,.38,.89]:[.10,.27,.60];captureEnvironment(g,id,accent);const nativeRoom=id===0&&pref.quality===4&&!externalMobile()&&g.half&&ensureHDR(g)?sourceNativeProbe(g,id):null;
    shadowPass(g,id);
    if(g.mirror){
     gl.bindFramebuffer(gl.FRAMEBUFFER,g.mirror.fb);gl.viewport(0,0,w,h);
     gl.clearColor(.015,.02,.035,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     drawRoom(g,flipped(cam),id,true,false,accent,false,!!g.mirrorLinear);
-    renderCar(id,right,up,forward,center,lens,0,0,0,0,true,false,null,0,false,0,0,g.env,!!g.mirrorLinear,g.shadow);
+    renderCar(id,right,up,forward,center,lens,0,0,0,0,true,false,null,0,false,0,0,nativeRoom?.radiance||g.env,!!g.mirrorLinear,g.shadow,false,nativeRoom);
    }
    const hdr=ensureHDR(g);
    gl.bindFramebuffer(gl.FRAMEBUFFER,hdr?g.hdr.fb:null);gl.viewport(0,0,screenEl.width,screenEl.height);
    gl.clearColor(.015,.02,.035,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
    drawRoom(g,cam,id,false,!!g.mirror,accent,false,hdr);
-   renderCar(id,right,up,forward,center,lens,0,0,0,0,false,false,null,0,false,0,0,g.env,hdr,g.shadow);
+   renderCar(id,right,up,forward,center,lens,0,0,0,0,false,false,null,0,false,0,0,nativeRoom?.radiance||g.env,hdr,g.shadow,false,nativeRoom);
    if(hdr){
-    postPass(g,g.bright,g.hdr,null,0,0);
-    postPass(g,g.blur,g.bright,null,1,0);
-    postPass(g,null,g.hdr,g.blur,2,profile.bloom)
+    // Source is calibrated against native raw Cycles without invented bloom.
+    // Retain existing edge AA, apply the actual AgX display once and skip
+    // artistic halo passes only for this measured source path.
+    if(nativeRoom)postPass(g,null,g.hdr,null,2,0,nativeRoom);
+    else{postPass(g,g.bright,g.hdr,null,0,0);postPass(g,g.blur,g.bright,null,1,0);postPass(g,null,g.hdr,g.blur,2,profile.bloom)}
    }
    gl.clearColor(0,0,0,0);
    const error=gl.getError();if(error!==gl.NO_ERROR)throw Error('Garage WebGL error '+error);
-   active=true;return true
+   g.nativeAgxActive=!!(hdr&&nativeRoom);active=true;return true
   }catch(e){
    console.warn('3D garage fallback',e);failedContext=glGeneration;active=false;rtHybrid.garageActive=false;rtHybrid.garageState='error';
    gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,screenEl.width,screenEl.height);gl.clearColor(0,0,0,0);
    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);return false
   }
  }
- return {draw,get active(){return active},get hdr(){return !!gpu?.hdr}}
+ return {draw,get active(){return active},get hdr(){return !!gpu?.hdr},get nativeAgxActive(){return !!(active&&gpu?.nativeAgxActive)}}
 })();
 
 const DAMAGE_WORKER_SOURCE="/* Isolated candidate; no production integration. Generated from dent-model and subdivide-contact. */\n(function(global){\n'use strict';\nconst MAX_DENTS=8;\nconst finite=x=>typeof x==='number'&&Number.isFinite(x),clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),dot=(a,b)=>a.reduce((n,x,i)=>n+x*b[i],0),norm=a=>{const len=Math.hypot(...a);return len>1e-8?a.map(x=>x/len):[0,0,1]},add=(a,b)=>a.map((x,i)=>x+b[i]),mul=(a,s)=>a.map(x=>x*s),sub=(a,b)=>a.map((x,i)=>x-b[i]);\nfunction sanitizeDent(e){if(!e||!Array.isArray(e.point)||!Array.isArray(e.normal)||e.point.length!==3||e.normal.length!==3||!e.point.every(finite)||!e.normal.every(finite)||!finite(e.radius)||!finite(e.depth)||Math.hypot(...e.normal)<.01||Math.abs(e.point[0])>5||Math.abs(e.point[1])>5||Math.abs(e.point[2])>5||e.radius<=0||e.depth<=0)return null;const radius=clamp(e.radius,.10,1.30);return {point:e.point.slice(),normal:norm(e.normal),radius,depth:clamp(e.depth,0,radius*.28),energy:finite(e.energy)?e.energy:0,impulse:finite(e.impulse)?e.impulse:0,speed:finite(e.speed)?e.speed:0,age:finite(e.age)?e.age:0}}\nfunction dentUniforms(events){const dents=(Array.isArray(events)?events:[]).map(sanitizeDent).filter(Boolean).slice(0,MAX_DENTS),centerRadius=new Float32Array(MAX_DENTS*4),normalDepth=new Float32Array(MAX_DENTS*4);dents.forEach((d,i)=>{centerRadius.set([...d.point,d.radius],i*4);normalDepth.set([...d.normal,d.depth],i*4)});return {count:dents.length,centerRadius,normalDepth};}\n/** CPU mirror for validation/geometry tests. Original arrays never mutated.\n * Non-chassis group returns exact input values. Actual wheel/caliper transforms\n * remain outside dent math. Each vehicle owns its events list/uniform values. */\nfunction dentVertex(position,normal,group,events){let p=position.slice(),n=normal.slice();if(group!==0)return {position:p,normal:n};for(const e of events.slice(0,MAX_DENTS)){const c=sanitizeDent(e);if(!c)continue;const r=c.radius,nr=Math.max(.12,r*.72),a=c.normal,d=sub(p,c.point),along=dot(d,a),tangent=sub(d,mul(a,along));const radial2=dot(tangent,tangent)/(r*r)+along*along/(nr*nr);if(radial2<1){const t=1-radial2,disp=mul(a,-c.depth),grad=mul(add(mul(tangent,1/(r*r)),mul(a,along/(nr*nr))),-4*t);const denominator=Math.max(.20,1+dot(grad,disp));const nn=sub(n,mul(grad,dot(disp,n)/denominator));if(dot(nn,nn)>1e-5)n=norm(nn);p=add(p,mul(disp,t*t));}}\n const delta=sub(p,position),len=Math.hypot(...delta);if(len>.45)p=add(position,mul(delta,.45/len));return {position:p,normal:n};}\n\n\n// Geometry-only adaptive subdivision. It does NOT move any vertex away from\n// its original triangle surface; the same dent shader produces deformation.\n// Restrict to groups0, homogeneous legacy role. New midpoint normals preserve\n// original smooth shading; plate normals contain encoded UV and are linear.\nfunction subdivideBodyMeshForDamage(input,events,{maxEdge=.25,maxAdded=3000,maxVertices=65535}={}){\n const original=new Uint8Array(input),d=new DataView(original.buffer,original.byteOffset,original.byteLength),n=d.getUint32(0,true),count=d.getUint32(4,true),off=20+n*12,indexBytes=(original.length-off)/count;\n if((indexBytes!==2&&indexBytes!==4)||n>=maxVertices||count%3!==0)return null;\n const dents=events.map(sanitizeDent).filter(Boolean).slice(0,8);if(!dents.length)return null;\n const pos=[],nor=[],roles=[],groups=[],spare=[],indices=[];for(let i=0;i<n;i++){const at=20+i*12;pos.push([d.getInt16(at,true),d.getInt16(at+2,true),d.getInt16(at+4,true)]);nor.push([d.getInt8(at+6),d.getInt8(at+7),d.getInt8(at+8)]);roles.push(d.getUint8(at+9));groups.push(d.getUint8(at+10));spare.push(d.getUint8(at+11));}\n const mids=new Map(),limit=maxEdge*10000,dist=(a,b)=>Math.hypot(...pos[a].map((v,k)=>v-pos[b][k]));\n function midpoint(a,b){let key=a<b?a+':'+b:b+':'+a;if(mids.has(key))return mids.get(key);const i=pos.length;if(i>=maxVertices||i-n>=maxAdded)throw Error('subdivision budget');pos.push(pos[a].map((v,k)=>Math.round((v+pos[b][k])*.5)));const q=nor[a].map((v,k)=>(v+nor[b][k])*.5),l=Math.hypot(...q),uv=roles[a]===28;nor.push(q.map(v=>Math.round(uv?v:l>1e-5?v*127/l:v)));roles.push(roles[a]);groups.push(groups[a]);spare.push(0);mids.set(key,i);return i}\n function eligible(a,b,c){if(groups[a]||groups[b]||groups[c]||roles[a]!==roles[b]||roles[a]!==roles[c])return false;return dents.some(e=>{const r=(e.radius+.18)*10000;return e.point.every((p,k)=>Math.min(pos[a][k],pos[b][k],pos[c][k])<=p*10000+r&&Math.max(pos[a][k],pos[b][k],pos[c][k])>=p*10000-r)})}\n function split(a,b,c,depth=0){if(!eligible(a,b,c)||depth>18){indices.push(a,b,c);return}const lens=[dist(a,b),dist(b,c),dist(c,a)],max=Math.max(...lens);if(max<=limit){indices.push(a,b,c);return}if(lens[0]===max){let m=midpoint(a,b);split(a,m,c,depth+1);split(m,b,c,depth+1)}else if(lens[1]===max){let m=midpoint(b,c);split(a,b,m,depth+1);split(a,m,c,depth+1)}else{let m=midpoint(c,a);split(a,b,m,depth+1);split(m,b,c,depth+1)}}\n const ix=i=>indexBytes===2?d.getUint16(off+i*indexBytes,true):d.getUint32(off+i*indexBytes,true);\n try{for(let i=0;i<count;i+=3)split(ix(i),ix(i+1),ix(i+2));}catch(e){if(e.message==='subdivision budget')return null;throw e}\n if(pos.length===n)return null;const bytes=pos.length>65535?4:indexBytes,out=new Uint8Array(20+12*pos.length+bytes*indices.length),v=new DataView(out.buffer);out.set(original.subarray(0,20+n*12));v.setUint32(0,pos.length,true);v.setUint32(4,indices.length,true);for(let i=n;i<pos.length;i++){let at=20+i*12;for(let k=0;k<3;k++){v.setInt16(at+k*2,pos[i][k],true);v.setInt8(at+6+k,nor[i][k])}v.setUint8(at+9,roles[i]);v.setUint8(at+10,groups[i]);v.setUint8(at+11,spare[i])}const start=20+12*pos.length;indices.forEach((x,i)=>bytes===2?v.setUint16(start+i*2,x,true):v.setUint32(start+i*4,x,true));return {bytes:out,addedVertices:pos.length-n,addedTriangles:(indices.length-count)/3,indexBytes:bytes};\n}\n\nglobal.TianshiDamageMesh=Object.freeze({MAX_DENTS,sanitizeDent,dentUniforms,dentVertex,subdivideBodyMeshForDamage});\n})(globalThis);\n\n\nself.onmessage=({data:m})=>{try{const r=TianshiDamageMesh.subdivideBodyMeshForDamage(m.bytes,m.events,m.options);const bytes=r?.bytes.buffer||null;self.postMessage({id:m.id,bytes},bytes?[bytes]:[])}catch(error){self.postMessage({id:m.id,bytes:null,error:String(error)})}};";
@@ -1338,7 +1449,7 @@ function externalDraw(p,ext,buf,d,reflection,cabinDriver=null){const {rec,spec}=
  try{opaque.forEach(range);if(alpha.length){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.enable(gl.CULL_FACE);gl.cullFace(reflection?gl.FRONT:gl.BACK);alpha.forEach(range);}}finally{if(!blend)gl.disable(gl.BLEND);else gl.enable(gl.BLEND);gl.blendFuncSeparate(srcRGB,dstRGB,srcA,dstA);gl.depthMask(depth);if(!cull)gl.disable(gl.CULL_FACE);else gl.enable(gl.CULL_FACE);gl.cullFace(cf);gl.activeTexture(gl.TEXTURE0);if(cabinDriver){p.u('uCabinSteer',0);p.u('uCabinDisplay',0,0,0,0);}}
 }
 
-function renderCar(id,r,u,d,center,lens,wheel=0,brake=0,jet=0,night=0,reflection=false,ai=false,driver=null,heading=0,tunnel=false,dt=0,cameraPitch=0,studioEnv=null,studioHDR=false,studioShadow=null,cabin=false){
+function renderCar(id,r,u,d,center,lens,wheel=0,brake=0,jet=0,night=0,reflection=false,ai=false,driver=null,heading=0,tunnel=false,dt=0,cameraPitch=0,studioEnv=null,studioHDR=false,studioShadow=null,cabin=false,studioNative=null){
  const entry=buffers[id],base=vehicleMesh(id,ai);
  const extModel=externalAvailable(id),projected=Math.abs(lens[0])*Math.max(screenEl.width,screenEl.clientWidth||0)*2.6/Math.max(.1,center[2]);
  const distant=ai&&center[2]>(light?15:qualityProfile().lod)&&(!extModel||projected<180);
@@ -1363,7 +1474,14 @@ function renderCar(id,r,u,d,center,lens,wheel=0,brake=0,jet=0,night=0,reflection
  const local=driver&&scene?.probe.available&&pref.quality>0&&!light;
  // Check the model even while its external UVs are loading. Reset for every draw.
  p.u('uRoadTrim',local&&pref.quality===1&&!ai&&driver===sim?.me&&!extModel&&base===entry.near&&!rimStyle&&roadTrimMobile&&!roadTrimMobile.matches?1:0);
- p.u('uHasLocal',local||studioEnv?1:0);p.u('uStudioHDR',studioHDR?1:0);p.u('uGarageEnvHDR',studioEnv&&pref.quality>=3?1:0);
+ p.u('uHasLocal',local||studioEnv?1:0);p.u('uStudioHDR',studioHDR?1:0);p.u('uGarageEnvHDR',studioNative?2:studioEnv&&pref.quality>=3?1:0);
+ p.u('uStudioSource',studioNative&&!driver&&pref.quality===4&&id===0?1:0);p.unit('uStudioDiffuse',6);
+ p.unit('uStudioDoorEnv',2);p.unit('uStudioRimEnv',7);
+ const nativeLocal=!!(studioNative?.door&&studioNative?.rim);
+ p.u('uStudioLocal',nativeLocal?1:0);
+ if(nativeLocal){gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_CUBE_MAP,studioNative.door);gl.activeTexture(gl.TEXTURE7);gl.bindTexture(gl.TEXTURE_CUBE_MAP,studioNative.rim);gl.activeTexture(gl.TEXTURE0)}
+
+ if(studioNative){gl.activeTexture(gl.TEXTURE6);gl.bindTexture(gl.TEXTURE_CUBE_MAP,studioNative.irradiance);gl.activeTexture(gl.TEXTURE0);}
  if(!driver){
   gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,horizonTexture);gl.activeTexture(gl.TEXTURE0)
  }

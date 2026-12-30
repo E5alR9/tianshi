@@ -384,7 +384,10 @@ function step(sim,keys,dt,sfx=()=>{}){
   c.braking=!!brake;
   const vBefore=c.v;
   c.crashCool=max(0,(c.crashCool||0)-dt);
-  let sliding=own&&keys.drift&&going&&!c.air&&abs(steer)>.1;
+  let sliding=own&&keys.drift&&(going||c.v>9&&c.sliding>.18)&&!c.air&&!brake&&abs(steer)>.1;
+  // Model a stronger front bite only for deliberate steering in a sharp drift.
+  // No new heading/position setter; the existing lateral-velocity model remains.
+  const sharp=sliding?limit((abs(steer)-.25)/.75,0,1)*limit((k-.002)/.009,0,1)*limit((60-c.v)/30,0,1):0;
   const classicBeta=abs(atan2(c.lateral,max(14,c.v))-c.slip);
   const measuredSlide=sliding&&classicBeta>=.12&&classicBeta<=.94;
   // Keep ignition and depletion scoped to one continuous intentional press.
@@ -459,7 +462,7 @@ function step(sim,keys,dt,sfx=()=>{}){
    sim.combo=sim.streak=0
   }
   const force=own?limit(-bend*pull*.087*(1.69-grip)*(1-.70*c.sliding),-7.2,7.2):0;
-  let vx=steer*(7.5+grip*6.3)*(1+.134*c.sliding)*min(1,c.v/23)+force;
+  let vx=steer*(7.5+grip*6.3)*(1+.134*c.sliding)*(1+.26*sharp)*min(1,c.v/23)+force*(1-.16*sharp);
   // Edge assistance fades out for manual steering. Cruise can follow a lane unaided.
   if(own&&c.v>8){
    const margin=t.width-abs(c.x),level=sim.mode===3?.94:[.81,.28,0][sim.level];
@@ -469,12 +472,12 @@ function step(sim,keys,dt,sfx=()=>{}){
   }
   vx*=1-.12*min(1,c.v/97)*(1-c.sliding);
   const beforeLat=c.lateral;
-  const response=c.air?.36:mix(7+grip*4.8,3.15,c.sliding)*(brake?1.16:1)*(c.hit>0&&c.nitroTier>1?1+.08*(c.nitroTier-1):1);
+  const response=c.air?.36:mix(7+grip*4.8,3.15+1.25*sharp,c.sliding)*(brake?1.16:1)*(c.hit>0&&c.nitroTier>1?1+.08*(c.nitroTier-1):1);
   c.lateral=mix(c.lateral,vx,1-exp(-dt*response));
   c.x+=c.lateral*dt;
   const pathYaw=atan2(c.lateral,max(14,c.v)),traction=min(1,c.v/16);
-  const driftYaw=.355*driftBias*c.sliding*steer;
-  c.slip=mix(c.slip,limit(pathYaw*.78+driftYaw,-.64,.64)*traction,1-exp(-dt*(c.air?.75:6.3)));
+  const driftYaw=.355*(1+.56*sharp)*driftBias*c.sliding*steer,slipLimit=.64+.19*sharp;
+  c.slip=mix(c.slip,limit(pathYaw*.78+driftYaw,-slipLimit,slipLimit)*traction,1-exp(-dt*(c.air?.75:6.3)));
   // Model +X is the driver's left. Steer into the turn on entry and align the
   // front tyres with the velocity vector once the rear slides outward.
   const rack=-steer*(.42-.265*min(1,c.v/66))-bend*2.65+c.sliding*(c.slip-pathYaw);

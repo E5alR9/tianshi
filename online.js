@@ -55,7 +55,7 @@ const online=(()=>{
   lounge.open()
  }
  function practice(){
-  const worker=new SharedWorker('practice-worker.js?v=d8e4afb17d6ac347','tianshi-v5-d8e4afb17d6ac347'),port=worker.port;
+  const worker=new SharedWorker('practice-worker.js?v=064d93b6c4435f7d','tianshi-v5-064d93b6c4435f7d'),port=worker.port;
   const sock={worker,readyState:0,send:s=>port.postMessage(s),close(){port.close();this.readyState=3}};
   worker.onerror=()=>sock.onclose?.({code:4100});
   port.onmessage=({data})=>typeof data==='string'?sock.onmessage({data}):sock.onclose(data);
