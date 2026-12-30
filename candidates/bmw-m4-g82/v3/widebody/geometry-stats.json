@@ -1,13 +1,13 @@
 {
   "variant": "widebody",
-  "cinemaVertices": 203367,
-  "cinemaTriangles": 356050,
-  "nearVertices": 59206,
-  "nearTriangles": 111581,
-  "farVertices": 11615,
-  "farTriangles": 20768,
-  "nearSha256": "1ed2b632058e186ad4330f0f57b5e8180f51b928e9419c9c443ba919d25743dc",
-  "farSha256": "52e5b896cfa78e6cced0d66494550310125bb772e8824ccadac46b25c0e3c13e",
+  "cinemaVertices": 202513,
+  "cinemaTriangles": 354546,
+  "nearVertices": 58981,
+  "nearTriangles": 111235,
+  "farVertices": 11577,
+  "farTriangles": 20726,
+  "nearSha256": "96e00eab52e5de6fce9fa4606afa4a0bedb2e5a5d0b9e1a45c6f1d80f6f13588",
+  "farSha256": "7eda1af469381d746882cee8c934fbd64eec478225fff29bba76f0c5a6fca359",
   "bounds": [
     [
       -1.0683579444885254,

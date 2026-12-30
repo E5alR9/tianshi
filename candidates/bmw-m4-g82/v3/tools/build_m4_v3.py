@@ -563,8 +563,8 @@ for sg in [-1, 1]:
         F.ellipse(face(x, z, .010), (.023, .009, .019), 15, 22, 10)
     # Outer amber side marker
     F.tube([lamp(.88, .18, .007), lamp(.97, .26, .007), lamp(.97, .66, .007)], .0042, 13, 6)
-    # Flush clear outer headlamp lens
-    F.grid(lambda u, v: lamp(u, v, -.001), 40, 10, 2, (0, -1, 0))
+    # Shadowline dark bezel around headlamp aperture (exposed layered DRLs & projectors)
+    F.tube([lamp(0, 0, .001), lamp(1, 0, .001), lamp(1, 1, .001), lamp(0, 1, .001)], .0038, 3, 6, True)
 
     def wrap(u, v):
         y = FRONT + .20 * u; z = .680 + .034 * u + .027 * v
@@ -711,7 +711,7 @@ def badge_bar(x0, z0, x1, z1, thick=.0065):
     Em.prism(poly_back, (0, 1, 0), .0025, 7)
     Em.prism(poly_top, (0, 1, 0), .0035, 3)
 
-bx, bz = -.470, .798
+bx, bz = -.375, .805
 # Slanted M tricolor accent bars (geometric stripes) + "M" + "4"
 badge_bar(bx + .046, bz - .014, bx + .038, bz + .016, .0055)
 badge_bar(bx + .035, bz - .014, bx + .027, bz + .016, .0055)
