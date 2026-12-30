@@ -36,13 +36,13 @@ const server=http.createServer((req,res)=>{
  try{
   browser=await puppeteer.launch({
    executablePath:process.env.CHROME||'/usr/bin/google-chrome',headless:'new',userDataDir:profile,
-   args:['--no-sandbox','--disable-dev-shm-usage','--use-angle=swiftshader','--enable-unsafe-swiftshader',
+   args:['--no-sandbox','--disable-extensions','--disable-gpu-vsync','--disable-dev-shm-usage','--use-angle=swiftshader','--enable-unsafe-swiftshader',
     '--renderer-process-limit=2','--disable-background-networking','--mute-audio',
     '--proxy-server=http://127.0.0.1:9','--proxy-bypass-list=127.0.0.1;localhost',
     '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost']
   });
   const page=await browser.newPage();
-  await page.setViewport({width:1280,height:800,deviceScaleFactor:1});
+  await page.setViewport({width:960,height:600,deviceScaleFactor:1});
   const allowed=u=>{try{const x=new URL(u);return ['127.0.0.1','localhost'].includes(x.hostname)||u.startsWith('data:')||u.startsWith('blob:');}catch{return false;}};
   page.on('pageerror',e=>result.errors.push('PAGEERROR: '+e.message));
   page.on('console',m=>{if(m.type()==='error')result.errors.push('CONSOLE: '+m.text());});
@@ -82,6 +82,7 @@ const server=http.createServer((req,res)=>{
    }
    await sleep(1000);
   }
+  console.error('garage ready',new Date().toISOString());
   await page.evaluate(()=>{select(8,false);});
   await page.waitForFunction(()=>ready&&pref.car===8&&buffers[8]&&buffers[8].near,{timeout:60000,polling:300});
   await sleep(2500);
@@ -95,7 +96,8 @@ const server=http.createServer((req,res)=>{
     await sleep(k===0?1800:500);
    }
    const file='renders/ingame_'+name+'.png';
-   await page.screenshot({path:path.join(out,file)});
+   console.error('screenshot',name,new Date().toISOString());
+   await page.screenshot({path:path.join(out,file),captureBeyondViewport:false,optimizeForSpeed:true});
    result.screenshots.push({view:name,file,yaw:await page.evaluate(()=>yaw)});
   }
   result.blockedWebSockets=await page.evaluate(()=>window.__blockedWS||[]);
