@@ -1,0 +1,614 @@
+{
+  "original_near": {
+    "version": "original",
+    "lod": "near",
+    "path": "/workspace/tianshi/488-pista/repo/candidates/488-pista/qa/meshes/car17-near.bin",
+    "vertices": 64172,
+    "triangles": 83920,
+    "wheels": {
+      "g1": {
+        "side": "right(-X)",
+        "tyreRadiusMm": 346.57,
+        "tyreWidthMm": 246.9,
+        "innerAckermannDeg": 34.95,
+        "outerAckermannDeg": 25.87,
+        "restStraightClearMm": 13.52,
+        "restMinClearMm": -33.63,
+        "realisticRangeMm": "[-50, +50]",
+        "realisticMinClearMm": -65.62,
+        "realisticCollisionPoses": 48,
+        "realisticTotalPoses": 63,
+        "genericRangeMm": "[-220, +220]",
+        "genericMinClearMm": -214.93,
+        "genericCollisionPoses": 158,
+        "genericTotalPoses": 203,
+        "tireRotationVsCaliperMaxPairs": 122,
+        "tireRotationHitAngleCount": 24,
+        "wheelLeftRightSeparated": true,
+        "caliperLeftRightSeparated": true
+      },
+      "g2": {
+        "side": "left(+X)",
+        "tyreRadiusMm": 346.57,
+        "tyreWidthMm": 246.9,
+        "innerAckermannDeg": 34.95,
+        "outerAckermannDeg": 25.87,
+        "restStraightClearMm": 13.52,
+        "restMinClearMm": -33.63,
+        "realisticRangeMm": "[-50, +50]",
+        "realisticMinClearMm": -65.62,
+        "realisticCollisionPoses": 48,
+        "realisticTotalPoses": 63,
+        "genericRangeMm": "[-220, +220]",
+        "genericMinClearMm": -214.93,
+        "genericCollisionPoses": 158,
+        "genericTotalPoses": 203,
+        "tireRotationVsCaliperMaxPairs": 127,
+        "tireRotationHitAngleCount": 24,
+        "wheelLeftRightSeparated": true,
+        "caliperLeftRightSeparated": true
+      },
+      "g3": {
+        "side": "right(-X)",
+        "tyreRadiusMm": 346.57,
+        "tyreWidthMm": 246.9,
+        "innerAckermannDeg": 0.0,
+        "outerAckermannDeg": 0.0,
+        "restStraightClearMm": 13.17,
+        "restMinClearMm": 13.17,
+        "realisticRangeMm": "[-50, +50]",
+        "realisticMinClearMm": -36.77,
+        "realisticCollisionPoses": 4,
+        "realisticTotalPoses": 9,
+        "genericRangeMm": "[-220, +220]",
+        "genericMinClearMm": -206.54,
+        "genericCollisionPoses": 14,
+        "genericTotalPoses": 29,
+        "tireRotationVsCaliperMaxPairs": 122,
+        "tireRotationHitAngleCount": 24,
+        "wheelLeftRightSeparated": true,
+        "caliperLeftRightSeparated": true
+      },
+      "g4": {
+        "side": "left(+X)",
+        "tyreRadiusMm": 346.57,
+        "tyreWidthMm": 246.9,
+        "innerAckermannDeg": 0.0,
+        "outerAckermannDeg": 0.0,
+        "restStraightClearMm": 13.17,
+        "restMinClearMm": 13.17,
+        "realisticRangeMm": "[-50, +50]",
+        "realisticMinClearMm": -36.77,
+        "realisticCollisionPoses": 4,
+        "realisticTotalPoses": 9,
+        "genericRangeMm": "[-220, +220]",
+        "genericMinClearMm": -206.54,
+        "genericCollisionPoses": 14,
+        "genericTotalPoses": 29,
+        "tireRotationVsCaliperMaxPairs": 127,
+        "tireRotationHitAngleCount": 24,
+        "wheelLeftRightSeparated": true,
+        "caliperLeftRightSeparated": true
+      }
+    },
+    "bodyEdgesG0": {
+      "triangles": 68708,
+      "uniqueEdges": 106977,
+      "openBoundaryEdges": 7832,
+      "manifoldEdges": 99143,
+      "nonManifoldEdges": 2
+    },
+    "bodyPaintEdgesRole1": {
+      "triangles": 30892,
+      "uniqueEdges": 47490,
+      "openBoundaryEdges": 2306,
+      "manifoldEdges": 45182,
+      "nonManifoldEdges": 2
+    },
+    "lightsAndGlass": {
+      "headlight_role8": {
+        "tris": 892,
+        "yRange": [
+          -2.1769,
+          2.2636
+        ],
+        "zRange": [
+          0.5282,
+          0.8027
+        ]
+      },
+      "taillight_role9": {
+        "tris": 1772,
+        "yRange": [
+          1.7039,
+          2.279
+        ],
+        "zRange": [
+          0.0997,
+          0.8858
+        ]
+      },
+      "amber_role13": {
+        "tris": 48,
+        "yRange": [
+          -1.7325,
+          -1.6872
+        ],
+        "zRange": [
+          0.3713,
+          0.5382
+        ]
+      },
+      "glass_role2": {
+        "tris": 3808,
+        "yRange": [
+          -1.214,
+          1.9246
+        ],
+        "zRange": [
+          0.6967,
+          1.1585
+        ]
+      }
+    }
+  },
+  "original_far": {
+    "version": "original",
+    "lod": "far",
+    "path": "/workspace/tianshi/488-pista/repo/candidates/488-pista/qa/meshes/far17-far.bin",
+    "vertices": 10474,
+    "triangles": 17748,
+    "wheels": {
+      "g1": {
+        "side": "right(-X)",
+        "tyreRadiusMm": 346.54,
+        "tyreWidthMm": 246.9,
+        "innerAckermannDeg": 34.95,
+        "outerAckermannDeg": 25.87,
+        "restStraightClearMm": 11.51,
+        "restMinClearMm": -25.94,
+        "realisticRangeMm": "[-50, +50]",
+        "realisticMinClearMm": -59.0,
+        "realisticCollisionPoses": 50,
+        "realisticTotalPoses": 63,
+        "genericRangeMm": "[-220, +220]",
+        "genericMinClearMm": -216.95,
+        "genericCollisionPoses": 160,
+        "genericTotalPoses": 203,
+        "tireRotationVsCaliperMaxPairs": 0,
+        "tireRotationHitAngleCount": 0,
+        "wheelLeftRightSeparated": true,
+        "caliperLeftRightSeparated": true
+      },
+      "g2": {
+        "side": "left(+X)",
+        "tyreRadiusMm": 346.54,
+        "tyreWidthMm": 246.9,
+        "innerAckermannDeg": 34.95,
+        "outerAckermannDeg": 25.87,
+        "restStraightClearMm": 11.51,
+        "restMinClearMm": -25.94,
+        "realisticRangeMm": "[-50, +50]",
+        "realisticMinClearMm": -59.0,
+        "realisticCollisionPoses": 50,
+        "realisticTotalPoses": 63,
+        "genericRangeMm": "[-220, +220]",
+        "genericMinClearMm": -216.95,
+        "genericCollisionPoses": 160,
+        "genericTotalPoses": 203,
+        "tireRotationVsCaliperMaxPairs": 0,
+        "tireRotationHitAngleCount": 0,
+        "wheelLeftRightSeparated": true,
+        "caliperLeftRightSeparated": true
+      },
+      "g3": {
+        "side": "right(-X)",
+        "tyreRadiusMm": 346.54,
+        "tyreWidthMm": 243.9,
+        "innerAckermannDeg": 0.0,
+        "outerAckermannDeg": 0.0,
+        "restStraightClearMm": 11.15,
+        "restMinClearMm": 11.15,
+        "realisticRangeMm": "[-50, +50]",
+        "realisticMinClearMm": -38.78,
+        "realisticCollisionPoses": 4,
+        "realisticTotalPoses": 9,
+        "genericRangeMm": "[-220, +220]",
+        "genericMinClearMm": -208.55,
+        "genericCollisionPoses": 14,
+        "genericTotalPoses": 29,
+        "tireRotationVsCaliperMaxPairs": 0,
+        "tireRotationHitAngleCount": 0,
+        "wheelLeftRightSeparated": true,
+        "caliperLeftRightSeparated": true
+      },
+      "g4": {
+        "side": "left(+X)",
+        "tyreRadiusMm": 346.54,
+        "tyreWidthMm": 243.9,
+        "innerAckermannDeg": 0.0,
+        "outerAckermannDeg": 0.0,
+        "restStraightClearMm": 11.15,
+        "restMinClearMm": 11.15,
+        "realisticRangeMm": "[-50, +50]",
+        "realisticMinClearMm": -38.78,
+        "realisticCollisionPoses": 4,
+        "realisticTotalPoses": 9,
+        "genericRangeMm": "[-220, +220]",
+        "genericMinClearMm": -208.55,
+        "genericCollisionPoses": 14,
+        "genericTotalPoses": 29,
+        "tireRotationVsCaliperMaxPairs": 0,
+        "tireRotationHitAngleCount": 0,
+        "wheelLeftRightSeparated": true,
+        "caliperLeftRightSeparated": true
+      }
+    },
+    "bodyEdgesG0": {
+      "triangles": 14660,
+      "uniqueEdges": 22899,
+      "openBoundaryEdges": 3296,
+      "manifoldEdges": 18522,
+      "nonManifoldEdges": 1081
+    },
+    "bodyPaintEdgesRole1": {
+      "triangles": 8087,
+      "uniqueEdges": 12114,
+      "openBoundaryEdges": 704,
+      "manifoldEdges": 10891,
+      "nonManifoldEdges": 519
+    },
+    "lightsAndGlass": {
+      "headlight_role8": {
+        "tris": 17,
+        "yRange": [
+          -2.1714,
+          -1.5979
+        ],
+        "zRange": [
+          0.5421,
+          0.786
+        ]
+      },
+      "taillight_role9": {
+        "tris": 107,
+        "yRange": [
+          1.706,
+          2.2566
+        ],
+        "zRange": [
+          0.3754,
+          0.7892
+        ]
+      },
+      "amber_role13": {
+        "tris": 14,
+        "yRange": [
+          -1.7293,
+          -1.6982
+        ],
+        "zRange": [
+          0.3713,
+          0.5357
+        ]
+      },
+      "glass_role2": {
+        "tris": 2048,
+        "yRange": [
+          -1.214,
+          1.8974
+        ],
+        "zRange": [
+          0.6967,
+          1.1585
+        ]
+      }
+    }
+  },
+  "candidate_near": {
+    "version": "candidate",
+    "lod": "near",
+    "path": "/workspace/tianshi/488-pista/repo/candidates/488-pista/mesh/car17-near.bin",
+    "vertices": 55614,
+    "triangles": 76472,
+    "wheels": {
+      "g1": {
+        "side": "right(-X)",
+        "tyreRadiusMm": 345.0,
+        "tyreWidthMm": 245.0,
+        "innerAckermannDeg": 34.95,
+        "outerAckermannDeg": 25.87,
+        "restStraightClearMm": 18.52,
+        "restMinClearMm": -31.01,
+        "realisticRangeMm": "[-50, +50]",
+        "realisticMinClearMm": -62.88,
+        "realisticCollisionPoses": 46,
+        "realisticTotalPoses": 63,
+        "genericRangeMm": "[-220, +220]",
+        "genericMinClearMm": -208.22,
+        "genericCollisionPoses": 156,
+        "genericTotalPoses": 203,
+        "tireRotationVsCaliperMaxPairs": 0,
+        "tireRotationHitAngleCount": 0,
+        "wheelLeftRightSeparated": true,
+        "caliperLeftRightSeparated": true
+      },
+      "g2": {
+        "side": "left(+X)",
+        "tyreRadiusMm": 345.0,
+        "tyreWidthMm": 245.0,
+        "innerAckermannDeg": 34.95,
+        "outerAckermannDeg": 25.87,
+        "restStraightClearMm": 18.52,
+        "restMinClearMm": -31.01,
+        "realisticRangeMm": "[-50, +50]",
+        "realisticMinClearMm": -62.88,
+        "realisticCollisionPoses": 46,
+        "realisticTotalPoses": 63,
+        "genericRangeMm": "[-220, +220]",
+        "genericMinClearMm": -208.22,
+        "genericCollisionPoses": 156,
+        "genericTotalPoses": 203,
+        "tireRotationVsCaliperMaxPairs": 0,
+        "tireRotationHitAngleCount": 0,
+        "wheelLeftRightSeparated": true,
+        "caliperLeftRightSeparated": true
+      },
+      "g3": {
+        "side": "right(-X)",
+        "tyreRadiusMm": 345.0,
+        "tyreWidthMm": 305.0,
+        "innerAckermannDeg": 0.0,
+        "outerAckermannDeg": 0.0,
+        "restStraightClearMm": 18.52,
+        "restMinClearMm": 18.52,
+        "realisticRangeMm": "[-50, +50]",
+        "realisticMinClearMm": -31.41,
+        "realisticCollisionPoses": 4,
+        "realisticTotalPoses": 9,
+        "genericRangeMm": "[-220, +220]",
+        "genericMinClearMm": -201.19,
+        "genericCollisionPoses": 14,
+        "genericTotalPoses": 29,
+        "tireRotationVsCaliperMaxPairs": 0,
+        "tireRotationHitAngleCount": 0,
+        "wheelLeftRightSeparated": true,
+        "caliperLeftRightSeparated": true
+      },
+      "g4": {
+        "side": "left(+X)",
+        "tyreRadiusMm": 345.0,
+        "tyreWidthMm": 305.0,
+        "innerAckermannDeg": 0.0,
+        "outerAckermannDeg": 0.0,
+        "restStraightClearMm": 18.52,
+        "restMinClearMm": 18.52,
+        "realisticRangeMm": "[-50, +50]",
+        "realisticMinClearMm": -31.41,
+        "realisticCollisionPoses": 4,
+        "realisticTotalPoses": 9,
+        "genericRangeMm": "[-220, +220]",
+        "genericMinClearMm": -201.19,
+        "genericCollisionPoses": 14,
+        "genericTotalPoses": 29,
+        "tireRotationVsCaliperMaxPairs": 0,
+        "tireRotationHitAngleCount": 0,
+        "wheelLeftRightSeparated": true,
+        "caliperLeftRightSeparated": true
+      }
+    },
+    "bodyEdgesG0": {
+      "triangles": 69176,
+      "uniqueEdges": 107679,
+      "openBoundaryEdges": 7832,
+      "manifoldEdges": 99845,
+      "nonManifoldEdges": 2
+    },
+    "bodyPaintEdgesRole1": {
+      "triangles": 30892,
+      "uniqueEdges": 47490,
+      "openBoundaryEdges": 2306,
+      "manifoldEdges": 45182,
+      "nonManifoldEdges": 2
+    },
+    "lightsAndGlass": {
+      "headlight_role8": {
+        "tris": 892,
+        "yRange": [
+          -2.1564,
+          2.2523
+        ],
+        "zRange": [
+          0.5282,
+          0.8027
+        ]
+      },
+      "taillight_role9": {
+        "tris": 1784,
+        "yRange": [
+          1.7039,
+          2.2672
+        ],
+        "zRange": [
+          0.0997,
+          0.916
+        ]
+      },
+      "amber_role13": {
+        "tris": 48,
+        "yRange": [
+          -1.7325,
+          -1.6872
+        ],
+        "zRange": [
+          0.3713,
+          0.5382
+        ]
+      },
+      "glass_role2": {
+        "tris": 3808,
+        "yRange": [
+          -1.214,
+          1.923
+        ],
+        "zRange": [
+          0.6967,
+          1.1585
+        ]
+      }
+    }
+  },
+  "candidate_far": {
+    "version": "candidate",
+    "lod": "far",
+    "path": "/workspace/tianshi/488-pista/repo/candidates/488-pista/mesh/far17.bin",
+    "vertices": 12221,
+    "triangles": 20909,
+    "wheels": {
+      "g1": {
+        "side": "right(-X)",
+        "tyreRadiusMm": 345.0,
+        "tyreWidthMm": 245.0,
+        "innerAckermannDeg": 34.95,
+        "outerAckermannDeg": 25.87,
+        "restStraightClearMm": 16.57,
+        "restMinClearMm": -23.37,
+        "realisticRangeMm": "[-50, +50]",
+        "realisticMinClearMm": -56.31,
+        "realisticCollisionPoses": 44,
+        "realisticTotalPoses": 63,
+        "genericRangeMm": "[-220, +220]",
+        "genericMinClearMm": -210.02,
+        "genericCollisionPoses": 154,
+        "genericTotalPoses": 203,
+        "tireRotationVsCaliperMaxPairs": 0,
+        "tireRotationHitAngleCount": 0,
+        "wheelLeftRightSeparated": true,
+        "caliperLeftRightSeparated": true
+      },
+      "g2": {
+        "side": "left(+X)",
+        "tyreRadiusMm": 345.0,
+        "tyreWidthMm": 245.0,
+        "innerAckermannDeg": 34.95,
+        "outerAckermannDeg": 25.87,
+        "restStraightClearMm": 16.57,
+        "restMinClearMm": -23.37,
+        "realisticRangeMm": "[-50, +50]",
+        "realisticMinClearMm": -56.31,
+        "realisticCollisionPoses": 44,
+        "realisticTotalPoses": 63,
+        "genericRangeMm": "[-220, +220]",
+        "genericMinClearMm": -210.02,
+        "genericCollisionPoses": 154,
+        "genericTotalPoses": 203,
+        "tireRotationVsCaliperMaxPairs": 0,
+        "tireRotationHitAngleCount": 0,
+        "wheelLeftRightSeparated": true,
+        "caliperLeftRightSeparated": true
+      },
+      "g3": {
+        "side": "right(-X)",
+        "tyreRadiusMm": 344.91,
+        "tyreWidthMm": 305.0,
+        "innerAckermannDeg": 0.0,
+        "outerAckermannDeg": 0.0,
+        "restStraightClearMm": 16.66,
+        "restMinClearMm": 16.66,
+        "realisticRangeMm": "[-50, +50]",
+        "realisticMinClearMm": -32.72,
+        "realisticCollisionPoses": 4,
+        "realisticTotalPoses": 9,
+        "genericRangeMm": "[-220, +220]",
+        "genericMinClearMm": -202.27,
+        "genericCollisionPoses": 14,
+        "genericTotalPoses": 29,
+        "tireRotationVsCaliperMaxPairs": 0,
+        "tireRotationHitAngleCount": 0,
+        "wheelLeftRightSeparated": true,
+        "caliperLeftRightSeparated": true
+      },
+      "g4": {
+        "side": "left(+X)",
+        "tyreRadiusMm": 344.91,
+        "tyreWidthMm": 305.0,
+        "innerAckermannDeg": 0.0,
+        "outerAckermannDeg": 0.0,
+        "restStraightClearMm": 16.66,
+        "restMinClearMm": 16.66,
+        "realisticRangeMm": "[-50, +50]",
+        "realisticMinClearMm": -32.72,
+        "realisticCollisionPoses": 4,
+        "realisticTotalPoses": 9,
+        "genericRangeMm": "[-220, +220]",
+        "genericMinClearMm": -202.27,
+        "genericCollisionPoses": 14,
+        "genericTotalPoses": 29,
+        "tireRotationVsCaliperMaxPairs": 0,
+        "tireRotationHitAngleCount": 0,
+        "wheelLeftRightSeparated": true,
+        "caliperLeftRightSeparated": true
+      }
+    },
+    "bodyEdgesG0": {
+      "triangles": 17163,
+      "uniqueEdges": 26668,
+      "openBoundaryEdges": 3402,
+      "manifoldEdges": 22171,
+      "nonManifoldEdges": 1095
+    },
+    "bodyPaintEdgesRole1": {
+      "triangles": 9759,
+      "uniqueEdges": 14638,
+      "openBoundaryEdges": 787,
+      "manifoldEdges": 13315,
+      "nonManifoldEdges": 536
+    },
+    "lightsAndGlass": {
+      "headlight_role8": {
+        "tris": 47,
+        "yRange": [
+          -2.1514,
+          -1.5423
+        ],
+        "zRange": [
+          0.539,
+          0.7927
+        ]
+      },
+      "taillight_role9": {
+        "tris": 71,
+        "yRange": [
+          1.74,
+          2.2652
+        ],
+        "zRange": [
+          0.1122,
+          0.916
+        ]
+      },
+      "amber_role13": {
+        "tris": 24,
+        "yRange": [
+          -1.7292,
+          -1.6974
+        ],
+        "zRange": [
+          0.3713,
+          0.536
+        ]
+      },
+      "glass_role2": {
+        "tris": 2290,
+        "yRange": [
+          -1.214,
+          1.923
+        ],
+        "zRange": [
+          0.6967,
+          1.1585
+        ]
+      }
+    }
+  }
+}

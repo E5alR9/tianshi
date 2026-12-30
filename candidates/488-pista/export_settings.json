@@ -1,0 +1,39 @@
+{
+  "sourceNearSha256": "1efe3de2806d035e392cbe015d16170b05720cc6aa425ff4fe9247995a558bd0",
+  "near": {
+    "path": "mesh/car17-near.bin",
+    "bytes": 1126052,
+    "sha256": "a1f8aaae846ccae0d76814ab7d8323d02c3fddb4547c0047bca5593d11a2f875",
+    "vertices": 55606,
+    "crashDamageHeadroom": 9929,
+    "triangles": 76460,
+    "vertexClustering": "none (0.0 mm)"
+  },
+  "far": {
+    "path": "mesh/far17.bin",
+    "bytes": 271562,
+    "sha256": "6e37f68e6c638d255718fd4a37ffc22a5eb3eaac315e6a2c00a20d48551a8a52",
+    "gridMeters": [
+      0.055,
+      0.065,
+      0.052
+    ],
+    "caliperGridMeters": 0.018,
+    "zeroNormalRepair": "area-weighted adjacent faces"
+  },
+  "headerAx": [
+    1.325,
+    1.325,
+    0.345
+  ],
+  "tireRadiusM": 0.34495,
+  "frontTireWidthM": 0.245,
+  "rearTireWidthM": 0.305,
+  "plateRole28": "bit-identical to original car17-near.bin",
+  "crashDamageCap": {
+    "engineSource": "engine.js:610 subdivideBodyMeshForDamage",
+    "maxVertices": 65535,
+    "maxAdded": 3000,
+    "requiredNearMax": 62535
+  }
+}
