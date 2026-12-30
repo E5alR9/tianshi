@@ -1,0 +1,5 @@
+mode,axle,frequency_hz,stiffness,rest_length_mm,loaded_compression_from_model_mm,min_mm,max_mm,source
+rigid,front,1.82,52.391759,296.8108,1.87243,-46.8108,173.1892,media/physics0.bin id 20; relative to modeled wheel position
+rigid,rear,1.9,57.098855,292.95182,-1.71807,-42.95182,177.04818,media/physics0.bin id 20; relative to modeled wheel position
+classic,front,,,,0,-72.0,105.0,track.js:343; practice-worker.js:343; vertical heave only
+classic,rear,,,,0,-72.0,105.0,track.js:343; practice-worker.js:343; vertical heave only

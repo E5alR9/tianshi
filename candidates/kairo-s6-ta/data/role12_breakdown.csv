@@ -1,0 +1,11 @@
+lod,group,component,part,vertices,faces,rotating,status,action,min_x_m,min_y_m,min_z_m,max_x_m,max_y_m,max_z_m
+near,7,201,rear right caliper,98,164,0,allowed,preserve,-1.0735,1.4746,0.208,-1.0075,1.562,0.468
+near,5,218,front right caliper,98,164,0,allowed,preserve,-1.0528,-1.1454,0.208,-0.9868,-1.058,0.468
+near,0,435,fixed front lower accent (right),12,10,0,allowed,preserve,-0.7882,-2.5015,0.1164,-0.1396,-2.3369,0.1406
+near,0,521,fixed front lower accent (left),12,10,0,allowed,preserve,0.1396,-2.5036,0.1164,0.7882,-2.3389,0.1406
+near,6,731,front left caliper,98,164,0,allowed,preserve,0.9868,-1.1454,0.208,1.0528,-1.058,0.468
+near,8,747,rear left caliper,98,164,0,allowed,preserve,1.0075,1.4746,0.208,1.0735,1.562,0.468
+far,7,42,rear right caliper,17,30,0,allowed,preserve,-1.0735,1.4758,0.2267,-1.0125,1.5437,0.4583
+far,5,45,front right caliper,17,30,0,allowed,preserve,-1.0477,-1.1454,0.2268,-0.9914,-1.058,0.4583
+far,6,192,front left caliper,17,30,0,allowed,preserve,0.9914,-1.1454,0.2268,1.0477,-1.058,0.4583
+far,8,215,rear left caliper,17,30,0,allowed,preserve,1.0125,1.4758,0.2267,1.0735,1.5437,0.4583

@@ -1,0 +1,86 @@
+{
+  "errors": [
+    "TEST: TargetCloseError: Protocol error (Page.captureScreenshot): Target closed\n    at CallbackRegistry.clear (/workspace/tianshi/tools/node_modules/puppeteer-core/lib/cjs/puppeteer/common/CallbackRegistry.js:80:36)\n    at CdpCDPSession._onClosed (/workspace/tianshi/tools/node_modules/puppeteer-core/lib/cjs/puppeteer/cdp/CDPSession.js:108:25)\n    at #onClose (/workspace/tianshi/tools/node_modules/puppeteer-core/lib/cjs/puppeteer/cdp/Connection.js:175:21)\n    at WebSocket.<anonymous> (/workspace/tianshi/tools/node_modules/puppeteer-core/lib/cjs/puppeteer/node/NodeWebSocketTransport.js:49:30)\n    at callListener (/workspace/tianshi/tools/node_modules/ws/lib/event-target.js:290:14)\n    at WebSocket.onClose (/workspace/tianshi/tools/node_modules/ws/lib/event-target.js:220:9)\n    at WebSocket.emit (node:events:514:28)\n    at WebSocket.emitClose (/workspace/tianshi/tools/node_modules/ws/lib/websocket.js:300:10)\n    at Socket.socketOnClose (/workspace/tianshi/tools/node_modules/ws/lib/websocket.js:1450:15)\n    at Socket.emit (node:events:514:28)"
+  ],
+  "warnings": [],
+  "blocked": [],
+  "websockets": [],
+  "httpErrors": [],
+  "loaded": [
+    {
+      "url": "/Mesh-4.bin?v=52099aba72005432",
+      "status": 200
+    },
+    {
+      "url": "/Start-20.bin?v=6972d2343a4c2038",
+      "status": 200
+    }
+  ],
+  "draws": {},
+  "screenshots": [
+    {
+      "lod": "near",
+      "name": "original",
+      "paint": "#39d7aa",
+      "spin": 0,
+      "file": "candidates/kairo-s6-ta/renders/ingame_calipers_near_original.png",
+      "draws": 13,
+      "calls": 6,
+      "car": 20,
+      "newDraws": 6
+    },
+    {
+      "lod": "near",
+      "name": "blue",
+      "paint": "#3050e0",
+      "spin": 0,
+      "file": "candidates/kairo-s6-ta/renders/ingame_calipers_near_blue.png",
+      "draws": 35,
+      "calls": 8,
+      "car": 20,
+      "newDraws": 8
+    },
+    {
+      "lod": "near",
+      "name": "blue_spin90",
+      "paint": "#3050e0",
+      "spin": 1.5707963267948966,
+      "file": "candidates/kairo-s6-ta/renders/ingame_calipers_near_blue_spin90.png",
+      "draws": 55,
+      "calls": 6,
+      "car": 20,
+      "newDraws": 6
+    },
+    {
+      "lod": "far",
+      "name": "original",
+      "paint": "#39d7aa",
+      "spin": 0,
+      "file": "candidates/kairo-s6-ta/renders/ingame_calipers_far_original.png",
+      "draws": 7,
+      "calls": 6,
+      "car": 20,
+      "newDraws": 7
+    },
+    {
+      "lod": "far",
+      "name": "blue",
+      "paint": "#3050e0",
+      "spin": 0,
+      "file": "candidates/kairo-s6-ta/renders/ingame_calipers_far_blue.png",
+      "draws": 27,
+      "calls": 6,
+      "car": 20,
+      "newDraws": 6
+    }
+  ],
+  "pass": false,
+  "supplementary_capture": {
+    "file": "candidates/kairo-s6-ta/renders/ingame_calipers_far_blue_spin90.png",
+    "lod": "far",
+    "paint": "#3050e0",
+    "spin_degrees": 90,
+    "note": "Separate retry captured the missing screenshot. Its metadata log was not saved because the temporary retry script used an incorrect output path."
+  },
+  "all_six_screenshots_available": true
+}

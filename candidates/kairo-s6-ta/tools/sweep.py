@@ -11,7 +11,7 @@ from components import components
 
 ROOT=Path(__file__).resolve().parents[3]
 LABEL={1:'FR_g1',2:'FL_g2',3:'RR_g3',4:'RL_g4'}
-TRAVELS=[-220,-165,-110,-55,-20,0,10,20,30,40,55,70,85,110,140,165,190,220]
+from travel import definitions, samples
 LIB=None
 
 def arr(a):return np.ascontiguousarray(a,dtype=np.float64)
@@ -84,7 +84,10 @@ def selftest():
 def init_worker(path):library(path)
 
 def run(job):
- src,lod,g=job;src=Path(src);start=time.time()
+ src,lod,g,mode=job;src=Path(src);start=time.time()
+ axle='front' if g<=2 else 'rear'
+ limit=next(r for r in definitions() if r['mode']==mode and r['axle']==axle)
+ travels=samples(limit['min_mm'],limit['max_mm'])
  M=parse(src/(lod+'.bin'));N=parse(src/'near.bin')
  F=M['idx'].reshape(-1,3);T=M['p'][F];G=M['g'][F[:,0]];R=M['m'][F[:,0]]
  C=components(M)
@@ -129,10 +132,10 @@ def run(job):
 
  for rack in racks:
   yaw=ack(float(rack),hub[0],L) if g<=2 else 0.
-  for tm in TRAVELS:
+  for tm in travels:
    bump=tm/1000
    inv=inverse(hub,yaw,bump)
-   pose=dict(lod=lod,group=g,wheel=LABEL[g],rack_rad=round(float(rack),4),
+   pose=dict(mode=mode,lod=lod,group=g,wheel=LABEL[g],rack_rad=round(float(rack),4),
              wheel_angle_deg=round(math.degrees(yaw),3),travel_mm=tm,spin_deg=0)
    LBT=arr(BT@inv[0].T+inv[1])
    LBT[...,0]-=cx;LBT[...,1]-=hub[1];LBT[...,2]-=hub[2]
@@ -157,7 +160,7 @@ def run(job):
      rec.update(location_x_m=round(float(p[0]),4),location_y_m=round(float(p[1]),4),location_z_m=round(float(p[2]),4))
     mech_rows.append(dict(**pose,pair=pair,**rec))
    # Additional wheel rotations at the principal travel and steering limits.
-   if tm in (-220,0,110,220) and (g>2 or abs(abs(float(rack))-.52)<1e-8 or abs(float(rack))<1e-8):
+   if tm in (travels[0],0,travels[-1]) and (g>2 or abs(abs(float(rack))-.52)<1e-8 or abs(float(rack))<1e-8):
     for deg in (45,90):
      sp=math.radians(deg);pose2=dict(pose,spin_deg=deg)
      spun=inverse(hub,yaw,bump,sp)
@@ -178,7 +181,7 @@ def run(job):
  cr=[]
  for (pair,gg,role,comp),a in sorted(contacts.items()):
   f=a['first']
-  cr.append(dict(lod=lod,wheel=LABEL[g],pair=pair,target_group=gg,target_role=role,target_component=comp,
+  cr.append(dict(mode=mode,lod=lod,wheel=LABEL[g],pair=pair,target_group=gg,target_role=role,target_component=comp,
     tested_poses=a['poses'],triangle_pairs_sum=a['pairs'],first_rack_rad=f[0],first_travel_mm=f[1],first_spin_deg=f[2],
     target_triangle_center_x_m=f[3],target_triangle_center_y_m=f[4],target_triangle_center_z_m=f[5]))
  print(f'{lod} {LABEL[g]} done in {time.time()-start:.1f}s',flush=True)
@@ -190,7 +193,7 @@ def main():
   lib=Path(td)/'geometry.so'
   subprocess.run(['gcc','-O3','-shared','-fPIC',str(Path(__file__).with_name('geometry.c')),'-lm','-o',str(lib)],check=True)
   library(lib);selftest()
-  jobs=[(str(src),lod,g) for lod in ('near','far') for g in range(1,5)]
+  jobs=[(str(src),lod,g,mode) for mode in ('rigid','classic') for lod in ('near','far') for g in range(1,5)]
   with Pool(min(8,os.cpu_count() or 1),initializer=init_worker,initargs=(str(lib),)) as pool:
    res=pool.map(run,jobs,chunksize=1)
  for i,name in enumerate(['tire_sweep.csv','mechanical_sweep.csv','contact_components.csv']):

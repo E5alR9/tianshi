@@ -1,0 +1,13 @@
+mode,pair,tests,collisions,collision_percent,summed_triangle_pairs,minimum_distance_mm
+previous_generic,tire_body,848,848,100.0,331589,0.0
+previous_generic,rotating_rim_body,848,848,100.0,218162,0.0
+previous_generic,caliper_body,720,214,29.72,6442,0.0
+previous_generic,rotating_wheel_caliper,848,848,100.0,100028,0.0
+rigid,tire_body,1056,1056,100.0,481286,0.0
+rigid,rotating_rim_body,1056,1056,100.0,246278,0.0
+rigid,caliper_body,960,168,17.5,2708,0.0
+rigid,rotating_wheel_caliper,1056,1056,100.0,125295,0.0
+classic,tire_body,896,896,100.0,325528,0.0
+classic,rotating_rim_body,896,896,100.0,34551,0.0
+classic,caliper_body,800,212,26.5,3388,0.0
+classic,rotating_wheel_caliper,896,896,100.0,106143,0.0

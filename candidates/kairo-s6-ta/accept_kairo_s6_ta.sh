@@ -23,12 +23,21 @@ d['format']={l:{k:v for k,v in f[l].items() if k not in ('groups','roles')} for 
 PY
 "$PY" "$ROOT/tools/format_check.py" "$TMP/ta" "$ROOT/data" > "$REPO/audit/format.log"
 "$PY" "$ROOT/tools/components.py" "$TMP/ta" "$ROOT/data"
+"$PY" "$ROOT/tools/role12.py" "$TMP/ta" "$ROOT/data"
+"$PY" "$ROOT/tools/travel.py" "$ROOT/data"
 "$PY" "$ROOT/tools/sweep.py" "$TMP/ta" "$ROOT/data"
 "$PY" "$ROOT/tools/arches.py" "$TMP/ta" "$ROOT/data" "$TMP/s6" > "$REPO/audit/arches.log"
 "$PY" "$ROOT/tools/summary.py" "$ROOT/data"
+"$PY" "$ROOT/tools/derived.py" "$ROOT/data"
 "$PY" "$ROOT/tools/render.py" "$TMP/ta" "$ROOT/renders" --compare "$TMP/s6/near.bin"
 cp "$ROOT"/renders/*.png "$REPO/audit/"
 if [ "${1:-}" = "--game" ]; then
  timeout 180 node "$ROOT/tools/game_test.cjs" > "$REPO/audit/game_test.log"
  for v in front side rear; do cp "$REPO/audit/ingame_$v.png" "$ROOT/renders/"; done
+fi
+if [ "${1:-}" = "--calipers" ] || [ "${1:-}" = "--game" ]; then
+ timeout 360 node "$ROOT/tools/caliper_game_test.cjs" > "$REPO/audit/caliper_game_test.log"
+ for v in near_original near_blue near_blue_spin90 far_original far_blue far_blue_spin90; do
+  cp "$REPO/audit/ingame_calipers_$v.png" "$ROOT/renders/"
+ done
 fi
