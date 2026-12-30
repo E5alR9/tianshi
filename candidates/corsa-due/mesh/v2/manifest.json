@@ -1,0 +1,57 @@
+{
+  "near": {
+    "source_sha256": "9c185a049161e86d47ba9778c34a13337f75bae738c33cf7db4aa39eccf1f23d",
+    "sha256": "97fb36175d31f82ae072ef01b824df1e522ec810cc0bb08fc17d457403454a18",
+    "vertices": 56840,
+    "triangles": 78688,
+    "strips": {
+      "faces": 432,
+      "moved_vertices": 280
+    },
+    "glass": {
+      "moved_vertices": 46,
+      "positions": 45,
+      "depth_mm": [
+        10.18,
+        17.02,
+        29.31
+      ],
+      "sides": {
+        "skipped": true,
+        "reason": "iterative outward offsets pulled the side edges off the pillars"
+      }
+    },
+    "smooth": null
+  },
+  "far": {
+    "source_sha256": "ae291184218efefe8e1363f7e4459f7eec2aa1f0576890f8848933ed23d89783",
+    "sha256": "c659a068093c4bab8b5a46fb6aa4c82624b80b51396cb39d59065d55b1fab66e",
+    "vertices": 11700,
+    "triangles": 20960,
+    "strips": {
+      "faces": 16,
+      "moved_vertices": 30
+    },
+    "glass": {
+      "moved_vertices": 23,
+      "positions": 23,
+      "depth_mm": [
+        3.84,
+        14.34,
+        28.45
+      ],
+      "sides": {
+        "skipped": true,
+        "reason": "iterative outward offsets pulled the side edges off the pillars"
+      }
+    },
+    "smooth": {
+      "arch_faces": 3659,
+      "rim_faces": 1588,
+      "changed_vertices": {
+        "arch": 1978,
+        "rim": 846
+      }
+    }
+  }
+}
