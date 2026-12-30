@@ -1,0 +1,300 @@
+{
+  "pbrCheck": {
+    "passed": true,
+    "carbonRoofMetallic": 0.05000000074505806,
+    "rimMetallic": 0.8799999952316284,
+    "rotorMetallic": 0.8500000238418579,
+    "glbMaterials": 19,
+    "glbNodes": 36
+  },
+  "lhdCheck": {
+    "passed": true,
+    "plusXSteeringVerts": 568,
+    "minusXMirrorRegionVerts": 0
+  },
+  "glassInteriorMinDistanceMm": 128.86,
+  "lods": {
+    "near": {
+      "vertices": 58623,
+      "uniqueVertices": 58623,
+      "triangles": 103859,
+      "indexBits": 16,
+      "header": [
+        1.4835,
+        1.3435,
+        0.352
+      ],
+      "headerMatchSource": true,
+      "groups": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "plateVertices": 8,
+      "plateTriangles": 4,
+      "role12Vertices": 0,
+      "caliperRoles": {
+        "5": [
+          11
+        ],
+        "6": [
+          11
+        ],
+        "7": [
+          11
+        ],
+        "8": [
+          11
+        ]
+      },
+      "zeroNormals": 0,
+      "shortNormals": 0,
+      "degenerateTriangles": 0,
+      "badIndices": 0,
+      "mixedGroupTriangles": 0,
+      "bbox": [
+        [
+          -1.05,
+          -2.444,
+          0.0
+        ],
+        [
+          1.05,
+          2.4297,
+          1.3587
+        ]
+      ],
+      "bboxDeltaVsSource": [
+        [
+          0.0158,
+          -0.0061,
+          0.0
+        ],
+        [
+          -0.0158,
+          -0.0178,
+          -0.0033
+        ]
+      ],
+      "tyreRadii": {
+        "g1": {
+          "measuredM": 0.3503,
+          "nominalM": 0.35025,
+          "diffMm": 0.05
+        },
+        "g2": {
+          "measuredM": 0.3503,
+          "nominalM": 0.35025,
+          "diffMm": 0.05
+        },
+        "g3": {
+          "measuredM": 0.3538,
+          "nominalM": 0.35375,
+          "diffMm": 0.05
+        },
+        "g4": {
+          "measuredM": 0.3538,
+          "nominalM": 0.35375,
+          "diffMm": 0.05
+        }
+      },
+      "sha256": "17b2354c328d2db41d97b5ef12863ff44fdf529cb20f1ab79dd3b9e2d128db34"
+    },
+    "far": {
+      "vertices": 20013,
+      "uniqueVertices": 20013,
+      "triangles": 32157,
+      "indexBits": 16,
+      "header": [
+        1.4835,
+        1.3435,
+        0.352
+      ],
+      "headerMatchSource": true,
+      "groups": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "plateVertices": 8,
+      "plateTriangles": 4,
+      "role12Vertices": 0,
+      "caliperRoles": {
+        "5": [
+          11
+        ],
+        "6": [
+          11
+        ],
+        "7": [
+          11
+        ],
+        "8": [
+          11
+        ]
+      },
+      "zeroNormals": 0,
+      "shortNormals": 0,
+      "degenerateTriangles": 0,
+      "badIndices": 0,
+      "mixedGroupTriangles": 0,
+      "bbox": [
+        [
+          -1.05,
+          -2.444,
+          0.0002
+        ],
+        [
+          1.05,
+          2.4296,
+          1.359
+        ]
+      ],
+      "bboxDeltaVsSource": [
+        [
+          -0.0097,
+          -0.0111,
+          -0.0008
+        ],
+        [
+          0.0097,
+          -0.0179,
+          -0.0026
+        ]
+      ],
+      "tyreRadii": {
+        "g1": {
+          "measuredM": 0.35031,
+          "nominalM": 0.35025,
+          "diffMm": 0.06
+        },
+        "g2": {
+          "measuredM": 0.35031,
+          "nominalM": 0.35025,
+          "diffMm": 0.06
+        },
+        "g3": {
+          "measuredM": 0.35381,
+          "nominalM": 0.35375,
+          "diffMm": 0.06
+        },
+        "g4": {
+          "measuredM": 0.35381,
+          "nominalM": 0.35375,
+          "diffMm": 0.06
+        }
+      },
+      "sha256": "35f1ba1565e3435031e7e8de485de6d8c57264999648da40ba5c78cd74df41ae"
+    },
+    "cinema": {
+      "vertices": 67123,
+      "uniqueVertices": 67123,
+      "triangles": 118836,
+      "indexBits": 32,
+      "header": [
+        1.4835,
+        1.3435,
+        0.352
+      ],
+      "headerMatchSource": true,
+      "groups": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "plateVertices": 8,
+      "plateTriangles": 4,
+      "role12Vertices": 0,
+      "caliperRoles": {
+        "5": [
+          11
+        ],
+        "6": [
+          11
+        ],
+        "7": [
+          11
+        ],
+        "8": [
+          11
+        ]
+      },
+      "zeroNormals": 0,
+      "shortNormals": 0,
+      "degenerateTriangles": 0,
+      "badIndices": 0,
+      "mixedGroupTriangles": 0,
+      "bbox": [
+        [
+          -1.05,
+          -2.444,
+          0.0
+        ],
+        [
+          1.05,
+          2.4297,
+          1.3587
+        ]
+      ],
+      "bboxDeltaVsSource": [
+        [
+          0.017,
+          -0.0061,
+          0.0007
+        ],
+        [
+          -0.017,
+          -0.0178,
+          -0.0034
+        ]
+      ],
+      "tyreRadii": {
+        "g1": {
+          "measuredM": 0.3503,
+          "nominalM": 0.35025,
+          "diffMm": 0.05
+        },
+        "g2": {
+          "measuredM": 0.3503,
+          "nominalM": 0.35025,
+          "diffMm": 0.05
+        },
+        "g3": {
+          "measuredM": 0.3538,
+          "nominalM": 0.35375,
+          "diffMm": 0.05
+        },
+        "g4": {
+          "measuredM": 0.3538,
+          "nominalM": 0.35375,
+          "diffMm": 0.05
+        }
+      },
+      "sha256": "817e24617338d1c2edb701a10e0cc4e2ddd79e8a1329bf91554a3011af277d33"
+    }
+  },
+  "scope": {
+    "passed": true,
+    "branch": "candidate/bmw-m8-grok",
+    "outsideFiles": []
+  },
+  "failures": []
+}
