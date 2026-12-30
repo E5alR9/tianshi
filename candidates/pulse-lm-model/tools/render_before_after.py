@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Render same-camera, same-lighting before/after comparison images for PULSE LM Main Body Shell Rebuild.
-Compares against both original fixed baseline (838c862) and previous milestone (67f4c5a),
-with close-ups of side-window edge, front arch-top flow, cockpit bubble, and far LOD side."""
+"""Render same-camera, same-lighting 3-column before/after comparison images for PULSE LM Sub-D Rebuild.
+Compares Original Baseline (838c862) / Prev Milestone (230427a) / New From-Scratch Sub-D,
+plus close-ups of rear intake scoop, door lower crease, A-pillar area, far LOD, and SCALE_TO_LMH preview."""
 import subprocess
 import sys
 import tempfile
@@ -63,7 +63,7 @@ def camera(direction):
     return right, vertical, d
 
 
-def render_view(M, direction, size=(640, 320), center=(0.0, 0.0, 0.60), scale=125.0):
+def render_view(M, direction, size=(520, 270), center=(0.0, 0.0, 0.60), scale=108.0):
     right, up, d = camera(direction)
     p = M["p"]
     I = M["idx"].astype(int)
@@ -120,14 +120,14 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
 
     B_near = parse(FIXED_DIR / "car8.bin")
-    P_near = load_git_bin("67f4c5a", "candidates/pulse-lm-model/bin/car8.bin")
+    P_near = load_git_bin("230427a", "candidates/pulse-lm-model/bin/car8.bin")
     A_near = parse(MODEL_DIR / "bin" / "car8.bin")
 
     B_far = parse(FIXED_DIR / "far8.bin")
-    P_far = load_git_bin("67f4c5a", "candidates/pulse-lm-model/bin/far8.bin")
+    P_far = load_git_bin("230427a", "candidates/pulse-lm-model/bin/far8.bin")
     A_far = parse(MODEL_DIR / "bin" / "far8.bin")
 
-    # 1. Near exterior 3-column comparison: Original Baseline vs Prev Milestone (67f4c5a) vs Shell Rebuild
+    # 1. Near 3-column comparison: Original Baseline / 230427a / New Sub-D
     views = [
         ("Front 3/4 (near)", (0.58, -0.78, 0.28), (0.0, -0.05, 0.60), 108.0),
         ("Driver-left Side (near)", (1.0, 0.0, 0.0), (0.0, -0.05, 0.60), 104.0),
@@ -138,43 +138,64 @@ def main():
         t0 = label_tile(render_view(B_near, dvec, (520, 270), ctr, sc),
                         f"ORIGINAL BASELINE - {title}", f"verts={len(B_near['v'])}, tris={len(B_near['idx'])}")
         t1 = label_tile(render_view(P_near, dvec, (520, 270), ctr, sc),
-                        f"PREV MILESTONE (67f4c5a) - {title}", f"verts={len(P_near['v'])}, tris={len(P_near['idx'])}")
+                        f"PREV (230427a) - {title}", f"verts={len(P_near['v'])}, tris={len(P_near['idx'])}")
         t2 = label_tile(render_view(A_near, dvec, (520, 270), ctr, sc),
-                        f"REBUILT MAIN SHELL - {title}", f"verts={len(A_near['v'])}, tris={len(A_near['idx'])}")
+                        f"NEW SUB-D SHELL - {title}", f"verts={len(A_near['v'])}, tris={len(A_near['idx'])}")
         rows.append((t0, t1, t2))
     make_grid(rows, out_dir / "before_after_near.png")
 
-    # 2. Required close-ups: Side-window edge, Front arch-top flow, Cockpit bubble
+    # 2. Required close-ups: Rear intake scoop, Door lower crease, A-pillar & side-window area
     closeups = [
-        ("Side-Window Lower Edge (near)", (0.98, -0.10, 0.14), (0.45, -0.12, 0.78), 320.0),
-        ("Front Arch-Top Aero Flow (near)", (0.85, -0.45, 0.28), (0.80, -1.42, 0.62), 290.0),
-        ("Cockpit Bubble / Canopy (near)", (0.55, -0.68, 0.48), (0.0, -0.25, 0.86), 240.0),
+        ("Rear Engine-Cover Intake Scoop & Dorsal Fin (near)", (0.52, -0.58, 0.50), (0.0, 0.55, 0.98), 250.0),
+        ("Door Lower Aero Crease & Sidepod (near)", (0.94, -0.28, 0.16), (0.65, -0.05, 0.36), 250.0),
+        ("A-Pillar & Side-Window Sill (near)", (0.96, -0.18, 0.18), (0.42, -0.30, 0.78), 310.0),
     ]
     crows = []
     for title, dvec, ctr, sc in closeups:
         t0 = label_tile(render_view(P_near, dvec, (640, 320), ctr, sc),
-                        f"BEFORE (67f4c5a) - {title}", "Same camera & lighting")
+                        f"BEFORE (230427a) - {title}", "Same camera & lighting")
         t1 = label_tile(render_view(A_near, dvec, (640, 320), ctr, sc),
-                        f"AFTER (Rebuilt Shell) - {title}", "Same camera & lighting")
+                        f"AFTER (Sub-D Shell) - {title}", "Same camera & lighting")
         crows.append((t0, t1))
     make_grid(crows, out_dir / "before_after_shell_closeups.png")
 
-    # 3. Far LOD comparison: Original Baseline vs Prev Milestone (67f4c5a) vs Rebuilt Far Shell
+    # 3. Far LOD 3-column comparison
     fviews = [
         ("Front 3/4 (far LOD)", (0.58, -0.78, 0.28), (0.0, -0.05, 0.60), 108.0),
         ("Driver-left Side (far LOD)", (1.0, 0.0, 0.0), (0.0, -0.05, 0.60), 104.0),
-        ("Far Side Close-up (far LOD)", (0.98, -0.12, 0.10), (0.65, -0.15, 0.62), 210.0),
     ]
     frows = []
     for title, dvec, ctr, sc in fviews:
         t0 = label_tile(render_view(B_far, dvec, (520, 270), ctr, sc),
                         f"ORIGINAL FAR - {title}", f"verts={len(B_far['v'])}, tris={len(B_far['idx'])}")
         t1 = label_tile(render_view(P_far, dvec, (520, 270), ctr, sc),
-                        f"PREV FAR (67f4c5a) - {title}", f"verts={len(P_far['v'])}, tris={len(P_far['idx'])}")
+                        f"PREV FAR (230427a) - {title}", f"verts={len(P_far['v'])}, tris={len(P_far['idx'])}")
         t2 = label_tile(render_view(A_far, dvec, (520, 270), ctr, sc),
-                        f"REBUILT FAR SHELL - {title}", f"verts={len(A_far['v'])}, tris={len(A_far['idx'])}")
+                        f"NEW SUB-D FAR - {title}", f"verts={len(A_far['v'])}, tris={len(A_far['idx'])}")
         frows.append((t0, t1, t2))
     make_grid(frows, out_dir / "before_after_far.png")
+
+    # 4. Optional SCALE_TO_LMH=ON preview (side-by-side OFF vs ON)
+    lmh_bin = Path("/tmp/pulse-lm-lmh-preview/bin/car8.bin")
+    if lmh_bin.exists():
+        L_near = parse(lmh_bin)
+        lsz = (L_near["p"].max(0) - L_near["p"].min(0)) * 1000.0
+        asz = (A_near["p"].max(0) - A_near["p"].min(0)) * 1000.0
+        pviews = [
+            ("Front 3/4", (0.58, -0.78, 0.28), (0.0, -0.05, 0.60), 120.0),
+            ("Front Elevation", (0.0, -1.0, 0.04), (0.0, 0.0, 0.60), 150.0),
+        ]
+        prows = []
+        for title, dvec, ctr, sc in pviews:
+            t0 = label_tile(render_view(A_near, dvec, (640, 320), ctr, sc),
+                            f"SCALE_TO_LMH=OFF (Default Handoff) - {title}",
+                            f"W={asz[0]:.0f} x L={asz[1]:.0f} x H={asz[2]:.0f} mm")
+            t1 = label_tile(render_view(L_near, dvec, (640, 320), ctr, sc),
+                            f"SCALE_TO_LMH=ON (Preview Only) - {title}",
+                            f"W={lsz[0]:.0f} x L={lsz[1]:.0f} x H={lsz[2]:.0f} mm")
+            prows.append((t0, t1))
+        make_grid(prows, out_dir / "preview_scale_to_lmh.png")
+        print("Rendered preview_scale_to_lmh.png")
     print("Rendered before_after_near.png, before_after_shell_closeups.png, before_after_far.png")
 
 

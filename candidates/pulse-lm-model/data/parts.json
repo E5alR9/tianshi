@@ -8,8 +8,8 @@
   "glbFile": "pulse_lm_near.glb",
   "near": {
     "file": "car8.bin",
-    "vertices": 41155,
-    "triangles": 57737,
+    "vertices": 40435,
+    "triangles": 56365,
     "indexType": "uint16",
     "parts": [
       {
@@ -22,7 +22,7 @@
         "name": "body_carbon_aero_m4",
         "role": 4,
         "group": 0,
-        "triangles": 13130
+        "triangles": 11142
       },
       {
         "name": "body_front_grille_metal_m7",
@@ -221,7 +221,13 @@
         "name": "subd_rear_intake_scoop_m1",
         "role": 1,
         "group": 0,
-        "triangles": 2048
+        "triangles": 2560
+      },
+      {
+        "name": "subd_sidepod_blade_m4",
+        "role": 4,
+        "group": 0,
+        "triangles": 104
       },
       {
         "name": "wheel_FL_barrel_hub_m3",
@@ -395,8 +401,8 @@
   },
   "far": {
     "file": "far8.bin",
-    "vertices": 16630,
-    "triangles": 20030,
+    "vertices": 16443,
+    "triangles": 19665,
     "indexType": "uint16",
     "parts": [
       {
@@ -409,7 +415,7 @@
         "name": "body_carbon_aero_m4",
         "role": 4,
         "group": 0,
-        "triangles": 3939
+        "triangles": 3342
       },
       {
         "name": "body_front_grille_metal_m7",
@@ -602,7 +608,13 @@
         "name": "subd_rear_intake_scoop_m1",
         "role": 1,
         "group": 0,
-        "triangles": 512
+        "triangles": 640
+      },
+      {
+        "name": "subd_sidepod_blade_m4",
+        "role": 4,
+        "group": 0,
+        "triangles": 104
       },
       {
         "name": "wheel_FL_barrel_hub_m3",
