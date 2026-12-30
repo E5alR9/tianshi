@@ -869,7 +869,7 @@ $('raceLoadCancel').onclick=()=>{if(sim?.online)online.leave();else garage()};
 function renderRaceLoading(now){
  if(!sim?.loadingScene||!sim.loadRenderable||document.hidden)return;
  if(now-(sim.loadFrameAt||0)<32)return;
- sim.loadFrameAt=now;sim.loadingClock=(now-sim.loadStarted)/1000;
+ sim.loadFrameAt=now;sim.loadingCameraStarted??=now;sim.loadingClock=(now-sim.loadingCameraStarted)/1000;
  viewRace(sim,0);
 }
 function activatePreparedRace(s,count=null){

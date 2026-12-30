@@ -1599,30 +1599,59 @@ function postFinishCamera(s,width=W,height=H){
 
 
 function loadingGridCamera(s,width=W,height=H){
- const poses=s.cars.map(c=>c.phys?.origin||s.track.view(c.d,c.x,c.y+c.ramp+.009));
- const n=poses.length,at=poses.reduce((v,p)=>({x:v.x+p.x/n,y:v.y+p.y/n,z:v.z+p.z/n}),{x:0,y:.7,z:0});
- const radius=Math.max(8,...poses.map(p=>Math.hypot(p.x-at.x,p.z-at.z)))+8;
- const road=s.track.view(s.me.d,s.me.x),clock=s.steadyStart?0:(s.loadingClock||0),a=.65+clock*.12;
- // Keep the cinematic camera inside the road corridor rather than orbiting
- // through buildings, cliff-side props or vegetation beyond the guardrail.
- const side=Math.sin(a)*Math.min(radius,s.track.width*.70),long=Math.cos(a)*radius;
- const p={x:at.x+side*Math.cos(road.h)+long*Math.sin(road.h),z:at.z-side*Math.sin(road.h)+long*Math.cos(road.h),y:Math.max(...poses.map(q=>q.y))+Math.max(6,radius*.48)};
- const y=atan2(at.x-p.x,at.z-p.z),pitch=atan2(at.y-p.y,hypot(at.x-p.x,at.z-p.z));
- const right=[cos(y),0,-sin(y)],up=[-sin(y)*sin(pitch),cos(pitch),-cos(y)*sin(pitch)],forward=[sin(y)*cos(pitch),sin(pitch),cos(y)*cos(pitch)];
- // Fit the complete starting grid in both orientations, including car length,
- // depth and the loading bar's reserved lower portion. No camera teleport.
- let focus=min(width*.64,height*.87);
- for(const q of poses){const delta=[q.x-p.x,q.y+.65-p.y,q.z-p.z],z=max(1,dot(delta,forward)-3);
-  focus=min(focus,width*.44*z/(abs(dot(delta,right))+3),height*.32*z/(abs(dot(delta,up))+2.2));
+ const t=s.track,all=countdownGridPoses(s);
+ if(!all.length)return chaseCamera(s,false,width,height);
+ const L=t.L,m=s.me,delta=v=>t.sprint?v.c.d-m.d:mod(v.c.d-m.d+L*.5,L)-L*.5;
+ const ordered=all.slice().sort((a,b)=>delta(b)-delta(a)||a.c.i-b.c.i);
+ // Actual grid is always shown first. During a long synchronisation wait,
+ // cut between opposing moving angles and a rear grid shot, not an endless orbit.
+ // The clock controls only the camera; loading progress and countdown keep their own clocks.
+ const clock=s.steadyStart?0:max(0,s.loadingClock||0),duration=2.65,phase=floor(clock/duration)%4,u=clock/duration-floor(clock/duration),k=u*u*(3-2*u);
+ const subjectCount=max(2,Math.ceil(all.length*.62));
+ const subjects=phase===1?ordered.slice(0,subjectCount):phase===2?ordered.slice(-subjectCount):all;
+ const center=subjects.reduce((a,v)=>({x:a.x+v.p.x/subjects.length,y:a.y+v.p.y/subjects.length,z:a.z+v.p.z/subjects.length}),{x:0,y:0,z:0});
+ const d=m.d+subjects.reduce((a,v)=>a+delta(v)/subjects.length,0),middle=t.view(d),span=max(...subjects.map(delta))-min(...subjects.map(delta)),sideRoom=t.width*.73;
+ const meanX=subjects.reduce((a,v)=>a+v.c.x/subjects.length,0);
+ const target={x:center.x,y:center.y+.68,z:center.z};
+ function pose(along,lateral,lift){
+  const q=t.view(d+along,limit(lateral,-sideRoom,sideRoom));
+  return {x:q.x,z:q.z,y:max(q.y+lift,...subjects.map(v=>v.p.y+lift*.76))};
  }
- return {p,y,pitch,focus,origin:width*.5,horiz:height*.43,sceneD:s.me.d}
+ function safe(p){
+  const from={...target,y:max(target.y+1.25,middle.y+2.1)};
+  for(let j=0;j<7;j++){const q={...p,y:p.y+j*1.15};if(all.every(v=>hypot(q.x-v.p.x,q.y-v.p.y-.7,q.z-v.p.z)>3.1)&&(!s.rigid?.cameraClearance||s.rigid.cameraClearance(from,q)>.995))return q}
+  return {...p,y:p.y+8.05};
+ }
+ const tall=width<height,side=meanX>0?-1:1;
+ let p,baseLens,shotMode;
+ if(phase===0){
+  p=pose(span*.5+11.5+3*k,-sideRoom*.88+1.25*k,max(7.4,span*.36)+1.4*k);baseLens=min(width*.94,height*1.3);shotMode='loading-lineup';
+ }else if(phase===1){
+  p=pose(span*.5+6.5-4.5*k,side*sideRoom,max(3.5,span*.18)+1.1*k);baseLens=min(width*1.18,height*1.15);shotMode='loading-lead-pack';
+ }else if(phase===2){
+  p=pose(-span*.5-8+3*k,-side*sideRoom,max(3.9,span*.2)+1.1*k);baseLens=min(width*1.16,height*1.12);shotMode='loading-rear-pack';
+ }else{
+  // Start gantries occupy the zero-distance segment; place the rear camera beyond them.
+  p=pose(max(-span*.5-15-2.5*k,3-d),sideRoom*.86-1.4*k,max(all.length===1?6.8:10.2,span*.42)+1.6*k);baseLens=min(width*.94,height*1.3);shotMode='loading-reverse-lineup';
+ }
+ p=safe(p);
+ const y=atan2(target.x-p.x,target.z-p.z),pitch=atan2(target.y-p.y,hypot(target.x-p.x,target.z-p.z));
+ const right=[cos(y),0,-sin(y)],up=[-sin(y)*sin(pitch),cos(pitch),-cos(y)*sin(pitch)],forward=[sin(y)*cos(pitch),sin(pitch),cos(y)*cos(pitch)];
+ // Lower UI stays readable on both landscape and portrait; fit real chassis-sized
+ // bounding spheres above it. Wide shots include the complete field.
+ const horiz=height*(tall?.405:.43);let focus=baseLens;
+ for(const v of subjects){
+  const a=[v.p.x-p.x,v.p.y+.66-p.y,v.p.z-p.z],z=max(.8,dot(a,forward)-2.6),rx=abs(dot(a,right))+2.6,uy=dot(a,up);
+  focus=min(focus,width*.455*z/rx,(horiz-height*.055)*z/max(.7,uy+1.5),(height*.73-horiz)*z/max(.7,1.5-uy));
+ }
+ return {p,y,pitch,focus,origin:width*.5,horiz,sceneD:d,shotMode};
 }
 function cameraView(s,time,width=W,height=H){
  const film=Number.isFinite(time),W=film?896:width,H=film?504:height;
  const cinematic=!film&&s.postFinish&&s.me;
  const chase=cinematic?postFinishCamera(s,W,H):chaseCamera(s,film,W,H);
  const grid=!!s.loadingScene||film||ready&&s.count>0&&!s.steadyStart;
- const shot=s.loadingScene&&ready?loadingGridCamera(s,W,H):grid&&!cinematic?gridCamera(film?{...s,count:3-time}:s,chase,W,H,!film&&ready&&!s.steadyStart):chase;
+ const shot=s.loadingScene?loadingGridCamera(s,W,H):grid&&!cinematic?gridCamera(film?{...s,count:3-time}:s,chase,W,H,!film&&ready&&!s.steadyStart):chase;
  const {p,y,pitch,focus,origin,horiz}=shot;
  let sy=sin(y),cy=cos(y),sp=sin(pitch),cp=cos(pitch);
  let r=[cy,0,-sy],u=[-sy*sp,cp,-cy*sp],f=[sy*cp,sp,cy*cp];
