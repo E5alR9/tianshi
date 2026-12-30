@@ -1,0 +1,17 @@
+lod,wheel,range,travelLimitMm,poses,collisionPoses,restStraightClearMm,minRestClearOverSteerMm,minClearMm,minAtSteerDeg,minAtCompressionMm,minPart,firstCollisionBumpStraightMm,hitSteerAnglesDeg
+near,g1,generic_pm220,220,675,483,13.52,-33.63,-214.93,-34.95,220,m5 sidewall/liner,20,-34.95 -30.0 -25.0 -20.0 -15.0 -10.0 -5.0 0.0 5.0 10.0 15.0 20.0 25.0 30.0 34.95
+near,g1,estimate_pm50,50,165,108,13.52,-33.63,-65.62,34.95,-50,m5 sidewall/liner,20,-34.95 -30.0 -25.0 -20.0 -15.0 -10.0 -5.0 0.0 5.0 10.0 15.0 20.0 25.0 30.0 34.95
+near,g2,generic_pm220,220,675,483,13.52,-33.63,-214.93,34.95,220,m5 sidewall/liner,20,-34.95 -30.0 -25.0 -20.0 -15.0 -10.0 -5.0 0.0 5.0 10.0 15.0 20.0 25.0 30.0 34.95
+near,g2,estimate_pm50,50,165,108,13.52,-33.63,-65.62,34.95,-50,m5 sidewall/liner,20,-34.95 -30.0 -25.0 -20.0 -15.0 -10.0 -5.0 0.0 5.0 10.0 15.0 20.0 25.0 30.0 34.95
+near,g3,generic_pm220,220,45,21,13.17,13.17,-206.54,0.0,220,m5 sidewall/liner,20,0.0
+near,g3,estimate_pm50,50,11,4,13.17,13.17,-36.77,0.0,50,m5 sidewall/liner,20,0.0
+near,g4,generic_pm220,220,45,21,13.17,13.17,-206.54,0.0,220,m5 sidewall/liner,20,0.0
+near,g4,estimate_pm50,50,11,4,13.17,13.17,-36.77,0.0,50,m5 sidewall/liner,20,0.0
+far,g1,generic_pm220,220,675,482,11.51,-25.94,-216.95,-34.95,220,m5 sidewall/liner,20,-34.95 -30.0 -25.0 -20.0 -15.0 -10.0 -5.0 0.0 5.0 10.0 15.0 20.0 25.0 30.0 34.95
+far,g1,estimate_pm50,50,165,109,11.51,-25.94,-59.0,34.95,-50,m5 sidewall/liner,20,-34.95 -30.0 -25.0 -20.0 -15.0 -10.0 -5.0 0.0 5.0 10.0 15.0 20.0 25.0 30.0 34.95
+far,g2,generic_pm220,220,675,482,11.51,-25.94,-216.95,34.95,220,m5 sidewall/liner,20,-34.95 -30.0 -25.0 -20.0 -15.0 -10.0 -5.0 0.0 5.0 10.0 15.0 20.0 25.0 30.0 34.95
+far,g2,estimate_pm50,50,165,109,11.51,-25.94,-59.0,34.95,-50,m5 sidewall/liner,20,-34.95 -30.0 -25.0 -20.0 -15.0 -10.0 -5.0 0.0 5.0 10.0 15.0 20.0 25.0 30.0 34.95
+far,g3,generic_pm220,220,45,21,11.15,11.15,-208.55,0.0,220,m5 sidewall/liner,20,0.0
+far,g3,estimate_pm50,50,11,4,11.15,11.15,-38.78,0.0,50,m5 sidewall/liner,20,0.0
+far,g4,generic_pm220,220,45,21,11.15,11.15,-208.55,0.0,220,m5 sidewall/liner,20,0.0
+far,g4,estimate_pm50,50,11,4,11.15,11.15,-38.78,0.0,50,m5 sidewall/liner,20,0.0

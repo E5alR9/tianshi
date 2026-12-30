@@ -1,0 +1,3 @@
+lod,sha256,bytes,vertices,uniqueVertexRecords,triangles,indexType,headerAx,groups,roles,plate28Vertices,plate28Triangles,zeroNormals,degenerateTris,badIndices,mixedAttributeTris,role12Vertices,role12Groups,bboxX,bboxY,bboxZ
+near,1efe3de2806d035e392cbe015d16170b05720cc6aa425ff4fe9247995a558bd0,1273604,64172,64172,83920,uint16,1.325/1.325/0.345,0 1 2 3 4 5 6 7 8,1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 25 27 28,8,4,0,0,0,0,1338,g0 g5 g6 g7 g8,2.21,4.6671,1.2117
+far,06099ceac9e4c2f2507421ed8f4bb18a5ec2ed406297cd271e547ef8a432387b,232196,10474,10474,17748,uint16,1.325/1.325/0.345,0 1 2 3 4 5 6 7 8,1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 25 27 28,8,4,1,0,0,0,230,g0 g5 g6 g7 g8,2.1949,4.6597,1.2032

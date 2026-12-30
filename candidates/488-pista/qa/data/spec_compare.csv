@@ -1,0 +1,14 @@
+item,unit,official,officialKind,modelNear,modelFar,nearMinusOfficial,farMinusOfficial,note
+車長 length,mm,4605,official,4667.1,4659.7,62.1,54.7,bbox Y 全長
+車寬 width（含後視鏡）,mm,1975,official,2210.0,2194.9,235.0,219.9,官方寬度不含後視鏡，故此列不可直接比較
+車寬 width（z<0.8 m 以下，不含後視鏡）,mm,1975,official,1989.0,1963.2,14.0,-11.8,以 z<0.8 m 排除後視鏡，屬模型量測方式的工程處理
+車高 height,mm,1206,official,1211.7,1210.5,5.7,4.5,
+軸距 wheelbase（輪胎中心）,mm,2650,official,2650.0,2648.9,0.0,-1.1,header axle 2650.0/2650.0
+前輪距 front track（胎面中心）,mm,1679,official,1672.9,1672.9,-6.1,-6.1,
+後輪距 rear track（胎面中心）,mm,1649,official,1642.9,1639.9,-6.1,-9.1,
+前胎寬 front tyre width,mm,245,official (245/35 ZR20),246.9,246.9,1.9,1.9,模型為 role 10 胎面 X 寬
+後胎寬 rear tyre width,mm,305,official (305/30 ZR20),246.9,243.9,-58.1,-61.1,模型為 role 10 胎面 X 寬
+前胎外徑 front tyre diameter,mm,679.5,derived from official size,693.9,697.5,14.4,18.0,20*25.4+2*245*0.35
+後胎外徑 rear tyre diameter,mm,691.0,derived from official size,693.9,697.3,2.9,6.3,20*25.4+2*305*0.30
+整備質量 kerb weight,kg,1385,official (含選配輕量化),1385,1385,0,0,模型本身無質量；此為遊戲物理 fleet[17].mass（physics0，唯讀），與官方整備質量相同
+乾重 dry weight,kg,1280,official (含選配輕量化),,,,,遊戲未使用

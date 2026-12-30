@@ -1,0 +1,17 @@
+lod,wheel,range,travelLimitMm,poses,rigidVsBodyHitPoses,wheelVsCaliperHitPoses,firstRigidVsBodyAbsCompressionMm,restStraightRigidVsBody,restStraightWheelVsCaliper,topKinds
+near,g1,generic_pm220,220,675,449,675,0,0,115,rigid_m3_vs_body_m1:503; rigid_m3_vs_body_m4:113; rigid_m3_vs_body_m5:106; rigid_m6_vs_body_m1:94
+near,g1,estimate_pm50,50,165,94,165,0,0,115,wheel_m11_vs_caliper:79; rigid_m5_vs_body_m1:38; wheel_m3_vs_caliper:36; rigid_m5_vs_body_m5:33
+near,g2,generic_pm220,220,675,449,675,0,0,67,rigid_m3_vs_body_m1:503; rigid_m3_vs_body_m4:113; rigid_m3_vs_body_m5:106; rigid_m6_vs_body_m1:94
+near,g2,estimate_pm50,50,165,94,165,0,0,67,wheel_m3_vs_caliper:36; rigid_m5_vs_body_m1:35; rigid_m5_vs_body_m5:32; wheel_m11_vs_caliper:31
+near,g3,generic_pm220,220,45,21,45,20,0,115,rigid_m3_vs_body_m1:135; rigid_m3_vs_body_m4:90; rigid_m3_vs_body_m5:86; wheel_m11_vs_caliper:79
+near,g3,estimate_pm50,50,11,4,11,20,0,115,wheel_m11_vs_caliper:79; wheel_m3_vs_caliper:36; rigid_m5_vs_body_m5:24; rigid_m5_vs_body_m4:17
+near,g4,generic_pm220,220,45,21,45,20,0,67,rigid_m3_vs_body_m1:135; rigid_m3_vs_body_m4:90; rigid_m3_vs_body_m5:86; rigid_m11_vs_body_m4:73
+near,g4,estimate_pm50,50,11,4,11,20,0,67,wheel_m3_vs_caliper:36; wheel_m11_vs_caliper:31; rigid_m5_vs_body_m5:24; rigid_m5_vs_body_m4:17
+far,g1,generic_pm220,220,675,208,0,80,0,0,rigid_m3_vs_body_m1:165; rigid_m3_vs_body_m5:50; rigid_m3_vs_body_m4:47; rigid_m11_vs_body_m5:35
+far,g1,estimate_pm50,50,165,0,0,,0,0,
+far,g2,generic_pm220,220,675,208,0,80,0,0,rigid_m3_vs_body_m1:165; rigid_m3_vs_body_m5:50; rigid_m3_vs_body_m4:47; rigid_m11_vs_body_m5:37
+far,g2,estimate_pm50,50,165,0,0,,0,0,
+far,g3,generic_pm220,220,45,13,0,100,0,0,rigid_m3_vs_body_m5:52; rigid_m3_vs_body_m4:38; rigid_m11_vs_body_m5:33; rigid_m11_vs_body_m4:30
+far,g3,estimate_pm50,50,11,0,0,,0,0,
+far,g4,generic_pm220,220,45,13,0,100,0,0,rigid_m3_vs_body_m5:52; rigid_m3_vs_body_m4:38; rigid_m11_vs_body_m5:35; rigid_m11_vs_body_m4:30
+far,g4,estimate_pm50,50,11,0,0,,0,0,

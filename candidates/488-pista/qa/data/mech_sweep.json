@@ -1,0 +1,362 @@
+{
+ "near_g1": {
+  "generic220": {
+   "poses": 675,
+   "rigidVsBodyHitPoses": 449,
+   "wheelVsCaliperHitPoses": 675,
+   "tyreVsBodyHitPoses": 436,
+   "maxPairsByKind": {
+    "wheel_m11_vs_caliper": 79,
+    "wheel_m3_vs_caliper": 36,
+    "rigid_m5_vs_body_m5": 33,
+    "rigid_m5_vs_body_m1": 73,
+    "rigid_m5_vs_body_m4": 29,
+    "rigid_m3_vs_body_m1": 503,
+    "rigid_m4_vs_body_m1": 21,
+    "rigid_m7_vs_body_m1": 44,
+    "rigid_m3_vs_body_m5": 106,
+    "rigid_m3_vs_body_m4": 113,
+    "rigid_m6_vs_body_m1": 94,
+    "rigid_m5_vs_body_m14": 9,
+    "rigid_m5_vs_body_m8": 9,
+    "rigid_m11_vs_body_m5": 60,
+    "rigid_m11_vs_body_m4": 74,
+    "rigid_m16_vs_body_m1": 22,
+    "rigid_m11_vs_body_m1": 59,
+    "rigid_m16_vs_body_m5": 12,
+    "rigid_m5_vs_body_m2": 3,
+    "rigid_m4_vs_body_m5": 7,
+    "rigid_m6_vs_body_m5": 30,
+    "rigid_m7_vs_body_m5": 14,
+    "rigid_m4_vs_body_m4": 9,
+    "rigid_m6_vs_body_m4": 31,
+    "rigid_m7_vs_body_m4": 19,
+    "rigid_m16_vs_body_m4": 9,
+    "rigid_m3_vs_body_m14": 9,
+    "rigid_m4_vs_body_m14": 3
+   }
+  },
+  "estimate50": {
+   "poses": 165,
+   "rigidVsBodyHitPoses": 94,
+   "wheelVsCaliperHitPoses": 165,
+   "tyreVsBodyHitPoses": 88,
+   "maxPairsByKind": {
+    "wheel_m11_vs_caliper": 79,
+    "wheel_m3_vs_caliper": 36,
+    "rigid_m5_vs_body_m5": 33,
+    "rigid_m5_vs_body_m1": 38,
+    "rigid_m5_vs_body_m4": 29
+   }
+  },
+  "restStraight": {
+   "rigidVsBodyPairs": 0,
+   "wheelVsCaliperPairs": 115,
+   "tyreVsBodyPairs": 0,
+   "kinds": "{\"wheel_m11_vs_caliper\": 79, \"wheel_m3_vs_caliper\": 36}"
+  }
+ },
+ "near_g2": {
+  "generic220": {
+   "poses": 675,
+   "rigidVsBodyHitPoses": 449,
+   "wheelVsCaliperHitPoses": 675,
+   "tyreVsBodyHitPoses": 436,
+   "maxPairsByKind": {
+    "wheel_m11_vs_caliper": 31,
+    "wheel_m3_vs_caliper": 36,
+    "rigid_m5_vs_body_m5": 32,
+    "rigid_m5_vs_body_m4": 31,
+    "rigid_m5_vs_body_m1": 71,
+    "rigid_m3_vs_body_m1": 503,
+    "rigid_m4_vs_body_m1": 21,
+    "rigid_m7_vs_body_m1": 44,
+    "rigid_m3_vs_body_m5": 106,
+    "rigid_m3_vs_body_m4": 113,
+    "rigid_m6_vs_body_m1": 94,
+    "rigid_m5_vs_body_m14": 7,
+    "rigid_m5_vs_body_m8": 8,
+    "rigid_m11_vs_body_m5": 60,
+    "rigid_m11_vs_body_m4": 74,
+    "rigid_m16_vs_body_m1": 22,
+    "rigid_m11_vs_body_m1": 55,
+    "rigid_m4_vs_body_m5": 7,
+    "rigid_m6_vs_body_m5": 30,
+    "rigid_m16_vs_body_m5": 12,
+    "rigid_m7_vs_body_m5": 14,
+    "rigid_m5_vs_body_m2": 3,
+    "rigid_m4_vs_body_m4": 9,
+    "rigid_m6_vs_body_m4": 31,
+    "rigid_m7_vs_body_m4": 19,
+    "rigid_m16_vs_body_m4": 9,
+    "rigid_m3_vs_body_m14": 9,
+    "rigid_m4_vs_body_m14": 3
+   }
+  },
+  "estimate50": {
+   "poses": 165,
+   "rigidVsBodyHitPoses": 94,
+   "wheelVsCaliperHitPoses": 165,
+   "tyreVsBodyHitPoses": 88,
+   "maxPairsByKind": {
+    "wheel_m11_vs_caliper": 31,
+    "wheel_m3_vs_caliper": 36,
+    "rigid_m5_vs_body_m5": 32,
+    "rigid_m5_vs_body_m4": 31,
+    "rigid_m5_vs_body_m1": 35
+   }
+  },
+  "restStraight": {
+   "rigidVsBodyPairs": 0,
+   "wheelVsCaliperPairs": 67,
+   "tyreVsBodyPairs": 0,
+   "kinds": "{\"wheel_m11_vs_caliper\": 31, \"wheel_m3_vs_caliper\": 36}"
+  }
+ },
+ "near_g3": {
+  "generic220": {
+   "poses": 45,
+   "rigidVsBodyHitPoses": 21,
+   "wheelVsCaliperHitPoses": 45,
+   "tyreVsBodyHitPoses": 21,
+   "maxPairsByKind": {
+    "wheel_m11_vs_caliper": 79,
+    "wheel_m3_vs_caliper": 36,
+    "rigid_m5_vs_body_m5": 24,
+    "rigid_m5_vs_body_m4": 17,
+    "rigid_m5_vs_body_m1": 21,
+    "rigid_m7_vs_body_m5": 19,
+    "rigid_m3_vs_body_m5": 86,
+    "rigid_m3_vs_body_m4": 90,
+    "rigid_m4_vs_body_m5": 8,
+    "rigid_m4_vs_body_m4": 4,
+    "rigid_m7_vs_body_m4": 3,
+    "rigid_m6_vs_body_m5": 32,
+    "rigid_m6_vs_body_m1": 68,
+    "rigid_m4_vs_body_m1": 5,
+    "rigid_m7_vs_body_m1": 39,
+    "rigid_m3_vs_body_m1": 135,
+    "rigid_m6_vs_body_m4": 28,
+    "rigid_m11_vs_body_m5": 56,
+    "rigid_m16_vs_body_m5": 13,
+    "rigid_m11_vs_body_m4": 71,
+    "rigid_m16_vs_body_m4": 14,
+    "rigid_m6_vs_body_m3": 16,
+    "rigid_m7_vs_body_m3": 16
+   }
+  },
+  "estimate50": {
+   "poses": 11,
+   "rigidVsBodyHitPoses": 4,
+   "wheelVsCaliperHitPoses": 11,
+   "tyreVsBodyHitPoses": 4,
+   "maxPairsByKind": {
+    "wheel_m11_vs_caliper": 79,
+    "wheel_m3_vs_caliper": 36,
+    "rigid_m5_vs_body_m5": 24,
+    "rigid_m5_vs_body_m4": 17,
+    "rigid_m5_vs_body_m1": 12
+   }
+  },
+  "restStraight": {
+   "rigidVsBodyPairs": 0,
+   "wheelVsCaliperPairs": 115,
+   "tyreVsBodyPairs": 0,
+   "kinds": "{\"wheel_m11_vs_caliper\": 79, \"wheel_m3_vs_caliper\": 36}"
+  }
+ },
+ "near_g4": {
+  "generic220": {
+   "poses": 45,
+   "rigidVsBodyHitPoses": 21,
+   "wheelVsCaliperHitPoses": 45,
+   "tyreVsBodyHitPoses": 21,
+   "maxPairsByKind": {
+    "wheel_m11_vs_caliper": 31,
+    "wheel_m3_vs_caliper": 36,
+    "rigid_m5_vs_body_m5": 24,
+    "rigid_m5_vs_body_m4": 17,
+    "rigid_m5_vs_body_m1": 24,
+    "rigid_m7_vs_body_m5": 19,
+    "rigid_m3_vs_body_m5": 86,
+    "rigid_m3_vs_body_m4": 90,
+    "rigid_m4_vs_body_m5": 8,
+    "rigid_m4_vs_body_m4": 4,
+    "rigid_m7_vs_body_m4": 3,
+    "rigid_m6_vs_body_m5": 32,
+    "rigid_m6_vs_body_m1": 68,
+    "rigid_m4_vs_body_m1": 5,
+    "rigid_m7_vs_body_m1": 39,
+    "rigid_m3_vs_body_m1": 135,
+    "rigid_m6_vs_body_m4": 28,
+    "rigid_m11_vs_body_m5": 56,
+    "rigid_m16_vs_body_m5": 13,
+    "rigid_m11_vs_body_m4": 73,
+    "rigid_m16_vs_body_m4": 14
+   }
+  },
+  "estimate50": {
+   "poses": 11,
+   "rigidVsBodyHitPoses": 4,
+   "wheelVsCaliperHitPoses": 11,
+   "tyreVsBodyHitPoses": 4,
+   "maxPairsByKind": {
+    "wheel_m11_vs_caliper": 31,
+    "wheel_m3_vs_caliper": 36,
+    "rigid_m5_vs_body_m5": 24,
+    "rigid_m5_vs_body_m4": 17,
+    "rigid_m5_vs_body_m1": 13
+   }
+  },
+  "restStraight": {
+   "rigidVsBodyPairs": 0,
+   "wheelVsCaliperPairs": 67,
+   "tyreVsBodyPairs": 0,
+   "kinds": "{\"wheel_m11_vs_caliper\": 31, \"wheel_m3_vs_caliper\": 36}"
+  }
+ },
+ "far_g1": {
+  "generic220": {
+   "poses": 675,
+   "rigidVsBodyHitPoses": 208,
+   "wheelVsCaliperHitPoses": 0,
+   "tyreVsBodyHitPoses": 419,
+   "maxPairsByKind": {
+    "rigid_m3_vs_body_m5": 50,
+    "rigid_m3_vs_body_m4": 47,
+    "rigid_m3_vs_body_m1": 165,
+    "rigid_m11_vs_body_m5": 35,
+    "rigid_m11_vs_body_m4": 29,
+    "rigid_m16_vs_body_m1": 7,
+    "rigid_m6_vs_body_m1": 14,
+    "rigid_m16_vs_body_m5": 3,
+    "rigid_m11_vs_body_m1": 21,
+    "rigid_m6_vs_body_m5": 8,
+    "rigid_m7_vs_body_m1": 3,
+    "rigid_m6_vs_body_m4": 7,
+    "rigid_m7_vs_body_m5": 2,
+    "rigid_m7_vs_body_m4": 3,
+    "rigid_m16_vs_body_m4": 3
+   }
+  },
+  "estimate50": {
+   "poses": 165,
+   "rigidVsBodyHitPoses": 0,
+   "wheelVsCaliperHitPoses": 0,
+   "tyreVsBodyHitPoses": 77,
+   "maxPairsByKind": {}
+  },
+  "restStraight": {
+   "rigidVsBodyPairs": 0,
+   "wheelVsCaliperPairs": 0,
+   "tyreVsBodyPairs": 0,
+   "kinds": "{}"
+  }
+ },
+ "far_g2": {
+  "generic220": {
+   "poses": 675,
+   "rigidVsBodyHitPoses": 208,
+   "wheelVsCaliperHitPoses": 0,
+   "tyreVsBodyHitPoses": 419,
+   "maxPairsByKind": {
+    "rigid_m3_vs_body_m5": 50,
+    "rigid_m3_vs_body_m4": 47,
+    "rigid_m3_vs_body_m1": 165,
+    "rigid_m11_vs_body_m5": 37,
+    "rigid_m11_vs_body_m4": 30,
+    "rigid_m16_vs_body_m1": 7,
+    "rigid_m6_vs_body_m1": 14,
+    "rigid_m6_vs_body_m5": 8,
+    "rigid_m16_vs_body_m5": 3,
+    "rigid_m11_vs_body_m1": 23,
+    "rigid_m6_vs_body_m4": 7,
+    "rigid_m7_vs_body_m1": 3,
+    "rigid_m7_vs_body_m5": 2,
+    "rigid_m16_vs_body_m4": 3,
+    "rigid_m7_vs_body_m4": 3
+   }
+  },
+  "estimate50": {
+   "poses": 165,
+   "rigidVsBodyHitPoses": 0,
+   "wheelVsCaliperHitPoses": 0,
+   "tyreVsBodyHitPoses": 77,
+   "maxPairsByKind": {}
+  },
+  "restStraight": {
+   "rigidVsBodyPairs": 0,
+   "wheelVsCaliperPairs": 0,
+   "tyreVsBodyPairs": 0,
+   "kinds": "{}"
+  }
+ },
+ "far_g3": {
+  "generic220": {
+   "poses": 45,
+   "rigidVsBodyHitPoses": 13,
+   "wheelVsCaliperHitPoses": 0,
+   "tyreVsBodyHitPoses": 21,
+   "maxPairsByKind": {
+    "rigid_m6_vs_body_m5": 13,
+    "rigid_m3_vs_body_m5": 52,
+    "rigid_m3_vs_body_m4": 38,
+    "rigid_m6_vs_body_m4": 9,
+    "rigid_m3_vs_body_m1": 24,
+    "rigid_m6_vs_body_m1": 14,
+    "rigid_m7_vs_body_m5": 1,
+    "rigid_m11_vs_body_m5": 33,
+    "rigid_m11_vs_body_m4": 30,
+    "rigid_m16_vs_body_m5": 4,
+    "rigid_m16_vs_body_m4": 3
+   }
+  },
+  "estimate50": {
+   "poses": 11,
+   "rigidVsBodyHitPoses": 0,
+   "wheelVsCaliperHitPoses": 0,
+   "tyreVsBodyHitPoses": 4,
+   "maxPairsByKind": {}
+  },
+  "restStraight": {
+   "rigidVsBodyPairs": 0,
+   "wheelVsCaliperPairs": 0,
+   "tyreVsBodyPairs": 0,
+   "kinds": "{}"
+  }
+ },
+ "far_g4": {
+  "generic220": {
+   "poses": 45,
+   "rigidVsBodyHitPoses": 13,
+   "wheelVsCaliperHitPoses": 0,
+   "tyreVsBodyHitPoses": 21,
+   "maxPairsByKind": {
+    "rigid_m6_vs_body_m5": 13,
+    "rigid_m3_vs_body_m5": 52,
+    "rigid_m3_vs_body_m4": 38,
+    "rigid_m6_vs_body_m4": 9,
+    "rigid_m3_vs_body_m1": 24,
+    "rigid_m6_vs_body_m1": 14,
+    "rigid_m7_vs_body_m5": 1,
+    "rigid_m11_vs_body_m5": 35,
+    "rigid_m11_vs_body_m4": 30,
+    "rigid_m16_vs_body_m5": 4,
+    "rigid_m16_vs_body_m4": 3
+   }
+  },
+  "estimate50": {
+   "poses": 11,
+   "rigidVsBodyHitPoses": 0,
+   "wheelVsCaliperHitPoses": 0,
+   "tyreVsBodyHitPoses": 4,
+   "maxPairsByKind": {}
+  },
+  "restStraight": {
+   "rigidVsBodyPairs": 0,
+   "wheelVsCaliperPairs": 0,
+   "tyreVsBodyPairs": 0,
+   "kinds": "{}"
+  }
+ }
+}

@@ -1,0 +1,122 @@
+{
+ "near": {
+  "g1": {
+   "pairs": 115,
+   "byWheelRole": {
+    "caliper_vs_wheel_role11": 79,
+    "caliper_vs_wheel_role3": 36
+   },
+   "caliperRadiusMm": [
+    153.8,
+    207.3
+   ],
+   "caliperX": [
+    -0.9425,
+    -0.9165
+   ],
+   "wheelOuterX": -0.983
+  },
+  "g2": {
+   "pairs": 67,
+   "byWheelRole": {
+    "caliper_vs_wheel_role11": 31,
+    "caliper_vs_wheel_role3": 36
+   },
+   "caliperRadiusMm": [
+    153.8,
+    207.3
+   ],
+   "caliperX": [
+    0.9165,
+    0.9425
+   ],
+   "wheelOuterX": 0.983
+  },
+  "g3": {
+   "pairs": 115,
+   "byWheelRole": {
+    "caliper_vs_wheel_role11": 79,
+    "caliper_vs_wheel_role3": 36
+   },
+   "caliperRadiusMm": [
+    153.8,
+    207.3
+   ],
+   "caliperX": [
+    -0.9275,
+    -0.9015
+   ],
+   "wheelOuterX": -0.968
+  },
+  "g4": {
+   "pairs": 67,
+   "byWheelRole": {
+    "caliper_vs_wheel_role11": 31,
+    "caliper_vs_wheel_role3": 36
+   },
+   "caliperRadiusMm": [
+    153.8,
+    207.3
+   ],
+   "caliperX": [
+    0.9015,
+    0.9275
+   ],
+   "wheelOuterX": 0.968
+  }
+ },
+ "far": {
+  "g1": {
+   "pairs": 0,
+   "byWheelRole": {},
+   "caliperRadiusMm": [
+    153.8,
+    207.3
+   ],
+   "caliperX": [
+    -0.9295,
+    -0.9295
+   ],
+   "wheelOuterX": -0.9812
+  },
+  "g2": {
+   "pairs": 0,
+   "byWheelRole": {},
+   "caliperRadiusMm": [
+    153.8,
+    207.3
+   ],
+   "caliperX": [
+    0.9295,
+    0.9295
+   ],
+   "wheelOuterX": 0.9812
+  },
+  "g3": {
+   "pairs": 0,
+   "byWheelRole": {},
+   "caliperRadiusMm": [
+    153.8,
+    207.3
+   ],
+   "caliperX": [
+    -0.9145,
+    -0.9145
+   ],
+   "wheelOuterX": -0.9618
+  },
+  "g4": {
+   "pairs": 0,
+   "byWheelRole": {},
+   "caliperRadiusMm": [
+    153.8,
+    207.3
+   ],
+   "caliperX": [
+    0.9145,
+    0.9145
+   ],
+   "wheelOuterX": 0.9618
+  }
+ }
+}

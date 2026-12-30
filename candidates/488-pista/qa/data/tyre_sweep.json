@@ -1,0 +1,178 @@
+{
+ "pista_near_g1": {
+  "poses": 345,
+  "collisionPoses": 335,
+  "restCollisionPoses": 8,
+  "restClearStraightMm": 13.52,
+  "minRestClearMm": -33.63,
+  "minClearMm": -214.93,
+  "worst": {
+   "steerDeg": -34.95,
+   "compressionMm": 220,
+   "part": "m5 sidewall/liner",
+   "partAngleDeg": 125.1,
+   "partX": -0.675,
+   "partY": -1.415,
+   "partZ": 0.693
+  },
+  "firstCollisionCompressionStraightMm": 20,
+  "innerAckermannDeg": 34.95,
+  "outerAckermannDeg": 25.87,
+  "tyreRadiusMm": 346.6,
+  "tyreWidthMm": 246.9
+ },
+ "pista_near_g2": {
+  "poses": 345,
+  "collisionPoses": 335,
+  "restCollisionPoses": 8,
+  "restClearStraightMm": 13.52,
+  "minRestClearMm": -33.63,
+  "minClearMm": -214.93,
+  "worst": {
+   "steerDeg": 34.95,
+   "compressionMm": 220,
+   "part": "m5 sidewall/liner",
+   "partAngleDeg": 125.1,
+   "partX": 0.675,
+   "partY": -1.415,
+   "partZ": 0.693
+  },
+  "firstCollisionCompressionStraightMm": 20,
+  "innerAckermannDeg": 34.95,
+  "outerAckermannDeg": 25.87,
+  "tyreRadiusMm": 346.6,
+  "tyreWidthMm": 246.9
+ },
+ "pista_near_g3": {
+  "poses": 23,
+  "collisionPoses": 21,
+  "restCollisionPoses": 0,
+  "restClearStraightMm": 13.17,
+  "minRestClearMm": 13.17,
+  "minClearMm": -206.54,
+  "worst": {
+   "steerDeg": 0.0,
+   "compressionMm": 220,
+   "part": "m5 sidewall/liner",
+   "partAngleDeg": 84.7,
+   "partX": -0.826,
+   "partY": 1.338,
+   "partZ": 0.706
+  },
+  "firstCollisionCompressionStraightMm": 20,
+  "innerAckermannDeg": 0.0,
+  "outerAckermannDeg": 0.0,
+  "tyreRadiusMm": 346.6,
+  "tyreWidthMm": 246.9
+ },
+ "pista_near_g4": {
+  "poses": 23,
+  "collisionPoses": 21,
+  "restCollisionPoses": 0,
+  "restClearStraightMm": 13.17,
+  "minRestClearMm": 13.17,
+  "minClearMm": -206.54,
+  "worst": {
+   "steerDeg": 0.0,
+   "compressionMm": 220,
+   "part": "m5 sidewall/liner",
+   "partAngleDeg": 84.7,
+   "partX": 0.826,
+   "partY": 1.338,
+   "partZ": 0.706
+  },
+  "firstCollisionCompressionStraightMm": 20,
+  "innerAckermannDeg": 0.0,
+  "outerAckermannDeg": 0.0,
+  "tyreRadiusMm": 346.6,
+  "tyreWidthMm": 246.9
+ },
+ "pista_far_g1": {
+  "poses": 345,
+  "collisionPoses": 338,
+  "restCollisionPoses": 10,
+  "restClearStraightMm": 11.51,
+  "minRestClearMm": -25.94,
+  "minClearMm": -216.95,
+  "worst": {
+   "steerDeg": -34.95,
+   "compressionMm": 220,
+   "part": "m5 sidewall/liner",
+   "partAngleDeg": 123.0,
+   "partX": -0.675,
+   "partY": -1.408,
+   "partZ": 0.693
+  },
+  "firstCollisionCompressionStraightMm": 20,
+  "innerAckermannDeg": 34.95,
+  "outerAckermannDeg": 25.87,
+  "tyreRadiusMm": 346.5,
+  "tyreWidthMm": 246.9
+ },
+ "pista_far_g2": {
+  "poses": 345,
+  "collisionPoses": 338,
+  "restCollisionPoses": 10,
+  "restClearStraightMm": 11.51,
+  "minRestClearMm": -25.94,
+  "minClearMm": -216.95,
+  "worst": {
+   "steerDeg": 34.95,
+   "compressionMm": 220,
+   "part": "m5 sidewall/liner",
+   "partAngleDeg": 123.0,
+   "partX": 0.675,
+   "partY": -1.408,
+   "partZ": 0.693
+  },
+  "firstCollisionCompressionStraightMm": 20,
+  "innerAckermannDeg": 34.95,
+  "outerAckermannDeg": 25.87,
+  "tyreRadiusMm": 346.5,
+  "tyreWidthMm": 246.9
+ },
+ "pista_far_g3": {
+  "poses": 23,
+  "collisionPoses": 21,
+  "restCollisionPoses": 0,
+  "restClearStraightMm": 11.15,
+  "minRestClearMm": 11.15,
+  "minClearMm": -208.55,
+  "worst": {
+   "steerDeg": 0.0,
+   "compressionMm": 220,
+   "part": "m5 sidewall/liner",
+   "partAngleDeg": 87.4,
+   "partX": -0.826,
+   "partY": 1.331,
+   "partZ": 0.705
+  },
+  "firstCollisionCompressionStraightMm": 20,
+  "innerAckermannDeg": 0.0,
+  "outerAckermannDeg": 0.0,
+  "tyreRadiusMm": 346.5,
+  "tyreWidthMm": 243.9
+ },
+ "pista_far_g4": {
+  "poses": 23,
+  "collisionPoses": 21,
+  "restCollisionPoses": 0,
+  "restClearStraightMm": 11.15,
+  "minRestClearMm": 11.15,
+  "minClearMm": -208.55,
+  "worst": {
+   "steerDeg": 0.0,
+   "compressionMm": 220,
+   "part": "m5 sidewall/liner",
+   "partAngleDeg": 87.4,
+   "partX": 0.826,
+   "partY": 1.331,
+   "partZ": 0.705
+  },
+  "firstCollisionCompressionStraightMm": 20,
+  "innerAckermannDeg": 0.0,
+  "outerAckermannDeg": 0.0,
+  "tyreRadiusMm": 346.5,
+  "tyreWidthMm": 243.9
+ }
+}

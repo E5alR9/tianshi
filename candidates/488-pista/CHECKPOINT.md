@@ -1,0 +1,11 @@
+# 488 Pista checkpoint
+- 2026-12-30 14:00 (UTC+8) 建立工作目錄 src/ qa/ renders/ sources/；worktree repo/ = candidate/488-pista-grok from origin/main。
+- 已複製 huracan-evo QA 工具到 qa/（待改成 car17）。
+- 範圍更新：略過基準出圖；寫 REPORT.md + CSV；行程 0.22；轉向 0.52 rad + Ackermann。
+- 抽出 car17-near.bin（Start-17.bin 0..1273604，未壓縮）與 far17-far.bin（Mesh-3.bin 287503..+140278，packed，解出 232196 bytes）。
+- 格式：near 64172 頂點 / far 10474；兩者都有 role 12（near 1338 頂點、far 230）；far 有 1 個零法線。
+- 輪胎掃掠（0..0.22，步長 0.01）已跑：靜止直行間隙約 11–13 mm，壓縮 20 mm 起碰撞。
+- 14:01 規則更正：role 12 是正式固定橘紅金屬漆，只在旋轉件上才算誤用；±220 mm 是通用範圍，另估真實行程；不改 packages.js/index.html/Start/Mesh 打包。
+- mech.json 已完成：卡鉗對車身在壓縮 ≥195 mm（前）/≥210 mm（後）才碰；near 卡鉗對旋轉件靜止有重疊（g1/g3 115 對、g2/g4 67 對）。
+- 14:14 分工調整：只做外觀建模；停止掃掠（當時已全部跑完，無執行中程序）。干涉結果只作筆記寫入 REPORT.md 第 7 節。
+- 14:25 REPORT.md 完成（外觀與比例對照）；OBJ 匯出驗證通過；檔案複製到 repo/candidates/488-pista/ 準備 commit。
