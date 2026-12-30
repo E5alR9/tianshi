@@ -34,7 +34,9 @@ with tempfile.TemporaryDirectory(prefix='f40-rebuild-') as td:
   rec=D['extract']['meshes'][lod]
   # 來源封裝由 extract.mjs 從固定基準讀取。
   pkg=rec['package']
-  # 重建來源固定為 BASE；現在的遊戲封裝另由 package_fix.py --check 驗證。
+  # 重建來源固定為 BASE；目前工作目錄的共用封裝也必須與基準相同。
+  original=subprocess.check_output(['git','-C',str(REPO),'show',f'{BASE}:{pkg}'])
+  assert original==(REPO/pkg).read_bytes(),pkg
   A['rebuild'][lod]=dict(rebuiltSha256=sha(rebuilt),deliveredSha256=sha(delivered),
     identical=rebuilt==delivered,bytes=len(raw),sourcePackage=pkg,sourceMatchesMain=True)
 
@@ -169,7 +171,7 @@ A['appearance']=dict(geometryChanged=False,
 
 changed=set(git('diff','--name-only',BASE).splitlines())
 changed.update(git('ls-files','--others','--exclude-standard').splitlines())
-allowed={'PROGRESS.md','REPORT.md','Start-16.bin','Mesh-3.bin','packages.js','index.html'}
+allowed={'PROGRESS.md','REPORT.md'}
 outside=sorted(x for x in changed if x and x not in allowed and not x.startswith('candidates/f40/'))
 branch=git('branch','--show-current')
 remote=''

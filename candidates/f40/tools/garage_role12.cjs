@@ -9,7 +9,15 @@ const server=http.createServer((req,res)=>{
  try{u=decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname)}catch{res.writeHead(400);res.end();return}
  if(u==='/favicon.ico'){res.writeHead(204);res.end();return}
  const rel=u==='/'?'index.html':u.replace(/^\/+/,'');
- const full=path.resolve(REPO,rel);
+ // 可選擇由 repo 外的整合暫存目錄提供封裝，不改 repo 內的共用檔。
+ const staged=process.env.F40_STAGED;
+ const full=staged&&['Mesh-3.bin','packages.js','index.html'].includes(rel)?
+   path.resolve(staged,rel):path.resolve(REPO,rel);
+ if(staged&&['Mesh-3.bin','packages.js','index.html'].includes(rel)){
+   fs.readFile(full,(err,data)=>{if(err){res.writeHead(404);res.end();return}
+    res.writeHead(200,{'Content-Type':MIME[path.extname(full)]||'application/octet-stream','Content-Length':data.length});res.end(data);});
+   return;
+ }
  if(!full.startsWith(REPO+path.sep)||rel.split('/').includes('.git')){res.writeHead(403);res.end();return}
  fs.stat(full,(err,st)=>{
   if(err||!st.isFile()){res.writeHead(404);res.end();return}

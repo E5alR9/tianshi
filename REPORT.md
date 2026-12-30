@@ -233,15 +233,15 @@ near 每個輪內還有 8 個固定在 body 的 role 7 小面，左前輪約在 
 
 **建置與封裝**
 
-- `/usr/bin/python3 -B candidates/f40/tools/build_fix.py` 固定從 `6f4e82f` 重建；加 `--package` 會同時寫回 candidate 分支的遊戲封裝。`candidates/f40/tools/accept_f40.sh` 重新建置、逐位元比對交付檔，並以 `package_fix.py --check` 檢查遊戲封裝。
+- `/usr/bin/python3 -B candidates/f40/tools/build_fix.py` 固定從 `6f4e82f` 重建。`candidates/f40/tools/accept_f40.sh` 重新建置、逐位元比對交付檔，並以 `package_fix.py` 在 repo 以外的暫存目錄產生及驗證整合封裝；此驗收只做最低限度檢查。
 - far 的 10 個零法線修正保留：依相鄰面重算法線；頂點 5676、5790 由正反兩面共用，因此各複製一個同位置頂點。far 頂點數 11,508 → 11,510，仍為 uint16。所有三角形位置不變。
 - near SHA256：`c19f11ccfbc2c2091338caf124b4c1ebd69a683446b6ea2a3524dca906c254ab`，與原版完全相同。
 - far SHA256：`1340a5ed0d02c647b5c2e2e9ad57a456a40d6e4ea2c9f885aba571494fae320f`。
-- 為讓實際遊戲載入候選檔，本次依指示僅在 `candidate/f40-grok` 更新 `Mesh-3.bin`、`packages.js` 與 `index.html` 的快取版本。Start-16.bin 因 near 與原版相同而未改。Mesh-3.bin 內 far15、far17、far18、far19 的內容逐位元不變。這是共用驗收清單第 8 項「共用打包檔由 Dot 整合」的本次例外，合併前仍可由整合者處理。
+- **far 修正待封裝。** 修正後的 far16 保存在 `candidates/f40/media/far16.bin`，等待 Dot 依 `candidates/f40/INTEGRATION.md` 統一封裝。commit `6863536` 曾寫入共用封裝；現已將 `Mesh-3.bin`、`Start-16.bin`、`packages.js` 與 `index.html` 還原為 `6f4e82f`，四個檔案均與基準逐位元相同。因此目前遊戲內的 far 仍是原版。
 
 ### 隔離版車庫驗證
 
-使用 `node candidates/f40/tools/garage_role12.cjs`，只提供本機遊戲，封鎖所有外部請求與 WebSocket；封鎖測試確認 `wss://tianshi-race-service.qiwai.chatgpt.site/ws` 無法建立連線。測試器主動略過開頭影片，紀錄為一般警告。結果通過，載入錯誤 0；遊戲讀取的 near、far 資產 SHA256 均與候選檔一致。紀錄見 `candidates/f40/fix/garage_role12.json`。
+使用 `node candidates/f40/tools/garage_role12.cjs`，只提供本機遊戲，封鎖所有外部請求與 WebSocket；封鎖測試確認 `wss://tianshi-race-service.qiwai.chatgpt.site/ws` 無法建立連線。測試器主動略過開頭影片，紀錄為一般警告。結果通過，載入錯誤 0；遊戲讀取的 near、far 資產 SHA256 均與候選檔一致。紀錄見 `candidates/f40/fix/garage_role12.json`。 以下是 commit `6863536` 暫時寫入封裝時完成的歷史驗證。現在重跑需先產生暫存封裝，再以 `F40_STAGED=<暫存目錄>/staged node candidates/f40/tools/garage_role12.cjs` 載入。
 
 四張圖皆為同一角度 yaw = 1.30 rad、garageZoom = 1。每個 LOD 各拍原廠紅漆、車輪 0 rad，以及藍色車漆 `#0878ff`、車輪 0.85 rad。遊戲的普通車庫原本顯示 near；far 是在測試期間把遊戲載入的 far 緩衝區指定給車庫顯示。
 
@@ -319,3 +319,14 @@ near 每個輪內還有 8 個固定在 body 的 role 7 小面，左前輪約在 
 6. **車頭、車尾和進氣口輪廓**：包含核對後保桿反光片。
 
 車身依 [Ferrari 官方尺寸](https://www.ferrari.com/en-EN/auto/f40)（長 4358、寬 1970、高 1124 mm）及選定的正確量產變體（歐規或美規）修正。歐規與美規的保險桿等細節須分別參照；不論採用何種重量，都不因重量差而縮小車身。仍等待建模名額。
+
+## 13. 分工調整（2026-12-30）
+
+F40 這邊之後只負責美觀建模，項目為：**長度、側面、胎徑、前燈、尾翼、NACA 進氣口、輪圈深唇和 far 破面**。每個里程碑只檢查四件事：
+
+1. 檔案能開也能匯出。
+2. 格式正確。
+3. 符合 role 12 規則。
+4. 範圍正確。
+
+另外附上前後對照圖。碰撞、穿模和輪組掃掠之後改由 Dot 負責；共用封裝也由 Dot 統一整合。本次未跑掃掠或壓測。

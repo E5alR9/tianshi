@@ -97,7 +97,6 @@ def fix(b,lod):
 def main():
  ap=argparse.ArgumentParser()
  ap.add_argument('--out',type=Path,default=ROOT/'media')
- ap.add_argument('--package',action='store_true',help='同時寫回 candidate 分支的遊戲封裝')
  ap.add_argument('--extracted',type=Path,help='另存為 QA 使用的 near.bin／far.bin')
  args=ap.parse_args()
  args.out.mkdir(parents=True,exist_ok=True)
@@ -123,9 +122,6 @@ def main():
  if args.out.resolve()==(ROOT/'media').resolve():
   (ROOT/'fix').mkdir(exist_ok=True)
   (ROOT/'fix/build.json').write_text(json.dumps(log,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-
- if args.package:
-  subprocess.run(['/usr/bin/python3','-B',str(ROOT/'tools/package_fix.py')],check=True)
 
 if __name__=='__main__':
  main()
