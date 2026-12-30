@@ -8,7 +8,7 @@ set -euo pipefail
 HERE="$(dirname "$(readlink -f "$0")")"
 REPO="$(dirname "$(dirname "$HERE")")"
 PY=/usr/bin/python3
-if [ -n "$PULSE_PY" ]; then PY="$PULSE_PY"; fi
+if [ -n "${PULSE_PY:-}" ]; then PY="${PULSE_PY:-}"; fi
 REUSE=0
 if [ "$#" -gt 0 ]; then
  case "$1" in
