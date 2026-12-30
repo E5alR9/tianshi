@@ -1,0 +1,201 @@
+{
+ "file": "far/far9_v10b_far.bin",
+ "label": "far v10b d0e2a6f",
+ "sha256": "7ba1edd295f5822ae511866045ed90fa25c8fd3dc1d24b21583bc70f194ef449",
+ "verts": 16255,
+ "tris": 18378,
+ "groups": {
+  "g1": {
+   "role12_vertices": 8,
+   "role12_triangles": 12,
+   "x": [
+    -1.0814,
+    -1.0659
+   ],
+   "y": [
+    -1.4671,
+    -1.4143
+   ],
+   "z": [
+    0.349,
+    0.4011
+   ],
+   "group_tris_by_material": {
+    "m10": 388,
+    "m12": 12,
+    "m6": 83,
+    "m7": 396,
+    "m3": 151,
+    "m4": 1,
+    "m5": 80,
+    "m16": 3
+   },
+   "most_common_rim_body_material": "m7",
+   "radius_from_wheel_centre": [
+    0.0085,
+    0.0396
+   ],
+   "classification": "rotating wheel group: role 12 misuse (hub centre cap) -> should become m7"
+  },
+  "g2": {
+   "role12_vertices": 8,
+   "role12_triangles": 12,
+   "x": [
+    1.0659,
+    1.0814
+   ],
+   "y": [
+    -1.4671,
+    -1.4143
+   ],
+   "z": [
+    0.349,
+    0.4011
+   ],
+   "group_tris_by_material": {
+    "m10": 388,
+    "m12": 12,
+    "m6": 83,
+    "m7": 396,
+    "m3": 151,
+    "m4": 1,
+    "m5": 80,
+    "m16": 3
+   },
+   "most_common_rim_body_material": "m7",
+   "radius_from_wheel_centre": [
+    0.0085,
+    0.0396
+   ],
+   "classification": "rotating wheel group: role 12 misuse (hub centre cap) -> should become m7"
+  },
+  "g3": {
+   "role12_vertices": 4,
+   "role12_triangles": 2,
+   "x": [
+    -1.1121,
+    -1.1121
+   ],
+   "y": [
+    1.4045,
+    1.457
+   ],
+   "z": [
+    0.3491,
+    0.4009
+   ],
+   "group_tris_by_material": {
+    "m10": 304,
+    "m12": 2,
+    "m6": 53,
+    "m7": 292,
+    "m3": 128,
+    "m4": 1
+   },
+   "most_common_rim_body_material": "m7",
+   "radius_from_wheel_centre": [
+    0.012,
+    0.0429
+   ],
+   "classification": "rotating wheel group: role 12 misuse (hub centre cap) -> should become m7"
+  },
+  "g4": {
+   "role12_vertices": 4,
+   "role12_triangles": 2,
+   "x": [
+    1.1121,
+    1.1121
+   ],
+   "y": [
+    1.4045,
+    1.457
+   ],
+   "z": [
+    0.3491,
+    0.4009
+   ],
+   "group_tris_by_material": {
+    "m10": 304,
+    "m12": 2,
+    "m6": 52,
+    "m7": 292,
+    "m3": 128,
+    "m4": 1
+   },
+   "most_common_rim_body_material": "m7",
+   "radius_from_wheel_centre": [
+    0.012,
+    0.0429
+   ],
+   "classification": "rotating wheel group: role 12 misuse (hub centre cap) -> should become m7"
+  },
+  "g5": {
+   "role12_vertices": 4,
+   "role12_triangles": 4,
+   "x": [
+    -1.037,
+    -1.037
+   ],
+   "y": [
+    -1.3375,
+    -1.2445
+   ],
+   "z": [
+    0.246,
+    0.498
+   ],
+   "classification": "fixed caliper group: role 12 legitimate, keep"
+  },
+  "g6": {
+   "role12_vertices": 4,
+   "role12_triangles": 4,
+   "x": [
+    1.037,
+    1.037
+   ],
+   "y": [
+    -1.3375,
+    -1.2445
+   ],
+   "z": [
+    0.246,
+    0.498
+   ],
+   "classification": "fixed caliper group: role 12 legitimate, keep"
+  },
+  "g7": {
+   "role12_vertices": 8,
+   "role12_triangles": 12,
+   "x": [
+    -1.0955,
+    -1.0525
+   ],
+   "y": [
+    1.5445,
+    1.6337
+   ],
+   "z": [
+    0.246,
+    0.498
+   ],
+   "classification": "fixed caliper group: role 12 legitimate, keep"
+  },
+  "g8": {
+   "role12_vertices": 8,
+   "role12_triangles": 12,
+   "x": [
+    1.0525,
+    1.0955
+   ],
+   "y": [
+    1.5445,
+    1.6337
+   ],
+   "z": [
+    0.246,
+    0.498
+   ],
+   "classification": "fixed caliper group: role 12 legitimate, keep"
+  }
+ }
+}

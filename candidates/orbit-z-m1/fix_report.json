@@ -1,0 +1,62 @@
+{
+ "source": "v10_near_committed.bin",
+ "source_sha256": "c5ae6fb58f1acb161261def9627b4d2b015218496445ac8a666b796535a42592",
+ "groups": {
+  "1": {
+   "rim_body_tris_by_material": {
+    "3": 688,
+    "4": 48,
+    "6": 563,
+    "7": 1068,
+    "16": 160
+   },
+   "target_material": 7,
+   "changed_vertices": 60,
+   "changed_triangles": 80
+  },
+  "2": {
+   "rim_body_tris_by_material": {
+    "3": 688,
+    "4": 48,
+    "6": 563,
+    "7": 1068,
+    "16": 160
+   },
+   "target_material": 7,
+   "changed_vertices": 60,
+   "changed_triangles": 80
+  },
+  "3": {
+   "rim_body_tris_by_material": {
+    "3": 688,
+    "4": 48,
+    "6": 563,
+    "7": 1068,
+    "16": 160
+   },
+   "target_material": 7,
+   "changed_vertices": 60,
+   "changed_triangles": 80
+  },
+  "4": {
+   "rim_body_tris_by_material": {
+    "3": 688,
+    "4": 48,
+    "6": 563,
+    "7": 1068,
+    "16": 160
+   },
+   "target_material": 7,
+   "changed_vertices": 60,
+   "changed_triangles": 80
+  }
+ },
+ "caliper_role12_vertices_kept": {
+  "5": 24,
+  "6": 24,
+  "7": 24,
+  "8": 24
+ },
+ "body_role12_vertices": 0,
+ "output_sha256": "7015c1e39f0bcea3f0e357a9485fef81dab3238095a489b8f3eeae10403305fd"
+}

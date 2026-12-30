@@ -1,0 +1,44 @@
+== sources (from git objects) ==
+c5ae6fb58f1acb161261def9627b4d2b015218496445ac8a666b796535a42592  /tmp/tmp.w9GMIRa8XR/near_src.bin
+7ba1edd295f5822ae511866045ed90fa25c8fd3dc1d24b21583bc70f194ef449  /tmp/tmp.w9GMIRa8XR/far_src.bin
+NEAR_SOURCE_SHA_OK
+FAR_SOURCE_SHA_OK
+== 1. rebuild near ==
+NEAR_REBUILD_IDENTICAL
+7015c1e39f0bcea3f0e357a9485fef81dab3238095a489b8f3eeae10403305fd  /tmp/tmp.w9GMIRa8XR/rebuilt_near.bin
+7015c1e39f0bcea3f0e357a9485fef81dab3238095a489b8f3eeae10403305fd  /workspace/tianshi/orbit-z/wt-v10/candidates/orbit-z-m1/car9_m1_near.bin
+== 1b. GLB export near ==
+NEAR_GLB_IDENTICAL
+c83bc88fab2b0a358a4089bcff31230b55a7a49af64084dca64f9c11321c2ada  /tmp/tmp.w9GMIRa8XR/rebuilt_near.glb
+c83bc88fab2b0a358a4089bcff31230b55a7a49af64084dca64f9c11321c2ada  /workspace/tianshi/orbit-z/wt-v10/candidates/orbit-z-m1/orbit-z_m1_near.glb
+== open .blend near ==
+BLEND_OPEN_OK mesh_objects=48 wheel_m12_objects=0 caliper_m12_objects=4
+== 2. format + role 12 (near, vs its source) ==
+{"ax":true,"groups":"0,1,2,3,4,5,6,7,8","plate":{"verts":8,"faces":4,"identicalToBefore":true,"ok":true},"bboxDeltaPct":[0,0,0],"verts":65256,"tris":91777,"index":"uint16","maxIndex":65255,"zeroNormals":0,"degenerate":0,"badIndices":0,"diff":{"sameLength":true,"changedBytes":240,"changedBytesOutsideMaterialByte":0,"verticesWithNonMaterialChange":0,"materialChanges":{"g1: m12->m7":60,"g3: m12->m7":60,"g2: m12->m7":60,"g4: m12->m7":60}},"role12":{"g5":24,"g7":24,"g6":24,"g8":24},"role12ok":true,"pass":true}
+check_near.json matches stored
+== 1. rebuild far ==
+FAR_REBUILD_IDENTICAL
+00b60c9c746761d97b556f27c7ed11075c8b84b0151f757f138c279b1b0b8201  /tmp/tmp.w9GMIRa8XR/rebuilt_far.bin
+00b60c9c746761d97b556f27c7ed11075c8b84b0151f757f138c279b1b0b8201  /workspace/tianshi/orbit-z/wt-v10/candidates/orbit-z-m1/far9_m1_far.bin
+== 1b. GLB export far ==
+FAR_GLB_IDENTICAL
+ee9b8b473a7c3b76739ef3faa5a5a5ac2c2be19a86c2109c9d21bb5e1928553e  /tmp/tmp.w9GMIRa8XR/rebuilt_far.glb
+ee9b8b473a7c3b76739ef3faa5a5a5ac2c2be19a86c2109c9d21bb5e1928553e  /workspace/tianshi/orbit-z/wt-v10/candidates/orbit-z-m1/orbit-z_m1_far.glb
+== open .blend far ==
+BLEND_OPEN_OK mesh_objects=44 wheel_m12_objects=0 caliper_m12_objects=4
+== 2. format + role 12 (far, vs its source) ==
+{"ax":true,"groups":"0,1,2,3,4,5,6,7,8","plate":{"verts":8,"faces":4,"identicalToBefore":true,"ok":true},"bboxDeltaPct":[0,0,0],"verts":16255,"tris":18378,"index":"uint16","maxIndex":16254,"zeroNormals":0,"degenerate":0,"badIndices":0,"diff":{"sameLength":true,"changedBytes":24,"changedBytesOutsideMaterialByte":0,"verticesWithNonMaterialChange":0,"materialChanges":{"g1: m12->m7":8,"g3: m12->m7":4,"g2: m12->m7":8,"g4: m12->m7":4}},"role12":{"g5":4,"g7":8,"g6":4,"g8":8},"role12ok":true,"pass":true}
+check_far.json matches stored
+== role 12 audit: earlier committed far 614631d (superseded by v10b), read-only ==
+2bafbc278338820088d78f6e2e07c58eaa47e760b5cff61a2e2e8f3fadc1be49  /tmp/tmp.w9GMIRa8XR/far_old.bin
+g1 role12 verts 8 tris 12 | rotating wheel group: role 12 misuse (hub centre cap) -> should become m7
+g2 role12 verts 8 tris 12 | rotating wheel group: role 12 misuse (hub centre cap) -> should become m7
+g3 role12 verts 4 tris 2 | rotating wheel group: role 12 misuse (hub centre cap) -> should become m7
+g4 role12 verts 4 tris 2 | rotating wheel group: role 12 misuse (hub centre cap) -> should become m7
+g5 role12 verts 4 tris 4 | fixed caliper group: role 12 legitimate, keep
+g6 role12 verts 4 tris 4 | fixed caliper group: role 12 legitimate, keep
+g7 role12 verts 8 tris 12 | fixed caliper group: role 12 legitimate, keep
+g8 role12 verts 8 tris 12 | fixed caliper group: role 12 legitimate, keep
+== 8. scope: files changed by commits since d0e2a6f ==
+SCOPE_OK_COMMITS
+branch: candidate/orbit-z-grok

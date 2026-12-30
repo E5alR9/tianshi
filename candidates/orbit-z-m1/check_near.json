@@ -1,0 +1,169 @@
+{
+ "headerAx": {
+  "before": [
+   1.446,
+   1.436,
+   0.372
+  ],
+  "after": [
+   1.446,
+   1.436,
+   0.372
+  ],
+  "equal": true
+ },
+ "groups": {
+  "present": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "ok": true
+ },
+ "plate28": {
+  "verts": 8,
+  "faces": 4,
+  "identicalToBefore": true,
+  "ok": true
+ },
+ "bbox": {
+  "before": {
+   "lo": [
+    -1.22,
+    -2.433,
+    -0.001
+   ],
+   "hi": [
+    1.22,
+    2.468,
+    1.2396
+   ],
+   "size": [
+    2.44,
+    4.901,
+    1.2406
+   ]
+  },
+  "after": {
+   "lo": [
+    -1.22,
+    -2.433,
+    -0.001
+   ],
+   "hi": [
+    1.22,
+    2.468,
+    1.2396
+   ],
+   "size": [
+    2.44,
+    4.901,
+    1.2406
+   ]
+  },
+  "sizeDeltaPct": [
+   0,
+   0,
+   0
+  ]
+ },
+ "vertices": {
+  "stored": 65256,
+  "uniquePositions": 55630,
+  "uniqueRecords": 64819,
+  "triangles": 91777,
+  "indexWidth": "uint16",
+  "maxIndex": 65255,
+  "uint16Headroom": 280
+ },
+ "meshIntegrity": {
+  "zeroNormals": 0,
+  "degenerateTris": 0,
+  "badIndices": 0,
+  "mixedMaterialOrGroupTris": 0
+ },
+ "diffVsV10": {
+  "sameLength": true,
+  "changedBytes": 240,
+  "changedBytesOutsideMaterialByte": 0,
+  "verticesWithNonMaterialChange": 0,
+  "materialChanges": {
+   "g1: m12->m7": 60,
+   "g3: m12->m7": 60,
+   "g2: m12->m7": 60,
+   "g4: m12->m7": 60
+  }
+ },
+ "role12": {
+  "before_vertices_by_group": {
+   "g1": 60,
+   "g5": 24,
+   "g3": 60,
+   "g7": 24,
+   "g2": 60,
+   "g6": 24,
+   "g4": 60,
+   "g8": 24
+  },
+  "after_vertices_by_group": {
+   "g5": 24,
+   "g7": 24,
+   "g6": 24,
+   "g8": 24
+  },
+  "rotatingGroupsClean": true,
+  "calipersKept": true,
+  "bodyRole12": 0,
+  "materialsBefore": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   12,
+   13,
+   14,
+   16,
+   19,
+   25,
+   27,
+   28
+  ],
+  "materialsAfter": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   12,
+   13,
+   14,
+   16,
+   19,
+   25,
+   27,
+   28
+  ],
+  "newMaterials": [],
+  "role1VerticesBefore": 23862,
+  "role1VerticesAfter": 23862,
+  "ok": true
+ },
+ "pass": true
+}
