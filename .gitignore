@@ -1,0 +1,9 @@
+# Private source assets and working files must not be committed.
+/source/
+/audit/
+*.glb
+*.gltf
+*.blend
+*.blend1
+*.obj
+*.fbx
