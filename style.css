@@ -841,3 +841,24 @@ body:-webkit-full-screen{position:fixed;inset:0;width:100%;height:100%;max-width
  #race.layout-editing .tap-actions [data-action=drift]{position:absolute;right:calc(4% + 84px);bottom:calc(4% + 84px)}
  #race.layout-editing[data-touch-mode="0"] .steer,#race.layout-editing[data-touch-mode="0"] [data-action=throttle],#race.layout-editing[data-touch-mode="1"].tilt-ready .steer{display:none!important}
 }
+
+/* Unified bilingual racing brand. Original logo artwork is shared, recoloured by
+   a transparent render-time SVG mask: white lettering and exactly --accent gold. */
+.brandFilters{position:absolute;overflow:hidden;pointer-events:none}
+#film .openingTitle,#film.running .openingTitle{display:flex;flex-direction:column;align-items:flex-start;width:max-content;max-width:88vw;mix-blend-mode:normal}
+#film .cinematic.introSkydrive,#film.running .cinematic.introSkydrive{width:96%;margin:clamp(8px,1.6vh,18px) 0 0!important}
+#film .cinematic.introSkydrive .introSkydriveCrop,#film.running .cinematic.introSkydrive .introSkydriveCrop{width:100%;aspect-ratio:3.3;mix-blend-mode:normal;background:none;overflow:hidden;box-shadow:none}
+#film .introSkydriveCrop img,.brandSkydrive img{mix-blend-mode:normal}
+#garage #brand{gap:clamp(4px,.65vw,10px);flex:0 1 auto;min-width:0;white-space:nowrap}
+#garage #brand>img,#garage #brand>h1{flex-shrink:0}
+#garage #brand .brandSkydrive{display:block;position:relative;overflow:hidden;width:clamp(86px,9.5vw,160px);aspect-ratio:3.25;flex:0 1 auto;min-width:34px;align-self:center;margin-left:2px}
+#garage #brand .brandSkydrive img{position:absolute;display:block;max-width:none;width:108%;height:auto;left:50%;top:50%;transform:translate(-50%,-48%)}
+@media(max-width:600px) and (orientation:portrait){
+ #garage #brand{gap:3px}
+ #garage #brand>img{width:clamp(22px,7vw,40px)}
+ #garage #brand>h1{font-size:clamp(20px,5.5vw,28px);letter-spacing:0}
+ #garage #brand .brandSkydrive{width:clamp(48px,14vw,82px);margin-left:1px}
+}
+@media(max-width:360px) and (orientation:portrait){
+ #garage #brand>img{width:22px}#garage #brand>h1{font-size:18px}#garage #brand .brandSkydrive{width:40px;min-width:34px}
+}
