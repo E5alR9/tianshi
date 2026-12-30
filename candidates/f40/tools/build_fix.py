@@ -1,127 +1,58 @@
 #!/usr/bin/env python3
-"""從原始遊戲封裝重建 F40：保留正確的 role 12，修補零法線。不改幾何。"""
-import argparse, hashlib, json, shutil, struct, subprocess, tempfile
+"""從原始 6f4e82f 基準網格重建 F40 里程碑 1 候選檔 (car16.bin + far16.bin)。"""
+import argparse, hashlib, json, shutil, subprocess, tempfile
 from pathlib import Path
 import numpy as np
+from build_f40 import ROOT, REPO, NAMES, decode, positions, build_near, sha
 
-ROOT=Path(__file__).resolve().parent.parent
-REPO=ROOT.parent.parent
-NAMES={'near':'car16.bin','far':'far16.bin'}
+BLENDER = '/home/box/.local/bin/blender'
 
-def sha(b):return hashlib.sha256(b).hexdigest()
-
-def decode(b):
- n,c=struct.unpack_from('<II',b,0)
- if c==0 or c%3:raise ValueError('索引數量錯誤')
- stride=(len(b)-20-12*n)/c
- if stride not in (2,4):raise ValueError('網格長度錯誤')
- v=np.frombuffer(b,np.uint8,n*12,20).reshape(n,12).copy()
- idx=np.frombuffer(b,'<u2' if stride==2 else '<u4',c,20+12*n).astype(np.int64).reshape(-1,3).copy()
- return v,idx,int(stride)
-
-def positions(v):
- return np.ascontiguousarray(v[:,:6]).view('<i2').reshape(-1,3).astype(np.float64)/10000.0
-
-def encode_normal(a):
- a=np.asarray(a,dtype=float)
- l=float(np.linalg.norm(a))
- if l<=1e-15:raise ValueError('無法計算有效法線')
- q=np.rint(a/l*127).astype(np.int8)
- if not np.any(q):raise ValueError('量化後法線為零')
- return q.view(np.uint8)
-
-def fix(b,lod):
- v,idx,stride=decode(b)
- original=v.copy();original_idx=idx.copy()
- if idx.min()<0 or idx.max()>=len(v):raise ValueError('原始索引損壞')
- # 2026-12-30 更正：原版 role 12 是固定橘紅金屬漆／清漆。
- # F40 原版只有車身固定尾燈細節、後反光片細節，以及 group 5–8 卡鉗使用此材質。
- # 全部保留；若來源出現旋轉件上的 role 12，停止建置，交由人工判斷。
- role=v[:,9]==12
- role_faces=0
- rotating=role&np.isin(v[:,10],[1,2,3,4])
- if np.any(rotating):raise ValueError('旋轉件上發現 role 12，需逐件判斷')
- zero=np.flatnonzero(np.all(v[:,6:9]==0,axis=1))
- p=positions(v)
- added=[]
- repairs=[]
- for jj in zero:
-  j=int(jj)
-  faces=np.flatnonzero(np.any(original_idx==j,axis=1))
-  clusters=[]
-  for ff in faces:
-   f=int(ff);t=original_idx[f]
-   cr=np.cross(p[t[1]]-p[t[0]],p[t[2]]-p[t[0]])
-   length=float(np.linalg.norm(cr))
-   if length<=1e-15:continue
-   neigh=sum((original[int(k),6:9].view(np.int8).astype(float) for k in t if int(k)!=j),np.zeros(3))
-   if np.dot(cr,neigh)<0:cr=-cr
-   place=None
-   for ci,cl in enumerate(clusters):
-    if np.dot(cr,cl['sum'])>0:
-     place=ci;break
-   if place is None:clusters.append(dict(sum=cr.copy(),faces=[f]))
-   else:
-    clusters[place]['sum']+=cr
-    clusters[place]['faces'].append(f)
-  if not clusters:raise ValueError(f'頂點 {j} 沒有可用的相鄰面')
-  result=[]
-  for ci,cl in enumerate(clusters):
-   normal=encode_normal(cl['sum'])
-   if ci==0:
-    target=j
-    v[j,6:9]=normal
-   else:
-    # 正反兩面共用同一頂點時，複製同位頂點，讓兩側各自有正確法線。
-    target=len(original)+len(added)
-    nv=v[j].copy();nv[6:9]=normal;added.append(nv)
-    for f in cl['faces']:
-     idx[f,original_idx[f]==j]=target
-   result.append(dict(vertex=target,normal=normal.view(np.int8).tolist(),faces=cl['faces']))
-  repairs.append(dict(sourceVertex=j,result=result))
- if added:v=np.concatenate([v,np.stack(added)],axis=0)
- header=bytearray(b[:20])
- struct.pack_into('<I',header,0,len(v))
- if idx.min()<0 or idx.max()>=len(v):raise ValueError('修正後索引損壞')
- if lod=='far' and (stride!=2 or len(v)>65535 or idx.max()>=65536):raise ValueError('far 必須為 uint16')
- if stride==2 and len(v)>65535:raise ValueError('uint16 頂點數超出限制')
- out=bytes(header)+v.tobytes()+idx.astype('<u2' if stride==2 else '<u4').tobytes()
- # 展開後每個三角形的位置必須完全相同。
- if not np.array_equal(v[idx,:6],original[original_idx,:6]):raise ValueError('三角形幾何改變')
- if not np.array_equal(v[:len(original),[0,1,2,3,4,5,10,11]],original[:,[0,1,2,3,4,5,10,11]]):raise ValueError('頂點位置或分組改變')
- if bytes(header[4:])!=b[4:20]:raise ValueError('header 軸距或尺寸改變')
- return out,dict(changedRoleVertices=0,changedRoleTriangles=role_faces,
-   retainedRole12Vertices=int(role.sum()),retainedRole12Triangles=int(np.count_nonzero(v[idx[:,0],9]==12)),
-   originalVertices=len(original),vertices=len(v),addedVertices=len(added),repairs=repairs)
+def fix_all(raw_near: bytes, out_dir: Path):
+    near_bytes, near_info = build_near(raw_near)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    near_path = out_dir / NAMES['near']
+    far_path = out_dir / NAMES['far']
+    near_path.write_bytes(near_bytes)
+    subprocess.run(
+        [BLENDER, '-b', '--factory-startup', '-P', str(ROOT / 'tools/build_far_blender.py'),
+         '--', str(near_path), str(far_path)],
+        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+    )
+    far_bytes = far_path.read_bytes()
+    vf, idxf, sf, _ = decode(far_bytes)
+    pf = positions(vf)
+    role12f = {int(g): int(((vf[idxf[:, 0], 9] == 12) & (vf[idxf[:, 0], 10] == g)).sum()) for g in range(9)}
+    far_info = dict(
+        vertices=len(vf), triangles=len(idxf), indexBits=sf * 8,
+        bboxMin=pf.min(0).round(4).tolist(), bboxMax=pf.max(0).round(4).tolist(),
+        spanMm=((pf.max(0) - pf.min(0)) * 1000.0).round(1).tolist(),
+        role12Triangles={g: c for g, c in role12f.items() if c},
+        sha256=sha(far_bytes), bytes=len(far_bytes),
+    )
+    return near_bytes, far_bytes, dict(near=near_info, far=far_info)
 
 def main():
- ap=argparse.ArgumentParser()
- ap.add_argument('--out',type=Path,default=ROOT/'media')
- ap.add_argument('--extracted',type=Path,help='另存為 QA 使用的 near.bin／far.bin')
- args=ap.parse_args()
- args.out.mkdir(parents=True,exist_ok=True)
- log={}
- with tempfile.TemporaryDirectory(prefix='f40-build-') as td:
-  subprocess.run(['node',str(ROOT/'tools/extract.mjs'),str(REPO),td],check=True,stdout=subprocess.DEVNULL)
-  built={}
-  for lod,name in NAMES.items():
-   src=(Path(td)/(lod+'.bin')).read_bytes()
-   baseline=(ROOT/'baseline'/f'f40_{lod}.bin').read_bytes()
-   if src!=baseline:raise ValueError(f'{lod} 來源不等於基準')
-   out,info=fix(src,lod)
-   info.update(sourceSha256=sha(src),sha256=sha(out),bytes=len(out))
-   built[lod]=out;log[lod]=info
-  for lod,name in NAMES.items():
-   (args.out/name).write_bytes(built[lod])
-   if args.extracted:
-    args.extracted.mkdir(parents=True,exist_ok=True)
-    (args.extracted/(lod+'.bin')).write_bytes(built[lod])
-   print(lod,args.out/name,log[lod]['sha256'])
-  if args.extracted:
-   shutil.copyfile(Path(td)/'extract.json',args.extracted/'extract.json')
- if args.out.resolve()==(ROOT/'media').resolve():
-  (ROOT/'fix').mkdir(exist_ok=True)
-  (ROOT/'fix/build.json').write_text(json.dumps(log,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--out', type=Path, default=ROOT / 'media')
+    ap.add_argument('--extracted', type=Path, help='另存為 QA 使用的 near.bin／far.bin')
+    args = ap.parse_args()
+    with tempfile.TemporaryDirectory(prefix='f40-build-') as td:
+        subprocess.run(['node', str(ROOT / 'tools/extract.mjs'), str(REPO), td], check=True, stdout=subprocess.DEVNULL)
+        src_near = (Path(td) / 'near.bin').read_bytes()
+        baseline_near = (ROOT / 'baseline/f40_near.bin').read_bytes()
+        if src_near != baseline_near:
+            raise ValueError('near 來源不等於基準 6f4e82f')
+        near_bytes, far_bytes, log = fix_all(src_near, args.out)
+        if args.extracted:
+            args.extracted.mkdir(parents=True, exist_ok=True)
+            (args.extracted / 'near.bin').write_bytes(near_bytes)
+            (args.extracted / 'far.bin').write_bytes(far_bytes)
+            shutil.copyfile(Path(td) / 'extract.json', args.extracted / 'extract.json')
+    print('near', args.out / NAMES['near'], log['near']['sha256'])
+    print('far', args.out / NAMES['far'], log['far']['sha256'])
+    if args.out.resolve() == (ROOT / 'media').resolve():
+        (ROOT / 'fix').mkdir(exist_ok=True)
+        (ROOT / 'fix/build.json').write_text(json.dumps(log, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
-if __name__=='__main__':
- main()
+if __name__ == '__main__':
+    main()

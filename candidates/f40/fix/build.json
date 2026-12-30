@@ -1,249 +1,61 @@
 {
   "near": {
-    "changedRoleVertices": 0,
-    "changedRoleTriangles": 0,
-    "retainedRole12Vertices": 564,
-    "retainedRole12Triangles": 500,
-    "originalVertices": 64665,
-    "vertices": 64665,
-    "addedVertices": 0,
-    "repairs": [],
-    "sourceSha256": "c19f11ccfbc2c2091338caf124b4c1ebd69a683446b6ea2a3524dca906c254ab",
-    "sha256": "c19f11ccfbc2c2091338caf124b4c1ebd69a683446b6ea2a3524dca906c254ab",
-    "bytes": 1343288
+    "vertices": 60495,
+    "triangles": 82634,
+    "indexBits": 16,
+    "bboxMin": [
+      -0.985,
+      -2.263,
+      0.0
+    ],
+    "bboxMax": [
+      0.985,
+      2.095,
+      1.124
+    ],
+    "spanMm": [
+      1970.0,
+      4358.0,
+      1124.0
+    ],
+    "removedRearReflectorTris": 180,
+    "role12Triangles": {
+      "0": 284,
+      "5": 43,
+      "6": 43,
+      "7": 43,
+      "8": 43
+    },
+    "sha256": "ef1c419a1ff2a35debc48917f340f10592008bbdde281bf2d1e67aba556c156c",
+    "bytes": 1221764
   },
   "far": {
-    "changedRoleVertices": 0,
-    "changedRoleTriangles": 0,
-    "retainedRole12Vertices": 50,
-    "retainedRole12Triangles": 44,
-    "originalVertices": 11508,
-    "vertices": 11510,
-    "addedVertices": 2,
-    "repairs": [
-      {
-        "sourceVertex": 1474,
-        "result": [
-          {
-            "vertex": 1474,
-            "normal": [
-              -127,
-              0,
-              0
-            ],
-            "faces": [
-              17375,
-              17376,
-              17384,
-              17385,
-              17386,
-              17387,
-              17388
-            ]
-          }
-        ]
-      },
-      {
-        "sourceVertex": 1481,
-        "result": [
-          {
-            "vertex": 1481,
-            "normal": [
-              -127,
-              0,
-              0
-            ],
-            "faces": [
-              17377,
-              17379,
-              17380,
-              17402,
-              17403
-            ]
-          }
-        ]
-      },
-      {
-        "sourceVertex": 1488,
-        "result": [
-          {
-            "vertex": 1488,
-            "normal": [
-              -127,
-              0,
-              0
-            ],
-            "faces": [
-              17378,
-              17387,
-              17388,
-              17404,
-              17405
-            ]
-          }
-        ]
-      },
-      {
-        "sourceVertex": 1495,
-        "result": [
-          {
-            "vertex": 1495,
-            "normal": [
-              -127,
-              0,
-              0
-            ],
-            "faces": [
-              17389,
-              17393,
-              17394,
-              17401,
-              17402,
-              17403
-            ]
-          }
-        ]
-      },
-      {
-        "sourceVertex": 5676,
-        "result": [
-          {
-            "vertex": 5676,
-            "normal": [
-              0,
-              1,
-              127
-            ],
-            "faces": [
-              2816
-            ]
-          },
-          {
-            "vertex": 11508,
-            "normal": [
-              0,
-              -1,
-              -127
-            ],
-            "faces": [
-              8223
-            ]
-          }
-        ]
-      },
-      {
-        "sourceVertex": 5790,
-        "result": [
-          {
-            "vertex": 5790,
-            "normal": [
-              0,
-              2,
-              -127
-            ],
-            "faces": [
-              3181
-            ]
-          },
-          {
-            "vertex": 11509,
-            "normal": [
-              0,
-              -2,
-              127
-            ],
-            "faces": [
-              8588
-            ]
-          }
-        ]
-      },
-      {
-        "sourceVertex": 9433,
-        "result": [
-          {
-            "vertex": 9433,
-            "normal": [
-              127,
-              0,
-              0
-            ],
-            "faces": [
-              18021,
-              18022,
-              18030,
-              18031,
-              18032,
-              18033,
-              18034
-            ]
-          }
-        ]
-      },
-      {
-        "sourceVertex": 9440,
-        "result": [
-          {
-            "vertex": 9440,
-            "normal": [
-              127,
-              0,
-              0
-            ],
-            "faces": [
-              18023,
-              18025,
-              18026,
-              18048,
-              18049
-            ]
-          }
-        ]
-      },
-      {
-        "sourceVertex": 9446,
-        "result": [
-          {
-            "vertex": 9446,
-            "normal": [
-              127,
-              0,
-              0
-            ],
-            "faces": [
-              18024,
-              18033,
-              18034,
-              18050,
-              18051
-            ]
-          }
-        ]
-      },
-      {
-        "sourceVertex": 9453,
-        "result": [
-          {
-            "vertex": 9453,
-            "normal": [
-              127,
-              0,
-              0
-            ],
-            "faces": [
-              18035,
-              18039,
-              18040,
-              18047,
-              18048,
-              18049
-            ]
-          }
-        ]
-      }
+    "vertices": 17348,
+    "triangles": 21445,
+    "indexBits": 16,
+    "bboxMin": [
+      -0.9852,
+      -2.2627,
+      0.0022
     ],
-    "sourceSha256": "6a4485ef4f61d709f2cce1cb4386653e15abe7a4e541412768f12e8fa2f263f2",
-    "sha256": "1340a5ed0d02c647b5c2e2e9ad57a456a40d6e4ea2c9f885aba571494fae320f",
-    "bytes": 260192
+    "bboxMax": [
+      0.9861,
+      2.095,
+      1.1241
+    ],
+    "spanMm": [
+      1971.3,
+      4357.7,
+      1121.9
+    ],
+    "role12Triangles": {
+      "0": 98,
+      "5": 43,
+      "6": 43,
+      "7": 43,
+      "8": 43
+    },
+    "sha256": "bd990dd8d49d7c6a1b1c1b9764f4332d7666931e2817efa5d3481588676f3b9d",
+    "bytes": 336866
   }
 }
