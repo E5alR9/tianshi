@@ -1,12 +1,14 @@
 {
   "model": "PULSE LM",
+  "milestone": "Main Body Shell Rebuild (near + far)",
   "sourceCommit": "838c86229172f190d3126ad916d078ece1d4f618",
+  "previousMilestoneCommit": "67f4c5aa45105ba3edc5683a225ac65dd3934204",
   "blendFile": "pulse_lm_near.blend",
   "glbFile": "pulse_lm_near.glb",
   "near": {
     "file": "car8.bin",
-    "vertices": 49528,
-    "triangles": 71312,
+    "vertices": 62585,
+    "triangles": 87272,
     "indexType": "uint16",
     "parts": [
       {
@@ -16,16 +18,22 @@
         "triangles": 84
       },
       {
+        "name": "body_canopy_beltline_seal_m4",
+        "role": 4,
+        "group": 0,
+        "triangles": 3960
+      },
+      {
         "name": "body_canopy_glass_m2",
         "role": 2,
         "group": 0,
-        "triangles": 2404
+        "triangles": 14424
       },
       {
         "name": "body_carbon_aero_m4",
         "role": 4,
         "group": 0,
-        "triangles": 14426
+        "triangles": 14406
       },
       {
         "name": "body_front_grille_metal_m7",
@@ -362,8 +370,8 @@
   },
   "far": {
     "file": "far8.bin",
-    "vertices": 17353,
-    "triangles": 25103,
+    "vertices": 25173,
+    "triangles": 29212,
     "indexType": "uint16",
     "parts": [
       {
@@ -373,22 +381,34 @@
         "triangles": 84
       },
       {
+        "name": "body_canopy_beltline_seal_m4",
+        "role": 4,
+        "group": 0,
+        "triangles": 1584
+      },
+      {
         "name": "body_canopy_glass_m2",
         "role": 2,
         "group": 0,
-        "triangles": 1146
+        "triangles": 3606
       },
       {
         "name": "body_carbon_aero_m4",
         "role": 4,
         "group": 0,
-        "triangles": 4724
+        "triangles": 4609
+      },
+      {
+        "name": "body_front_grille_metal_m7",
+        "role": 7,
+        "group": 0,
+        "triangles": 20
       },
       {
         "name": "body_headlights_m8",
         "role": 8,
         "group": 0,
-        "triangles": 158
+        "triangles": 414
       },
       {
         "name": "body_license_plate_m28",
@@ -401,55 +421,55 @@
         "name": "body_livery_white_m26",
         "role": 26,
         "group": 0,
-        "triangles": 74
+        "triangles": 430
       },
       {
         "name": "body_metal_trim_m6",
         "role": 6,
         "group": 0,
-        "triangles": 135
+        "triangles": 369
       },
       {
         "name": "body_plate_bezel_m27",
         "role": 27,
         "group": 0,
-        "triangles": 12
+        "triangles": 84
       },
       {
         "name": "body_plate_frame_m25",
         "role": 25,
         "group": 0,
-        "triangles": 71
+        "triangles": 104
       },
       {
         "name": "body_rear_diffuser_trim_m19",
         "role": 19,
         "group": 0,
-        "triangles": 170
+        "triangles": 172
       },
       {
         "name": "body_rubber_trim_m5",
         "role": 5,
         "group": 0,
-        "triangles": 817
+        "triangles": 908
       },
       {
         "name": "body_shell_paint_m1",
         "role": 1,
         "group": 0,
-        "triangles": 9689
+        "triangles": 8707
       },
       {
         "name": "body_taillights_m9",
         "role": 9,
         "group": 0,
-        "triangles": 139
+        "triangles": 361
       },
       {
         "name": "body_wheelwell_liner_m16",
         "role": 16,
         "group": 0,
-        "triangles": 550
+        "triangles": 426
       },
       {
         "name": "caliper_FL_hardware_m6",

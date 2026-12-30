@@ -1,21 +1,29 @@
 #!/usr/bin/env python3
-"""Build PULSE LM appearance-refinement milestone in Blender.
+"""Build PULSE LM Main Body Shell Rebuild + Appearance Milestone in Blender.
 
-Starts from candidates/pulse-lm-qa/fixed/car8.bin and far8.bin (commit 838c862).
-Preserves the exact wheel-arch line, tire outer envelope, header ax, and m28 plates.
-Exports:
-  - pulse_lm_near.blend (compressed)
-  - pulse_lm_near.glb   (GLB with Principled BSDF PBR materials & named parts)
-  - bin/car8.bin        (near game format)
-  - bin/far8.bin        (far game format, uint16)
-  - data/parts.json     (part inventory & metrics)
+Starts from candidates/pulse-lm-qa/fixed/car8.bin (commit 838c862).
+Rebuilds the MAIN BODY SHELL for both near and far LODs:
+  - Preserves exact external bounding box (0% change) and exact wheel-arch opening line
+    (wheel-arch vertices strictly pinned; arch opening never raised or enlarged).
+  - Welds & fairs body_shell_paint_m1 with volume-preserving Taubin curvature smoothing
+    on front fender arch-top aero flow, shoulders, sidepods, and rear haunches, plus
+    clean crease-aware weighted normals.
+  - Smoothes jagged front-fender crown spikes into a sleek, continuous LMH aero flow.
+  - Rebuilds body_canopy_glass_m2 with Catmull-Clark subdivision into a continuous LMH
+    teardrop cockpit bubble, pulls overlapping grazing paint behind the glass inward,
+    and sweeps a flush carbon beltline seal along the exact smooth glass boundary to
+    eliminate the jagged side-window lower edge.
+  - Derives far8.bin body directly from the rebuilt near body via per-material clean
+    decimation + smooth weighted normals (eliminating faceted sides and material bleed,
+    staying well below 65,535 uint16).
+  - Retains upgraded forged center-lock wheels (hub role 3), two-piece brake discs,
+    6-piston fixed orange monoblock calipers (role 12 in groups 5-8), LMH cockpit
+    interior, rear diffuser strakes, and FIA rain light.
+  - Preserves m28 license plates bit-identical.
 """
 import json
 import math
-import os
-import struct
 import sys
-from collections import Counter, defaultdict
 from pathlib import Path
 
 import bpy
@@ -155,8 +163,236 @@ def import_subset_from_bin(M, mask, name, role, group, mats, col):
     return add_mesh_obj(name, verts, faces, role, group, mats, col, smooth=True)
 
 
+def is_wheel_arch_vertex(co, ax):
+    """Strictly identify wheel-arch perimeter vertices that must NEVER be raised or enlarged."""
+    ax_f, ax_r, ax_z = float(ax[0]), float(ax[1]), float(ax[2])
+    if abs(co.x) < 0.68:
+        return False
+    rf = math.hypot(co.y + ax_f, co.z - ax_z)
+    rr = math.hypot(co.y - ax_r, co.z - ax_z)
+    return (rf < 0.445) or (rr < 0.445)
+
+
+def taubin_fair_bmesh(bm, pinned_set, iterations=12, lam=0.45, mu=-0.47, clamp_bbox=None):
+    """Volume-preserving Taubin curvature fairing on free interior vertices."""
+    bm.verts.ensure_lookup_table()
+    # Precompute neighbor lists once
+    neighbors = {}
+    for v in bm.verts:
+        if v.index in pinned_set:
+            continue
+        nbrs = [e.other_vert(v) for e in v.link_edges]
+        if len(nbrs) >= 2:
+            neighbors[v.index] = nbrs
+
+    def step(factor):
+        deltas = {}
+        for vi, nbrs in neighbors.items():
+            v = bm.verts[vi]
+            avg = Vector((0.0, 0.0, 0.0))
+            for nv in nbrs:
+                avg += nv.co
+            avg /= float(len(nbrs))
+            deltas[vi] = (avg - v.co) * factor
+        for vi, d in deltas.items():
+            co = bm.verts[vi].co + d
+            if clamp_bbox is not None:
+                lo, hi = clamp_bbox
+                co.x = max(lo[0], min(hi[0], co.x))
+                co.y = max(lo[1], min(hi[1], co.y))
+                co.z = max(lo[2], min(hi[2], co.z))
+            bm.verts[vi].co = co
+
+    for _ in range(iterations):
+        step(lam)
+        step(mu)
+
+
+def rebuild_main_body_shell(body_obj, glass_obj, carbon_obj, rubber_obj, ax, bbox_lo, bbox_hi, mats, ref_col):
+    """Retopologize & fair the main body shell, canopy bubble, fender-top flow, and side-window sill."""
+    # ------------------------------------------------------------------
+    # 1. Main Painted Body Shell (body_shell_paint_m1):
+    #    Weld split vertices, pin wheel-arch & bbox & open boundaries,
+    #    push grazing paint right behind the side-window sill inward to stop sawtooth poke-through,
+    #    apply volume-preserving Taubin fairing on fender crowns, shoulders, sidepods, rear haunches,
+    #    and split sharp creases (>38 deg) for crisp LMH character lines + smooth curved surfaces.
+    # ------------------------------------------------------------------
+    bm = bmesh.new()
+    bm.from_mesh(body_obj.data)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.00025)
+    bm.verts.ensure_lookup_table()
+    bm.edges.ensure_lookup_table()
+
+    # Pull any grazing paint vertices right behind the side-window lower sill slightly inward
+    # so role 1 never pokes jagged sawtooth triangles through role 2 glass.
+    for v in bm.verts:
+        ax_x = abs(v.co.x)
+        if 0.43 <= ax_x <= 0.565 and -0.85 <= v.co.y <= 0.65 and 0.72 <= v.co.z <= 0.90:
+            sgn = 1.0 if v.co.x >= 0 else -1.0
+            v.co.x -= sgn * 0.005
+
+    pinned = set()
+    for v in bm.verts:
+        co = v.co
+        # Pin all wheel-arch vertices (NEVER raise or enlarge arch opening!)
+        if is_wheel_arch_vertex(co, ax):
+            pinned.add(v.index)
+            continue
+        # Pin open boundary edges (touching lights, vents, diffuser, plates)
+        if any(e.is_boundary for e in v.link_edges):
+            pinned.add(v.index)
+            continue
+        # Pin extreme bbox points & centerline seam
+        if (abs(co.x) < 0.004 or abs(co.x - bbox_lo[0]) < 0.005 or abs(co.x - bbox_hi[0]) < 0.005
+                or abs(co.y - bbox_lo[1]) < 0.008 or abs(co.y - bbox_hi[1]) < 0.008
+                or abs(co.z - bbox_lo[2]) < 0.005 or abs(co.z - bbox_hi[2]) < 0.005):
+            pinned.add(v.index)
+            continue
+        # Pin very sharp character creases (> 42 deg) so LMH aero edges stay crisp
+        sharp = False
+        for e in v.link_edges:
+            if len(e.link_faces) == 2:
+                ang = e.calc_face_angle(0.0)
+                if ang > math.radians(42.0):
+                    sharp = True
+                    break
+        if sharp:
+            pinned.add(v.index)
+
+    taubin_fair_bmesh(bm, pinned, iterations=14, lam=0.45, mu=-0.47, clamp_bbox=(bbox_lo, bbox_hi))
+
+    # Split sharp crease edges (> 38 deg) so smooth normals flow cleanly across curved panels
+    # without dark shading bleed across sharp LMH aero edges.
+    sharp_edges = [e for e in bm.edges if len(e.link_faces) == 2 and e.calc_face_angle(0.0) > math.radians(38.0)]
+    if sharp_edges:
+        bmesh.ops.split_edges(bm, edges=sharp_edges)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(body_obj.data)
+    bm.free()
+    body_obj.data.update(calc_edges=True)
+    for p in body_obj.data.polygons:
+        p.use_smooth = True
+
+    # ------------------------------------------------------------------
+    # 2. Front Fender Arch-Top Aero Flow (body_carbon_aero_m4):
+    #    Clean up the spiky black louver teeth protruding sharply above the front fender
+    #    crowns (y in [-1.75, -1.06], |x| > 0.68, z > 0.775) by smoothing/clamping those
+    #    protruding tips down flush with the continuous fender crown curve, while pinning
+    #    all wheel-arch, splitter, mirror, rear-wing, and bbox vertices.
+    # ------------------------------------------------------------------
+    bm4 = bmesh.new()
+    bm4.from_mesh(carbon_obj.data)
+    bmesh.ops.remove_doubles(bm4, verts=bm4.verts, dist=0.00025)
+    bm4.verts.ensure_lookup_table()
+
+    # Smooth down spiky louver teeth on top of front fenders into sleek flush LMH fender vents
+    louver_verts = []
+    for v in bm4.verts:
+        co = v.co
+        if -1.75 <= co.y <= -1.06 and 0.68 <= abs(co.x) <= 1.07 and co.z > 0.768:
+            # Compute smooth parabolic crown ceiling matching the fender arch-top aero flow
+            dy = (co.y + 1.43) / 0.34
+            crown_z = 0.818 - 0.048 * (dy * dy)
+            if co.z > crown_z:
+                co.z = crown_z
+            louver_verts.append(v.index)
+
+    if louver_verts:
+        lset = set(louver_verts)
+        pinned4 = set(v.index for v in bm4.verts if v.index not in lset or is_wheel_arch_vertex(v.co, ax))
+        taubin_fair_bmesh(bm4, pinned4, iterations=6, lam=0.40, mu=-0.42, clamp_bbox=(bbox_lo, bbox_hi))
+
+    sharp4 = [e for e in bm4.edges if len(e.link_faces) == 2 and e.calc_face_angle(0.0) > math.radians(38.0)]
+    if sharp4:
+        bmesh.ops.split_edges(bm4, edges=sharp4)
+    bmesh.ops.recalc_face_normals(bm4, faces=bm4.faces)
+    bm4.to_mesh(carbon_obj.data)
+    bm4.free()
+    carbon_obj.data.update(calc_edges=True)
+    for p in carbon_obj.data.polygons:
+        p.use_smooth = True
+
+    # ------------------------------------------------------------------
+    # 3. LMH Teardrop Cockpit Bubble / Canopy (body_canopy_glass_m2):
+    #    Weld, apply 1-level Catmull-Clark Subdivision Surface for a continuous sleek
+    #    teardrop canopy bubble, and sweep a razor-clean flush carbon beltline seal
+    #    directly along the exact smooth side-window lower boundary curve!
+    # ------------------------------------------------------------------
+    bm2 = bmesh.new()
+    bm2.from_mesh(glass_obj.data)
+    bmesh.ops.remove_doubles(bm2, verts=bm2.verts, dist=0.00025)
+    bmesh.ops.recalc_face_normals(bm2, faces=bm2.faces)
+    bm2.to_mesh(glass_obj.data)
+    bm2.free()
+    glass_obj.data.update(calc_edges=True)
+
+    # Apply Catmull-Clark subdivision (level 1) on the canopy bubble for continuous curvature
+    mod = glass_obj.modifiers.new(name="CanopySubsurf", type="SUBSURF")
+    mod.levels = 1
+    mod.render_levels = 1
+    mod.boundary_smooth = "PRESERVE_CORNERS"
+    deps = bpy.context.evaluated_depsgraph_get()
+    ev = glass_obj.evaluated_get(deps)
+    new_me = bpy.data.meshes.new_from_object(ev)
+    glass_obj.modifiers.remove(mod)
+    old_me = glass_obj.data
+    glass_obj.data = new_me
+    glass_obj.data.materials.append(mats[2])
+    bpy.data.meshes.remove(old_me)
+
+    # Slightly expand side-window glass (+2 mm) and fair interior canopy verts for crisp bubble
+    bm2 = bmesh.new()
+    bm2.from_mesh(glass_obj.data)
+    bm2.verts.ensure_lookup_table()
+    bm2.edges.ensure_lookup_table()
+    for v in bm2.verts:
+        if abs(v.co.x) > 0.40 and v.co.z > 0.72:
+            sgn = 1.0 if v.co.x >= 0 else -1.0
+            v.co.x += sgn * 0.002
+    pinned2 = set(v.index for v in bm2.verts if any(e.is_boundary for e in v.link_edges) or abs(v.co.x) < 0.004)
+    taubin_fair_bmesh(bm2, pinned2, iterations=6, lam=0.40, mu=-0.42, clamp_bbox=(bbox_lo, bbox_hi))
+
+    # Extract exact side-window lower boundary edges on +X and -X to sweep a flush beltline seal!
+    # This eliminates the sawtooth lower window edge completely because it hugs the exact glass edge.
+    bm_seal = bmesh.new()
+    for e in bm2.edges:
+        if not e.is_boundary:
+            continue
+        p0, p1 = e.verts[0].co, e.verts[1].co
+        mid = (p0 + p1) * 0.5
+        # Lower edge of side window & windshield base (|x| > 0.36, y in [-0.95, 0.72], z in [0.51, 0.84])
+        if abs(mid.x) > 0.36 and -0.95 <= mid.y <= 0.72 and 0.51 <= mid.z <= 0.84:
+            # Sweep a crisp 9 mm dark carbon/rubber seal tube right along the glass boundary
+            add_tube_segment(bm_seal, p0, p1, 0.0085, segs=6)
+    bm_to_obj("body_canopy_beltline_seal_m4", bm_seal, 4, 0, mats, ref_col, smooth=True)
+
+    bmesh.ops.recalc_face_normals(bm2, faces=bm2.faces)
+    bm2.to_mesh(glass_obj.data)
+    bm2.free()
+    glass_obj.data.update(calc_edges=True)
+    for p in glass_obj.data.polygons:
+        p.use_smooth = True
+
+    # Smooth the existing rubber window trim (role 5) so it doesn't have sharp jagged triangles
+    if rubber_obj is not None:
+        bm5 = bmesh.new()
+        bm5.from_mesh(rubber_obj.data)
+        bmesh.ops.remove_doubles(bm5, verts=bm5.verts, dist=0.00025)
+        bm5.verts.ensure_lookup_table()
+        # Pull any stray role 5 window-sill teeth slightly inward behind our clean beltline seal
+        for v in bm5.verts:
+            if 0.44 <= abs(v.co.x) <= 0.57 and -0.80 <= v.co.y <= 0.60 and 0.68 <= v.co.z <= 0.84:
+                sgn = 1.0 if v.co.x >= 0 else -1.0
+                v.co.x -= sgn * 0.004
+        bmesh.ops.recalc_face_normals(bm5, faces=bm5.faces)
+        bm5.to_mesh(rubber_obj.data)
+        bm5.free()
+        rubber_obj.data.update(calc_edges=True)
+        for p in rubber_obj.data.polygons:
+            p.use_smooth = True
+
+
 def add_cylinder_ring(bm, x0, x1, r_in, r_out, cy, cz, segs):
-    """Add an annular cylinder along X with axis at (cy, cz)."""
     v_in0, v_out0, v_in1, v_out1 = [], [], [], []
     for i in range(segs):
         a = 2.0 * math.pi * i / segs
@@ -181,7 +417,7 @@ def add_box(bm, cx, cy, cz, sx, sy, sz, rot=None):
     bmesh.ops.create_cube(bm, size=1.0, matrix=mat)
 
 
-def add_tube_segment(bm, p0, p1, radius, segs=10):
+def add_tube_segment(bm, p0, p1, radius, segs=8):
     v0 = Vector(p0)
     v1 = Vector(p1)
     d = v1 - v0
@@ -216,87 +452,59 @@ def build_wheel_and_caliper(g, ax, mats, wheel_col, cal_col, detail="near"):
     segs_hub = 24 if detail == "near" else 12
     segs_disc = 36 if detail == "near" else 18
 
-    # 1. Rim barrel (role 3 - satin dark forged barrel)
+    # 1. Rim barrel & center-lock hub (role 3 - rotating hub stays role 3)
     bm_barrel = bmesh.new()
-    x_in = sign * 0.778
-    x_mid = sign * 0.985
-    x_out = sign * 1.032
-    lo0, hi0 = min(x_in, x_mid), max(x_in, x_mid)
-    lo1, hi1 = min(x_mid, x_out), max(x_mid, x_out)
-    add_cylinder_ring(bm_barrel, lo0, hi0, 0.244, 0.264, cy, cz, segs_barrel)
-    add_cylinder_ring(bm_barrel, lo1, hi1, 0.248, 0.266, cy, cz, segs_barrel)
-    # Center-lock hub core (role 3 - rotating hub stays role 3!)
-    xh0, xh1 = min(sign * 0.990, sign * 1.034), max(sign * 0.990, sign * 1.034)
-    add_cylinder_ring(bm_barrel, xh0, xh1, 0.012, 0.052, cy, cz, segs_hub)
-    # Center-lock hex nut cap (role 3)
-    xn0, xn1 = min(sign * 1.028, sign * 1.044), max(sign * 1.028, sign * 1.044)
-    add_cylinder_ring(bm_barrel, xn0, xn1, 0.008, 0.032, cy, cz, 6)
+    x_in, x_mid, x_out = sign * 0.778, sign * 0.985, sign * 1.032
+    add_cylinder_ring(bm_barrel, min(x_in, x_mid), max(x_in, x_mid), 0.244, 0.264, cy, cz, segs_barrel)
+    add_cylinder_ring(bm_barrel, min(x_mid, x_out), max(x_mid, x_out), 0.248, 0.266, cy, cz, segs_barrel)
+    add_cylinder_ring(bm_barrel, min(sign * 0.990, sign * 1.034), max(sign * 0.990, sign * 1.034), 0.012, 0.052, cy, cz, segs_hub)
+    add_cylinder_ring(bm_barrel, min(sign * 1.028, sign * 1.044), max(sign * 1.028, sign * 1.044), 0.008, 0.032, cy, cz, 6)
     bm_to_obj(f"wheel_{wname}_barrel_hub_m3", bm_barrel, 3, g, mats, wheel_col, smooth=True)
 
-    # 2. Machined outer lip ring & center-lock collar (role 6 - bright metal)
+    # 2. Machined outer lip ring & floating bobbins (role 6)
     bm_lip = bmesh.new()
-    xl0, xl1 = min(sign * 1.030, sign * 1.040), max(sign * 1.030, sign * 1.040)
-    add_cylinder_ring(bm_lip, xl0, xl1, 0.254, 0.268, cy, cz, segs_barrel)
-    xc0, xc1 = min(sign * 1.024, sign * 1.036), max(sign * 1.024, sign * 1.036)
-    add_cylinder_ring(bm_lip, xc0, xc1, 0.032, 0.044, cy, cz, segs_hub)
-    # Rotor floating bobbins (10 pins on near, 6 on far)
+    add_cylinder_ring(bm_lip, min(sign * 1.030, sign * 1.040), max(sign * 1.030, sign * 1.040), 0.254, 0.268, cy, cz, segs_barrel)
+    add_cylinder_ring(bm_lip, min(sign * 1.024, sign * 1.036), max(sign * 1.024, sign * 1.036), 0.032, 0.044, cy, cz, segs_hub)
     n_bob = 10 if detail == "near" else 6
     for k in range(n_bob):
         a = 2.0 * math.pi * k / n_bob
-        by = cy + 0.132 * math.cos(a)
-        bz = cz + 0.132 * math.sin(a)
-        add_box(bm_lip, sign * 0.964, by, bz, 0.022, 0.012, 0.012,
-                Matrix.Rotation(a, 4, 'X'))
+        add_box(bm_lip, sign * 0.964, cy + 0.132 * math.cos(a), cz + 0.132 * math.sin(a),
+                0.022, 0.012, 0.012, Matrix.Rotation(a, 4, 'X'))
     bm_to_obj(f"wheel_{wname}_lip_hardware_m6", bm_lip, 6, g, mats, wheel_col, smooth=True)
 
-    # 3. Forged 5x2 Y-split endurance spokes (role 7 - forged alloy)
+    # 3. Forged 5x2 Y-split endurance spokes (role 7)
     bm_spokes = bmesh.new()
-    # Inner spoke ring
-    xs0, xs1 = min(sign * 1.005, sign * 1.026), max(sign * 1.005, sign * 1.026)
-    add_cylinder_ring(bm_spokes, xs0, xs1, 0.048, 0.072, cy, cz, segs_hub)
+    add_cylinder_ring(bm_spokes, min(sign * 1.005, sign * 1.026), max(sign * 1.005, sign * 1.026), 0.048, 0.072, cy, cz, segs_hub)
     for k in range(5):
         base_a = 2.0 * math.pi * k / 5.0
         for side in (-1.0, 1.0):
-            # Each Y-branch goes from hub (r=0.056) to rim (r=0.252) with slight dish
             a0 = base_a + side * 0.08
             a1 = base_a + side * 0.30
             p0 = (sign * 1.014, cy + 0.056 * math.cos(a0), cz + 0.056 * math.sin(a0))
             p1 = (sign * 1.028, cy + 0.252 * math.cos(a1), cz + 0.252 * math.sin(a1))
             mid = ((p0[0] + p1[0]) * 0.5, (p0[1] + p1[1]) * 0.5, (p0[2] + p1[2]) * 0.5)
-            dv = Vector(p1) - Vector(p0)
-            length = dv.length
-            ang = math.atan2(p1[2] - p0[2], p1[1] - p0[1])
-            rot = Matrix.Rotation(ang, 4, 'X')
-            # Tapered twin-spoke beam
+            length = (Vector(p1) - Vector(p0)).length
+            rot = Matrix.Rotation(math.atan2(p1[2] - p0[2], p1[1] - p0[1]), 4, 'X')
             add_box(bm_spokes, mid[0], mid[1], mid[2], 0.018, length, 0.019, rot)
             if detail == "near":
-                # Sculpted inner reinforcement web
-                p_web = (sign * 1.008, cy + 0.140 * math.cos((a0 + a1) * 0.5), cz + 0.140 * math.sin((a0 + a1) * 0.5))
-                add_box(bm_spokes, p_web[0], p_web[1], p_web[2], 0.014, 0.120, 0.012, rot)
+                add_box(bm_spokes, sign * 1.008, cy + 0.140 * math.cos((a0 + a1) * 0.5),
+                        cz + 0.140 * math.sin((a0 + a1) * 0.5), 0.014, 0.120, 0.012, rot)
     bm_to_obj(f"wheel_{wname}_forged_spokes_m7", bm_spokes, 7, g, mats, wheel_col, smooth=False)
 
     # 4. Two-piece ventilated brake rotor (role 11) + anodized hat (role 3)
     bm_disc = bmesh.new()
-    xd0, xd1 = min(sign * 0.948, sign * 0.976), max(sign * 0.948, sign * 0.976)
-    add_cylinder_ring(bm_disc, xd0, xd1, 0.130, 0.204, cy, cz, segs_disc)
+    add_cylinder_ring(bm_disc, min(sign * 0.948, sign * 0.976), max(sign * 0.948, sign * 0.976), 0.130, 0.204, cy, cz, segs_disc)
     bm_to_obj(f"wheel_{wname}_brake_disc_m11", bm_disc, 11, g, mats, wheel_col, smooth=False)
 
     bm_hat = bmesh.new()
-    xht0, xht1 = min(sign * 0.944, sign * 0.992), max(sign * 0.944, sign * 0.992)
-    add_cylinder_ring(bm_hat, xht0, xht1, 0.050, 0.132, cy, cz, segs_hub)
+    add_cylinder_ring(bm_hat, min(sign * 0.944, sign * 0.992), max(sign * 0.944, sign * 0.992), 0.050, 0.132, cy, cz, segs_hub)
     bm_to_obj(f"wheel_{wname}_rotor_hat_m3", bm_hat, 3, g, mats, wheel_col, smooth=False)
 
     # 5. Sculpted 6-piston monoblock brake caliper (groups 5-8, FIXED, role 12!)
-    # Placed at rear side of hub (+Y relative to hub), straddling rotor at x in [0.934, 0.994]
     cg = g + 4
     bm_cal = bmesh.new()
     n_arc = 7 if detail == "near" else 4
     ang_min, ang_max = math.radians(-38.0), math.radians(38.0)
-    r_in, r_out = 0.146, 0.220
-    # Outer caliper body (outboard of rotor) + inner caliper body + bridge over rotor
-    xc_in0, xc_in1 = sign * 0.928, sign * 0.946
-    xc_out0, xc_out1 = sign * 0.978, sign * 0.998
-    xc_br0, xc_br1 = sign * 0.930, sign * 0.996
 
     def add_arc_block(bm_t, xa, xb, ra, rb, a0, a1, steps):
         xlo, xhi = min(xa, xb), max(xa, xb)
@@ -319,122 +527,93 @@ def build_wheel_and_caliper(g, ax, mats, wheel_col, cal_col, detail="near"):
         bm_t.faces.new((ring[0][3], ring[0][2], ring[0][1], ring[0][0]))
         bm_t.faces.new((ring[-1][0], ring[-1][1], ring[-1][2], ring[-1][3]))
 
-    # Outboard & inboard piston housings
-    add_arc_block(bm_cal, xc_out0, xc_out1, r_in, r_out, ang_min, ang_max, n_arc)
-    add_arc_block(bm_cal, xc_in0, xc_in1, r_in, r_out, ang_min, ang_max, n_arc)
-    # Outer monoblock bridge straddling the rotor top edge
-    add_arc_block(bm_cal, xc_br0, xc_br1, 0.207, 0.224, ang_min * 0.92, ang_max * 0.92, n_arc)
+    add_arc_block(bm_cal, sign * 0.978, sign * 0.998, 0.146, 0.220, ang_min, ang_max, n_arc)
+    add_arc_block(bm_cal, sign * 0.928, sign * 0.946, 0.146, 0.220, ang_min, ang_max, n_arc)
+    add_arc_block(bm_cal, sign * 0.930, sign * 0.996, 0.207, 0.224, ang_min * 0.92, ang_max * 0.92, n_arc)
     if detail == "near":
-        # 3 sculpted piston boss ribs on outboard face
         for deg in (-24.0, 0.0, 24.0):
             a = math.radians(deg)
             add_arc_block(bm_cal, sign * 0.996, sign * 1.003, 0.156, 0.210, a - 0.11, a + 0.11, 2)
     bm_to_obj(f"caliper_{wname}_monoblock_m12", bm_cal, 12, cg, mats, cal_col, smooth=False)
 
-    # Caliper bridge bolts & pad backing hardware (role 6, fixed group 5-8)
     bm_cb = bmesh.new()
     for deg in (-22.0, 0.0, 22.0):
         a = math.radians(deg)
-        py = cy + 0.218 * math.cos(a)
-        pz = cz + 0.218 * math.sin(a)
-        add_box(bm_cb, sign * 0.963, py, pz, 0.072, 0.011, 0.011, Matrix.Rotation(a, 4, 'X'))
+        add_box(bm_cb, sign * 0.963, cy + 0.218 * math.cos(a), cz + 0.218 * math.sin(a),
+                0.072, 0.011, 0.011, Matrix.Rotation(a, 4, 'X'))
     bm_to_obj(f"caliper_{wname}_hardware_m6", bm_cb, 6, cg, mats, cal_col, smooth=False)
 
 
 def build_interior(mats, int_col, detail="near"):
     """Build LMH endurance cockpit interior strictly inside canopy glass envelope."""
-    # Canopy glass: x in [-0.55, 0.55], y in [-1.22, 0.71], z in [0.51, 1.10]
-    # Keep all interior geometry well inside x in [-0.42, 0.42], y in [-0.85, 0.48], z in [0.24, 0.96]
-
-    # 1. Carbon monocoque tub & rear bulkhead (role 16)
     bm_tub = bmesh.new()
-    add_box(bm_tub, 0.0, -0.18, 0.25, 0.78, 1.24, 0.04)          # floor
-    add_box(bm_tub, 0.0, 0.44, 0.58, 0.78, 0.04, 0.64)           # rear bulkhead
-    add_box(bm_tub, -0.38, -0.18, 0.42, 0.04, 1.24, 0.34)        # right sill
-    add_box(bm_tub, 0.38, -0.18, 0.42, 0.04, 1.24, 0.34)         # left sill
+    add_box(bm_tub, 0.0, -0.18, 0.25, 0.78, 1.24, 0.04)
+    add_box(bm_tub, 0.0, 0.44, 0.58, 0.78, 0.04, 0.64)
+    add_box(bm_tub, -0.38, -0.18, 0.42, 0.04, 1.24, 0.34)
+    add_box(bm_tub, 0.38, -0.18, 0.42, 0.04, 1.24, 0.34)
     bm_to_obj("interior_monocoque_tub_m16", bm_tub, 16, 0, mats, int_col, smooth=False)
 
-    # 2. Endurance racing bucket seat on driver's left (+X side, x=+0.15) + right electronics console
     bm_seat = bmesh.new()
-    sx = 0.15  # +X = driver's left
-    # Seat cushion
+    sx = 0.15
     add_box(bm_seat, sx, -0.02, 0.33, 0.34, 0.44, 0.08, Matrix.Rotation(math.radians(-10), 4, 'X'))
-    # Recline backrest
     add_box(bm_seat, sx, 0.24, 0.58, 0.34, 0.09, 0.50, Matrix.Rotation(math.radians(-24), 4, 'X'))
-    # Side bolsters
     for s in (-1.0, 1.0):
         add_box(bm_seat, sx + s * 0.16, 0.14, 0.52, 0.06, 0.24, 0.38, Matrix.Rotation(math.radians(-20), 4, 'X'))
         add_box(bm_seat, sx + s * 0.16, -0.04, 0.38, 0.06, 0.38, 0.12)
-    # Headrest with HANS side wings
     add_box(bm_seat, sx, 0.35, 0.82, 0.24, 0.09, 0.16, Matrix.Rotation(math.radians(-12), 4, 'X'))
     for s in (-1.0, 1.0):
         add_box(bm_seat, sx + s * 0.13, 0.31, 0.82, 0.04, 0.14, 0.15)
     bm_to_obj("interior_bucket_seat_m5", bm_seat, 5, 0, mats, int_col, smooth=False)
 
-    # 3. Carbon dashboard cowling + right-side FIA electronics bay (role 4)
     bm_dash = bmesh.new()
     add_box(bm_dash, 0.0, -0.66, 0.58, 0.74, 0.34, 0.12, Matrix.Rotation(math.radians(12), 4, 'X'))
-    add_box(bm_dash, sx, -0.58, 0.67, 0.26, 0.18, 0.09)          # instrument binnacle
-    add_box(bm_dash, -0.18, -0.05, 0.42, 0.26, 0.78, 0.22)       # right electronics bay
-    # Center switch console
+    add_box(bm_dash, sx, -0.58, 0.67, 0.26, 0.18, 0.09)
+    add_box(bm_dash, -0.18, -0.05, 0.42, 0.26, 0.78, 0.22)
     add_box(bm_dash, -0.06, -0.40, 0.50, 0.10, 0.36, 0.14, Matrix.Rotation(math.radians(18), 4, 'X'))
     bm_to_obj("interior_dashboard_console_m4", bm_dash, 4, 0, mats, int_col, smooth=False)
 
-    # 4. LMH butterfly steering wheel & column (role 3 + role 6 hardware)
     bm_st = bmesh.new()
     add_tube_segment(bm_st, (sx, -0.62, 0.60), (sx, -0.38, 0.63), 0.022, 8)
-    # Butterfly wheel core & side grips
     add_box(bm_st, sx, -0.37, 0.63, 0.26, 0.028, 0.12, Matrix.Rotation(math.radians(-10), 4, 'X'))
     for s in (-1.0, 1.0):
         add_box(bm_st, sx + s * 0.125, -0.365, 0.63, 0.032, 0.038, 0.16, Matrix.Rotation(math.radians(-10), 4, 'X'))
     bm_to_obj("interior_steering_wheel_m3", bm_st, 3, 0, mats, int_col, smooth=False)
 
     if detail == "near":
-        # 5. Tubular roll-cage / A-pillar & roof structural hoop (role 7 brushed alloy)
         bm_cage = bmesh.new()
         r_tube = 0.017
         for s in (-1.0, 1.0):
-            # A-pillar bar following inside of canopy
             add_tube_segment(bm_cage, (s * 0.36, -0.78, 0.56), (s * 0.34, -0.30, 0.94), r_tube, 8)
-            # Roof rail
             add_tube_segment(bm_cage, (s * 0.34, -0.30, 0.94), (s * 0.36, 0.36, 0.93), r_tube, 8)
-            # Rear B-pillar hoop leg
             add_tube_segment(bm_cage, (s * 0.36, 0.36, 0.93), (s * 0.36, 0.40, 0.34), r_tube, 8)
-        # Front & rear header crossbars
         add_tube_segment(bm_cage, (-0.34, -0.30, 0.94), (0.34, -0.30, 0.94), r_tube, 8)
         add_tube_segment(bm_cage, (-0.36, 0.36, 0.93), (0.36, 0.36, 0.93), r_tube, 8)
-        # Diagonal rear brace
         add_tube_segment(bm_cage, (-0.34, 0.38, 0.91), (0.34, 0.39, 0.38), r_tube * 0.85, 8)
         bm_to_obj("interior_rollcage_m7", bm_cage, 7, 0, mats, int_col, smooth=True)
 
 
-def build_body_refinements(M, mats, ref_col, detail="near"):
-    """Add crisp rear diffuser aero strakes, central FIA rain light + carbon bezel,
-    and subtle door panel shutlines. NEVER raises or alters any wheel-arch opening."""
-    # 1. Rear diffuser vertical aero strakes (role 4 carbon, strictly inside rear diffuser y in [2.18, 2.36])
+def build_body_refinements(mats, ref_col, detail="near"):
     bm_aero = bmesh.new()
     for sx in (-0.62, -0.40, -0.18, 0.18, 0.40, 0.62):
         add_box(bm_aero, sx, 2.27, 0.105, 0.012, 0.18, 0.105)
-    # FIA rain light carbon bezel at rear center (x=0, y=2.374, z=0.315)
     add_box(bm_aero, 0.0, 2.374, 0.315, 0.072, 0.020, 0.090)
     bm_to_obj("body_aero_diffuser_strakes_m4", bm_aero, 4, 0, mats, ref_col, smooth=False)
 
-    # 2. Central FIA endurance rear rain light (role 9 LED)
     bm_rain = bmesh.new()
     add_box(bm_rain, 0.0, 2.382, 0.315, 0.048, 0.010, 0.068)
     bm_to_obj("lights_fia_rain_light_m9", bm_rain, 9, 0, mats, ref_col, smooth=False)
 
     if detail == "near":
-        # 3. Subtle recessed door shutlines strictly outside wheel arches
         bm_seam = bmesh.new()
         for s in (-1.0, 1.0):
             add_tube_segment(bm_seam, (s * 0.94, 0.58, 0.24), (s * 0.88, 0.58, 0.62), 0.004, 6)
             add_tube_segment(bm_seam, (s * 0.93, -0.82, 0.24), (s * 0.88, -0.82, 0.60), 0.004, 6)
         bm_to_obj("body_panel_shutlines_m5", bm_seam, 5, 0, mats, ref_col, smooth=True)
 
-def build_scene(src_bin, detail="near"):
+
+def build_near_scene(near_src_bin):
     clear_scene()
-    M = parse(src_bin)
+    M = parse(near_src_bin)
     mats = make_materials()
 
     col_body = ensure_collection("Body")
@@ -447,13 +626,21 @@ def build_scene(src_bin, detail="near"):
     I = M["idx"].astype(int)
     g0 = v["group"][I[:, 0]]
     r0 = v["role"][I[:, 0]]
+    bbox_lo = M["p"].min(0)
+    bbox_hi = M["p"].max(0)
 
-    # Import body parts split cleanly by role (preserving exact wheel-arch line!)
+    body_objs = {}
     for r in sorted(np.unique(r0[g0 == 0])):
         r = int(r)
         mask = (g0 == 0) & (r0 == r)
         name = BODY_ROLE_NAMES.get(r, f"body_part_m{r}")
-        import_subset_from_bin(M, mask, f"{name}_m{r}", r, 0, mats, col_body)
+        body_objs[r] = import_subset_from_bin(M, mask, f"{name}_m{r}", r, 0, mats, col_body)
+
+    # Rebuild the main body shell, fender-top aero flow, cockpit bubble, and side-window beltline!
+    rebuild_main_body_shell(
+        body_objs[1], body_objs[2], body_objs[4], body_objs.get(5),
+        M["ax"], bbox_lo, bbox_hi, mats, col_ref
+    )
 
     # Import tire tread (role 10) and tire sidewall (role 5) intact for all 4 wheels
     for g in range(1, 5):
@@ -462,27 +649,96 @@ def build_scene(src_bin, detail="near"):
             mask = (g0 == g) & (r0 == r)
             import_subset_from_bin(M, mask, f"wheel_{wname}_{label}_m{r}", r, g, mats, col_wheels)
 
-    # Build upgraded forged wheels, two-piece brake rotors, and sculpted 6-piston orange calipers
     for g in range(1, 5):
-        build_wheel_and_caliper(g, M["ax"], mats, col_wheels, col_cals, detail=detail)
+        build_wheel_and_caliper(g, M["ax"], mats, col_wheels, col_cals, detail="near")
 
-    # Build cockpit interior and body appearance refinements
-    build_interior(mats, col_int, detail=detail)
-    build_body_refinements(M, mats, col_ref, detail=detail)
+    build_interior(mats, col_int, detail="near")
+    build_body_refinements(mats, col_ref, detail="near")
+    return M, mats
 
-    return M
+
+def convert_scene_to_far_lod(near_M, far_src_bin, mats):
+    """Derive a clean, smooth-shaded FAR LOD directly from the rebuilt near body!
+    Decimates each body material part separately so material boundaries never bleed
+    and curved side panels stay smooth (no crumpled facets). Uses low-poly far wheels/calipers."""
+    far_M = parse(far_src_bin)
+
+    # 1. Decimate body objects individually (preserving m28 plate and sharp material boundaries)
+    decimate_ratios = {
+        1: 0.30,   # body_shell_paint: ~9k tris smooth curved shell
+        2: 0.25,   # body_canopy_glass: clean smooth bubble (~1.5k tris)
+        4: 0.32,   # body_carbon_aero
+        5: 0.38,
+        6: 0.45,
+        8: 0.35,
+        9: 0.35,
+        16: 0.35,
+        19: 0.50,
+        25: 0.40,
+        26: 0.30,
+        27: 0.40,
+    }
+    to_remove = []
+    for obj in list(bpy.data.objects):
+        if obj.type != "MESH":
+            continue
+        group = int(obj.get("game_group", 0))
+        role = int(obj.get("game_role", 0))
+        # Replace wheels, calipers, and heavy rollcage/shutlines with clean far LOD versions
+        if group >= 1 or obj.name in ("interior_rollcage_m7", "body_panel_shutlines_m5"):
+            to_remove.append(obj)
+            continue
+        if role == 28 or obj.name in ("lights_fia_rain_light_m9", "body_aero_diffuser_strakes_m4"):
+            continue
+        ratio = decimate_ratios.get(role, 0.45)
+        if obj.name == "body_canopy_beltline_seal_m4":
+            ratio = 0.40
+        if len(obj.data.polygons) > 80:
+            mod = obj.modifiers.new(name="FarDecimate", type="DECIMATE")
+            mod.decimate_type = "COLLAPSE"
+            mod.ratio = ratio
+            mod.use_collapse_triangulate = True
+            deps = bpy.context.evaluated_depsgraph_get()
+            ev = obj.evaluated_get(deps)
+            new_me = bpy.data.meshes.new_from_object(ev)
+            obj.modifiers.remove(mod)
+            old_me = obj.data
+            obj.data = new_me
+            obj.data.materials.append(mats[role])
+            bpy.data.meshes.remove(old_me)
+            # Re-apply smooth shading across curved faces
+            for p in obj.data.polygons:
+                p.use_smooth = True
+
+    for obj in to_remove:
+        me = obj.data
+        bpy.data.objects.remove(obj, do_unlink=True)
+        bpy.data.meshes.remove(me)
+
+    # 2. Rebuild far-LOD tires (from far_M), forged wheels, brake discs, and 6-piston orange calipers
+    col_wheels = bpy.data.collections.get("Wheels") or ensure_collection("Wheels")
+    col_cals = bpy.data.collections.get("Calipers") or ensure_collection("Calipers")
+    fv = far_M["v"]
+    fI = far_M["idx"].astype(int)
+    fg0 = fv["group"][fI[:, 0]]
+    fr0 = fv["role"][fI[:, 0]]
+    for g in range(1, 5):
+        wname = WHEEL_NAMES[g]
+        for r, label in ((10, "tire_tread"), (5, "tire_sidewall")):
+            mask = (fg0 == g) & (fr0 == r)
+            import_subset_from_bin(far_M, mask, f"wheel_{wname}_{label}_m{r}", r, g, mats, col_wheels)
+        build_wheel_and_caliper(g, far_M["ax"], mats, col_wheels, col_cals, detail="far")
+
+    return far_M
 
 
 def export_game_bin(src_M, out_path, is_far=False):
-    """Export current Blender scene to game .bin format.
-    Preserves m28 license plate vertices/normals byte-exact from src_M."""
     deps = bpy.context.evaluated_depsgraph_get()
-
     out_verts = []
     out_idx = []
     vmap = {}
 
-    # 1. Keep m28 license plate byte-exact from source mesh (since plate normals encode UVs!)
+    # 1. Preserve m28 license plate byte-exact from source mesh
     sv = src_M["v"]
     sI = src_M["idx"].astype(int)
     sg = sv["group"][sI[:, 0]]
@@ -497,7 +753,7 @@ def export_game_bin(src_M, out_path, is_far=False):
                 out_verts.append(sv[vi].copy())
             out_idx.append(plate_remap[vi])
 
-    # 2. Export all other Blender mesh objects
+    # 2. Export all other mesh objects
     part_stats = []
     for obj in sorted(bpy.data.objects, key=lambda o: o.name):
         if obj.type != "MESH":
@@ -566,7 +822,6 @@ def export_game_bin(src_M, out_path, is_far=False):
                     out_verts.append(rec)
                 t_ids.append(idx)
 
-            # Check quantized triangle area (must not be degenerate after int16 quantization!)
             qp = [np.array(out_verts[t]["pos"], dtype=np.float64) / 10000.0 for t in t_ids]
             qarea = float(np.linalg.norm(np.cross(qp[1] - qp[0], qp[2] - qp[0]))) * 0.5
             if t_ids[0] == t_ids[1] or t_ids[1] == t_ids[2] or t_ids[0] == t_ids[2] or qarea <= 5e-11:
@@ -605,8 +860,8 @@ def main():
     (MODEL_DIR / "bin").mkdir(parents=True, exist_ok=True)
     (MODEL_DIR / "data").mkdir(parents=True, exist_ok=True)
 
-    # 1. Build NEAR model, save .blend, .glb, and bin/car8.bin
-    near_src = build_scene(FIXED_DIR / "car8.bin", detail="near")
+    # 1. Build NEAR scene (rebuilt main body shell + canopy bubble + forged wheels/calipers + interior)
+    near_src, mats = build_near_scene(FIXED_DIR / "car8.bin")
     blend_path = MODEL_DIR / "pulse_lm_near.blend"
     bpy.ops.wm.save_as_mainfile(filepath=str(blend_path), compress=True)
 
@@ -620,13 +875,15 @@ def main():
     )
     near_info = export_game_bin(near_src, MODEL_DIR / "bin" / "car8.bin", is_far=False)
 
-    # 2. Build FAR model and export bin/far8.bin (must stay <=65,535 uint16)
-    far_src = build_scene(FIXED_DIR / "far8.bin", detail="far")
+    # 2. Derive clean FAR LOD directly from the rebuilt near body
+    far_src = convert_scene_to_far_lod(near_src, FIXED_DIR / "far8.bin", mats)
     far_info = export_game_bin(far_src, MODEL_DIR / "bin" / "far8.bin", is_far=True)
 
     summary = dict(
         model="PULSE LM",
+        milestone="Main Body Shell Rebuild (near + far)",
         sourceCommit="838c86229172f190d3126ad916d078ece1d4f618",
+        previousMilestoneCommit="67f4c5aa45105ba3edc5683a225ac65dd3934204",
         blendFile=blend_path.name,
         glbFile=glb_path.name,
         near=near_info,
