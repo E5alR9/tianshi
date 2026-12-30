@@ -1,0 +1,1015 @@
+{
+  "car": 21,
+  "name": "BRUTE GTX",
+  "baseline": "6f4e82f95481a1f1e4507478b2afa3917fc6cd7a",
+  "format": "原始解碼後的遊戲網格 bin；far 亦為解碼後格式，待 Dot 整合封裝",
+  "meshes": {
+    "near": {
+      "before": {
+        "sha256": "c72eeca1162e3abb08a504f575ad2fcbf40709f1ec628ede6288c18a3e8d3e6f",
+        "bytes": 823952,
+        "vertices": 41985,
+        "triangles": 53352,
+        "indexBits": 16,
+        "zeroNormals": 47,
+        "degenerateTriangles": 789,
+        "badIndices": 0,
+        "unusedVertices": 0,
+        "bboxMin": [
+          -12738,
+          -27778,
+          -10
+        ],
+        "bboxMax": [
+          12738,
+          24912,
+          11883
+        ]
+      },
+      "after": {
+        "sha256": "2a697983db5c0121798eea50022862cee132c41a0f6e57da584dd93768d922a2",
+        "bytes": 819218,
+        "vertices": 41985,
+        "triangles": 52563,
+        "indexBits": 16,
+        "zeroNormals": 0,
+        "degenerateTriangles": 0,
+        "badIndices": 0,
+        "unusedVertices": 16,
+        "bboxMin": [
+          -12738,
+          -27778,
+          -10
+        ],
+        "bboxMax": [
+          12738,
+          24912,
+          11883
+        ]
+      },
+      "deltaVertices": 0,
+      "deltaTriangles": -789,
+      "protectedCalipersUnchanged": true,
+      "methods": {
+        "incident_area_weighted": 31,
+        "coincident_same_group": 16
+      },
+      "repairedNormals": [
+        {
+          "vertex": 12173,
+          "role": 2,
+          "group": 0,
+          "normal": [
+            62,
+            2,
+            -111
+          ],
+          "method": "incident_area_weighted"
+        },
+        {
+          "vertex": 12218,
+          "role": 2,
+          "group": 0,
+          "normal": [
+            46,
+            -2,
+            -118
+          ],
+          "method": "coincident_same_group"
+        },
+        {
+          "vertex": 12252,
+          "role": 2,
+          "group": 0,
+          "normal": [
+            41,
+            -2,
+            -120
+          ],
+          "method": "coincident_same_group"
+        },
+        {
+          "vertex": 12296,
+          "role": 2,
+          "group": 0,
+          "normal": [
+            35,
+            -1,
+            -122
+          ],
+          "method": "coincident_same_group"
+        },
+        {
+          "vertex": 12332,
+          "role": 2,
+          "group": 0,
+          "normal": [
+            29,
+            0,
+            -124
+          ],
+          "method": "coincident_same_group"
+        },
+        {
+          "vertex": 12366,
+          "role": 2,
+          "group": 0,
+          "normal": [
+            22,
+            0,
+            -125
+          ],
+          "method": "coincident_same_group"
+        },
+        {
+          "vertex": 12401,
+          "role": 2,
+          "group": 0,
+          "normal": [
+            14,
+            0,
+            -126
+          ],
+          "method": "coincident_same_group"
+        },
+        {
+          "vertex": 12422,
+          "role": 2,
+          "group": 0,
+          "normal": [
+            6,
+            -15,
+            -126
+          ],
+          "method": "coincident_same_group"
+        },
+        {
+          "vertex": 12545,
+          "role": 2,
+          "group": 0,
+          "normal": [
+            -20,
+            -27,
+            -122
+          ],
+          "method": "coincident_same_group"
+        },
+        {
+          "vertex": 13335,
+          "role": 16,
+          "group": 0,
+          "normal": [
+            -25,
+            120,
+            -35
+          ],
+          "method": "incident_area_weighted"
+        },
+        {
+          "vertex": 13976,
+          "role": 16,
+          "group": 0,
+          "normal": [
+            -31,
+            -120,
+            -25
+          ],
+          "method": "incident_area_weighted"
+        },
+        {
+          "vertex": 13977,
+          "role": 4,
+          "group": 0,
+          "normal": [
+            -31,
+            -120,
+            -25
+          ],
+          "method": "incident_area_weighted"
+        },
+        {
+          "vertex": 14008,
+          "role": 14,
+          "group": 0,
+          "normal": [
+            -31,
+            -122,
+            15
+          ],
+          "method": "incident_area_weighted"
+        },
+        {
+          "vertex": 14034,
+          "role": 14,
+          "group": 0,
+          "normal": [
+            -31,
+            -122,
+            15
+          ],
+          "method": "incident_area_weighted"
+        },
+        {
+          "vertex": 15898,
+          "role": 16,
+          "group": 0,
+          "normal": [
+            -13,
+            121,
+            -35
+          ],
+          "method": "incident_area_weighted"
+        },
+        {
+          "vertex": 17062,
+          "role": 14,
+          "group": 0,
+          "normal": [
+            -19,
+            -125,
+            15
+          ],
+          "method": "incident_area_weighted"
+        },
+        {
+          "vertex": 17096,
+          "role": 14,
+          "group": 0,
+          "normal": [
+            -18,
+            -125,
+            15
+          ],
+          "method": "incident_area_weighted"
+        },
+        {
+          "vertex": 17794,
+          "role": 4,
+          "group": 0,
+          "normal": [
+            11,
+            -121,
+            37
+          ],
+          "method": "incident_area_weighted"
+        },
+        {
+          "vertex": 17796,
+          "role": 19,
+          "group": 0,
+          "normal": [
+            11,
+            -121,
+            37
+          ],
+          "method": "incident_area_weighted"
+        },
+        {
+          "vertex": 17980,
+          "role": 4,
+          "group": 0,
+          "normal": [
+            11,
+            -125,
+            -22
+          ],
+          "method": "incident_area_weighted"
+        },
+        {
+          "vertex": 17981,
+          "role": 16,
+          "group": 0,
+          "normal": [
+            11,
+            -125,
+            -22
+          ],
+          "method": "incident_area_weighted"
+        },
+        {
+          "vertex": 20727,
+          "role": 16,
+          "group": 0,
+          "normal": [
+            0,
+            127,
+            -11
+          ],
+          "method": "incident_area_weighted"
+        },
+        {
+          "vertex": 20751,
+          "role": 4,
+          "group": 0,
+          "normal": [
+            0,
+            126,
+            -11
+          ],
+          "method": "incident_area_weighted"
+        },
+        {
+          "vertex": 20762,
+          "role": 16,
+          "group": 0,
+          "normal": [
+            0,
+            124,
+            28
+          ],
+          "method": "incident_area_weighted"
+        },
+        {
+          "vertex": 20767,
+          "role": 4,
+          "group": 0,
+          "normal": [
+            0,
+            124,
+            28
+          ],
+          "method": "incident_area_weighted"
+        },
+        {
+          "vertex": 21249,
+          "role": 4,
+          "group": 0,
+          "normal": [
+            0,
+            126,
+            -12
+          ],
+          "method": "incident_area_weighted"
+        },
+        {
+          "vertex": 24001,
+          "role": 4,
+          "group": 0,
+          "normal": [
+            11,
+            125,
+            22
+          ],
+          "method": "incident_area_weighted"
+        },
+        {
+          "vertex": 24002,
+          "role": 16,
+          "group": 0,
+          "normal": [
+            11,
+            125,
+            22
+          ],
+          "method": "incident_area_weighted"
+        },
+        {
+          "vertex": 24185,
+          "role": 4,
+          "group": 0,
+          "normal": [
+            11,
+            121,
+            -37
+          ],
+          "method": "incident_area_weighted"
+        },
+        {
+          "vertex": 24187,
+          "role": 19,
+          "group": 0,
+          "normal": [
+            11,
+            121,
+            -37
+          ],
+          "method": "incident_area_weighted"
+        },
+        {
+          "vertex": 24875,
+          "role": 14,
+          "group": 0,
+          "normal": [
+            -18,
+            125,
+            -15
+          ],
+          "method": "incident_area_weighted"
+        },
+        {
+          "vertex": 24925,
+          "role": 14,
+          "group": 0,
+          "normal": [
+            19,
+            -125,
+            15
+          ],
+          "method": "incident_area_weighted"
+        },
+        {
+          "vertex": 26057,
+          "role": 16,
+          "group": 0,
+          "normal": [
+            13,
+            121,
+            -35
+          ],
+          "method": "incident_area_weighted"
+        },
+        {
+          "vertex": 27937,
+          "role": 14,
+          "group": 0,
+          "normal": [
+            -31,
+            122,
+            -15
+          ],
+          "method": "incident_area_weighted"
+        },
+        {
+          "vertex": 27979,
+          "role": 14,
+          "group": 0,
+          "normal": [
+            31,
+            -122,
+            15
+          ],
+          "method": "incident_area_weighted"
+        },
+        {
+          "vertex": 27994,
+          "role": 16,
+          "group": 0,
+          "normal": [
+            -31,
+            120,
+            25
+          ],
+          "method": "incident_area_weighted"
+        },
+        {
+          "vertex": 27995,
+          "role": 4,
+          "group": 0,
+          "normal": [
+            -31,
+            120,
+            25
+          ],
+          "method": "incident_area_weighted"
+        },
+        {
+          "vertex": 28617,
+          "role": 16,
+          "group": 0,
+          "normal": [
+            25,
+            120,
+            -35
+          ],
+          "method": "incident_area_weighted"
+        },
+        {
+          "vertex": 29418,
+          "role": 2,
+          "group": 0,
+          "normal": [
+            -20,
+            27,
+            122
+          ],
+          "method": "coincident_same_group"
+        },
+        {
+          "vertex": 29547,
+          "role": 2,
+          "group": 0,
+          "normal": [
+            6,
+            15,
+            126
+          ],
+          "method": "coincident_same_group"
+        },
+        {
+          "vertex": 29566,
+          "role": 2,
+          "group": 0,
+          "normal": [
+            14,
+            0,
+            126
+          ],
+          "method": "coincident_same_group"
+        },
+        {
+          "vertex": 29586,
+          "role": 2,
+          "group": 0,
+          "normal": [
+            22,
+            0,
+            125
+          ],
+          "method": "coincident_same_group"
+        },
+        {
+          "vertex": 29620,
+          "role": 2,
+          "group": 0,
+          "normal": [
+            29,
+            0,
+            124
+          ],
+          "method": "coincident_same_group"
+        },
+        {
+          "vertex": 29659,
+          "role": 2,
+          "group": 0,
+          "normal": [
+            35,
+            1,
+            122
+          ],
+          "method": "coincident_same_group"
+        },
+        {
+          "vertex": 29696,
+          "role": 2,
+          "group": 0,
+          "normal": [
+            41,
+            2,
+            120
+          ],
+          "method": "coincident_same_group"
+        },
+        {
+          "vertex": 29737,
+          "role": 2,
+          "group": 0,
+          "normal": [
+            46,
+            2,
+            118
+          ],
+          "method": "coincident_same_group"
+        },
+        {
+          "vertex": 29770,
+          "role": 2,
+          "group": 0,
+          "normal": [
+            62,
+            -2,
+            111
+          ],
+          "method": "incident_area_weighted"
+        }
+      ]
+    },
+    "far": {
+      "before": {
+        "sha256": "527da8026255cb4a04de9ead5a96fb1eef3f7bfc6f941d3b248a238c00874d5a",
+        "bytes": 221360,
+        "vertices": 9893,
+        "triangles": 17104,
+        "indexBits": 16,
+        "zeroNormals": 24,
+        "degenerateTriangles": 0,
+        "badIndices": 0,
+        "unusedVertices": 0,
+        "bboxMin": [
+          -12723,
+          -27778,
+          -10
+        ],
+        "bboxMax": [
+          12723,
+          24912,
+          11883
+        ]
+      },
+      "after": {
+        "sha256": "bee83535396162c70e31932d1b0cd62f84f5846eba71b2c838e07ed2c9284eda",
+        "bytes": 221600,
+        "vertices": 9913,
+        "triangles": 17104,
+        "indexBits": 16,
+        "zeroNormals": 0,
+        "degenerateTriangles": 0,
+        "badIndices": 0,
+        "unusedVertices": 0,
+        "bboxMin": [
+          -12723,
+          -27778,
+          -10
+        ],
+        "bboxMax": [
+          12723,
+          24912,
+          11883
+        ]
+      },
+      "deltaVertices": 20,
+      "deltaTriangles": 0,
+      "protectedCalipersUnchanged": true,
+      "methods": {
+        "incident_area_weighted": 4,
+        "split_centerline_opposite_normals": 20
+      },
+      "repairedNormals": [
+        {
+          "vertex": 2652,
+          "role": 16,
+          "group": 0,
+          "normal": [
+            -23,
+            118,
+            -41
+          ],
+          "method": "incident_area_weighted"
+        },
+        {
+          "vertex": 3347,
+          "role": 16,
+          "group": 0,
+          "normal": [
+            -13,
+            121,
+            -35
+          ],
+          "method": "incident_area_weighted"
+        },
+        {
+          "vertex": 4852,
+          "role": 4,
+          "group": 0,
+          "normal": [
+            0,
+            -18,
+            -126
+          ],
+          "method": "split_centerline_opposite_normals",
+          "duplicateVertex": 9893,
+          "duplicateNormal": [
+            0,
+            18,
+            126
+          ]
+        },
+        {
+          "vertex": 4853,
+          "role": 4,
+          "group": 0,
+          "normal": [
+            1,
+            -105,
+            72
+          ],
+          "method": "split_centerline_opposite_normals",
+          "duplicateVertex": 9894,
+          "duplicateNormal": [
+            1,
+            105,
+            -72
+          ]
+        },
+        {
+          "vertex": 4874,
+          "role": 1,
+          "group": 0,
+          "normal": [
+            -6,
+            127,
+            5
+          ],
+          "method": "split_centerline_opposite_normals",
+          "duplicateVertex": 9895,
+          "duplicateNormal": [
+            -6,
+            -127,
+            -5
+          ]
+        },
+        {
+          "vertex": 4879,
+          "role": 4,
+          "group": 0,
+          "normal": [
+            0,
+            -8,
+            -127
+          ],
+          "method": "split_centerline_opposite_normals",
+          "duplicateVertex": 9896,
+          "duplicateNormal": [
+            0,
+            8,
+            127
+          ]
+        },
+        {
+          "vertex": 4889,
+          "role": 16,
+          "group": 0,
+          "normal": [
+            -10,
+            -124,
+            -28
+          ],
+          "method": "split_centerline_opposite_normals",
+          "duplicateVertex": 9897,
+          "duplicateNormal": [
+            -10,
+            124,
+            28
+          ]
+        },
+        {
+          "vertex": 4890,
+          "role": 16,
+          "group": 0,
+          "normal": [
+            -13,
+            -126,
+            6
+          ],
+          "method": "split_centerline_opposite_normals",
+          "duplicateVertex": 9898,
+          "duplicateNormal": [
+            -13,
+            126,
+            -6
+          ]
+        },
+        {
+          "vertex": 4916,
+          "role": 1,
+          "group": 0,
+          "normal": [
+            0,
+            -20,
+            -125
+          ],
+          "method": "split_centerline_opposite_normals",
+          "duplicateVertex": 9899,
+          "duplicateNormal": [
+            0,
+            20,
+            125
+          ]
+        },
+        {
+          "vertex": 4919,
+          "role": 1,
+          "group": 0,
+          "normal": [
+            0,
+            -20,
+            -125
+          ],
+          "method": "split_centerline_opposite_normals",
+          "duplicateVertex": 9900,
+          "duplicateNormal": [
+            0,
+            20,
+            125
+          ]
+        },
+        {
+          "vertex": 4993,
+          "role": 1,
+          "group": 0,
+          "normal": [
+            0,
+            -9,
+            127
+          ],
+          "method": "split_centerline_opposite_normals",
+          "duplicateVertex": 9901,
+          "duplicateNormal": [
+            0,
+            9,
+            -127
+          ]
+        },
+        {
+          "vertex": 5006,
+          "role": 4,
+          "group": 0,
+          "normal": [
+            0,
+            2,
+            127
+          ],
+          "method": "split_centerline_opposite_normals",
+          "duplicateVertex": 9902,
+          "duplicateNormal": [
+            0,
+            -2,
+            -127
+          ]
+        },
+        {
+          "vertex": 5007,
+          "role": 1,
+          "group": 0,
+          "normal": [
+            10,
+            126,
+            -6
+          ],
+          "method": "split_centerline_opposite_normals",
+          "duplicateVertex": 9903,
+          "duplicateNormal": [
+            10,
+            -126,
+            6
+          ]
+        },
+        {
+          "vertex": 5009,
+          "role": 19,
+          "group": 0,
+          "normal": [
+            8,
+            123,
+            -30
+          ],
+          "method": "split_centerline_opposite_normals",
+          "duplicateVertex": 9904,
+          "duplicateNormal": [
+            8,
+            -123,
+            30
+          ]
+        },
+        {
+          "vertex": 5010,
+          "role": 4,
+          "group": 0,
+          "normal": [
+            0,
+            -94,
+            -86
+          ],
+          "method": "split_centerline_opposite_normals",
+          "duplicateVertex": 9905,
+          "duplicateNormal": [
+            0,
+            94,
+            86
+          ]
+        },
+        {
+          "vertex": 5011,
+          "role": 4,
+          "group": 0,
+          "normal": [
+            -1,
+            -118,
+            -46
+          ],
+          "method": "split_centerline_opposite_normals",
+          "duplicateVertex": 9906,
+          "duplicateNormal": [
+            -1,
+            118,
+            46
+          ]
+        },
+        {
+          "vertex": 5013,
+          "role": 19,
+          "group": 0,
+          "normal": [
+            5,
+            121,
+            -37
+          ],
+          "method": "split_centerline_opposite_normals",
+          "duplicateVertex": 9907,
+          "duplicateNormal": [
+            5,
+            -121,
+            37
+          ]
+        },
+        {
+          "vertex": 5014,
+          "role": 4,
+          "group": 0,
+          "normal": [
+            -1,
+            125,
+            25
+          ],
+          "method": "split_centerline_opposite_normals",
+          "duplicateVertex": 9908,
+          "duplicateNormal": [
+            -1,
+            -125,
+            -25
+          ]
+        },
+        {
+          "vertex": 5016,
+          "role": 16,
+          "group": 0,
+          "normal": [
+            0,
+            125,
+            24
+          ],
+          "method": "split_centerline_opposite_normals",
+          "duplicateVertex": 9909,
+          "duplicateNormal": [
+            0,
+            -125,
+            -24
+          ]
+        },
+        {
+          "vertex": 5019,
+          "role": 4,
+          "group": 0,
+          "normal": [
+            -16,
+            -95,
+            83
+          ],
+          "method": "split_centerline_opposite_normals",
+          "duplicateVertex": 9910,
+          "duplicateNormal": [
+            -16,
+            95,
+            -83
+          ]
+        },
+        {
+          "vertex": 5025,
+          "role": 4,
+          "group": 0,
+          "normal": [
+            0,
+            125,
+            25
+          ],
+          "method": "split_centerline_opposite_normals",
+          "duplicateVertex": 9911,
+          "duplicateNormal": [
+            0,
+            -125,
+            -25
+          ]
+        },
+        {
+          "vertex": 5026,
+          "role": 16,
+          "group": 0,
+          "normal": [
+            0,
+            125,
+            24
+          ],
+          "method": "split_centerline_opposite_normals",
+          "duplicateVertex": 9912,
+          "duplicateNormal": [
+            0,
+            -125,
+            -24
+          ]
+        },
+        {
+          "vertex": 6786,
+          "role": 16,
+          "group": 0,
+          "normal": [
+            13,
+            121,
+            -35
+          ],
+          "method": "incident_area_weighted"
+        },
+        {
+          "vertex": 7346,
+          "role": 16,
+          "group": 0,
+          "normal": [
+            23,
+            118,
+            -41
+          ],
+          "method": "incident_area_weighted"
+        }
+      ]
+    }
+  }
+}

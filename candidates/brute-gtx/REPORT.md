@@ -324,3 +324,35 @@ bash candidates/brute-gtx/run_audit.sh
 | `data/tyre_sweep_realistic.csv`、`data/mechanical_sweep_realistic.csv` | 真實行程估計內的原始與補算資料，共 720 個姿態 |
 | `data/range_comparison.csv` | 通用範圍、真實行程估計、小幅壓縮的分項比較 |
 | `data/audit.json`、`data/summary.json` | 來源、規格、格式、輪組參數及各輪彙總 |
+
+## 10. 輕量修正：零法線與退化面（2026-12-30）
+
+前 1–9 節記錄的是原始基線稽核。本次只儲存修正後的候選網格並做基本檢查，未重跑 1–8 項驗收、未掃掠、未出圖。
+
+- 零法線改為相鄰有效面的面積加權平均。near 有 16 個頂點原本只屬於退化面，改用同位置、同群組的有效面計算。
+- far 有 20 個中線頂點同時被左右兩側方向相反的面共用，直接平均會得到錯誤的橫向法線。因此將這 20 個頂點各複製一份，附加在頂點陣列末端，讓左右兩側各用自己的面積加權平均。複製頂點的位置、role、group 與原頂點相同。
+- 保留所有原有頂點及索引順序。移除的退化面原本不產生可見表面；near 因此多出 16 個未被引用的頂點，保留它們是為了不改變原有索引。
+- 頂點位置、role、group 均未改動；role 12 及群組 5–8 的卡鉗未改動。
+- 兩個輸出檔都是**解碼後**的遊戲網格格式。far 原本封裝為壓縮資料，整合時需由 Dot 重新封裝並更新快取版本；建議快取標記使用下方各檔 SHA-256 前 12 碼。未修改共用打包檔、遊戲檔或共用物理。
+
+| LOD | 階段 | 頂點 | 三角形 | 零法線 | 退化面 | 壞索引 | bbox |
+|---|---|---:|---:|---:|---:|---:|---|
+| near | 修前 | 41,985 | 53,352 | 47 | 789 | 0 | 基準 |
+| near | 修後 | 41,985 | 52,563 | 0 | 0 | 0 | 不變 |
+| far | 修前 | 9,893 | 17,104 | 24 | 0 | 0 | 基準 |
+| far | 修後 | 9,913（+20） | 17,104 | 0 | 0 | 0 | 不變 |
+
+| 檔案 | SHA-256 |
+|---|---|
+| `candidates/brute-gtx/mesh/near.bin` | `2a697983db5c0121798eea50022862cee132c41a0f6e57da584dd93768d922a2` |
+| `candidates/brute-gtx/mesh/far.bin` | `bee83535396162c70e31932d1b0cd62f84f5846eba71b2c838e07ed2c9284eda` |
+
+在 repo 根目錄重跑（不會執行掃掠）：
+
+```bash
+node candidates/brute-gtx/tools/extract.mjs
+/usr/bin/python3 candidates/brute-gtx/tools/fix_normals.py
+cd candidates/brute-gtx/mesh && sha256sum -c SHA256SUMS
+```
+
+腳本核對輸入檔是否為原始基線。逐頂點修正紀錄與基本檢查見 `candidates/brute-gtx/mesh/checks.json`。
