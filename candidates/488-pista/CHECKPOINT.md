@@ -9,3 +9,4 @@
 - mech.json 已完成：卡鉗對車身在壓縮 ≥195 mm（前）/≥210 mm（後）才碰；near 卡鉗對旋轉件靜止有重疊（g1/g3 115 對、g2/g4 67 對）。
 - 14:14 分工調整：只做外觀建模；停止掃掠（當時已全部跑完，無執行中程序）。干涉結果只作筆記寫入 REPORT.md 第 7 節。
 - 14:25 REPORT.md 完成（外觀與比例對照）；OBJ 匯出驗證通過；檔案複製到 repo/candidates/488-pista/ 準備 commit。
+- 2026-12-30 14:22 (UTC+8) 修正 far17 頂點 2235 零法線：(0,0,0) → int8 (-59,-90,68)。輸出 /workspace/tianshi/488-pista/repo/candidates/488-pista/mesh/far17.bin，SHA256 3e5da2cc0637bbbb3fdb8b46005f721be2ec4a7d3e2814803ba95f966d0eefb4。重建腳本 candidates/488-pista/fix_far17_normal.py，重跑逐位元相同。格式：零法線 0、零退化面 0、壞索引 0；頂點 10474、面 17748、groups、roles、role 12 不變。僅本機 commit，未推送。

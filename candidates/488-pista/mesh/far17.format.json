@@ -1,0 +1,277 @@
+{
+ "file": "mesh/far17.bin",
+ "sha256": "3e5da2cc0637bbbb3fdb8b46005f721be2ec4a7d3e2814803ba95f966d0eefb4",
+ "bytes": 232196,
+ "vertices": 10474,
+ "uniqueVertexRecords": 10474,
+ "uniquePositions": 10396,
+ "triangles": 17748,
+ "indexType": "uint16",
+ "headerAx": [
+  1.325,
+  1.325,
+  0.345
+ ],
+ "groups": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "roles": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  25,
+  27,
+  28
+ ],
+ "spareValues": [
+  0
+ ],
+ "bboxLo": [
+  -1.0968,
+  -2.3808,
+  0.0073
+ ],
+ "bboxHi": [
+  1.0981,
+  2.2789,
+  1.2105
+ ],
+ "bboxSize": [
+  2.1949,
+  4.6597,
+  1.2032
+ ],
+ "bodyBboxSize": [
+  2.1949,
+  4.6597,
+  1.1645
+ ],
+ "plate28": {
+  "vertices": 8,
+  "triangles": 4
+ },
+ "zeroNormals": 0,
+ "degenerateTris": 0,
+ "badIndices": 0,
+ "mixedAttributeTris": 0,
+ "role12": {
+  "vertices": 230,
+  "byGroup": {
+   "g0": {
+    "verts": 214,
+    "tris": 221,
+    "bbox": [
+     [
+      -0.9336,
+      -2.3795,
+      0.12
+     ],
+     [
+      0.9336,
+      2.2755,
+      1.2072
+     ]
+    ]
+   },
+   "g5": {
+    "verts": 4,
+    "tris": 4,
+    "bbox": [
+     [
+      -0.9295,
+      -1.217,
+      0.2355
+     ],
+     [
+      -0.9295,
+      -1.149,
+      0.4545
+     ]
+    ]
+   },
+   "g6": {
+    "verts": 4,
+    "tris": 4,
+    "bbox": [
+     [
+      0.9295,
+      -1.217,
+      0.2355
+     ],
+     [
+      0.9295,
+      -1.149,
+      0.4545
+     ]
+    ]
+   },
+   "g7": {
+    "verts": 4,
+    "tris": 4,
+    "bbox": [
+     [
+      -0.9145,
+      1.433,
+      0.2355
+     ],
+     [
+      -0.9145,
+      1.501,
+      0.4545
+     ]
+    ]
+   },
+   "g8": {
+    "verts": 4,
+    "tris": 4,
+    "bbox": [
+     [
+      0.9145,
+      1.433,
+      0.2355
+     ],
+     [
+      0.9145,
+      1.501,
+      0.4545
+     ]
+    ]
+   }
+  }
+ },
+ "wheels": {
+  "1": {
+   "tyreCentreY": -1.3242,
+   "tyreCentreZ": 0.3484,
+   "tyreRadius": 0.3488,
+   "tyreWidth": 0.2469,
+   "tyreX": [
+    -0.9599,
+    -0.713
+   ],
+   "tyreCentreX": -0.8364,
+   "groupX": [
+    -0.9812,
+    -0.713
+   ],
+   "tyreBottomZ": 0.0095
+  },
+  "2": {
+   "tyreCentreY": -1.3242,
+   "tyreCentreZ": 0.3484,
+   "tyreRadius": 0.3488,
+   "tyreWidth": 0.2469,
+   "tyreX": [
+    0.713,
+    0.9599
+   ],
+   "tyreCentreX": 0.8364,
+   "groupX": [
+    0.713,
+    0.9812
+   ],
+   "tyreBottomZ": 0.0095
+  },
+  "3": {
+   "tyreCentreY": 1.3247,
+   "tyreCentreZ": 0.3479,
+   "tyreRadius": 0.3486,
+   "tyreWidth": 0.2439,
+   "tyreX": [
+    -0.9419,
+    -0.698
+   ],
+   "tyreCentreX": -0.8199,
+   "groupX": [
+    -0.9618,
+    -0.698
+   ],
+   "tyreBottomZ": 0.0073
+  },
+  "4": {
+   "tyreCentreY": 1.3247,
+   "tyreCentreZ": 0.3479,
+   "tyreRadius": 0.3486,
+   "tyreWidth": 0.2439,
+   "tyreX": [
+    0.698,
+    0.9419
+   ],
+   "tyreCentreX": 0.8199,
+   "groupX": [
+    0.698,
+    0.9618
+   ],
+   "tyreBottomZ": 0.0073
+  }
+ },
+ "groupRoleTris": {
+  "g0/role1": 8087,
+  "g0/role2": 2048,
+  "g0/role4": 1640,
+  "g0/role3": 897,
+  "g0/role5": 716,
+  "g0/role16": 439,
+  "g1/role10": 350,
+  "g2/role10": 350,
+  "g3/role3": 304,
+  "g4/role3": 304,
+  "g3/role10": 293,
+  "g4/role10": 293,
+  "g1/role3": 266,
+  "g2/role3": 266,
+  "g0/role14": 225,
+  "g0/role12": 221,
+  "g0/role9": 107,
+  "g0/role6": 106,
+  "g0/role25": 94,
+  "g3/role6": 92,
+  "g4/role6": 92,
+  "g1/role11": 68,
+  "g3/role11": 68,
+  "g2/role11": 68,
+  "g4/role11": 68,
+  "g3/role7": 34,
+  "g4/role7": 34,
+  "g1/role7": 28,
+  "g2/role7": 28,
+  "g0/role15": 26,
+  "g1/role6": 25,
+  "g2/role6": 25,
+  "g0/role27": 19,
+  "g0/role8": 17,
+  "g0/role13": 14,
+  "g5/role12": 4,
+  "g7/role12": 4,
+  "g6/role12": 4,
+  "g8/role12": 4,
+  "g3/role16": 4,
+  "g4/role16": 4,
+  "g0/role28": 4,
+  "g1/role16": 3,
+  "g2/role16": 3,
+  "g3/role4": 1,
+  "g4/role4": 1
+ }
+}
