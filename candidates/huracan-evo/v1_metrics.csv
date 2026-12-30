@@ -1,0 +1,20 @@
+metric,official_spec,baseline_near,v1_near,baseline_far,v1_far,notes
+vertices,n/a,48223,50027,8925,22400,far <= 65535 uint16
+triangles,n/a,57717,50381,15681,15206,far rebuilt from near
+width_with_mirrors_mm,2236.0,2134.4,2236.0,2129.4,2236.0,exact official 2236 mm
+length_mm,4520.0,4502.3,4523.7,4502.0,4523.7,+3.7mm vs official
+height_mm,1165.0,1165.0,1164.9,1165.0,1164.5,preserved
+wheelbase_mm,2620.0,2620.0,2620.0,2620.0,2620.0,header ax=1.31m unchanged
+front_track_mm,1668.0,1662.2,1668.0,1662.2,1668.0,exact official
+rear_track_mm,1620.0,1613.4,1620.0,1613.4,1620.0,exact official
+front_tire_width_mm,245.0,236.2,245.0,236.2,245.0,OEM 245/30R20
+rear_tire_width_mm,305.0,266.2,305.0,266.2,305.0,OEM 305/30R20
+front_tire_od_mm,655.0,683.1,680.0,683.1,680.0,forced by header 0.34m (+25mm vs OEM)
+rear_tire_od_mm,691.0,683.1,680.0,683.1,680.0,forced by header 0.34m (-11mm vs OEM)
+zero_normals,0,0,0,16,0,all 0
+degenerate_tris,0,0,0,0,0,all 0
+bad_indices,0,0,0,0,0,all 0
+rotating_role12_verts,0,168,0,32,0,wheel center cap uses role 7
+caliper_role12_verts,>0,96,528,24,348,retained in fixed groups 5..8
+plate28_exact_verts,8,8,8,8,8,byte-exact copy from baseline
+glass_interior_coplanar,0,n/a,0,n/a,0,0 verts within 8mm behind glass

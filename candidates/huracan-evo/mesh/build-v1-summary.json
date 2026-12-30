@@ -1,0 +1,24 @@
+{
+  "near": {
+    "file": "candidates/huracan-evo/mesh/car13-near.bin",
+    "vertices": 50027,
+    "triangles": 50381,
+    "sha256": "da0651dcfc8d2171e507841d6ae12cedbc4c360ca3ad0c09f9587ff688cfd404"
+  },
+  "far": {
+    "file": "candidates/huracan-evo/mesh/far13-far.bin",
+    "vertices": 22400,
+    "triangles": 15206,
+    "sha256": "a1e629bc23c7887b340b60397b02de21359c31524da214cbe3823268d9c80cb6"
+  },
+  "blend": {
+    "file": "/workspace/tianshi/private-handoff/huracan-evo/v1-appearance/huracan_evo_v1.blend",
+    "bytes": 1309804,
+    "sha256": "bb89339eb1a338c5d28d8eda6a0cd04ab63cb3a0a49edc04041a34f3c97e2532"
+  },
+  "glb": {
+    "file": "/workspace/tianshi/private-handoff/huracan-evo/v1-appearance/huracan_evo_v1_high.glb",
+    "bytes": 1689896,
+    "sha256": "ec1543402aa33baa5e9d8fc5506a5351fc59ff41bc727bb57322a1a5fd49fe19"
+  }
+}
