@@ -49,7 +49,9 @@ def panel(M,view,title,rack=0,hide_body=False,size=(800,420)):
  img=np.full((H,W,3),225,np.uint8);zb=np.full((H,W),1e9,np.float64)
  qa.LIB.render(qa.ptr(S),qa.ptr(cols),ctypes.c_int(len(S)),ctypes.c_int(W),ctypes.c_int(H),qa.ptr(img),qa.ptr(zb))
  im=Image.fromarray(img);dr=ImageDraw.Draw(im)
- dr.text((10,8),title,fill=(0,0,0))
+ from PIL import ImageFont
+ font=ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc',14)
+ dr.text((10,8),'現況（無修改前後對照） | '+title.replace('CURRENT - no before/after comparison | ',''),fill=(0,0,0),font=font)
  if view in ['fl','rl']:
   w=M['wheels'][2 if view=='fl' else 4]
   def proj(y,z):
@@ -75,7 +77,7 @@ def make(name,items,cols=2):
 if __name__=='__main__':
  n=qa.load('near');f=qa.load('far')
  make('overview.png',[
- dict(M=n,view='front',title='NEAR - front / driver left (+X)'),
+ dict(M=n,view='front',title='CURRENT - no before/after comparison | NEAR front / driver left (+X)'),
  dict(M=n,view='rear',title='NEAR - rear / driver right (-X)'),
  dict(M=n,view='side',title='NEAR - driver left (+X), front at left (-Y)'),
  dict(M=f,view='side',title='FAR - driver left (+X), front at left (-Y)')])
