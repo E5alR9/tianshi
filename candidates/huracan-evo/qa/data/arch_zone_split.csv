@@ -1,0 +1,65 @@
+lod,wheel,end_zone_rest_clear_mm,end_zone_part,steer_deg_signed,arch_zone_max_compression_mm,arch_zone_rest_clear_mm,limiting_part
+near,FL 左前,-49.55,m1 paint body,0.0,-22.0,-13.89,m1 paint body
+near,FL 左前,-49.55,m1 paint body,5.0,-29.0,-19.21,m1 paint body
+near,FL 左前,-49.55,m1 paint body,-5.0,-14.0,-8.49,m4 trim
+near,FL 左前,-49.55,m1 paint body,10.0,-34.0,-23.07,m1 paint body
+near,FL 左前,-49.55,m1 paint body,-10.0,-24.0,-14.95,m4 trim
+near,FL 左前,-49.55,m1 paint body,15.0,-34.0,-22.88,m4 trim
+near,FL 左前,-49.55,m1 paint body,-15.0,-30.0,-19.85,m4 trim
+near,FL 左前,-49.55,m1 paint body,20.0,-37.0,-25.05,m4 trim
+near,FL 左前,-49.55,m1 paint body,-20.0,-35.0,-23.27,m4 trim
+near,FL 左前,-49.55,m1 paint body,25.0,not_cleared,-78.19,m19 underbody
+near,FL 左前,-49.55,m1 paint body,-25.0,-37.0,-25.21,m4 trim
+near,FL 左前,-49.55,m1 paint body,30.0,not_cleared,-72.02,m19 underbody
+near,FL 左前,-49.55,m1 paint body,-30.0,-37.0,-25.78,m5 sidewall/liner
+near,FL 左前,-49.55,m1 paint body,34.98,not_cleared,-66.7,m19 underbody
+near,FL 左前,-49.55,m1 paint body,-34.98,-36.0,-25.26,m5 sidewall/liner
+near,FR 右前,-49.55,m1 paint body,0.0,-22.0,-13.89,m1 paint body
+near,FR 右前,-49.55,m1 paint body,5.0,-14.0,-8.49,m4 trim
+near,FR 右前,-49.55,m1 paint body,-5.0,-29.0,-19.21,m1 paint body
+near,FR 右前,-49.55,m1 paint body,10.0,-24.0,-14.95,m4 trim
+near,FR 右前,-49.55,m1 paint body,-10.0,-34.0,-23.07,m1 paint body
+near,FR 右前,-49.55,m1 paint body,15.0,-30.0,-19.85,m4 trim
+near,FR 右前,-49.55,m1 paint body,-15.0,-34.0,-22.88,m4 trim
+near,FR 右前,-49.55,m1 paint body,20.0,-35.0,-23.27,m4 trim
+near,FR 右前,-49.55,m1 paint body,-20.0,-37.0,-25.05,m4 trim
+near,FR 右前,-49.55,m1 paint body,25.0,-37.0,-25.21,m4 trim
+near,FR 右前,-49.55,m1 paint body,-25.0,not_cleared,-78.19,m19 underbody
+near,FR 右前,-49.55,m1 paint body,30.0,-37.0,-25.78,m5 sidewall/liner
+near,FR 右前,-49.55,m1 paint body,-30.0,not_cleared,-72.02,m19 underbody
+near,FR 右前,-49.55,m1 paint body,34.98,-36.0,-25.26,m5 sidewall/liner
+near,FR 右前,-49.55,m1 paint body,-34.98,not_cleared,-66.7,m19 underbody
+near,RL 左後,-43.58,m1 paint body,0.0,-18.0,-10.95,m5 sidewall/liner
+near,RR 右後,-43.58,m1 paint body,0.0,-18.0,-10.95,m5 sidewall/liner
+far,FL 左前,-49.7,m1 paint body,0.0,-30.0,-18.23,m1 paint body
+far,FL 左前,-49.7,m1 paint body,5.0,-29.0,-19.21,m1 paint body
+far,FL 左前,-49.7,m1 paint body,-5.0,-23.0,-13.0,m1 paint body
+far,FL 左前,-49.7,m1 paint body,10.0,-34.0,-23.07,m1 paint body
+far,FL 左前,-49.7,m1 paint body,-10.0,-23.0,-15.14,m4 trim
+far,FL 左前,-49.7,m1 paint body,15.0,-25.0,-18.84,m5 sidewall/liner
+far,FL 左前,-49.7,m1 paint body,-15.0,-27.0,-18.26,m4 trim
+far,FL 左前,-49.7,m1 paint body,20.0,-28.0,-21.48,m5 sidewall/liner
+far,FL 左前,-49.7,m1 paint body,-20.0,-28.0,-20.21,m5 sidewall/liner
+far,FL 左前,-49.7,m1 paint body,25.0,-30.0,-22.9,m5 sidewall/liner
+far,FL 左前,-49.7,m1 paint body,-25.0,-30.0,-22.27,m5 sidewall/liner
+far,FL 左前,-49.7,m1 paint body,30.0,-30.0,-22.97,m5 sidewall/liner
+far,FL 左前,-49.7,m1 paint body,-30.0,-31.0,-23.11,m5 sidewall/liner
+far,FL 左前,-49.7,m1 paint body,34.98,-29.0,-21.41,m5 sidewall/liner
+far,FL 左前,-49.7,m1 paint body,-34.98,-30.0,-22.63,m5 sidewall/liner
+far,FR 右前,-49.7,m1 paint body,0.0,-30.0,-18.23,m1 paint body
+far,FR 右前,-49.7,m1 paint body,5.0,-23.0,-13.0,m1 paint body
+far,FR 右前,-49.7,m1 paint body,-5.0,-29.0,-19.21,m1 paint body
+far,FR 右前,-49.7,m1 paint body,10.0,-23.0,-15.14,m4 trim
+far,FR 右前,-49.7,m1 paint body,-10.0,-34.0,-23.07,m1 paint body
+far,FR 右前,-49.7,m1 paint body,15.0,-27.0,-18.26,m4 trim
+far,FR 右前,-49.7,m1 paint body,-15.0,-25.0,-18.84,m5 sidewall/liner
+far,FR 右前,-49.7,m1 paint body,20.0,-28.0,-20.21,m5 sidewall/liner
+far,FR 右前,-49.7,m1 paint body,-20.0,-28.0,-21.48,m5 sidewall/liner
+far,FR 右前,-49.7,m1 paint body,25.0,-30.0,-22.27,m5 sidewall/liner
+far,FR 右前,-49.7,m1 paint body,-25.0,-30.0,-22.91,m5 sidewall/liner
+far,FR 右前,-49.7,m1 paint body,30.0,-31.0,-23.11,m5 sidewall/liner
+far,FR 右前,-49.7,m1 paint body,-30.0,-30.0,-22.97,m5 sidewall/liner
+far,FR 右前,-49.7,m1 paint body,34.98,-30.0,-22.63,m5 sidewall/liner
+far,FR 右前,-49.7,m1 paint body,-34.98,-29.0,-21.41,m5 sidewall/liner
+far,RL 左後,-44.55,m1 paint body,0.0,-25.0,-14.61,m5 sidewall/liner
+far,RR 右後,-44.55,m1 paint body,0.0,-25.0,-14.61,m5 sidewall/liner

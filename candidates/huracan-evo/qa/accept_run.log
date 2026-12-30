@@ -1,0 +1,24 @@
+repo: /workspace/tianshi/huracan-evo/repo  branch: candidate/huracan-evo-grok  HEAD: be0a986
+== [1] rebuild near/far from source packages and compare SHA256 ==
+IDENTICAL car13-near.bin fac9e35ec3c02ce6d4d75185e9ee9d1307983a0f35774ad6d7e679b4793474b4
+IDENTICAL far13-far.bin e0e468ce2a4bfe8de0d271e4942cbe6a6af8be166c8406a246fd751abbce4b53
+== [2] format ==
+near verts 48223 uniq 48223 tris 57717 uint16 ax [1.31, 1.31, 0.34] groups [0, 1, 2, 3, 4, 5, 6, 7, 8] plate {'vertices': 8, 'triangles': 4} zeroN 0 degen 0 badIdx 0 role12 264 bbox [2.1344, 4.5023, 1.1665]
+far verts 8925 uniq 8925 tris 15681 uint16 ax [1.31, 1.31, 0.34] groups [0, 1, 2, 3, 4, 5, 6, 7, 8] plate {'vertices': 8, 'triangles': 4} zeroN 16 degen 0 badIdx 0 role12 56 bbox [2.1294, 4.502, 1.1627]
+== inventory / dimensions ==
+== [3] tyre vs body: static profile, dynamic envelope, end/arch split ==
+REUSE=1: reusing data/*.json from the previous full run
+== [4] mechanical parts ==
+== tables ==
+== summary ==
+[2] near: role12 on rotating groups ['g1', 'g2', 'g3', 'g4']; role12 on caliper groups ['g5', 'g6', 'g7', 'g8']
+[2] near: verts 48223 tris 57717 uint16 ax [1.31, 1.31, 0.34] groups [0, 1, 2, 3, 4, 5, 6, 7, 8] plate {'vertices': 8, 'triangles': 4} zeroN 0 degen 0 badIdx 0 role12 verts 264
+[2] far: role12 on rotating groups ['g1', 'g2', 'g3', 'g4']; role12 on caliper groups ['g5', 'g6', 'g7', 'g8']
+[2] far: verts 8925 tris 15681 uint16 ax [1.31, 1.31, 0.34] groups [0, 1, 2, 3, 4, 5, 6, 7, 8] plate {'vertices': 8, 'triangles': 4} zeroN 16 degen 0 badIdx 0 role12 verts 56
+[3] tyre-vs-body poses 64, poses with contact 64
+[4] rotating-vs-fixed contact poses 552
+1_rebuild_identical PASS
+2_format FAIL
+3_tyre_body FAIL
+4_mechanical FAIL
+ACCEPT_DONE

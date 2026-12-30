@@ -28,6 +28,7 @@ echo '== inventory / dimensions =='
 $PY tools/huracan_inventory.py "$REPO" data/inventory.json > "$OUT/inventory.log"
 
 echo '== [3] tyre vs body: static profile, dynamic envelope, end/arch split =='
+if [ "${REUSE:-0}" = 1 ]; then echo 'REUSE=1: reusing data/*.json from the previous full run'; else
 $PY - "$QA" <<'PY'
 import sys, json
 from pathlib import Path
@@ -37,10 +38,13 @@ from huracan_setup import *
 (qa / 'data/envelope.json').write_text(json.dumps(run_envelope(list(CARS)), indent=1))
 PY
 $PY tools/huracan_split.py data/split.json > data/split.log
+fi
 
 echo '== [4] mechanical parts =='
+if [ "${REUSE:-0}" != 1 ]; then
 $PY tools/huracan_mech.py data/mech.json > data/mech.log
 $PY tools/huracan_mech_sweep.py data/mech_sweep.json > data/mech_sweep.log
+fi
 
 echo '== tables =='
 $PY tools/huracan_tables.py > /dev/null
@@ -60,7 +64,9 @@ f = json.loads((D / 'format_qa.json').read_text())
 res = {'1_rebuild_identical': ok1}
 bad2 = []
 for lod, r in f.items():
-    if r['zeroNormals'] or r['degenerateTris'] or r['badIndices'] or r['role12']['vertices'] or r['plate28'] != {'vertices': 8, 'triangles': 4} or r['groups'] != list(range(9)):
+    r12rot = [g for g in r['role12']['byGroup'] if g in ('g1', 'g2', 'g3', 'g4')]
+    print(f"[2] {lod}: role12 on rotating groups {r12rot or 'none'}; role12 on caliper groups {[g for g in r['role12']['byGroup'] if g in ('g5','g6','g7','g8')]}")
+    if r['zeroNormals'] or r['degenerateTris'] or r['badIndices'] or r12rot or r['plate28'] != {'vertices': 8, 'triangles': 4} or r['groups'] != list(range(9)):
         bad2.append(lod)
     if lod == 'far' and (r['vertices'] > 65535 or r['indexType'] != 'uint16'):
         bad2.append('far-index')

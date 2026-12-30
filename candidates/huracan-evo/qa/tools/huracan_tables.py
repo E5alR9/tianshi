@@ -30,7 +30,7 @@ for lod in ('near', 'far'):
     r = fmt[lod]
     rows.append([lod, r['vertices'], r['uniqueVertexRecords'], r['triangles'], r['indexType'], '/'.join(map(str, r['headerAx'])),
                  ','.join(map(str, r['groups'])), f"{r['plate28']['vertices']} 頂點/{r['plate28']['triangles']} 面",
-                 r['zeroNormals'], r['degenerateTris'], r['badIndices'], r['role12']['vertices'], r['bytes'], r['sha256'][:16]])
+                 r['zeroNormals'], r['degenerateTris'], r['badIndices'], ('role12 groups ' + ','.join(sorted(r['role12']['byGroup']))), r['bytes'], r['sha256'][:16]])
 H = ['LOD', '頂點', '唯一頂點記錄', '三角面', '索引', 'header ax (前/後/輪心高, m)', 'groups', '車牌 role28', '零/短法線', '退化面', '壞索引', 'role12 頂點', 'bytes', 'sha256 前16']
 table(H, rows); writecsv('format.csv', H, rows)
 

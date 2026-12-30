@@ -1,0 +1,65 @@
+lod,wheel,steer_deg_signed,max_compression_before_contact_mm,clearance_at_pose_mm,limiting_part,limiting_angle_deg,x,y,z
+near,FL 左前,0.0,not_cleared_within_-80mm_droop,-49.55,m1 paint body,177.4,-0.949,-1.602,0.353
+near,FL 左前,5.0,not_cleared_within_-80mm_droop,-54.21,m1 paint body,178.4,-0.914,-1.608,0.348
+near,FL 左前,-5.0,not_cleared_within_-80mm_droop,-40.56,m1 paint body,173.2,-0.944,-1.603,0.375
+near,FL 左前,10.0,not_cleared_within_-80mm_droop,-57.86,m5 sidewall/liner,-178.1,-0.785,-1.622,0.33
+near,FL 左前,-10.0,not_cleared_within_-80mm_droop,-43.66,m5 sidewall/liner,175.7,-0.785,-1.621,0.364
+near,FL 左前,15.0,not_cleared_within_-80mm_droop,-59.86,m5 sidewall/liner,-178.1,-0.785,-1.622,0.33
+near,FL 左前,-15.0,not_cleared_within_-80mm_droop,-51.05,m5 sidewall/liner,175.7,-0.785,-1.621,0.364
+near,FL 左前,20.0,not_cleared_within_-80mm_droop,-59.44,m5 sidewall/liner,175.7,-0.785,-1.621,0.364
+near,FL 左前,-20.0,not_cleared_within_-80mm_droop,-56.26,m5 sidewall/liner,175.7,-0.785,-1.621,0.364
+near,FL 左前,25.0,not_cleared_within_-80mm_droop,-78.19,m19 underbody,-118.4,-0.218,-1.423,0.13
+near,FL 左前,-25.0,not_cleared_within_-80mm_droop,-59.26,m5 sidewall/liner,-178.1,-0.785,-1.622,0.33
+near,FL 左前,30.0,not_cleared_within_-80mm_droop,-72.02,m19 underbody,-118.4,-0.218,-1.423,0.13
+near,FL 左前,-30.0,not_cleared_within_-80mm_droop,-59.93,m5 sidewall/liner,-178.1,-0.785,-1.622,0.33
+near,FL 左前,34.98,not_cleared_within_-80mm_droop,-66.7,m19 underbody,-118.4,-0.218,-1.423,0.13
+near,FL 左前,-34.98,not_cleared_within_-80mm_droop,-58.02,m5 sidewall/liner,-178.1,-0.785,-1.622,0.33
+near,FR 右前,0.0,not_cleared_within_-80mm_droop,-49.55,m1 paint body,177.4,0.949,-1.602,0.353
+near,FR 右前,5.0,not_cleared_within_-80mm_droop,-40.56,m1 paint body,173.2,0.944,-1.603,0.375
+near,FR 右前,-5.0,not_cleared_within_-80mm_droop,-54.21,m1 paint body,178.4,0.914,-1.608,0.348
+near,FR 右前,10.0,not_cleared_within_-80mm_droop,-43.66,m5 sidewall/liner,175.7,0.785,-1.621,0.364
+near,FR 右前,-10.0,not_cleared_within_-80mm_droop,-57.86,m5 sidewall/liner,-178.1,0.785,-1.622,0.33
+near,FR 右前,15.0,not_cleared_within_-80mm_droop,-51.05,m5 sidewall/liner,175.7,0.785,-1.621,0.364
+near,FR 右前,-15.0,not_cleared_within_-80mm_droop,-59.86,m5 sidewall/liner,-178.1,0.785,-1.622,0.33
+near,FR 右前,20.0,not_cleared_within_-80mm_droop,-56.26,m5 sidewall/liner,175.7,0.785,-1.621,0.364
+near,FR 右前,-20.0,not_cleared_within_-80mm_droop,-59.44,m5 sidewall/liner,175.7,0.785,-1.621,0.364
+near,FR 右前,25.0,not_cleared_within_-80mm_droop,-59.26,m5 sidewall/liner,-178.1,0.785,-1.622,0.33
+near,FR 右前,-25.0,not_cleared_within_-80mm_droop,-78.19,m19 underbody,-118.4,-0.218,-1.423,0.13
+near,FR 右前,30.0,not_cleared_within_-80mm_droop,-59.93,m5 sidewall/liner,-178.1,0.785,-1.622,0.33
+near,FR 右前,-30.0,not_cleared_within_-80mm_droop,-72.02,m19 underbody,-118.4,-0.218,-1.423,0.13
+near,FR 右前,34.98,not_cleared_within_-80mm_droop,-58.02,m5 sidewall/liner,-178.1,0.785,-1.622,0.33
+near,FR 右前,-34.98,not_cleared_within_-80mm_droop,-66.7,m19 underbody,-118.4,-0.218,-1.423,0.13
+near,RL 左後,0.0,not_cleared_within_-80mm_droop,-43.58,m1 paint body,-0.6,-0.925,1.61,0.337
+near,RR 右後,0.0,not_cleared_within_-80mm_droop,-43.58,m1 paint body,-0.6,0.925,1.61,0.337
+far,FL 左前,0.0,not_cleared_within_-80mm_droop,-49.7,m1 paint body,166.6,-0.94,-1.599,0.409
+far,FL 左前,5.0,not_cleared_within_-80mm_droop,-53.84,m1 paint body,-171.1,-0.938,-1.606,0.294
+far,FL 左前,-5.0,not_cleared_within_-80mm_droop,-40.58,m1 paint body,166.6,-0.94,-1.599,0.409
+far,FL 左前,10.0,not_cleared_within_-80mm_droop,-58.75,m5 sidewall/liner,175.7,-0.785,-1.62,0.363
+far,FL 左前,-10.0,not_cleared_within_-80mm_droop,-44.28,m5 sidewall/liner,175.7,-0.785,-1.62,0.363
+far,FL 左前,15.0,not_cleared_within_-80mm_droop,-60.77,m5 sidewall/liner,175.7,-0.785,-1.62,0.363
+far,FL 左前,-15.0,not_cleared_within_-80mm_droop,-51.74,m5 sidewall/liner,175.7,-0.785,-1.62,0.363
+far,FL 左前,20.0,not_cleared_within_-80mm_droop,-60.36,m5 sidewall/liner,175.7,-0.785,-1.62,0.363
+far,FL 左前,-20.0,not_cleared_within_-80mm_droop,-57.03,m5 sidewall/liner,175.7,-0.785,-1.62,0.363
+far,FL 左前,25.0,not_cleared_within_-80mm_droop,-57.22,m5 sidewall/liner,175.7,-0.785,-1.62,0.363
+far,FL 左前,-25.0,not_cleared_within_-80mm_droop,-60.11,m5 sidewall/liner,175.7,-0.785,-1.62,0.363
+far,FL 左前,30.0,not_cleared_within_-80mm_droop,-50.89,m5 sidewall/liner,175.7,-0.785,-1.62,0.363
+far,FL 左前,-30.0,not_cleared_within_-80mm_droop,-60.87,m5 sidewall/liner,175.7,-0.785,-1.62,0.363
+far,FL 左前,34.98,not_cleared_within_-80mm_droop,-40.71,m5 sidewall/liner,175.7,-0.785,-1.62,0.363
+far,FL 左前,-34.98,not_cleared_within_-80mm_droop,-59.06,m5 sidewall/liner,175.7,-0.785,-1.62,0.363
+far,FR 右前,0.0,not_cleared_within_-80mm_droop,-49.7,m1 paint body,166.6,0.94,-1.599,0.409
+far,FR 右前,5.0,not_cleared_within_-80mm_droop,-40.58,m1 paint body,166.6,0.94,-1.599,0.409
+far,FR 右前,-5.0,not_cleared_within_-80mm_droop,-53.84,m1 paint body,-171.1,0.938,-1.606,0.294
+far,FR 右前,10.0,not_cleared_within_-80mm_droop,-44.28,m5 sidewall/liner,175.7,0.785,-1.62,0.363
+far,FR 右前,-10.0,not_cleared_within_-80mm_droop,-58.75,m5 sidewall/liner,175.7,0.785,-1.62,0.363
+far,FR 右前,15.0,not_cleared_within_-80mm_droop,-51.74,m5 sidewall/liner,175.7,0.785,-1.62,0.363
+far,FR 右前,-15.0,not_cleared_within_-80mm_droop,-60.77,m5 sidewall/liner,175.7,0.785,-1.62,0.363
+far,FR 右前,20.0,not_cleared_within_-80mm_droop,-57.03,m5 sidewall/liner,175.7,0.785,-1.62,0.363
+far,FR 右前,-20.0,not_cleared_within_-80mm_droop,-60.36,m5 sidewall/liner,175.7,0.785,-1.62,0.363
+far,FR 右前,25.0,not_cleared_within_-80mm_droop,-60.11,m5 sidewall/liner,175.7,0.785,-1.62,0.363
+far,FR 右前,-25.0,not_cleared_within_-80mm_droop,-57.22,m5 sidewall/liner,175.7,0.785,-1.62,0.363
+far,FR 右前,30.0,not_cleared_within_-80mm_droop,-60.87,m5 sidewall/liner,175.7,0.785,-1.62,0.363
+far,FR 右前,-30.0,not_cleared_within_-80mm_droop,-50.89,m5 sidewall/liner,175.7,0.785,-1.62,0.363
+far,FR 右前,34.98,not_cleared_within_-80mm_droop,-59.07,m5 sidewall/liner,175.7,0.785,-1.62,0.363
+far,FR 右前,-34.98,not_cleared_within_-80mm_droop,-40.71,m5 sidewall/liner,175.7,0.785,-1.62,0.363
+far,RL 左後,0.0,not_cleared_within_-80mm_droop,-44.55,m1 paint body,-2.3,-0.941,1.607,0.328
+far,RR 右後,0.0,not_cleared_within_-80mm_droop,-44.55,m1 paint body,-2.3,0.941,1.607,0.328

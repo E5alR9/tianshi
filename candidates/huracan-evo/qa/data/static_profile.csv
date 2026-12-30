@@ -1,0 +1,153 @@
+lod,wheel,angle_deg,lip_gap_mm,lip_part,well_gap_mm,well_part
+near,FL 左前,0,28.9,m5 sidewall/liner,28.6,m5 sidewall/liner
+near,FL 左前,10,26.9,m5 sidewall/liner,26.2,m5 sidewall/liner
+near,FL 左前,20,25.1,m5 sidewall/liner,24.1,m5 sidewall/liner
+near,FL 左前,30,23.5,m5 sidewall/liner,21.7,m5 sidewall/liner
+near,FL 左前,40,21.6,m5 sidewall/liner,19.8,m5 sidewall/liner
+near,FL 左前,50,20.3,m5 sidewall/liner,18.4,m5 sidewall/liner
+near,FL 左前,60,19.1,m5 sidewall/liner,17.0,m5 sidewall/liner
+near,FL 左前,70,18.3,m5 sidewall/liner,-2.2,m1 paint body
+near,FL 左前,80,17.9,m5 sidewall/liner,-9.2,m1 paint body
+near,FL 左前,90,17.9,m5 sidewall/liner,15.5,m5 sidewall/liner
+near,FL 左前,100,17.9,m5 sidewall/liner,15.6,m5 sidewall/liner
+near,FL 左前,110,17.1,m5 sidewall/liner,15.6,m5 sidewall/liner
+near,FL 左前,120,9.2,m5 sidewall/liner,9.2,m5 sidewall/liner
+near,FL 左前,130,-4.8,m5 sidewall/liner,-4.8,m5 sidewall/liner
+near,FL 左前,140,-21.0,m1 paint body,-21.0,m1 paint body
+near,FL 左前,150,-35.3,m1 paint body,-35.3,m1 paint body
+near,FL 左前,160,-44.6,m1 paint body,-44.6,m1 paint body
+near,FL 左前,170,-49.0,m1 paint body,-49.0,m1 paint body
+near,FL 左前,180,-49.8,m1 paint body,-49.8,m1 paint body
+near,FR 右前,0,28.9,m5 sidewall/liner,28.6,m5 sidewall/liner
+near,FR 右前,10,26.9,m5 sidewall/liner,26.2,m5 sidewall/liner
+near,FR 右前,20,25.1,m5 sidewall/liner,24.1,m5 sidewall/liner
+near,FR 右前,30,23.5,m5 sidewall/liner,21.7,m5 sidewall/liner
+near,FR 右前,40,21.6,m5 sidewall/liner,19.8,m5 sidewall/liner
+near,FR 右前,50,20.3,m5 sidewall/liner,18.4,m5 sidewall/liner
+near,FR 右前,60,19.1,m5 sidewall/liner,17.0,m5 sidewall/liner
+near,FR 右前,70,18.3,m5 sidewall/liner,-2.2,m1 paint body
+near,FR 右前,80,17.9,m5 sidewall/liner,-9.2,m1 paint body
+near,FR 右前,90,17.9,m5 sidewall/liner,15.5,m5 sidewall/liner
+near,FR 右前,100,17.9,m5 sidewall/liner,15.6,m5 sidewall/liner
+near,FR 右前,110,17.1,m5 sidewall/liner,15.6,m5 sidewall/liner
+near,FR 右前,120,9.2,m5 sidewall/liner,9.2,m5 sidewall/liner
+near,FR 右前,130,-4.8,m5 sidewall/liner,-4.8,m5 sidewall/liner
+near,FR 右前,140,-21.0,m1 paint body,-21.0,m1 paint body
+near,FR 右前,150,-35.3,m1 paint body,-35.3,m1 paint body
+near,FR 右前,160,-44.6,m1 paint body,-44.6,m1 paint body
+near,FR 右前,170,-49.0,m1 paint body,-49.0,m1 paint body
+near,FR 右前,180,-49.8,m1 paint body,-49.8,m1 paint body
+near,RL 左後,0,-43.3,m1 paint body,-43.3,m1 paint body
+near,RL 左後,10,-41.5,m1 paint body,-41.5,m1 paint body
+near,RL 左後,20,-35.5,m1 paint body,-35.5,m1 paint body
+near,RL 左後,30,-26.2,m1 paint body,-26.2,m1 paint body
+near,RL 左後,40,-14.6,m5 sidewall/liner,-14.6,m5 sidewall/liner
+near,RL 左後,50,-2.2,m5 sidewall/liner,-2.2,m5 sidewall/liner
+near,RL 左後,60,9.2,m5 sidewall/liner,9.2,m5 sidewall/liner
+near,RL 左後,70,15.7,m5 sidewall/liner,14.0,m5 sidewall/liner
+near,RL 左後,80,17.3,m5 sidewall/liner,15.0,m5 sidewall/liner
+near,RL 左後,90,17.3,m5 sidewall/liner,15.0,m5 sidewall/liner
+near,RL 左後,100,17.3,m5 sidewall/liner,15.0,m5 sidewall/liner
+near,RL 左後,110,17.8,m5 sidewall/liner,15.5,m5 sidewall/liner
+near,RL 左後,120,18.6,m5 sidewall/liner,16.5,m5 sidewall/liner
+near,RL 左後,130,19.8,m5 sidewall/liner,18.0,m5 sidewall/liner
+near,RL 左後,140,21.6,m5 sidewall/liner,19.4,m5 sidewall/liner
+near,RL 左後,150,23.2,m5 sidewall/liner,21.4,m5 sidewall/liner
+near,RL 左後,160,24.9,m5 sidewall/liner,23.5,m5 sidewall/liner
+near,RL 左後,170,26.7,m5 sidewall/liner,25.9,m5 sidewall/liner
+near,RL 左後,180,28.8,m5 sidewall/liner,28.5,m5 sidewall/liner
+near,RR 右後,0,-43.3,m1 paint body,-43.3,m1 paint body
+near,RR 右後,10,-41.5,m1 paint body,-41.5,m1 paint body
+near,RR 右後,20,-35.5,m1 paint body,-35.5,m1 paint body
+near,RR 右後,30,-26.2,m1 paint body,-26.2,m1 paint body
+near,RR 右後,40,-14.6,m5 sidewall/liner,-14.6,m5 sidewall/liner
+near,RR 右後,50,-2.2,m5 sidewall/liner,-2.2,m5 sidewall/liner
+near,RR 右後,60,9.2,m5 sidewall/liner,9.2,m5 sidewall/liner
+near,RR 右後,70,15.7,m5 sidewall/liner,14.0,m5 sidewall/liner
+near,RR 右後,80,17.3,m5 sidewall/liner,15.0,m5 sidewall/liner
+near,RR 右後,90,17.3,m5 sidewall/liner,15.0,m5 sidewall/liner
+near,RR 右後,100,17.3,m5 sidewall/liner,15.0,m5 sidewall/liner
+near,RR 右後,110,17.8,m5 sidewall/liner,15.5,m5 sidewall/liner
+near,RR 右後,120,18.6,m5 sidewall/liner,16.5,m5 sidewall/liner
+near,RR 右後,130,19.8,m5 sidewall/liner,18.0,m5 sidewall/liner
+near,RR 右後,140,21.6,m5 sidewall/liner,19.4,m5 sidewall/liner
+near,RR 右後,150,23.2,m5 sidewall/liner,21.4,m5 sidewall/liner
+near,RR 右後,160,24.9,m5 sidewall/liner,23.5,m5 sidewall/liner
+near,RR 右後,170,26.7,m5 sidewall/liner,25.9,m5 sidewall/liner
+near,RR 右後,180,28.8,m5 sidewall/liner,28.5,m5 sidewall/liner
+far,FL 左前,0,27.4,m5 sidewall/liner,27.2,m5 sidewall/liner
+far,FL 左前,10,25.5,m5 sidewall/liner,24.7,m5 sidewall/liner
+far,FL 左前,20,23.6,m5 sidewall/liner,22.6,m5 sidewall/liner
+far,FL 左前,30,22.0,m5 sidewall/liner,20.3,m5 sidewall/liner
+far,FL 左前,40,19.4,m5 sidewall/liner,17.8,m5 sidewall/liner
+far,FL 左前,50,18.0,m5 sidewall/liner,16.2,m5 sidewall/liner
+far,FL 左前,60,16.9,m5 sidewall/liner,15.5,m5 sidewall/liner
+far,FL 左前,70,16.8,m5 sidewall/liner,-1.0,m1 paint body
+far,FL 左前,80,16.4,m5 sidewall/liner,-8.0,m1 paint body
+far,FL 左前,90,16.4,m5 sidewall/liner,14.1,m5 sidewall/liner
+far,FL 左前,100,16.4,m5 sidewall/liner,14.1,m5 sidewall/liner
+far,FL 左前,110,16.1,m5 sidewall/liner,15.0,m5 sidewall/liner
+far,FL 左前,120,9.2,m5 sidewall/liner,9.2,m5 sidewall/liner
+far,FL 左前,130,-4.6,m5 sidewall/liner,-4.6,m5 sidewall/liner
+far,FL 左前,140,-19.8,m5 sidewall/liner,-19.8,m5 sidewall/liner
+far,FL 左前,150,-34.0,m1 paint body,-34.0,m1 paint body
+far,FL 左前,160,-44.6,m1 paint body,-44.6,m1 paint body
+far,FL 左前,170,-49.6,m1 paint body,-49.6,m1 paint body
+far,FL 左前,180,-49.8,m1 paint body,-49.8,m1 paint body
+far,FR 右前,0,27.4,m5 sidewall/liner,27.2,m5 sidewall/liner
+far,FR 右前,10,25.5,m5 sidewall/liner,24.7,m5 sidewall/liner
+far,FR 右前,20,23.6,m5 sidewall/liner,22.6,m5 sidewall/liner
+far,FR 右前,30,22.0,m5 sidewall/liner,20.3,m5 sidewall/liner
+far,FR 右前,40,19.4,m5 sidewall/liner,17.8,m5 sidewall/liner
+far,FR 右前,50,18.0,m5 sidewall/liner,16.2,m5 sidewall/liner
+far,FR 右前,60,16.9,m5 sidewall/liner,15.5,m5 sidewall/liner
+far,FR 右前,70,16.8,m5 sidewall/liner,-1.0,m1 paint body
+far,FR 右前,80,16.4,m5 sidewall/liner,-8.0,m1 paint body
+far,FR 右前,90,16.4,m5 sidewall/liner,14.1,m5 sidewall/liner
+far,FR 右前,100,16.4,m5 sidewall/liner,14.1,m5 sidewall/liner
+far,FR 右前,110,16.1,m5 sidewall/liner,15.0,m5 sidewall/liner
+far,FR 右前,120,9.2,m5 sidewall/liner,9.2,m5 sidewall/liner
+far,FR 右前,130,-4.6,m5 sidewall/liner,-4.6,m5 sidewall/liner
+far,FR 右前,140,-19.8,m5 sidewall/liner,-19.8,m5 sidewall/liner
+far,FR 右前,150,-34.0,m1 paint body,-34.0,m1 paint body
+far,FR 右前,160,-44.6,m1 paint body,-44.6,m1 paint body
+far,FR 右前,170,-49.6,m1 paint body,-49.6,m1 paint body
+far,FR 右前,180,-49.8,m1 paint body,-49.8,m1 paint body
+far,RL 左後,0,-44.4,m1 paint body,-44.4,m1 paint body
+far,RL 左後,10,-43.3,m1 paint body,-43.3,m1 paint body
+far,RL 左後,20,-35.8,m5 sidewall/liner,-35.8,m5 sidewall/liner
+far,RL 左後,30,-26.6,m5 sidewall/liner,-26.6,m5 sidewall/liner
+far,RL 左後,40,-14.6,m5 sidewall/liner,-14.6,m5 sidewall/liner
+far,RL 左後,50,-1.6,m5 sidewall/liner,-1.6,m5 sidewall/liner
+far,RL 左後,60,9.1,m5 sidewall/liner,9.0,m5 sidewall/liner
+far,RL 左後,70,15.1,m5 sidewall/liner,13.5,m5 sidewall/liner
+far,RL 左後,80,15.8,m5 sidewall/liner,13.5,m5 sidewall/liner
+far,RL 左後,90,15.8,m5 sidewall/liner,13.5,m5 sidewall/liner
+far,RL 左後,100,15.8,m5 sidewall/liner,13.5,m5 sidewall/liner
+far,RL 左後,110,16.5,m5 sidewall/liner,14.9,m5 sidewall/liner
+far,RL 左後,120,16.1,m5 sidewall/liner,14.2,m5 sidewall/liner
+far,RL 左後,130,17.6,m5 sidewall/liner,15.8,m5 sidewall/liner
+far,RL 左後,140,19.0,m5 sidewall/liner,17.4,m5 sidewall/liner
+far,RL 左後,150,21.6,m5 sidewall/liner,20.0,m5 sidewall/liner
+far,RL 左後,160,23.3,m5 sidewall/liner,22.1,m5 sidewall/liner
+far,RL 左後,170,25.4,m5 sidewall/liner,24.4,m5 sidewall/liner
+far,RL 左後,180,27.4,m5 sidewall/liner,27.4,m5 sidewall/liner
+far,RR 右後,0,-44.4,m1 paint body,-44.4,m1 paint body
+far,RR 右後,10,-43.3,m1 paint body,-43.3,m1 paint body
+far,RR 右後,20,-35.8,m5 sidewall/liner,-35.8,m5 sidewall/liner
+far,RR 右後,30,-26.6,m5 sidewall/liner,-26.6,m5 sidewall/liner
+far,RR 右後,40,-14.6,m5 sidewall/liner,-14.6,m5 sidewall/liner
+far,RR 右後,50,-1.6,m5 sidewall/liner,-1.6,m5 sidewall/liner
+far,RR 右後,60,9.1,m5 sidewall/liner,9.0,m5 sidewall/liner
+far,RR 右後,70,15.1,m5 sidewall/liner,13.5,m5 sidewall/liner
+far,RR 右後,80,15.8,m5 sidewall/liner,13.5,m5 sidewall/liner
+far,RR 右後,90,15.8,m5 sidewall/liner,13.5,m5 sidewall/liner
+far,RR 右後,100,15.8,m5 sidewall/liner,13.5,m5 sidewall/liner
+far,RR 右後,110,16.5,m5 sidewall/liner,14.9,m5 sidewall/liner
+far,RR 右後,120,16.1,m5 sidewall/liner,14.2,m5 sidewall/liner
+far,RR 右後,130,17.6,m5 sidewall/liner,15.8,m5 sidewall/liner
+far,RR 右後,140,19.0,m5 sidewall/liner,17.4,m5 sidewall/liner
+far,RR 右後,150,21.6,m5 sidewall/liner,20.0,m5 sidewall/liner
+far,RR 右後,160,23.3,m5 sidewall/liner,22.1,m5 sidewall/liner
+far,RR 右後,170,25.4,m5 sidewall/liner,24.4,m5 sidewall/liner
+far,RR 右後,180,27.4,m5 sidewall/liner,27.4,m5 sidewall/liner
