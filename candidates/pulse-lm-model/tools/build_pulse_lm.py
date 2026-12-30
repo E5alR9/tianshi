@@ -279,12 +279,12 @@ def build_wheel_and_caliper(g, ax, mats, wheel_col, cal_col, detail="near"):
     bm_disc = bmesh.new()
     xd0, xd1 = min(sign * 0.948, sign * 0.976), max(sign * 0.948, sign * 0.976)
     add_cylinder_ring(bm_disc, xd0, xd1, 0.130, 0.204, cy, cz, segs_disc)
-    bm_to_obj(f"wheel_{wname}_brake_disc_m11", bm_disc, 11, g, mats, wheel_col, smooth=True)
+    bm_to_obj(f"wheel_{wname}_brake_disc_m11", bm_disc, 11, g, mats, wheel_col, smooth=False)
 
     bm_hat = bmesh.new()
     xht0, xht1 = min(sign * 0.944, sign * 0.992), max(sign * 0.944, sign * 0.992)
     add_cylinder_ring(bm_hat, xht0, xht1, 0.050, 0.132, cy, cz, segs_hub)
-    bm_to_obj(f"wheel_{wname}_rotor_hat_m3", bm_hat, 3, g, mats, wheel_col, smooth=True)
+    bm_to_obj(f"wheel_{wname}_rotor_hat_m3", bm_hat, 3, g, mats, wheel_col, smooth=False)
 
     # 5. Sculpted 6-piston monoblock brake caliper (groups 5-8, FIXED, role 12!)
     # Placed at rear side of hub (+Y relative to hub), straddling rotor at x in [0.934, 0.994]
@@ -409,84 +409,28 @@ def build_interior(mats, int_col, detail="near"):
 
 
 def build_body_refinements(M, mats, ref_col, detail="near"):
-    """Add crisp canopy window frame, panel seams, aero strakes, exhaust tips, and FIA rain light.
-    NEVER touches or raises any wheel-arch opening."""
-    # 1. Clean side-window lower frame / seal (role 4 carbon) to mask sawtooth glass/paint seam
-    bm_frame = bmesh.new()
-    # Profile points along lower edge of role 2 canopy glass (verified from car8.bin glass bounds)
-    side_pts = [
-        (-1.12, 0.45, 0.545),
-        (-0.85, 0.505, 0.560),
-        (-0.55, 0.538, 0.590),
-        (-0.20, 0.550, 0.655),
-        (0.15,  0.546, 0.720),
-        (0.45,  0.538, 0.760),
-        (0.66,  0.515, 0.780),
-    ]
-    r_trim = 0.014
-    segs = 8 if detail == "near" else 6
-    for s in (-1.0, 1.0):
-        for i in range(len(side_pts) - 1):
-            y0, x0, z0 = side_pts[i]
-            y1, x1, z1 = side_pts[i + 1]
-            add_tube_segment(bm_frame, (s * x0, y0, z0), (s * x1, y1, z1), r_trim, segs)
-    # Windshield base cowl strip
-    add_tube_segment(bm_frame, (-0.43, -1.14, 0.540), (0.43, -1.14, 0.540), 0.015, segs)
-    bm_to_obj("body_canopy_window_frame_m4", bm_frame, 4, 0, mats, ref_col, smooth=True)
-
-    # 2. Rear diffuser vertical aero strakes (role 4 carbon, strictly behind rear wheels y in [2.16, 2.37])
+    """Add crisp rear diffuser aero strakes, central FIA rain light + carbon bezel,
+    and subtle door panel shutlines. NEVER raises or alters any wheel-arch opening."""
+    # 1. Rear diffuser vertical aero strakes (role 4 carbon, strictly inside rear diffuser y in [2.18, 2.36])
     bm_aero = bmesh.new()
-    for sx in (-0.64, -0.42, -0.18, 0.18, 0.42, 0.64):
-        add_box(bm_aero, sx, 2.27, 0.105, 0.014, 0.20, 0.11)
-    # Front splitter vertical endplate winglets (strictly ahead of front wheels y in [-2.52, -2.30])
-    for s in (-1.0, 1.0):
-        add_box(bm_aero, s * 1.08, -2.41, 0.105, 0.016, 0.20, 0.11)
-    # FIA rain light carbon bezel at rear center (x=0, y=2.378, z=0.32)
-    add_box(bm_aero, 0.0, 2.374, 0.315, 0.076, 0.022, 0.095)
-    bm_to_obj("body_aero_diffuser_endplates_m4", bm_aero, 4, 0, mats, ref_col, smooth=False)
+    for sx in (-0.62, -0.40, -0.18, 0.18, 0.40, 0.62):
+        add_box(bm_aero, sx, 2.27, 0.105, 0.012, 0.18, 0.105)
+    # FIA rain light carbon bezel at rear center (x=0, y=2.374, z=0.315)
+    add_box(bm_aero, 0.0, 2.374, 0.315, 0.072, 0.020, 0.090)
+    bm_to_obj("body_aero_diffuser_strakes_m4", bm_aero, 4, 0, mats, ref_col, smooth=False)
 
-    # 3. Central FIA endurance rear rain light (role 9 LED)
+    # 2. Central FIA endurance rear rain light (role 9 LED)
     bm_rain = bmesh.new()
-    add_box(bm_rain, 0.0, 2.382, 0.315, 0.052, 0.012, 0.072)
+    add_box(bm_rain, 0.0, 2.382, 0.315, 0.048, 0.010, 0.068)
     bm_to_obj("lights_fia_rain_light_m9", bm_rain, 9, 0, mats, ref_col, smooth=False)
 
-    # 4. Twin machined metallic exhaust tips flanking rear plate (role 6 bright metal + role 16 dark bore)
-    bm_ex = bmesh.new()
-    bm_bore = bmesh.new()
-    ex_segs = 20 if detail == "near" else 12
-    for s in (-1.0, 1.0):
-        ex_x = s * 0.345
-        ex_y0, ex_y1 = 2.335, 2.384
-        ex_z = 0.455
-        # Build cylinder along Y
-        ring0_i, ring0_o, ring1_i, ring1_o = [], [], [], []
-        for i in range(ex_segs):
-            a = 2.0 * math.pi * i / ex_segs
-            ca, sa = math.cos(a), math.sin(a)
-            ring0_i.append(bm_ex.verts.new((ex_x + 0.044 * ca, ex_y0, ex_z + 0.044 * sa)))
-            ring0_o.append(bm_ex.verts.new((ex_x + 0.054 * ca, ex_y0, ex_z + 0.054 * sa)))
-            ring1_i.append(bm_ex.verts.new((ex_x + 0.044 * ca, ex_y1, ex_z + 0.044 * sa)))
-            ring1_o.append(bm_ex.verts.new((ex_x + 0.054 * ca, ex_y1, ex_z + 0.054 * sa)))
-        for i in range(ex_segs):
-            j = (i + 1) % ex_segs
-            bm_ex.faces.new((ring0_o[i], ring0_o[j], ring1_o[j], ring1_o[i]))
-            bm_ex.faces.new((ring0_i[j], ring0_i[i], ring1_i[i], ring1_i[j]))
-            bm_ex.faces.new((ring1_i[i], ring1_o[i], ring1_o[j], ring1_i[j]))
-        # Dark inner bore disc
-        add_box(bm_bore, ex_x, ex_y0 + 0.008, ex_z, 0.082, 0.012, 0.082)
-    bm_to_obj("body_exhaust_tips_m6", bm_ex, 6, 0, mats, ref_col, smooth=True)
-    bm_to_obj("body_exhaust_bore_m16", bm_bore, 16, 0, mats, ref_col, smooth=False)
-
     if detail == "near":
-        # 5. Subtle recessed panel split lines (door & engine cover shutlines, strictly outside wheel arches)
+        # 3. Subtle recessed door shutlines strictly outside wheel arches
         bm_seam = bmesh.new()
         for s in (-1.0, 1.0):
-            # Vertical door rear shutline along sidepod (y = +0.58, well ahead of rear arch)
-            add_tube_segment(bm_seam, (s * 0.94, 0.58, 0.24), (s * 0.88, 0.58, 0.62), 0.0045, 6)
-            # Front door / fender shutline (y = -0.82, well behind front arch)
-            add_tube_segment(bm_seam, (s * 0.93, -0.82, 0.24), (s * 0.88, -0.82, 0.60), 0.0045, 6)
+            add_tube_segment(bm_seam, (s * 0.94, 0.58, 0.24), (s * 0.88, 0.58, 0.62), 0.004, 6)
+            add_tube_segment(bm_seam, (s * 0.93, -0.82, 0.24), (s * 0.88, -0.82, 0.60), 0.004, 6)
         bm_to_obj("body_panel_shutlines_m5", bm_seam, 5, 0, mats, ref_col, smooth=True)
-
 
 def build_scene(src_bin, detail="near"):
     clear_scene()

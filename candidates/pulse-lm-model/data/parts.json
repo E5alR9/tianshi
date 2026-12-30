@@ -5,15 +5,15 @@
   "glbFile": "pulse_lm_near.glb",
   "near": {
     "file": "car8.bin",
-    "vertices": 48072,
-    "triangles": 71964,
+    "vertices": 49528,
+    "triangles": 71312,
     "indexType": "uint16",
     "parts": [
       {
-        "name": "body_aero_diffuser_endplates_m4",
+        "name": "body_aero_diffuser_strakes_m4",
         "role": 4,
         "group": 0,
-        "triangles": 108
+        "triangles": 84
       },
       {
         "name": "body_canopy_glass_m2",
@@ -22,28 +22,10 @@
         "triangles": 2404
       },
       {
-        "name": "body_canopy_window_frame_m4",
-        "role": 4,
-        "group": 0,
-        "triangles": 364
-      },
-      {
         "name": "body_carbon_aero_m4",
         "role": 4,
         "group": 0,
         "triangles": 14426
-      },
-      {
-        "name": "body_exhaust_bore_m16",
-        "role": 16,
-        "group": 0,
-        "triangles": 24
-      },
-      {
-        "name": "body_exhaust_tips_m6",
-        "role": 6,
-        "group": 0,
-        "triangles": 240
       },
       {
         "name": "body_front_grille_metal_m7",
@@ -380,15 +362,15 @@
   },
   "far": {
     "file": "far8.bin",
-    "vertices": 16741,
-    "triangles": 25555,
+    "vertices": 17353,
+    "triangles": 25103,
     "indexType": "uint16",
     "parts": [
       {
-        "name": "body_aero_diffuser_endplates_m4",
+        "name": "body_aero_diffuser_strakes_m4",
         "role": 4,
         "group": 0,
-        "triangles": 108
+        "triangles": 84
       },
       {
         "name": "body_canopy_glass_m2",
@@ -397,28 +379,10 @@
         "triangles": 1146
       },
       {
-        "name": "body_canopy_window_frame_m4",
-        "role": 4,
-        "group": 0,
-        "triangles": 260
-      },
-      {
         "name": "body_carbon_aero_m4",
         "role": 4,
         "group": 0,
         "triangles": 4724
-      },
-      {
-        "name": "body_exhaust_bore_m16",
-        "role": 16,
-        "group": 0,
-        "triangles": 24
-      },
-      {
-        "name": "body_exhaust_tips_m6",
-        "role": 6,
-        "group": 0,
-        "triangles": 144
       },
       {
         "name": "body_headlights_m8",

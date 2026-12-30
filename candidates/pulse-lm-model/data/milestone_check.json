@@ -1,0 +1,249 @@
+{
+  "filesOpenAndExport": {
+    "passed": true,
+    "blend": {
+      "file": "pulse_lm_near.blend",
+      "bytes": 1180852,
+      "sha256": "ffb8c337f3b7581cefe54c9fa51f7d41d0513a701dd7f4be0d72a0aaa30a839a",
+      "passed": true,
+      "info": {
+        "objects": 58,
+        "materials": 18
+      }
+    },
+    "glb": {
+      "file": "pulse_lm_near.glb",
+      "bytes": 1587596,
+      "sha256": "3d70e91d93a70de1aeea629672e313103ee8dd2e8ee77264db745448d1e3d83e",
+      "passed": true,
+      "version": 2
+    }
+  },
+  "formatCheck": {
+    "passed": true,
+    "near": {
+      "lod": "near",
+      "file": "car8.bin",
+      "bytes": 1022228,
+      "sha256": "2b6b79979e71f341c12ad508847cdef549407500907e65ac0cc98148286818ec",
+      "vertices": 49528,
+      "uniqueVertexRecords": 49528,
+      "triangles": 71312,
+      "indexType": "uint16",
+      "headerAx": [
+        1.465,
+        1.475,
+        0.36
+      ],
+      "tyreRadiiMm": {
+        "1": 361.65,
+        "2": 361.65,
+        "3": 361.65,
+        "4": 361.65
+      },
+      "groups": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "plateVerts": 8,
+      "plateTris": 4,
+      "bboxMinM": [
+        -1.1334,
+        -2.5378,
+        -0.001
+      ],
+      "bboxMaxM": [
+        1.136,
+        2.388,
+        1.303
+      ],
+      "sizeM": [
+        2.2694,
+        4.9258,
+        1.304
+      ],
+      "bboxChangePct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "degenerateFaces": 0,
+      "zeroOrShortNormals": 0,
+      "exactZeroNormals": 0,
+      "badIndices": 0,
+      "mixedRoleTriangles": 0,
+      "mixedGroupTriangles": 0,
+      "roundTripByteExact": true,
+      "role12ByGroup": {
+        "5": 240,
+        "6": 240,
+        "7": 240,
+        "8": 240
+      },
+      "role13ByGroup": {},
+      "roleTriangles": {
+        "1": 29024,
+        "2": 2404,
+        "3": 4352,
+        "4": 14558,
+        "5": 4308,
+        "6": 3492,
+        "7": 2000,
+        "8": 1188,
+        "9": 1044,
+        "10": 3308,
+        "11": 1152,
+        "12": 960,
+        "16": 1268,
+        "19": 344,
+        "25": 260,
+        "26": 1436,
+        "27": 210,
+        "28": 4
+      },
+      "groupTriangles": {
+        "0": 55476,
+        "1": 3683,
+        "2": 3683,
+        "3": 3683,
+        "4": 3683,
+        "5": 276,
+        "6": 276,
+        "7": 276,
+        "8": 276
+      },
+      "formatPassed": true,
+      "role12Passed": true
+    },
+    "far": {
+      "lod": "far",
+      "file": "far8.bin",
+      "bytes": 358874,
+      "sha256": "5161e241e5ee37e2294c73687cf58425a5e15c9df873f4a23838db018e033fd3",
+      "vertices": 17353,
+      "uniqueVertexRecords": 17353,
+      "triangles": 25103,
+      "indexType": "uint16",
+      "headerAx": [
+        1.465,
+        1.475,
+        0.36
+      ],
+      "tyreRadiiMm": {
+        "1": 361.65,
+        "2": 361.65,
+        "3": 361.6,
+        "4": 361.6
+      },
+      "groups": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "plateVerts": 8,
+      "plateTris": 4,
+      "bboxMinM": [
+        -1.1334,
+        -2.535,
+        0.0002
+      ],
+      "bboxMaxM": [
+        1.136,
+        2.387,
+        1.303
+      ],
+      "sizeM": [
+        2.2694,
+        4.922,
+        1.3028
+      ],
+      "bboxChangePct": [
+        0.0,
+        0.047,
+        0.0
+      ],
+      "degenerateFaces": 0,
+      "zeroOrShortNormals": 0,
+      "exactZeroNormals": 0,
+      "badIndices": 0,
+      "mixedRoleTriangles": 0,
+      "mixedGroupTriangles": 0,
+      "roundTripByteExact": true,
+      "role12ByGroup": {
+        "5": 108,
+        "6": 108,
+        "7": 108,
+        "8": 108
+      },
+      "role13ByGroup": {},
+      "roleTriangles": {
+        "1": 9689,
+        "2": 1146,
+        "3": 2304,
+        "4": 4856,
+        "5": 1217,
+        "6": 1591,
+        "7": 864,
+        "8": 158,
+        "9": 151,
+        "10": 1190,
+        "11": 576,
+        "12": 432,
+        "16": 598,
+        "19": 170,
+        "25": 71,
+        "26": 74,
+        "27": 12,
+        "28": 4
+      },
+      "groupTriangles": {
+        "0": 18053,
+        "1": 1614,
+        "2": 1614,
+        "3": 1623,
+        "4": 1623,
+        "5": 144,
+        "6": 144,
+        "7": 144,
+        "8": 144
+      },
+      "formatPassed": true,
+      "role12Passed": true
+    }
+  },
+  "role12Rule": {
+    "passed": true,
+    "nearRole12ByGroup": {
+      "5": 240,
+      "6": 240,
+      "7": 240,
+      "8": 240
+    },
+    "farRole12ByGroup": {
+      "5": 108,
+      "6": 108,
+      "7": 108,
+      "8": 108
+    },
+    "nearRole13ByGroup": {},
+    "farRole13ByGroup": {}
+  },
+  "scopeCheck": {
+    "passed": true,
+    "branch": "candidate/pulse-lm-grok",
+    "outsideFiles": []
+  }
+}
