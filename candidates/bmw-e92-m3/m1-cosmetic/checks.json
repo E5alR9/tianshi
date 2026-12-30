@@ -1,0 +1,249 @@
+{
+  "near": {
+    "ok": true,
+    "blend": {
+      "opens": true,
+      "mesh_objects": 523,
+      "bytes": 7509348,
+      "sha256": "46213ed3aa735d418359a72cf68a713806b357dd054c12eb189f47a1fbb761bd"
+    },
+    "glb": {
+      "bytes": 1805288,
+      "meshes": 523,
+      "materials": 17,
+      "sha256": "72067ddb4193fe6669cc28a553c513d50b61dc3378d51f2a9ef3cea33dcd1f0b"
+    },
+    "bin_sha256": "1bfc201f5c6b95528be64e1eb2eaabc06492afb5e6db888fc9cbc951044053f5",
+    "header": [
+      -1.3805,
+      1.3805,
+      0.3266
+    ],
+    "vertices": 57200,
+    "unique_vertices": 57200,
+    "triangles": 106960,
+    "groups": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "role28_vertices": 8,
+    "role28_triangles": 4,
+    "role25_vertices": 0,
+    "role12_total": 0,
+    "role12_rotating": 0,
+    "zero_normals": 0,
+    "degenerate_triangles": 0,
+    "bad_indices": 0,
+    "bbox_mm": [
+      [
+        -988.0,
+        988.0
+      ],
+      [
+        -2241.0,
+        2461.0
+      ],
+      [
+        -1.8,
+        1427.8
+      ]
+    ],
+    "bbox_delta_vs_orig_mm": 0.0,
+    "arch_outer_max_diff_mm": 0.0,
+    "steering_rim_center_x_mm": 373.06,
+    "barrel_x_bounds_mm": {
+      "1": [
+        -871.9,
+        -837.1
+      ],
+      "3": [
+        -880.8,
+        -845.2
+      ],
+      "2": [
+        837.1,
+        871.9
+      ],
+      "4": [
+        845.2,
+        880.8
+      ]
+    },
+    "caliper_parts": [
+      [
+        "RF brake caliper",
+        3,
+        5
+      ],
+      [
+        "RF caliper carrier",
+        11,
+        5
+      ],
+      [
+        "LF brake caliper",
+        3,
+        6
+      ],
+      [
+        "LF caliper carrier",
+        11,
+        6
+      ],
+      [
+        "RR brake caliper",
+        3,
+        7
+      ],
+      [
+        "RR caliper carrier",
+        11,
+        7
+      ],
+      [
+        "LR brake caliper",
+        3,
+        8
+      ],
+      [
+        "LR caliper carrier",
+        11,
+        8
+      ]
+    ]
+  },
+  "far": {
+    "ok": true,
+    "blend": {
+      "opens": true,
+      "mesh_objects": 235,
+      "bytes": 4520806,
+      "sha256": "24050ba37c9d29b43b534183ced0bbc91e8650124fb324439e20d6ab06de7e21"
+    },
+    "glb": {
+      "bytes": 1133076,
+      "meshes": 235,
+      "materials": 17,
+      "sha256": "69e1cb470a214d7f75faa3d933ec1731dc002ce347602729af1ef12c4e34a761"
+    },
+    "bin_sha256": "ba771e28ac1ab42a3a72b4c23c2b4f4fc0e505549022876a6eb5d908f0220900",
+    "header": [
+      -1.3805,
+      1.3805,
+      0.3266
+    ],
+    "vertices": 32162,
+    "unique_vertices": 32162,
+    "triangles": 60564,
+    "groups": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "role28_vertices": 8,
+    "role28_triangles": 4,
+    "role25_vertices": 0,
+    "role12_total": 0,
+    "role12_rotating": 0,
+    "zero_normals": 0,
+    "degenerate_triangles": 0,
+    "bad_indices": 0,
+    "bbox_mm": [
+      [
+        -988.0,
+        988.0
+      ],
+      [
+        -2241.0,
+        2461.0
+      ],
+      [
+        0.0,
+        1427.9
+      ]
+    ],
+    "bbox_delta_vs_orig_mm": 0.0,
+    "arch_outer_max_diff_mm": 0.0,
+    "steering_rim_center_x_mm": 373.06,
+    "barrel_x_bounds_mm": {
+      "1": [
+        -871.9,
+        -837.1
+      ],
+      "3": [
+        -880.8,
+        -845.2
+      ],
+      "2": [
+        837.1,
+        871.9
+      ],
+      "4": [
+        845.2,
+        880.8
+      ]
+    },
+    "caliper_parts": [
+      [
+        "RF brake caliper",
+        3,
+        5
+      ],
+      [
+        "RF caliper carrier",
+        11,
+        5
+      ],
+      [
+        "LF brake caliper",
+        3,
+        6
+      ],
+      [
+        "LF caliper carrier",
+        11,
+        6
+      ],
+      [
+        "RR brake caliper",
+        3,
+        7
+      ],
+      [
+        "RR caliper carrier",
+        11,
+        7
+      ],
+      [
+        "LR brake caliper",
+        3,
+        8
+      ],
+      [
+        "LR caliper carrier",
+        11,
+        8
+      ]
+    ]
+  },
+  "scope": {
+    "ok": true,
+    "branch": "candidate/bmw-e92-grok",
+    "bad_tracked_private_files": [],
+    "changed_outside_e92": []
+  },
+  "all_ok": true
+}
