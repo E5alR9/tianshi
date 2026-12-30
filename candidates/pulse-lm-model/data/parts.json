@@ -8,8 +8,8 @@
   "glbFile": "pulse_lm_near.glb",
   "near": {
     "file": "car8.bin",
-    "vertices": 40435,
-    "triangles": 56365,
+    "vertices": 41296,
+    "triangles": 56666,
     "indexType": "uint16",
     "parts": [
       {
@@ -22,7 +22,7 @@
         "name": "body_carbon_aero_m4",
         "role": 4,
         "group": 0,
-        "triangles": 11142
+        "triangles": 8306
       },
       {
         "name": "body_front_grille_metal_m7",
@@ -47,7 +47,7 @@
         "name": "body_livery_white_m26",
         "role": 26,
         "group": 0,
-        "triangles": 1436
+        "triangles": 882
       },
       {
         "name": "body_metal_trim_m6",
@@ -83,7 +83,7 @@
         "name": "body_rubber_trim_m5",
         "role": 5,
         "group": 0,
-        "triangles": 1727
+        "triangles": 1314
       },
       {
         "name": "body_taillights_m9",
@@ -101,7 +101,7 @@
         "name": "body_wheelwell_liner_m16",
         "role": 16,
         "group": 0,
-        "triangles": 1220
+        "triangles": 900
       },
       {
         "name": "caliper_FL_hardware_m6",
@@ -191,19 +191,19 @@
         "name": "subd_canopy_beltline_m4",
         "role": 4,
         "group": 0,
-        "triangles": 802
+        "triangles": 898
       },
       {
         "name": "subd_canopy_bubble_m2",
         "role": 2,
         "group": 0,
-        "triangles": 3456
+        "triangles": 3840
       },
       {
-        "name": "subd_main_body_shell_m1",
+        "name": "subd_main_body_shell",
         "role": 1,
         "group": 0,
-        "triangles": 11712
+        "triangles": 15104
       },
       {
         "name": "subd_rear_intake_duct_m16",
@@ -215,19 +215,19 @@
         "name": "subd_rear_intake_fin_m4",
         "role": 4,
         "group": 0,
-        "triangles": 222
+        "triangles": 246
       },
       {
-        "name": "subd_rear_intake_scoop_m1",
+        "name": "subd_rear_intake_scoop",
         "role": 1,
         "group": 0,
-        "triangles": 2560
+        "triangles": 2880
       },
       {
-        "name": "subd_sidepod_blade_m4",
+        "name": "subd_sidepod_vanes_m4",
         "role": 4,
         "group": 0,
-        "triangles": 104
+        "triangles": 312
       },
       {
         "name": "wheel_FL_barrel_hub_m3",
@@ -401,8 +401,8 @@
   },
   "far": {
     "file": "far8.bin",
-    "vertices": 16443,
-    "triangles": 19665,
+    "vertices": 17008,
+    "triangles": 19690,
     "indexType": "uint16",
     "parts": [
       {
@@ -415,7 +415,7 @@
         "name": "body_carbon_aero_m4",
         "role": 4,
         "group": 0,
-        "triangles": 3342
+        "triangles": 2491
       },
       {
         "name": "body_front_grille_metal_m7",
@@ -440,7 +440,7 @@
         "name": "body_livery_white_m26",
         "role": 26,
         "group": 0,
-        "triangles": 430
+        "triangles": 264
       },
       {
         "name": "body_metal_trim_m6",
@@ -476,7 +476,7 @@
         "name": "body_rubber_trim_m5",
         "role": 5,
         "group": 0,
-        "triangles": 604
+        "triangles": 458
       },
       {
         "name": "body_taillights_m9",
@@ -494,7 +494,7 @@
         "name": "body_wheelwell_liner_m16",
         "role": 16,
         "group": 0,
-        "triangles": 426
+        "triangles": 314
       },
       {
         "name": "caliper_FL_hardware_m6",
@@ -578,19 +578,19 @@
         "name": "subd_canopy_beltline_m4",
         "role": 4,
         "group": 0,
-        "triangles": 360
+        "triangles": 404
       },
       {
         "name": "subd_canopy_bubble_m2",
         "role": 2,
         "group": 0,
-        "triangles": 864
+        "triangles": 960
       },
       {
-        "name": "subd_main_body_shell_m1",
+        "name": "subd_main_body_shell",
         "role": 1,
         "group": 0,
-        "triangles": 2928
+        "triangles": 3776
       },
       {
         "name": "subd_rear_intake_duct_m16",
@@ -602,19 +602,19 @@
         "name": "subd_rear_intake_fin_m4",
         "role": 4,
         "group": 0,
-        "triangles": 222
+        "triangles": 246
       },
       {
-        "name": "subd_rear_intake_scoop_m1",
+        "name": "subd_rear_intake_scoop",
         "role": 1,
         "group": 0,
-        "triangles": 640
+        "triangles": 720
       },
       {
-        "name": "subd_sidepod_blade_m4",
+        "name": "subd_sidepod_vanes_m4",
         "role": 4,
         "group": 0,
-        "triangles": 104
+        "triangles": 312
       },
       {
         "name": "wheel_FL_barrel_hub_m3",

@@ -1,42 +1,45 @@
-# PULSE LM 外觀建模里程碑（從零 Sub-D 主殼體重鋪）
+# PULSE LM 外觀建模里程碑（從零 Sub-D 主殼體重鋪 — Class-A 修正版）
 
 - **候選分支**：`candidate/pulse-lm-grok`（僅含 `candidates/pulse-lm-model/` 與 `candidates/pulse-lm-qa/`，不動 `main` / `gh-pages` / 共用打包檔 / 共用物理）
 - **座標系**：沿用遊戲引擎原座標（`+X` 駕駛座左、`-Y` 車頭前、`+Z` 向上，單位公尺）
-- **預設交付比例**：`SCALE_TO_LMH = OFF`（維持現行外部邊界盒 `2269.4 × 4925.8 × 1304.0 mm`，四輪拱開口邊界完全鎖死）
+- **預設交付比例**：`SCALE_TO_LMH = OFF`（維持現行外部邊界盒 `2269.4 × 4925.8 × 1304.0 mm`，四輪拱開口邊界完全鎖死 `r = 0.3920 m`）
 
 ---
 
-## 本次重做內容（從零建立 Sub-D 四邊形控制籠）
+## 本次 Class-A 修正版重做重點（解決 `ccd3560` 退步項並全面超越 `230427a`）
 
-前次 `230427a` 為在原拓樸上做平滑，仍保留原 mesh 節奏。本次改為在 Blender 5.3.1 中**從零建立純四邊形（all-quad）Sub-D 控制籠**，以即時 `MIRROR (+X -> -X)` + `SUBSURF`（near = level 2，far = level 1）搭配 edge crease 重鋪整台車的主殼體與座艙輪廓，並由同一份 Sub-D 原始檔一鍵匯出 `.blend` / `.glb` / `bin/car8.bin` / `bin/far8.bin`：
+針對 `ccd3560` 實驗版出現的「車身偏圓潤臃腫、車側起伏、黑色塗裝與進氣格柵遺失、座艙玻璃縮小、底緣鋸齒與舊飾件殘點」等問題，本次將主殼體 Sub-D 籠體重寫為**多材質平直緊繃（taut）Class-A 純四邊形控制籠**：
 
-1. **主車身殼體（`subd_main_body_shell_m1`）**：24 縱向斷面 × 10 橫向控制點的純四邊形 Sub-D 籠，重塑低扁 LMH 車頭、完整包覆頭燈的前葉子板拱起、連續側箱腰線與飽滿後葉子板；**四個輪拱開口邊界完全鎖死於原 `r = 0.3920 m` 外緣（`body_wheelarch_collar_locked_m1`，不放大、不抬高）**。
-2. **車門下緣折線（Door Lower Crease）**：在側箱下緣控制線加上 `crease = 0.88` 銳利 Sub-D 折線，並移除舊版與新側箱打架的粗糙黑色格柵，改配貼合折線內縮的碳纖側箱下翼片（`subd_sidepod_blade_m4`）。
-3. **座艙罩與 A 柱下方（`subd_canopy_bubble_m2` + `subd_canopy_beltline_m4`）**：從零建立純四邊形 LMH 水滴型座艙罩並向下嵌入車門肩線（消除側視透光縫），改為連續水平窗框膠條與流線斜 A 柱，**徹底消除原版 A 柱下方的細豎條**。
-4. **車尾引擎蓋進氣口與背鰭（`subd_rear_intake_scoop_m1` / `subd_rear_intake_fin_m4` / `subd_rear_intake_duct_m16`）**：從零建立無縫銜接座艙後緣與後引擎蓋的 Sub-D 車頂進氣罩、寬體 B 柱扶壁、碳纖進氣口唇緣與中央 LMH 鯊魚背鰭，取代原本粗糙的開槽方塊。
-5. **Far LOD（`bin/far8.bin`）**：直接由同一份 Sub-D 籠以 `SUBSURF level 1` 衍生並套用精簡輪圈／卡鉗／內裝，頂點數 `16,443`、三角面 `19,665`（比原版 `far8.bin` 的 `20,915` 面更輕，且 0 退化面、0 異常法線）。
-6. **保留項**：
-   - `role 28` 車牌完全逐位元保留（8 verts / 4 tris）。
-   - `role 12` 僅留在固定式煞車卡鉗 `groups 5–8`（near 每顆 240 tris，far 每顆 108 tris；不使用自發光 `role 13`），旋轉輪轂維持 `role 3`。
-   - 沿用前階段精修之 5×2 Y 輻中鎖輪圈、通風煞車盤、六活塞固定卡鉗、LMH 駕駛艙內裝、後擴散器與 FIA 雨燈。
-   - 玻璃透明度屬共用 shader 限制，不在本階段範圍內。
+1. **緊繃平直 LMH 車側曲面（消除臃腫與波浪起伏）**：
+   - 收斂前後輪拱拱起範圍（`sigma = 0.34 m`），使車門中段（`y ∈ [-0.98, +0.98]`）呈現完全平直緊繃的 LMH 平面腰線（加設中段平面控制迴圈消除三角面扭轉條紋），並以 `crease = 0.96` 劃出由前輪拱下緣斜升至後輪拱進氣口的銳利車門折線。
+   - 車門最底緣直接整合為 `z = 0.068 m` 平直碳纖側裙刀片（`crease = 1.0`），徹底消除 `ccd3560` 在 `z ≈ 0.092 m` 處的鋸齒接縫。
+2. **完整還原並銳化黑／粉／白塗裝與空力分件（多材質 Sub-D 直出）**：
+   - 擴充 `export_game_bin()` 支援單一 Sub-D 物件之**逐面多材質匯出**（`role 1` 粉紅車漆 / `role 4` 消光碳纖黑 / `role 16` 深黑進氣腔 / `role 26` 白飾條），沿 `crease = 0.85..1.0` 邊界直接切出零重疊、零 Z-fighting 的俐落色塊：
+     - 車頭引擎蓋兩側黑色空力導流頰與中央黑條＋白色 V 字飾線；
+     - 內凹式碳纖頭燈燈座（`role 8` LED 頭燈平貼嵌入）；
+     - 側箱下緣斜楔形黑色進氣通道＋三片依車身外擴曲線貼合的碳纖導流翼片（`subd_sidepod_vanes_m4`）；
+     - 後引擎蓋黑色散熱開孔區、內凹碳纖尾燈面板（`role 9` 尾燈平貼）與雙柱碳纖後尾翼支架整合。
+3. **全尺寸水滴型座艙罩與無縫 B 柱（`subd_canopy_bubble_m2`）**：
+   - 玻璃範圍擴大至 `y ∈ [-1.24, +0.84]`、`|x| = 0.562 m`、`z_max = 1.115 m`，面積達標且更流線；A 柱順勢延伸銜接車頂進氣罩（徹底消除原 A 柱下方細豎條），B 柱扶壁向下密封至車身甲板（側視零透光縫）。
+4. **清除所有舊飾件殘留**：
+   - 徹底移除尾翼旁多餘白細線（過濾 `role 26` 後段殘件）、車頂進氣口舊版黑點（過濾 `role 5 / 16` 舊車頂蓋）以及舊版衝突側箱格柵。
+5. **保留項**：
+   - 四輪拱開口邊界完全鎖死於原 `r = 0.3920 m`（不放大、不抬高）；`role 28` 車牌逐位元一致（8v / 4t）；`role 12` 僅在固定式卡鉗 `groups 5–8`（無 `role 13`），旋轉輪轂維持 `role 3`；沿用前里程碑鍛造輪圈、通風碟盤、六活塞卡鉗與內裝；玻璃透明度不在本階段範圍內。
 
 ---
 
 ## `SCALE_TO_LMH` 比例切換開關（供 GPT 決策後一鍵切換）
 
-建置腳本 `tools/build_pulse_lm.py` 內建 `SCALE_TO_LMH` 參數，一條指令即可同時重建 `near` / `far` 二進位檔、`.blend`、`.glb` 與 `parts.json`：
-
 ```bash
 # 預設 OFF（本次正式交付，維持現行 bbox 2269 × 4926 × 1304 mm）：
 /home/box/.local/bin/blender -b -t 2 --python-exit-code 1 --python candidates/pulse-lm-model/tools/build_pulse_lm.py
 
-# 切換為 ON（真實 LMH 比例 ~2000 × 4926 × 1150 mm，僅待 GPT 拍板後啟用）：
+# 切換為 ON（真實 LMH 比例 ~2000 × 4926 × 1150 mm，待 GPT 決策後一鍵切換）：
 /home/box/.local/bin/blender -b -t 2 --python-exit-code 1 --python candidates/pulse-lm-model/tools/build_pulse_lm.py -- --scale-to-lmh
-# 或使用環境變數：SCALE_TO_LMH=1 ...
+# 或：SCALE_TO_LMH=1 ...
 ```
 
-- **重要提醒（給 Dot）**：`SCALE_TO_LMH = ON` 會將車寬由 `2269.4 mm` 縮至 `2000.0 mm`（`sx = 0.8813`）、車高由 `1304.0 mm` 降至 `1150.0 mm`（`sz = 0.8819`），這會**直接改變車寬與碰撞盒足跡（collision footprint）及輪距視覺對位**，若 GPT 決定啟用 ON，必須交由 **Dot** 重新驗證碰撞體積、輪胎穿插與賽道視覺比例。本次交付主檔案均為 **default OFF**；ON 僅另存預覽對照圖 `renders/preview_scale_to_lmh.png` 供審閱，未覆寫主 `bin/`。
+- **給 Dot 的重要提醒**：`SCALE_TO_LMH = ON` 會將車寬由 `2269.4 mm` 縮至 `2000.0 mm`、車高由 `1304.0 mm` 降至 `1150.0 mm`，直接改變車寬與碰撞足跡（collision footprint），若切換為 ON 須由 **Dot** 重新驗證碰撞盒與輪胎穿插。本次主 `bin/` 為 **default OFF**；ON 僅輸出預覽圖 `renders/preview_scale_to_lmh.png` 供審閱。
 
 ---
 
@@ -44,30 +47,31 @@
 
 | 檢查項目 | 結果 | 關鍵數據 |
 |---|---|---|
-| 1. 檔案可開啟與正常匯出 (`filesOpenAndExport`) | **PASS** | `pulse_lm_near.blend` (598 KB)、`pulse_lm_near.glb` (1.29 MB)、`bin/car8.bin`、`bin/far8.bin`、`data/parts.json` 皆存在且無錯誤 |
-| 2. 格式檢查 (`formatCheck`) | **PASS** | **NEAR**: `40,435 verts / 56,365 tris` (`uint16`), `deg=0`, `badNor=0`, `bboxPct=[0.0%, 0.0%, 0.0%]`, `role 28` 逐位元一致 (8v/4t)<br>**FAR**: `16,443 verts / 19,665 tris` (`uint16`), `deg=0`, `badNor=0`, `bboxPct=[0.0%, 0.13%, 0.0%]` |
+| 1. 檔案可開啟與正常匯出 (`filesOpenAndExport`) | **PASS** | `pulse_lm_near.blend` (521 KB)、`pulse_lm_near.glb` (1.31 MB)、`bin/car8.bin`、`bin/far8.bin`、`data/parts.json` 皆可正常開啟與匯出 |
+| 2. 格式檢查 (`formatCheck`) | **PASS** | **NEAR**: `41,296 verts / 56,666 tris` (`uint16`), `deg=0`, `badNor=0`, `bboxPct=[0.0%, 0.0%, 0.0%]`, `role 28` 逐位元一致 (8v/4t)<br>**FAR**: `17,008 verts / 19,690 tris` (`uint16`), `deg=0`, `badNor=0`, `bboxPct=[0.0%, 0.13%, 0.0%]` |
 | 3. `role 12` 規則 (`role12Rule`) | **PASS** | `role 12` 僅出現在固定卡鉗 `groups 5–8`（NEAR: 各 240 tris；FAR: 各 108 tris）；旋轉輪轂為 `role 3`；0 個 `role 13` |
 | 4. 範圍檢查 (`scopeCheck`) | **PASS** | 所有變更僅在 `candidates/pulse-lm-model/` 與 `candidates/pulse-lm-qa/`，未動共用打包檔、`main`、`gh-pages` 或共用物理 |
 
 ---
 
-## 前後對照渲染圖（同相機、同光照）
+## 同相機三欄對照渲染圖
 
-- 三欄主視角（Original Baseline / `230427a` / New Sub-D Shell）：`candidates/pulse-lm-model/renders/before_after_near.png`（Front 3/4、Driver-left Side、Rear 3/4）
-- 局部特寫（`230427a` vs New Sub-D Shell）：`candidates/pulse-lm-model/renders/before_after_shell_closeups.png`（Rear Engine-Cover Intake Scoop & Dorsal Fin、Door Lower Aero Crease & Sidepod、A-Pillar & Side-Window Sill）
+- 主視角三欄（Original / `230427a` / New Sub-D Shell）：`candidates/pulse-lm-model/renders/before_after_near.png`（Front 3/4、Driver-left Side、Rear 3/4）
+- 局部特寫（`230427a` vs New Sub-D Shell）：`candidates/pulse-lm-model/renders/before_after_shell_closeups.png`（車尾進氣口與背鰭、車門下緣折線與側箱、A 柱與窗框）
 - Far LOD 三欄對照：`candidates/pulse-lm-model/renders/before_after_far.png`
-- `SCALE_TO_LMH` OFF vs ON 比例預覽（未取代主 bin）：`candidates/pulse-lm-model/renders/preview_scale_to_lmh.png`
+- `SCALE_TO_LMH` OFF vs ON 比例預覽（未覆寫主 bin）：`candidates/pulse-lm-model/renders/preview_scale_to_lmh.png`
 
 ---
 
-## 誠實自評與未完成處（Open Items）
+## 與 `230427a` 的誠實比較與未完成處（Open Items）
 
-- **已達成**：
-  - 徹底擺脫原低面數 mesh 節奏，以純四邊形 Sub-D 籠從零重鋪主車身殼體、水滴座艙罩、車頂進氣罩與後引擎蓋扶壁，曲面光順連續，且 Near 面數反而由 `230427a` 的 `87,272 tris` 精簡至 `56,365 tris`，Far 精簡至 `19,665 tris`（均在 `uint16` 安全範圍內）。
-  - 四輪拱開口邊界完全鎖死未放大／抬高；車門下折線、A 柱下方細豎條、車尾進氣口皆已從幾何層面根除原缺陷。
-- **誠實自評之殘留小瑕疵（外觀可再微調）**：
-  1. 在 `before_after_shell_closeups.png` 的車頂進氣口特寫中，新 Sub-D 進氣罩上方仍隱約露出兩小點原車 `role 5/16` 舊飾件殘留；車門最底緣（`z ≈ 0.092 m`）處新 Sub-D 側裙與舊版 `role 4` 底板交界有一排細微鋸齒接縫（遠看不明顯，特寫可見）。
-  2. 前頭燈（`body_headlights_m8`）、後尾燈與後擾流翼仍沿用原車獨立配件與新 Sub-D 殼體套合，若後續需更高精度，可在下一輪將燈座凹槽也納入 Sub-D 籠體一體成型。
-- **待辦與交接**：
-  1. **待 GPT 拍板**：是否啟用 `SCALE_TO_LMH = ON`（真實 LMH 寬高比）。
-  2. **待 Dot 驗收**（外觀建模不越界代跑）：實機打包進遊戲瀏覽器檢視實車材質／光照效果、輪胎轉向與懸吊跳動穿插掃描、LOD 效能測試；若改為 `SCALE_TO_LMH = ON`，亦需由 Dot 驗證新車寬與碰撞盒足跡。
+- **優於 `230427a` 之處**：
+  - **曲面品質與面數效率**：全面脫離原低面數拓樸節奏，車頭引擎蓋、前後葉子板、車門平面與車尾扶壁皆為純四邊形 Sub-D 曲面，無多邊形稜線與鋸齒；同時 Near 面數由 `87,272 tris` 精簡至 `56,666 tris`（-35%），Far 由 `29,212 tris` 精簡至 `19,690 tris`（-33%）。
+  - **三大缺陷根治**：車尾引擎蓋進氣口由粗糙開槽方塊重造為流線 Sub-D 進氣罩＋碳纖唇緣＋鯊魚背鰭；A 柱下方細豎條徹底消除；車門下緣斜楔折線與三片碳纖導流片更銳利俐落。
+  - **塗裝與細節還原**：完整還原車頭黑色空力頰、中央黑條＋白飾線、內凹黑燈座、側箱斜楔黑進氣通道與後蓋黑色散熱區，無 `ccd3560` 的全粉退步問題。
+- **誠實註記之細微可再精修處**：
+  1. 在車尾進氣口特寫右上角，B 柱扶壁與側窗後緣交接處仍有一小塊深色內凹陰影角（屬幾何交接處，遠看不明顯）；
+  2. 前後燈組（`role 8 / 9`）與後尾翼主翼面已以內凹黑燈座與雙柱支架銜接，但燈組內部的細部 LED 幾何仍沿用原車件。
+- **待辦交接**：
+  1. **待 GPT 審閱**：確認本版是否取代 `230427a` 作為新交接版，並拍板是否開啟 `SCALE_TO_LMH = ON`；
+  2. **待 Dot 驗收**：遊戲內實機光照／材質、輪胎轉向／懸吊穿插、LOD 效能測試，以及若改為 `SCALE_TO_LMH = ON` 後的車寬／碰撞足跡驗證。
