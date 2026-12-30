@@ -5,7 +5,12 @@ window.TIANSHI_MUSIC={
   {title:'午夜調校 · The Velvet Lobby',src:'midnight.m4a?v=30eb201d3c650dfb',alt:'midnight.ogg?v=2b7e94d0534d73e9',seconds:115,level:.89},
   {title:'Corner Vector',packed:'soundtrack/gemini03.mp3',seconds:66,level:.82},
   {title:'Pitlane Afterglow',packed:'soundtrack/gemini07.mp3',seconds:65,level:.82},
-  {title:'Coastal Hologram',packed:'soundtrack/gemini09.mp3',seconds:95,level:.82}
+  {title:'Coastal Hologram',packed:'soundtrack/gemini09.mp3',seconds:95,level:.82},
+  {title:'Chrome Hour',packed:'soundtrack/lobby-chrome-hour.m4a',seconds:176,level:0.68},
+  {title:'Midnight Detailing',packed:'soundtrack/lobby-midnight-detailing.m4a',seconds:167,level:0.68},
+  {title:'Glass Horizon',packed:'soundtrack/lobby-glass-horizon.m4a',seconds:166,level:0.65},
+  {title:'Pearl Circuit',packed:'soundtrack/lobby-pearl-circuit.m4a',seconds:170,level:0.73},
+  {title:'Carbon Silk',packed:'soundtrack/lobby-carbon-silk.m4a',seconds:167,level:0.69}
  ],
  race:[
   {title:'紅線脈衝',src:'redline.m4a?v=0b4854df666a5bd5',alt:'redline.ogg?v=fb8a7389ae330d69',seconds:91,level:.76},

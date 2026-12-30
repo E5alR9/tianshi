@@ -151,7 +151,7 @@ const radio=(()=>{
    request.then(blob=>{
     if(playing!==deck||deck.loadToken!==token)return;
     deck.loading=false;audio.pause();audio.loop=false;
-    deck.url=URL.createObjectURL(new Blob([blob],{type:'audio/mpeg'}));
+    deck.url=URL.createObjectURL(new Blob([blob],{type:item.packed.endsWith('.m4a')?'audio/mp4':'audio/mpeg'}));
     audio.src=deck.url;
     if(!document.hidden&&!inFilm()&&pref.bgm){play(deck);gain(deck,volume())}ui()
    }).catch(()=>{if(playing===deck&&deck.loadToken===token){deck.loading=false;deck.audio.pause();deck.audio.loop=false;fail(deck)}});
