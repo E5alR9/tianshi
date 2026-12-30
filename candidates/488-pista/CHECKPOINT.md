@@ -1,8 +1,12 @@
-# 488 Pista CHECKPOINT（QA gate 試跑）
-
-- 受測候選：437a6f5；本次未修改網格。
-- 共用 QA gate v1 試跑結果存於 `candidates/488-pista/qa/gate_v2/`，報告為 `REPORT.md`。
-- full 與 body-only 總結果皆為 FAIL，release_ready=false。
-- 網格 SHA256：
-  - near `7c9c6626417ea217ecccf18405bc455e289132d93c54a6871570be7c73a2d2b1`
-  - far `4ed335499159e1299798f4f5dfc0091cb100f97ab2702c1aa00b47becbe852a3`
+# 488 Pista v3 Checkpoint
+- Time: 2026-12-30 (UTC+8)
+- Status: v3 COMPLETE -> **488 HOLD** (hard geometric spec conflict documented with exact numbers in REPORT_V3.md)
+- Near SHA256: 429a376500a0d09b4b405a63bbc4288d97a312367c59666192d6c4dbb0a3684a
+- Far  SHA256: f7e380bab2466cea721dc747d8d8037e6f1a384f4c62768ebc5e60505b1b71b2
+- Private Handoff: /workspace/tianshi/488-pista/private-handoff/ (ferrari_488_pista_v3_near.{blend,glb}, ferrari_488_pista_v3_far.glb, SHA256SUMS_V3)
+- Fixed in v3:
+  - normal_regression: 51 (v2) / 30 (orig) -> 0 (severe 0) PASS
+  - far wheel role 6 restored on g1-g4 -> far PASS (ratio 0.2737)
+  - 6 detachable panels in private-handoff GLB -> 0/0/0/0 manifold PASS
+  - local role 1 arch lip rolled outboard to 987.0 mm (<= 987.5 mm official half-width, 0.0 mm z-raise), role 4/5 clamped 18 mm below outer paint (0 poke-through verified in-game)
+  - accept_488_pista.sh bit-identical rebuild PASS

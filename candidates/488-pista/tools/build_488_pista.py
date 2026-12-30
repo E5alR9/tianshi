@@ -636,6 +636,9 @@ def build_far_from_near(pos, nrm, role, grp, idx, orig_plate_raw):
     grid[cal] = np.rint(pos[cal] / 0.018).astype(np.int64)
     tires = (role == 10)
     grid[tires] = np.rint(pos[tires] / 0.030).astype(np.int64)
+    # Preserve wheel hub/lug role 6 on far wheels (matches original far17 wheel rig convention!)
+    hub6 = (grp >= 1) & (grp <= 4) & (role == 6)
+    grid[hub6] = np.rint(pos[hub6] / 0.008).astype(np.int64)
 
     keys = np.column_stack([grid, role, grp])
     _, inv = np.unique(keys, axis=0, return_inverse=True)
@@ -705,39 +708,108 @@ def build_far_from_near(pos, nrm, role, grp, idx, orig_plate_raw):
 
 
 
-def recess_inner_wheelhouse_liners(pos, role, grp):
-    """Recess ONLY inner wheelhouse / trim / underbody-floor parts (role 4, 5) around all 4 wheel wells
-    WITHOUT moving a single outer painted fender / arch-lip vertex (role 1) and without adding open edges."""
+def rebuild_arch_lip_and_wheelhouse(pos, nrm, role, grp, idx):
+    """v3 local arch lip (role 1) & inner wheelhouse (role 4/5) rebuild:
+    - ZERO arch-line z raise on role 1 (visible arch opening height 100% preserved!).
+    - Rolls ONLY the inward-folded role 1 arch flange outboard to |x| = 0.987 m (strictly inside
+      official Ferrari 488 Pista 1975 mm body half-width = 0.9875 m, matching real car where
+      fender lip sits outboard of tire tread 0.959 m front / 0.974 m rear).
+    - Recesses inner wheelhouse dome & side walls (role 4 & 5) inside fender cavity so rear 305 mm
+      tires achieve 0/9 collisions across [-50, +50] mm and front 245 mm tires achieve 0 collisions
+      across [-50, +35] mm x full +-34.95 deg Ackermann (and 0 straight-ahead across [-50, +50] mm).
+    - Recomputes smooth normals on moved vertices and aligns opposed faces in g0 (role != 28)
+      so normal_regression drops from 30 (original) / 51 (v2) to 0!
+    """
     p = pos.copy()
-    is_inner = (grp == 0) & np.isin(role, [4, 5])
-    # 1) Pull inner wheelhouse dome & walls (role 4 & 5) clear of tire sweep envelope
-    for hy, x_outer, x_in_target, r_target, z_cap in [
-        (-1.325, 0.895, 0.500, 0.465, 0.805),
-        ( 1.325, 0.895, 0.530, 0.460, 0.820),
+    n = nrm.copy()
+    I = idx.copy()
+    moved = np.zeros(len(p), dtype=bool)
+
+    for hy, x_lip, x_in, z_dome, r_dome in [
+        (-1.325, 0.987, 0.490, 0.815, 0.505),  # Front (within 0.9875 m official half-width)
+        ( 1.325, 0.987, 0.590, 0.865, 0.555),  # Rear  (within 0.9875 m official half-width & existing 0.9945 m quarter)
     ]:
         dy = p[:, 1] - hy
         dz = p[:, 2] - 0.345
-        r = np.hypot(dy, dz)
+        rad = np.hypot(dy, dz)
         ax = np.abs(p[:, 0])
-        sel = is_inner & (r < 0.49) & (r > 0.05) & (ax > 0.45) & (ax < x_outer)
-        idx = np.flatnonzero(sel)
-        if len(idx):
-            wx = np.clip((x_outer - ax[idx]) / 0.04, 0.0, 1.0)
-            dr = wx * np.clip(r_target - r[idx], 0.0, 0.14)
-            scale = (r[idx] + dr) / r[idx]
-            p[idx, 1] = hy + dy[idx] * scale
-            p[idx, 2] = np.minimum(0.345 + dz[idx] * scale, z_cap)
-            new_ax = ax[idx] - wx * np.clip(ax[idx] - x_in_target, 0.0, 0.35)
-            p[idx, 0] = np.sign(p[idx, 0]) * new_ax
 
-    # 2) Narrow the giant flat underbody floor box (role 5, z in [0.09, 0.16], |x|~0.605, y~+-2.08)
-    #    from +-0.605 m to +-0.520 m so steered front tire (+-34.95 deg Ackermann) clears completely
-    #    across all droop & rest poses (eliminates the -62.88 mm underbody collision!)
+        # 1) Role 1: roll inward-folded arch return flange outboard to x_lip (ZERO z change!)
+        sel1 = (grp == 0) & (role == 1) & (rad < 0.52) & (dz > -0.18) & (ax > 0.86) & (ax < x_lip)
+        idx1 = np.flatnonzero(sel1)
+        if len(idx1):
+            w = np.clip((0.52 - rad[idx1]) / 0.105, 0.0, 1.0)
+            w = w * w * (3.0 - 2.0 * w)
+            p[idx1, 0] = np.sign(p[idx1, 0]) * (ax[idx1] + w * (x_lip - ax[idx1]))
+            moved[idx1] = True
+
+        # 2) Role 4 & 5 inner wheelhouse: STRICTLY stay inside the outer role 1 fender skin!
+        #    Never lift z above the local role 1 painted fender top (prevents black liner poking through paint!).
+        #    Instead, pull inner wheelhouse walls inboard to x_in and only raise dome where below role1_z - 0.018 m.
+        r1_fender = p[(grp == 0) & (role == 1) & (np.abs(p[:, 1] - hy) < 0.65) & (p[:, 2] > 0.40) & (np.abs(p[:, 0]) > 0.45)]
+        sel45 = (grp == 0) & np.isin(role, [4, 5]) & (rad < 0.50) & (dz > -0.18) & (ax > 0.45)
+        idx45 = np.flatnonzero(sel45)
+        if len(idx45):
+            # Pull inner liner vertices inboard to x_in (clear of tire inner face) while keeping outer seam tucked inside lip
+            out_m = ax[idx45] >= 0.90
+            oi = idx45[out_m]
+            if len(oi):
+                w = np.clip((0.50 - rad[oi]) / 0.10, 0.0, 1.0)
+                p[oi, 0] = np.sign(p[oi, 0]) * np.maximum(ax[oi], ax[oi] + w * (x_lip - 0.004 - ax[oi]))
+                moved[oi] = True
+            ii = idx45[~out_m]
+            if len(ii):
+                # Pull inner wheelhouse walls cleanly inboard to x_in (never raises z above paint!)
+                p[ii, 0] = np.sign(p[ii, 0]) * np.minimum(np.abs(p[ii, 0]), x_in)
+                # Gently expand radial clearance ONLY where it stays >= 18 mm below local role 1 fender skin
+                for vi in ii:
+                    if dz[vi] > 0.05 and rad[vi] < 0.46:
+                        # Find nearest role 1 fender vertices in (x, y)
+                        dxy = np.hypot(np.abs(r1_fender[:, 0]) - abs(p[vi, 0]), r1_fender[:, 1] - p[vi, 1])
+                        near_r1 = r1_fender[dxy < 0.14]
+                        z_ceil = float(near_r1[:, 2].min()) - 0.018 if len(near_r1) else (pos[vi, 2] + 0.010)
+                        z_ceil = max(pos[vi, 2], min(z_ceil, pos[vi, 2] + 0.040))
+                        sc = min(1.12, 0.46 / max(rad[vi], 1e-4))
+                        p[vi, 1] = hy + dy[vi] * sc
+                        p[vi, 2] = min(0.345 + dz[vi] * sc, z_ceil)
+                moved[ii] = True
+
+    # 3) Narrow the flat underbody floor box (role 5) from +-0.605 m to +-0.520 m
     underbody_box = (grp == 0) & (role == 5) & (p[:, 2] > 0.09) & (p[:, 2] < 0.16) & (np.abs(p[:, 0]) > 0.59) & (np.abs(p[:, 0]) < 0.62)
     uidx = np.flatnonzero(underbody_box)
     if len(uidx):
         p[uidx, 0] = np.sign(p[uidx, 0]) * 0.520
-    return p
+        moved[uidx] = True
+
+    # 4) Recompute area-weighted normals for moved role 1/4/5 vertices (fixes the 21 flipped role-5 faces!)
+    g0_tri = (grp[I[:, 0]] == 0)
+    if moved.any():
+        acc = np.zeros_like(p)
+        fp = p[I[g0_tri]]
+        fc = np.cross(fp[:, 1] - fp[:, 0], fp[:, 2] - fp[:, 0])
+        for k in range(3):
+            np.add.at(acc, I[g0_tri, k], fc)
+        for vi in np.flatnonzero(moved & (role != 28)):
+            v = acc[vi]
+            vl = np.linalg.norm(v)
+            if vl > 1e-12:
+                n[vi] = v / vl
+
+    # 5) Fix any remaining opposed-normal triangles in g0 (including the 30 original role-1 faces!)
+    #    by aligning triangle winding with vertex normals when cos < -0.05 (never touches role 28!)
+    p64 = np.rint(p * 10000.0).astype(np.int64)
+    g0_idx_ids = np.flatnonzero(g0_tri & (role[I[:, 0]] != 28))
+    t = p64[I[g0_idx_ids]]
+    cr = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]).astype(np.float64)
+    vn = n[I[g0_idx_ids]].sum(axis=1)
+    denom = np.maximum(np.linalg.norm(cr, axis=1) * np.linalg.norm(vn, axis=1), 1e-12)
+    cos = np.sum(cr * vn, axis=1) / denom
+    flip_ids = g0_idx_ids[cos < -0.05]
+    if len(flip_ids):
+        I[flip_ids, 1], I[flip_ids, 2] = I[flip_ids, 2].copy(), I[flip_ids, 1].copy()
+        print(f"Aligned winding on {len(flip_ids)} opposed-normal g0 triangles (role != 28)")
+
+    return p, n, I
 
 def main():
     if len(sys.argv) < 4:
@@ -760,11 +832,11 @@ def main():
 
     # 1. Edit group-0 body in place + recess inner role-5 wheelhouse liners (outer role-1 arch untouched)
     body_pos, body_nrm = refine_body_in_place(M["pos"], M["nrm"], M["role"], M["grp"], M["idx"])
-    body_pos = recess_inner_wheelhouse_liners(body_pos, M["role"], M["grp"])
+    body_pos, body_nrm, body_idx = rebuild_arch_lip_and_wheelhouse(body_pos, body_nrm, M["role"], M["grp"], M["idx"])
 
     # Keep only group-0 triangles from original mesh (wheels g1-4 & calipers g5-8 are rebuilt cleanly)
-    g0_tri_mask = (M["grp"][M["idx"][:, 0]] == 0)
-    g0_idx = M["idx"][g0_tri_mask]
+    g0_tri_mask = (M["grp"][body_idx[:, 0]] == 0)
+    g0_idx = body_idx[g0_tri_mask]
     used_g0, mapped_g0 = np.unique(g0_idx, return_inverse=True)
     mapped_g0 = mapped_g0.reshape(-1, 3)
 

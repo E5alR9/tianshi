@@ -1,0 +1,22 @@
+{
+  "picked": "1488 PISTA",
+  "forcedFarLod": true,
+  "farFramesRendered": 8,
+  "packedFarBytes": 274231,
+  "rawFarBytes": 273158,
+  "farFnv1a": 2392324679,
+  "loaded": {
+    "Start-17.bin": 200,
+    "Mesh-3.bin": 200
+  },
+  "errors": [],
+  "blockedNonLocal": [],
+  "wsBlocked": [],
+  "labels": [
+    "FERRARI",
+    "488 PISTA",
+    "488 PISTA",
+    "目前座駕：488 PISTA",
+    "488 PISTA"
+  ]
+}
