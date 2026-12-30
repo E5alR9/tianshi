@@ -7,3 +7,4 @@ PY=/usr/bin/python3
 nice -n 10 node candidates/brute-gtx/tools/extract.mjs
 nice -n 10 "$PY" candidates/brute-gtx/tools/audit.py
 nice -n 10 "$PY" candidates/brute-gtx/tools/summarize.py
+nice -n 10 "$PY" candidates/brute-gtx/tools/revise.py

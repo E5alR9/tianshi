@@ -79,7 +79,8 @@ for lod in ['near','far']:
     caliperBodyHitPoses=sum(num(r,'caliperBodyPairs')>0 for r in c),
     caliperBodyPairs=sum(num(r,'caliperBodyPairs') for r in c),
     caliperWheelHitPoses=sum(num(r,'caliperWheelPairs')>0 for r in c),
-    caliperWheelPairs=sum(num(r,'caliperWheelPairs') for r in c)))
+    caliperWheelPairs=sum(num(r,'caliperWheelPairs') for r in c),
+    withinGenericSweep=int(-220<=b<=220),withinEstimatedRealTravel=int(-80<=b<=80)))
 (D/'summary.json').write_text(json.dumps(S,ensure_ascii=False,indent=2)+'\n')
 with open(D/'summary_by_travel.csv','w',newline='',encoding='utf8') as f:
  w=csv.DictWriter(f,fieldnames=list(csvout[0]));w.writeheader();w.writerows(csvout)

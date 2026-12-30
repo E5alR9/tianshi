@@ -300,7 +300,10 @@
       "headerOk": true,
       "bboxDeltaMm": 0.0,
       "inputPackageMatchesBaseline": true,
-      "pass": false
+      "pass": false,
+      "role12RotatingVertices": 0,
+      "role12RotatingTriangles": 0,
+      "role12Compliant": true
     },
     "far": {
       "ax": [
@@ -404,7 +407,10 @@
       "headerOk": true,
       "bboxDeltaMm": 0.0,
       "inputPackageMatchesBaseline": true,
-      "pass": false
+      "pass": false,
+      "role12RotatingVertices": 0,
+      "role12RotatingTriangles": 0,
+      "role12Compliant": true
     }
   },
   "wheels": {
@@ -849,5 +855,19 @@
     -1.5,
     0.0,
     0.0
-  ]
+  ],
+  "travelRanges": {
+    "general": {
+      "minMm": -220.0,
+      "maxMm": 220.0
+    },
+    "realistic": {
+      "minMm": -80.0,
+      "maxMm": 80.0
+    },
+    "smallBump": {
+      "minMm": 0.0,
+      "maxMm": 35.0
+    }
+  }
 }

@@ -1,0 +1,19 @@
+lod,group,groupType,role12Vertices,role12Triangles,classification
+near,0,車身,0,0,無 role 12
+near,1,旋轉輪組,0,0,無 role 12
+near,2,旋轉輪組,0,0,無 role 12
+near,3,旋轉輪組,0,0,無 role 12
+near,4,旋轉輪組,0,0,無 role 12
+near,5,固定卡鉗,98,164,合規固定卡鉗
+near,6,固定卡鉗,98,164,合規固定卡鉗
+near,7,固定卡鉗,98,164,合規固定卡鉗
+near,8,固定卡鉗,98,164,合規固定卡鉗
+far,0,車身,0,0,無 role 12
+far,1,旋轉輪組,0,0,無 role 12
+far,2,旋轉輪組,0,0,無 role 12
+far,3,旋轉輪組,0,0,無 role 12
+far,4,旋轉輪組,0,0,無 role 12
+far,5,固定卡鉗,17,28,合規固定卡鉗
+far,6,固定卡鉗,17,28,合規固定卡鉗
+far,7,固定卡鉗,21,37,合規固定卡鉗
+far,8,固定卡鉗,21,37,合規固定卡鉗

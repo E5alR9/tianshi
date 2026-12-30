@@ -160,6 +160,7 @@ def main():
  nearHalf=models['near']['engineHalfTrack']
  tyre_rows=[];mech_rows=[];arch_rows=[];first_rows=[];fallback_rows=[]
  anomalies=[]
+ retained=[]
  for lod,M in models.items():
   p,I,G,R=M['p'],M['I'],M['G'],M['R'];T=p[I]
   f=format_check(M,S['physicsSpec'])
@@ -176,11 +177,13 @@ def main():
   f['pass']=bool(f['headerOk'] and f['groups']==list(range(9)) and f['plateTriangles']==4 and
     f['plateUsedVertices']==8 and (lod!='far' or (len(p)<=65535 and M['width']==2)) and
     f['zeroNormalsNonPlate']==0 and f['degenerateTriangles']==0 and f['badIndices']==0 and
-    f['role12Vertices']==0 and f['mixedGroupTriangles']==0)
+    not np.any((M['m']==12)&np.isin(M['g'],[1,2,3,4])) and f['mixedGroupTriangles']==0)
   result['format'][lod]=f
   N=M['raw'][:,6:9].view(np.int8)
-  for i in np.flatnonzero(np.all(N==0,axis=1)|(M['m']==12)):
-   anomalies.append(dict(lod=lod,kind='role12' if M['m'][i]==12 else 'zero_normal',index=int(i),
+  for i in np.flatnonzero((M['m']==12)&~np.isin(M['g'],[1,2,3,4])):
+   retained.append(dict(lod=lod,kind='role12_compliant',index=int(i),group=int(M['g'][i]),role=12,positionMm=js([qa.mm(x) for x in p[i]])))
+  for i in np.flatnonzero(np.all(N==0,axis=1)|((M['m']==12)&np.isin(M['g'],[1,2,3,4]))):
+   anomalies.append(dict(lod=lod,kind='role12_misuse' if M['m'][i]==12 else 'zero_normal',index=int(i),
      group=int(M['g'][i]),role=int(M['m'][i]),positionMm=js([qa.mm(x) for x in p[i]])))
   area=np.linalg.norm(np.cross(T[:,1]-T[:,0],T[:,2]-T[:,0]),axis=1)/2
   for i in np.flatnonzero(area<1e-12):
@@ -314,7 +317,7 @@ def main():
  near,far=models['near']['p'],models['far']['p']
  result['nearFarBboxDeltaMm']=[qa.mm(x) for x in np.r_[far.min(0)-near.min(0),far.max(0)-near.max(0)]]
  csvwrite('arch_profile.csv',arch_rows);csvwrite('first_contact.csv',first_rows)
- csvwrite('far_only_sweep.csv',fallback_rows);csvwrite('format_anomalies.csv',anomalies)
+ csvwrite('far_only_sweep.csv',fallback_rows);csvwrite('format_anomalies.csv',anomalies);csvwrite('role12_retained.csv',retained)
  result['performance']=dict(seconds=round(time.time()-start,2))
  qa.save('audit.json',result)
  print('complete',result['performance'],flush=True)
