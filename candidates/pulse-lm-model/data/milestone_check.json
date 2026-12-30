@@ -3,18 +3,18 @@
     "passed": true,
     "blend": {
       "file": "pulse_lm_near.blend",
-      "bytes": 521445,
-      "sha256": "5d0f3ff7590f0ed8579d8d5d68bc55e9fcdf8e3afcf520692d59e1ea5f1653d4",
+      "bytes": 1533293,
+      "sha256": "2051496b668a756eefc890ae8f1c22eed3542ede71d1f40bfefc8ffc17f70cb5",
       "passed": true,
       "info": {
-        "objects": 64,
+        "objects": 62,
         "materials": 18
       }
     },
     "glb": {
       "file": "pulse_lm_near.glb",
-      "bytes": 1307316,
-      "sha256": "e49789f927202dedbb03979681a0b3719661660cd828fe1af93232f6ad72f4ea",
+      "bytes": 2014760,
+      "sha256": "20f279fe01b526bb13a22cacc417bb6e8b86159f100720d7e82907719bc70031",
       "passed": true,
       "version": 2
     }
@@ -24,11 +24,11 @@
     "near": {
       "lod": "near",
       "file": "car8.bin",
-      "bytes": 835568,
-      "sha256": "81297dc80471bc1cdc58cd3a7878725f305b71a88ab605625cf620d4c6d8cccc",
-      "vertices": 41296,
-      "uniqueVertexRecords": 41296,
-      "triangles": 56666,
+      "bytes": 1281686,
+      "sha256": "9ec8ef945db6573f78b26bcc255444f69c0ccb4ddf5fccee949a19ca820b7115",
+      "vertices": 62796,
+      "uniqueVertexRecords": 62796,
+      "triangles": 88019,
       "indexType": "uint16",
       "headerAx": [
         1.465,
@@ -89,11 +89,11 @@
       },
       "role13ByGroup": {},
       "roleTriangles": {
-        "1": 15082,
-        "2": 3840,
+        "1": 30297,
+        "2": 14424,
         "3": 4352,
-        "4": 14438,
-        "5": 3150,
+        "4": 18968,
+        "5": 3620,
         "6": 3492,
         "7": 2000,
         "8": 1188,
@@ -104,12 +104,12 @@
         "16": 960,
         "19": 344,
         "25": 260,
-        "26": 882,
+        "26": 1436,
         "27": 210,
         "28": 4
       },
       "groupTriangles": {
-        "0": 40830,
+        "0": 72183,
         "1": 3683,
         "2": 3683,
         "3": 3683,
@@ -125,11 +125,11 @@
     "far": {
       "lod": "far",
       "file": "far8.bin",
-      "bytes": 322256,
-      "sha256": "a78c59c9d476210b2f8323597d9f1366b21c489ad711019de6b9d361faa3705e",
-      "vertices": 17008,
-      "uniqueVertexRecords": 17008,
-      "triangles": 19690,
+      "bytes": 480170,
+      "sha256": "b4eb57aca834327d03078e0ef54867f313326abf8b791aef4c647f9130503256",
+      "vertices": 25236,
+      "uniqueVertexRecords": 25236,
+      "triangles": 29553,
       "indexType": "uint16",
       "headerAx": [
         1.465,
@@ -156,22 +156,22 @@
       "plateVerts": 8,
       "plateTris": 4,
       "bboxMinM": [
-        -1.1334,
+        -1.1376,
         -2.5381,
         0.0002
       ],
       "bboxMaxM": [
-        1.136,
+        1.1364,
         2.388,
         1.303
       ],
       "sizeM": [
-        2.2694,
+        2.274,
         4.9261,
         1.3028
       ],
       "bboxChangePct": [
-        0.0,
+        0.203,
         0.13,
         0.0
       ],
@@ -190,12 +190,12 @@
       },
       "role13ByGroup": {},
       "roleTriangles": {
-        "1": 4210,
-        "2": 960,
+        "1": 9011,
+        "2": 3605,
         "3": 2304,
-        "4": 4721,
-        "5": 858,
-        "6": 1784,
+        "4": 6724,
+        "5": 1047,
+        "6": 1825,
         "7": 884,
         "8": 414,
         "9": 373,
@@ -203,14 +203,14 @@
         "11": 576,
         "12": 432,
         "16": 374,
-        "19": 154,
+        "19": 172,
         "25": 104,
-        "26": 264,
+        "26": 430,
         "27": 84,
         "28": 4
       },
       "groupTriangles": {
-        "0": 12640,
+        "0": 22503,
         "1": 1614,
         "2": 1614,
         "3": 1623,

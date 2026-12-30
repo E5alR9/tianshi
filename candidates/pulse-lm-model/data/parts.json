@@ -1,15 +1,15 @@
 {
   "model": "PULSE LM",
-  "milestone": "From-Scratch Sub-D Main Body Shell (near + far)",
-  "scaleToLMH": false,
+  "milestone": "Hybrid Class-A Body Fairing + Sub-D Weak-Spot Rebuild (near + far)",
+  "scaleToLmh": false,
   "sourceCommit": "838c86229172f190d3126ad916d078ece1d4f618",
-  "previousMilestoneCommit": "230427aa86adc48a075993376257476a44604d24",
+  "previousMilestoneCommit": "230427a",
   "blendFile": "pulse_lm_near.blend",
   "glbFile": "pulse_lm_near.glb",
   "near": {
     "file": "car8.bin",
-    "vertices": 41296,
-    "triangles": 56666,
+    "vertices": 62796,
+    "triangles": 88019,
     "indexType": "uint16",
     "parts": [
       {
@@ -19,10 +19,22 @@
         "triangles": 84
       },
       {
+        "name": "body_canopy_beltline_seal_m4",
+        "role": 4,
+        "group": 0,
+        "triangles": 4200
+      },
+      {
+        "name": "body_canopy_glass_m2",
+        "role": 2,
+        "group": 0,
+        "triangles": 14424
+      },
+      {
         "name": "body_carbon_aero_m4",
         "role": 4,
         "group": 0,
-        "triangles": 8306
+        "triangles": 14300
       },
       {
         "name": "body_front_grille_metal_m7",
@@ -47,13 +59,19 @@
         "name": "body_livery_white_m26",
         "role": 26,
         "group": 0,
-        "triangles": 882
+        "triangles": 1436
       },
       {
         "name": "body_metal_trim_m6",
         "role": 6,
         "group": 0,
         "triangles": 820
+      },
+      {
+        "name": "body_panel_shutlines_m5",
+        "role": 5,
+        "group": 0,
+        "triangles": 80
       },
       {
         "name": "body_plate_bezel_m27",
@@ -74,28 +92,22 @@
         "triangles": 344
       },
       {
-        "name": "body_rear_wing_paint_m1",
-        "role": 1,
-        "group": 0,
-        "triangles": 514
-      },
-      {
         "name": "body_rubber_trim_m5",
         "role": 5,
         "group": 0,
-        "triangles": 1314
+        "triangles": 1704
+      },
+      {
+        "name": "body_shell_paint_m1",
+        "role": 1,
+        "group": 0,
+        "triangles": 28761
       },
       {
         "name": "body_taillights_m9",
         "role": 9,
         "group": 0,
         "triangles": 1032
-      },
-      {
-        "name": "body_wheelarch_collar_locked_m1",
-        "role": 1,
-        "group": 0,
-        "triangles": 1128
       },
       {
         "name": "body_wheelwell_liner_m16",
@@ -188,46 +200,22 @@
         "triangles": 12
       },
       {
-        "name": "subd_canopy_beltline_m4",
+        "name": "subd_roof_airbox_bezel_m4",
         "role": 4,
         "group": 0,
-        "triangles": 898
+        "triangles": 336
       },
       {
-        "name": "subd_canopy_bubble_m2",
-        "role": 2,
-        "group": 0,
-        "triangles": 3840
-      },
-      {
-        "name": "subd_main_body_shell",
-        "role": 1,
-        "group": 0,
-        "triangles": 15104
-      },
-      {
-        "name": "subd_rear_intake_duct_m16",
+        "name": "subd_roof_airbox_duct_m16",
         "role": 16,
         "group": 0,
         "triangles": 12
       },
       {
-        "name": "subd_rear_intake_fin_m4",
-        "role": 4,
-        "group": 0,
-        "triangles": 246
-      },
-      {
-        "name": "subd_rear_intake_scoop",
+        "name": "subd_roof_airbox_scoop_m1",
         "role": 1,
         "group": 0,
-        "triangles": 2880
-      },
-      {
-        "name": "subd_sidepod_vanes_m4",
-        "role": 4,
-        "group": 0,
-        "triangles": 312
+        "triangles": 1536
       },
       {
         "name": "wheel_FL_barrel_hub_m3",
@@ -401,8 +389,8 @@
   },
   "far": {
     "file": "far8.bin",
-    "vertices": 17008,
-    "triangles": 19690,
+    "vertices": 25236,
+    "triangles": 29553,
     "indexType": "uint16",
     "parts": [
       {
@@ -412,10 +400,22 @@
         "triangles": 84
       },
       {
+        "name": "body_canopy_beltline_seal_m4",
+        "role": 4,
+        "group": 0,
+        "triangles": 1680
+      },
+      {
+        "name": "body_canopy_glass_m2",
+        "role": 2,
+        "group": 0,
+        "triangles": 3605
+      },
+      {
         "name": "body_carbon_aero_m4",
         "role": 4,
         "group": 0,
-        "triangles": 2491
+        "triangles": 4576
       },
       {
         "name": "body_front_grille_metal_m7",
@@ -440,13 +440,13 @@
         "name": "body_livery_white_m26",
         "role": 26,
         "group": 0,
-        "triangles": 264
+        "triangles": 430
       },
       {
         "name": "body_metal_trim_m6",
         "role": 6,
         "group": 0,
-        "triangles": 328
+        "triangles": 369
       },
       {
         "name": "body_plate_bezel_m27",
@@ -464,31 +464,25 @@
         "name": "body_rear_diffuser_trim_m19",
         "role": 19,
         "group": 0,
-        "triangles": 154
-      },
-      {
-        "name": "body_rear_wing_paint_m1",
-        "role": 1,
-        "group": 0,
-        "triangles": 230
+        "triangles": 172
       },
       {
         "name": "body_rubber_trim_m5",
         "role": 5,
         "group": 0,
-        "triangles": 458
+        "triangles": 647
+      },
+      {
+        "name": "body_shell_paint_m1",
+        "role": 1,
+        "group": 0,
+        "triangles": 8627
       },
       {
         "name": "body_taillights_m9",
         "role": 9,
         "group": 0,
         "triangles": 361
-      },
-      {
-        "name": "body_wheelarch_collar_locked_m1",
-        "role": 1,
-        "group": 0,
-        "triangles": 620
       },
       {
         "name": "body_wheelwell_liner_m16",
@@ -575,46 +569,22 @@
         "triangles": 12
       },
       {
-        "name": "subd_canopy_beltline_m4",
+        "name": "subd_roof_airbox_bezel_m4",
         "role": 4,
         "group": 0,
-        "triangles": 404
+        "triangles": 336
       },
       {
-        "name": "subd_canopy_bubble_m2",
-        "role": 2,
-        "group": 0,
-        "triangles": 960
-      },
-      {
-        "name": "subd_main_body_shell",
-        "role": 1,
-        "group": 0,
-        "triangles": 3776
-      },
-      {
-        "name": "subd_rear_intake_duct_m16",
+        "name": "subd_roof_airbox_duct_m16",
         "role": 16,
         "group": 0,
         "triangles": 12
       },
       {
-        "name": "subd_rear_intake_fin_m4",
-        "role": 4,
-        "group": 0,
-        "triangles": 246
-      },
-      {
-        "name": "subd_rear_intake_scoop",
+        "name": "subd_roof_airbox_scoop_m1",
         "role": 1,
         "group": 0,
-        "triangles": 720
-      },
-      {
-        "name": "subd_sidepod_vanes_m4",
-        "role": 4,
-        "group": 0,
-        "triangles": 312
+        "triangles": 384
       },
       {
         "name": "wheel_FL_barrel_hub_m3",
