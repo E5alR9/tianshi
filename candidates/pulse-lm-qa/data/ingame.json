@@ -1,0 +1,44 @@
+{
+  "startedAt": "2026-12-30T05:55:24.999Z",
+  "passed": true,
+  "errors": [],
+  "blocked": [],
+  "failedLocal": [],
+  "assets": [
+    {
+      "url": "/Mesh-1.bin?v=712adddf30f98ceb",
+      "status": 200
+    },
+    {
+      "url": "/Start-08.bin?v=dfa1f20d174ce64c",
+      "status": 206
+    }
+  ],
+  "screenshots": [
+    {
+      "view": "front",
+      "file": "renders/ingame_front.png",
+      "yaw": 0.008985882352941175
+    },
+    {
+      "view": "rear",
+      "file": "renders/ingame_rear.png",
+      "yaw": 3.1520761830015576
+    },
+    {
+      "view": "side",
+      "file": "renders/ingame_side.png",
+      "yaw": 1.5797822091478375
+    }
+  ],
+  "selected": {
+    "index": 8,
+    "name": "PULSE LM",
+    "model": "PULSE LM",
+    "ready": true,
+    "state": "garage"
+  },
+  "nearLoaded": true,
+  "blockedWebSockets": [],
+  "finishedAt": "2026-12-30T05:59:30.120Z"
+}

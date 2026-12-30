@@ -173,14 +173,14 @@ def main():
  for lod in ['near','far']:
   c=S['comparison'][lod]['wheels']
   cr.append([lod,*[f((c[name][k] or {}).get('gapMm')) for name,k in [('FL','topOuter'),('RL','topOuter'),('FL','topWell'),('RL','topWell')]]])
- add(table(['PULSE LT LOD','前拱頂外側 mm','後拱頂外側 mm','前拱頂輪艙 mm','後拱頂輪艙 mm'],cr),'',
+ add(table(['PULSE LT LOD','前拱頂外側 mm','後拱頂外側 mm','前拱頂輪艙 mm','後拱頂輪艙 mm'],cr),'','注意：PULSE LT 的射線先碰到 m4、m5 深色部件，數值全部為負，不能當作外觀可見的輪拱間隙；因此此表不能用於判斷 PULSE LM 的輪拱是否寫實。','',
  table(['項目','類別','數值','依據'],[
  ['Toyota GR010 輪胎半徑','由官方標示計算','半徑 355 mm；PULSE LM 約 361.65 mm，大約 6.7 mm','Toyota GAZOO Racing 官方規格，同上'],
  ['PULSE LM 與 Toyota 尺寸差','計算','長約 +26 mm、寬約 +269 mm、高約 +154 mm','上表數值相減'],
  ['耐力原型車靜止輪拱間隙','**工程估計，非實測**','約 20–50 mm，僅作粗略外觀目標','針對封閉式低矮輪拱的粗略假設，沒有實車量測依據']]),'',
  f"近景前、後輪外側拱頂間隙為 {f(A['lods']['near']['wheels']['FL']['profile'][9]['outer']['gapMm'])} mm、{f(A['lods']['near']['wheels']['RL']['profile'][9]['outer']['gapMm'])} mm，略小於上述粗略估計；輪艙內側更窄。本輪保留全部原始輪拱線。",'',
  '## 6–7. 實機與外觀','',
- '- 實機：~renders/ingame_front.png~、~renders/ingame_rear.png~、~renders/ingame_side.png~。',
+ '- 實機：~renders/ingame_front.png~、~renders/ingame_rear.png~、~renders/ingame_side.png~。', '- 隔離測試期間瀏覽器未記錄到對外請求或 WebSocket 嘗試；外部連線仍由瀏覽器啟動參數與測試程式封鎖。',
  '- 總覽：~renders/overview.png~。',
  '- 輪拱包絡：~renders/arch_envelope.png~。',
  '- 穿模與轉向：~renders/intersection_steering.png~。',
@@ -192,7 +192,7 @@ def main():
  '4. 遠景車身、車門及側裙有明顯的大平面與折面；遠景煞車碟與輪圈也較粗糙。診斷圖使用平面著色，遊戲內平滑法線會減輕部分效果。',
  '5. 四輪尺寸相同；Toyota GR010 的前後胎寬不同。',
  '6. 從輪拱側邊可看到對側或背景區域，內襯覆蓋不完整；舊式玻璃是不透明外殼，沒有可驗證的完整座艙。',
- '7. 前後設有類似車牌的飾件，與一般耐力賽車的外觀不完全一致。','',
+ '7. 前後設有類似車牌的飾件，與一般耐力賽車的外觀不完全一致。','8. 實機側面截圖：車側可見輪拱開口與黃色卡鉗；座艙側窗下緣有不規則的鋸齒狀邊緣。','',
  '## 共用物理與車輛專屬設定','',
  '- 車輛專屬：~track.js~／~practice-worker.js~ 的 ~carlist[8]~（最高速 351、加速參數 2.8、抓地 89、輪胎半徑 .360、RWD）；網格 header 的軸距與輪心高度；~media/physics0.bin~ 中 id 8 的質量、懸吊頻率、輪胎及碰撞外殼。',
  '- 共用：~coach.vert~ 的車輪旋轉與轉向、~engine.js~ 的轉向中心計算、~track.js~ 的轉向與車身起伏限制，以及剛體物理共用懸吊行程。以上均未修改。','',

@@ -1,0 +1,1105 @@
+{
+ "referenceCrossCheck": [
+  {
+   "lod": "near",
+   "wheel": "FR",
+   "rackRad": 0.0,
+   "compressionM": 0.0,
+   "differenceMm": 0.0
+  },
+  {
+   "lod": "near",
+   "wheel": "FR",
+   "rackRad": 0.0,
+   "compressionM": 0.03,
+   "differenceMm": 0.0
+  },
+  {
+   "lod": "near",
+   "wheel": "FR",
+   "rackRad": 0.52,
+   "compressionM": 0.0,
+   "differenceMm": 0.0
+  },
+  {
+   "lod": "near",
+   "wheel": "FR",
+   "rackRad": -0.52,
+   "compressionM": 0.0,
+   "differenceMm": 0.0
+  },
+  {
+   "lod": "near",
+   "wheel": "FL",
+   "rackRad": 0.0,
+   "compressionM": 0.0,
+   "differenceMm": 0.0
+  },
+  {
+   "lod": "near",
+   "wheel": "FL",
+   "rackRad": 0.0,
+   "compressionM": 0.03,
+   "differenceMm": 0.0
+  },
+  {
+   "lod": "near",
+   "wheel": "FL",
+   "rackRad": 0.52,
+   "compressionM": 0.0,
+   "differenceMm": 0.0
+  },
+  {
+   "lod": "near",
+   "wheel": "FL",
+   "rackRad": -0.52,
+   "compressionM": 0.0,
+   "differenceMm": 0.0
+  },
+  {
+   "lod": "near",
+   "wheel": "RR",
+   "rackRad": 0.0,
+   "compressionM": 0.0,
+   "differenceMm": 0.0
+  },
+  {
+   "lod": "near",
+   "wheel": "RR",
+   "rackRad": 0.0,
+   "compressionM": 0.03,
+   "differenceMm": 0.0
+  },
+  {
+   "lod": "near",
+   "wheel": "RL",
+   "rackRad": 0.0,
+   "compressionM": 0.0,
+   "differenceMm": 0.0
+  },
+  {
+   "lod": "near",
+   "wheel": "RL",
+   "rackRad": 0.0,
+   "compressionM": 0.03,
+   "differenceMm": 0.0
+  },
+  {
+   "lod": "far",
+   "wheel": "FR",
+   "rackRad": 0.0,
+   "compressionM": 0.0,
+   "differenceMm": 0.0
+  },
+  {
+   "lod": "far",
+   "wheel": "FR",
+   "rackRad": 0.0,
+   "compressionM": 0.03,
+   "differenceMm": 0.0
+  },
+  {
+   "lod": "far",
+   "wheel": "FR",
+   "rackRad": 0.52,
+   "compressionM": 0.0,
+   "differenceMm": 0.0
+  },
+  {
+   "lod": "far",
+   "wheel": "FR",
+   "rackRad": -0.52,
+   "compressionM": 0.0,
+   "differenceMm": 0.0
+  },
+  {
+   "lod": "far",
+   "wheel": "FL",
+   "rackRad": 0.0,
+   "compressionM": 0.0,
+   "differenceMm": 0.0
+  },
+  {
+   "lod": "far",
+   "wheel": "FL",
+   "rackRad": 0.0,
+   "compressionM": 0.03,
+   "differenceMm": 0.0
+  },
+  {
+   "lod": "far",
+   "wheel": "FL",
+   "rackRad": 0.52,
+   "compressionM": 0.0,
+   "differenceMm": 0.0
+  },
+  {
+   "lod": "far",
+   "wheel": "FL",
+   "rackRad": -0.52,
+   "compressionM": 0.0,
+   "differenceMm": 0.0
+  }
+ ],
+ "lods": {
+  "near": {
+   "indexType": "<u2",
+   "uniqueVertexRecords": 48143,
+   "exactZeroNormalsExcludingPlate": 0,
+   "wheels": {
+    "FR": {
+     "initialIntersectingTriangles": [
+      21398,
+      21399,
+      21401,
+      21406,
+      21407
+     ],
+     "initialTriangleBoundsM": {
+      "min": [
+       -1.05,
+       -2.2637,
+       0.061
+      ],
+      "max": [
+       -0.966,
+       -1.537,
+       0.159
+      ]
+     },
+     "rows": [
+      {
+       "rackRad": 0.0,
+       "yawDeg": 0.0,
+       "hypotheticalMaxCompressionMm": 5,
+       "hypotheticalFirstContact": {
+        "role": 5,
+        "compressionMm": 6,
+        "pointM": [
+         -0.7606,
+         -1.4835,
+         0.7263
+        ]
+       },
+       "tyreMaxAbsXM": 1.0425,
+       "protrusionBeyondBodyWidthMm": 0
+      },
+      {
+       "rackRad": 0.13,
+       "yawDeg": 7.164,
+       "hypotheticalMaxCompressionMm": 2,
+       "hypotheticalFirstContact": {
+        "role": 5,
+        "compressionMm": 3,
+        "pointM": [
+         -0.7773,
+         -1.323,
+         0.7015
+        ]
+       },
+       "tyreMaxAbsXM": 1.0806,
+       "protrusionBeyondBodyWidthMm": 0
+      },
+      {
+       "rackRad": -0.13,
+       "yawDeg": -7.756,
+       "hypotheticalMaxCompressionMm": null,
+       "hypotheticalFirstContact": {
+        "role": 4,
+        "compressionMm": 0,
+        "pointM": [
+         -1.0531,
+         -1.5333,
+         0.061
+        ]
+       },
+       "tyreMaxAbsXM": 1.0838,
+       "protrusionBeyondBodyWidthMm": 0
+      },
+      {
+       "rackRad": 0.26,
+       "yawDeg": 13.818,
+       "hypotheticalMaxCompressionMm": null,
+       "hypotheticalFirstContact": {
+        "role": 5,
+        "compressionMm": 0,
+        "pointM": [
+         -0.8168,
+         -1.2196,
+         0.645
+        ]
+       },
+       "tyreMaxAbsXM": 1.1154,
+       "protrusionBeyondBodyWidthMm": 0
+      },
+      {
+       "rackRad": -0.26,
+       "yawDeg": -16.154,
+       "hypotheticalMaxCompressionMm": null,
+       "hypotheticalFirstContact": {
+        "role": 4,
+        "compressionMm": 0,
+        "pointM": [
+         -1.0642,
+         -1.5201,
+         0.061
+        ]
+       },
+       "tyreMaxAbsXM": 1.127,
+       "protrusionBeyondBodyWidthMm": 0
+      },
+      {
+       "rackRad": 0.39,
+       "yawDeg": 20.054,
+       "hypotheticalMaxCompressionMm": null,
+       "hypotheticalFirstContact": {
+        "role": 5,
+        "compressionMm": 0,
+        "pointM": [
+         -0.8411,
+         -1.2196,
+         0.6471
+        ]
+       },
+       "tyreMaxAbsXM": 1.1454,
+       "protrusionBeyondBodyWidthMm": 9.44
+      },
+      {
+       "rackRad": -0.39,
+       "yawDeg": -25.19,
+       "hypotheticalMaxCompressionMm": null,
+       "hypotheticalFirstContact": {
+        "role": 4,
+        "compressionMm": 0,
+        "pointM": [
+         -1.0764,
+         -1.5056,
+         0.061
+        ]
+       },
+       "tyreMaxAbsXM": 1.168,
+       "protrusionBeyondBodyWidthMm": 31.99
+      },
+      {
+       "rackRad": 0.52,
+       "yawDeg": 25.968,
+       "hypotheticalMaxCompressionMm": null,
+       "hypotheticalFirstContact": {
+        "role": 4,
+        "compressionMm": 0,
+        "pointM": [
+         -0.654,
+         -1.6514,
+         0.145
+        ]
+       },
+       "tyreMaxAbsXM": 1.1712,
+       "protrusionBeyondBodyWidthMm": 35.23
+      },
+      {
+       "rackRad": -0.52,
+       "yawDeg": -34.78,
+       "hypotheticalMaxCompressionMm": null,
+       "hypotheticalFirstContact": {
+        "role": 5,
+        "compressionMm": 0,
+        "pointM": [
+         -0.6215,
+         -1.3089,
+         0.2875
+        ]
+       },
+       "tyreMaxAbsXM": 1.2076,
+       "protrusionBeyondBodyWidthMm": 71.55
+      }
+     ]
+    },
+    "FL": {
+     "initialIntersectingTriangles": [
+      43950,
+      43951,
+      43953,
+      43958,
+      43959
+     ],
+     "initialTriangleBoundsM": {
+      "min": [
+       0.966,
+       -2.2637,
+       0.061
+      ],
+      "max": [
+       1.05,
+       -1.537,
+       0.159
+      ]
+     },
+     "rows": [
+      {
+       "rackRad": 0.0,
+       "yawDeg": 0.0,
+       "hypotheticalMaxCompressionMm": 5,
+       "hypotheticalFirstContact": {
+        "role": 5,
+        "compressionMm": 6,
+        "pointM": [
+         0.7606,
+         -1.4835,
+         0.7263
+        ]
+       },
+       "tyreMaxAbsXM": 1.0425,
+       "protrusionBeyondBodyWidthMm": 0
+      },
+      {
+       "rackRad": 0.13,
+       "yawDeg": 7.756,
+       "hypotheticalMaxCompressionMm": null,
+       "hypotheticalFirstContact": {
+        "role": 4,
+        "compressionMm": 0,
+        "pointM": [
+         1.0531,
+         -1.5333,
+         0.061
+        ]
+       },
+       "tyreMaxAbsXM": 1.0838,
+       "protrusionBeyondBodyWidthMm": 0
+      },
+      {
+       "rackRad": -0.13,
+       "yawDeg": -7.164,
+       "hypotheticalMaxCompressionMm": 2,
+       "hypotheticalFirstContact": {
+        "role": 5,
+        "compressionMm": 3,
+        "pointM": [
+         0.7773,
+         -1.323,
+         0.7015
+        ]
+       },
+       "tyreMaxAbsXM": 1.0806,
+       "protrusionBeyondBodyWidthMm": 0
+      },
+      {
+       "rackRad": 0.26,
+       "yawDeg": 16.154,
+       "hypotheticalMaxCompressionMm": null,
+       "hypotheticalFirstContact": {
+        "role": 4,
+        "compressionMm": 0,
+        "pointM": [
+         1.0642,
+         -1.5201,
+         0.061
+        ]
+       },
+       "tyreMaxAbsXM": 1.127,
+       "protrusionBeyondBodyWidthMm": 0
+      },
+      {
+       "rackRad": -0.26,
+       "yawDeg": -13.818,
+       "hypotheticalMaxCompressionMm": null,
+       "hypotheticalFirstContact": {
+        "role": 5,
+        "compressionMm": 0,
+        "pointM": [
+         0.8168,
+         -1.2196,
+         0.645
+        ]
+       },
+       "tyreMaxAbsXM": 1.1154,
+       "protrusionBeyondBodyWidthMm": 0
+      },
+      {
+       "rackRad": 0.39,
+       "yawDeg": 25.19,
+       "hypotheticalMaxCompressionMm": null,
+       "hypotheticalFirstContact": {
+        "role": 4,
+        "compressionMm": 0,
+        "pointM": [
+         1.0764,
+         -1.5056,
+         0.061
+        ]
+       },
+       "tyreMaxAbsXM": 1.168,
+       "protrusionBeyondBodyWidthMm": 31.99
+      },
+      {
+       "rackRad": -0.39,
+       "yawDeg": -20.054,
+       "hypotheticalMaxCompressionMm": null,
+       "hypotheticalFirstContact": {
+        "role": 5,
+        "compressionMm": 0,
+        "pointM": [
+         0.8411,
+         -1.2196,
+         0.6471
+        ]
+       },
+       "tyreMaxAbsXM": 1.1454,
+       "protrusionBeyondBodyWidthMm": 9.44
+      },
+      {
+       "rackRad": 0.52,
+       "yawDeg": 34.78,
+       "hypotheticalMaxCompressionMm": null,
+       "hypotheticalFirstContact": {
+        "role": 5,
+        "compressionMm": 0,
+        "pointM": [
+         0.6215,
+         -1.3089,
+         0.2875
+        ]
+       },
+       "tyreMaxAbsXM": 1.2076,
+       "protrusionBeyondBodyWidthMm": 71.55
+      },
+      {
+       "rackRad": -0.52,
+       "yawDeg": -25.968,
+       "hypotheticalMaxCompressionMm": null,
+       "hypotheticalFirstContact": {
+        "role": 4,
+        "compressionMm": 0,
+        "pointM": [
+         0.654,
+         -1.6514,
+         0.145
+        ]
+       },
+       "tyreMaxAbsXM": 1.1712,
+       "protrusionBeyondBodyWidthMm": 35.23
+      }
+     ]
+    },
+    "RR": {
+     "initialIntersectingTriangles": [
+      22346,
+      22347,
+      22349,
+      22354,
+      22355,
+      22356,
+      22357,
+      22362,
+      22363
+     ],
+     "initialTriangleBoundsM": {
+      "min": [
+       -1.05,
+       1.4469,
+       0.061
+      ],
+      "max": [
+       -0.924,
+       2.2483,
+       0.159
+      ]
+     },
+     "rows": [
+      {
+       "rackRad": 0.0,
+       "yawDeg": 0.0,
+       "hypotheticalMaxCompressionMm": 5,
+       "hypotheticalFirstContact": {
+        "role": 5,
+        "compressionMm": 6,
+        "pointM": [
+         -0.7606,
+         1.4935,
+         0.7263
+        ]
+       },
+       "tyreMaxAbsXM": 1.0425,
+       "protrusionBeyondBodyWidthMm": 0
+      }
+     ]
+    },
+    "RL": {
+     "initialIntersectingTriangles": [
+      44898,
+      44899,
+      44901,
+      44906,
+      44907,
+      44908,
+      44909,
+      44914,
+      44915
+     ],
+     "initialTriangleBoundsM": {
+      "min": [
+       0.924,
+       1.4469,
+       0.061
+      ],
+      "max": [
+       1.05,
+       2.2483,
+       0.159
+      ]
+     },
+     "rows": [
+      {
+       "rackRad": 0.0,
+       "yawDeg": 0.0,
+       "hypotheticalMaxCompressionMm": 5,
+       "hypotheticalFirstContact": {
+        "role": 5,
+        "compressionMm": 6,
+        "pointM": [
+         0.7606,
+         1.4935,
+         0.7263
+        ]
+       },
+       "tyreMaxAbsXM": 1.0425,
+       "protrusionBeyondBodyWidthMm": 0
+      }
+     ]
+    }
+   }
+  },
+  "far": {
+   "indexType": "<u2",
+   "uniqueVertexRecords": 12058,
+   "exactZeroNormalsExcludingPlate": 2,
+   "wheels": {
+    "FR": {
+     "initialIntersectingTriangles": [
+      6190,
+      6191,
+      6193,
+      6197
+     ],
+     "initialTriangleBoundsM": {
+      "min": [
+       -1.05,
+       -2.2675,
+       0.061
+      ],
+      "max": [
+       -0.966,
+       -1.537,
+       0.159
+      ]
+     },
+     "rows": [
+      {
+       "rackRad": 0.0,
+       "yawDeg": 0.0,
+       "hypotheticalMaxCompressionMm": 3,
+       "hypotheticalFirstContact": {
+        "role": 5,
+        "compressionMm": 4,
+        "pointM": [
+         -0.7606,
+         -1.5582,
+         0.7134
+        ]
+       },
+       "tyreMaxAbsXM": 1.0358,
+       "protrusionBeyondBodyWidthMm": 0
+      },
+      {
+       "rackRad": 0.13,
+       "yawDeg": 7.165,
+       "hypotheticalMaxCompressionMm": 1,
+       "hypotheticalFirstContact": {
+        "role": 5,
+        "compressionMm": 2,
+        "pointM": [
+         -0.7803,
+         -1.2999,
+         0.6905
+        ]
+       },
+       "tyreMaxAbsXM": 1.0673,
+       "protrusionBeyondBodyWidthMm": 0
+      },
+      {
+       "rackRad": -0.13,
+       "yawDeg": -7.755,
+       "hypotheticalMaxCompressionMm": null,
+       "hypotheticalFirstContact": {
+        "role": 4,
+        "compressionMm": 0,
+        "pointM": [
+         -1.049,
+         -1.5523,
+         0.061
+        ]
+       },
+       "tyreMaxAbsXM": 1.0704,
+       "protrusionBeyondBodyWidthMm": 0
+      },
+      {
+       "rackRad": 0.26,
+       "yawDeg": 13.822,
+       "hypotheticalMaxCompressionMm": null,
+       "hypotheticalFirstContact": {
+        "role": 5,
+        "compressionMm": 0,
+        "pointM": [
+         -0.7988,
+         -1.2931,
+         0.6887
+        ]
+       },
+       "tyreMaxAbsXM": 1.1006,
+       "protrusionBeyondBodyWidthMm": 0
+      },
+      {
+       "rackRad": -0.26,
+       "yawDeg": -16.149,
+       "hypotheticalMaxCompressionMm": null,
+       "hypotheticalFirstContact": {
+        "role": 4,
+        "compressionMm": 0,
+        "pointM": [
+         -1.0592,
+         -1.5261,
+         0.061
+        ]
+       },
+       "tyreMaxAbsXM": 1.1146,
+       "protrusionBeyondBodyWidthMm": 0
+      },
+      {
+       "rackRad": 0.39,
+       "yawDeg": 20.062,
+       "hypotheticalMaxCompressionMm": null,
+       "hypotheticalFirstContact": {
+        "role": 5,
+        "compressionMm": 0,
+        "pointM": [
+         -0.8155,
+         -1.2902,
+         0.6886
+        ]
+       },
+       "tyreMaxAbsXM": 1.1326,
+       "protrusionBeyondBodyWidthMm": 0
+      },
+      {
+       "rackRad": -0.39,
+       "yawDeg": -25.178,
+       "hypotheticalMaxCompressionMm": null,
+       "hypotheticalFirstContact": {
+        "role": 4,
+        "compressionMm": 0,
+        "pointM": [
+         -1.0719,
+         -1.511,
+         0.061
+        ]
+       },
+       "tyreMaxAbsXM": 1.1576,
+       "protrusionBeyondBodyWidthMm": 21.6
+      },
+      {
+       "rackRad": 0.52,
+       "yawDeg": 25.981,
+       "hypotheticalMaxCompressionMm": null,
+       "hypotheticalFirstContact": {
+        "role": 4,
+        "compressionMm": 0,
+        "pointM": [
+         -0.654,
+         -1.652,
+         0.145
+        ]
+       },
+       "tyreMaxAbsXM": 1.1609,
+       "protrusionBeyondBodyWidthMm": 24.89
+      },
+      {
+       "rackRad": -0.52,
+       "yawDeg": -34.759,
+       "hypotheticalMaxCompressionMm": null,
+       "hypotheticalFirstContact": {
+        "role": 5,
+        "compressionMm": 0,
+        "pointM": [
+         -0.6215,
+         -1.3076,
+         0.2875
+        ]
+       },
+       "tyreMaxAbsXM": 1.1962,
+       "protrusionBeyondBodyWidthMm": 60.22
+      }
+     ]
+    },
+    "FL": {
+     "initialIntersectingTriangles": [
+      12968,
+      12969,
+      12971,
+      12975
+     ],
+     "initialTriangleBoundsM": {
+      "min": [
+       0.966,
+       -2.2675,
+       0.061
+      ],
+      "max": [
+       1.05,
+       -1.537,
+       0.159
+      ]
+     },
+     "rows": [
+      {
+       "rackRad": 0.0,
+       "yawDeg": 0.0,
+       "hypotheticalMaxCompressionMm": 3,
+       "hypotheticalFirstContact": {
+        "role": 5,
+        "compressionMm": 4,
+        "pointM": [
+         0.7606,
+         -1.5582,
+         0.7134
+        ]
+       },
+       "tyreMaxAbsXM": 1.0358,
+       "protrusionBeyondBodyWidthMm": 0
+      },
+      {
+       "rackRad": 0.13,
+       "yawDeg": 7.755,
+       "hypotheticalMaxCompressionMm": null,
+       "hypotheticalFirstContact": {
+        "role": 4,
+        "compressionMm": 0,
+        "pointM": [
+         1.049,
+         -1.5523,
+         0.061
+        ]
+       },
+       "tyreMaxAbsXM": 1.0704,
+       "protrusionBeyondBodyWidthMm": 0
+      },
+      {
+       "rackRad": -0.13,
+       "yawDeg": -7.165,
+       "hypotheticalMaxCompressionMm": 1,
+       "hypotheticalFirstContact": {
+        "role": 5,
+        "compressionMm": 2,
+        "pointM": [
+         0.7803,
+         -1.2999,
+         0.6905
+        ]
+       },
+       "tyreMaxAbsXM": 1.0673,
+       "protrusionBeyondBodyWidthMm": 0
+      },
+      {
+       "rackRad": 0.26,
+       "yawDeg": 16.149,
+       "hypotheticalMaxCompressionMm": null,
+       "hypotheticalFirstContact": {
+        "role": 4,
+        "compressionMm": 0,
+        "pointM": [
+         1.0592,
+         -1.5261,
+         0.061
+        ]
+       },
+       "tyreMaxAbsXM": 1.1146,
+       "protrusionBeyondBodyWidthMm": 0
+      },
+      {
+       "rackRad": -0.26,
+       "yawDeg": -13.822,
+       "hypotheticalMaxCompressionMm": null,
+       "hypotheticalFirstContact": {
+        "role": 5,
+        "compressionMm": 0,
+        "pointM": [
+         0.7988,
+         -1.2931,
+         0.6887
+        ]
+       },
+       "tyreMaxAbsXM": 1.1006,
+       "protrusionBeyondBodyWidthMm": 0
+      },
+      {
+       "rackRad": 0.39,
+       "yawDeg": 25.178,
+       "hypotheticalMaxCompressionMm": null,
+       "hypotheticalFirstContact": {
+        "role": 4,
+        "compressionMm": 0,
+        "pointM": [
+         1.0719,
+         -1.511,
+         0.061
+        ]
+       },
+       "tyreMaxAbsXM": 1.1576,
+       "protrusionBeyondBodyWidthMm": 21.6
+      },
+      {
+       "rackRad": -0.39,
+       "yawDeg": -20.062,
+       "hypotheticalMaxCompressionMm": null,
+       "hypotheticalFirstContact": {
+        "role": 5,
+        "compressionMm": 0,
+        "pointM": [
+         0.8155,
+         -1.2902,
+         0.6886
+        ]
+       },
+       "tyreMaxAbsXM": 1.1326,
+       "protrusionBeyondBodyWidthMm": 0
+      },
+      {
+       "rackRad": 0.52,
+       "yawDeg": 34.759,
+       "hypotheticalMaxCompressionMm": null,
+       "hypotheticalFirstContact": {
+        "role": 5,
+        "compressionMm": 0,
+        "pointM": [
+         0.6215,
+         -1.3076,
+         0.2875
+        ]
+       },
+       "tyreMaxAbsXM": 1.1962,
+       "protrusionBeyondBodyWidthMm": 60.22
+      },
+      {
+       "rackRad": -0.52,
+       "yawDeg": -25.981,
+       "hypotheticalMaxCompressionMm": null,
+       "hypotheticalFirstContact": {
+        "role": 4,
+        "compressionMm": 0,
+        "pointM": [
+         0.654,
+         -1.652,
+         0.145
+        ]
+       },
+       "tyreMaxAbsXM": 1.1609,
+       "protrusionBeyondBodyWidthMm": 24.89
+      }
+     ]
+    },
+    "RR": {
+     "initialIntersectingTriangles": [
+      6692,
+      6693,
+      6695,
+      6698,
+      6699,
+      6700,
+      6701,
+      6704
+     ],
+     "initialTriangleBoundsM": {
+      "min": [
+       -1.05,
+       1.4469,
+       0.061
+      ],
+      "max": [
+       -0.924,
+       2.2533,
+       0.159
+      ]
+     },
+     "rows": [
+      {
+       "rackRad": 0.0,
+       "yawDeg": 0.0,
+       "hypotheticalMaxCompressionMm": 4,
+       "hypotheticalFirstContact": {
+        "role": 5,
+        "compressionMm": 5,
+        "pointM": [
+         -0.7606,
+         1.568,
+         0.7135
+        ]
+       },
+       "tyreMaxAbsXM": 1.0367,
+       "protrusionBeyondBodyWidthMm": 0
+      }
+     ]
+    },
+    "RL": {
+     "initialIntersectingTriangles": [
+      13470,
+      13471,
+      13473,
+      13476,
+      13477,
+      13478,
+      13479,
+      13482
+     ],
+     "initialTriangleBoundsM": {
+      "min": [
+       0.924,
+       1.4469,
+       0.061
+      ],
+      "max": [
+       1.05,
+       2.2533,
+       0.159
+      ]
+     },
+     "rows": [
+      {
+       "rackRad": 0.0,
+       "yawDeg": 0.0,
+       "hypotheticalMaxCompressionMm": 4,
+       "hypotheticalFirstContact": {
+        "role": 5,
+        "compressionMm": 5,
+        "pointM": [
+         0.7606,
+         1.568,
+         0.7135
+        ]
+       },
+       "tyreMaxAbsXM": 1.0367,
+       "protrusionBeyondBodyWidthMm": 0
+      }
+     ]
+    }
+   }
+  }
+ },
+ "comparison": {
+  "near": {
+   "car": "PULSE LT",
+   "index": 24,
+   "sizeM": [
+    2.028,
+    5.1118,
+    1.3627
+   ],
+   "wheels": {
+    "FL": {
+     "topOuter": {
+      "radiusMm": 219.29,
+      "gapMm": -133.05,
+      "role": 5,
+      "triangle": 25317,
+      "xM": 0.9449
+     },
+     "topWell": {
+      "radiusMm": 182.78,
+      "gapMm": -169.55,
+      "role": 4,
+      "triangle": 10419,
+      "xM": 0.8245
+     },
+     "radiusMm": 352.33,
+     "widthMm": 295.3
+    },
+    "RL": {
+     "topOuter": {
+      "radiusMm": 182.87,
+      "gapMm": -176.7,
+      "role": 4,
+      "triangle": 10603,
+      "xM": 0.8324
+     },
+     "topWell": {
+      "radiusMm": 183.16,
+      "gapMm": -176.4,
+      "role": 4,
+      "triangle": 10600,
+      "xM": 0.6621
+     },
+     "radiusMm": 359.57,
+     "widthMm": 357.7
+    }
+   }
+  },
+  "far": {
+   "car": "PULSE LT",
+   "index": 24,
+   "sizeM": [
+    2.028,
+    5.1118,
+    1.3627
+   ],
+   "wheels": {
+    "FL": {
+     "topOuter": {
+      "radiusMm": 219.29,
+      "gapMm": -132.96,
+      "role": 5,
+      "triangle": 12177,
+      "xM": 0.9449
+     },
+     "topWell": {
+      "radiusMm": 159.41,
+      "gapMm": -192.85,
+      "role": 4,
+      "triangle": 3951,
+      "xM": 0.8245
+     },
+     "radiusMm": 352.25,
+     "widthMm": 295.3
+    },
+    "RL": {
+     "topOuter": {
+      "radiusMm": 159.73,
+      "gapMm": -199.83,
+      "role": 4,
+      "triangle": 4065,
+      "xM": 0.8324
+     },
+     "topWell": {
+      "radiusMm": 159.85,
+      "gapMm": -199.72,
+      "role": 4,
+      "triangle": 4064,
+      "xM": 0.6621
+     },
+     "radiusMm": 359.57,
+     "widthMm": 357.7
+    }
+   }
+  }
+ },
+ "physics": {
+  "source": "fictional",
+  "massKg": 1045.0,
+  "classicCompressionMm": 105.0,
+  "classicRackLimitRad": 0.48,
+  "rigidTravelFromLoadedEquilibriumMm": {
+   "front": 188.7,
+   "rear": 179.98
+  },
+  "rigidSteeringExpressionPresent": true,
+  "frontFrequency": 2.04,
+  "rearFrequency": 2.12
+ }
+}

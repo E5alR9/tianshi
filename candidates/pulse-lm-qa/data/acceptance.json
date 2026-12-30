@@ -1,0 +1,50 @@
+{
+  "1": {
+    "name": "可重跑",
+    "status": "通過",
+    "passed": true,
+    "evidence": "從原始打包容器重新擷取 near/far，與交付檔逐位元比對；解析後寫回亦相同。本輪以 main 原始網格為來源，沒有修改模型。"
+  },
+  "2": {
+    "name": "格式",
+    "status": "未通過",
+    "passed": false,
+    "evidence": "near 有 4 個退化三角形；far 有 1 個退化三角形及 114 個零／過短法線頂點（其中 2 個為零）。兩個 LOD 都使用 role 12。這些都是原始模型的既有問題。"
+  },
+  "3": {
+    "name": "輪胎對車身",
+    "status": "未通過",
+    "passed": false,
+    "evidence": "near、far 共 8 組車輪在靜止時已相交；完整轉向與 0–105 mm 壓縮範圍的每個取樣都有碰撞。另檢查至 225 mm。"
+  },
+  "4": {
+    "name": "機械件",
+    "status": "未通過",
+    "passed": false,
+    "evidence": "卡鉗與金屬輪圈及煞車碟相交；後輪輪圈靜止時碰到車身，前輪輪圈在壓縮時碰到車身。卡鉗與煞車碟可能有部分是設計上的接觸，但整體不符合零干涉。模型沒有獨立的羊角、避震器或控制臂群組。"
+  },
+  "5": {
+    "name": "輪拱真實性",
+    "status": "未通過",
+    "passed": false,
+    "evidence": "已分開列出官方規格與工程估計，並保留原始輪拱線、沒有抬高拱口。PULSE LM 是虛構車；取得的同類真車資料沒有公布輪拱間隙，也未取得可量測的實車照片，因此無法證實實際間隙符合真車。"
+  },
+  "6": {
+    "name": "實機",
+    "status": "通過",
+    "passed": true,
+    "evidence": "隔離瀏覽器：選車 PULSE LM，near 載入=True，錯誤 0 筆，截圖 3 張；見 data/ingame.json。"
+  },
+  "7": {
+    "name": "外觀",
+    "status": "未通過",
+    "passed": false,
+    "evidence": "已產生同鏡頭、同光線的前後對照圖並記錄差異。本輪只做 QA 準備，前後幾何相同，只能作為基準紀錄；尚無精修成品可供外觀驗收。"
+  },
+  "8": {
+    "name": "範圍",
+    "status": "通過",
+    "passed": true,
+    "evidence": "目前分支 candidate/pulse-lm-grok；相對基準 7104ab9，candidates/pulse-lm-qa/ 以外的變更為 0 個檔案。未修改 main、gh-pages 或共用物理；本項檢查本機變更。"
+  }
+}
