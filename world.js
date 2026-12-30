@@ -2670,8 +2670,9 @@ function messageBounds(){
   const el=$(id),message=el.textContent;
   if(!message)continue;
   let item=tagObstacles.get(id);
-  if(!item||item.message!==message||item.width!==W||item.height!==H){
-   item={message,width:W,height:H,box:el.getBoundingClientRect()};tagObstacles.set(id,item)
+  if(!item||item.message!==message||item.width!==W||item.height!==H||item.left!==gameViewportLeft||item.top!==gameViewportTop){
+   const r=el.getBoundingClientRect(),box={left:r.left-gameViewportLeft,right:r.right-gameViewportLeft,top:r.top-gameViewportTop,bottom:r.bottom-gameViewportTop};
+   item={message,width:W,height:H,left:gameViewportLeft,top:gameViewportTop,box};tagObstacles.set(id,item)
   }
   boxes.push(item.box)
  }

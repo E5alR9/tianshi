@@ -653,3 +653,8 @@ html,body,#app,#race,#race *{-webkit-touch-callout:none;-webkit-user-drag:none}
 #film .filmActions{flex-wrap:wrap;max-width:calc(100% - 2*var(--intro-inset,4vw))}
 #film #filmSkip,#film #filmRetry{border:1px solid #a8b8d5a0;background:#091322ed;color:#fff;box-shadow:0 4px 12px #0007;font-size:clamp(13px,1.05vw,16px);font-weight:700;min-height:44px;padding:0 16px;white-space:nowrap;border-radius:8px}
 @media(orientation:portrait){#film .filmActions{max-width:92vw}}
+
+/* Genuine native fullscreen of the entire game body, including intro and modals. */
+body:fullscreen{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0}
+body:-webkit-full-screen{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0}
+#app.fs-visible-viewport{position:fixed;left:var(--fs-visible-left);top:var(--fs-visible-top);width:var(--fs-visible-width);height:var(--fs-visible-height)}

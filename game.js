@@ -164,8 +164,39 @@ function setSound(){
 }
 document.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')touchActive=true;if(!$('film').hidden)return;if(pref.sound&&!audioCtx)enableSound();if(e.target.closest('button')&&!e.target.closest('.pads'))sfx('click')},{passive:true});
 $('music').onclick=()=>{pref.sound=!pref.sound;setSound();if(pref.sound){enableSound();sfx('tick')}persist()};
-$('full').onclick=()=>{let f=document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.();if(f)f.catch(()=>toast('目前瀏覽器無法切換全螢幕'));else toast('此瀏覽器可用橫向模式遊玩')};
-if(!document.documentElement.requestFullscreen)$('full').hidden=true;
+// Real fullscreen is host-controlled; never simulate it by covering browser UI.
+const fullscreenRoot=document.body,fullscreenButton=$('full');
+let fullscreenAttempt=-Infinity,fullscreenNotice=-Infinity;
+const currentFullscreen=()=>document.fullscreenElement||document.webkitFullscreenElement||null;
+function fullscreenHelp(){
+ const now=performance.now();if(now-fullscreenNotice<600)return;fullscreenNotice=now;
+ toast('此瀏覽器不允許全螢幕；請改用 Safari 或外部瀏覽器開啟本頁。')
+}
+function syncFullscreenButton(){
+ const active=!!currentFullscreen();fullscreenButton.hidden=false;
+ fullscreenButton.setAttribute('aria-pressed',String(active));
+ fullscreenButton.setAttribute('aria-label',active?'結束全螢幕':'全螢幕');
+ fullscreenButton.title=active?'結束全螢幕':'全螢幕（由瀏覽器支援）';
+ const settingsButton=$('settingsFullscreen');if(settingsButton){settingsButton.textContent=active?'結束全螢幕':'開啟全螢幕';settingsButton.setAttribute('aria-pressed',String(active));settingsButton.classList.toggle('on',active);settingsButton.title=fullscreenButton.title}
+
+}
+function toggleFullscreen(){
+ const active=currentFullscreen(),standard=active?document.exitFullscreen:fullscreenRoot.requestFullscreen;
+ const webkit=active?document.webkitExitFullscreen:fullscreenRoot.webkitRequestFullscreen;
+ const receiver=active?document:fullscreenRoot;
+ // A policy denial cannot be bypassed using another spelling of the API.
+ const method=typeof standard==='function'?(active||document.fullscreenEnabled!==false?standard:null):
+  typeof webkit==='function'&&(active||document.webkitFullscreenEnabled!==false)?webkit:null;
+ if(!method){fullscreenHelp();return}
+ fullscreenAttempt=performance.now();
+ try{const request=method.call(receiver);if(request&&typeof request.then==='function')request.then(syncFullscreenButton).catch(fullscreenHelp)}catch{fullscreenHelp()}
+}
+fullscreenButton.onclick=toggleFullscreen;
+function onFullscreenChange(){syncFullscreenButton();scheduleViewportRefresh(true);setTimeout(()=>scheduleViewportRefresh(false),180);setTimeout(()=>scheduleViewportRefresh(false),520)}
+function onFullscreenError(){if(performance.now()-fullscreenAttempt<2000)fullscreenHelp()}
+for(const event of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(event,onFullscreenChange);
+for(const event of ['fullscreenerror','webkitfullscreenerror'])document.addEventListener(event,onFullscreenError);
+syncFullscreenButton();
 function showColors(){
  const color=paint[pref.car];
  $('colors').hidden=false;
@@ -297,7 +328,7 @@ const plateUI=(()=>{
  const viewport=window.visualViewport;
  function fitKeyboard(){
   if(box.hidden)return;
-  const raised=viewport&&viewport.height<innerHeight*.8;
+  const raised=viewport&&viewport.height<H*.8;
   box.classList.toggle('keyboard',!!raised);
   if(raised){
    box.style.setProperty('--visibleY',viewport.offsetTop+viewport.height*.5+'px');
@@ -730,12 +761,13 @@ function refreshRayStatus(){
 function config(back=closePanel){
  const scroll=$('panel').dataset.dialogLayout==='settings'?$('panel').querySelector('.dialogBody')?.scrollTop||0:0;
  const row=(label,key,opt,n)=>'<div class="row"><span>'+label+'</span>'+switchset(key,opt,n)+'</div>';
- dialog('遊戲設定',(!sim?row('AI 對手','level',['混合隨機','入門測試','挑戰測試','高手測試'],pref.aiMixed?0:pref.level+1):'')+row('畫質','quality',['低','中','高','極高','最高'],pref.quality)+row('全局混合光追（最高畫質）','rayTraceToggle',['關閉','開啟'],+(pref.rayTrace&&pref.quality===4))+row('視角','cam',['追車','廣角'],pref.camera)+row('音效','snd',['關閉','開啟'],+pref.sound)+
+ dialog('遊戲設定','<div class="row"><span>全螢幕</span><div class="choices"><button id="settingsFullscreen" type="button">開啟全螢幕</button></div></div>'+(!sim?row('AI 對手','level',['混合隨機','入門測試','挑戰測試','高手測試'],pref.aiMixed?0:pref.level+1):'')+row('畫質','quality',['低','中','高','極高','最高'],pref.quality)+row('全局混合光追（最高畫質）','rayTraceToggle',['關閉','開啟'],+(pref.rayTrace&&pref.quality===4))+row('視角','cam',['追車','廣角'],pref.camera)+row('音效','snd',['關閉','開啟'],+pref.sound)+
  row('真實物理（測試）','realPhysics',['關閉','開啟'],+!!pref.rigidTest)+row(pref.touchMode===0?'一般油門（非 TouchDrive）':'油門','driveStyle',['手動','自動'],+pref.auto)+row('駕駛輔助／觸控','touchDriveMode',['TouchDrive','重力感應','點擊轉向'],pref.touchMode)+(pref.touchMode===1?'<div class="row"><span>重力感應校正</span><div class="choices"><button id="tiltCalibration">啟用／校正</button></div></div>':'')+row('顯示 FPS','perfToggle',['關閉','開啟'],+!!pref.fps)+'<div class="row"><span>背景音樂</span><div class="choices"><button id="radioSettings">車載音樂</button></div></div><p class="device"><span id="renderDebug" hidden><b id="resolution"></b><br><span id="renderer"></span><br></span><span id="rayStatus"></span></p>'+
- '<p><b>全局混合光追（實驗）</b>　車庫：以原車遠景三角網格運算主燈投影；賽道：鄰近車輛及局部路面光線交點。仍保留一般渲染、平面反射和其他環境光；不是完整硬體光追。不相容或網格不符時自動回退。<br><a href="lab/raytrace/?w=640&amp;mesh=medium&amp;spp=24" target="_blank" rel="noopener" style="color:inherit">獨立 WebGPU 車庫光追展示</a></p><p><b>真實物理</b>　開啟後以實際物理引擎進行全部離線賽事，自由掉頭、倒車與真實碰撞。多人連線仍使用原本伺服器，直至新版驗證完成。<br></p><p><b>操作</b>　左右方向鍵或 A、D 轉向，按住空白鍵配合轉向甩尾，放開後出彎加速。手動油門用 W 或 ↑，Shift 使用氮氣，S 煞車，C 換視角，Esc 暫停。</p><p><b>觸控</b>　TouchDrive：自動加速與車道輔助，左右滑動選車道。重力感應：傾斜手機轉向，左半屏甩尾、右半屏點擊氮氣。點擊轉向：左／右半屏轉向，另有甩尾與氮氣控制。未允許感應時仍可使用方向鍵。藍色晶體補充氮氣，藍色加速帶衝刺，橘色斜坡飛躍。</p><div class="actions">'+(!sim?'<button class="secondary" id="againMovie">重播車剪</button>':'')+'<button class="primary" id="done">完成</button></div>',back);
+ '<p><b>全局混合光追（實驗）</b>　車庫：以原車遠景三角網格運算主燈投影；賽道：鄰近車輛及局部路面光線交點。仍保留一般渲染、平面反射和其他環境光；不是完整硬體光追。不相容或網格不符時自動回退。<br><a href="lab/raytrace/?w=640&amp;mesh=medium&amp;spp=24" target="_blank" rel="noopener" style="color:inherit">獨立 WebGPU 車庫光追展示</a></p><p><b>真實物理</b>　開啟後以實際物理引擎進行全部離線賽事，自由掉頭、倒車與真實碰撞。多人連線仍使用原本伺服器，直至新版驗證完成。<br></p><p><b>操作</b>　左右方向鍵或 A、D 轉向，按住空白鍵配合轉向甩尾，放開後出彎加速。手動油門用 W 或 ↑，Shift 使用氮氣，S 煞車，C 換視角，Esc 暫停。</p><p><b>觸控</b>　TouchDrive：自動加速與車道輔助，左右滑動選車道。重力感應：傾斜手機轉向，左半屏甩尾、右半屏按住氮氣。點擊轉向：左／右半屏轉向，另有甩尾與氮氣控制。未允許感應時仍可使用方向鍵。藍色晶體補充氮氣，藍色加速帶衝刺，橘色斜坡飛躍。</p><div class="actions">'+(!sim?'<button class="secondary" id="againMovie">重播車剪</button>':'')+'<button class="primary" id="done">完成</button></div>',back);
  $('renderDebug').hidden=new URLSearchParams(location.search).get('debug')!=='1';
  $('renderer').textContent=gpuInfo()+' · '+qualityProfile().label+(pref.quality===4?' · '+ '高階硬體目標':'');$('resolution').textContent='渲染解析度　'+renderSize();
  refreshRayStatus();
+ $('settingsFullscreen').onclick=toggleFullscreen;syncFullscreenButton();
  $('radioSettings').onclick=()=>radio.show(()=>config(back));
  const credits=document.createElement('button');credits.className='secondary';credits.id='assetCredits';credits.textContent='關於・模型授權';$('done').parentElement.insertBefore(credits,$('done'));credits.onclick=()=>{dialog('模型來源及授權',"<p><b>PULSE LT / LC-LMDH</b><br>原始模型 <a href=\"https://sketchfab.com/3d-models/porsche-963-lmdh-hypercar-d786aa263a804254aa92543dda11dba0\" target=\"_blank\" rel=\"noopener\">Porsche 963 LMDh Hypercar</a>，作者 <a href=\"https://sketchfab.com/kilianhoffmann13\" target=\"_blank\" rel=\"noopener\">kilianhoffmann13</a>。採用 <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0 國際授權</a>。</p><p>LibreCorsa 衍生版本 LC-LMDH：優化、重新塗裝、移除原有塗裝編號與標誌、獨立車輪和轉向組件、移除空氣千斤頂動畫。<a href=\"https://github.com/librecorsa/librecorsa/blob/main/CREDITS.md\" target=\"_blank\" rel=\"noopener\">LibreCorsa 授權來源</a>。</p><p>天馳修改：轉換座標與遊戲網格格式、分級簡化、保留材質 UV、煞車卡鉗與虛構車牌、車輪尺寸對應物理、重新繪製預覽。不代表原作者、Porsche 或 LibreCorsa 贊助或認可本遊戲。</p><div class=\"actions\"><button class=\"primary\" id=\"creditsBack\">返回設定</button></div>",()=>config(back));$('creditsBack').onclick=()=>config(back)};
  if($('againMovie'))$('againMovie').onclick=()=>{closePanel();introFilm.show(true)};
@@ -833,7 +865,7 @@ function controls(){
  if(!sim.online)sim.manual=sim.track.speedTrial||pref.touchMode===0?false:!pref.auto;
  $('race').classList.toggle('manual',sim.manual);$('recover').hidden=!sim.rigid?.requestRecovery;
  $('race').classList.toggle('cruise',sim.mode===3);applyTouchMode();
- bindings.KeyW=bindings.ArrowUp=sim.manual?'throttle':'nitro';
+ bindings.KeyW=bindings.ArrowUp='throttle';
  const tip=(keys,label)=>'<span class="keyTipGroup">'+keys.map(k=>'<kbd>'+k+'</kbd>').join('')+'<span>'+label+'</span></span>';
  $('keyTips').innerHTML=tip(['A','D'],'轉向')+(sim.manual?tip(['W'],'油門'):'')+tip(['S'],'煞車')+tip(['空白鍵'],'甩尾')+tip(['Shift'],'氮氣')+tip(['C'],'鏡頭')+(sim.rigid?tip(['B'],'倒車')+tip(['R','T'],'重置'):'')
 }
@@ -1105,7 +1137,7 @@ function hud(s){
  $('keyTips').style.opacity=s.elapsed>14?0:1;
  drawMap(s)
 }
-const bindings={KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',KeyS:'brake',ArrowDown:'brake',Space:'drift',KeyB:'reverse',ShiftLeft:'nitro',ShiftRight:'nitro',ArrowUp:'nitro',KeyW:'nitro'};
+const bindings={KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',KeyS:'brake',ArrowDown:'brake',Space:'drift',KeyB:'reverse',ShiftLeft:'nitro',ShiftRight:'nitro',ArrowUp:'throttle',KeyW:'throttle'};
 function hold(id,act){
  if(act)pressed[id]=act;else delete pressed[id];
  let active=Object.values(pressed);keys={};for(let a of active)keys[a]=true;
@@ -1113,16 +1145,11 @@ function hold(id,act){
 }
 for(let b of document.querySelectorAll('[data-action]')){
  b.innerHTML=svg(b.dataset.action);
- b.onpointerdown=e=>{e.preventDefault();if(state!=='racing'||!sim)return;if(b.hasAttribute('data-nitro-toggle')){toggleTouchNitro();return}b.setPointerCapture(e.pointerId);hold(e.pointerId,b.dataset.action)};
+ b.onpointerdown=e=>{e.preventDefault();if(state!=='racing'||!sim||!$('modal').hidden||e.button!==0)return;b.setPointerCapture(e.pointerId);hold(e.pointerId,b.dataset.action)};
  b.onpointerup=b.onlostpointercapture=b.onpointercancel=e=>hold(e.pointerId,null)
 }
 // Three phone schemes share one input state and the authoritative race protocol.
-const touchNitroKey='touch:nitro',touchDisplay=matchMedia('(pointer:coarse),(any-pointer:coarse),(max-width:900px)');
-function toggleTouchNitro(){
- if(!sim||state!=='racing')return;
- if(pressed[touchNitroKey])hold(touchNitroKey,null);
- else if(sim.nitro>.065)hold(touchNitroKey,'nitro')
-}
+const touchDisplay=matchMedia('(pointer:coarse),(any-pointer:coarse),(max-width:900px)');
 function sensorFresh(){return performance.now()-tiltStamp<1300}
 function applyTouchMode(){
  const race=$('race'),m=pref.touchMode;
@@ -1131,7 +1158,7 @@ function applyTouchMode(){
  const zones=[...race.querySelectorAll('[data-touch-action]')];
  for(let i=0;i<zones.length;i++){
   const zone=zones[i],a=m===2?(i?'right':'left'):(i?'nitro':'drift');
-  zone.dataset.driveAction=a;zone.querySelector('span').innerHTML=svg(a)+(m===2?(i?'按住右轉':'按住左轉'):(i?'點擊氮氣':'按住甩尾'))
+  zone.dataset.driveAction=a;zone.querySelector('span').innerHTML=svg(a)+(m===2?(i?'按住右轉':'按住左轉'):(i?'按住氮氣':'按住甩尾'))
  }
  const hint=$('driveHint');
  hint.textContent=m===0?'TouchDrive · 滑動選車道':m===1?(sensorFresh()?'傾斜手機轉向':'重力感應未啟用 · 可用方向鍵'):'按住左右區域轉向' ;
@@ -1174,25 +1201,26 @@ for(const zone of document.querySelectorAll('[data-touch-action]')){
   e.preventDefault();touchActive=true;zone.setPointerCapture(e.pointerId);
   const side=zone.dataset.touchAction,mode=pref.touchMode,act=zone.dataset.driveAction||side;
   if(mode===2){hold(e.pointerId,act);return}
-  if(mode===1){if(side==='nitro')toggleTouchNitro();else hold(e.pointerId,'drift');return}
+  if(mode===1){hold(e.pointerId,act);return}
   const g={x:e.clientX,y:e.clientY,side,swiped:false,timer:null};
   touchGestures.set(e.pointerId,g);
-    // Explicit drift label responds immediately; empty half-screen retains swipe detection.
-    if(side==='drift'){
-     if(e.target.closest('span')){g.direct=true;hold(e.pointerId,'drift')}
-     else g.timer=setTimeout(()=>{if(touchGestures.get(e.pointerId)===g&&!g.swiped&&state==='racing')hold(e.pointerId,'drift')},90)
-    }
+   // Nitro is always an actual held pointer, never a timed/toggled action.
+   // Explicit labels are holds; motion on the background can become a lane swipe,
+   // cancelling the current pointer so changing lanes never leaves boost latched.
+   if(side==='nitro'){g.direct=!!e.target.closest('span');hold(e.pointerId,'nitro')}
+   else if(e.target.closest('span')){g.direct=true;hold(e.pointerId,'drift')}
+   else g.timer=setTimeout(()=>{if(touchGestures.get(e.pointerId)===g&&!g.swiped&&state==='racing')hold(e.pointerId,'drift')},90)
  };
  zone.onpointermove=e=>{
   const g=touchGestures.get(e.pointerId);if(!g||g.swiped||g.direct)return;
   const dx=e.clientX-g.x,dy=e.clientY-g.y;
-  if(abs(dx)>=max(28,innerWidth*.045)&&abs(dx)>abs(dy)*1.15){
+  if(abs(dx)>=max(28,W*.045)&&abs(dx)>abs(dy)*1.15){
    clearTimeout(g.timer);hold(e.pointerId,null);g.swiped=true;touchLane=limit(touchLane+Math.sign(dx),-1,1);updateDriveHint()
   }
  };
  zone.onpointerup=e=>{
   const g=touchGestures.get(e.pointerId);
-  if(g){clearTimeout(g.timer);touchGestures.delete(e.pointerId);if(!g.swiped&&g.side==='nitro')toggleTouchNitro()}
+  if(g){clearTimeout(g.timer);touchGestures.delete(e.pointerId)}
   hold(e.pointerId,null)
  };
  zone.onlostpointercapture=zone.onpointercancel=e=>{
@@ -1230,12 +1258,12 @@ function touchInputs(base){
   if(!sensorFresh()||base.left||base.right)return base;
   return {...base,axis:tiltAxis}
  }
- if(base.left||base.right)return {...base,throttle:true};
- if(sim.rigid)return {...base,axis:sim.rigid.assist(touchLane),throttle:true,assisted:true,manualPedal:!!base.throttle};
+ if(base.left||base.right)return {...base,throttle:true,touchDrive:true};
+ if(sim.rigid)return {...base,axis:sim.rigid.assist(touchLane),throttle:true,touchDrive:true,assisted:true,manualPedal:!!base.throttle};
  const c=sim.me,t=sim.track,target=touchLane*min(4.5,t.width*.45);
  let axis=limit((target-c.x)*.29-c.lateral*.055,-1,1);
  if(base.drift&&abs(axis)<.17){const bend=t.view(c.d+26).k;if(abs(bend)>.00035)axis=.18*Math.sign(bend)}
- return {...base,axis,throttle:true}
+ return {...base,axis,throttle:true,touchDrive:true}
 }
 applyTouchMode();
 addEventListener('keydown',e=>{
@@ -1263,7 +1291,7 @@ addEventListener('keydown',e=>{
   if(k==='PageUp'||k==='PageDown'){e.preventDefault();if(!e.repeat)pageTo(floor(pref.car/perPage)+(k==='PageDown'?1:-1))}
   if(k==='Enter'&&!e.repeat&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();begin()}
  }else if(state==='racing'){
-  if(bindings[k]){e.preventDefault();if(!e.repeat||pressed[k]!==bindings[k])hold(k,bindings[k])}
+  if(bindings[k]){e.preventDefault();if(!e.repeat||(bindings[k]!=='nitro'&&pressed[k]!==bindings[k]))hold(k,bindings[k])}
   if(k==='KeyC'&&!e.repeat)changeCamera();
   if((k==='KeyT'||k==='KeyR')&&!e.repeat){e.preventDefault();requestRecovery()}
  }
@@ -1271,7 +1299,47 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>{if(bindings[e.code])hold(e.code,null)});
 addEventListener('blur',()=>{clearKeys();if(state==='racing'&&!sim?.online)paused()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='racing'){clearKeys();if(!sim?.online)paused()}});
-window.addEventListener('resize',()=>{resize();rasterBay();if((state==='pause'||state==='finish')&&sim)viewRace(sim,0)});
+// Some WebKit fullscreen/orientation transitions deliver resize on a later
+// frame. Resync the real layout/canvas only; keyboard/zoom visual viewport
+// movements must not resize gameplay or pretend native host chrome is ours.
+let viewportRefreshFrame=0,viewportRefreshForce=false;
+function fitGrantedFullscreenViewport(){
+ const app=$('app'),vv=window.visualViewport,body=fullscreenRoot.getBoundingClientRect();
+ const active=currentFullscreen()===fullscreenRoot,field=document.activeElement;
+ // Keyboard and pinch zoom must not resize gameplay, which retains its last
+ // stable visible rectangle. The existing modal keyboard handler remains separate.
+ if(field?.matches?.(selectableGameField))return;
+ const valid=vv&&Math.abs((vv.scale||1)-1)<.01&&Number.isFinite(vv.width)&&Number.isFinite(vv.height)&&vv.width>0&&vv.height>0;
+ if(valid){
+  const x=Number(vv.offsetLeft)||0,y=Number(vv.offsetTop)||0,shifted=Math.abs(x-body.left)>1||Math.abs(y-body.top)>1;
+  const differs=Math.abs(vv.width-body.width)>1||Math.abs(vv.height-body.height)>1;
+  // Normal browser chrome may change only visualViewport. In genuine fullscreen
+  // prefer a larger real top-layer body over a stale smaller, unshifted VV;
+  // otherwise use actual reported available dimensions, never screen.height.
+  if((!active&&(differs||shifted))||(active&&(vv.width>body.width+1||vv.height>body.height+1||shifted&&vv.height<=body.height+1))){
+   app.style.setProperty('--fs-visible-left',x+'px');app.style.setProperty('--fs-visible-top',y+'px');
+   app.style.setProperty('--fs-visible-width',vv.width+'px');app.style.setProperty('--fs-visible-height',vv.height+'px');app.classList.add('fs-visible-viewport');return
+  }
+ }
+ // A pinch gesture is not an orientation/viewport resize; preserve the stable fit.
+ if(vv&&Math.abs((vv.scale||1)-1)>=.01)return;
+ app.classList.remove('fs-visible-viewport');for(const key of ['left','top','width','height'])app.style.removeProperty('--fs-visible-'+key)
+}
+function scheduleViewportRefresh(force=false){
+ viewportRefreshForce=viewportRefreshForce||force;if(viewportRefreshFrame)return;
+ viewportRefreshFrame=requestAnimationFrame(()=>{
+  viewportRefreshFrame=0;fitGrantedFullscreenViewport();const box=gameViewportBox();
+  const redraw=viewportRefreshForce||W!==box.width||H!==box.height||gameViewportLeft!==box.left||gameViewportTop!==box.top;viewportRefreshForce=false;
+  if(!redraw)return;resize();rasterBay();if((state==='pause'||state==='finish')&&sim)viewRace(sim,0)
+ })
+}
+window.addEventListener('resize',()=>scheduleViewportRefresh(true));
+window.addEventListener('orientationchange',()=>{scheduleViewportRefresh(true);setTimeout(()=>scheduleViewportRefresh(false),180);setTimeout(()=>scheduleViewportRefresh(false),520)});
+if('ResizeObserver' in window)new ResizeObserver(()=>scheduleViewportRefresh(false)).observe($('app'));
+function visualViewportChanged(){const vv=window.visualViewport;if(Math.abs((vv?.scale||1)-1)<.01)scheduleViewportRefresh(false)}
+window.visualViewport?.addEventListener('resize',visualViewportChanged);
+window.visualViewport?.addEventListener('scroll',visualViewportChanged);
+document.addEventListener('focusout',visualViewportChanged);
 // Preserve native long-press text selection/copy in fields; race UI still blocks browser menus.
 const selectableGameField='input:not([type]),input[type="text"],input[type="search"],input[type="tel"],input[type="email"],input[type="url"],input[type="password"],textarea,[contenteditable="true"],[contenteditable="plaintext-only"]';
 window.addEventListener('contextmenu',e=>{if(!e.target?.closest?.(selectableGameField))e.preventDefault()});
@@ -1290,11 +1358,12 @@ window.addEventListener('contextmenu',e=>{if(!e.target?.closest?.(selectableGame
   frame=0;
   const field=document.activeElement;
   if(modal.hidden||!panel.contains(field)||!field?.matches?.(selectableGameField)){clearKeyboardLayout();return}
-  const height=vv.height,layout=window.innerHeight;
+  const height=vv.height,layout=gameViewportBox().height;
   if(!Number.isFinite(height)||height<1||layout-height<90){clearKeyboardLayout();return}
-  const top=Math.max(0,Math.min(layout-height,Number(vv.offsetTop)||0));
+  const appBox=gameViewportBox(),visible=Math.min(height,appBox.height);
+  const top=Math.max(0,Math.min(appBox.height-visible,(Number(vv.offsetTop)||0)-appBox.top));
   modal.style.setProperty('--modal-keyboard-top',top+'px');
-  modal.style.setProperty('--modal-keyboard-height',height+'px');
+  modal.style.setProperty('--modal-keyboard-height',visible+'px');
   modal.classList.add('modalKeyboard');
   // Scroll only the existing dialog content, never the entire fixed game.
   const scroller=field.closest('.netScrollBody')||panel,box=scroller.getBoundingClientRect(),r=field.getBoundingClientRect();
@@ -1309,6 +1378,7 @@ window.addEventListener('contextmenu',e=>{if(!e.target?.closest?.(selectableGame
  window.addEventListener('orientationchange',schedule);
  if('MutationObserver' in window)new MutationObserver(schedule).observe(modal,{attributes:true,attributeFilter:['hidden']});
 })();
+scheduleViewportRefresh(true);
 function loop(now){
  // Match the three seconds to real time even if rendering stalls on a phone.
  let frameTime=max(0,(now-last)*.001);last=now;
@@ -1328,7 +1398,6 @@ function loop(now){
  }
  if(state==='loading'){renderRaceLoading(now)}
  if(state==='racing'){
-  if(pressed[touchNitroKey]&&sim.nitro<=.022)hold(touchNitroKey,null);
   let inputs=touchInputs(keys);updateDriveHint();
   try{
    const pads=navigator.getGamepads?.(),pad=pads&&Array.from(pads).find(c=>c?.connected&&c.mapping==='standard');
@@ -1336,7 +1405,7 @@ function loop(now){
     const axis=pad.axes[0],active=Math.abs(axis)>.11||[7,6,1,0].some(i=>pad.buttons[i]?.pressed);
     // An idle connected gamepad must not silently cancel explicit TouchDrive.
     if(pref.touchMode!==0||active){inputs={...keys,axis:Math.sign(axis)*max(0,abs(axis)-.11)/.89};
-     if(pref.touchMode===0)inputs.throttle=true;
+     if(pref.touchMode===0){inputs.throttle=true;inputs.touchDrive=true;}
      for(const [k,i] of [['throttle',7],['brake',6],['drift',1],['nitro',0]])if(pad.buttons[i]?.pressed)inputs[k]=true;
     }
     if(pad.buttons[9]?.pressed&&!sim.padPause){sim.padPause=true;paused()}

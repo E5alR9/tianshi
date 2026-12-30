@@ -635,12 +635,20 @@ function adaptive(dt){
   renderScale=min(1,renderScale+.18);light=renderScale<.81;lowTime=fastTime=0;resize()
  }
 }
+// Canvas and its HUD must share the actual game element's coordinate space,
+// including native fullscreen transitions where innerHeight is stale.
+let gameViewportLeft=0,gameViewportTop=0;
+function gameViewportBox(){
+ const rect=document.getElementById('app')?.getBoundingClientRect?.();
+ const w=Number.isFinite(rect?.width)&&rect.width>0?rect.width:innerWidth,h=Number.isFinite(rect?.height)&&rect.height>0?rect.height:innerHeight;
+ return {left:Number(rect?.left)||0,top:Number(rect?.top)||0,width:Math.max(1,round(w)),height:Math.max(1,round(h))}
+}
 function resize(){
- W=innerWidth;H=innerHeight;
+ const box=gameViewportBox();W=box.width;H=box.height;gameViewportLeft=box.left;gameViewportTop=box.top;
  hudClearance=Infinity;
  if(sim&&$('race').offsetHeight){
   const box=$('speedo').getBoundingClientRect();
-  if(box.width&&box.left<W*.63)hudClearance=box.top
+  if(box.width&&box.left-gameViewportLeft<W*.63)hudClearance=box.top-gameViewportTop
  }
  const profile=qualityProfile(),limitSize=gl?Math.min(gl.getParameter(gl.MAX_RENDERBUFFER_SIZE),gl.getParameter(gl.MAX_TEXTURE_SIZE)):4096;
  ratio=Math.min(Math.max(profile.minDpr,devicePixelRatio),profile.scale,Math.sqrt(profile.pixels/(W*H)),limitSize/Math.max(W,H));
@@ -1413,8 +1421,8 @@ function garageRender(){
  hero.hidden=true;lacquer2D.off();
  // Camera state is advanced by the rAF clock, not by the renderer.
  dirty=false;
- const b=plinth.getBoundingClientRect(),w=b.width,cy=b.top+b.height/2;
- let cx=b.left+w/2;
+ const b=plinth.getBoundingClientRect(),w=b.width,cy=b.top-gameViewportTop+b.height/2;
+ let cx=b.left-gameViewportLeft+w/2;
  let pitch=.137+.028*(1-sin(yaw)*sin(yaw)),q=sin(yaw),s=cos(yaw),a=sin(pitch),c=cos(pitch);
  const height=[.621,.606,.636,.583,.684,.619,.531,.624,.619,.582,.656,.584,.616,.574,.623,.667,.568,.597,.57,.583,.596,.582,.731,.568,.586][pref.car];
  let f=w*1.42*[1,1.024,.968,.962,1.085,.957,1.029,1.056,.943,.954,.98,1.116,1,1.023,1.042,.962,1.029,1,.93,1,.96,.895,1.067,1,.865][pref.car]*garageZoom,d=8.14;

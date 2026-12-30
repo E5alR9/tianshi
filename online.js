@@ -55,7 +55,7 @@ const online=(()=>{
   lounge.open()
  }
  function practice(){
-  const worker=new SharedWorker('practice-worker.js?v=1614f589c53fefd5','tianshi-v5-1614f589c53fefd5'),port=worker.port;
+  const worker=new SharedWorker('practice-worker.js?v=6858f7ad38aaaf46','tianshi-v5-6858f7ad38aaaf46'),port=worker.port;
   const sock={worker,readyState:0,send:s=>port.postMessage(s),close(){port.close();this.readyState=3}};
   worker.onerror=()=>sock.onclose?.({code:4100});
   port.onmessage=({data})=>typeof data==='string'?sock.onmessage({data}):sock.onclose(data);
@@ -374,7 +374,7 @@ const online=(()=>{
   s.rigid.brakeHold=k.brake&&s.me.v<.45?(s.rigid.brakeHold||0)+delta:!k.brake?0:s.rigid.brakeHold||0;
   if(!k.brake)s.rigid.reverse=false;if(s.rigid.brakeHold>.50)s.rigid.reverse=true;
   const reverse=!!k.reverse||s.rigid.reverse;
-  const input={axis,brake:k.brake&&!reverse?1:0,nitro:!!k.nitro,throttle:!k.brake&&(!s.manual||k.throttle)?1:0,drift:!!k.drift,reverse:!!reverse};
+  const input={axis,brake:k.brake&&!reverse?1:0,nitro:!!k.nitro,throttle:!k.brake&&(!s.manual||k.throttle)?1:0,drift:!!k.drift,reverse:!!reverse,touchDrive:k.touchDrive===true};
   const sign=JSON.stringify(input),ts=performance.now();
   if(!until&&!s.over&&(!lastSent||ts-lastSend>=(sign===lastSent?100:33))){send({t:'drive',round:s.round,seq:++seq,...input});lastSend=ts;lastSent=sign}
   if(!newest){s.count=max(0,(room.startAt-at)/1000);return}
@@ -400,7 +400,7 @@ const online=(()=>{
   s.ping=latency;
   const k=$('modal').hidden&&!document.hidden?keys:{brake:true};
   const axis=round(limit((+!!k.right)-(+!!k.left)+(k.axis||0),-1,1)*100)/100;
-  const input={axis,brake:!!k.brake,nitro:!!k.nitro,throttle:!!k.throttle,drift:!!k.drift};
+  const input={axis,brake:!!k.brake,nitro:!!k.nitro,throttle:!!k.throttle,drift:!!k.drift,touchDrive:k.touchDrive===true};
   const sign=JSON.stringify(input),ts=performance.now();
   // The authority holds controls for 1350 ms. Refresh steady inputs at 2.5 Hz
   // and coalesce analog changes to at most 20 Hz independently of render FPS.

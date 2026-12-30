@@ -367,7 +367,9 @@ function step(sim,keys,dt,sfx=()=>{}){
   let sliding=own&&keys.drift&&going&&!c.air&&abs(steer)>.1;
   const classicBeta=abs(atan2(c.lateral,max(14,c.v))-c.slip);
   const measuredSlide=sliding&&classicBeta>=.12&&classicBeta<=.94;
-  let gas=own&&keys.nitro&&!keys.drift&&!brake&&sim.nitro>(c.firing?.003:.065)&&!c.finish;
+  // Keep ignition and depletion scoped to one continuous intentional press.
+  if(own){if(!keys.nitro){sim.nitroEmpty=false;sim.nitroIgnited=false;}else if(sim.nitro<=.003)sim.nitroEmpty=true;}
+  let gas=own&&keys.nitro&&!sim.nitroEmpty&&!keys.drift&&!brake&&sim.nitro>(sim.nitroIgnited?.003:.065)&&!c.finish;
   let top=m.speed/3.6,individual=!own&&sim.mixedAI&&Number.isInteger(c.aiSkill),skill=individual?[.74,.81,.88,.95,1][c.aiSkill]:[.859,.975,1.115][sim.level],goal=top;
   c.burst=max(0,c.burst-dt);c.hit=max(0,c.hit-dt);
   if(individual){
@@ -401,7 +403,7 @@ function step(sim,keys,dt,sfx=()=>{}){
    c.draft=chase?min(3,c.draft+dt):0;
    if(chase&&c.draft>1&&c.draft-dt<=1)msg('尾流加速');
    sim.nitro=limit(sim.nitro+(gas?-.272:chase?.123:.011)*dt,0,1);
-   if(gas&&sim.nitro<.004)sim.nitro=0;
+   if(gas){sim.nitroIgnited=true;if(sim.nitro<.004){sim.nitro=0;sim.nitroEmpty=true;}}
    if(!gas)c.firing=false;
    drive(c,!!throttle,dt,sfx);
    if(gas&&!c.firing)sfx('jet');
@@ -412,7 +414,8 @@ function step(sim,keys,dt,sfx=()=>{}){
     // Drift exit is regrip, not a synthetic automatic boost. Physical track pads still boost.
     c.drift=0;
    }
-   if(going&&c.y<.12)goal*=1-min(.3,k*(sliding?4:13)+(steer?(.029+(1-grip)*.092):0));
+   // TouchDrive is steering plus full accelerator; no scripted corner speed target.
+   if(keys.touchDrive!==true&&going&&c.y<.12)goal*=1-min(.3,k*(sliding?4:13)+(steer?(.029+(1-grip)*.092):0));
    if(c.draft>.4)goal+=4
   }
   c.firing=!!gas;
