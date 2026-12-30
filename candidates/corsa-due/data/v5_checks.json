@@ -1,0 +1,98 @@
+{
+  "near": {
+    "parse": true,
+    "header_ax_same": true,
+    "vertices": 61746,
+    "uint16_ok": true,
+    "uint16_headroom": 3789,
+    "indices": 249948,
+    "triangles": 83316,
+    "bad_index": 0,
+    "degenerate": 0,
+    "zero_normal": 0,
+    "mixed_role_tris_before": 0,
+    "mixed_role_tris_after": 0,
+    "apillar_remaining_pairs": 11,
+    "groups": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "plate_vertices": 8,
+    "plate_triangles": 4,
+    "role12_by_group": {
+      "0": 40,
+      "5": 164,
+      "6": 164,
+      "7": 164,
+      "8": 164
+    },
+    "role12_rotating": 0,
+    "bbox_min": [
+      -1.092,
+      -2.3502,
+      -0.001
+    ],
+    "bbox_max": [
+      1.092,
+      2.3897,
+      1.0483
+    ],
+    "bbox_delta_max_mm": 0.0,
+    "sha256": "8217b33a5a8e7c7618a1615766e21d1c50432f19114cfde263aeca4781dd38ff"
+  },
+  "far": {
+    "parse": true,
+    "header_ax_same": true,
+    "vertices": 17552,
+    "uint16_ok": true,
+    "uint16_headroom": 47983,
+    "indices": 74184,
+    "triangles": 24728,
+    "bad_index": 0,
+    "degenerate": 0,
+    "zero_normal": 0,
+    "mixed_role_tris_before": 1,
+    "mixed_role_tris_after": 1,
+    "apillar_remaining_pairs": 2,
+    "groups": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "plate_vertices": 8,
+    "plate_triangles": 4,
+    "role12_by_group": {
+      "0": 40,
+      "5": 30,
+      "6": 30,
+      "7": 34,
+      "8": 34
+    },
+    "role12_rotating": 0,
+    "bbox_min": [
+      -1.092,
+      -2.3502,
+      -0.001
+    ],
+    "bbox_max": [
+      1.092,
+      2.3897,
+      1.0423
+    ],
+    "bbox_delta_max_mm": 0.0,
+    "sha256": "57bc075ffe0e61afe08a08800d70cf670582c9d969ee1cf3c90d2b46438e12f9"
+  }
+}
