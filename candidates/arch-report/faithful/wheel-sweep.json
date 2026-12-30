@@ -1,0 +1,134 @@
+[
+  {
+    "lod": "near",
+    "exteriorTrianglesTested": 54088,
+    "samples": [
+      {
+        "group": 1,
+        "sampleCount": 620,
+        "worstPose": {
+          "yawDeg": -30.0,
+          "bumpM": 0.054999999999999945,
+          "part": "L wheel arch liner 0",
+          "minRadialClearanceM": 0.0326377116722546,
+          "hitTriCount": 0
+        },
+        "collisionPoseCount": 0,
+        "worstParts": [],
+        "extreme_75mm_minClearanceM": 0.014183147001340657,
+        "extreme_75mm_hitPoses": 0
+      },
+      {
+        "group": 2,
+        "sampleCount": 620,
+        "worstPose": {
+          "yawDeg": 30.0,
+          "bumpM": 0.054999999999999945,
+          "part": "R wheel arch liner 0",
+          "minRadialClearanceM": 0.032637711672254544,
+          "hitTriCount": 0
+        },
+        "collisionPoseCount": 0,
+        "worstParts": [],
+        "extreme_75mm_minClearanceM": 0.014183147001340657,
+        "extreme_75mm_hitPoses": 0
+      },
+      {
+        "group": 3,
+        "sampleCount": 20,
+        "worstPose": {
+          "yawDeg": 0.0,
+          "bumpM": 0.054999999999999945,
+          "part": "L rear quarter closed side skin",
+          "minRadialClearanceM": 0.025409230562697893,
+          "hitTriCount": 0
+        },
+        "collisionPoseCount": 0,
+        "worstParts": [],
+        "extreme_75mm_minClearanceM": 0.005476445091864013,
+        "extreme_75mm_hitPoses": 0
+      },
+      {
+        "group": 4,
+        "sampleCount": 20,
+        "worstPose": {
+          "yawDeg": 0.0,
+          "bumpM": 0.054999999999999945,
+          "part": "R rear quarter closed side skin",
+          "minRadialClearanceM": 0.025409230562697893,
+          "hitTriCount": 0
+        },
+        "collisionPoseCount": 0,
+        "worstParts": [],
+        "extreme_75mm_minClearanceM": 0.005476445091864013,
+        "extreme_75mm_hitPoses": 0
+      }
+    ]
+  },
+  {
+    "lod": "far",
+    "exteriorTrianglesTested": 13800,
+    "samples": [
+      {
+        "group": 1,
+        "sampleCount": 620,
+        "worstPose": {
+          "yawDeg": -30.0,
+          "bumpM": 0.054999999999999945,
+          "part": "L wheel arch liner 0",
+          "minRadialClearanceM": 0.027895867738280122,
+          "hitTriCount": 0
+        },
+        "collisionPoseCount": 0,
+        "worstParts": [],
+        "extreme_75mm_minClearanceM": 0.008821538144319019,
+        "extreme_75mm_hitPoses": 0
+      },
+      {
+        "group": 2,
+        "sampleCount": 620,
+        "worstPose": {
+          "yawDeg": 30.0,
+          "bumpM": 0.054999999999999945,
+          "part": "R wheel arch liner 0",
+          "minRadialClearanceM": 0.027895867738280067,
+          "hitTriCount": 0
+        },
+        "collisionPoseCount": 0,
+        "worstParts": [],
+        "extreme_75mm_minClearanceM": 0.008821538144319019,
+        "extreme_75mm_hitPoses": 0
+      },
+      {
+        "group": 3,
+        "sampleCount": 20,
+        "worstPose": {
+          "yawDeg": 0.0,
+          "bumpM": 0.054999999999999945,
+          "part": "L rolled arch lip 1",
+          "minRadialClearanceM": 0.022399999999999975,
+          "hitTriCount": 0
+        },
+        "collisionPoseCount": 0,
+        "worstParts": [],
+        "extreme_75mm_minClearanceM": 0.002399999999999902,
+        "extreme_75mm_hitPoses": 0
+      },
+      {
+        "group": 4,
+        "sampleCount": 20,
+        "worstPose": {
+          "yawDeg": 0.0,
+          "bumpM": 0.054999999999999945,
+          "part": "R rolled arch lip 1",
+          "minRadialClearanceM": 0.022399999999999975,
+          "hitTriCount": 0
+        },
+        "collisionPoseCount": 0,
+        "worstParts": [],
+        "extreme_75mm_minClearanceM": 0.002399999999999902,
+        "extreme_75mm_hitPoses": 0
+      }
+    ]
+  }
+]

@@ -1,0 +1,390 @@
+{
+ "m2_faithful_near": {
+  "g1": {
+   "caliperTris": 636,
+   "poses": 115,
+   "hitPoses": 0,
+   "firstHitBumpMm": null,
+   "hits": []
+  },
+  "g2": {
+   "caliperTris": 636,
+   "poses": 115,
+   "hitPoses": 0,
+   "firstHitBumpMm": null,
+   "hits": []
+  },
+  "g3": {
+   "caliperTris": 636,
+   "poses": 23,
+   "hitPoses": 15,
+   "firstHitBumpMm": 0,
+   "hits": [
+    {
+     "steerDeg": 0,
+     "bumpMm": 0,
+     "pairs": 11
+    },
+    {
+     "steerDeg": 0,
+     "bumpMm": 10,
+     "pairs": 11
+    },
+    {
+     "steerDeg": 0,
+     "bumpMm": 20,
+     "pairs": 11
+    },
+    {
+     "steerDeg": 0,
+     "bumpMm": 30,
+     "pairs": 11
+    },
+    {
+     "steerDeg": 0,
+     "bumpMm": 40,
+     "pairs": 11
+    },
+    {
+     "steerDeg": 0,
+     "bumpMm": 50,
+     "pairs": 9
+    },
+    {
+     "steerDeg": 0,
+     "bumpMm": 60,
+     "pairs": 8
+    },
+    {
+     "steerDeg": 0,
+     "bumpMm": 150,
+     "pairs": 4
+    },
+    {
+     "steerDeg": 0,
+     "bumpMm": 160,
+     "pairs": 9
+    },
+    {
+     "steerDeg": 0,
+     "bumpMm": 170,
+     "pairs": 13
+    },
+    {
+     "steerDeg": 0,
+     "bumpMm": 180,
+     "pairs": 11
+    },
+    {
+     "steerDeg": 0,
+     "bumpMm": 190,
+     "pairs": 11
+    }
+   ]
+  },
+  "g4": {
+   "caliperTris": 636,
+   "poses": 23,
+   "hitPoses": 15,
+   "firstHitBumpMm": 0,
+   "hits": [
+    {
+     "steerDeg": 0,
+     "bumpMm": 0,
+     "pairs": 11
+    },
+    {
+     "steerDeg": 0,
+     "bumpMm": 10,
+     "pairs": 11
+    },
+    {
+     "steerDeg": 0,
+     "bumpMm": 20,
+     "pairs": 11
+    },
+    {
+     "steerDeg": 0,
+     "bumpMm": 30,
+     "pairs": 11
+    },
+    {
+     "steerDeg": 0,
+     "bumpMm": 40,
+     "pairs": 13
+    },
+    {
+     "steerDeg": 0,
+     "bumpMm": 50,
+     "pairs": 9
+    },
+    {
+     "steerDeg": 0,
+     "bumpMm": 60,
+     "pairs": 8
+    },
+    {
+     "steerDeg": 0,
+     "bumpMm": 150,
+     "pairs": 4
+    },
+    {
+     "steerDeg": 0,
+     "bumpMm": 160,
+     "pairs": 9
+    },
+    {
+     "steerDeg": 0,
+     "bumpMm": 170,
+     "pairs": 11
+    },
+    {
+     "steerDeg": 0,
+     "bumpMm": 180,
+     "pairs": 11
+    },
+    {
+     "steerDeg": 0,
+     "bumpMm": 190,
+     "pairs": 11
+    }
+   ]
+  }
+ },
+ "m2_faithful_far": {
+  "g1": {
+   "caliperTris": 348,
+   "poses": 115,
+   "hitPoses": 0,
+   "firstHitBumpMm": null,
+   "hits": []
+  },
+  "g2": {
+   "caliperTris": 348,
+   "poses": 115,
+   "hitPoses": 0,
+   "firstHitBumpMm": null,
+   "hits": []
+  },
+  "g3": {
+   "caliperTris": 348,
+   "poses": 23,
+   "hitPoses": 0,
+   "firstHitBumpMm": null,
+   "hits": []
+  },
+  "g4": {
+   "caliperTris": 348,
+   "poses": 23,
+   "hitPoses": 0,
+   "firstHitBumpMm": null,
+   "hits": []
+  }
+ },
+ "orbit_orig_near": {
+  "g1": {
+   "caliperTris": 12,
+   "poses": 115,
+   "hitPoses": 8,
+   "firstHitBumpMm": 190,
+   "hits": [
+    {
+     "steerDeg": 0,
+     "bumpMm": 220,
+     "pairs": 14
+    },
+    {
+     "steerDeg": 35.07,
+     "bumpMm": 190,
+     "pairs": 5
+    },
+    {
+     "steerDeg": 35.07,
+     "bumpMm": 200,
+     "pairs": 14
+    },
+    {
+     "steerDeg": 35.07,
+     "bumpMm": 210,
+     "pairs": 18
+    },
+    {
+     "steerDeg": 35.07,
+     "bumpMm": 220,
+     "pairs": 26
+    },
+    {
+     "steerDeg": 25.8,
+     "bumpMm": 200,
+     "pairs": 9
+    },
+    {
+     "steerDeg": 25.8,
+     "bumpMm": 210,
+     "pairs": 18
+    },
+    {
+     "steerDeg": 25.8,
+     "bumpMm": 220,
+     "pairs": 26
+    }
+   ]
+  },
+  "g2": {
+   "caliperTris": 12,
+   "poses": 115,
+   "hitPoses": 8,
+   "firstHitBumpMm": 190,
+   "hits": [
+    {
+     "steerDeg": 0,
+     "bumpMm": 220,
+     "pairs": 14
+    },
+    {
+     "steerDeg": -35.07,
+     "bumpMm": 190,
+     "pairs": 4
+    },
+    {
+     "steerDeg": -35.07,
+     "bumpMm": 200,
+     "pairs": 12
+    },
+    {
+     "steerDeg": -35.07,
+     "bumpMm": 210,
+     "pairs": 17
+    },
+    {
+     "steerDeg": -35.07,
+     "bumpMm": 220,
+     "pairs": 26
+    },
+    {
+     "steerDeg": -25.8,
+     "bumpMm": 200,
+     "pairs": 8
+    },
+    {
+     "steerDeg": -25.8,
+     "bumpMm": 210,
+     "pairs": 17
+    },
+    {
+     "steerDeg": -25.8,
+     "bumpMm": 220,
+     "pairs": 26
+    }
+   ]
+  },
+  "g3": {
+   "caliperTris": 12,
+   "poses": 23,
+   "hitPoses": 1,
+   "firstHitBumpMm": 220,
+   "hits": [
+    {
+     "steerDeg": 0,
+     "bumpMm": 220,
+     "pairs": 13
+    }
+   ]
+  },
+  "g4": {
+   "caliperTris": 12,
+   "poses": 23,
+   "hitPoses": 1,
+   "firstHitBumpMm": 220,
+   "hits": [
+    {
+     "steerDeg": 0,
+     "bumpMm": 220,
+     "pairs": 14
+    }
+   ]
+  }
+ },
+ "orbit_v9_near": {
+  "g1": {
+   "caliperTris": 12,
+   "poses": 115,
+   "hitPoses": 5,
+   "firstHitBumpMm": 200,
+   "hits": [
+    {
+     "steerDeg": 35.07,
+     "bumpMm": 200,
+     "pairs": 5
+    },
+    {
+     "steerDeg": 35.07,
+     "bumpMm": 210,
+     "pairs": 9
+    },
+    {
+     "steerDeg": 35.07,
+     "bumpMm": 220,
+     "pairs": 22
+    },
+    {
+     "steerDeg": 25.8,
+     "bumpMm": 210,
+     "pairs": 16
+    },
+    {
+     "steerDeg": 25.8,
+     "bumpMm": 220,
+     "pairs": 24
+    }
+   ]
+  },
+  "g2": {
+   "caliperTris": 12,
+   "poses": 115,
+   "hitPoses": 5,
+   "firstHitBumpMm": 200,
+   "hits": [
+    {
+     "steerDeg": -35.07,
+     "bumpMm": 200,
+     "pairs": 4
+    },
+    {
+     "steerDeg": -35.07,
+     "bumpMm": 210,
+     "pairs": 6
+    },
+    {
+     "steerDeg": -35.07,
+     "bumpMm": 220,
+     "pairs": 19
+    },
+    {
+     "steerDeg": -25.8,
+     "bumpMm": 210,
+     "pairs": 12
+    },
+    {
+     "steerDeg": -25.8,
+     "bumpMm": 220,
+     "pairs": 21
+    }
+   ]
+  },
+  "g3": {
+   "caliperTris": 12,
+   "poses": 23,
+   "hitPoses": 0,
+   "firstHitBumpMm": null,
+   "hits": []
+  },
+  "g4": {
+   "caliperTris": 12,
+   "poses": 23,
+   "hitPoses": 0,
+   "firstHitBumpMm": null,
+   "hits": []
+  }
+ }
+}

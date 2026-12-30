@@ -1,0 +1,337 @@
+mesh,lod,wheel,steer_deg_signed,max_compression_before_contact_mm,clearance_at_rest_mm,limiting_part,limiting_angle_deg
+m2_faithful,near,FL,0.0,93.0,91.66,L front fender closed side skin,81.8
+m2_faithful,near,FL,5.0,92.0,81.99,L front fender closed side skin,93.4
+m2_faithful,near,FL,-5.0,92.0,84.23,L front fender closed side skin,81.7
+m2_faithful,near,FL,10.0,91.0,85.79,L front fender closed side skin,107.1
+m2_faithful,near,FL,-10.0,91.0,74.11,L front fender closed side skin,72.1
+m2_faithful,near,FL,15.0,89.0,81.93,L front fender closed side skin,103.5
+m2_faithful,near,FL,-15.0,90.0,81.93,L front fender closed side skin,77.0
+m2_faithful,near,FL,20.0,89.0,81.19,L front fender closed side skin,101.7
+m2_faithful,near,FL,-20.0,89.0,81.19,L front fender closed side skin,81.9
+m2_faithful,near,FL,25.0,89.0,74.74,L front fender closed side skin,103.5
+m2_faithful,near,FL,-25.0,89.0,81.27,L front fender closed side skin,85.4
+m2_faithful,near,FL,30.0,89.0,78.5,L front fender closed side skin,103.5
+m2_faithful,near,FL,-30.0,89.0,78.31,L front fender closed side skin,81.9
+m2_faithful,near,FL,34.55,88.0,55.41,L wheel arch liner 0,59.9
+m2_faithful,near,FL,-34.55,88.0,56.8,L wheel arch liner 0,59.9
+m2_faithful,near,FR,0.0,93.0,91.66,R front fender closed side skin,85.4
+m2_faithful,near,FR,5.0,92.0,84.23,R front fender closed side skin,85.4
+m2_faithful,near,FR,-5.0,92.0,81.99,R front fender closed side skin,96.8
+m2_faithful,near,FR,10.0,91.0,74.11,R front fender closed side skin,69.4
+m2_faithful,near,FR,-10.0,91.0,85.79,R front fender closed side skin,107.3
+m2_faithful,near,FR,15.0,90.0,81.93,R front fender closed side skin,76.1
+m2_faithful,near,FR,-15.0,89.0,81.93,R front fender closed side skin,101.8
+m2_faithful,near,FR,20.0,89.0,81.19,R front fender closed side skin,81.8
+m2_faithful,near,FR,-20.0,89.0,81.19,R front fender closed side skin,101.8
+m2_faithful,near,FR,25.0,89.0,81.27,R front fender closed side skin,81.8
+m2_faithful,near,FR,-25.0,89.0,74.74,R front fender closed side skin,101.8
+m2_faithful,near,FR,30.0,89.0,78.31,R front fender closed side skin,81.9
+m2_faithful,near,FR,-30.0,89.0,78.5,R front fender closed side skin,101.8
+m2_faithful,near,FR,34.55,88.0,53.99,R wheel arch liner 0,59.9
+m2_faithful,near,FR,-34.55,88.0,53.99,R wheel arch liner 0,59.9
+m2_faithful,near,RL,0.0,80.0,77.48,L rear quarter closed side skin,93.9
+m2_faithful,near,RR,0.0,80.0,77.48,R rear quarter closed side skin,97.7
+m2_faithful,far,FL,0.0,90.0,89.01,L rolled arch lip 0,93.4
+m2_faithful,far,FL,5.0,90.0,80.33,L rolled arch lip 0,93.4
+m2_faithful,far,FL,-5.0,90.0,80.34,L rolled arch lip 0,93.4
+m2_faithful,far,FL,10.0,89.0,80.32,L rolled arch lip 0,113.4
+m2_faithful,far,FL,-10.0,89.0,73.4,L rolled arch lip 0,73.3
+m2_faithful,far,FL,15.0,87.0,76.3,L rolled arch lip 0,106.6
+m2_faithful,far,FL,-15.0,87.0,76.3,L rolled arch lip 0,66.8
+m2_faithful,far,FL,20.0,87.0,75.49,L rolled arch lip 0,106.6
+m2_faithful,far,FL,-20.0,87.0,75.49,L rolled arch lip 0,66.8
+m2_faithful,far,FL,25.0,86.0,74.2,L wheel arch liner 0,69.3
+m2_faithful,far,FL,-25.0,86.0,75.9,L wheel arch liner 0,61.1
+m2_faithful,far,FL,30.0,84.0,73.27,L wheel arch liner 0,69.4
+m2_faithful,far,FL,-30.0,84.0,75.42,L wheel arch liner 0,61.3
+m2_faithful,far,FL,34.55,82.0,55.4,L wheel arch liner 0,69.5
+m2_faithful,far,FL,-34.55,82.0,56.79,L wheel arch liner 0,61.4
+m2_faithful,far,FR,0.0,90.0,89.01,R rolled arch lip 0,93.4
+m2_faithful,far,FR,5.0,90.0,80.34,R rolled arch lip 0,86.6
+m2_faithful,far,FR,-5.0,90.0,80.33,R rolled arch lip 0,86.6
+m2_faithful,far,FR,10.0,89.0,73.4,R rolled arch lip 0,73.3
+m2_faithful,far,FR,-10.0,89.0,80.32,R rolled arch lip 0,113.4
+m2_faithful,far,FR,15.0,87.0,76.3,R rolled arch lip 0,66.8
+m2_faithful,far,FR,-15.0,87.0,76.3,R rolled arch lip 0,106.6
+m2_faithful,far,FR,20.0,87.0,75.49,R rolled arch lip 0,66.8
+m2_faithful,far,FR,-20.0,87.0,75.49,R rolled arch lip 0,106.6
+m2_faithful,far,FR,25.0,86.0,75.9,R wheel arch liner 0,118.9
+m2_faithful,far,FR,-25.0,86.0,74.2,R wheel arch liner 0,69.3
+m2_faithful,far,FR,30.0,84.0,75.42,R wheel arch liner 0,118.7
+m2_faithful,far,FR,-30.0,84.0,73.27,R wheel arch liner 0,69.4
+m2_faithful,far,FR,34.55,82.0,53.99,R wheel arch liner 0,61.4
+m2_faithful,far,FR,-34.55,82.0,53.99,R wheel arch liner 0,69.5
+m2_faithful,far,RL,0.0,77.0,68.5,L rolled arch lip 1,93.3
+m2_faithful,far,RR,0.0,77.0,68.5,R rolled arch lip 1,86.7
+m2_v2,near,FL,0.0,93.0,91.66,L front fender closed side skin,85.4
+m2_v2,near,FL,5.0,92.0,81.99,L front fender closed side skin,93.4
+m2_v2,near,FL,-5.0,92.0,84.23,L front fender closed side skin,81.8
+m2_v2,near,FL,10.0,91.0,85.79,L front fender closed side skin,109.4
+m2_v2,near,FL,-10.0,91.0,74.11,L front fender closed side skin,72.1
+m2_v2,near,FL,15.0,89.0,81.93,L front fender closed side skin,103.5
+m2_v2,near,FL,-15.0,90.0,81.93,L front fender closed side skin,77.0
+m2_v2,near,FL,20.0,89.0,81.19,L front fender closed side skin,101.7
+m2_v2,near,FL,-20.0,89.0,81.19,L front fender closed side skin,81.9
+m2_v2,near,FL,25.0,89.0,74.74,L front fender closed side skin,101.7
+m2_v2,near,FL,-25.0,89.0,81.27,L front fender closed side skin,85.4
+m2_v2,near,FL,30.0,89.0,78.5,L front fender closed side skin,103.5
+m2_v2,near,FL,-30.0,89.0,78.31,L front fender closed side skin,81.9
+m2_v2,near,FL,34.55,88.0,55.41,L wheel arch liner 0,59.9
+m2_v2,near,FL,-34.55,88.0,56.8,L wheel arch liner 0,59.9
+m2_v2,near,FR,0.0,93.0,91.66,R front fender closed side skin,81.7
+m2_v2,near,FR,5.0,92.0,84.23,R front fender closed side skin,81.8
+m2_v2,near,FR,-5.0,92.0,81.99,R front fender closed side skin,93.4
+m2_v2,near,FR,10.0,91.0,74.11,R front fender closed side skin,69.7
+m2_v2,near,FR,-10.0,91.0,85.79,R front fender closed side skin,107.3
+m2_v2,near,FR,15.0,90.0,81.93,R front fender closed side skin,75.9
+m2_v2,near,FR,-15.0,89.0,81.93,R front fender closed side skin,101.8
+m2_v2,near,FR,20.0,89.0,81.19,R front fender closed side skin,81.8
+m2_v2,near,FR,-20.0,89.0,81.19,R front fender closed side skin,101.8
+m2_v2,near,FR,25.0,89.0,81.27,R front fender closed side skin,81.8
+m2_v2,near,FR,-25.0,89.0,74.74,R front fender closed side skin,101.8
+m2_v2,near,FR,30.0,89.0,78.31,R front fender closed side skin,81.9
+m2_v2,near,FR,-30.0,89.0,78.5,R front fender closed side skin,101.7
+m2_v2,near,FR,34.55,88.0,53.99,R wheel arch liner 0,59.9
+m2_v2,near,FR,-34.55,88.0,53.99,R wheel arch liner 0,59.9
+m2_v2,near,RL,0.0,80.0,77.48,L rear quarter closed side skin,93.9
+m2_v2,near,RR,0.0,80.0,77.48,R rear quarter closed side skin,97.7
+m2_v2,far,FL,0.0,90.0,89.01,L rolled arch lip 0,93.4
+m2_v2,far,FL,5.0,90.0,80.33,L rolled arch lip 0,93.4
+m2_v2,far,FL,-5.0,90.0,80.34,L rolled arch lip 0,93.4
+m2_v2,far,FL,10.0,89.0,80.32,L rolled arch lip 0,113.4
+m2_v2,far,FL,-10.0,89.0,73.4,L rolled arch lip 0,73.3
+m2_v2,far,FL,15.0,87.0,76.3,L rolled arch lip 0,106.6
+m2_v2,far,FL,-15.0,87.0,76.3,L rolled arch lip 0,66.8
+m2_v2,far,FL,20.0,87.0,75.49,L rolled arch lip 0,106.6
+m2_v2,far,FL,-20.0,87.0,75.49,L rolled arch lip 0,66.8
+m2_v2,far,FL,25.0,86.0,74.2,L wheel arch liner 0,69.3
+m2_v2,far,FL,-25.0,86.0,75.9,L wheel arch liner 0,61.1
+m2_v2,far,FL,30.0,84.0,73.27,L wheel arch liner 0,69.4
+m2_v2,far,FL,-30.0,84.0,75.42,L wheel arch liner 0,61.3
+m2_v2,far,FL,34.55,82.0,55.4,L wheel arch liner 0,69.5
+m2_v2,far,FL,-34.55,82.0,56.79,L wheel arch liner 0,61.4
+m2_v2,far,FR,0.0,90.0,89.01,R rolled arch lip 0,86.6
+m2_v2,far,FR,5.0,90.0,80.34,R rolled arch lip 0,86.6
+m2_v2,far,FR,-5.0,90.0,80.33,R rolled arch lip 0,86.6
+m2_v2,far,FR,10.0,89.0,73.4,R rolled arch lip 0,73.3
+m2_v2,far,FR,-10.0,89.0,80.32,R rolled arch lip 0,113.4
+m2_v2,far,FR,15.0,87.0,76.3,R rolled arch lip 0,66.8
+m2_v2,far,FR,-15.0,87.0,76.3,R rolled arch lip 0,106.6
+m2_v2,far,FR,20.0,87.0,75.49,R rolled arch lip 0,66.8
+m2_v2,far,FR,-20.0,87.0,75.49,R rolled arch lip 0,106.6
+m2_v2,far,FR,25.0,86.0,75.9,R wheel arch liner 0,118.9
+m2_v2,far,FR,-25.0,86.0,74.2,R wheel arch liner 0,69.3
+m2_v2,far,FR,30.0,84.0,75.42,R wheel arch liner 0,118.7
+m2_v2,far,FR,-30.0,84.0,73.27,R wheel arch liner 0,69.4
+m2_v2,far,FR,34.55,82.0,53.99,R wheel arch liner 0,61.4
+m2_v2,far,FR,-34.55,82.0,53.99,R wheel arch liner 0,69.5
+m2_v2,far,RL,0.0,77.0,68.5,L rolled arch lip 1,93.3
+m2_v2,far,RR,0.0,77.0,68.5,R rolled arch lip 1,86.7
+m2_v3,near,FL,0.0,225.0,160.45,L front fender closed side skin,171.4
+m2_v3,near,FL,5.0,225.0,150.35,L front fender closed side skin,171.4
+m2_v3,near,FL,-5.0,225.0,153.03,L front fender closed side skin,-3.7
+m2_v3,near,FL,10.0,225.0,162.01,L front fender closed side skin,-3.7
+m2_v3,near,FL,-10.0,225.0,144.01,L front fender closed side skin,8.6
+m2_v3,near,FL,15.0,225.0,156.97,L front fender closed side skin,8.6
+m2_v3,near,FL,-15.0,225.0,164.84,L wheel arch liner 0,5.4
+m2_v3,near,FL,20.0,225.0,148.1,L front fender closed side skin,8.6
+m2_v3,near,FL,-20.0,225.0,159.21,L front fender closed side skin,170.4
+m2_v3,near,FL,25.0,225.0,136.63,Underfloor central,-16.2
+m2_v3,near,FL,-25.0,225.0,138.52,Underfloor central,-16.2
+m2_v3,near,FL,30.0,225.0,85.84,Underfloor central,-16.2
+m2_v3,near,FL,-30.0,225.0,87.48,Underfloor central,-16.2
+m2_v3,near,FL,34.55,225.0,55.41,Underfloor central,-16.2
+m2_v3,near,FL,-34.55,225.0,56.8,Underfloor central,-16.2
+m2_v3,near,FR,0.0,225.0,160.45,R front fender closed side skin,171.4
+m2_v3,near,FR,5.0,225.0,153.03,R front fender closed side skin,-3.7
+m2_v3,near,FR,-5.0,225.0,150.35,R front fender closed side skin,-174.0
+m2_v3,near,FR,10.0,225.0,144.01,R front fender closed side skin,-6.0
+m2_v3,near,FR,-10.0,225.0,162.01,R front fender closed side skin,-6.0
+m2_v3,near,FR,15.0,225.0,164.84,R wheel arch liner 0,5.4
+m2_v3,near,FR,-15.0,225.0,156.97,R front fender closed side skin,-3.7
+m2_v3,near,FR,20.0,225.0,159.21,R front fender closed side skin,171.4
+m2_v3,near,FR,-20.0,225.0,148.1,R front fender closed side skin,-6.0
+m2_v3,near,FR,25.0,225.0,135.83,Underfloor central,-14.8
+m2_v3,near,FR,-25.0,225.0,135.83,Underfloor central,-14.8
+m2_v3,near,FR,30.0,225.0,84.7,Underfloor central,-15.5
+m2_v3,near,FR,-30.0,225.0,84.7,Underfloor central,-15.5
+m2_v3,near,FR,34.55,225.0,53.99,Underfloor central,-14.8
+m2_v3,near,FR,-34.55,225.0,53.99,Underfloor central,-15.5
+m2_v3,near,RL,0.0,225.0,138.41,L rocker aero blade,-170.3
+m2_v3,near,RR,0.0,225.0,138.41,R rocker aero blade,-170.4
+m2_v3,far,FL,0.0,225.0,152.52,L front fender closed side skin,-175.8
+m2_v3,far,FL,5.0,225.0,142.42,L front fender closed side skin,167.2
+m2_v3,far,FL,-5.0,225.0,144.72,L front fender closed side skin,5.9
+m2_v3,far,FL,10.0,225.0,155.1,L front fender closed side skin,5.9
+m2_v3,far,FL,-10.0,225.0,137.33,L front fender closed side skin,12.8
+m2_v3,far,FL,15.0,225.0,150.65,L front fender closed side skin,12.8
+m2_v3,far,FL,-15.0,225.0,158.35,L front fender closed side skin,163.7
+m2_v3,far,FL,20.0,225.0,142.4,L front fender closed side skin,5.9
+m2_v3,far,FL,-20.0,225.0,152.6,L front fender closed side skin,-175.8
+m2_v3,far,FL,25.0,225.0,136.62,Underfloor central,-16.2
+m2_v3,far,FL,-25.0,225.0,138.52,Underfloor central,-16.2
+m2_v3,far,FL,30.0,225.0,85.84,Underfloor central,-16.2
+m2_v3,far,FL,-30.0,225.0,87.47,Underfloor central,-16.2
+m2_v3,far,FL,34.55,225.0,55.4,Underfloor central,-16.2
+m2_v3,far,FL,-34.55,225.0,56.79,Underfloor central,-16.2
+m2_v3,far,FR,0.0,225.0,152.52,R front fender closed side skin,163.7
+m2_v3,far,FR,5.0,225.0,144.72,R front fender closed side skin,5.9
+m2_v3,far,FR,-5.0,225.0,142.42,R front fender closed side skin,-175.8
+m2_v3,far,FR,10.0,225.0,137.33,R front fender closed side skin,5.9
+m2_v3,far,FR,-10.0,225.0,155.1,R front fender closed side skin,5.9
+m2_v3,far,FR,15.0,225.0,158.35,R front fender closed side skin,167.2
+m2_v3,far,FR,-15.0,225.0,150.65,R front fender closed side skin,5.9
+m2_v3,far,FR,20.0,225.0,152.6,R front fender closed side skin,163.7
+m2_v3,far,FR,-20.0,225.0,142.4,R front fender closed side skin,5.9
+m2_v3,far,FR,25.0,225.0,135.82,Underfloor central,-14.8
+m2_v3,far,FR,-25.0,225.0,135.82,Underfloor central,-14.8
+m2_v3,far,FR,30.0,225.0,84.69,Underfloor central,-15.5
+m2_v3,far,FR,-30.0,225.0,84.69,Underfloor central,-15.5
+m2_v3,far,FR,34.55,225.0,53.99,Underfloor central,-14.8
+m2_v3,far,FR,-34.55,225.0,53.99,Underfloor central,-15.5
+m2_v3,far,RL,0.0,225.0,136.3,L rear quarter closed side skin,5.9
+m2_v3,far,RR,0.0,225.0,136.3,R rear quarter closed side skin,13.0
+orbit_orig,near,FL,0.0,contact_at_rest,-60.82,m4 trim,178.9
+orbit_orig,near,FL,5.0,contact_at_rest,-66.02,m5 sidewall/liner,-177.6
+orbit_orig,near,FL,-5.0,contact_at_rest,-50.39,m4 trim,-169.3
+orbit_orig,near,FL,10.0,contact_at_rest,-71.77,m5 sidewall/liner,-177.6
+orbit_orig,near,FL,-10.0,contact_at_rest,-49.01,m5 sidewall/liner,-177.6
+orbit_orig,near,FL,15.0,contact_at_rest,-75.11,m5 sidewall/liner,-177.6
+orbit_orig,near,FL,-15.0,contact_at_rest,-59.12,m5 sidewall/liner,-177.6
+orbit_orig,near,FL,20.0,contact_at_rest,-75.87,m5 sidewall/liner,-177.6
+orbit_orig,near,FL,-20.0,contact_at_rest,-66.9,m5 sidewall/liner,-177.6
+orbit_orig,near,FL,25.0,contact_at_rest,-73.72,m5 sidewall/liner,-177.6
+orbit_orig,near,FL,-25.0,contact_at_rest,-72.34,m5 sidewall/liner,-177.6
+orbit_orig,near,FL,30.0,contact_at_rest,-68.15,m5 sidewall/liner,-177.6
+orbit_orig,near,FL,-30.0,contact_at_rest,-75.36,m5 sidewall/liner,-177.6
+orbit_orig,near,FL,35.0,contact_at_rest,-58.39,m5 sidewall/liner,-177.6
+orbit_orig,near,FL,-35.0,contact_at_rest,-75.76,m5 sidewall/liner,-177.6
+orbit_orig,near,FL,35.07,contact_at_rest,-58.22,m5 sidewall/liner,-177.6
+orbit_orig,near,FL,-35.07,contact_at_rest,-75.75,m5 sidewall/liner,-177.6
+orbit_orig,near,FR,0.0,contact_at_rest,-60.82,m4 trim,178.9
+orbit_orig,near,FR,5.0,contact_at_rest,-50.39,m4 trim,-169.3
+orbit_orig,near,FR,-5.0,contact_at_rest,-66.02,m5 sidewall/liner,-177.6
+orbit_orig,near,FR,10.0,contact_at_rest,-49.01,m5 sidewall/liner,-177.6
+orbit_orig,near,FR,-10.0,contact_at_rest,-71.77,m5 sidewall/liner,-177.6
+orbit_orig,near,FR,15.0,contact_at_rest,-59.12,m5 sidewall/liner,-177.6
+orbit_orig,near,FR,-15.0,contact_at_rest,-75.11,m5 sidewall/liner,-177.6
+orbit_orig,near,FR,20.0,contact_at_rest,-66.9,m5 sidewall/liner,-177.6
+orbit_orig,near,FR,-20.0,contact_at_rest,-75.87,m5 sidewall/liner,-177.6
+orbit_orig,near,FR,25.0,contact_at_rest,-72.34,m5 sidewall/liner,-177.6
+orbit_orig,near,FR,-25.0,contact_at_rest,-73.72,m5 sidewall/liner,-177.6
+orbit_orig,near,FR,30.0,contact_at_rest,-75.36,m5 sidewall/liner,-177.6
+orbit_orig,near,FR,-30.0,contact_at_rest,-68.15,m5 sidewall/liner,-177.6
+orbit_orig,near,FR,35.0,contact_at_rest,-75.76,m5 sidewall/liner,-177.6
+orbit_orig,near,FR,-35.0,contact_at_rest,-58.39,m5 sidewall/liner,-177.6
+orbit_orig,near,FR,35.07,contact_at_rest,-75.75,m5 sidewall/liner,-177.6
+orbit_orig,near,FR,-35.07,contact_at_rest,-58.22,m5 sidewall/liner,-177.6
+orbit_orig,near,RL,0.0,contact_at_rest,-13.07,m4 trim,-12.9
+orbit_orig,near,RR,0.0,contact_at_rest,-13.07,m4 trim,-0.3
+orbit_orig,far,FL,0.0,contact_at_rest,-60.91,m4 trim,172.3
+orbit_orig,far,FL,5.0,contact_at_rest,-66.38,m5 sidewall/liner,-179.7
+orbit_orig,far,FL,-5.0,contact_at_rest,-49.55,m4 trim,179.8
+orbit_orig,far,FL,10.0,contact_at_rest,-72.13,m5 sidewall/liner,-179.7
+orbit_orig,far,FL,-10.0,contact_at_rest,-49.34,m5 sidewall/liner,-179.7
+orbit_orig,far,FL,15.0,contact_at_rest,-75.48,m5 sidewall/liner,-179.7
+orbit_orig,far,FL,-15.0,contact_at_rest,-59.46,m5 sidewall/liner,-179.7
+orbit_orig,far,FL,20.0,contact_at_rest,-76.25,m5 sidewall/liner,-179.7
+orbit_orig,far,FL,-20.0,contact_at_rest,-67.24,m5 sidewall/liner,-179.7
+orbit_orig,far,FL,25.0,contact_at_rest,-74.11,m5 sidewall/liner,-179.7
+orbit_orig,far,FL,-25.0,contact_at_rest,-72.7,m5 sidewall/liner,-179.7
+orbit_orig,far,FL,30.0,contact_at_rest,-68.56,m5 sidewall/liner,-179.7
+orbit_orig,far,FL,-30.0,contact_at_rest,-75.73,m5 sidewall/liner,-179.7
+orbit_orig,far,FL,35.0,contact_at_rest,-58.82,m5 sidewall/liner,-179.7
+orbit_orig,far,FL,-35.0,contact_at_rest,-76.15,m5 sidewall/liner,-179.7
+orbit_orig,far,FL,35.07,contact_at_rest,-58.65,m5 sidewall/liner,-179.7
+orbit_orig,far,FL,-35.07,contact_at_rest,-76.13,m5 sidewall/liner,-179.7
+orbit_orig,far,FR,0.0,contact_at_rest,-60.91,m4 trim,172.3
+orbit_orig,far,FR,5.0,contact_at_rest,-49.55,m4 trim,172.3
+orbit_orig,far,FR,-5.0,contact_at_rest,-66.38,m5 sidewall/liner,-179.7
+orbit_orig,far,FR,10.0,contact_at_rest,-49.34,m5 sidewall/liner,-179.7
+orbit_orig,far,FR,-10.0,contact_at_rest,-72.13,m5 sidewall/liner,-179.7
+orbit_orig,far,FR,15.0,contact_at_rest,-59.46,m5 sidewall/liner,-179.7
+orbit_orig,far,FR,-15.0,contact_at_rest,-75.48,m5 sidewall/liner,-179.7
+orbit_orig,far,FR,20.0,contact_at_rest,-67.24,m5 sidewall/liner,-179.7
+orbit_orig,far,FR,-20.0,contact_at_rest,-76.25,m5 sidewall/liner,-179.7
+orbit_orig,far,FR,25.0,contact_at_rest,-72.7,m5 sidewall/liner,-179.7
+orbit_orig,far,FR,-25.0,contact_at_rest,-74.11,m5 sidewall/liner,-179.7
+orbit_orig,far,FR,30.0,contact_at_rest,-75.73,m5 sidewall/liner,-179.7
+orbit_orig,far,FR,-30.0,contact_at_rest,-68.56,m5 sidewall/liner,-179.7
+orbit_orig,far,FR,35.0,contact_at_rest,-76.15,m5 sidewall/liner,-179.7
+orbit_orig,far,FR,-35.0,contact_at_rest,-58.82,m5 sidewall/liner,-179.7
+orbit_orig,far,FR,35.07,contact_at_rest,-76.13,m5 sidewall/liner,-179.7
+orbit_orig,far,FR,-35.07,contact_at_rest,-58.65,m5 sidewall/liner,-179.7
+orbit_orig,far,RL,0.0,contact_at_rest,-12.21,m4 trim,1.2
+orbit_orig,far,RR,0.0,contact_at_rest,-12.21,m4 trim,1.2
+orbit_v9,near,FL,0.0,contact_at_rest,-49.81,m1 paint body,179.1
+orbit_v9,near,FL,5.0,contact_at_rest,-61.28,m1 paint body,179.1
+orbit_v9,near,FL,-5.0,contact_at_rest,-43.7,m1 paint body,70.6
+orbit_v9,near,FL,10.0,contact_at_rest,-67.78,m1 paint body,175.7
+orbit_v9,near,FL,-10.0,contact_at_rest,-45.74,m1 paint body,70.6
+orbit_v9,near,FL,15.0,contact_at_rest,-70.03,m4 trim,174.9
+orbit_v9,near,FL,-15.0,contact_at_rest,-51.43,m4 trim,178.8
+orbit_v9,near,FL,20.0,contact_at_rest,-69.81,m4 trim,174.9
+orbit_v9,near,FL,-20.0,contact_at_rest,-59.79,m4 trim,178.8
+orbit_v9,near,FL,25.0,contact_at_rest,-66.46,m4 trim,178.8
+orbit_v9,near,FL,-25.0,contact_at_rest,-65.77,m4 trim,178.8
+orbit_v9,near,FL,30.0,contact_at_rest,-59.42,m4 trim,178.8
+orbit_v9,near,FL,-30.0,contact_at_rest,-69.33,m4 trim,174.9
+orbit_v9,near,FL,35.0,contact_at_rest,-47.79,m4 trim,178.8
+orbit_v9,near,FL,-35.0,contact_at_rest,-70.24,m4 trim,174.9
+orbit_v9,near,FL,35.07,contact_at_rest,-47.59,m4 trim,178.8
+orbit_v9,near,FL,-35.07,contact_at_rest,-70.24,m4 trim,174.9
+orbit_v9,near,FR,0.0,contact_at_rest,-49.81,m1 paint body,179.1
+orbit_v9,near,FR,5.0,contact_at_rest,-43.7,m1 paint body,72.3
+orbit_v9,near,FR,-5.0,contact_at_rest,-61.28,m1 paint body,179.1
+orbit_v9,near,FR,10.0,contact_at_rest,-45.74,m1 paint body,72.3
+orbit_v9,near,FR,-10.0,contact_at_rest,-67.78,m1 paint body,175.7
+orbit_v9,near,FR,15.0,contact_at_rest,-51.26,m4 trim,177.9
+orbit_v9,near,FR,-15.0,contact_at_rest,-69.98,m4 trim,177.9
+orbit_v9,near,FR,20.0,contact_at_rest,-59.63,m4 trim,177.9
+orbit_v9,near,FR,-20.0,contact_at_rest,-69.69,m4 trim,177.9
+orbit_v9,near,FR,25.0,contact_at_rest,-65.64,m4 trim,177.9
+orbit_v9,near,FR,-25.0,contact_at_rest,-66.29,m4 trim,177.9
+orbit_v9,near,FR,30.0,contact_at_rest,-69.21,m4 trim,177.9
+orbit_v9,near,FR,-30.0,contact_at_rest,-59.2,m4 trim,177.9
+orbit_v9,near,FR,35.0,contact_at_rest,-70.17,m4 trim,177.9
+orbit_v9,near,FR,-35.0,contact_at_rest,-47.51,m4 trim,177.9
+orbit_v9,near,FR,35.07,contact_at_rest,-70.17,m4 trim,177.9
+orbit_v9,near,FR,-35.07,contact_at_rest,-47.31,m4 trim,177.9
+orbit_v9,near,RL,0.0,contact_at_rest,-5.59,m1 paint body,-0.6
+orbit_v9,near,RR,0.0,contact_at_rest,-5.59,m1 paint body,0.1
+orbit_v9,far,FL,0.0,contact_at_rest,-49.38,m1 paint body,165.8
+orbit_v9,far,FL,5.0,contact_at_rest,-60.86,m1 paint body,179.5
+orbit_v9,far,FL,-5.0,contact_at_rest,-43.7,m1 paint body,69.7
+orbit_v9,far,FL,10.0,contact_at_rest,-67.57,m1 paint body,-165.9
+orbit_v9,far,FL,-10.0,contact_at_rest,-45.74,m1 paint body,69.7
+orbit_v9,far,FL,15.0,contact_at_rest,-71.23,m4 trim,-171.5
+orbit_v9,far,FL,-15.0,contact_at_rest,-52.14,m4 trim,-171.5
+orbit_v9,far,FL,20.0,contact_at_rest,-70.92,m4 trim,-171.5
+orbit_v9,far,FL,-20.0,contact_at_rest,-60.59,m4 trim,-171.5
+orbit_v9,far,FL,25.0,contact_at_rest,-67.51,m4 trim,-171.5
+orbit_v9,far,FL,-25.0,contact_at_rest,-66.68,m4 trim,-171.5
+orbit_v9,far,FL,30.0,contact_at_rest,-60.39,m4 trim,-171.5
+orbit_v9,far,FL,-30.0,contact_at_rest,-70.35,m4 trim,-171.5
+orbit_v9,far,FL,35.0,contact_at_rest,-48.67,m4 trim,-171.5
+orbit_v9,far,FL,-35.0,contact_at_rest,-71.44,m4 trim,-171.5
+orbit_v9,far,FL,35.07,contact_at_rest,-48.47,m4 trim,-171.5
+orbit_v9,far,FL,-35.07,contact_at_rest,-71.43,m4 trim,-171.5
+orbit_v9,far,FR,0.0,contact_at_rest,-49.58,m1 paint body,176.2
+orbit_v9,far,FR,5.0,contact_at_rest,-43.7,m1 paint body,69.7
+orbit_v9,far,FR,-5.0,contact_at_rest,-61.02,m1 paint body,-173.6
+orbit_v9,far,FR,10.0,contact_at_rest,-45.74,m1 paint body,69.7
+orbit_v9,far,FR,-10.0,contact_at_rest,-67.95,m1 paint body,-168.0
+orbit_v9,far,FR,15.0,contact_at_rest,-52.14,m4 trim,-171.5
+orbit_v9,far,FR,-15.0,contact_at_rest,-71.23,m4 trim,-171.5
+orbit_v9,far,FR,20.0,contact_at_rest,-60.59,m4 trim,-171.5
+orbit_v9,far,FR,-20.0,contact_at_rest,-70.92,m4 trim,-171.5
+orbit_v9,far,FR,25.0,contact_at_rest,-66.68,m4 trim,-171.5
+orbit_v9,far,FR,-25.0,contact_at_rest,-67.51,m4 trim,-171.5
+orbit_v9,far,FR,30.0,contact_at_rest,-70.35,m4 trim,-171.5
+orbit_v9,far,FR,-30.0,contact_at_rest,-60.39,m4 trim,-171.5
+orbit_v9,far,FR,35.0,contact_at_rest,-71.44,m4 trim,-171.5
+orbit_v9,far,FR,-35.0,contact_at_rest,-48.67,m4 trim,-171.5
+orbit_v9,far,FR,35.07,contact_at_rest,-71.43,m4 trim,-171.5
+orbit_v9,far,FR,-35.07,contact_at_rest,-48.47,m4 trim,-171.5
+orbit_v9,far,RL,0.0,contact_at_rest,-5.94,m4 trim,-7.6
+orbit_v9,far,RR,0.0,contact_at_rest,-5.94,m4 trim,-7.6

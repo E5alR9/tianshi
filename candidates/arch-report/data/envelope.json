@@ -1,0 +1,4910 @@
+{
+ "m2_faithful_near": {
+  "g1": {
+   "tyre": {
+    "R": 0.3376,
+    "width": 0.275,
+    "hx": -0.8085,
+    "hy": -1.3735,
+    "hz": 0.3376
+   },
+   "innerAckermannDeg": 34.55,
+   "outerAckermannDeg": 26.1,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": 93.0,
+     "restClearMm": 91.66,
+     "limiting": {
+      "part": "L front fender closed side skin|panel",
+      "angleDeg": 81.8,
+      "x": -0.93,
+      "y": -1.325,
+      "z": 0.77
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": 1,
+     "maxCompressionMm": 92.0,
+     "restClearMm": 81.99,
+     "limiting": {
+      "part": "L front fender closed side skin|panel",
+      "angleDeg": 93.4,
+      "x": -0.937,
+      "y": -1.394,
+      "z": 0.768
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": -1,
+     "maxCompressionMm": 92.0,
+     "restClearMm": 84.23,
+     "limiting": {
+      "part": "L front fender closed side skin|panel",
+      "angleDeg": 81.7,
+      "x": -0.937,
+      "y": -1.325,
+      "z": 0.766
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": 1,
+     "maxCompressionMm": 91.0,
+     "restClearMm": 85.79,
+     "limiting": {
+      "part": "L front fender closed side skin|panel",
+      "angleDeg": 107.1,
+      "x": -0.93,
+      "y": -1.476,
+      "z": 0.761
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": -1,
+     "maxCompressionMm": 91.0,
+     "restClearMm": 74.11,
+     "limiting": {
+      "part": "L front fender closed side skin|panel",
+      "angleDeg": 72.1,
+      "x": -0.934,
+      "y": -1.268,
+      "z": 0.756
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": 1,
+     "maxCompressionMm": 89.0,
+     "restClearMm": 81.93,
+     "limiting": {
+      "part": "L front fender closed side skin|panel",
+      "angleDeg": 103.5,
+      "x": -0.934,
+      "y": -1.454,
+      "z": 0.762
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": -1,
+     "maxCompressionMm": 90.0,
+     "restClearMm": 81.93,
+     "limiting": {
+      "part": "L front fender closed side skin|panel",
+      "angleDeg": 77.0,
+      "x": -0.934,
+      "y": -1.296,
+      "z": 0.763
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": 1,
+     "maxCompressionMm": 89.0,
+     "restClearMm": 81.19,
+     "limiting": {
+      "part": "L front fender closed side skin|panel",
+      "angleDeg": 101.7,
+      "x": -0.93,
+      "y": -1.444,
+      "z": 0.768
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": -1,
+     "maxCompressionMm": 89.0,
+     "restClearMm": 81.19,
+     "limiting": {
+      "part": "L front fender closed side skin|panel",
+      "angleDeg": 81.9,
+      "x": -0.93,
+      "y": -1.325,
+      "z": 0.77
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": 1,
+     "maxCompressionMm": 89.0,
+     "restClearMm": 74.74,
+     "limiting": {
+      "part": "L front fender closed side skin|panel",
+      "angleDeg": 103.5,
+      "x": -0.934,
+      "y": -1.454,
+      "z": 0.762
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": -1,
+     "maxCompressionMm": 89.0,
+     "restClearMm": 81.27,
+     "limiting": {
+      "part": "L front fender closed side skin|panel",
+      "angleDeg": 85.4,
+      "x": -0.934,
+      "y": -1.346,
+      "z": 0.768
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": 1,
+     "maxCompressionMm": 89.0,
+     "restClearMm": 78.5,
+     "limiting": {
+      "part": "L front fender closed side skin|panel",
+      "angleDeg": 103.5,
+      "x": -0.934,
+      "y": -1.454,
+      "z": 0.762
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": -1,
+     "maxCompressionMm": 89.0,
+     "restClearMm": 78.31,
+     "limiting": {
+      "part": "L front fender closed side skin|panel",
+      "angleDeg": 81.9,
+      "x": -0.93,
+      "y": -1.325,
+      "z": 0.77
+     }
+    },
+    {
+     "steerDeg": 34.55,
+     "yawSign": 1,
+     "maxCompressionMm": 88.0,
+     "restClearMm": 55.41,
+     "limiting": {
+      "part": "L wheel arch liner 0|wheelhouse",
+      "angleDeg": 59.9,
+      "x": -0.809,
+      "y": -1.192,
+      "z": 0.739
+     }
+    },
+    {
+     "steerDeg": 34.55,
+     "yawSign": -1,
+     "maxCompressionMm": 88.0,
+     "restClearMm": 56.8,
+     "limiting": {
+      "part": "L wheel arch liner 0|wheelhouse",
+      "angleDeg": 59.9,
+      "x": -0.809,
+      "y": -1.192,
+      "z": 0.739
+     }
+    }
+   ]
+  },
+  "g2": {
+   "tyre": {
+    "R": 0.3376,
+    "width": 0.275,
+    "hx": 0.8085,
+    "hy": -1.3735,
+    "hz": 0.3376
+   },
+   "innerAckermannDeg": 34.55,
+   "outerAckermannDeg": 26.1,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": 93.0,
+     "restClearMm": 91.66,
+     "limiting": {
+      "part": "R front fender closed side skin|panel",
+      "angleDeg": 85.4,
+      "x": 0.937,
+      "y": -1.346,
+      "z": 0.768
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": 1,
+     "maxCompressionMm": 92.0,
+     "restClearMm": 84.23,
+     "limiting": {
+      "part": "R front fender closed side skin|panel",
+      "angleDeg": 85.4,
+      "x": 0.937,
+      "y": -1.346,
+      "z": 0.768
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": -1,
+     "maxCompressionMm": 92.0,
+     "restClearMm": 81.99,
+     "limiting": {
+      "part": "R front fender closed side skin|panel",
+      "angleDeg": 96.8,
+      "x": 0.937,
+      "y": -1.414,
+      "z": 0.767
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": 1,
+     "maxCompressionMm": 91.0,
+     "restClearMm": 74.11,
+     "limiting": {
+      "part": "R front fender closed side skin|panel",
+      "angleDeg": 69.4,
+      "x": 0.934,
+      "y": -1.252,
+      "z": 0.752
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": -1,
+     "maxCompressionMm": 91.0,
+     "restClearMm": 85.79,
+     "limiting": {
+      "part": "R front fender closed side skin|panel",
+      "angleDeg": 107.3,
+      "x": 0.934,
+      "y": -1.476,
+      "z": 0.757
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": 1,
+     "maxCompressionMm": 90.0,
+     "restClearMm": 81.93,
+     "limiting": {
+      "part": "R front fender closed side skin|panel",
+      "angleDeg": 76.1,
+      "x": 0.93,
+      "y": -1.29,
+      "z": 0.766
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": -1,
+     "maxCompressionMm": 89.0,
+     "restClearMm": 81.93,
+     "limiting": {
+      "part": "R front fender closed side skin|panel",
+      "angleDeg": 101.8,
+      "x": 0.934,
+      "y": -1.444,
+      "z": 0.764
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": 1,
+     "maxCompressionMm": 89.0,
+     "restClearMm": 81.19,
+     "limiting": {
+      "part": "R front fender closed side skin|panel",
+      "angleDeg": 81.8,
+      "x": 0.934,
+      "y": -1.325,
+      "z": 0.766
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": -1,
+     "maxCompressionMm": 89.0,
+     "restClearMm": 81.19,
+     "limiting": {
+      "part": "R front fender closed side skin|panel",
+      "angleDeg": 101.8,
+      "x": 0.934,
+      "y": -1.444,
+      "z": 0.764
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": 1,
+     "maxCompressionMm": 89.0,
+     "restClearMm": 81.27,
+     "limiting": {
+      "part": "R front fender closed side skin|panel",
+      "angleDeg": 81.8,
+      "x": 0.934,
+      "y": -1.325,
+      "z": 0.766
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": -1,
+     "maxCompressionMm": 89.0,
+     "restClearMm": 74.74,
+     "limiting": {
+      "part": "R front fender closed side skin|panel",
+      "angleDeg": 101.8,
+      "x": 0.934,
+      "y": -1.444,
+      "z": 0.764
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": 1,
+     "maxCompressionMm": 89.0,
+     "restClearMm": 78.31,
+     "limiting": {
+      "part": "R front fender closed side skin|panel",
+      "angleDeg": 81.9,
+      "x": 0.93,
+      "y": -1.325,
+      "z": 0.77
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": -1,
+     "maxCompressionMm": 89.0,
+     "restClearMm": 78.5,
+     "limiting": {
+      "part": "R front fender closed side skin|panel",
+      "angleDeg": 101.8,
+      "x": 0.934,
+      "y": -1.444,
+      "z": 0.764
+     }
+    },
+    {
+     "steerDeg": 34.55,
+     "yawSign": 1,
+     "maxCompressionMm": 88.0,
+     "restClearMm": 53.99,
+     "limiting": {
+      "part": "R wheel arch liner 0|wheelhouse",
+      "angleDeg": 59.9,
+      "x": 0.809,
+      "y": -1.192,
+      "z": 0.739
+     }
+    },
+    {
+     "steerDeg": 34.55,
+     "yawSign": -1,
+     "maxCompressionMm": 88.0,
+     "restClearMm": 53.99,
+     "limiting": {
+      "part": "R wheel arch liner 0|wheelhouse",
+      "angleDeg": 59.9,
+      "x": 0.809,
+      "y": -1.192,
+      "z": 0.739
+     }
+    }
+   ]
+  },
+  "g3": {
+   "tyre": {
+    "R": 0.3395,
+    "width": 0.285,
+    "hx": -0.8025,
+    "hy": 1.3735,
+    "hz": 0.3395
+   },
+   "innerAckermannDeg": 0.0,
+   "outerAckermannDeg": 0.0,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": 80.0,
+     "restClearMm": 77.48,
+     "limiting": {
+      "part": "L rear quarter closed side skin|panel",
+      "angleDeg": 93.9,
+      "x": -0.93,
+      "y": 1.35,
+      "z": 0.764
+     }
+    }
+   ]
+  },
+  "g4": {
+   "tyre": {
+    "R": 0.3395,
+    "width": 0.285,
+    "hx": 0.8025,
+    "hy": 1.3735,
+    "hz": 0.3395
+   },
+   "innerAckermannDeg": 0.0,
+   "outerAckermannDeg": 0.0,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": 80.0,
+     "restClearMm": 77.48,
+     "limiting": {
+      "part": "R rear quarter closed side skin|panel",
+      "angleDeg": 97.7,
+      "x": 0.937,
+      "y": 1.328,
+      "z": 0.757
+     }
+    }
+   ]
+  }
+ },
+ "m2_faithful_far": {
+  "g1": {
+   "tyre": {
+    "R": 0.3376,
+    "width": 0.275,
+    "hx": -0.8085,
+    "hy": -1.3735,
+    "hz": 0.3376
+   },
+   "innerAckermannDeg": 34.55,
+   "outerAckermannDeg": 26.1,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": 90.0,
+     "restClearMm": 89.01,
+     "limiting": {
+      "part": "L rolled arch lip 0|panel",
+      "angleDeg": 93.4,
+      "x": -0.939,
+      "y": -1.393,
+      "z": 0.767
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": 1,
+     "maxCompressionMm": 90.0,
+     "restClearMm": 80.33,
+     "limiting": {
+      "part": "L rolled arch lip 0|panel",
+      "angleDeg": 93.4,
+      "x": -0.936,
+      "y": -1.394,
+      "z": 0.766
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": -1,
+     "maxCompressionMm": 90.0,
+     "restClearMm": 80.34,
+     "limiting": {
+      "part": "L rolled arch lip 0|panel",
+      "angleDeg": 93.4,
+      "x": -0.936,
+      "y": -1.394,
+      "z": 0.766
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": 1,
+     "maxCompressionMm": 89.0,
+     "restClearMm": 80.32,
+     "limiting": {
+      "part": "L rolled arch lip 0|panel",
+      "angleDeg": 113.4,
+      "x": -0.927,
+      "y": -1.511,
+      "z": 0.745
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": -1,
+     "maxCompressionMm": 89.0,
+     "restClearMm": 73.4,
+     "limiting": {
+      "part": "L rolled arch lip 0|panel",
+      "angleDeg": 73.3,
+      "x": -0.927,
+      "y": -1.275,
+      "z": 0.756
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": 1,
+     "maxCompressionMm": 87.0,
+     "restClearMm": 76.3,
+     "limiting": {
+      "part": "L rolled arch lip 0|panel",
+      "angleDeg": 106.6,
+      "x": -0.924,
+      "y": -1.472,
+      "z": 0.757
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": -1,
+     "maxCompressionMm": 87.0,
+     "restClearMm": 76.3,
+     "limiting": {
+      "part": "L rolled arch lip 0|panel",
+      "angleDeg": 66.8,
+      "x": -0.924,
+      "y": -1.236,
+      "z": 0.746
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": 1,
+     "maxCompressionMm": 87.0,
+     "restClearMm": 75.49,
+     "limiting": {
+      "part": "L rolled arch lip 0|panel",
+      "angleDeg": 106.6,
+      "x": -0.924,
+      "y": -1.472,
+      "z": 0.757
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": -1,
+     "maxCompressionMm": 87.0,
+     "restClearMm": 75.49,
+     "limiting": {
+      "part": "L rolled arch lip 0|panel",
+      "angleDeg": 66.8,
+      "x": -0.924,
+      "y": -1.236,
+      "z": 0.746
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": 1,
+     "maxCompressionMm": 86.0,
+     "restClearMm": 74.2,
+     "limiting": {
+      "part": "L wheel arch liner 0|wheelhouse",
+      "angleDeg": 69.3,
+      "x": -0.762,
+      "y": -1.249,
+      "z": 0.755
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": -1,
+     "maxCompressionMm": 86.0,
+     "restClearMm": 75.9,
+     "limiting": {
+      "part": "L wheel arch liner 0|wheelhouse",
+      "angleDeg": 61.1,
+      "x": -0.834,
+      "y": -1.201,
+      "z": 0.738
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": 1,
+     "maxCompressionMm": 84.0,
+     "restClearMm": 73.27,
+     "limiting": {
+      "part": "L wheel arch liner 0|wheelhouse",
+      "angleDeg": 69.4,
+      "x": -0.762,
+      "y": -1.249,
+      "z": 0.755
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": -1,
+     "maxCompressionMm": 84.0,
+     "restClearMm": 75.42,
+     "limiting": {
+      "part": "L wheel arch liner 0|wheelhouse",
+      "angleDeg": 61.3,
+      "x": -0.834,
+      "y": -1.201,
+      "z": 0.738
+     }
+    },
+    {
+     "steerDeg": 34.55,
+     "yawSign": 1,
+     "maxCompressionMm": 82.0,
+     "restClearMm": 55.4,
+     "limiting": {
+      "part": "L wheel arch liner 0|wheelhouse",
+      "angleDeg": 69.5,
+      "x": -0.762,
+      "y": -1.249,
+      "z": 0.755
+     }
+    },
+    {
+     "steerDeg": 34.55,
+     "yawSign": -1,
+     "maxCompressionMm": 82.0,
+     "restClearMm": 56.79,
+     "limiting": {
+      "part": "L wheel arch liner 0|wheelhouse",
+      "angleDeg": 61.4,
+      "x": -0.834,
+      "y": -1.201,
+      "z": 0.738
+     }
+    }
+   ]
+  },
+  "g2": {
+   "tyre": {
+    "R": 0.3376,
+    "width": 0.275,
+    "hx": 0.8085,
+    "hy": -1.3735,
+    "hz": 0.3376
+   },
+   "innerAckermannDeg": 34.55,
+   "outerAckermannDeg": 26.1,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": 90.0,
+     "restClearMm": 89.01,
+     "limiting": {
+      "part": "R rolled arch lip 0|panel",
+      "angleDeg": 93.4,
+      "x": 0.936,
+      "y": -1.394,
+      "z": 0.766
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": 1,
+     "maxCompressionMm": 90.0,
+     "restClearMm": 80.34,
+     "limiting": {
+      "part": "R rolled arch lip 0|panel",
+      "angleDeg": 86.6,
+      "x": 0.939,
+      "y": -1.354,
+      "z": 0.767
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": -1,
+     "maxCompressionMm": 90.0,
+     "restClearMm": 80.33,
+     "limiting": {
+      "part": "R rolled arch lip 0|panel",
+      "angleDeg": 86.6,
+      "x": 0.939,
+      "y": -1.354,
+      "z": 0.767
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": 1,
+     "maxCompressionMm": 89.0,
+     "restClearMm": 73.4,
+     "limiting": {
+      "part": "R rolled arch lip 0|panel",
+      "angleDeg": 73.3,
+      "x": 0.927,
+      "y": -1.275,
+      "z": 0.756
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": -1,
+     "maxCompressionMm": 89.0,
+     "restClearMm": 80.32,
+     "limiting": {
+      "part": "R rolled arch lip 0|panel",
+      "angleDeg": 113.4,
+      "x": 0.927,
+      "y": -1.511,
+      "z": 0.745
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": 1,
+     "maxCompressionMm": 87.0,
+     "restClearMm": 76.3,
+     "limiting": {
+      "part": "R rolled arch lip 0|panel",
+      "angleDeg": 66.8,
+      "x": 0.924,
+      "y": -1.236,
+      "z": 0.746
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": -1,
+     "maxCompressionMm": 87.0,
+     "restClearMm": 76.3,
+     "limiting": {
+      "part": "R rolled arch lip 0|panel",
+      "angleDeg": 106.6,
+      "x": 0.924,
+      "y": -1.472,
+      "z": 0.757
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": 1,
+     "maxCompressionMm": 87.0,
+     "restClearMm": 75.49,
+     "limiting": {
+      "part": "R rolled arch lip 0|panel",
+      "angleDeg": 66.8,
+      "x": 0.924,
+      "y": -1.236,
+      "z": 0.746
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": -1,
+     "maxCompressionMm": 87.0,
+     "restClearMm": 75.49,
+     "limiting": {
+      "part": "R rolled arch lip 0|panel",
+      "angleDeg": 106.6,
+      "x": 0.924,
+      "y": -1.472,
+      "z": 0.757
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": 1,
+     "maxCompressionMm": 86.0,
+     "restClearMm": 75.9,
+     "limiting": {
+      "part": "R wheel arch liner 0|wheelhouse",
+      "angleDeg": 118.9,
+      "x": 0.764,
+      "y": -1.546,
+      "z": 0.738
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": -1,
+     "maxCompressionMm": 86.0,
+     "restClearMm": 74.2,
+     "limiting": {
+      "part": "R wheel arch liner 0|wheelhouse",
+      "angleDeg": 69.3,
+      "x": 0.762,
+      "y": -1.249,
+      "z": 0.755
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": 1,
+     "maxCompressionMm": 84.0,
+     "restClearMm": 75.42,
+     "limiting": {
+      "part": "R wheel arch liner 0|wheelhouse",
+      "angleDeg": 118.7,
+      "x": 0.764,
+      "y": -1.546,
+      "z": 0.738
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": -1,
+     "maxCompressionMm": 84.0,
+     "restClearMm": 73.27,
+     "limiting": {
+      "part": "R wheel arch liner 0|wheelhouse",
+      "angleDeg": 69.4,
+      "x": 0.762,
+      "y": -1.249,
+      "z": 0.755
+     }
+    },
+    {
+     "steerDeg": 34.55,
+     "yawSign": 1,
+     "maxCompressionMm": 82.0,
+     "restClearMm": 53.99,
+     "limiting": {
+      "part": "R wheel arch liner 0|wheelhouse",
+      "angleDeg": 61.4,
+      "x": 0.834,
+      "y": -1.201,
+      "z": 0.738
+     }
+    },
+    {
+     "steerDeg": 34.55,
+     "yawSign": -1,
+     "maxCompressionMm": 82.0,
+     "restClearMm": 53.99,
+     "limiting": {
+      "part": "R wheel arch liner 0|wheelhouse",
+      "angleDeg": 69.5,
+      "x": 0.762,
+      "y": -1.249,
+      "z": 0.755
+     }
+    }
+   ]
+  },
+  "g3": {
+   "tyre": {
+    "R": 0.3396,
+    "width": 0.285,
+    "hx": -0.8025,
+    "hy": 1.3735,
+    "hz": 0.3395
+   },
+   "innerAckermannDeg": 0.0,
+   "outerAckermannDeg": 0.0,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": 77.0,
+     "restClearMm": 68.5,
+     "limiting": {
+      "part": "L rolled arch lip 1|panel",
+      "angleDeg": 93.3,
+      "x": -0.939,
+      "y": 1.354,
+      "z": 0.758
+     }
+    }
+   ]
+  },
+  "g4": {
+   "tyre": {
+    "R": 0.3396,
+    "width": 0.285,
+    "hx": 0.8025,
+    "hy": 1.3735,
+    "hz": 0.3395
+   },
+   "innerAckermannDeg": 0.0,
+   "outerAckermannDeg": 0.0,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": 77.0,
+     "restClearMm": 68.5,
+     "limiting": {
+      "part": "R rolled arch lip 1|panel",
+      "angleDeg": 86.7,
+      "x": 0.939,
+      "y": 1.393,
+      "z": 0.758
+     }
+    }
+   ]
+  }
+ },
+ "m2_v2_near": {
+  "g1": {
+   "tyre": {
+    "R": 0.3376,
+    "width": 0.275,
+    "hx": -0.8085,
+    "hy": -1.3735,
+    "hz": 0.3376
+   },
+   "innerAckermannDeg": 34.55,
+   "outerAckermannDeg": 26.1,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": 93.0,
+     "restClearMm": 91.66,
+     "limiting": {
+      "part": "L front fender closed side skin|panel",
+      "angleDeg": 85.4,
+      "x": -0.934,
+      "y": -1.346,
+      "z": 0.768
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": 1,
+     "maxCompressionMm": 92.0,
+     "restClearMm": 81.99,
+     "limiting": {
+      "part": "L front fender closed side skin|panel",
+      "angleDeg": 93.4,
+      "x": -0.941,
+      "y": -1.394,
+      "z": 0.772
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": -1,
+     "maxCompressionMm": 92.0,
+     "restClearMm": 84.23,
+     "limiting": {
+      "part": "L front fender closed side skin|panel",
+      "angleDeg": 81.8,
+      "x": -0.941,
+      "y": -1.325,
+      "z": 0.77
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": 1,
+     "maxCompressionMm": 91.0,
+     "restClearMm": 85.79,
+     "limiting": {
+      "part": "L front fender closed side skin|panel",
+      "angleDeg": 109.4,
+      "x": -0.934,
+      "y": -1.488,
+      "z": 0.754
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": -1,
+     "maxCompressionMm": 91.0,
+     "restClearMm": 74.11,
+     "limiting": {
+      "part": "L front fender closed side skin|panel",
+      "angleDeg": 72.1,
+      "x": -0.934,
+      "y": -1.268,
+      "z": 0.756
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": 1,
+     "maxCompressionMm": 89.0,
+     "restClearMm": 81.93,
+     "limiting": {
+      "part": "L front fender closed side skin|panel",
+      "angleDeg": 103.5,
+      "x": -0.934,
+      "y": -1.454,
+      "z": 0.762
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": -1,
+     "maxCompressionMm": 90.0,
+     "restClearMm": 81.93,
+     "limiting": {
+      "part": "L front fender closed side skin|panel",
+      "angleDeg": 77.0,
+      "x": -0.934,
+      "y": -1.296,
+      "z": 0.763
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": 1,
+     "maxCompressionMm": 89.0,
+     "restClearMm": 81.19,
+     "limiting": {
+      "part": "L front fender closed side skin|panel",
+      "angleDeg": 101.7,
+      "x": -0.93,
+      "y": -1.444,
+      "z": 0.768
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": -1,
+     "maxCompressionMm": 89.0,
+     "restClearMm": 81.19,
+     "limiting": {
+      "part": "L front fender closed side skin|panel",
+      "angleDeg": 81.9,
+      "x": -0.93,
+      "y": -1.325,
+      "z": 0.77
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": 1,
+     "maxCompressionMm": 89.0,
+     "restClearMm": 74.74,
+     "limiting": {
+      "part": "L front fender closed side skin|panel",
+      "angleDeg": 101.7,
+      "x": -0.93,
+      "y": -1.444,
+      "z": 0.768
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": -1,
+     "maxCompressionMm": 89.0,
+     "restClearMm": 81.27,
+     "limiting": {
+      "part": "L front fender closed side skin|panel",
+      "angleDeg": 85.4,
+      "x": -0.934,
+      "y": -1.346,
+      "z": 0.768
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": 1,
+     "maxCompressionMm": 89.0,
+     "restClearMm": 78.5,
+     "limiting": {
+      "part": "L front fender closed side skin|panel",
+      "angleDeg": 103.5,
+      "x": -0.934,
+      "y": -1.454,
+      "z": 0.762
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": -1,
+     "maxCompressionMm": 89.0,
+     "restClearMm": 78.31,
+     "limiting": {
+      "part": "L front fender closed side skin|panel",
+      "angleDeg": 81.9,
+      "x": -0.93,
+      "y": -1.325,
+      "z": 0.77
+     }
+    },
+    {
+     "steerDeg": 34.55,
+     "yawSign": 1,
+     "maxCompressionMm": 88.0,
+     "restClearMm": 55.41,
+     "limiting": {
+      "part": "L wheel arch liner 0|wheelhouse",
+      "angleDeg": 59.9,
+      "x": -0.809,
+      "y": -1.192,
+      "z": 0.739
+     }
+    },
+    {
+     "steerDeg": 34.55,
+     "yawSign": -1,
+     "maxCompressionMm": 88.0,
+     "restClearMm": 56.8,
+     "limiting": {
+      "part": "L wheel arch liner 0|wheelhouse",
+      "angleDeg": 59.9,
+      "x": -0.809,
+      "y": -1.192,
+      "z": 0.739
+     }
+    }
+   ]
+  },
+  "g2": {
+   "tyre": {
+    "R": 0.3376,
+    "width": 0.275,
+    "hx": 0.8085,
+    "hy": -1.3735,
+    "hz": 0.3376
+   },
+   "innerAckermannDeg": 34.55,
+   "outerAckermannDeg": 26.1,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": 93.0,
+     "restClearMm": 91.66,
+     "limiting": {
+      "part": "R front fender closed side skin|panel",
+      "angleDeg": 81.7,
+      "x": 0.934,
+      "y": -1.325,
+      "z": 0.766
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": 1,
+     "maxCompressionMm": 92.0,
+     "restClearMm": 84.23,
+     "limiting": {
+      "part": "R front fender closed side skin|panel",
+      "angleDeg": 81.8,
+      "x": 0.941,
+      "y": -1.325,
+      "z": 0.77
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": -1,
+     "maxCompressionMm": 92.0,
+     "restClearMm": 81.99,
+     "limiting": {
+      "part": "R front fender closed side skin|panel",
+      "angleDeg": 93.4,
+      "x": 0.941,
+      "y": -1.394,
+      "z": 0.772
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": 1,
+     "maxCompressionMm": 91.0,
+     "restClearMm": 74.11,
+     "limiting": {
+      "part": "R front fender closed side skin|panel",
+      "angleDeg": 69.7,
+      "x": 0.93,
+      "y": -1.252,
+      "z": 0.756
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": -1,
+     "maxCompressionMm": 91.0,
+     "restClearMm": 85.79,
+     "limiting": {
+      "part": "R front fender closed side skin|panel",
+      "angleDeg": 107.3,
+      "x": 0.934,
+      "y": -1.476,
+      "z": 0.757
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": 1,
+     "maxCompressionMm": 90.0,
+     "restClearMm": 81.93,
+     "limiting": {
+      "part": "R front fender closed side skin|panel",
+      "angleDeg": 75.9,
+      "x": 0.934,
+      "y": -1.29,
+      "z": 0.761
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": -1,
+     "maxCompressionMm": 89.0,
+     "restClearMm": 81.93,
+     "limiting": {
+      "part": "R front fender closed side skin|panel",
+      "angleDeg": 101.8,
+      "x": 0.934,
+      "y": -1.444,
+      "z": 0.764
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": 1,
+     "maxCompressionMm": 89.0,
+     "restClearMm": 81.19,
+     "limiting": {
+      "part": "R front fender closed side skin|panel",
+      "angleDeg": 81.8,
+      "x": 0.934,
+      "y": -1.325,
+      "z": 0.766
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": -1,
+     "maxCompressionMm": 89.0,
+     "restClearMm": 81.19,
+     "limiting": {
+      "part": "R front fender closed side skin|panel",
+      "angleDeg": 101.8,
+      "x": 0.934,
+      "y": -1.444,
+      "z": 0.764
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": 1,
+     "maxCompressionMm": 89.0,
+     "restClearMm": 81.27,
+     "limiting": {
+      "part": "R front fender closed side skin|panel",
+      "angleDeg": 81.8,
+      "x": 0.934,
+      "y": -1.325,
+      "z": 0.766
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": -1,
+     "maxCompressionMm": 89.0,
+     "restClearMm": 74.74,
+     "limiting": {
+      "part": "R front fender closed side skin|panel",
+      "angleDeg": 101.8,
+      "x": 0.934,
+      "y": -1.444,
+      "z": 0.764
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": 1,
+     "maxCompressionMm": 89.0,
+     "restClearMm": 78.31,
+     "limiting": {
+      "part": "R front fender closed side skin|panel",
+      "angleDeg": 81.9,
+      "x": 0.93,
+      "y": -1.325,
+      "z": 0.77
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": -1,
+     "maxCompressionMm": 89.0,
+     "restClearMm": 78.5,
+     "limiting": {
+      "part": "R front fender closed side skin|panel",
+      "angleDeg": 101.7,
+      "x": 0.93,
+      "y": -1.444,
+      "z": 0.768
+     }
+    },
+    {
+     "steerDeg": 34.55,
+     "yawSign": 1,
+     "maxCompressionMm": 88.0,
+     "restClearMm": 53.99,
+     "limiting": {
+      "part": "R wheel arch liner 0|wheelhouse",
+      "angleDeg": 59.9,
+      "x": 0.809,
+      "y": -1.192,
+      "z": 0.739
+     }
+    },
+    {
+     "steerDeg": 34.55,
+     "yawSign": -1,
+     "maxCompressionMm": 88.0,
+     "restClearMm": 53.99,
+     "limiting": {
+      "part": "R wheel arch liner 0|wheelhouse",
+      "angleDeg": 59.9,
+      "x": 0.809,
+      "y": -1.192,
+      "z": 0.739
+     }
+    }
+   ]
+  },
+  "g3": {
+   "tyre": {
+    "R": 0.3395,
+    "width": 0.285,
+    "hx": -0.8025,
+    "hy": 1.3735,
+    "hz": 0.3395
+   },
+   "innerAckermannDeg": 0.0,
+   "outerAckermannDeg": 0.0,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": 80.0,
+     "restClearMm": 77.48,
+     "limiting": {
+      "part": "L rear quarter closed side skin|panel",
+      "angleDeg": 93.9,
+      "x": -0.93,
+      "y": 1.35,
+      "z": 0.764
+     }
+    }
+   ]
+  },
+  "g4": {
+   "tyre": {
+    "R": 0.3395,
+    "width": 0.285,
+    "hx": 0.8025,
+    "hy": 1.3735,
+    "hz": 0.3395
+   },
+   "innerAckermannDeg": 0.0,
+   "outerAckermannDeg": 0.0,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": 80.0,
+     "restClearMm": 77.48,
+     "limiting": {
+      "part": "R rear quarter closed side skin|panel",
+      "angleDeg": 97.7,
+      "x": 0.937,
+      "y": 1.328,
+      "z": 0.757
+     }
+    }
+   ]
+  }
+ },
+ "m2_v2_far": {
+  "g1": {
+   "tyre": {
+    "R": 0.3376,
+    "width": 0.275,
+    "hx": -0.8085,
+    "hy": -1.3735,
+    "hz": 0.3376
+   },
+   "innerAckermannDeg": 34.55,
+   "outerAckermannDeg": 26.1,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": 90.0,
+     "restClearMm": 89.01,
+     "limiting": {
+      "part": "L rolled arch lip 0|panel",
+      "angleDeg": 93.4,
+      "x": -0.936,
+      "y": -1.394,
+      "z": 0.766
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": 1,
+     "maxCompressionMm": 90.0,
+     "restClearMm": 80.33,
+     "limiting": {
+      "part": "L rolled arch lip 0|panel",
+      "angleDeg": 93.4,
+      "x": -0.936,
+      "y": -1.394,
+      "z": 0.766
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": -1,
+     "maxCompressionMm": 90.0,
+     "restClearMm": 80.34,
+     "limiting": {
+      "part": "L rolled arch lip 0|panel",
+      "angleDeg": 93.4,
+      "x": -0.936,
+      "y": -1.394,
+      "z": 0.766
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": 1,
+     "maxCompressionMm": 89.0,
+     "restClearMm": 80.32,
+     "limiting": {
+      "part": "L rolled arch lip 0|panel",
+      "angleDeg": 113.4,
+      "x": -0.927,
+      "y": -1.511,
+      "z": 0.745
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": -1,
+     "maxCompressionMm": 89.0,
+     "restClearMm": 73.4,
+     "limiting": {
+      "part": "L rolled arch lip 0|panel",
+      "angleDeg": 73.3,
+      "x": -0.927,
+      "y": -1.275,
+      "z": 0.756
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": 1,
+     "maxCompressionMm": 87.0,
+     "restClearMm": 76.3,
+     "limiting": {
+      "part": "L rolled arch lip 0|panel",
+      "angleDeg": 106.6,
+      "x": -0.924,
+      "y": -1.472,
+      "z": 0.757
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": -1,
+     "maxCompressionMm": 87.0,
+     "restClearMm": 76.3,
+     "limiting": {
+      "part": "L rolled arch lip 0|panel",
+      "angleDeg": 66.8,
+      "x": -0.924,
+      "y": -1.236,
+      "z": 0.746
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": 1,
+     "maxCompressionMm": 87.0,
+     "restClearMm": 75.49,
+     "limiting": {
+      "part": "L rolled arch lip 0|panel",
+      "angleDeg": 106.6,
+      "x": -0.924,
+      "y": -1.472,
+      "z": 0.757
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": -1,
+     "maxCompressionMm": 87.0,
+     "restClearMm": 75.49,
+     "limiting": {
+      "part": "L rolled arch lip 0|panel",
+      "angleDeg": 66.8,
+      "x": -0.924,
+      "y": -1.236,
+      "z": 0.746
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": 1,
+     "maxCompressionMm": 86.0,
+     "restClearMm": 74.2,
+     "limiting": {
+      "part": "L wheel arch liner 0|wheelhouse",
+      "angleDeg": 69.3,
+      "x": -0.762,
+      "y": -1.249,
+      "z": 0.755
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": -1,
+     "maxCompressionMm": 86.0,
+     "restClearMm": 75.9,
+     "limiting": {
+      "part": "L wheel arch liner 0|wheelhouse",
+      "angleDeg": 61.1,
+      "x": -0.834,
+      "y": -1.201,
+      "z": 0.738
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": 1,
+     "maxCompressionMm": 84.0,
+     "restClearMm": 73.27,
+     "limiting": {
+      "part": "L wheel arch liner 0|wheelhouse",
+      "angleDeg": 69.4,
+      "x": -0.762,
+      "y": -1.249,
+      "z": 0.755
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": -1,
+     "maxCompressionMm": 84.0,
+     "restClearMm": 75.42,
+     "limiting": {
+      "part": "L wheel arch liner 0|wheelhouse",
+      "angleDeg": 61.3,
+      "x": -0.834,
+      "y": -1.201,
+      "z": 0.738
+     }
+    },
+    {
+     "steerDeg": 34.55,
+     "yawSign": 1,
+     "maxCompressionMm": 82.0,
+     "restClearMm": 55.4,
+     "limiting": {
+      "part": "L wheel arch liner 0|wheelhouse",
+      "angleDeg": 69.5,
+      "x": -0.762,
+      "y": -1.249,
+      "z": 0.755
+     }
+    },
+    {
+     "steerDeg": 34.55,
+     "yawSign": -1,
+     "maxCompressionMm": 82.0,
+     "restClearMm": 56.79,
+     "limiting": {
+      "part": "L wheel arch liner 0|wheelhouse",
+      "angleDeg": 61.4,
+      "x": -0.834,
+      "y": -1.201,
+      "z": 0.738
+     }
+    }
+   ]
+  },
+  "g2": {
+   "tyre": {
+    "R": 0.3376,
+    "width": 0.275,
+    "hx": 0.8085,
+    "hy": -1.3735,
+    "hz": 0.3376
+   },
+   "innerAckermannDeg": 34.55,
+   "outerAckermannDeg": 26.1,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": 90.0,
+     "restClearMm": 89.01,
+     "limiting": {
+      "part": "R rolled arch lip 0|panel",
+      "angleDeg": 86.6,
+      "x": 0.939,
+      "y": -1.354,
+      "z": 0.767
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": 1,
+     "maxCompressionMm": 90.0,
+     "restClearMm": 80.34,
+     "limiting": {
+      "part": "R rolled arch lip 0|panel",
+      "angleDeg": 86.6,
+      "x": 0.939,
+      "y": -1.354,
+      "z": 0.767
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": -1,
+     "maxCompressionMm": 90.0,
+     "restClearMm": 80.33,
+     "limiting": {
+      "part": "R rolled arch lip 0|panel",
+      "angleDeg": 86.6,
+      "x": 0.939,
+      "y": -1.354,
+      "z": 0.767
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": 1,
+     "maxCompressionMm": 89.0,
+     "restClearMm": 73.4,
+     "limiting": {
+      "part": "R rolled arch lip 0|panel",
+      "angleDeg": 73.3,
+      "x": 0.927,
+      "y": -1.275,
+      "z": 0.756
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": -1,
+     "maxCompressionMm": 89.0,
+     "restClearMm": 80.32,
+     "limiting": {
+      "part": "R rolled arch lip 0|panel",
+      "angleDeg": 113.4,
+      "x": 0.927,
+      "y": -1.511,
+      "z": 0.745
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": 1,
+     "maxCompressionMm": 87.0,
+     "restClearMm": 76.3,
+     "limiting": {
+      "part": "R rolled arch lip 0|panel",
+      "angleDeg": 66.8,
+      "x": 0.924,
+      "y": -1.236,
+      "z": 0.746
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": -1,
+     "maxCompressionMm": 87.0,
+     "restClearMm": 76.3,
+     "limiting": {
+      "part": "R rolled arch lip 0|panel",
+      "angleDeg": 106.6,
+      "x": 0.924,
+      "y": -1.472,
+      "z": 0.757
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": 1,
+     "maxCompressionMm": 87.0,
+     "restClearMm": 75.49,
+     "limiting": {
+      "part": "R rolled arch lip 0|panel",
+      "angleDeg": 66.8,
+      "x": 0.924,
+      "y": -1.236,
+      "z": 0.746
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": -1,
+     "maxCompressionMm": 87.0,
+     "restClearMm": 75.49,
+     "limiting": {
+      "part": "R rolled arch lip 0|panel",
+      "angleDeg": 106.6,
+      "x": 0.924,
+      "y": -1.472,
+      "z": 0.757
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": 1,
+     "maxCompressionMm": 86.0,
+     "restClearMm": 75.9,
+     "limiting": {
+      "part": "R wheel arch liner 0|wheelhouse",
+      "angleDeg": 118.9,
+      "x": 0.764,
+      "y": -1.546,
+      "z": 0.738
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": -1,
+     "maxCompressionMm": 86.0,
+     "restClearMm": 74.2,
+     "limiting": {
+      "part": "R wheel arch liner 0|wheelhouse",
+      "angleDeg": 69.3,
+      "x": 0.762,
+      "y": -1.249,
+      "z": 0.755
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": 1,
+     "maxCompressionMm": 84.0,
+     "restClearMm": 75.42,
+     "limiting": {
+      "part": "R wheel arch liner 0|wheelhouse",
+      "angleDeg": 118.7,
+      "x": 0.764,
+      "y": -1.546,
+      "z": 0.738
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": -1,
+     "maxCompressionMm": 84.0,
+     "restClearMm": 73.27,
+     "limiting": {
+      "part": "R wheel arch liner 0|wheelhouse",
+      "angleDeg": 69.4,
+      "x": 0.762,
+      "y": -1.249,
+      "z": 0.755
+     }
+    },
+    {
+     "steerDeg": 34.55,
+     "yawSign": 1,
+     "maxCompressionMm": 82.0,
+     "restClearMm": 53.99,
+     "limiting": {
+      "part": "R wheel arch liner 0|wheelhouse",
+      "angleDeg": 61.4,
+      "x": 0.834,
+      "y": -1.201,
+      "z": 0.738
+     }
+    },
+    {
+     "steerDeg": 34.55,
+     "yawSign": -1,
+     "maxCompressionMm": 82.0,
+     "restClearMm": 53.99,
+     "limiting": {
+      "part": "R wheel arch liner 0|wheelhouse",
+      "angleDeg": 69.5,
+      "x": 0.762,
+      "y": -1.249,
+      "z": 0.755
+     }
+    }
+   ]
+  },
+  "g3": {
+   "tyre": {
+    "R": 0.3396,
+    "width": 0.285,
+    "hx": -0.8025,
+    "hy": 1.3735,
+    "hz": 0.3395
+   },
+   "innerAckermannDeg": 0.0,
+   "outerAckermannDeg": 0.0,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": 77.0,
+     "restClearMm": 68.5,
+     "limiting": {
+      "part": "L rolled arch lip 1|panel",
+      "angleDeg": 93.3,
+      "x": -0.939,
+      "y": 1.354,
+      "z": 0.758
+     }
+    }
+   ]
+  },
+  "g4": {
+   "tyre": {
+    "R": 0.3396,
+    "width": 0.285,
+    "hx": 0.8025,
+    "hy": 1.3735,
+    "hz": 0.3395
+   },
+   "innerAckermannDeg": 0.0,
+   "outerAckermannDeg": 0.0,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": 77.0,
+     "restClearMm": 68.5,
+     "limiting": {
+      "part": "R rolled arch lip 1|panel",
+      "angleDeg": 86.7,
+      "x": 0.939,
+      "y": 1.393,
+      "z": 0.758
+     }
+    }
+   ]
+  }
+ },
+ "m2_v3_near": {
+  "g1": {
+   "tyre": {
+    "R": 0.3376,
+    "width": 0.275,
+    "hx": -0.8085,
+    "hy": -1.3735,
+    "hz": 0.3376
+   },
+   "innerAckermannDeg": 34.55,
+   "outerAckermannDeg": 26.1,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 160.45,
+     "limiting": {
+      "part": "L front fender closed side skin|panel",
+      "angleDeg": 171.4,
+      "x": -0.906,
+      "y": -1.867,
+      "z": 0.413
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": 1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 150.35,
+     "limiting": {
+      "part": "L front fender closed side skin|panel",
+      "angleDeg": 171.4,
+      "x": -0.906,
+      "y": -1.867,
+      "z": 0.413
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": -1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 153.03,
+     "limiting": {
+      "part": "L front fender closed side skin|panel",
+      "angleDeg": -3.7,
+      "x": -0.864,
+      "y": -0.869,
+      "z": 0.305
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": 1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 162.01,
+     "limiting": {
+      "part": "L front fender closed side skin|panel",
+      "angleDeg": -3.7,
+      "x": -0.853,
+      "y": -0.869,
+      "z": 0.305
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": -1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 144.01,
+     "limiting": {
+      "part": "L front fender closed side skin|panel",
+      "angleDeg": 8.6,
+      "x": -0.869,
+      "y": -0.88,
+      "z": 0.413
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": 1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 156.97,
+     "limiting": {
+      "part": "L front fender closed side skin|panel",
+      "angleDeg": 8.6,
+      "x": -0.869,
+      "y": -0.88,
+      "z": 0.413
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": -1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 164.84,
+     "limiting": {
+      "part": "L wheel arch liner 0|wheelhouse",
+      "angleDeg": 5.4,
+      "x": -0.781,
+      "y": -0.855,
+      "z": 0.386
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": 1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 148.1,
+     "limiting": {
+      "part": "L front fender closed side skin|panel",
+      "angleDeg": 8.6,
+      "x": -0.869,
+      "y": -0.88,
+      "z": 0.413
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": -1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 159.21,
+     "limiting": {
+      "part": "L front fender closed side skin|panel",
+      "angleDeg": 170.4,
+      "x": -0.9,
+      "y": -1.867,
+      "z": 0.421
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": 1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 136.63,
+     "limiting": {
+      "part": "Underfloor central|underbody",
+      "angleDeg": -16.2,
+      "x": -0.5,
+      "y": -0.667,
+      "z": 0.132
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": -1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 138.52,
+     "limiting": {
+      "part": "Underfloor central|underbody",
+      "angleDeg": -16.2,
+      "x": -0.5,
+      "y": -0.667,
+      "z": 0.132
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": 1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 85.84,
+     "limiting": {
+      "part": "Underfloor central|underbody",
+      "angleDeg": -16.2,
+      "x": -0.5,
+      "y": -0.667,
+      "z": 0.132
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": -1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 87.48,
+     "limiting": {
+      "part": "Underfloor central|underbody",
+      "angleDeg": -16.2,
+      "x": -0.5,
+      "y": -0.667,
+      "z": 0.132
+     }
+    },
+    {
+     "steerDeg": 34.55,
+     "yawSign": 1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 55.41,
+     "limiting": {
+      "part": "Underfloor central|underbody",
+      "angleDeg": -16.2,
+      "x": -0.5,
+      "y": -0.667,
+      "z": 0.132
+     }
+    },
+    {
+     "steerDeg": 34.55,
+     "yawSign": -1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 56.8,
+     "limiting": {
+      "part": "Underfloor central|underbody",
+      "angleDeg": -16.2,
+      "x": -0.5,
+      "y": -0.667,
+      "z": 0.132
+     }
+    }
+   ]
+  },
+  "g2": {
+   "tyre": {
+    "R": 0.3376,
+    "width": 0.275,
+    "hx": 0.8085,
+    "hy": -1.3735,
+    "hz": 0.3376
+   },
+   "innerAckermannDeg": 34.55,
+   "outerAckermannDeg": 26.1,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 160.45,
+     "limiting": {
+      "part": "R front fender closed side skin|panel",
+      "angleDeg": 171.4,
+      "x": 0.903,
+      "y": -1.867,
+      "z": 0.413
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": 1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 153.03,
+     "limiting": {
+      "part": "R front fender closed side skin|panel",
+      "angleDeg": -3.7,
+      "x": 0.864,
+      "y": -0.869,
+      "z": 0.305
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": -1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 150.35,
+     "limiting": {
+      "part": "R front fender closed side skin|panel",
+      "angleDeg": -174.0,
+      "x": 0.889,
+      "y": -1.878,
+      "z": 0.284
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": 1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 144.01,
+     "limiting": {
+      "part": "R front fender closed side skin|panel",
+      "angleDeg": -6.0,
+      "x": 0.853,
+      "y": -0.869,
+      "z": 0.284
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": -1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 162.01,
+     "limiting": {
+      "part": "R front fender closed side skin|panel",
+      "angleDeg": -6.0,
+      "x": 0.853,
+      "y": -0.869,
+      "z": 0.284
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": 1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 164.84,
+     "limiting": {
+      "part": "R wheel arch liner 0|wheelhouse",
+      "angleDeg": 5.4,
+      "x": 0.781,
+      "y": -0.855,
+      "z": 0.386
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": -1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 156.97,
+     "limiting": {
+      "part": "R front fender closed side skin|panel",
+      "angleDeg": -3.7,
+      "x": 0.853,
+      "y": -0.869,
+      "z": 0.305
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": 1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 159.21,
+     "limiting": {
+      "part": "R front fender closed side skin|panel",
+      "angleDeg": 171.4,
+      "x": 0.903,
+      "y": -1.867,
+      "z": 0.413
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": -1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 148.1,
+     "limiting": {
+      "part": "R front fender closed side skin|panel",
+      "angleDeg": -6.0,
+      "x": 0.853,
+      "y": -0.869,
+      "z": 0.284
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": 1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 135.83,
+     "limiting": {
+      "part": "Underfloor central|underbody",
+      "angleDeg": -14.8,
+      "x": 0.167,
+      "y": -0.667,
+      "z": 0.151
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": -1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 135.83,
+     "limiting": {
+      "part": "Underfloor central|underbody",
+      "angleDeg": -14.8,
+      "x": 0.167,
+      "y": -0.667,
+      "z": 0.151
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": 1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 84.7,
+     "limiting": {
+      "part": "Underfloor central|underbody",
+      "angleDeg": -15.5,
+      "x": 0.5,
+      "y": -0.667,
+      "z": 0.142
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": -1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 84.7,
+     "limiting": {
+      "part": "Underfloor central|underbody",
+      "angleDeg": -15.5,
+      "x": 0.5,
+      "y": -0.667,
+      "z": 0.142
+     }
+    },
+    {
+     "steerDeg": 34.55,
+     "yawSign": 1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 53.99,
+     "limiting": {
+      "part": "Underfloor central|underbody",
+      "angleDeg": -14.8,
+      "x": 0.167,
+      "y": -0.667,
+      "z": 0.151
+     }
+    },
+    {
+     "steerDeg": 34.55,
+     "yawSign": -1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 53.99,
+     "limiting": {
+      "part": "Underfloor central|underbody",
+      "angleDeg": -15.5,
+      "x": 0.5,
+      "y": -0.667,
+      "z": 0.142
+     }
+    }
+   ]
+  },
+  "g3": {
+   "tyre": {
+    "R": 0.3395,
+    "width": 0.285,
+    "hx": -0.8025,
+    "hy": 1.3735,
+    "hz": 0.3395
+   },
+   "innerAckermannDeg": 0.0,
+   "outerAckermannDeg": 0.0,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 138.41,
+     "limiting": {
+      "part": "L rocker aero blade|trim",
+      "angleDeg": -170.3,
+      "x": -0.913,
+      "y": 0.901,
+      "z": 0.259
+     }
+    }
+   ]
+  },
+  "g4": {
+   "tyre": {
+    "R": 0.3395,
+    "width": 0.285,
+    "hx": 0.8025,
+    "hy": 1.3735,
+    "hz": 0.3395
+   },
+   "innerAckermannDeg": 0.0,
+   "outerAckermannDeg": 0.0,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 138.41,
+     "limiting": {
+      "part": "R rocker aero blade|trim",
+      "angleDeg": -170.4,
+      "x": 0.913,
+      "y": 0.901,
+      "z": 0.26
+     }
+    }
+   ]
+  }
+ },
+ "m2_v3_far": {
+  "g1": {
+   "tyre": {
+    "R": 0.3376,
+    "width": 0.275,
+    "hx": -0.8085,
+    "hy": -1.3735,
+    "hz": 0.3376
+   },
+   "innerAckermannDeg": 34.55,
+   "outerAckermannDeg": 26.1,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 152.52,
+     "limiting": {
+      "part": "L front fender closed side skin|panel",
+      "angleDeg": -175.8,
+      "x": -0.887,
+      "y": -1.871,
+      "z": 0.301
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": 1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 142.42,
+     "limiting": {
+      "part": "L front fender closed side skin|panel",
+      "angleDeg": 167.2,
+      "x": -0.911,
+      "y": -1.854,
+      "z": 0.447
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": -1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 144.72,
+     "limiting": {
+      "part": "L front fender closed side skin|panel",
+      "angleDeg": 5.9,
+      "x": -0.868,
+      "y": -0.876,
+      "z": 0.389
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": 1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 155.1,
+     "limiting": {
+      "part": "L front fender closed side skin|panel",
+      "angleDeg": 5.9,
+      "x": -0.857,
+      "y": -0.876,
+      "z": 0.389
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": -1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 137.33,
+     "limiting": {
+      "part": "L front fender closed side skin|panel",
+      "angleDeg": 12.8,
+      "x": -0.878,
+      "y": -0.893,
+      "z": 0.447
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": 1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 150.65,
+     "limiting": {
+      "part": "L front fender closed side skin|panel",
+      "angleDeg": 12.8,
+      "x": -0.878,
+      "y": -0.893,
+      "z": 0.447
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": -1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 158.35,
+     "limiting": {
+      "part": "L front fender closed side skin|panel",
+      "angleDeg": 163.7,
+      "x": -0.905,
+      "y": -1.854,
+      "z": 0.478
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": 1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 142.4,
+     "limiting": {
+      "part": "L front fender closed side skin|panel",
+      "angleDeg": 5.9,
+      "x": -0.857,
+      "y": -0.876,
+      "z": 0.389
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": -1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 152.6,
+     "limiting": {
+      "part": "L front fender closed side skin|panel",
+      "angleDeg": -175.8,
+      "x": -0.887,
+      "y": -1.871,
+      "z": 0.301
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": 1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 136.62,
+     "limiting": {
+      "part": "Underfloor central|underbody",
+      "angleDeg": -16.2,
+      "x": -0.5,
+      "y": -0.667,
+      "z": 0.132
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": -1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 138.52,
+     "limiting": {
+      "part": "Underfloor central|underbody",
+      "angleDeg": -16.2,
+      "x": -0.5,
+      "y": -0.667,
+      "z": 0.132
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": 1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 85.84,
+     "limiting": {
+      "part": "Underfloor central|underbody",
+      "angleDeg": -16.2,
+      "x": -0.5,
+      "y": -0.667,
+      "z": 0.132
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": -1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 87.47,
+     "limiting": {
+      "part": "Underfloor central|underbody",
+      "angleDeg": -16.2,
+      "x": -0.5,
+      "y": -0.667,
+      "z": 0.132
+     }
+    },
+    {
+     "steerDeg": 34.55,
+     "yawSign": 1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 55.4,
+     "limiting": {
+      "part": "Underfloor central|underbody",
+      "angleDeg": -16.2,
+      "x": -0.5,
+      "y": -0.667,
+      "z": 0.132
+     }
+    },
+    {
+     "steerDeg": 34.55,
+     "yawSign": -1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 56.79,
+     "limiting": {
+      "part": "Underfloor central|underbody",
+      "angleDeg": -16.2,
+      "x": -0.5,
+      "y": -0.667,
+      "z": 0.132
+     }
+    }
+   ]
+  },
+  "g2": {
+   "tyre": {
+    "R": 0.3376,
+    "width": 0.275,
+    "hx": 0.8085,
+    "hy": -1.3735,
+    "hz": 0.3376
+   },
+   "innerAckermannDeg": 34.55,
+   "outerAckermannDeg": 26.1,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 152.52,
+     "limiting": {
+      "part": "R front fender closed side skin|panel",
+      "angleDeg": 163.7,
+      "x": 0.916,
+      "y": -1.854,
+      "z": 0.478
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": 1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 144.72,
+     "limiting": {
+      "part": "R front fender closed side skin|panel",
+      "angleDeg": 5.9,
+      "x": 0.868,
+      "y": -0.876,
+      "z": 0.389
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": -1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 142.42,
+     "limiting": {
+      "part": "R front fender closed side skin|panel",
+      "angleDeg": -175.8,
+      "x": 0.891,
+      "y": -1.871,
+      "z": 0.301
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": 1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 137.33,
+     "limiting": {
+      "part": "R front fender closed side skin|panel",
+      "angleDeg": 5.9,
+      "x": 0.857,
+      "y": -0.876,
+      "z": 0.389
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": -1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 155.1,
+     "limiting": {
+      "part": "R front fender closed side skin|panel",
+      "angleDeg": 5.9,
+      "x": 0.857,
+      "y": -0.876,
+      "z": 0.389
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": 1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 158.35,
+     "limiting": {
+      "part": "R front fender closed side skin|panel",
+      "angleDeg": 167.2,
+      "x": 0.908,
+      "y": -1.854,
+      "z": 0.447
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": -1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 150.65,
+     "limiting": {
+      "part": "R front fender closed side skin|panel",
+      "angleDeg": 5.9,
+      "x": 0.857,
+      "y": -0.876,
+      "z": 0.389
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": 1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 152.6,
+     "limiting": {
+      "part": "R front fender closed side skin|panel",
+      "angleDeg": 163.7,
+      "x": 0.905,
+      "y": -1.854,
+      "z": 0.478
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": -1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 142.4,
+     "limiting": {
+      "part": "R front fender closed side skin|panel",
+      "angleDeg": 5.9,
+      "x": 0.857,
+      "y": -0.876,
+      "z": 0.389
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": 1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 135.82,
+     "limiting": {
+      "part": "Underfloor central|underbody",
+      "angleDeg": -14.8,
+      "x": 0.167,
+      "y": -0.667,
+      "z": 0.151
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": -1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 135.82,
+     "limiting": {
+      "part": "Underfloor central|underbody",
+      "angleDeg": -14.8,
+      "x": 0.167,
+      "y": -0.667,
+      "z": 0.151
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": 1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 84.69,
+     "limiting": {
+      "part": "Underfloor central|underbody",
+      "angleDeg": -15.5,
+      "x": 0.5,
+      "y": -0.667,
+      "z": 0.142
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": -1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 84.69,
+     "limiting": {
+      "part": "Underfloor central|underbody",
+      "angleDeg": -15.5,
+      "x": 0.5,
+      "y": -0.667,
+      "z": 0.142
+     }
+    },
+    {
+     "steerDeg": 34.55,
+     "yawSign": 1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 53.99,
+     "limiting": {
+      "part": "Underfloor central|underbody",
+      "angleDeg": -14.8,
+      "x": 0.167,
+      "y": -0.667,
+      "z": 0.151
+     }
+    },
+    {
+     "steerDeg": 34.55,
+     "yawSign": -1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 53.99,
+     "limiting": {
+      "part": "Underfloor central|underbody",
+      "angleDeg": -15.5,
+      "x": 0.5,
+      "y": -0.667,
+      "z": 0.142
+     }
+    }
+   ]
+  },
+  "g3": {
+   "tyre": {
+    "R": 0.3396,
+    "width": 0.285,
+    "hx": -0.8025,
+    "hy": 1.3735,
+    "hz": 0.3395
+   },
+   "innerAckermannDeg": 0.0,
+   "outerAckermannDeg": 0.0,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 136.3,
+     "limiting": {
+      "part": "L rear quarter closed side skin|panel",
+      "angleDeg": 5.9,
+      "x": -0.886,
+      "y": 1.857,
+      "z": 0.389
+     }
+    }
+   ]
+  },
+  "g4": {
+   "tyre": {
+    "R": 0.3396,
+    "width": 0.285,
+    "hx": 0.8025,
+    "hy": 1.3735,
+    "hz": 0.3395
+   },
+   "innerAckermannDeg": 0.0,
+   "outerAckermannDeg": 0.0,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": 225.0,
+     "restClearMm": 136.3,
+     "limiting": {
+      "part": "R rear quarter closed side skin|panel",
+      "angleDeg": 13.0,
+      "x": 0.898,
+      "y": 1.84,
+      "z": 0.447
+     }
+    }
+   ]
+  }
+ },
+ "orbit_orig_near": {
+  "g1": {
+   "tyre": {
+    "R": 0.3737,
+    "width": 0.2913,
+    "hx": -0.9284,
+    "hy": -1.446,
+    "hz": 0.372
+   },
+   "innerAckermannDeg": 35.07,
+   "outerAckermannDeg": 25.8,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -60.82,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 178.9,
+      "x": -1.078,
+      "y": -1.758,
+      "z": 0.378
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -66.02,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -177.6,
+      "x": -0.857,
+      "y": -1.789,
+      "z": 0.358
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -50.39,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": -169.3,
+      "x": -1.069,
+      "y": -1.76,
+      "z": 0.312
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -71.77,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -177.6,
+      "x": -0.857,
+      "y": -1.789,
+      "z": 0.358
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -49.01,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -177.6,
+      "x": -0.857,
+      "y": -1.789,
+      "z": 0.358
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -75.11,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -177.6,
+      "x": -0.857,
+      "y": -1.789,
+      "z": 0.358
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -59.12,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -177.6,
+      "x": -0.857,
+      "y": -1.789,
+      "z": 0.358
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -75.87,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -177.6,
+      "x": -0.857,
+      "y": -1.789,
+      "z": 0.358
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -66.9,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -177.6,
+      "x": -0.857,
+      "y": -1.789,
+      "z": 0.358
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -73.72,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -177.6,
+      "x": -0.857,
+      "y": -1.789,
+      "z": 0.358
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -72.34,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -177.6,
+      "x": -0.857,
+      "y": -1.789,
+      "z": 0.358
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -68.15,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -177.6,
+      "x": -0.857,
+      "y": -1.789,
+      "z": 0.358
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -75.36,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -177.6,
+      "x": -0.857,
+      "y": -1.789,
+      "z": 0.358
+     }
+    },
+    {
+     "steerDeg": 35.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -58.39,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -177.6,
+      "x": -0.857,
+      "y": -1.789,
+      "z": 0.358
+     }
+    },
+    {
+     "steerDeg": 35.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -75.76,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -177.6,
+      "x": -0.857,
+      "y": -1.789,
+      "z": 0.358
+     }
+    },
+    {
+     "steerDeg": 35.07,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -58.22,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -177.6,
+      "x": -0.857,
+      "y": -1.789,
+      "z": 0.358
+     }
+    },
+    {
+     "steerDeg": 35.07,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -75.75,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -177.6,
+      "x": -0.857,
+      "y": -1.789,
+      "z": 0.358
+     }
+    }
+   ]
+  },
+  "g2": {
+   "tyre": {
+    "R": 0.3737,
+    "width": 0.2913,
+    "hx": 0.9284,
+    "hy": -1.446,
+    "hz": 0.372
+   },
+   "innerAckermannDeg": 35.07,
+   "outerAckermannDeg": 25.8,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -60.82,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 178.9,
+      "x": 1.078,
+      "y": -1.758,
+      "z": 0.378
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -50.39,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": -169.3,
+      "x": 1.069,
+      "y": -1.76,
+      "z": 0.312
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -66.02,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -177.6,
+      "x": 0.857,
+      "y": -1.789,
+      "z": 0.358
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -49.01,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -177.6,
+      "x": 0.857,
+      "y": -1.789,
+      "z": 0.358
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -71.77,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -177.6,
+      "x": 0.857,
+      "y": -1.789,
+      "z": 0.358
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -59.12,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -177.6,
+      "x": 0.857,
+      "y": -1.789,
+      "z": 0.358
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -75.11,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -177.6,
+      "x": 0.857,
+      "y": -1.789,
+      "z": 0.358
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -66.9,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -177.6,
+      "x": 0.857,
+      "y": -1.789,
+      "z": 0.358
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -75.87,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -177.6,
+      "x": 0.857,
+      "y": -1.789,
+      "z": 0.358
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -72.34,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -177.6,
+      "x": 0.857,
+      "y": -1.789,
+      "z": 0.358
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -73.72,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -177.6,
+      "x": 0.857,
+      "y": -1.789,
+      "z": 0.358
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -75.36,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -177.6,
+      "x": 0.857,
+      "y": -1.789,
+      "z": 0.358
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -68.15,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -177.6,
+      "x": 0.857,
+      "y": -1.789,
+      "z": 0.358
+     }
+    },
+    {
+     "steerDeg": 35.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -75.76,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -177.6,
+      "x": 0.857,
+      "y": -1.789,
+      "z": 0.358
+     }
+    },
+    {
+     "steerDeg": 35.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -58.39,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -177.6,
+      "x": 0.857,
+      "y": -1.789,
+      "z": 0.358
+     }
+    },
+    {
+     "steerDeg": 35.07,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -75.75,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -177.6,
+      "x": 0.857,
+      "y": -1.789,
+      "z": 0.358
+     }
+    },
+    {
+     "steerDeg": 35.07,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -58.22,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -177.6,
+      "x": 0.857,
+      "y": -1.789,
+      "z": 0.358
+     }
+    }
+   ]
+  },
+  "g3": {
+   "tyre": {
+    "R": 0.3737,
+    "width": 0.2913,
+    "hx": -0.9654,
+    "hy": 1.436,
+    "hz": 0.372
+   },
+   "innerAckermannDeg": 0.0,
+   "outerAckermannDeg": 0.0,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -13.07,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": -12.9,
+      "x": -1.113,
+      "y": 1.797,
+      "z": 0.289
+     }
+    }
+   ]
+  },
+  "g4": {
+   "tyre": {
+    "R": 0.3737,
+    "width": 0.2913,
+    "hx": 0.9654,
+    "hy": 1.436,
+    "hz": 0.372
+   },
+   "innerAckermannDeg": 0.0,
+   "outerAckermannDeg": 0.0,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -13.07,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": -0.3,
+      "x": 1.109,
+      "y": 1.797,
+      "z": 0.37
+     }
+    }
+   ]
+  }
+ },
+ "orbit_orig_far": {
+  "g1": {
+   "tyre": {
+    "R": 0.3737,
+    "width": 0.2913,
+    "hx": -0.9284,
+    "hy": -1.446,
+    "hz": 0.372
+   },
+   "innerAckermannDeg": 35.07,
+   "outerAckermannDeg": 25.8,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -60.91,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 172.3,
+      "x": -1.06,
+      "y": -1.761,
+      "z": 0.414
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -66.38,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -179.7,
+      "x": -0.857,
+      "y": -1.789,
+      "z": 0.37
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -49.55,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 179.8,
+      "x": -1.051,
+      "y": -1.764,
+      "z": 0.373
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -72.13,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -179.7,
+      "x": -0.857,
+      "y": -1.789,
+      "z": 0.37
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -49.34,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -179.7,
+      "x": -0.857,
+      "y": -1.789,
+      "z": 0.37
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -75.48,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -179.7,
+      "x": -0.857,
+      "y": -1.789,
+      "z": 0.37
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -59.46,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -179.7,
+      "x": -0.857,
+      "y": -1.789,
+      "z": 0.37
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -76.25,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -179.7,
+      "x": -0.857,
+      "y": -1.789,
+      "z": 0.37
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -67.24,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -179.7,
+      "x": -0.857,
+      "y": -1.789,
+      "z": 0.37
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -74.11,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -179.7,
+      "x": -0.857,
+      "y": -1.789,
+      "z": 0.37
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -72.7,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -179.7,
+      "x": -0.857,
+      "y": -1.789,
+      "z": 0.37
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -68.56,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -179.7,
+      "x": -0.857,
+      "y": -1.789,
+      "z": 0.37
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -75.73,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -179.7,
+      "x": -0.857,
+      "y": -1.789,
+      "z": 0.37
+     }
+    },
+    {
+     "steerDeg": 35.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -58.82,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -179.7,
+      "x": -0.857,
+      "y": -1.789,
+      "z": 0.37
+     }
+    },
+    {
+     "steerDeg": 35.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -76.15,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -179.7,
+      "x": -0.857,
+      "y": -1.789,
+      "z": 0.37
+     }
+    },
+    {
+     "steerDeg": 35.07,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -58.65,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -179.7,
+      "x": -0.857,
+      "y": -1.789,
+      "z": 0.37
+     }
+    },
+    {
+     "steerDeg": 35.07,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -76.13,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -179.7,
+      "x": -0.857,
+      "y": -1.789,
+      "z": 0.37
+     }
+    }
+   ]
+  },
+  "g2": {
+   "tyre": {
+    "R": 0.3737,
+    "width": 0.2913,
+    "hx": 0.9284,
+    "hy": -1.446,
+    "hz": 0.372
+   },
+   "innerAckermannDeg": 35.07,
+   "outerAckermannDeg": 25.8,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -60.91,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 172.3,
+      "x": 1.06,
+      "y": -1.761,
+      "z": 0.414
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -49.55,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 172.3,
+      "x": 1.06,
+      "y": -1.761,
+      "z": 0.414
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -66.38,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -179.7,
+      "x": 0.857,
+      "y": -1.789,
+      "z": 0.37
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -49.34,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -179.7,
+      "x": 0.857,
+      "y": -1.789,
+      "z": 0.37
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -72.13,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -179.7,
+      "x": 0.857,
+      "y": -1.789,
+      "z": 0.37
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -59.46,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -179.7,
+      "x": 0.857,
+      "y": -1.789,
+      "z": 0.37
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -75.48,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -179.7,
+      "x": 0.857,
+      "y": -1.789,
+      "z": 0.37
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -67.24,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -179.7,
+      "x": 0.857,
+      "y": -1.789,
+      "z": 0.37
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -76.25,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -179.7,
+      "x": 0.857,
+      "y": -1.789,
+      "z": 0.37
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -72.7,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -179.7,
+      "x": 0.857,
+      "y": -1.789,
+      "z": 0.37
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -74.11,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -179.7,
+      "x": 0.857,
+      "y": -1.789,
+      "z": 0.37
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -75.73,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -179.7,
+      "x": 0.857,
+      "y": -1.789,
+      "z": 0.37
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -68.56,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -179.7,
+      "x": 0.857,
+      "y": -1.789,
+      "z": 0.37
+     }
+    },
+    {
+     "steerDeg": 35.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -76.15,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -179.7,
+      "x": 0.857,
+      "y": -1.789,
+      "z": 0.37
+     }
+    },
+    {
+     "steerDeg": 35.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -58.82,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -179.7,
+      "x": 0.857,
+      "y": -1.789,
+      "z": 0.37
+     }
+    },
+    {
+     "steerDeg": 35.07,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -76.13,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -179.7,
+      "x": 0.857,
+      "y": -1.789,
+      "z": 0.37
+     }
+    },
+    {
+     "steerDeg": 35.07,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -58.65,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -179.7,
+      "x": 0.857,
+      "y": -1.789,
+      "z": 0.37
+     }
+    }
+   ]
+  },
+  "g3": {
+   "tyre": {
+    "R": 0.3737,
+    "width": 0.2821,
+    "hx": -0.9608,
+    "hy": 1.436,
+    "hz": 0.372
+   },
+   "innerAckermannDeg": 0.0,
+   "outerAckermannDeg": 0.0,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -12.21,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 1.2,
+      "x": -1.063,
+      "y": 1.801,
+      "z": 0.38
+     }
+    }
+   ]
+  },
+  "g4": {
+   "tyre": {
+    "R": 0.3737,
+    "width": 0.2821,
+    "hx": 0.9608,
+    "hy": 1.436,
+    "hz": 0.372
+   },
+   "innerAckermannDeg": 0.0,
+   "outerAckermannDeg": 0.0,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -12.21,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 1.2,
+      "x": 1.063,
+      "y": 1.801,
+      "z": 0.38
+     }
+    }
+   ]
+  }
+ },
+ "orbit_v9_near": {
+  "g1": {
+   "tyre": {
+    "R": 0.3737,
+    "width": 0.2913,
+    "hx": -0.9284,
+    "hy": -1.446,
+    "hz": 0.372
+   },
+   "innerAckermannDeg": 35.07,
+   "outerAckermannDeg": 25.8,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -49.81,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": 179.1,
+      "x": -1.043,
+      "y": -1.77,
+      "z": 0.377
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -61.28,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": 179.1,
+      "x": -1.043,
+      "y": -1.77,
+      "z": 0.377
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -43.7,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": 70.6,
+      "x": -0.769,
+      "y": -1.337,
+      "z": 0.681
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -67.78,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": 175.7,
+      "x": -1.017,
+      "y": -1.772,
+      "z": 0.397
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -45.74,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": 70.6,
+      "x": -0.769,
+      "y": -1.337,
+      "z": 0.681
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -70.03,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 174.9,
+      "x": -0.917,
+      "y": -1.788,
+      "z": 0.403
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -51.43,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 178.8,
+      "x": -0.823,
+      "y": -1.802,
+      "z": 0.38
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -69.81,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 174.9,
+      "x": -0.917,
+      "y": -1.788,
+      "z": 0.403
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -59.79,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 178.8,
+      "x": -0.823,
+      "y": -1.802,
+      "z": 0.38
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -66.46,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 178.8,
+      "x": -0.823,
+      "y": -1.802,
+      "z": 0.38
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -65.77,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 178.8,
+      "x": -0.823,
+      "y": -1.802,
+      "z": 0.38
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -59.42,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 178.8,
+      "x": -0.823,
+      "y": -1.802,
+      "z": 0.38
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -69.33,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 174.9,
+      "x": -0.917,
+      "y": -1.788,
+      "z": 0.403
+     }
+    },
+    {
+     "steerDeg": 35.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -47.79,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 178.8,
+      "x": -0.823,
+      "y": -1.802,
+      "z": 0.38
+     }
+    },
+    {
+     "steerDeg": 35.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -70.24,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 174.9,
+      "x": -0.917,
+      "y": -1.788,
+      "z": 0.403
+     }
+    },
+    {
+     "steerDeg": 35.07,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -47.59,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 178.8,
+      "x": -0.823,
+      "y": -1.802,
+      "z": 0.38
+     }
+    },
+    {
+     "steerDeg": 35.07,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -70.24,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 174.9,
+      "x": -0.917,
+      "y": -1.788,
+      "z": 0.403
+     }
+    }
+   ]
+  },
+  "g2": {
+   "tyre": {
+    "R": 0.3737,
+    "width": 0.2913,
+    "hx": 0.9284,
+    "hy": -1.446,
+    "hz": 0.372
+   },
+   "innerAckermannDeg": 35.07,
+   "outerAckermannDeg": 25.8,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -49.81,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": 179.1,
+      "x": 1.043,
+      "y": -1.77,
+      "z": 0.377
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -43.7,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": 72.3,
+      "x": 0.815,
+      "y": -1.337,
+      "z": 0.712
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -61.28,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": 179.1,
+      "x": 1.043,
+      "y": -1.77,
+      "z": 0.377
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -45.74,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": 72.3,
+      "x": 0.815,
+      "y": -1.337,
+      "z": 0.712
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -67.78,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": 175.7,
+      "x": 1.017,
+      "y": -1.772,
+      "z": 0.397
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -51.26,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 177.9,
+      "x": 0.917,
+      "y": -1.788,
+      "z": 0.385
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -69.98,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 177.9,
+      "x": 0.917,
+      "y": -1.788,
+      "z": 0.385
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -59.63,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 177.9,
+      "x": 0.917,
+      "y": -1.788,
+      "z": 0.385
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -69.69,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 177.9,
+      "x": 0.917,
+      "y": -1.788,
+      "z": 0.385
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -65.64,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 177.9,
+      "x": 0.917,
+      "y": -1.788,
+      "z": 0.385
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -66.29,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 177.9,
+      "x": 0.917,
+      "y": -1.788,
+      "z": 0.385
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -69.21,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 177.9,
+      "x": 0.917,
+      "y": -1.788,
+      "z": 0.385
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -59.2,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 177.9,
+      "x": 0.917,
+      "y": -1.788,
+      "z": 0.385
+     }
+    },
+    {
+     "steerDeg": 35.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -70.17,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 177.9,
+      "x": 0.917,
+      "y": -1.788,
+      "z": 0.385
+     }
+    },
+    {
+     "steerDeg": 35.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -47.51,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 177.9,
+      "x": 0.917,
+      "y": -1.788,
+      "z": 0.385
+     }
+    },
+    {
+     "steerDeg": 35.07,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -70.17,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 177.9,
+      "x": 0.917,
+      "y": -1.788,
+      "z": 0.385
+     }
+    },
+    {
+     "steerDeg": 35.07,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -47.31,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": 177.9,
+      "x": 0.917,
+      "y": -1.788,
+      "z": 0.385
+     }
+    }
+   ]
+  },
+  "g3": {
+   "tyre": {
+    "R": 0.3737,
+    "width": 0.2913,
+    "hx": -0.9654,
+    "hy": 1.436,
+    "hz": 0.372
+   },
+   "innerAckermannDeg": 0.0,
+   "outerAckermannDeg": 0.0,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -5.59,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": -0.6,
+      "x": -1.052,
+      "y": 1.804,
+      "z": 0.368
+     }
+    }
+   ]
+  },
+  "g4": {
+   "tyre": {
+    "R": 0.3737,
+    "width": 0.2913,
+    "hx": 0.9654,
+    "hy": 1.436,
+    "hz": 0.372
+   },
+   "innerAckermannDeg": 0.0,
+   "outerAckermannDeg": 0.0,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -5.59,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": 0.1,
+      "x": 1.05,
+      "y": 1.804,
+      "z": 0.373
+     }
+    }
+   ]
+  }
+ },
+ "orbit_v9_far": {
+  "g1": {
+   "tyre": {
+    "R": 0.3737,
+    "width": 0.2913,
+    "hx": -0.9284,
+    "hy": -1.446,
+    "hz": 0.372
+   },
+   "innerAckermannDeg": 35.07,
+   "outerAckermannDeg": 25.8,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -49.38,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": 165.8,
+      "x": -1.036,
+      "y": -1.768,
+      "z": 0.453
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -60.86,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": 179.5,
+      "x": -1.031,
+      "y": -1.772,
+      "z": 0.375
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -43.7,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": 69.7,
+      "x": -0.77,
+      "y": -1.331,
+      "z": 0.681
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -67.57,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": -165.9,
+      "x": -1.018,
+      "y": -1.773,
+      "z": 0.29
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -45.74,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": 69.7,
+      "x": -0.77,
+      "y": -1.331,
+      "z": 0.681
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -71.23,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": -171.5,
+      "x": -0.916,
+      "y": -1.787,
+      "z": 0.321
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -52.14,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": -171.5,
+      "x": -0.916,
+      "y": -1.787,
+      "z": 0.321
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -70.92,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": -171.5,
+      "x": -0.916,
+      "y": -1.787,
+      "z": 0.321
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -60.59,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": -171.5,
+      "x": -0.916,
+      "y": -1.787,
+      "z": 0.321
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -67.51,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": -171.5,
+      "x": -0.916,
+      "y": -1.787,
+      "z": 0.321
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -66.68,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": -171.5,
+      "x": -0.916,
+      "y": -1.787,
+      "z": 0.321
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -60.39,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": -171.5,
+      "x": -0.916,
+      "y": -1.787,
+      "z": 0.321
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -70.35,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": -171.5,
+      "x": -0.916,
+      "y": -1.787,
+      "z": 0.321
+     }
+    },
+    {
+     "steerDeg": 35.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -48.67,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": -171.5,
+      "x": -0.916,
+      "y": -1.787,
+      "z": 0.321
+     }
+    },
+    {
+     "steerDeg": 35.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -71.44,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": -171.5,
+      "x": -0.916,
+      "y": -1.787,
+      "z": 0.321
+     }
+    },
+    {
+     "steerDeg": 35.07,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -48.47,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": -171.5,
+      "x": -0.916,
+      "y": -1.787,
+      "z": 0.321
+     }
+    },
+    {
+     "steerDeg": 35.07,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -71.43,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": -171.5,
+      "x": -0.916,
+      "y": -1.787,
+      "z": 0.321
+     }
+    }
+   ]
+  },
+  "g2": {
+   "tyre": {
+    "R": 0.3737,
+    "width": 0.2913,
+    "hx": 0.9284,
+    "hy": -1.446,
+    "hz": 0.372
+   },
+   "innerAckermannDeg": 35.07,
+   "outerAckermannDeg": 25.8,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -49.58,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": 176.2,
+      "x": 1.031,
+      "y": -1.771,
+      "z": 0.394
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -43.7,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": 69.7,
+      "x": 0.77,
+      "y": -1.331,
+      "z": 0.681
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -61.02,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": -173.6,
+      "x": 1.043,
+      "y": -1.772,
+      "z": 0.335
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -45.74,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": 69.7,
+      "x": 0.77,
+      "y": -1.331,
+      "z": 0.681
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -67.95,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": -168.0,
+      "x": 1.018,
+      "y": -1.773,
+      "z": 0.302
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -52.14,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": -171.5,
+      "x": 0.916,
+      "y": -1.787,
+      "z": 0.321
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -71.23,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": -171.5,
+      "x": 0.916,
+      "y": -1.787,
+      "z": 0.321
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -60.59,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": -171.5,
+      "x": 0.916,
+      "y": -1.787,
+      "z": 0.321
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -70.92,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": -171.5,
+      "x": 0.916,
+      "y": -1.787,
+      "z": 0.321
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -66.68,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": -171.5,
+      "x": 0.916,
+      "y": -1.787,
+      "z": 0.321
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -67.51,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": -171.5,
+      "x": 0.916,
+      "y": -1.787,
+      "z": 0.321
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -70.35,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": -171.5,
+      "x": 0.916,
+      "y": -1.787,
+      "z": 0.321
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -60.39,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": -171.5,
+      "x": 0.916,
+      "y": -1.787,
+      "z": 0.321
+     }
+    },
+    {
+     "steerDeg": 35.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -71.44,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": -171.5,
+      "x": 0.916,
+      "y": -1.787,
+      "z": 0.321
+     }
+    },
+    {
+     "steerDeg": 35.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -48.67,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": -171.5,
+      "x": 0.916,
+      "y": -1.787,
+      "z": 0.321
+     }
+    },
+    {
+     "steerDeg": 35.07,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -71.43,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": -171.5,
+      "x": 0.916,
+      "y": -1.787,
+      "z": 0.321
+     }
+    },
+    {
+     "steerDeg": 35.07,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -48.47,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": -171.5,
+      "x": 0.916,
+      "y": -1.787,
+      "z": 0.321
+     }
+    }
+   ]
+  },
+  "g3": {
+   "tyre": {
+    "R": 0.3737,
+    "width": 0.2821,
+    "hx": -0.9608,
+    "hy": 1.436,
+    "hz": 0.372
+   },
+   "innerAckermannDeg": 0.0,
+   "outerAckermannDeg": 0.0,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -5.94,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": -7.6,
+      "x": -0.939,
+      "y": 1.811,
+      "z": 0.322
+     }
+    }
+   ]
+  },
+  "g4": {
+   "tyre": {
+    "R": 0.3737,
+    "width": 0.2821,
+    "hx": 0.9608,
+    "hy": 1.436,
+    "hz": 0.372
+   },
+   "innerAckermannDeg": 0.0,
+   "outerAckermannDeg": 0.0,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -5.94,
+     "limiting": {
+      "part": "m4 trim|g0",
+      "angleDeg": -7.6,
+      "x": 0.939,
+      "y": 1.811,
+      "z": 0.322
+     }
+    }
+   ]
+  }
+ }
+}

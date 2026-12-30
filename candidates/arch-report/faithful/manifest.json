@@ -1,0 +1,20 @@
+{
+ "near": {
+  "v2_parts": 380,
+  "added_from_v3": [
+   "Front bumper continuous painted skin",
+   "Rear bumper continuous painted skin"
+  ],
+  "wheel_parts_identical_v2_v3": true,
+  "sha256": "a854b27deefe98eef5b1ad11bd94e4780dd56dbbaf1c755a6204a8551913c7e6"
+ },
+ "far": {
+  "v2_parts": 308,
+  "added_from_v3": [
+   "Front bumper continuous painted skin",
+   "Rear bumper continuous painted skin"
+  ],
+  "wheel_parts_identical_v2_v3": true,
+  "sha256": "c5643f7b2d4c349a5f89781bf08f551012931f857131a6ccb448dae477a44dce"
+ }
+}

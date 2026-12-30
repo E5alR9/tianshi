@@ -1,0 +1,761 @@
+mesh,lod,wheel,angle_deg,lip_gap_mm,lip_height_above_centre_mm,lip_part,well_gap_mm,well_part
+m2_faithful,near,FL,0,92.0,32.3,L front fender closed side skin,92.0,L front fender closed side skin
+m2_faithful,near,FL,10,91.7,48.4,L front fender closed side skin,91.7,L front fender closed side skin
+m2_faithful,near,FL,20,93.5,123.6,L front fender closed side skin,93.5,L front fender closed side skin
+m2_faithful,near,FL,30,93.2,232.7,L front fender closed side skin,93.2,L front fender closed side skin
+m2_faithful,near,FL,40,93.7,292.5,L front fender closed side skin,93.7,L front fender closed side skin
+m2_faithful,near,FL,50,93.8,347.7,L rolled arch lip 0,93.8,L rolled arch lip 0
+m2_faithful,near,FL,60,93.8,372.6,L rolled arch lip 0,93.8,L rolled arch lip 0
+m2_faithful,near,FL,70,93.8,416.2,L front fender closed side skin,93.8,L front fender closed side skin
+m2_faithful,near,FL,80,93.2,429.0,L front fender closed side skin,93.2,L front fender closed side skin
+m2_faithful,near,FL,90,93.2,429.5,L front fender closed side skin,93.2,L front fender closed side skin
+m2_faithful,near,FL,100,93.5,429.2,L front fender closed side skin,93.5,L front fender closed side skin
+m2_faithful,near,FL,110,93.8,405.2,L front fender closed side skin,93.8,L front fender closed side skin
+m2_faithful,near,FL,120,93.5,373.1,L front fender closed side skin,93.5,L front fender closed side skin
+m2_faithful,near,FL,130,93.5,328.8,L front fender closed side skin,93.5,L front fender closed side skin
+m2_faithful,near,FL,140,93.7,250.9,L front fender closed side skin,93.7,L front fender closed side skin
+m2_faithful,near,FL,150,93.2,232.7,L front fender closed side skin,93.2,L front fender closed side skin
+m2_faithful,near,FL,160,93.5,123.6,L front fender closed side skin,93.5,L front fender closed side skin
+m2_faithful,near,FL,170,91.7,48.4,L front fender closed side skin,91.7,L front fender closed side skin
+m2_faithful,near,FL,180,92.0,32.3,L front fender closed side skin,92.0,L front fender closed side skin
+m2_faithful,near,FR,0,92.0,32.3,R front fender closed side skin,92.0,R front fender closed side skin
+m2_faithful,near,FR,10,91.7,48.4,R front fender closed side skin,91.7,R front fender closed side skin
+m2_faithful,near,FR,20,93.5,123.6,R front fender closed side skin,93.5,R front fender closed side skin
+m2_faithful,near,FR,30,93.2,232.7,R front fender closed side skin,93.2,R front fender closed side skin
+m2_faithful,near,FR,40,93.7,292.5,R front fender closed side skin,93.7,R front fender closed side skin
+m2_faithful,near,FR,50,93.8,347.7,R rolled arch lip 0,93.8,R rolled arch lip 0
+m2_faithful,near,FR,60,93.8,372.6,R rolled arch lip 0,93.8,R rolled arch lip 0
+m2_faithful,near,FR,70,93.8,416.2,R front fender closed side skin,93.8,R front fender closed side skin
+m2_faithful,near,FR,80,93.2,429.0,R front fender closed side skin,93.2,R front fender closed side skin
+m2_faithful,near,FR,90,93.2,429.5,R front fender closed side skin,93.2,R front fender closed side skin
+m2_faithful,near,FR,100,93.5,429.2,R front fender closed side skin,93.5,R front fender closed side skin
+m2_faithful,near,FR,110,93.8,405.1,R front fender closed side skin,93.8,R front fender closed side skin
+m2_faithful,near,FR,120,93.5,373.1,R front fender closed side skin,93.5,R front fender closed side skin
+m2_faithful,near,FR,130,93.5,328.8,R front fender closed side skin,93.5,R front fender closed side skin
+m2_faithful,near,FR,140,93.7,250.9,R front fender closed side skin,93.7,R front fender closed side skin
+m2_faithful,near,FR,150,93.2,232.7,R front fender closed side skin,93.2,R front fender closed side skin
+m2_faithful,near,FR,160,93.5,123.6,R front fender closed side skin,93.5,R front fender closed side skin
+m2_faithful,near,FR,170,91.7,48.4,R front fender closed side skin,91.7,R front fender closed side skin
+m2_faithful,near,FR,180,92.0,32.3,R front fender closed side skin,92.0,R front fender closed side skin
+m2_faithful,near,RL,0,78.5,28.7,L rear quarter closed side skin,78.5,L rear quarter closed side skin
+m2_faithful,near,RL,10,77.5,57.5,L rear quarter closed side skin,77.5,L rear quarter closed side skin
+m2_faithful,near,RL,20,80.9,125.8,L rolled arch lip 1,80.9,L rolled arch lip 1
+m2_faithful,near,RL,30,80.1,211.2,L rear quarter closed side skin,80.1,L rear quarter closed side skin
+m2_faithful,near,RL,40,80.9,244.5,L rolled arch lip 1,80.9,L rolled arch lip 1
+m2_faithful,near,RL,50,80.7,312.8,L rear quarter closed side skin,80.7,L rear quarter closed side skin
+m2_faithful,near,RL,60,80.7,359.4,L rear quarter closed side skin,80.7,L rear quarter closed side skin
+m2_faithful,near,RL,70,80.9,399.5,L rolled arch lip 1,80.9,L rolled arch lip 1
+m2_faithful,near,RL,80,80.3,418.1,L rear quarter closed side skin,80.3,L rear quarter closed side skin
+m2_faithful,near,RL,90,80.2,418.3,L rear quarter closed side skin,80.2,L rear quarter closed side skin
+m2_faithful,near,RL,100,80.3,417.8,L rear quarter closed side skin,80.3,L rear quarter closed side skin
+m2_faithful,near,RL,110,80.9,399.5,L rolled arch lip 1,80.9,L rolled arch lip 1
+m2_faithful,near,RL,120,80.8,358.5,L rear quarter closed side skin,80.8,L rear quarter closed side skin
+m2_faithful,near,RL,130,80.8,311.4,L rear quarter closed side skin,80.8,L rear quarter closed side skin
+m2_faithful,near,RL,140,80.9,278.2,L rear quarter closed side skin,80.9,L rear quarter closed side skin
+m2_faithful,near,RL,150,80.1,211.2,L rear quarter closed side skin,80.1,L rear quarter closed side skin
+m2_faithful,near,RL,160,80.9,125.8,L rolled arch lip 1,80.9,L rolled arch lip 1
+m2_faithful,near,RL,170,77.5,57.5,L rear quarter closed side skin,77.5,L rear quarter closed side skin
+m2_faithful,near,RL,180,78.5,28.7,L rear quarter closed side skin,78.5,L rear quarter closed side skin
+m2_faithful,near,RR,0,78.5,28.7,R rear quarter closed side skin,78.5,R rear quarter closed side skin
+m2_faithful,near,RR,10,77.5,57.5,R rear quarter closed side skin,77.5,R rear quarter closed side skin
+m2_faithful,near,RR,20,80.9,125.8,R rolled arch lip 1,80.9,R rolled arch lip 1
+m2_faithful,near,RR,30,80.1,211.2,R rear quarter closed side skin,80.1,R rear quarter closed side skin
+m2_faithful,near,RR,40,80.9,244.5,R rolled arch lip 1,80.9,R rolled arch lip 1
+m2_faithful,near,RR,50,80.7,312.8,R rear quarter closed side skin,80.7,R rear quarter closed side skin
+m2_faithful,near,RR,60,80.7,359.4,R rear quarter closed side skin,80.7,R rear quarter closed side skin
+m2_faithful,near,RR,70,80.9,399.5,R rolled arch lip 1,80.9,R rolled arch lip 1
+m2_faithful,near,RR,80,80.3,418.1,R rear quarter closed side skin,80.3,R rear quarter closed side skin
+m2_faithful,near,RR,90,80.2,418.3,R rear quarter closed side skin,80.2,R rear quarter closed side skin
+m2_faithful,near,RR,100,80.3,417.8,R rear quarter closed side skin,80.3,R rear quarter closed side skin
+m2_faithful,near,RR,110,80.9,399.5,R rolled arch lip 1,80.9,R rolled arch lip 1
+m2_faithful,near,RR,120,80.8,358.5,R rear quarter closed side skin,80.8,R rear quarter closed side skin
+m2_faithful,near,RR,130,80.8,311.4,R rear quarter closed side skin,80.8,R rear quarter closed side skin
+m2_faithful,near,RR,140,80.9,278.2,R rear quarter closed side skin,80.9,R rear quarter closed side skin
+m2_faithful,near,RR,150,80.1,211.2,R rear quarter closed side skin,80.1,R rear quarter closed side skin
+m2_faithful,near,RR,160,80.9,125.8,R rolled arch lip 1,80.9,R rolled arch lip 1
+m2_faithful,near,RR,170,77.5,57.5,R rear quarter closed side skin,77.5,R rear quarter closed side skin
+m2_faithful,near,RR,180,78.5,28.7,R rear quarter closed side skin,78.5,R rear quarter closed side skin
+m2_faithful,far,FL,0,92.0,32.3,L front fender closed side skin,92.0,L front fender closed side skin
+m2_faithful,far,FL,10,90.3,76.2,L rolled arch lip 0,90.3,L rolled arch lip 0
+m2_faithful,far,FL,20,89.0,159.9,L front fender closed side skin,89.0,L front fender closed side skin
+m2_faithful,far,FL,30,89.6,180.9,L front fender closed side skin,89.6,L front fender closed side skin
+m2_faithful,far,FL,40,90.2,287.2,L rolled arch lip 0,90.2,L rolled arch lip 0
+m2_faithful,far,FL,50,90.3,348.4,L front fender closed side skin,90.3,L front fender closed side skin
+m2_faithful,far,FL,60,90.1,354.0,L front fender closed side skin,90.1,L front fender closed side skin
+m2_faithful,far,FL,70,90.2,411.3,L rolled arch lip 0,90.2,L rolled arch lip 0
+m2_faithful,far,FL,80,90.3,414.1,L rolled arch lip 0,90.3,L rolled arch lip 0
+m2_faithful,far,FL,90,90.3,427.8,L rolled arch lip 0,90.3,L rolled arch lip 0
+m2_faithful,far,FL,100,90.3,414.1,L rolled arch lip 0,90.3,L rolled arch lip 0
+m2_faithful,far,FL,110,90.2,411.3,L rolled arch lip 0,90.2,L rolled arch lip 0
+m2_faithful,far,FL,120,90.1,354.0,L front fender closed side skin,90.1,L front fender closed side skin
+m2_faithful,far,FL,130,90.3,348.4,L front fender closed side skin,90.3,L front fender closed side skin
+m2_faithful,far,FL,140,89.8,271.5,L front fender closed side skin,89.8,L front fender closed side skin
+m2_faithful,far,FL,150,90.3,189.0,L rolled arch lip 0,90.3,L rolled arch lip 0
+m2_faithful,far,FL,160,90.4,180.0,L rolled arch lip 0,90.4,L rolled arch lip 0
+m2_faithful,far,FL,170,90.3,76.2,L rolled arch lip 0,90.3,L rolled arch lip 0
+m2_faithful,far,FL,180,92.0,32.3,L front fender closed side skin,92.0,L front fender closed side skin
+m2_faithful,far,FR,0,92.0,32.3,R front fender closed side skin,92.0,R front fender closed side skin
+m2_faithful,far,FR,10,90.3,76.2,R rolled arch lip 0,90.3,R rolled arch lip 0
+m2_faithful,far,FR,20,89.0,159.9,R front fender closed side skin,89.0,R front fender closed side skin
+m2_faithful,far,FR,30,89.6,180.9,R front fender closed side skin,89.6,R front fender closed side skin
+m2_faithful,far,FR,40,90.2,287.2,R rolled arch lip 0,90.2,R rolled arch lip 0
+m2_faithful,far,FR,50,90.3,348.4,R front fender closed side skin,90.3,R front fender closed side skin
+m2_faithful,far,FR,60,90.1,354.0,R front fender closed side skin,90.1,R front fender closed side skin
+m2_faithful,far,FR,70,90.2,411.3,R rolled arch lip 0,90.2,R rolled arch lip 0
+m2_faithful,far,FR,80,90.3,414.1,R rolled arch lip 0,90.3,R rolled arch lip 0
+m2_faithful,far,FR,90,90.3,427.8,R rolled arch lip 0,90.3,R rolled arch lip 0
+m2_faithful,far,FR,100,90.3,414.1,R rolled arch lip 0,90.3,R rolled arch lip 0
+m2_faithful,far,FR,110,90.2,411.3,R rolled arch lip 0,90.2,R rolled arch lip 0
+m2_faithful,far,FR,120,90.1,354.0,R front fender closed side skin,90.1,R front fender closed side skin
+m2_faithful,far,FR,130,90.3,348.4,R front fender closed side skin,90.3,R front fender closed side skin
+m2_faithful,far,FR,140,89.8,271.5,R front fender closed side skin,89.8,R front fender closed side skin
+m2_faithful,far,FR,150,90.3,189.0,R rolled arch lip 0,90.3,R rolled arch lip 0
+m2_faithful,far,FR,160,90.4,180.0,R rolled arch lip 0,90.4,R rolled arch lip 0
+m2_faithful,far,FR,170,90.3,76.2,R rolled arch lip 0,90.3,R rolled arch lip 0
+m2_faithful,far,FR,180,92.0,32.3,R front fender closed side skin,92.0,R front fender closed side skin
+m2_faithful,far,RL,0,74.3,33.5,L rear quarter closed side skin,74.3,L rear quarter closed side skin
+m2_faithful,far,RL,10,68.5,100.4,L rear quarter closed side skin,68.5,L rear quarter closed side skin
+m2_faithful,far,RL,20,68.9,117.2,L rear quarter closed side skin,68.9,L rear quarter closed side skin
+m2_faithful,far,RL,30,76.9,235.7,L rear quarter closed side skin,76.9,L rear quarter closed side skin
+m2_faithful,far,RL,40,76.3,253.1,L rear quarter closed side skin,76.3,L rear quarter closed side skin
+m2_faithful,far,RL,50,78.4,338.5,L rolled arch lip 1,78.4,L rolled arch lip 1
+m2_faithful,far,RL,60,77.3,353.9,L rolled arch lip 1,77.3,L rolled arch lip 1
+m2_faithful,far,RL,70,77.3,400.9,L rolled arch lip 1,77.3,L rolled arch lip 1
+m2_faithful,far,RL,80,77.5,403.5,L rolled arch lip 1,77.5,L rolled arch lip 1
+m2_faithful,far,RL,90,77.3,416.9,L rolled arch lip 1,77.3,L rolled arch lip 1
+m2_faithful,far,RL,100,77.5,403.5,L rolled arch lip 1,77.5,L rolled arch lip 1
+m2_faithful,far,RL,110,77.3,400.9,L rolled arch lip 1,77.3,L rolled arch lip 1
+m2_faithful,far,RL,120,77.3,353.9,L rolled arch lip 1,77.3,L rolled arch lip 1
+m2_faithful,far,RL,130,78.4,338.5,L rolled arch lip 1,78.4,L rolled arch lip 1
+m2_faithful,far,RL,140,76.3,253.1,L rear quarter closed side skin,76.3,L rear quarter closed side skin
+m2_faithful,far,RL,150,76.9,235.7,L rear quarter closed side skin,76.9,L rear quarter closed side skin
+m2_faithful,far,RL,160,68.9,117.2,L rear quarter closed side skin,68.9,L rear quarter closed side skin
+m2_faithful,far,RL,170,68.5,100.4,L rear quarter closed side skin,68.5,L rear quarter closed side skin
+m2_faithful,far,RL,180,74.3,33.5,L rear quarter closed side skin,74.3,L rear quarter closed side skin
+m2_faithful,far,RR,0,74.3,33.5,R rear quarter closed side skin,74.3,R rear quarter closed side skin
+m2_faithful,far,RR,10,68.5,100.4,R rear quarter closed side skin,68.5,R rear quarter closed side skin
+m2_faithful,far,RR,20,68.9,117.2,R rear quarter closed side skin,68.9,R rear quarter closed side skin
+m2_faithful,far,RR,30,76.9,235.7,R rear quarter closed side skin,76.9,R rear quarter closed side skin
+m2_faithful,far,RR,40,76.3,253.0,R rear quarter closed side skin,76.3,R rear quarter closed side skin
+m2_faithful,far,RR,50,78.4,338.5,R rolled arch lip 1,78.4,R rolled arch lip 1
+m2_faithful,far,RR,60,77.3,353.9,R rolled arch lip 1,77.3,R rolled arch lip 1
+m2_faithful,far,RR,70,77.3,400.9,R rolled arch lip 1,77.3,R rolled arch lip 1
+m2_faithful,far,RR,80,77.5,403.5,R rolled arch lip 1,77.5,R rolled arch lip 1
+m2_faithful,far,RR,90,77.3,416.9,R rolled arch lip 1,77.3,R rolled arch lip 1
+m2_faithful,far,RR,100,77.5,403.5,R rolled arch lip 1,77.5,R rolled arch lip 1
+m2_faithful,far,RR,110,77.3,400.9,R rolled arch lip 1,77.3,R rolled arch lip 1
+m2_faithful,far,RR,120,77.3,353.9,R rolled arch lip 1,77.3,R rolled arch lip 1
+m2_faithful,far,RR,130,78.4,338.5,R rolled arch lip 1,78.4,R rolled arch lip 1
+m2_faithful,far,RR,140,76.3,253.1,R rear quarter closed side skin,76.3,R rear quarter closed side skin
+m2_faithful,far,RR,150,76.9,235.7,R rear quarter closed side skin,76.9,R rear quarter closed side skin
+m2_faithful,far,RR,160,68.9,117.2,R rear quarter closed side skin,68.9,R rear quarter closed side skin
+m2_faithful,far,RR,170,68.5,100.4,R rear quarter closed side skin,68.5,R rear quarter closed side skin
+m2_faithful,far,RR,180,74.3,33.5,R rear quarter closed side skin,74.3,R rear quarter closed side skin
+m2_v2,near,FL,0,92.0,32.3,L front fender closed side skin,92.0,L front fender closed side skin
+m2_v2,near,FL,10,91.7,48.4,L front fender closed side skin,91.7,L front fender closed side skin
+m2_v2,near,FL,20,93.5,123.6,L front fender closed side skin,93.5,L front fender closed side skin
+m2_v2,near,FL,30,93.2,232.7,L front fender closed side skin,93.2,L front fender closed side skin
+m2_v2,near,FL,40,93.7,292.5,L front fender closed side skin,93.7,L front fender closed side skin
+m2_v2,near,FL,50,93.8,347.7,L rolled arch lip 0,93.8,L rolled arch lip 0
+m2_v2,near,FL,60,93.8,372.6,L rolled arch lip 0,93.8,L rolled arch lip 0
+m2_v2,near,FL,70,93.8,416.2,L front fender closed side skin,93.8,L front fender closed side skin
+m2_v2,near,FL,80,93.2,429.0,L front fender closed side skin,93.2,L front fender closed side skin
+m2_v2,near,FL,90,93.2,429.5,L front fender closed side skin,93.2,L front fender closed side skin
+m2_v2,near,FL,100,93.5,429.2,L front fender closed side skin,93.5,L front fender closed side skin
+m2_v2,near,FL,110,93.8,405.2,L front fender closed side skin,93.8,L front fender closed side skin
+m2_v2,near,FL,120,93.5,373.1,L front fender closed side skin,93.5,L front fender closed side skin
+m2_v2,near,FL,130,93.5,328.8,L front fender closed side skin,93.5,L front fender closed side skin
+m2_v2,near,FL,140,93.7,250.9,L front fender closed side skin,93.7,L front fender closed side skin
+m2_v2,near,FL,150,93.2,232.7,L front fender closed side skin,93.2,L front fender closed side skin
+m2_v2,near,FL,160,93.5,123.6,L front fender closed side skin,93.5,L front fender closed side skin
+m2_v2,near,FL,170,91.7,48.4,L front fender closed side skin,91.7,L front fender closed side skin
+m2_v2,near,FL,180,92.0,32.3,L front fender closed side skin,92.0,L front fender closed side skin
+m2_v2,near,FR,0,92.0,32.3,R front fender closed side skin,92.0,R front fender closed side skin
+m2_v2,near,FR,10,91.7,48.4,R front fender closed side skin,91.7,R front fender closed side skin
+m2_v2,near,FR,20,93.5,123.6,R front fender closed side skin,93.5,R front fender closed side skin
+m2_v2,near,FR,30,93.2,232.7,R front fender closed side skin,93.2,R front fender closed side skin
+m2_v2,near,FR,40,93.7,292.5,R front fender closed side skin,93.7,R front fender closed side skin
+m2_v2,near,FR,50,93.8,347.7,R rolled arch lip 0,93.8,R rolled arch lip 0
+m2_v2,near,FR,60,93.8,372.6,R rolled arch lip 0,93.8,R rolled arch lip 0
+m2_v2,near,FR,70,93.8,416.2,R front fender closed side skin,93.8,R front fender closed side skin
+m2_v2,near,FR,80,93.2,429.0,R front fender closed side skin,93.2,R front fender closed side skin
+m2_v2,near,FR,90,93.2,429.5,R front fender closed side skin,93.2,R front fender closed side skin
+m2_v2,near,FR,100,93.5,429.2,R front fender closed side skin,93.5,R front fender closed side skin
+m2_v2,near,FR,110,93.8,405.1,R front fender closed side skin,93.8,R front fender closed side skin
+m2_v2,near,FR,120,93.5,373.1,R front fender closed side skin,93.5,R front fender closed side skin
+m2_v2,near,FR,130,93.5,328.8,R front fender closed side skin,93.5,R front fender closed side skin
+m2_v2,near,FR,140,93.7,250.9,R front fender closed side skin,93.7,R front fender closed side skin
+m2_v2,near,FR,150,93.2,232.7,R front fender closed side skin,93.2,R front fender closed side skin
+m2_v2,near,FR,160,93.5,123.6,R front fender closed side skin,93.5,R front fender closed side skin
+m2_v2,near,FR,170,91.7,48.4,R front fender closed side skin,91.7,R front fender closed side skin
+m2_v2,near,FR,180,92.0,32.3,R front fender closed side skin,92.0,R front fender closed side skin
+m2_v2,near,RL,0,78.5,28.7,L rear quarter closed side skin,78.5,L rear quarter closed side skin
+m2_v2,near,RL,10,77.5,57.5,L rear quarter closed side skin,77.5,L rear quarter closed side skin
+m2_v2,near,RL,20,80.9,125.8,L rolled arch lip 1,80.9,L rolled arch lip 1
+m2_v2,near,RL,30,80.1,211.2,L rear quarter closed side skin,80.1,L rear quarter closed side skin
+m2_v2,near,RL,40,80.9,244.5,L rolled arch lip 1,80.9,L rolled arch lip 1
+m2_v2,near,RL,50,80.7,312.8,L rear quarter closed side skin,80.7,L rear quarter closed side skin
+m2_v2,near,RL,60,80.7,359.4,L rear quarter closed side skin,80.7,L rear quarter closed side skin
+m2_v2,near,RL,70,80.9,399.5,L rolled arch lip 1,80.9,L rolled arch lip 1
+m2_v2,near,RL,80,80.3,418.1,L rear quarter closed side skin,80.3,L rear quarter closed side skin
+m2_v2,near,RL,90,80.2,418.3,L rear quarter closed side skin,80.2,L rear quarter closed side skin
+m2_v2,near,RL,100,80.3,417.8,L rear quarter closed side skin,80.3,L rear quarter closed side skin
+m2_v2,near,RL,110,80.9,399.5,L rolled arch lip 1,80.9,L rolled arch lip 1
+m2_v2,near,RL,120,80.8,358.5,L rear quarter closed side skin,80.8,L rear quarter closed side skin
+m2_v2,near,RL,130,80.8,311.4,L rear quarter closed side skin,80.8,L rear quarter closed side skin
+m2_v2,near,RL,140,80.9,278.2,L rear quarter closed side skin,80.9,L rear quarter closed side skin
+m2_v2,near,RL,150,80.1,211.2,L rear quarter closed side skin,80.1,L rear quarter closed side skin
+m2_v2,near,RL,160,80.9,125.8,L rolled arch lip 1,80.9,L rolled arch lip 1
+m2_v2,near,RL,170,77.5,57.5,L rear quarter closed side skin,77.5,L rear quarter closed side skin
+m2_v2,near,RL,180,78.5,28.7,L rear quarter closed side skin,78.5,L rear quarter closed side skin
+m2_v2,near,RR,0,78.5,28.7,R rear quarter closed side skin,78.5,R rear quarter closed side skin
+m2_v2,near,RR,10,77.5,57.5,R rear quarter closed side skin,77.5,R rear quarter closed side skin
+m2_v2,near,RR,20,80.9,125.8,R rolled arch lip 1,80.9,R rolled arch lip 1
+m2_v2,near,RR,30,80.1,211.2,R rear quarter closed side skin,80.1,R rear quarter closed side skin
+m2_v2,near,RR,40,80.9,244.5,R rolled arch lip 1,80.9,R rolled arch lip 1
+m2_v2,near,RR,50,80.7,312.8,R rear quarter closed side skin,80.7,R rear quarter closed side skin
+m2_v2,near,RR,60,80.7,359.4,R rear quarter closed side skin,80.7,R rear quarter closed side skin
+m2_v2,near,RR,70,80.9,399.5,R rolled arch lip 1,80.9,R rolled arch lip 1
+m2_v2,near,RR,80,80.3,418.1,R rear quarter closed side skin,80.3,R rear quarter closed side skin
+m2_v2,near,RR,90,80.2,418.3,R rear quarter closed side skin,80.2,R rear quarter closed side skin
+m2_v2,near,RR,100,80.3,417.8,R rear quarter closed side skin,80.3,R rear quarter closed side skin
+m2_v2,near,RR,110,80.9,399.5,R rolled arch lip 1,80.9,R rolled arch lip 1
+m2_v2,near,RR,120,80.8,358.5,R rear quarter closed side skin,80.8,R rear quarter closed side skin
+m2_v2,near,RR,130,80.8,311.4,R rear quarter closed side skin,80.8,R rear quarter closed side skin
+m2_v2,near,RR,140,80.9,278.2,R rear quarter closed side skin,80.9,R rear quarter closed side skin
+m2_v2,near,RR,150,80.1,211.2,R rear quarter closed side skin,80.1,R rear quarter closed side skin
+m2_v2,near,RR,160,80.9,125.8,R rolled arch lip 1,80.9,R rolled arch lip 1
+m2_v2,near,RR,170,77.5,57.5,R rear quarter closed side skin,77.5,R rear quarter closed side skin
+m2_v2,near,RR,180,78.5,28.7,R rear quarter closed side skin,78.5,R rear quarter closed side skin
+m2_v2,far,FL,0,92.0,32.3,L front fender closed side skin,92.0,L front fender closed side skin
+m2_v2,far,FL,10,90.3,76.2,L rolled arch lip 0,90.3,L rolled arch lip 0
+m2_v2,far,FL,20,89.0,159.9,L front fender closed side skin,89.0,L front fender closed side skin
+m2_v2,far,FL,30,89.6,180.9,L front fender closed side skin,89.6,L front fender closed side skin
+m2_v2,far,FL,40,90.2,287.2,L rolled arch lip 0,90.2,L rolled arch lip 0
+m2_v2,far,FL,50,90.3,348.4,L front fender closed side skin,90.3,L front fender closed side skin
+m2_v2,far,FL,60,90.1,354.0,L front fender closed side skin,90.1,L front fender closed side skin
+m2_v2,far,FL,70,90.2,411.3,L rolled arch lip 0,90.2,L rolled arch lip 0
+m2_v2,far,FL,80,90.3,414.1,L rolled arch lip 0,90.3,L rolled arch lip 0
+m2_v2,far,FL,90,90.3,427.8,L rolled arch lip 0,90.3,L rolled arch lip 0
+m2_v2,far,FL,100,90.3,414.1,L rolled arch lip 0,90.3,L rolled arch lip 0
+m2_v2,far,FL,110,90.2,411.3,L rolled arch lip 0,90.2,L rolled arch lip 0
+m2_v2,far,FL,120,90.1,354.0,L front fender closed side skin,90.1,L front fender closed side skin
+m2_v2,far,FL,130,90.3,348.4,L front fender closed side skin,90.3,L front fender closed side skin
+m2_v2,far,FL,140,89.8,271.5,L front fender closed side skin,89.8,L front fender closed side skin
+m2_v2,far,FL,150,90.3,189.0,L rolled arch lip 0,90.3,L rolled arch lip 0
+m2_v2,far,FL,160,90.4,180.0,L rolled arch lip 0,90.4,L rolled arch lip 0
+m2_v2,far,FL,170,90.3,76.2,L rolled arch lip 0,90.3,L rolled arch lip 0
+m2_v2,far,FL,180,92.0,32.3,L front fender closed side skin,92.0,L front fender closed side skin
+m2_v2,far,FR,0,92.0,32.3,R front fender closed side skin,92.0,R front fender closed side skin
+m2_v2,far,FR,10,90.3,76.2,R rolled arch lip 0,90.3,R rolled arch lip 0
+m2_v2,far,FR,20,89.0,159.9,R front fender closed side skin,89.0,R front fender closed side skin
+m2_v2,far,FR,30,89.6,180.9,R front fender closed side skin,89.6,R front fender closed side skin
+m2_v2,far,FR,40,90.2,287.2,R rolled arch lip 0,90.2,R rolled arch lip 0
+m2_v2,far,FR,50,90.3,348.4,R front fender closed side skin,90.3,R front fender closed side skin
+m2_v2,far,FR,60,90.1,354.0,R front fender closed side skin,90.1,R front fender closed side skin
+m2_v2,far,FR,70,90.2,411.3,R rolled arch lip 0,90.2,R rolled arch lip 0
+m2_v2,far,FR,80,90.3,414.1,R rolled arch lip 0,90.3,R rolled arch lip 0
+m2_v2,far,FR,90,90.3,427.8,R rolled arch lip 0,90.3,R rolled arch lip 0
+m2_v2,far,FR,100,90.3,414.1,R rolled arch lip 0,90.3,R rolled arch lip 0
+m2_v2,far,FR,110,90.2,411.3,R rolled arch lip 0,90.2,R rolled arch lip 0
+m2_v2,far,FR,120,90.1,354.0,R front fender closed side skin,90.1,R front fender closed side skin
+m2_v2,far,FR,130,90.3,348.4,R front fender closed side skin,90.3,R front fender closed side skin
+m2_v2,far,FR,140,89.8,271.5,R front fender closed side skin,89.8,R front fender closed side skin
+m2_v2,far,FR,150,90.3,189.0,R rolled arch lip 0,90.3,R rolled arch lip 0
+m2_v2,far,FR,160,90.4,180.0,R rolled arch lip 0,90.4,R rolled arch lip 0
+m2_v2,far,FR,170,90.3,76.2,R rolled arch lip 0,90.3,R rolled arch lip 0
+m2_v2,far,FR,180,92.0,32.3,R front fender closed side skin,92.0,R front fender closed side skin
+m2_v2,far,RL,0,74.3,33.5,L rear quarter closed side skin,74.3,L rear quarter closed side skin
+m2_v2,far,RL,10,68.5,100.4,L rear quarter closed side skin,68.5,L rear quarter closed side skin
+m2_v2,far,RL,20,68.9,117.2,L rear quarter closed side skin,68.9,L rear quarter closed side skin
+m2_v2,far,RL,30,76.9,235.7,L rear quarter closed side skin,76.9,L rear quarter closed side skin
+m2_v2,far,RL,40,76.3,253.1,L rear quarter closed side skin,76.3,L rear quarter closed side skin
+m2_v2,far,RL,50,78.4,338.5,L rolled arch lip 1,78.4,L rolled arch lip 1
+m2_v2,far,RL,60,77.3,353.9,L rolled arch lip 1,77.3,L rolled arch lip 1
+m2_v2,far,RL,70,77.3,400.9,L rolled arch lip 1,77.3,L rolled arch lip 1
+m2_v2,far,RL,80,77.5,403.5,L rolled arch lip 1,77.5,L rolled arch lip 1
+m2_v2,far,RL,90,77.3,416.9,L rolled arch lip 1,77.3,L rolled arch lip 1
+m2_v2,far,RL,100,77.5,403.5,L rolled arch lip 1,77.5,L rolled arch lip 1
+m2_v2,far,RL,110,77.3,400.9,L rolled arch lip 1,77.3,L rolled arch lip 1
+m2_v2,far,RL,120,77.3,353.9,L rolled arch lip 1,77.3,L rolled arch lip 1
+m2_v2,far,RL,130,78.4,338.5,L rolled arch lip 1,78.4,L rolled arch lip 1
+m2_v2,far,RL,140,76.3,253.1,L rear quarter closed side skin,76.3,L rear quarter closed side skin
+m2_v2,far,RL,150,76.9,235.7,L rear quarter closed side skin,76.9,L rear quarter closed side skin
+m2_v2,far,RL,160,68.9,117.2,L rear quarter closed side skin,68.9,L rear quarter closed side skin
+m2_v2,far,RL,170,68.5,100.4,L rear quarter closed side skin,68.5,L rear quarter closed side skin
+m2_v2,far,RL,180,74.3,33.5,L rear quarter closed side skin,74.3,L rear quarter closed side skin
+m2_v2,far,RR,0,74.3,33.5,R rear quarter closed side skin,74.3,R rear quarter closed side skin
+m2_v2,far,RR,10,68.5,100.4,R rear quarter closed side skin,68.5,R rear quarter closed side skin
+m2_v2,far,RR,20,68.9,117.2,R rear quarter closed side skin,68.9,R rear quarter closed side skin
+m2_v2,far,RR,30,76.9,235.7,R rear quarter closed side skin,76.9,R rear quarter closed side skin
+m2_v2,far,RR,40,76.3,253.0,R rear quarter closed side skin,76.3,R rear quarter closed side skin
+m2_v2,far,RR,50,78.4,338.5,R rolled arch lip 1,78.4,R rolled arch lip 1
+m2_v2,far,RR,60,77.3,353.9,R rolled arch lip 1,77.3,R rolled arch lip 1
+m2_v2,far,RR,70,77.3,400.9,R rolled arch lip 1,77.3,R rolled arch lip 1
+m2_v2,far,RR,80,77.5,403.5,R rolled arch lip 1,77.5,R rolled arch lip 1
+m2_v2,far,RR,90,77.3,416.9,R rolled arch lip 1,77.3,R rolled arch lip 1
+m2_v2,far,RR,100,77.5,403.5,R rolled arch lip 1,77.5,R rolled arch lip 1
+m2_v2,far,RR,110,77.3,400.9,R rolled arch lip 1,77.3,R rolled arch lip 1
+m2_v2,far,RR,120,77.3,353.9,R rolled arch lip 1,77.3,R rolled arch lip 1
+m2_v2,far,RR,130,78.4,338.5,R rolled arch lip 1,78.4,R rolled arch lip 1
+m2_v2,far,RR,140,76.3,253.1,R rear quarter closed side skin,76.3,R rear quarter closed side skin
+m2_v2,far,RR,150,76.9,235.7,R rear quarter closed side skin,76.9,R rear quarter closed side skin
+m2_v2,far,RR,160,68.9,117.2,R rear quarter closed side skin,68.9,R rear quarter closed side skin
+m2_v2,far,RR,170,68.5,100.4,R rear quarter closed side skin,68.5,R rear quarter closed side skin
+m2_v2,far,RR,180,74.3,33.5,R rear quarter closed side skin,74.3,R rear quarter closed side skin
+m2_v3,near,FL,0,160.5,42.9,L front fender closed side skin,160.5,L front fender closed side skin
+m2_v3,near,FL,10,161.0,48.0,L front fender closed side skin,161.0,L front fender closed side skin
+m2_v3,near,FL,20,170.0,139.1,L front fender closed side skin,170.0,L front fender closed side skin
+m2_v3,near,FL,30,187.6,223.0,L front fender closed side skin,187.6,L front fender closed side skin
+m2_v3,near,FL,40,196.5,306.8,L front fender closed side skin,196.5,L front fender closed side skin
+m2_v3,near,FL,50,209.0,389.4,L front fender closed side skin,209.0,L front fender closed side skin
+m2_v3,near,FL,60,220.8,458.1,L front fender closed side skin,220.8,L front fender closed side skin
+m2_v3,near,FL,70,231.9,517.1,L front fender closed side skin,231.9,L front fender closed side skin
+m2_v3,near,FL,80,240.8,558.9,L front fender closed side skin,240.8,L front fender closed side skin
+m2_v3,near,FL,90,238.0,574.4,L front fender upper,238.0,L front fender upper
+m2_v3,near,FL,100,238.1,573.4,L front fender upper,238.1,L front fender upper
+m2_v3,near,FL,110,231.9,517.0,L front fender closed side skin,231.9,L front fender closed side skin
+m2_v3,near,FL,120,220.8,458.1,L front fender closed side skin,220.8,L front fender closed side skin
+m2_v3,near,FL,130,209.0,389.4,L front fender closed side skin,209.0,L front fender closed side skin
+m2_v3,near,FL,140,196.5,306.8,L front fender closed side skin,196.5,L front fender closed side skin
+m2_v3,near,FL,150,187.4,226.8,L front fender closed side skin,187.4,L front fender closed side skin
+m2_v3,near,FL,160,170.0,139.1,L front fender closed side skin,170.0,L front fender closed side skin
+m2_v3,near,FL,170,160.6,45.0,L front fender closed side skin,160.6,L front fender closed side skin
+m2_v3,near,FL,180,160.4,42.9,L front fender closed side skin,160.4,L front fender closed side skin
+m2_v3,near,FR,0,160.5,42.9,R front fender closed side skin,160.5,R front fender closed side skin
+m2_v3,near,FR,10,161.0,48.0,R front fender closed side skin,161.0,R front fender closed side skin
+m2_v3,near,FR,20,170.0,139.1,R front fender closed side skin,170.0,R front fender closed side skin
+m2_v3,near,FR,30,187.6,223.0,R front fender closed side skin,187.6,R front fender closed side skin
+m2_v3,near,FR,40,196.5,306.8,R front fender closed side skin,196.5,R front fender closed side skin
+m2_v3,near,FR,50,209.0,389.4,R front fender closed side skin,209.0,R front fender closed side skin
+m2_v3,near,FR,60,220.8,458.1,R front fender closed side skin,220.8,R front fender closed side skin
+m2_v3,near,FR,70,231.9,517.1,R front fender closed side skin,231.9,R front fender closed side skin
+m2_v3,near,FR,80,240.8,558.9,R front fender closed side skin,240.8,R front fender closed side skin
+m2_v3,near,FR,90,238.0,574.4,R front fender upper,238.0,R front fender upper
+m2_v3,near,FR,100,238.1,573.4,R front fender upper,238.1,R front fender upper
+m2_v3,near,FR,110,231.9,517.0,R front fender closed side skin,231.9,R front fender closed side skin
+m2_v3,near,FR,120,220.8,458.1,R front fender closed side skin,220.8,R front fender closed side skin
+m2_v3,near,FR,130,209.0,389.4,R front fender closed side skin,209.0,R front fender closed side skin
+m2_v3,near,FR,140,196.5,306.8,R front fender closed side skin,196.5,R front fender closed side skin
+m2_v3,near,FR,150,187.4,226.8,R front fender closed side skin,187.4,R front fender closed side skin
+m2_v3,near,FR,160,170.0,139.1,R front fender closed side skin,170.0,R front fender closed side skin
+m2_v3,near,FR,170,160.6,45.0,R front fender closed side skin,160.6,R front fender closed side skin
+m2_v3,near,FR,180,160.4,42.9,R front fender closed side skin,160.4,R front fender closed side skin
+m2_v3,near,RL,0,144.0,41.3,L rear quarter closed side skin,144.0,L rear quarter closed side skin
+m2_v3,near,RL,10,144.5,46.3,L rear quarter closed side skin,144.5,L rear quarter closed side skin
+m2_v3,near,RL,20,154.0,137.6,L rear quarter closed side skin,154.0,L rear quarter closed side skin
+m2_v3,near,RL,30,172.2,216.8,L rear quarter closed side skin,172.2,L rear quarter closed side skin
+m2_v3,near,RL,40,182.4,299.9,L rear quarter closed side skin,182.4,L rear quarter closed side skin
+m2_v3,near,RL,50,196.1,379.5,L rear quarter closed side skin,196.1,L rear quarter closed side skin
+m2_v3,near,RL,60,210.1,450.5,L rear quarter closed side skin,210.1,L rear quarter closed side skin
+m2_v3,near,RL,70,223.1,510.3,L rear quarter closed side skin,223.1,L rear quarter closed side skin
+m2_v3,near,RL,80,233.8,554.0,L rear quarter closed side skin,233.8,L rear quarter closed side skin
+m2_v3,near,RL,90,239.5,576.9,L rear quarter closed side skin,239.5,L rear quarter closed side skin
+m2_v3,near,RL,100,233.9,554.4,L rear quarter closed side skin,233.9,L rear quarter closed side skin
+m2_v3,near,RL,110,223.1,510.3,L rear quarter closed side skin,223.1,L rear quarter closed side skin
+m2_v3,near,RL,120,210.3,451.4,L rear quarter closed side skin,210.3,L rear quarter closed side skin
+m2_v3,near,RL,130,195.9,378.7,L rear quarter closed side skin,195.9,L rear quarter closed side skin
+m2_v3,near,RL,140,182.4,299.9,L rear quarter closed side skin,182.4,L rear quarter closed side skin
+m2_v3,near,RL,150,167.4,214.5,L M rocker skirt,167.4,L M rocker skirt
+m2_v3,near,RL,160,147.3,126.0,L M rocker skirt,147.3,L M rocker skirt
+m2_v3,near,RL,170,143.6,84.6,L M rocker skirt,143.6,L M rocker skirt
+m2_v3,near,RL,180,144.0,41.3,L door closed side skin,144.0,L door closed side skin
+m2_v3,near,RR,0,144.0,41.3,R rear quarter closed side skin,144.0,R rear quarter closed side skin
+m2_v3,near,RR,10,144.5,46.3,R rear quarter closed side skin,144.5,R rear quarter closed side skin
+m2_v3,near,RR,20,154.0,137.6,R rear quarter closed side skin,154.0,R rear quarter closed side skin
+m2_v3,near,RR,30,172.2,216.8,R rear quarter closed side skin,172.2,R rear quarter closed side skin
+m2_v3,near,RR,40,182.4,299.9,R rear quarter closed side skin,182.4,R rear quarter closed side skin
+m2_v3,near,RR,50,196.1,379.5,R rear quarter closed side skin,196.1,R rear quarter closed side skin
+m2_v3,near,RR,60,210.1,450.5,R rear quarter closed side skin,210.1,R rear quarter closed side skin
+m2_v3,near,RR,70,223.1,510.3,R rear quarter closed side skin,223.1,R rear quarter closed side skin
+m2_v3,near,RR,80,233.8,554.0,R rear quarter closed side skin,233.8,R rear quarter closed side skin
+m2_v3,near,RR,90,239.5,576.9,R rear quarter closed side skin,239.5,R rear quarter closed side skin
+m2_v3,near,RR,100,233.9,554.4,R rear quarter closed side skin,233.9,R rear quarter closed side skin
+m2_v3,near,RR,110,223.1,510.3,R rear quarter closed side skin,223.1,R rear quarter closed side skin
+m2_v3,near,RR,120,210.3,451.4,R rear quarter closed side skin,210.3,R rear quarter closed side skin
+m2_v3,near,RR,130,195.9,378.7,R rear quarter closed side skin,195.9,R rear quarter closed side skin
+m2_v3,near,RR,140,182.4,299.9,R rear quarter closed side skin,182.4,R rear quarter closed side skin
+m2_v3,near,RR,150,167.4,214.5,R M rocker skirt,167.4,R M rocker skirt
+m2_v3,near,RR,160,147.3,126.0,R M rocker skirt,147.3,R M rocker skirt
+m2_v3,near,RR,170,143.6,84.6,R M rocker skirt,143.6,R M rocker skirt
+m2_v3,near,RR,180,144.0,41.3,R door closed side skin,144.0,R door closed side skin
+m2_v3,far,FL,0,153.0,36.5,L front fender closed side skin,153.0,L front fender closed side skin
+m2_v3,far,FL,10,152.8,72.8,L front fender closed side skin,152.8,L front fender closed side skin
+m2_v3,far,FL,20,160.5,145.5,L front fender closed side skin,160.5,L front fender closed side skin
+m2_v3,far,FL,30,178.6,218.2,L front fender closed side skin,178.6,L front fender closed side skin
+m2_v3,far,FL,40,195.6,310.4,L front fender closed side skin,195.6,L front fender closed side skin
+m2_v3,far,FL,50,207.8,389.3,L front fender closed side skin,207.8,L front fender closed side skin
+m2_v3,far,FL,60,220.7,458.3,L rolled arch lip 0,220.7,L rolled arch lip 0
+m2_v3,far,FL,70,231.3,515.6,L front fender closed side skin,231.3,L front fender closed side skin
+m2_v3,far,FL,80,240.8,559.7,L front fender closed side skin,240.8,L front fender closed side skin
+m2_v3,far,FL,90,237.2,572.9,L front fender upper,237.2,L front fender upper
+m2_v3,far,FL,100,237.5,571.8,L front fender upper,237.5,L front fender upper
+m2_v3,far,FL,110,231.3,515.6,L front fender closed side skin,231.3,L front fender closed side skin
+m2_v3,far,FL,120,220.5,458.9,L front fender closed side skin,220.5,L front fender closed side skin
+m2_v3,far,FL,130,208.5,389.6,L rolled arch lip 0,208.5,L rolled arch lip 0
+m2_v3,far,FL,140,195.6,310.5,L front fender closed side skin,195.6,L front fender closed side skin
+m2_v3,far,FL,150,178.6,218.2,L front fender closed side skin,178.6,L front fender closed side skin
+m2_v3,far,FL,160,160.5,145.5,L front fender closed side skin,160.5,L front fender closed side skin
+m2_v3,far,FL,170,152.8,72.8,L front fender closed side skin,152.8,L front fender closed side skin
+m2_v3,far,FL,180,153.0,36.5,L front fender closed side skin,153.0,L front fender closed side skin
+m2_v3,far,FR,0,153.0,36.5,R front fender closed side skin,153.0,R front fender closed side skin
+m2_v3,far,FR,10,152.8,72.8,R front fender closed side skin,152.8,R front fender closed side skin
+m2_v3,far,FR,20,160.5,145.5,R front fender closed side skin,160.5,R front fender closed side skin
+m2_v3,far,FR,30,178.6,218.2,R front fender closed side skin,178.6,R front fender closed side skin
+m2_v3,far,FR,40,195.6,310.4,R front fender closed side skin,195.6,R front fender closed side skin
+m2_v3,far,FR,50,207.8,389.3,R front fender closed side skin,207.8,R front fender closed side skin
+m2_v3,far,FR,60,220.7,458.3,R rolled arch lip 0,220.7,R rolled arch lip 0
+m2_v3,far,FR,70,231.3,515.6,R front fender closed side skin,231.3,R front fender closed side skin
+m2_v3,far,FR,80,240.8,559.7,R front fender closed side skin,240.8,R front fender closed side skin
+m2_v3,far,FR,90,237.2,572.9,R front fender upper,237.2,R front fender upper
+m2_v3,far,FR,100,237.5,571.8,R front fender upper,237.5,R front fender upper
+m2_v3,far,FR,110,231.3,515.6,R front fender closed side skin,231.3,R front fender closed side skin
+m2_v3,far,FR,120,220.5,458.9,R front fender closed side skin,220.5,R front fender closed side skin
+m2_v3,far,FR,130,208.5,389.6,R rolled arch lip 0,208.5,R rolled arch lip 0
+m2_v3,far,FR,140,195.6,310.5,R front fender closed side skin,195.6,R front fender closed side skin
+m2_v3,far,FR,150,178.6,218.2,R front fender closed side skin,178.6,R front fender closed side skin
+m2_v3,far,FR,160,160.5,145.5,R front fender closed side skin,160.5,R front fender closed side skin
+m2_v3,far,FR,170,152.8,72.8,R front fender closed side skin,152.8,R front fender closed side skin
+m2_v3,far,FR,180,153.0,36.5,R front fender closed side skin,153.0,R front fender closed side skin
+m2_v3,far,RL,0,136.7,34.6,L rear quarter closed side skin,136.7,L rear quarter closed side skin
+m2_v3,far,RL,10,136.6,71.0,L rear quarter closed side skin,136.6,L rear quarter closed side skin
+m2_v3,far,RL,20,144.7,129.3,L rear quarter closed side skin,144.7,L rear quarter closed side skin
+m2_v3,far,RL,30,163.5,216.4,L rear quarter closed side skin,163.5,L rear quarter closed side skin
+m2_v3,far,RL,40,180.9,300.4,L rear quarter closed side skin,180.9,L rear quarter closed side skin
+m2_v3,far,RL,50,195.1,381.1,L rear quarter closed side skin,195.1,L rear quarter closed side skin
+m2_v3,far,RL,60,209.6,451.5,L rear quarter closed side skin,209.6,L rear quarter closed side skin
+m2_v3,far,RL,70,222.7,509.6,L rear quarter closed side skin,222.7,L rear quarter closed side skin
+m2_v3,far,RL,80,233.8,554.5,L rear quarter closed side skin,233.8,L rear quarter closed side skin
+m2_v3,far,RL,90,239.3,578.9,L rolled arch lip 1,239.3,L rolled arch lip 1
+m2_v3,far,RL,100,233.8,554.5,L rear quarter closed side skin,233.8,L rear quarter closed side skin
+m2_v3,far,RL,110,223.4,511.3,L rear quarter closed side skin,223.4,L rear quarter closed side skin
+m2_v3,far,RL,120,209.6,451.5,L rear quarter closed side skin,209.6,L rear quarter closed side skin
+m2_v3,far,RL,130,195.1,381.1,L rear quarter closed side skin,195.1,L rear quarter closed side skin
+m2_v3,far,RL,140,180.9,300.4,L rear quarter closed side skin,180.9,L rear quarter closed side skin
+m2_v3,far,RL,150,172.8,220.2,L rolled arch lip 1,172.8,L rolled arch lip 1
+m2_v3,far,RL,160,153.7,146.3,L door closed side skin,153.7,L door closed side skin
+m2_v3,far,RL,170,142.5,47.4,L door closed side skin,142.5,L door closed side skin
+m2_v3,far,RL,180,143.3,14.4,L door closed side skin,143.3,L door closed side skin
+m2_v3,far,RR,0,136.7,34.7,R rear quarter closed side skin,136.7,R rear quarter closed side skin
+m2_v3,far,RR,10,136.6,71.0,R rear quarter closed side skin,136.6,R rear quarter closed side skin
+m2_v3,far,RR,20,144.7,129.3,R rear quarter closed side skin,144.7,R rear quarter closed side skin
+m2_v3,far,RR,30,163.5,216.4,R rear quarter closed side skin,163.5,R rear quarter closed side skin
+m2_v3,far,RR,40,180.9,300.4,R rear quarter closed side skin,180.9,R rear quarter closed side skin
+m2_v3,far,RR,50,195.1,381.1,R rear quarter closed side skin,195.1,R rear quarter closed side skin
+m2_v3,far,RR,60,209.6,451.6,R rear quarter closed side skin,209.6,R rear quarter closed side skin
+m2_v3,far,RR,70,222.7,509.6,R rear quarter closed side skin,222.7,R rear quarter closed side skin
+m2_v3,far,RR,80,233.8,554.5,R rear quarter closed side skin,233.8,R rear quarter closed side skin
+m2_v3,far,RR,90,239.3,578.9,R rolled arch lip 1,239.3,R rolled arch lip 1
+m2_v3,far,RR,100,233.8,554.5,R rear quarter closed side skin,233.8,R rear quarter closed side skin
+m2_v3,far,RR,110,223.4,511.3,R rear quarter closed side skin,223.4,R rear quarter closed side skin
+m2_v3,far,RR,120,209.6,451.5,R rear quarter closed side skin,209.6,R rear quarter closed side skin
+m2_v3,far,RR,130,195.1,381.1,R rear quarter closed side skin,195.1,R rear quarter closed side skin
+m2_v3,far,RR,140,180.9,300.4,R rear quarter closed side skin,180.9,R rear quarter closed side skin
+m2_v3,far,RR,150,172.8,220.2,R rolled arch lip 1,172.8,R rolled arch lip 1
+m2_v3,far,RR,160,153.7,146.3,R door closed side skin,153.7,R door closed side skin
+m2_v3,far,RR,170,142.5,47.4,R door closed side skin,142.5,R door closed side skin
+m2_v3,far,RR,180,143.3,14.4,R door closed side skin,143.3,R door closed side skin
+orbit_orig,near,FL,0,32.6,34.2,m5 sidewall/liner,32.1,m5 sidewall/liner
+orbit_orig,near,FL,10,30.4,102.0,m5 sidewall/liner,29.1,m5 sidewall/liner
+orbit_orig,near,FL,20,28.2,169.1,m5 sidewall/liner,26.3,m5 sidewall/liner
+orbit_orig,near,FL,30,25.7,227.0,m5 sidewall/liner,23.7,m5 sidewall/liner
+orbit_orig,near,FL,40,23.8,279.1,m5 sidewall/liner,21.4,m5 sidewall/liner
+orbit_orig,near,FL,50,22.3,322.8,m5 sidewall/liner,18.3,m1 paint body
+orbit_orig,near,FL,60,21.2,356.8,m5 sidewall/liner,-14.9,m1 paint body
+orbit_orig,near,FL,70,20.4,374.9,m5 sidewall/liner,-35.0,m1 paint body
+orbit_orig,near,FL,80,19.8,390.2,m5 sidewall/liner,14.9,m1 paint body
+orbit_orig,near,FL,90,19.7,393.0,m5 sidewall/liner,16.5,m5 sidewall/liner
+orbit_orig,near,FL,100,19.8,390.2,m5 sidewall/liner,16.6,m5 sidewall/liner
+orbit_orig,near,FL,110,19.2,356.8,m5 sidewall/liner,16.9,m5 sidewall/liner
+orbit_orig,near,FL,120,11.1,316.3,m4 trim,11.1,m4 trim
+orbit_orig,near,FL,130,-7.2,259.5,m4 trim,-7.2,m4 trim
+orbit_orig,near,FL,140,-26.6,199.1,m4 trim,-26.6,m4 trim
+orbit_orig,near,FL,150,-41.4,141.2,m4 trim,-41.4,m4 trim
+orbit_orig,near,FL,160,-52.8,83.9,m4 trim,-52.8,m4 trim
+orbit_orig,near,FL,170,-59.2,30.3,m4 trim,-59.2,m4 trim
+orbit_orig,near,FL,180,-61.3,-3.8,m4 trim,-61.3,m4 trim
+orbit_orig,near,FR,0,32.6,34.2,m5 sidewall/liner,32.1,m5 sidewall/liner
+orbit_orig,near,FR,10,30.4,102.0,m5 sidewall/liner,29.1,m5 sidewall/liner
+orbit_orig,near,FR,20,28.2,169.1,m5 sidewall/liner,26.3,m5 sidewall/liner
+orbit_orig,near,FR,30,25.7,227.0,m5 sidewall/liner,23.7,m5 sidewall/liner
+orbit_orig,near,FR,40,23.8,279.1,m5 sidewall/liner,21.4,m5 sidewall/liner
+orbit_orig,near,FR,50,22.3,322.8,m5 sidewall/liner,18.3,m1 paint body
+orbit_orig,near,FR,60,21.2,356.8,m5 sidewall/liner,-14.9,m1 paint body
+orbit_orig,near,FR,70,20.4,374.9,m5 sidewall/liner,-35.0,m1 paint body
+orbit_orig,near,FR,80,19.8,390.2,m5 sidewall/liner,14.9,m1 paint body
+orbit_orig,near,FR,90,19.7,393.0,m5 sidewall/liner,16.5,m5 sidewall/liner
+orbit_orig,near,FR,100,19.8,390.2,m5 sidewall/liner,16.6,m5 sidewall/liner
+orbit_orig,near,FR,110,19.2,356.8,m5 sidewall/liner,16.9,m5 sidewall/liner
+orbit_orig,near,FR,120,11.1,316.3,m4 trim,11.1,m4 trim
+orbit_orig,near,FR,130,-7.2,259.5,m4 trim,-7.2,m4 trim
+orbit_orig,near,FR,140,-26.6,199.1,m4 trim,-26.6,m4 trim
+orbit_orig,near,FR,150,-41.4,141.2,m4 trim,-41.4,m4 trim
+orbit_orig,near,FR,160,-52.8,83.9,m4 trim,-52.8,m4 trim
+orbit_orig,near,FR,170,-59.2,30.3,m4 trim,-59.2,m4 trim
+orbit_orig,near,FR,180,-61.3,-3.8,m4 trim,-61.3,m4 trim
+orbit_orig,near,RL,0,-13.2,-7.8,m4 trim,-13.2,m4 trim
+orbit_orig,near,RL,10,-11.3,32.3,m4 trim,-11.3,m4 trim
+orbit_orig,near,RL,20,-7.0,97.3,m4 trim,-7.0,m4 trim
+orbit_orig,near,RL,30,-1.0,159.4,m4 trim,-1.0,m4 trim
+orbit_orig,near,RL,40,6.3,219.5,m4 trim,6.3,m4 trim
+orbit_orig,near,RL,50,13.6,275.1,m4 trim,13.6,m4 trim
+orbit_orig,near,RL,60,18.3,321.1,m5 sidewall/liner,16.4,m5 sidewall/liner
+orbit_orig,near,RL,70,20.3,360.3,m5 sidewall/liner,17.2,m5 sidewall/liner
+orbit_orig,near,RL,80,19.8,390.2,m5 sidewall/liner,16.6,m5 sidewall/liner
+orbit_orig,near,RL,90,19.7,393.0,m5 sidewall/liner,16.5,m5 sidewall/liner
+orbit_orig,near,RL,100,19.8,390.2,m5 sidewall/liner,16.6,m5 sidewall/liner
+orbit_orig,near,RL,110,20.4,374.9,m5 sidewall/liner,17.2,m5 sidewall/liner
+orbit_orig,near,RL,120,21.2,356.8,m5 sidewall/liner,18.1,m5 sidewall/liner
+orbit_orig,near,RL,130,23.2,323.8,m5 sidewall/liner,19.6,m5 sidewall/liner
+orbit_orig,near,RL,140,24.6,280.1,m5 sidewall/liner,21.4,m5 sidewall/liner
+orbit_orig,near,RL,150,26.3,228.1,m5 sidewall/liner,23.7,m5 sidewall/liner
+orbit_orig,near,RL,160,28.2,169.1,m5 sidewall/liner,26.8,m5 sidewall/liner
+orbit_orig,near,RL,170,30.4,102.0,m5 sidewall/liner,29.5,m5 sidewall/liner
+orbit_orig,near,RL,180,32.6,34.2,m5 sidewall/liner,32.2,m5 sidewall/liner
+orbit_orig,near,RR,0,-13.2,-7.8,m4 trim,-13.2,m4 trim
+orbit_orig,near,RR,10,-11.3,32.3,m4 trim,-11.3,m4 trim
+orbit_orig,near,RR,20,-7.0,97.3,m4 trim,-7.0,m4 trim
+orbit_orig,near,RR,30,-1.0,159.4,m4 trim,-1.0,m4 trim
+orbit_orig,near,RR,40,6.3,219.5,m4 trim,6.3,m4 trim
+orbit_orig,near,RR,50,13.6,275.1,m4 trim,13.6,m4 trim
+orbit_orig,near,RR,60,18.3,321.1,m5 sidewall/liner,16.4,m5 sidewall/liner
+orbit_orig,near,RR,70,20.3,360.3,m5 sidewall/liner,17.2,m5 sidewall/liner
+orbit_orig,near,RR,80,19.8,390.2,m5 sidewall/liner,16.6,m5 sidewall/liner
+orbit_orig,near,RR,90,19.7,393.0,m5 sidewall/liner,16.5,m5 sidewall/liner
+orbit_orig,near,RR,100,19.8,390.2,m5 sidewall/liner,16.6,m5 sidewall/liner
+orbit_orig,near,RR,110,20.4,374.9,m5 sidewall/liner,17.2,m5 sidewall/liner
+orbit_orig,near,RR,120,21.2,356.8,m5 sidewall/liner,18.1,m5 sidewall/liner
+orbit_orig,near,RR,130,23.2,323.8,m5 sidewall/liner,19.6,m5 sidewall/liner
+orbit_orig,near,RR,140,24.6,280.1,m5 sidewall/liner,21.4,m5 sidewall/liner
+orbit_orig,near,RR,150,26.3,228.1,m5 sidewall/liner,23.7,m5 sidewall/liner
+orbit_orig,near,RR,160,28.2,169.1,m5 sidewall/liner,26.8,m5 sidewall/liner
+orbit_orig,near,RR,170,30.4,102.0,m5 sidewall/liner,29.5,m5 sidewall/liner
+orbit_orig,near,RR,180,32.6,34.2,m5 sidewall/liner,32.2,m5 sidewall/liner
+orbit_orig,far,FL,0,32.8,22.5,m4 trim,32.5,m4 trim
+orbit_orig,far,FL,10,30.4,102.0,m5 sidewall/liner,29.1,m5 sidewall/liner
+orbit_orig,far,FL,20,27.9,166.2,m5 sidewall/liner,25.9,m5 sidewall/liner
+orbit_orig,far,FL,30,25.2,226.7,m5 sidewall/liner,23.4,m5 sidewall/liner
+orbit_orig,far,FL,40,23.9,279.1,m5 sidewall/liner,21.4,m5 sidewall/liner
+orbit_orig,far,FL,50,21.4,318.5,m5 sidewall/liner,18.3,m5 sidewall/liner
+orbit_orig,far,FL,60,20.9,342.6,m5 sidewall/liner,-20.0,m1 paint body
+orbit_orig,far,FL,70,19.1,378.0,m5 sidewall/liner,-22.3,m1 paint body
+orbit_orig,far,FL,80,18.5,383.2,m5 sidewall/liner,15.3,m5 sidewall/liner
+orbit_orig,far,FL,90,18.1,391.4,m5 sidewall/liner,14.9,m5 sidewall/liner
+orbit_orig,far,FL,100,18.2,388.2,m5 sidewall/liner,15.0,m5 sidewall/liner
+orbit_orig,far,FL,110,19.5,360.3,m5 sidewall/liner,16.9,m5 sidewall/liner
+orbit_orig,far,FL,120,10.7,316.6,m5 sidewall/liner,10.7,m5 sidewall/liner
+orbit_orig,far,FL,130,-5.1,263.6,m5 sidewall/liner,-5.1,m5 sidewall/liner
+orbit_orig,far,FL,140,-23.7,201.5,m4 trim,-23.7,m4 trim
+orbit_orig,far,FL,150,-40.3,142.5,m4 trim,-40.3,m4 trim
+orbit_orig,far,FL,160,-51.7,87.4,m4 trim,-51.7,m4 trim
+orbit_orig,far,FL,170,-59.3,30.6,m4 trim,-59.3,m4 trim
+orbit_orig,far,FL,180,-61.2,-2.5,m4 trim,-61.2,m4 trim
+orbit_orig,far,FR,0,32.8,22.5,m4 trim,32.5,m4 trim
+orbit_orig,far,FR,10,30.4,102.0,m5 sidewall/liner,29.1,m5 sidewall/liner
+orbit_orig,far,FR,20,27.9,166.2,m5 sidewall/liner,25.9,m5 sidewall/liner
+orbit_orig,far,FR,30,25.2,226.7,m5 sidewall/liner,23.4,m5 sidewall/liner
+orbit_orig,far,FR,40,23.9,279.1,m5 sidewall/liner,21.4,m5 sidewall/liner
+orbit_orig,far,FR,50,21.4,318.5,m5 sidewall/liner,18.3,m5 sidewall/liner
+orbit_orig,far,FR,60,20.9,342.6,m5 sidewall/liner,-20.0,m1 paint body
+orbit_orig,far,FR,70,19.1,378.0,m5 sidewall/liner,-22.3,m1 paint body
+orbit_orig,far,FR,80,18.5,383.2,m5 sidewall/liner,15.3,m5 sidewall/liner
+orbit_orig,far,FR,90,18.1,391.4,m5 sidewall/liner,14.9,m5 sidewall/liner
+orbit_orig,far,FR,100,18.2,388.2,m5 sidewall/liner,15.0,m5 sidewall/liner
+orbit_orig,far,FR,110,19.5,360.3,m5 sidewall/liner,16.9,m5 sidewall/liner
+orbit_orig,far,FR,120,10.7,316.6,m5 sidewall/liner,10.7,m5 sidewall/liner
+orbit_orig,far,FR,130,-5.1,263.6,m5 sidewall/liner,-5.1,m5 sidewall/liner
+orbit_orig,far,FR,140,-23.7,201.5,m4 trim,-23.7,m4 trim
+orbit_orig,far,FR,150,-40.3,142.5,m4 trim,-40.3,m4 trim
+orbit_orig,far,FR,160,-51.7,87.4,m4 trim,-51.7,m4 trim
+orbit_orig,far,FR,170,-59.3,30.6,m4 trim,-59.3,m4 trim
+orbit_orig,far,FR,180,-61.2,-2.5,m4 trim,-61.2,m4 trim
+orbit_orig,far,RL,0,-12.2,2.6,m4 trim,-12.2,m4 trim
+orbit_orig,far,RL,10,-9.9,33.6,m4 trim,-9.9,m4 trim
+orbit_orig,far,RL,20,-5.0,97.3,m5 sidewall/liner,-5.0,m5 sidewall/liner
+orbit_orig,far,RL,30,0.6,161.9,m5 sidewall/liner,0.6,m5 sidewall/liner
+orbit_orig,far,RL,40,6.7,220.2,m5 sidewall/liner,6.7,m5 sidewall/liner
+orbit_orig,far,RL,50,14.1,274.9,m5 sidewall/liner,14.1,m5 sidewall/liner
+orbit_orig,far,RL,60,17.0,321.0,m5 sidewall/liner,14.4,m5 sidewall/liner
+orbit_orig,far,RL,70,18.6,372.4,m5 sidewall/liner,15.5,m5 sidewall/liner
+orbit_orig,far,RL,80,18.3,388.2,m5 sidewall/liner,15.1,m5 sidewall/liner
+orbit_orig,far,RL,90,18.2,391.4,m5 sidewall/liner,14.9,m5 sidewall/liner
+orbit_orig,far,RL,100,18.5,383.2,m5 sidewall/liner,15.4,m5 sidewall/liner
+orbit_orig,far,RL,110,19.1,378.0,m5 sidewall/liner,15.7,m5 sidewall/liner
+orbit_orig,far,RL,120,20.8,356.3,m5 sidewall/liner,17.3,m5 sidewall/liner
+orbit_orig,far,RL,130,21.8,321.4,m5 sidewall/liner,19.4,m5 sidewall/liner
+orbit_orig,far,RL,140,24.5,278.9,m5 sidewall/liner,21.2,m5 sidewall/liner
+orbit_orig,far,RL,150,25.8,229.0,m5 sidewall/liner,24.1,m5 sidewall/liner
+orbit_orig,far,RL,160,28.0,166.2,m5 sidewall/liner,26.5,m5 sidewall/liner
+orbit_orig,far,RL,170,29.9,79.8,m5 sidewall/liner,29.2,m5 sidewall/liner
+orbit_orig,far,RL,180,31.9,29.2,m4 trim,31.9,m4 trim
+orbit_orig,far,RR,0,-12.2,2.6,m4 trim,-12.2,m4 trim
+orbit_orig,far,RR,10,-9.9,33.6,m4 trim,-9.9,m4 trim
+orbit_orig,far,RR,20,-5.0,97.3,m5 sidewall/liner,-5.0,m5 sidewall/liner
+orbit_orig,far,RR,30,0.6,161.9,m5 sidewall/liner,0.6,m5 sidewall/liner
+orbit_orig,far,RR,40,6.7,220.2,m5 sidewall/liner,6.7,m5 sidewall/liner
+orbit_orig,far,RR,50,14.1,274.9,m5 sidewall/liner,14.1,m5 sidewall/liner
+orbit_orig,far,RR,60,17.0,321.0,m5 sidewall/liner,14.4,m5 sidewall/liner
+orbit_orig,far,RR,70,18.6,372.4,m5 sidewall/liner,15.5,m5 sidewall/liner
+orbit_orig,far,RR,80,18.3,388.2,m5 sidewall/liner,15.1,m5 sidewall/liner
+orbit_orig,far,RR,90,18.2,391.4,m5 sidewall/liner,14.9,m5 sidewall/liner
+orbit_orig,far,RR,100,18.5,383.2,m5 sidewall/liner,15.4,m5 sidewall/liner
+orbit_orig,far,RR,110,19.1,378.0,m5 sidewall/liner,15.7,m5 sidewall/liner
+orbit_orig,far,RR,120,20.8,356.3,m5 sidewall/liner,17.3,m5 sidewall/liner
+orbit_orig,far,RR,130,21.8,321.4,m5 sidewall/liner,19.4,m5 sidewall/liner
+orbit_orig,far,RR,140,24.5,278.9,m5 sidewall/liner,21.2,m5 sidewall/liner
+orbit_orig,far,RR,150,25.8,229.0,m5 sidewall/liner,24.1,m5 sidewall/liner
+orbit_orig,far,RR,160,28.0,166.2,m5 sidewall/liner,26.5,m5 sidewall/liner
+orbit_orig,far,RR,170,29.9,79.8,m5 sidewall/liner,29.2,m5 sidewall/liner
+orbit_orig,far,RR,180,31.9,29.2,m4 trim,31.9,m4 trim
+orbit_v9,near,FL,0,29.9,31.6,m16 black plastic liner,29.9,m16 black plastic liner
+orbit_v9,near,FL,10,29.9,66.6,m16 black plastic liner,29.9,m16 black plastic liner
+orbit_v9,near,FL,20,28.5,168.4,m16 black plastic liner,28.5,m16 black plastic liner
+orbit_v9,near,FL,30,28.1,191.7,m16 black plastic liner,27.2,m4 trim
+orbit_v9,near,FL,40,29.0,231.0,m16 black plastic liner,26.0,m4 trim
+orbit_v9,near,FL,50,29.8,329.5,m16 black plastic liner,11.4,m1 paint body
+orbit_v9,near,FL,60,29.6,344.8,m16 black plastic liner,-21.6,m1 paint body
+orbit_v9,near,FL,70,29.7,388.7,m16 black plastic liner,-39.5,m1 paint body
+orbit_v9,near,FL,80,29.5,392.5,m16 black plastic liner,6.5,m1 paint body
+orbit_v9,near,FL,90,29.7,402.5,m4 trim,22.2,m4 trim
+orbit_v9,near,FL,100,28.1,388.6,m16 black plastic liner,22.4,m4 trim
+orbit_v9,near,FL,110,24.0,360.4,m16 black plastic liner,21.9,m4 trim
+orbit_v9,near,FL,120,15.1,318.5,m1 paint body,15.1,m1 paint body
+orbit_v9,near,FL,130,-0.4,265.1,m1 paint body,-0.4,m1 paint body
+orbit_v9,near,FL,140,-14.8,205.9,m1 paint body,-14.8,m1 paint body
+orbit_v9,near,FL,150,-28.5,146.1,m1 paint body,-28.5,m1 paint body
+orbit_v9,near,FL,160,-42.3,86.2,m1 paint body,-42.3,m1 paint body
+orbit_v9,near,FL,170,-49.5,28.4,m1 paint body,-49.5,m1 paint body
+orbit_v9,near,FL,180,-49.8,13.3,m1 paint body,-49.8,m1 paint body
+orbit_v9,near,FR,0,29.9,31.6,m16 black plastic liner,29.9,m16 black plastic liner
+orbit_v9,near,FR,10,29.9,66.6,m16 black plastic liner,29.9,m16 black plastic liner
+orbit_v9,near,FR,20,28.5,168.4,m16 black plastic liner,28.5,m16 black plastic liner
+orbit_v9,near,FR,30,28.1,191.7,m16 black plastic liner,27.2,m4 trim
+orbit_v9,near,FR,40,29.0,231.0,m16 black plastic liner,26.1,m4 trim
+orbit_v9,near,FR,50,29.8,329.5,m16 black plastic liner,10.1,m1 paint body
+orbit_v9,near,FR,60,29.6,344.8,m16 black plastic liner,-21.9,m1 paint body
+orbit_v9,near,FR,70,29.7,388.7,m16 black plastic liner,-34.8,m1 paint body
+orbit_v9,near,FR,80,29.5,392.5,m16 black plastic liner,6.5,m1 paint body
+orbit_v9,near,FR,90,29.7,402.5,m4 trim,22.2,m4 trim
+orbit_v9,near,FR,100,28.1,388.6,m16 black plastic liner,22.4,m4 trim
+orbit_v9,near,FR,110,24.0,360.4,m16 black plastic liner,22.5,m4 trim
+orbit_v9,near,FR,120,15.1,318.5,m1 paint body,15.1,m1 paint body
+orbit_v9,near,FR,130,-0.4,265.1,m1 paint body,-0.4,m1 paint body
+orbit_v9,near,FR,140,-14.8,205.9,m1 paint body,-14.8,m1 paint body
+orbit_v9,near,FR,150,-28.5,146.0,m1 paint body,-28.5,m1 paint body
+orbit_v9,near,FR,160,-42.3,86.2,m1 paint body,-42.3,m1 paint body
+orbit_v9,near,FR,170,-49.5,28.4,m1 paint body,-49.5,m1 paint body
+orbit_v9,near,FR,180,-49.8,13.3,m1 paint body,-49.8,m1 paint body
+orbit_v9,near,RL,0,-5.6,5.3,m1 paint body,-5.6,m1 paint body
+orbit_v9,near,RL,10,-4.3,32.2,m1 paint body,-4.3,m1 paint body
+orbit_v9,near,RL,20,1.0,97.7,m4 trim,1.0,m4 trim
+orbit_v9,near,RL,30,4.7,160.0,m1 paint body,4.7,m1 paint body
+orbit_v9,near,RL,40,10.5,220.4,m1 paint body,10.5,m1 paint body
+orbit_v9,near,RL,50,17.3,277.7,m1 paint body,17.3,m1 paint body
+orbit_v9,near,RL,60,22.9,324.9,m16 black plastic liner,22.9,m16 black plastic liner
+orbit_v9,near,RL,70,27.2,364.1,m16 black plastic liner,23.9,m4 trim
+orbit_v9,near,RL,80,28.7,389.2,m16 black plastic liner,23.8,m4 trim
+orbit_v9,near,RL,90,30.1,402.5,m16 black plastic liner,23.4,m4 trim
+orbit_v9,near,RL,100,30.1,400.4,m16 black plastic liner,23.6,m4 trim
+orbit_v9,near,RL,110,30.1,387.2,m16 black plastic liner,24.3,m4 trim
+orbit_v9,near,RL,120,29.7,330.5,m16 black plastic liner,24.4,m4 trim
+orbit_v9,near,RL,130,29.5,317.7,m16 black plastic liner,25.9,m4 trim
+orbit_v9,near,RL,140,28.5,232.1,m16 black plastic liner,26.9,m4 trim
+orbit_v9,near,RL,150,28.1,209.9,m16 black plastic liner,27.9,m4 trim
+orbit_v9,near,RL,160,29.1,168.7,m16 black plastic liner,29.1,m4 trim
+orbit_v9,near,RL,170,29.9,38.6,m16 black plastic liner,29.9,m16 black plastic liner
+orbit_v9,near,RL,180,29.9,32.8,m16 black plastic liner,29.9,m16 black plastic liner
+orbit_v9,near,RR,0,-5.6,5.3,m1 paint body,-5.6,m1 paint body
+orbit_v9,near,RR,10,-4.3,32.2,m1 paint body,-4.3,m1 paint body
+orbit_v9,near,RR,20,1.0,97.7,m4 trim,1.0,m4 trim
+orbit_v9,near,RR,30,4.7,160.0,m1 paint body,4.7,m1 paint body
+orbit_v9,near,RR,40,10.5,220.4,m1 paint body,10.5,m1 paint body
+orbit_v9,near,RR,50,17.3,277.7,m1 paint body,17.3,m1 paint body
+orbit_v9,near,RR,60,22.9,324.9,m16 black plastic liner,22.6,m4 trim
+orbit_v9,near,RR,70,27.2,364.1,m16 black plastic liner,23.8,m4 trim
+orbit_v9,near,RR,80,28.7,389.2,m16 black plastic liner,23.8,m4 trim
+orbit_v9,near,RR,90,30.1,402.5,m16 black plastic liner,23.4,m4 trim
+orbit_v9,near,RR,100,30.1,400.4,m16 black plastic liner,23.6,m4 trim
+orbit_v9,near,RR,110,30.1,387.2,m16 black plastic liner,24.3,m4 trim
+orbit_v9,near,RR,120,29.7,330.5,m16 black plastic liner,24.4,m4 trim
+orbit_v9,near,RR,130,29.5,317.7,m16 black plastic liner,25.9,m4 trim
+orbit_v9,near,RR,140,28.5,232.1,m16 black plastic liner,26.9,m4 trim
+orbit_v9,near,RR,150,28.1,209.9,m16 black plastic liner,27.9,m4 trim
+orbit_v9,near,RR,160,29.1,168.7,m16 black plastic liner,29.1,m4 trim
+orbit_v9,near,RR,170,29.9,38.6,m16 black plastic liner,29.9,m16 black plastic liner
+orbit_v9,near,RR,180,29.9,32.8,m16 black plastic liner,29.9,m16 black plastic liner
+orbit_v9,far,FL,0,29.5,30.0,m16 black plastic liner,29.5,m16 black plastic liner
+orbit_v9,far,FL,10,28.3,61.5,m16 black plastic liner,28.3,m16 black plastic liner
+orbit_v9,far,FL,20,27.9,159.7,m16 black plastic liner,27.9,m16 black plastic liner
+orbit_v9,far,FL,30,28.1,190.9,m16 black plastic liner,26.0,m4 trim
+orbit_v9,far,FL,40,29.0,234.8,m16 black plastic liner,24.1,m4 trim
+orbit_v9,far,FL,50,29.6,286.3,m16 black plastic liner,14.1,m1 paint body
+orbit_v9,far,FL,60,29.0,354.2,m1 paint body,-18.7,m1 paint body
+orbit_v9,far,FL,70,29.5,388.8,m16 black plastic liner,-39.5,m1 paint body
+orbit_v9,far,FL,80,29.5,389.6,m16 black plastic liner,6.5,m1 paint body
+orbit_v9,far,FL,90,28.4,400.8,m4 trim,20.2,m4 trim
+orbit_v9,far,FL,100,27.7,388.9,m1 paint body,20.2,m4 trim
+orbit_v9,far,FL,110,23.3,361.2,m16 black plastic liner,21.2,m4 trim
+orbit_v9,far,FL,120,15.0,318.4,m1 paint body,15.0,m1 paint body
+orbit_v9,far,FL,130,-0.8,263.8,m1 paint body,-0.8,m1 paint body
+orbit_v9,far,FL,140,-14.5,208.2,m1 paint body,-14.5,m1 paint body
+orbit_v9,far,FL,150,-28.5,146.1,m1 paint body,-28.5,m1 paint body
+orbit_v9,far,FL,160,-41.8,87.5,m1 paint body,-41.8,m1 paint body
+orbit_v9,far,FL,170,-49.1,34.8,m1 paint body,-49.1,m1 paint body
+orbit_v9,far,FL,180,-49.4,10.3,m1 paint body,-49.4,m1 paint body
+orbit_v9,far,FR,0,29.5,30.0,m16 black plastic liner,29.5,m16 black plastic liner
+orbit_v9,far,FR,10,28.3,61.5,m16 black plastic liner,28.3,m16 black plastic liner
+orbit_v9,far,FR,20,27.9,154.1,m16 black plastic liner,27.9,m16 black plastic liner
+orbit_v9,far,FR,30,28.1,190.9,m16 black plastic liner,26.0,m4 trim
+orbit_v9,far,FR,40,29.0,234.8,m16 black plastic liner,24.1,m4 trim
+orbit_v9,far,FR,50,29.5,305.4,m1 paint body,14.1,m1 paint body
+orbit_v9,far,FR,60,29.0,354.2,m1 paint body,-18.7,m1 paint body
+orbit_v9,far,FR,70,29.5,388.8,m16 black plastic liner,-39.5,m1 paint body
+orbit_v9,far,FR,80,29.5,389.6,m16 black plastic liner,6.5,m1 paint body
+orbit_v9,far,FR,90,28.4,400.8,m4 trim,20.2,m4 trim
+orbit_v9,far,FR,100,27.7,388.9,m1 paint body,20.2,m4 trim
+orbit_v9,far,FR,110,23.3,361.2,m16 black plastic liner,21.2,m4 trim
+orbit_v9,far,FR,120,15.0,318.5,m1 paint body,15.0,m1 paint body
+orbit_v9,far,FR,130,-0.9,263.8,m1 paint body,-0.9,m1 paint body
+orbit_v9,far,FR,140,-14.5,206.2,m1 paint body,-14.5,m1 paint body
+orbit_v9,far,FR,150,-28.3,146.7,m1 paint body,-28.3,m1 paint body
+orbit_v9,far,FR,160,-41.8,89.6,m1 paint body,-41.8,m1 paint body
+orbit_v9,far,FR,170,-49.0,32.3,m1 paint body,-49.0,m1 paint body
+orbit_v9,far,FR,180,-49.6,13.3,m1 paint body,-49.6,m1 paint body
+orbit_v9,far,RL,0,-5.9,6.2,m4 trim,-5.9,m4 trim
+orbit_v9,far,RL,10,-3.9,34.9,m1 paint body,-3.9,m1 paint body
+orbit_v9,far,RL,20,0.4,102.9,m4 trim,0.4,m4 trim
+orbit_v9,far,RL,30,4.3,160.7,m1 paint body,4.3,m1 paint body
+orbit_v9,far,RL,40,10.2,220.7,m1 paint body,10.2,m1 paint body
+orbit_v9,far,RL,50,17.4,278.6,m1 paint body,17.4,m1 paint body
+orbit_v9,far,RL,60,23.3,325.6,m1 paint body,21.5,m4 trim
+orbit_v9,far,RL,70,25.1,361.5,m16 black plastic liner,22.5,m4 trim
+orbit_v9,far,RL,80,27.9,389.6,m16 black plastic liner,21.9,m4 trim
+orbit_v9,far,RL,90,28.7,402.2,m16 black plastic liner,21.9,m4 trim
+orbit_v9,far,RL,100,28.9,396.3,m16 black plastic liner,22.1,m4 trim
+orbit_v9,far,RL,110,28.7,372.8,m16 black plastic liner,22.9,m4 trim
+orbit_v9,far,RL,120,28.5,331.4,m16 black plastic liner,23.2,m4 trim
+orbit_v9,far,RL,130,28.2,287.8,m16 black plastic liner,24.5,m4 trim
+orbit_v9,far,RL,140,26.9,263.1,m16 black plastic liner,25.8,m4 trim
+orbit_v9,far,RL,150,28.0,178.1,m16 black plastic liner,26.2,m4 trim
+orbit_v9,far,RL,160,28.1,167.4,m16 black plastic liner,28.1,m16 black plastic liner
+orbit_v9,far,RL,170,29.6,43.7,m16 black plastic liner,29.6,m16 black plastic liner
+orbit_v9,far,RL,180,29.7,34.6,m16 black plastic liner,29.7,m16 black plastic liner
+orbit_v9,far,RR,0,-5.9,6.2,m4 trim,-5.9,m4 trim
+orbit_v9,far,RR,10,-4.0,34.5,m1 paint body,-4.0,m1 paint body
+orbit_v9,far,RR,20,0.4,102.9,m4 trim,0.4,m4 trim
+orbit_v9,far,RR,30,4.3,160.7,m1 paint body,4.3,m1 paint body
+orbit_v9,far,RR,40,11.1,221.7,m1 paint body,11.1,m1 paint body
+orbit_v9,far,RR,50,17.5,278.6,m1 paint body,17.5,m1 paint body
+orbit_v9,far,RR,60,22.4,325.8,m16 black plastic liner,21.5,m4 trim
+orbit_v9,far,RR,70,25.3,362.3,m16 black plastic liner,22.5,m4 trim
+orbit_v9,far,RR,80,27.9,389.6,m16 black plastic liner,21.9,m4 trim
+orbit_v9,far,RR,90,28.7,402.2,m16 black plastic liner,21.9,m4 trim
+orbit_v9,far,RR,100,28.9,396.3,m16 black plastic liner,22.1,m4 trim
+orbit_v9,far,RR,110,28.7,372.8,m16 black plastic liner,22.9,m4 trim
+orbit_v9,far,RR,120,28.5,331.4,m16 black plastic liner,23.2,m4 trim
+orbit_v9,far,RR,130,28.2,287.8,m16 black plastic liner,24.5,m4 trim
+orbit_v9,far,RR,140,26.9,263.1,m16 black plastic liner,25.8,m4 trim
+orbit_v9,far,RR,150,28.0,178.1,m16 black plastic liner,26.2,m4 trim
+orbit_v9,far,RR,160,28.1,167.4,m16 black plastic liner,28.1,m16 black plastic liner
+orbit_v9,far,RR,170,29.6,43.7,m16 black plastic liner,29.6,m16 black plastic liner
+orbit_v9,far,RR,180,29.7,34.6,m16 black plastic liner,29.7,m16 black plastic liner
