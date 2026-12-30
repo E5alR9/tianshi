@@ -1914,16 +1914,37 @@ function chaseCamera(s,film=false,width=W,height=H){
  const follow=limit(m.x*.46+s.followX*.54-m.slip*.40,-t.width+1.51,t.width-1.51);
  const camD=m.d-far;
  const altitude=m.y+m.ramp;
- // Let the camera relinquish height on descent. Aim through the remaining
- // suspension travel so the rear bumper clears the instruments on touchdown.
- const lift=s.followH+.42*min(0,altitude-s.followH);
- let p=t.view(camD,follow,up+lift),b=t.view(m.d+12,m.x*.91,0),dy=s.followGrade;
- if(!film&&s.elapsed>0){
+ let p,b=t.view(m.d+12,m.x*.91,0),a;
+ if(film){
+  // Preserve the pre-existing shot/atlas camera exactly.
+  const lift=s.followH+.42*min(0,altitude-s.followH);
+  p=t.view(camD,follow,up+lift);
+ }else{
+  // Same world-space origin as the rendered classic/online car (carPose).
+  // The road behind sets the horizontal boom, NOT its height. An uphill,
+  // airborne or reconciled car retains its world-up offset immediately.
+  a=t.view(m.d,m.x,altitude+.009);
+  p=t.view(camD,follow);
+  // Point-to-point view clamps at the start; extend only the camera boom
+  // along the start tangent so a stationary starting car has room.
+  if(t.sprint&&camD<0){p.x+=p.s*camD;p.z+=p.c*camD}
+  p.y=a.y+up;
   const surface=rampContact(t,camD,follow).height;
-  p.y=max(p.y,t.view(camD).y+surface+.82)
+  p.y=max(p.y,t.view(camD,follow).y+surface+.82)
  }
  const y=atan2(b.x-p.x,b.z-p.z)+m.slip*.105;
- let pitch=dy-(narrow?.109:.061)+.78*atan2(altitude-lift,far);
+ let pitch;
+ if(film){
+  const lift=s.followH+.42*min(0,altitude-s.followH);
+  pitch=s.followGrade-(narrow?.109:.061)+.78*atan2(altitude-lift,far);
+ }else{
+  // Keep the rendered car's vertical anchor at the flat-road composition.
+  // Extra road/ramp clearance tilts toward the live car, rather than letting
+  // it fall below the HUD. Existing followX/zoom and shake remain unchanged.
+  const anchor=.45,depth=max(.55,(a.x-p.x)*sin(y)+(a.z-p.z)*cos(y));
+  const reference=atan2(anchor-up,far);
+  pitch=limit(-(narrow?.109:.061)+atan2(a.y+anchor-p.y,depth)-reference,-.65,.42);
+ }
 
  let focus=narrow?min(W*1.13,H*.87):min(W*.87,H*1.015);
  let horiz=(narrow?.525+.025*shift:.492+.021*shift)*H;

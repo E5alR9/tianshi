@@ -274,10 +274,31 @@ const online=(()=>{
   }else if(d.phase==='race'&&state==='loading'){if(activatePreparedRace(p,limit((d.startAt-now())*.001,0,3)))preparedRound=null}
  }
  const fields={6:'x',7:'v',8:'y',9:'slip',10:'rack',11:'lean',12:'ramp',13:'turbo',14:'drift',15:'heave',16:'climb',21:'burst',22:'lateral',23:'steering',24:'sliding',25:'rpm',26:'shift',27:'hit',28:'air'};
+ // Classic wire y/ramp are relative to the row's road position, not an
+ // absolute world altitude. Keep altitude coherent when distance is smoothed.
+ function remoteAltitude(s,c,a,b,k,lead){
+  const track=s.track,ground=track.view(c.d,c.x).y,support=rampContact(track,c.d,c.x).height;
+  if(!(a[28]>0||b[28]>0)||(k>=1&&!(b[28]>0))||(k<=0&&!(a[28]>0))){c.y=0;c.ramp=support;c.climb=0;c.air=0;return}
+  const wa=track.view(a[5],a[6]).y+a[8]+a[12],wb=track.view(b[5],b[6]).y+b[8]+b[12];
+  let height=mix(wa,wb,k);
+  if(b[28]>0&&lead>0)height+=b[16]*lead-.5*gravity*lead*lead;
+  const relative=height-ground;
+  if(relative<=support){c.y=0;c.ramp=support;c.climb=0;c.air=0;return}
+  c.y=relative;c.ramp=0;c.air=max(Number.EPSILON,mix(a[28],b[28],k)+lead);
+  c.climb=mix(a[16],b[16],k)-gravity*lead;
+ }
+ // v20 has nitroTier at 33 and a motion row at 34; pre-tier hosts nested
+ // the 33-field continuation at 33. Never interpret the numeric tier as a row.
+ function postMotionRow(row){
+  if(!row||row[2]==null)return null;
+  const modern=row[34],legacy=row[33];
+  if(Array.isArray(modern)&&modern.length===34)return modern;
+  return Array.isArray(legacy)&&legacy.length===33?legacy:null;
+ }
  function other(s,c,a,b,k,lead,dt,visibility,stamp,expiry){
   a=a||b;b=b||a;if(!b)return;
-  const post=Array.isArray(b[33])&&b[33].length===33&&b[2]!=null;
-  if(post){a=Array.isArray(a[33])&&a[33].length===33?a[33]:a;b=b[33]}
+  const continuation=postMotionRow(b),post=!!continuation;
+  if(post){a=postMotionRow(a)||a;b=continuation}
   if(c.netStamp!=null&&stamp-c.netStamp>expiry){c.netDistance=null;c.netAlpha=0}
   c.netStamp=stamp;
   if(!visibility){c.netAlpha=0;c.netDistance=null;return}
@@ -294,7 +315,7 @@ const online=(()=>{
   c.d=dist;
   for(const i in fields)c[fields[i]]=mix(a[i],b[i],k);
   c.gear=b[20];c.finish=b[2];c.braking=!!b[17];c.dnf=!!b[3];c.firing=c.turbo>.10;c.nitroTier=c.firing?(b[33]===2||b[33]===3?b[33]:1):0;
-  interpolateChassis(c,a,b,k,lead,dt)
+  remoteAltitude(s,c,a,b,k,lead);interpolateChassis(c,a,b,k,lead,dt)
  }
  // Use the cadence measured on this transport. Between sparse snapshots,
  // pulling a predicted car toward an old distance makes it move backwards.
@@ -318,6 +339,7 @@ const online=(()=>{
   const error=target-(s.laps*L+c.d),hard=!s.aligned||m[2]!=null;
   const weight=hard?1:1-exp(-dt*9);
   const correction=hard?error:limit(weight*error,-max(.8,c.v*.60)*dt,max(8,c.v*.75)*dt);
+  const oldWorld=s.track.view(c.d,c.x).y+c.y+c.ramp;
   const distance=limit(s.laps*L+c.d+correction,0,s.mode===3||room.postFinishVersion===1?Infinity:L);
   s.laps=s.mode===3||((s.lapsTarget||1)>1)?(s.mode===3?floor(distance/L):min((s.lapsTarget||1)-1,floor(distance/L))):0;c.d=distance-s.laps*L;
   c.raceDistance=m[2]!=null?(s.lapsTarget||1)*L:m[4]*L+m[5];c.lap=m[2]!=null?(s.lapsTarget||1):m[4];
@@ -325,7 +347,7 @@ const online=(()=>{
   if(s.mode===3)s.km=distance/1000;
   if(hard){
    for(const i in fields)c[fields[i]]=m[i];
-   c.gear=m[20];c.braking=!!m[17];interpolateChassis(c,m,m,1,0,0);
+   c.gear=m[20];c.braking=!!m[17];remoteAltitude(s,c,m,m,1,m[2]!=null?0:age);interpolateChassis(c,m,m,1,0,0);
    s.followX=c.x;s.followH=c.y*.78+c.ramp*.70;s.aligned=true
   }else{
    c.v=mix(c.v,speed,1-exp(-dt*(recentContact?18:5)));
@@ -341,6 +363,10 @@ const online=(()=>{
    const edge=s.track.width-1.25;
    const lateral=limit(m[6]+m[22]*age,-edge,edge);
    c.x+=limit((lateral-c.x)*weight,-16*dt,16*dt);
+   // Reconciliation is horizontal; retain absolute height in flight, update
+   // support if grounded. Do not apply stale relative y at a different grade.
+   const localRoad=s.track.view(c.d,c.x),support=rampContact(s.track,c.d,c.x).height;
+   if(c.air){const relative=oldWorld-localRoad.y;if(relative<=support&&c.climb<=c.v*localRoad.g){c.y=c.air=c.climb=0;c.ramp=support;}else{c.y=relative;c.ramp=0;}}else{c.ramp=support;c.y=0;}
    // Compare heights at the same instant. A grounded snapshot may precede
    // our takeoff. In flight the stored climb is relative to world elevation.
    if(m[28]>0){
@@ -480,7 +506,7 @@ const online=(()=>{
   const lead=limit((renderAt-b.ts)*.001,0,expiry*.001);
   if(s.onlinePostFinish){
    const self=s.me,finish=self.finish;
-   if(Array.isArray(m[33])&&m[33].length===33){
+   if(postMotionRow(m)){
     // The local car continues from its most recent prediction and follows
     // the newest authoritative continuation, not rivals' delayed view time.
     const prev=buffer.at(-2)?.byId.get(self.pid)||m;
