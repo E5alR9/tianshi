@@ -16,6 +16,8 @@ import arch_sweep as A
 
 ORIG_NEAR = "/workspace/tianshi/orbit-z/original/car9.bin"
 ORIG_FAR  = "/workspace/tianshi/orbit-z/original/far9.bin"
+M1_NEAR   = "/workspace/tianshi/orbit-z/wt-v10/candidates/orbit-z-m1/car9_m1_near.bin"
+M1_FAR    = "/workspace/tianshi/orbit-z/wt-v10/candidates/orbit-z-m1/far9_m1_far.bin"
 CAND_NEAR = "/workspace/tianshi/orbit-z/wt-v10/candidates/orbit-z-m2/car9_m2_near.bin"
 CAND_FAR  = "/workspace/tianshi/orbit-z/wt-v10/candidates/orbit-z-m2/far9_m2_far.bin"
 OUT_CSV   = "/workspace/tianshi/orbit-z/wt-v10/candidates/orbit-z-m2/sweep_orig_vs_m2.csv"
@@ -127,8 +129,10 @@ all_rows = []
 sym_summary = {}
 for lbl, pth in [
     ("orig_near", ORIG_NEAR),
+    ("m1_near",   M1_NEAR),
     ("m2_near",   CAND_NEAR),
     ("orig_far",  ORIG_FAR),
+    ("m1_far",    M1_FAR),
     ("m2_far",    CAND_FAR),
 ]:
     rows, sym = measure_bin(lbl, pth)

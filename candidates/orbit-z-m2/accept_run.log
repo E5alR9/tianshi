@@ -1,21 +1,21 @@
 == 1. Byte-identical rebuild from source (candidates/orbit-z-m1/car9_m1_near.bin) ==
 NEAR_REBUILD_IDENTICAL: PASS
 FAR_REBUILD_IDENTICAL: PASS
-0dfb7eade7aad32c01e544a68b452e47fd54d269eed92fa820f3d367bb463cd4  /workspace/tianshi/orbit-z/wt-v10/candidates/orbit-z-m2/car9_m2_near.bin
-2ac734526d5124956f83a190140a5244de88b22cc661cf241402f9f126ec59cc  /workspace/tianshi/orbit-z/wt-v10/candidates/orbit-z-m2/far9_m2_far.bin
+313c6f153afda8bc93fd9590839d3daaf30f3cf050529c1bd1046f2511667a4c  /workspace/tianshi/orbit-z/wt-v10/candidates/orbit-z-m2/car9_m2_near.bin
+32421346d9b9f08f8ae08e05fd20eb928877d89b21a0ca139d9e397ca079b993  /workspace/tianshi/orbit-z/wt-v10/candidates/orbit-z-m2/far9_m2_far.bin
 == 2. Format + role 12 + GPT 5 pitfalls check ==
 NEAR: {
-  verts: 57459,
-  headroom: 8077,
-  tris: 76317,
+  verts: 57528,
+  headroom: 8008,
+  tris: 76424,
   plate28: true,
   role12: { g5: 240, g6: 240, g7: 240, g8: 240 },
   pass: true
 }
 FAR: {
-  verts: 17631,
-  headroom: 47905,
-  tris: 25299,
+  verts: 17626,
+  headroom: 47910,
+  tris: 25297,
   plate28: true,
   role12: { g5: 74, g6: 74, g7: 74, g8: 74 },
   pass: true

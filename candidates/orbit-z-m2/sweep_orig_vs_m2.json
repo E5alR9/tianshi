@@ -3,33 +3,33 @@
   "comparison": {
     "near_g1": {
       "orig_static_coll": 9,
-      "cand_static_coll": 1,
+      "cand_static_coll": 0,
       "orig_static_mm": -129.73,
-      "cand_static_mm": -13.07,
+      "cand_static_mm": 0.27,
       "orig_travel_coll": 54,
-      "cand_travel_coll": 43,
+      "cand_travel_coll": 42,
       "orig_travel_mm": -164.41,
       "cand_travel_mm": -55.66,
       "no_worse": true
     },
     "near_g2": {
       "orig_static_coll": 9,
-      "cand_static_coll": 1,
+      "cand_static_coll": 0,
       "orig_static_mm": -129.73,
-      "cand_static_mm": -14.22,
+      "cand_static_mm": 0.7,
       "orig_travel_coll": 54,
-      "cand_travel_coll": 41,
+      "cand_travel_coll": 40,
       "orig_travel_mm": -164.41,
-      "cand_travel_mm": -56.63,
+      "cand_travel_mm": -55.72,
       "no_worse": true
     },
     "near_g3": {
       "orig_static_coll": 1,
       "cand_static_coll": 0,
       "orig_static_mm": -13.07,
-      "cand_static_mm": 0.0,
+      "cand_static_mm": 2.02,
       "orig_travel_coll": 6,
-      "cand_travel_coll": 5,
+      "cand_travel_coll": 4,
       "orig_travel_mm": -43.75,
       "cand_travel_mm": -37.25,
       "no_worse": true
@@ -38,60 +38,66 @@
       "orig_static_coll": 1,
       "cand_static_coll": 0,
       "orig_static_mm": -13.07,
-      "cand_static_mm": 0.0,
+      "cand_static_mm": 2.02,
       "orig_travel_coll": 6,
-      "cand_travel_coll": 5,
+      "cand_travel_coll": 4,
       "orig_travel_mm": -43.75,
       "cand_travel_mm": -37.26,
       "no_worse": true
     },
     "far_g1": {
       "orig_static_coll": 9,
-      "cand_static_coll": 9,
+      "cand_static_coll": 0,
       "orig_static_mm": -129.73,
-      "cand_static_mm": -21.94,
+      "cand_static_mm": 0.25,
       "orig_travel_coll": 54,
-      "cand_travel_coll": 54,
+      "cand_travel_coll": 42,
       "orig_travel_mm": -164.41,
-      "cand_travel_mm": -64.54,
+      "cand_travel_mm": -55.68,
       "no_worse": true
     },
     "far_g2": {
       "orig_static_coll": 9,
-      "cand_static_coll": 9,
+      "cand_static_coll": 0,
       "orig_static_mm": -129.73,
-      "cand_static_mm": -22.19,
+      "cand_static_mm": 0.68,
       "orig_travel_coll": 54,
-      "cand_travel_coll": 53,
+      "cand_travel_coll": 40,
       "orig_travel_mm": -164.41,
-      "cand_travel_mm": -64.81,
+      "cand_travel_mm": -55.74,
       "no_worse": true
     },
     "far_g3": {
       "orig_static_coll": 1,
-      "cand_static_coll": 1,
+      "cand_static_coll": 0,
       "orig_static_mm": -12.21,
-      "cand_static_mm": -6.01,
+      "cand_static_mm": 2.0,
       "orig_travel_coll": 6,
-      "cand_travel_coll": 6,
+      "cand_travel_coll": 4,
       "orig_travel_mm": -45.3,
-      "cand_travel_mm": -43.28,
+      "cand_travel_mm": -37.27,
       "no_worse": true
     },
     "far_g4": {
       "orig_static_coll": 1,
-      "cand_static_coll": 1,
+      "cand_static_coll": 0,
       "orig_static_mm": -12.21,
-      "cand_static_mm": -6.01,
+      "cand_static_mm": 2.0,
       "orig_travel_coll": 6,
-      "cand_travel_coll": 6,
+      "cand_travel_coll": 4,
       "orig_travel_mm": -45.3,
-      "cand_travel_mm": -43.29,
+      "cand_travel_mm": -37.28,
       "no_worse": true
     }
   },
   "lr_symmetry": {
     "orig_near": {
+      "front_wheel_x_diff_mm": 0.0,
+      "rear_wheel_x_diff_mm": 0.0,
+      "front_caliper_sym": true,
+      "rear_caliper_sym": true
+    },
+    "m1_near": {
       "front_wheel_x_diff_mm": 0.0,
       "rear_wheel_x_diff_mm": 0.0,
       "front_caliper_sym": true,
@@ -104,6 +110,12 @@
       "rear_caliper_sym": true
     },
     "orig_far": {
+      "front_wheel_x_diff_mm": 0.0,
+      "rear_wheel_x_diff_mm": 0.0,
+      "front_caliper_sym": true,
+      "rear_caliper_sym": true
+    },
+    "m1_far": {
       "front_wheel_x_diff_mm": 0.0,
       "rear_wheel_x_diff_mm": 0.0,
       "front_caliper_sym": true,

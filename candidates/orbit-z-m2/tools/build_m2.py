@@ -244,11 +244,17 @@ def decimate_wheel_clean(ob, ratio):
     for gi in (1, 2, 3, 4):
         if ob.name.startswith(GROUP_NAMES[gi]):
             g = gi; break
-    wc = WHEEL_CENTERS[g]
+    ax_f, ax_r, ax_rad = struct.unpack_from('<fff', header, 8)
+    wc = Vector((WHEEL_CENTERS[g].x, -ax_f if g in (1, 2) else ax_r, ax_rad))
     locked = set()
     is_tire = ('__m10_' in ob.name) or ('__m5_' in ob.name)
+    orig_r_max = 0.0
+    orig_x_min, orig_x_max = 1e9, -1e9
     for v in bm.verts:
         r = math.hypot(v.co.y - wc.y, v.co.z - wc.z)
+        if r > orig_r_max: orig_r_max = r
+        if v.co.x < orig_x_min: orig_x_min = v.co.x
+        if v.co.x > orig_x_max: orig_x_max = v.co.x
         if is_tire and r > 0.3695:
             locked.add(v.index)
     bm.free()
@@ -267,6 +273,17 @@ def decimate_wheel_clean(ob, ratio):
     deps = bpy.context.evaluated_depsgraph_get()
     ev = ob.evaluated_get(deps)
     new_me = bpy.data.meshes.new_from_object(ev)
+    if is_tire and orig_r_max > 0.0:
+        for v in new_me.vertices:
+            dy = v.co.y - wc.y
+            dz = v.co.z - wc.z
+            r = math.hypot(dy, dz)
+            if r > orig_r_max:
+                sc = orig_r_max / r
+                v.co.y = wc.y + dy * sc
+                v.co.z = wc.z + dz * sc
+            if v.co.x < orig_x_min: v.co.x = orig_x_min
+            elif v.co.x > orig_x_max: v.co.x = orig_x_max
     new_me.polygons.foreach_set('use_smooth', [True]*len(new_me.polygons))
     new_me.validate(verbose=False)
     new_me.update()
@@ -520,10 +537,10 @@ for side in (-1.0, 1.0):
     add_shut_line(bm_seam, [(side*1.08, -0.94 + 0.04*math.sin((k/13.0)*math.pi), 0.17 + (k/13.0)*0.55) for k in range(14)])
     add_shut_line(bm_seam, [(side*1.08, 0.52 + 0.14*((k/15.0)**1.3), 0.17 + (k/15.0)*0.72) for k in range(16)])
 
-hood_pts = [(-0.56+0.04*(k/9.0), -1.36-(k/9.0)*0.68, 0.90) for k in range(10)]
-hood_pts += [(-0.52+(k/11.0)*1.04, -2.04-0.04*math.sin((k/11.0)*math.pi), 0.65) for k in range(1, 12)]
-hood_pts += [(0.52+0.04*(k/9.0), -2.04+(k/9.0)*0.68, 0.90) for k in range(1, 10)]
-add_shut_line(bm_seam, hood_pts)
+hood_pts = [(-0.56+0.04*(k/19.0), -1.36-(k/19.0)*0.68, 0.90) for k in range(20)]
+hood_pts += [(-0.52+(k/23.0)*1.04, -2.04-0.04*math.sin((k/23.0)*math.pi), 0.65) for k in range(1, 24)]
+hood_pts += [(0.52+0.04*(k/19.0), -2.04+(k/19.0)*0.68, 0.90) for k in range(1, 20)]
+add_shut_line(bm_seam, hood_pts, width=0.0046, offset_out=0.0028, depth_in=0.0018)
 
 deck_pts = [(-0.56+0.03*(k/11.0), 0.68+(k/11.0)*1.34, 1.08) for k in range(12)]
 deck_pts += [(-0.53+(k/11.0)*1.06, 2.02+0.03*math.sin((k/11.0)*math.pi), 1.02) for k in range(1, 12)]
@@ -917,6 +934,101 @@ def save_private_with_closed_panels(tag, body_ob):
     return panel_report
 
 # Export NEAR .bin (unified seamless body) and save PRIVATE near .blend/.glb (with detachable closed panels)
+
+def fix_inner_arch_static_clearance(objs_dict, lod_label, target_margin=0.0030):
+    """
+    Surgical local inner wheel-arch liner/lip static-clearance fix:
+    - Front (g1, g2): touches ONLY hidden inner wheel-well vertices (|x| < 0.82) that encroach
+      on the static swept tire cylinder (+-0.52 rad + Ackermann 42.22 deg), pushing them inboard
+      (toward car centerline x=0) so outer arch line/mouth is 100% untouched.
+    - Rear (g3, g4): touches ONLY inner-folded rear lip/liner vertices within target_margin
+      of the static rear tire (0 deg), pushing them strictly horizontally (+Y/-Y away from hub)
+      without raising the arch line or opening the arch mouth.
+    Never moves wheel centers, never changes tire diameter, never changes header/ride height.
+    """
+    ax_f, ax_r, ax_rad = struct.unpack_from('<fff', header, 8)
+    L = ax_f + ax_r
+    cyls = {}
+    for g in (1, 2, 3, 4):
+        ob_t = objs_dict.get((g, 10))
+        pts = [v.co for v in ob_t.data.vertices]
+        hy = -ax_f if g in (1, 2) else ax_r
+        hz = ax_rad
+        xlo = min(p.x for p in pts); xhi = max(p.x for p in pts)
+        hx = 0.5 * (xlo + xhi); hw = 0.5 * (xhi - xlo)
+        R = max(math.hypot(p.y - hy, p.z - hz) for p in pts)
+        cyls[g] = dict(hx=hx, hy=hy, hz=hz, hw=hw, R=R)
+    track = abs(cyls[2]['hx'] - cyls[1]['hx'])
+    ack_in = math.atan(L / (L / math.tan(0.52) - track))
+    front_steers = [(-ack_in + 2.0 * ack_in * k / 24.0) for k in range(25)]
+
+    # Extra chord buffer for inner front well so long triangles cannot clip cylinder corner
+    front_x_buf = target_margin + 0.0085
+    front_r_buf = target_margin + 0.0040
+
+    stats = {"lod": lod_label, "target_margin_mm": round(target_margin*1000, 2), "by_mat": {}, "total_verts_moved": 0, "max_disp_mm": 0.0}
+    for (g, m), ob in sorted(objs_dict.items()):
+        if g != 0 or m == 28:
+            continue
+        me = ob.data
+        for v in me.vertices:
+            orig_co = v.co.copy()
+            co = v.co.copy()
+            for _it in range(10):
+                changed = False
+                for wg in (1, 2, 3, 4):
+                    c = cyls[wg]
+                    if abs(co.y - c['hy']) > c['R'] + 0.25 or abs(co.x - c['hx']) > c['R'] + 0.25:
+                        continue
+                    if wg <= 2:
+                        # ONLY hidden inner front wheel well (|x| < 0.82); NEVER outer arch lip!
+                        if abs(co.x) >= 0.82:
+                            continue
+                        for yaw in front_steers:
+                            cs, sn = math.cos(yaw), math.sin(yaw)
+                            dx = co.x - c['hx']; dy = co.y - c['hy']; dz = co.z - c['hz']
+                            lx = cs * dx + sn * dy
+                            ly = -sn * dx + cs * dy
+                            lz = dz
+                            r_cyl = math.hypot(ly, lz)
+                            if abs(lx) < c['hw'] + front_x_buf and r_cyl < c['R'] + front_r_buf:
+                                # Push strictly inboard in world X (toward x=0): dlx/dx = cs > 0
+                                need_lx = (c['hw'] + front_x_buf) - abs(lx) + 0.0005
+                                step_x = need_lx / max(abs(cs), 0.5)
+                                co.x += (-step_x if co.x > 0 else step_x)
+                                changed = True
+                    else:
+                        # Rear wheel (0 deg): ONLY inner rear lip/liner within rear_margin
+                        rear_m = target_margin + 0.0022
+                        dx = co.x - c['hx']; dy = co.y - c['hy']; dz = co.z - c['hz']
+                        r_cyl = math.hypot(dy, dz)
+                        if abs(dx) < c['hw'] + rear_m and r_cyl < c['R'] + rear_m:
+                            need_r = (c['R'] + rear_m) - r_cyl + 0.0005
+                            # Push horizontally along Y away from hub (never raising arch top Z)
+                            if abs(dy) > 0.05:
+                                co.y += math.copysign(need_r / max(abs(dy)/max(r_cyl,1e-6), 0.5), dy)
+                            elif r_cyl > 1e-6:
+                                co.y += (dy / r_cyl) * need_r
+                                if co.z < 0.65:
+                                    co.z += (dz / r_cyl) * need_r
+                            changed = True
+                if not changed:
+                    break
+            disp = (co - orig_co).length
+            if disp > 1e-6:
+                v.co = co
+                dmm = disp * 1000.0
+                mk = f"m{m}"
+                ent = stats["by_mat"].setdefault(mk, {"verts": 0, "max_disp_mm": 0.0})
+                ent["verts"] += 1
+                if dmm > ent["max_disp_mm"]: ent["max_disp_mm"] = round(dmm, 2)
+                stats["total_verts_moved"] += 1
+                if dmm > stats["max_disp_mm"]: stats["max_disp_mm"] = round(dmm, 2)
+        me.update()
+    print(f"ARCH_STATIC_FIX [{lod_label}]: moved={stats['total_verts_moved']} verts, max_disp={stats['max_disp_mm']:.2f}mm, by_mat={stats['by_mat']}")
+    return stats
+
+near_arch_fix = fix_inner_arch_static_clearance(objs, "near", target_margin=0.0028)
 near_v, near_t = export_bin_from_objs(OUT_NEAR_BIN, objs, keep_src_groups=(1, 2, 3, 4))
 assert near_v <= 62535, f"NEAR verts {near_v} exceeds 62535!"
 near_panel_report = save_private_with_closed_panels("near", objs[(0, 1)])
@@ -963,11 +1075,12 @@ for (g, m), ob in sorted(objs.items()):
         # Sculpted caliper LOD from M2 near caliper (~65 verts each)
         decimate_locked(ob, 0.28, lock_arch=False, lock_boundary=False, lock_bbox_extremes=False)
 
+far_arch_fix = fix_inner_arch_static_clearance(objs, "far", target_margin=0.0032)
 far_v, far_t = export_bin_from_objs(OUT_FAR_BIN, objs, keep_src_groups=())
 far_panel_report = save_private_with_closed_panels("far", objs[(0, 1)])
 
 if PRIV_DIR and PRIV_DIR != "-":
     with open(os.path.join(PRIV_DIR, "panels_report.json"), "w") as fp:
-        json.dump({"near": near_panel_report, "far": far_panel_report, "interior_glass_min_mm": round(min_glass_dist*1000, 2)}, fp, indent=2)
+        json.dump({"near": near_panel_report, "far": far_panel_report, "interior_glass_min_mm": round(min_glass_dist*1000, 2), "arch_fix": {"near": near_arch_fix, "far": far_arch_fix}}, fp, indent=2)
 
 print(f"DONE M2 BUILD: near=({near_v}v, {near_t}t), far=({far_v}v, {far_t}t)")
