@@ -36,7 +36,7 @@ v8 只保留原頂點並外加零組件，與原版幾乎看不出差別；v9 �
 
 ## 4. 檔案路徑（`/workspace/tianshi/orbit-z/v9/`）
 - 遊戲二進位檔：`car9_v9_near.bin`、`far9_v9_far.bin`
-- 模型檔：`orbit-z_v9_near.blend`、`orbit-z_v9_near.glb`、`orbit-z_v9_far.blend`、`orbit-z_v9_far.glb`
+- 模型檔：`orbit-z_v9_near.blend`、`orbit-z_v9_near.glb`、`orbit-z_v9_far.blend`、`orbit-z_v9_far.glb`（GLB 已移到私人交接資料夾 /workspace/tianshi/private-handoff/orbit-z/v9/，不在公開 repo；rebuild_v9.py 可重新匯出）
 - 前後對照圖：`compare_front34.png`、`compare_rear34.png`、`compare_side.png`、`compare_nose.png`、`compare_arch_front.png`、`compare_tail.png`、`compare_door.png`、`compare_far_front34.png`
 - 遊戲內截圖：`ingame_orbitz_garage.png`、`ingame_orbitz_garage_rear.png`
 - 驗證 JSON：`validate_near.json`、`validate_far.json`
