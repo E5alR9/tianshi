@@ -706,32 +706,37 @@ def build_far_from_near(pos, nrm, role, grp, idx, orig_plate_raw):
 
 
 def recess_inner_wheelhouse_liners(pos, role, grp):
-    """Recess ONLY inner dark wheelhouse liner (role 5) inside wheel wells to clear steering & bump
-    WITHOUT touching a single outer painted fender or arch-lip vertex (role 1)."""
+    """Recess ONLY inner wheelhouse / trim / underbody-floor parts (role 4, 5) around all 4 wheel wells
+    WITHOUT moving a single outer painted fender / arch-lip vertex (role 1) and without adding open edges."""
     p = pos.copy()
-    is_r5 = (grp == 0) & (role == 5)
+    is_inner = (grp == 0) & np.isin(role, [4, 5])
+    # 1) Pull inner wheelhouse dome & walls (role 4 & 5) clear of tire sweep envelope
     for hy, x_outer, x_in_target, r_target, z_cap in [
-        (-1.325, 0.875, 0.565, 0.435, 0.745),  # Front wells: clear full 34.95 deg Ackermann + bump
-        ( 1.325, 0.865, 0.585, 0.425, 0.775),  # Rear wells: clear 305 mm tire + bump
+        (-1.325, 0.895, 0.500, 0.465, 0.805),
+        ( 1.325, 0.895, 0.530, 0.460, 0.820),
     ]:
         dy = p[:, 1] - hy
         dz = p[:, 2] - 0.345
         r = np.hypot(dy, dz)
         ax = np.abs(p[:, 0])
-        sel = is_r5 & (r < 0.46) & (r > 0.05) & (ax > 0.50) & (ax < x_outer)
+        sel = is_inner & (r < 0.49) & (r > 0.05) & (ax > 0.45) & (ax < x_outer)
         idx = np.flatnonzero(sel)
-        if len(idx) == 0:
-            continue
-        # Smooth blend: 0 at outer arch seam (|x| == x_outer), 1 deeper inside wheelhouse
-        wx = np.clip((x_outer - ax[idx]) / 0.06, 0.0, 1.0)
-        # 1) Pull inner wheelhouse wall inboard for steering / 305mm tire clearance
-        new_ax = ax[idx] - wx * np.clip(ax[idx] - x_in_target, 0.0, 0.14)
-        p[idx, 0] = np.sign(p[idx, 0]) * new_ax
-        # 2) Expand radial clearance inside wheelhouse (capped below outer fender z_cap)
-        dr = wx * np.clip(r_target - r[idx], 0.0, 0.075)
-        scale = (r[idx] + dr) / r[idx]
-        p[idx, 1] = hy + dy[idx] * scale
-        p[idx, 2] = np.minimum(0.345 + dz[idx] * scale, z_cap)
+        if len(idx):
+            wx = np.clip((x_outer - ax[idx]) / 0.04, 0.0, 1.0)
+            dr = wx * np.clip(r_target - r[idx], 0.0, 0.14)
+            scale = (r[idx] + dr) / r[idx]
+            p[idx, 1] = hy + dy[idx] * scale
+            p[idx, 2] = np.minimum(0.345 + dz[idx] * scale, z_cap)
+            new_ax = ax[idx] - wx * np.clip(ax[idx] - x_in_target, 0.0, 0.35)
+            p[idx, 0] = np.sign(p[idx, 0]) * new_ax
+
+    # 2) Narrow the giant flat underbody floor box (role 5, z in [0.09, 0.16], |x|~0.605, y~+-2.08)
+    #    from +-0.605 m to +-0.520 m so steered front tire (+-34.95 deg Ackermann) clears completely
+    #    across all droop & rest poses (eliminates the -62.88 mm underbody collision!)
+    underbody_box = (grp == 0) & (role == 5) & (p[:, 2] > 0.09) & (p[:, 2] < 0.16) & (np.abs(p[:, 0]) > 0.59) & (np.abs(p[:, 0]) < 0.62)
+    uidx = np.flatnonzero(underbody_box)
+    if len(uidx):
+        p[uidx, 0] = np.sign(p[uidx, 0]) * 0.520
     return p
 
 def main():

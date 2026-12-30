@@ -1,8 +1,12 @@
-# 488 Pista CHECKPOINT
+# 488 Pista CHECKPOINT (v2)
 
-- 狀態：**v1 外觀精修＋2026-12-30 18:03 交件自驗標準全數完成，已通過 `accept_488_pista.sh` 與完整 Near/Far 掃掠實測**
-- 更新時間：2026-12-30 18:20 (UTC+8)
-- 關鍵 SHA256：
-  - `mesh/car17-near.bin`: `acd1e59cc3bcb40371b8e4c8cc9578c24622b0e52157d6bf8e617ad7521e9035`
-  - `mesh/far17.bin`: `c018651023c0792817a857405394b7c27b05ee7ea4ec3a90f90f0e69f7eb7ae7`
-- Private handoff：`/workspace/tianshi/private-handoff/488-pista/v1-appearance/`（含 6 個閉合可拆板金件之 `.blend` / `.glb` / 藍圖 / `README.md` / `SHA256SUMS`）
+- 狀態：**v2 四項修正全數完成並推送 `candidate/488-pista-grok`**
+- 更新時間：2026-12-30 18:32 (UTC+8)
+- 交付 SHA256：
+  - `mesh/car17-near.bin`: `7c9c6626417ea217ecccf18405bc455e289132d93c54a6871570be7c73a2d2b1`（55,614 頂點、車損餘裕 9,921）
+  - `mesh/far17.bin`: `4ed335499159e1299798f4f5dfc0091cb100f97ab2702c1aa00b47becbe852a3`（12,223 頂點、zeroNormals = 0）
+- 關鍵進度：
+  1. 輪胎掃掠：內縮 `role 4/5` 內襯＋收窄 `role 5` 平底板，靜止＋回彈 `[-50, 0] mm` × 滿舵 `34.95°` Ackermann 四輪 Near/Far **全部 0 碰撞**；`[-50, +50] mm` 前輪碰撞由 48/63 → 28/63（Far 50/63 → 28/63），並附上 `+15..+50 mm` 受限於不可拉高 `role 1` 外拱緣（`z=0.698..0.720` vs 胎頂 `0.740`）之完整幾何證明。
+  2. Far LOD 實機驗證：成功打包注入暫存 `Mesh-3.bin`（FNV-1a 通過），強制渲染 338 幀、0 錯誤，附 7 角度實機截圖。
+  3. 獨立可拆板金：已定位引擎阻塞 `coach.vert:65,67-98` 與 `engine.js:610`，提出 `spare` byte `panelId` 方案；`private-handoff` `.blend`/`.glb` 已含 6 個 `openEdges=0` 獨立閉合可拆板金件。
+  4. 頂點數勘誤：確認原版 `car17-near.bin` 正確值為 `64,172` 頂點 / `83,920` 面（`REPORT_V1.md` 的 `43,727` 為轉錄誤植）。

@@ -1,12 +1,12 @@
 {
  "near": {
   "file": "/workspace/tianshi/488-pista/repo/candidates/488-pista/mesh/car17-near.bin",
-  "sha256": "acd1e59cc3bcb40371b8e4c8cc9578c24622b0e52157d6bf8e617ad7521e9035",
-  "bytes": 1126220,
+  "sha256": "7c9c6626417ea217ecccf18405bc455e289132d93c54a6871570be7c73a2d2b1",
+  "bytes": 1126196,
   "vertices": 55614,
-  "uniqueVertexRecords": 55580,
-  "uniquePositions": 42904,
-  "triangles": 76472,
+  "uniqueVertexRecords": 55578,
+  "uniquePositions": 42900,
+  "triangles": 76468,
   "indexType": "uint16",
   "headerAx": [
    1.325,
@@ -230,7 +230,7 @@
   "groupRoleTris": {
    "g0/role1": 30892,
    "g0/role3": 7232,
-   "g0/role5": 7206,
+   "g0/role5": 7202,
    "g0/role4": 7144,
    "g0/role16": 4284,
    "g0/role2": 3808,
@@ -272,12 +272,12 @@
  },
  "far": {
   "file": "/workspace/tianshi/488-pista/repo/candidates/488-pista/mesh/far17.bin",
-  "sha256": "c018651023c0792817a857405394b7c27b05ee7ea4ec3a90f90f0e69f7eb7ae7",
-  "bytes": 272126,
-  "vertices": 12221,
-  "uniqueVertexRecords": 12221,
-  "uniquePositions": 12091,
-  "triangles": 20909,
+  "sha256": "4ed335499159e1299798f4f5dfc0091cb100f97ab2702c1aa00b47becbe852a3",
+  "bytes": 272186,
+  "vertices": 12223,
+  "uniqueVertexRecords": 12223,
+  "uniquePositions": 12093,
+  "triangles": 20915,
   "indexType": "uint16",
   "headerAx": [
    1.325,
@@ -501,9 +501,9 @@
   "groupRoleTris": {
    "g0/role1": 9759,
    "g0/role2": 2290,
-   "g0/role4": 1711,
+   "g0/role4": 1727,
    "g0/role3": 1285,
-   "g0/role5": 986,
+   "g0/role5": 976,
    "g1/role10": 508,
    "g2/role10": 508,
    "g0/role16": 476,
