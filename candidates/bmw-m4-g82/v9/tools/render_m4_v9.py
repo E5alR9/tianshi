@@ -20,10 +20,9 @@ VIEWS = [
     ('interior_passenger', (-0.34,  0.14, 0.96), ( 0.28, -0.26, 0.80), 21),
     ('shifter',            ( 0.07,  0.13, 0.97), ( 0.00, -0.09, 0.745), 42),
     ('front_34',           (-3.35, -4.55, 1.45), ( 0.00, -0.10, 0.55), 42),
-    # extra audit views (not required deliverables): rear cabin looking forward, opposite front 3/4, rear 3/4
-    ('audit_rear_cabin',   ( 0.05,  1.25, 1.12), ( 0.00, -0.55, 0.80), 18),
-    ('audit_front_34_r',   ( 3.35, -4.55, 1.45), ( 0.00, -0.10, 0.55), 42),
-    ('audit_rear_34',      (-3.45,  4.65, 1.52), ( 0.00,  0.05, 0.58), 42),
+    ('low_front_34',       ( 1.75, -4.45, 0.68), ( 0.05, -0.85, 0.62), 38),
+    ('side',               ( 6.20,  0.00, 0.72), ( 0.00,  0.00, 0.72), 68),
+    ('rear_34',            (-3.45,  4.65, 1.52), ( 0.00,  0.05, 0.62), 42),
 ]
 
 def render_blend(blend_path: Path, prefix: str, renders_dir: Path):
@@ -122,7 +121,7 @@ def load_rgba_u8(path: Path):
     return np.clip(np.rint(px[::-1] * 255.0), 0, 255).astype(np.uint8)
 
 for variant in (['stock', 'widebody'] if requested == 'all' else [requested]):
-    BEFORE_BLEND = Path('/workspace/tianshi/private-handoff/bmw-m4-g82/v8') / variant / 'G82-v7.blend'
+    BEFORE_BLEND = Path('/workspace/tianshi/private-handoff/bmw-m4-g82/v8') / variant / 'G82-v8.blend'
     AFTER_BLEND = PRIVATE / variant / 'G82-v9.blend'
     RENDERS = HERE.parent / variant / 'renders'
     RENDERS.mkdir(parents=True, exist_ok=True)

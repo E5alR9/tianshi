@@ -192,13 +192,13 @@ FENDER_REAR = .477 if WIDE else .452
 CROWN_FRONT = .478 if WIDE else .459
 CROWN_REAR = .478 if WIDE else .450
 
-# Plan-view body width with softer sculpted front/rear bumper corner taper
-W = [(FRONT, .808), (-2.26, .880), (-1.94, .913), (YF, .9435), (-1.15, .929), (-.75, .894),
-     (-.08, .892), (.56, .902), (.86, .921), (YR, .9435), (1.83, .933), (2.16, .902), (REAR, .825)]
-S = [(FRONT, .745), (-2.23, .785), (-1.91, .823), (YF, .889), (-1.12, .918), (-.62, .947),
-     (.05, .930), (.56, .946), (YR, .970), (1.83, .945), (2.15, .893), (REAR, .855)]
-C = [(FRONT, .746), (-2.23, .780), (-1.92, .818), (YF, .848), (-1.05, .901), (-.62, .951),
-     (.84, .972), (1.32, .966), (1.85, .938), (2.20, .892), (REAR, .856)]
+# v9: OEM blueprint-calibrated width (1887 mm excl. mirrors), hood, beltline & rear deck heights (arch(y) untouched)
+W = [(FRONT, .795), (-2.26, .868), (-1.94, .904), (YF, .934), (-1.15, .920), (-.75, .886),
+     (-.08, .884), (.56, .894), (.86, .913), (YR, .934), (1.83, .922), (2.16, .882), (REAR, .785)]
+S = [(FRONT, .748), (-2.23, .795), (-1.91, .850), (YF, .916), (-1.12, .946), (-.82, .964),
+     (-.30, .925), (.20, .942), (.70, .975), (YR, 1.045), (1.84, 1.048), (2.15, 1.018), (REAR, .985)]
+C = [(FRONT, .750), (-2.23, .792), (-1.92, .846), (YF, .895), (-1.10, .945), (-.82, .968),
+     (.84, 1.005), (1.32, 1.048), (1.84, 1.048), (2.20, 1.018), (REAR, .988)]
 
 def stockw(y): return interp(y, W)
 def flare(y):
@@ -600,30 +600,33 @@ for sg in [-1, 1]:
     SIDE_RANGES.append((sg, side_start, len(B.v)))
 
     def hood(u, v):
-        y = FRONT + 1.777 * u; x = w(y) * v
-        ridge = .040 * exp(-((abs(x) - (.29 + .10 * u)) / .112)**4) * sin(pi * u)**2
-        indent = -.014 * exp(-((abs(x) - (.165 + .055 * u)) / .056)**2) * sin(pi * min(1, u * 1.12))**2
-        center = .014 * exp(-(x / .26)**6) * sin(pi * u)**2
-        return sg * x, warp(y, x, 1), topline(y, x) + ridge + indent + center
+        # v9: hood ends at blueprint A-pillar base y = -0.820 (span 1.577 m from FRONT=-2.397)
+        # Sculpted twin G82 powerdome creases fanning from kidney tops (x=0.20) to A-pillars (x=0.38)
+        y = FRONT + 1.577 * u; x = w(y) * v
+        env = sin(pi * u)**1.5
+        ridge = .034 * exp(-((abs(x) - (.22 + .16 * u)) / .075)**2) * env
+        trough = -.020 * exp(-((abs(x) - (.11 + .08 * u)) / .055)**2) * sin(pi * min(1, u * 1.08))**1.6
+        fender_hum = .018 * exp(-((abs(x) - (.56 + .06 * u)) / .16)**2) * env
+        return sg * x, warp(y, x, 1), topline(y, x) + ridge + trough + fender_hum
 
     B.grid(hood, 87, 44, 1, (0, 0, 1))
-    B.grid(lambda u, v: tuple((1 - v) * a + v * b for a, b in zip(hood(u, 1), side(FRONT + 1.777 * u, 1, sg))), 76, 6, 1, (sg, 0, 1))
+    B.grid(lambda u, v: tuple((1 - v) * a + v * b for a, b in zip(hood(u, 1), side(FRONT + 1.577 * u, 1, sg))), 76, 6, 1, (sg, 0, 1))
 
     def belt(u, v):
-        y = -.620 + 2.18 * u
-        inner = interp(y, [(-.62, .718), (-.22, .688), (.48, .688), (1.06, .660), (1.56, .622)])
+        y = -.820 + 2.660 * u
+        inner = interp(y, [(-.82, .722), (-.35, .688), (.48, .686), (1.15, .658), (1.84, .615)])
         x = inner + (w(y) - inner) * v
         return sg * x, warp(y, x, 1), topline(y, x)
 
     B.grid(belt, 96, 18, 1, (0, 0, 1))
-    B.grid(lambda u, v: tuple((1 - v) * a + v * b for a, b in zip(belt(u, 1), side(-.62 + 2.18 * u, 1, sg))), 88, 6, 1, (sg, 0, 1))
+    B.grid(lambda u, v: tuple((1 - v) * a + v * b for a, b in zip(belt(u, 1), side(-.820 + 2.660 * u, 1, sg))), 88, 6, 1, (sg, 0, 1))
 
     def deck(u, v):
-        y = 1.56 + (REAR - 1.56) * u; x = w(y) * v
+        y = 1.840 + (REAR - 1.840) * u; x = w(y) * v
         return sg * x, warp(y, x, 1), topline(y, x)
 
-    B.grid(deck, 48, 39, 1, (0, 0, 1))
-    B.grid(lambda u, v: tuple((1 - v) * a + v * b for a, b in zip(deck(u, 1), side(1.56 + (REAR - 1.56) * u, 1, sg))), 48, 6, 1, (sg, 0, 1))
+    B.grid(deck, 40, 39, 1, (0, 0, 1))
+    B.grid(lambda u, v: tuple((1 - v) * a + v * b for a, b in zip(deck(u, 1), side(1.840 + (REAR - 1.840) * u, 1, sg))), 40, 6, 1, (sg, 0, 1))
 
     # Exact OEM arch lip + wheelhouse liner
     for yc, r, ry, rz, inside in [(YF, RF, FENDER_FRONT, CROWN_FRONT, .49 if WIDE else .43),
@@ -696,73 +699,69 @@ if WIDE:
 # --- 2. Sleek Coupé Greenhouse, True Hofmeister Kink, Double-Bubble Carbon Roof, Shark-Fin, M Twin-Stalk Mirrors ---
 Cab = Builder()
 def topZ(y):
-    # Sleeker fastback coupé tension, exact 1.393 m OEM peak height
-    return interp(y, [(-.62, .952), (-.44, 1.078), (-.22, 1.248), (.04, 1.362), (.26, 1.393),
-                      (.52, 1.384), (.80, 1.330), (1.08, 1.195), (1.34, 1.048), (1.56, .950)])
+    # v9: blueprint-calibrated G82 fastback roofline (A-base -0.82, A-top -0.14, apex +0.30 at 1.393 m, C-end +1.84)
+    return interp(y, [(-.82, .968), (-.62, 1.088), (-.38, 1.258), (-.14, 1.352), (.10, 1.385),
+                      (.30, 1.393), (.58, 1.384), (.86, 1.345), (1.14, 1.280), (1.42, 1.180),
+                      (1.64, 1.102), (1.84, 1.045)])
 def upperX(y):
-    return interp(y, [(-.62, .718), (-.32, .630), (-.01, .576), (.24, .568), (.54, .565),
-                      (.80, .580), (1.06, .605), (1.32, .618), (1.56, .622)])
+    return interp(y, [(-.82, .722), (-.48, .635), (-.14, .572), (.24, .564), (.58, .562),
+                      (.90, .576), (1.22, .596), (1.54, .608), (1.84, .615)])
 def lowerX(y):
-    return interp(y, [(-.62, .718), (-.22, .688), (.48, .688), (1.06, .660), (1.56, .622)])
+    return interp(y, [(-.82, .722), (-.35, .688), (.48, .686), (1.15, .658), (1.84, .615)])
 def beltZ(y): return topline(y, lowerX(y))
 def roofZ(y, s):
-    return topZ(y) - .036 * s * s * sin(pi * (y + .62) / 2.18) - .009 * exp(-(s / .32)**2) * exp(-((y - .34) / .41)**4)
+    return topZ(y) - .034 * s * s * sin(pi * (y + .82) / 2.66) - .009 * exp(-(s / .32)**2) * exp(-((y - .34) / .44)**4)
 
-# Windshield, carbon roof, fastback rear glass
-for a, b, mat in [(-.62, -.02, 2), (-.02, .74, 4), (.74, 1.56, 2)]:
+# Windshield (-0.82..-0.14), carbon roof (-0.14..0.80), fastback rear glass (0.80..1.84)
+for a, b, mat in [(-.82, -.14, 2), (-.14, .80, 4), (.80, 1.84, 2)]:
     Cab.grid(lambda u, v: (upperX(y := a + (b - a) * u) * (s := 2 * v - 1), y, roofZ(y, s)), 60, 45, mat, (0, 0, 1))
 
-# Shark-fin roof antenna
-Cab.prism([(0, .55, roofZ(.55, 0) - .002), (0, .69, roofZ(.69, 0) - .002),
-           (0, .675, roofZ(.675, 0) + .042), (0, .61, roofZ(.61, 0) + .022)], (1, 0, 0), .016, 3)
-Cab.prism([(0, .55, roofZ(.55, 0) - .002), (0, .69, roofZ(.69, 0) - .002),
-           (0, .675, roofZ(.675, 0) + .042), (0, .61, roofZ(.61, 0) + .022)], (-1, 0, 0), .016, 3)
+# Shark-fin roof antenna (positioned at y=0.62..0.76, compact height matching blueprint)
+Cab.prism([(0, .62, roofZ(.62, 0) - .002), (0, .76, roofZ(.76, 0) - .002),
+           (0, .745, roofZ(.745, 0) + .026), (0, .68, roofZ(.68, 0) + .014)], (1, 0, 0), .015, 3)
+Cab.prism([(0, .62, roofZ(.62, 0) - .002), (0, .76, roofZ(.76, 0) - .002),
+           (0, .745, roofZ(.745, 0) + .026), (0, .68, roofZ(.68, 0) + .014)], (-1, 0, 0), .015, 3)
 
 # Hofmeister kink rear window boundary curve y_kink(t)
 def y_kink(t):
-    # Classic BMW forward-hooking Hofmeister kink at the lower rear corner of the C-pillar glass
-    return 1.015 + .075 * t - .072 * exp(-((t - .18) / .17)**2)
+    # Classic BMW forward-hooking Hofmeister kink calibrated to G82 side blueprint (y ~ 1.18..1.28)
+    return 1.200 + .095 * t - .075 * exp(-((t - .18) / .17)**2)
 
 for sg in [-1, 1]:
     def cabin(y, t):
         return sg * (lowerX(y) + (upperX(y) - lowerX(y)) * t + .009 * sin(pi * t)), y, beltZ(y) + (roofZ(y, sg) - beltZ(y)) * t
 
     # A-pillar (painted), front door glass, B-pillar (gloss black)
-    for a, b, mat in [(-.62, -.49, 1), (-.49, .305, 2), (.305, .360, 3)]:
+    for a, b, mat in [(-.82, -.66, 1), (-.66, .305, 2), (.305, .360, 3)]:
         Cab.grid(lambda u, v: cabin(a + (b - a) * u, v), 42, 22, mat, (sg, 0, 0))
     # Rear quarter glass bounded by Hofmeister kink curve y_kink(v)
     Cab.grid(lambda u, v: cabin(.360 + (y_kink(v) - .360) * u, v), 42, 24, 2, (sg, 0, 0))
-    # Sculpted painted C-pillar starting cleanly from y_kink(v) to rear deck 1.56
-    Cab.grid(lambda u, v: cabin(y_kink(v) + (1.56 - y_kink(v)) * u, v), 42, 24, 1, (sg, 0, 0))
+    # Sculpted painted C-pillar starting cleanly from y_kink(v) to rear deck 1.84
+    Cab.grid(lambda u, v: cabin(y_kink(v) + (1.84 - y_kink(v)) * u, v), 42, 24, 1, (sg, 0, 0))
 
     # Shadowline gloss-black window surround wrapping cleanly around Hofmeister kink
-    Cab.tube([cabin(y, .035) for y in np.linspace(-.48, y_kink(.035), 90)], .006, 3, 8)
-    Cab.tube([cabin(y, .965) for y in np.linspace(-.48, y_kink(.965), 90)], .006, 3, 8)
+    Cab.tube([cabin(y, .035) for y in np.linspace(-.65, y_kink(.035), 90)], .006, 3, 8)
+    Cab.tube([cabin(y, .965) for y in np.linspace(-.65, y_kink(.965), 90)], .006, 3, 8)
     Cab.tube([cabin(y_kink(t), t) for t in np.linspace(.035, .965, 32)], .0065, 3, 8)
 
     # Carbon roof twin longitudinal fins
-    Cab.tube([(sg * .225, y, roofZ(y, sg * .225 / upperX(y)) + .003) for y in np.linspace(.02, .68, 55)], .0034, 4, 6)
+    Cab.tube([(sg * .225, y, roofZ(y, sg * .225 / upperX(y)) + .003) for y in np.linspace(-.06, .74, 55)], .0034, 4, 6)
 
-    # Authentic M Twin-Stalk Aerodynamic Wing Mirror
-    # Lower stalk + upper aerodynamic horn/wing arm (twin-stalk signature)
-    Cab.tube([(sg * .702, -.516, .952), (sg * .792, -.528, .965), (sg * .852, -.535, .982)], .015, 3, 8)
-    Cab.tube([(sg * .710, -.524, .996), (sg * .778, -.540, 1.032), (sg * .848, -.548, 1.046)], .013, 4 if WIDE else 3, 8)
-    # Sculpted aerodynamic mirror cap with sharp inward wing horn
+    # Authentic M Twin-Stalk Aerodynamic Wing Mirror (shifted forward to y ~ -0.60 matching blueprint)
+    Cab.tube([(sg * .702, -.586, .952), (sg * .792, -.598, .965), (sg * .852, -.605, .982)], .015, 3, 8)
+    Cab.tube([(sg * .710, -.594, .996), (sg * .778, -.610, 1.032), (sg * .848, -.618, 1.046)], .013, 4 if WIDE else 3, 8)
     def mcap(u, v):
-        # u: span from inner horn (0) to outer tip (1), v: wrap around cross-section (0..1)
         th = 2 * pi * v
         span_x = .795 + .185 * u
         horn_z = .028 * exp(-((u - .16) / .18)**2)
         rx_y = .052 * (1 - .38 * (u - .45)**2) * (1 - .35 * max(0, .25 - u))
         rx_z = .044 * sin(pi * (0.12 + 0.82 * u)) + .008
-        cy = -.540 + .022 * u**2
+        cy = -.610 + .022 * u**2
         cz = 1.015 + horn_z - .010 * u
         return sg * span_x, cy + rx_y * cos(th), cz + rx_z * sin(th)
-    Cab.grid(mcap, 28, 18, 4 if WIDE else 3, lambda p: (p.x - sg * .88, p.y + .54, p.z - 1.015))
-    # Slim LED turn signal blade on outer mirror cap
-    Cab.tube([(sg * (.845 + .115 * t), -.586 + .018 * t, 1.016 - .008 * t) for t in np.linspace(0, 1, 14)], .0036, 8, 6)
-    # Rear-facing mirror glass
-    Cab.ellipse((sg * .905, -.490, 1.012), (.072, .010, .036), 15, 24, 10)
+    Cab.grid(mcap, 28, 18, 4 if WIDE else 3, lambda p: (p.x - sg * .88, p.y + .61, p.z - 1.015))
+    Cab.tube([(sg * (.845 + .115 * t), -.656 + .018 * t, 1.016 - .008 * t) for t in np.linspace(0, 1, 14)], .0036, 8, 6)
+    Cab.ellipse((sg * .905, -.560, 1.012), (.072, .010, .036), 15, 24, 10)
 
 addobj(Cab, 'Carbon roof / Hofmeister kink glazing / M twin-stalk mirrors')
 
@@ -771,28 +770,24 @@ I = Builder()
 
 # 3A. Full Interior Cabin Liner (eliminates ALL exposed body paint on doors, sills, A/B/C pillars, roof & floor)
 # Floor carpet + front footwell firewall + rear trunk bulkhead
-I.grid(lambda u, v: ((2 * u - 1) * .72, -.62 + 2.02 * v, .218), 6, 8, 19, (0, 0, 1), False)
-I.grid(lambda u, v: ((2 * u - 1) * .70, -.615, .218 + .56 * v), 5, 4, 19, (0, 1, 0), False)
-I.grid(lambda u, v: ((2 * u - 1) * .66, 1.42, .218 + .72 * v), 5, 4, 19, (0, -1, 0), False)
+I.grid(lambda u, v: ((2 * u - 1) * .72, -.82 + 2.50 * v, .218), 6, 8, 19, (0, 0, 1), False)
+I.grid(lambda u, v: ((2 * u - 1) * .70, -.80, .218 + .66 * v), 5, 4, 19, (0, 1, 0), False)
+I.grid(lambda u, v: ((2 * u - 1) * .66, 1.66, .218 + .80 * v), 5, 4, 19, (0, -1, 0), False)
 # Roof anthracite headliner (offset 14 mm below carbon roof)
-I.grid(lambda u, v: (upperX(y := -.03 + .80 * u) * (s_ := (2 * v - 1) * .97), y, roofZ(y, s_) - .015), 10, 8, 5, (0, 0, -1), True)
+I.grid(lambda u, v: (upperX(y := -.14 + .94 * u) * (s_ := (2 * v - 1) * .97), y, roofZ(y, s_) - .015), 10, 8, 5, (0, 0, -1), True)
 
 for sg in [-1, 1]:
-    # Inner door cards & rear quarter interior panels covering y = -0.64..1.44, z = 0.21..beltZ(y)
-    # Positioned cleanly inside lowerX(y) so zero exterior body paint is visible from inside the cabin.
     def door_inner(u, v):
-        y = -.68 + 2.12 * u
+        y = -.82 + 2.52 * u
         z0 = .215
         z1 = beltZ(y) + .004
         z = z0 + (z1 - z0) * v
-        # Slight inward recess for sculpted door card depth
         inset = .030 + .018 * sin(pi * v)
         x = lowerX(y) - inset
         return (sg * x, y, z)
     I.grid(door_inner, 18, 7, 5, (-sg, 0, 0), True)
-    # Top windowsill cap sealing the gap between inner door card and outer window glass (hides painted belt ledge!)
     I.grid(lambda u, v: (
-        sg * (lowerX(y := -.64 + 2.08 * u) - .032 + .046 * v),
+        sg * (lowerX(y := -.80 + 2.48 * u) - .032 + .046 * v),
         y,
         beltZ(y) - .002 + .006 * v
     ), 16, 2, 3, (0, 0, 1), False)
@@ -811,11 +806,10 @@ for sg in [-1, 1]:
     def cabin_in(y, t):
         cx_, cy_, cz_ = cabin(y, t)
         return (cx_ - sg * .018, cy_, cz_ - .008)
-    for y0, y1 in [(-.68, -.470), (.300, .365)]:
+    for y0, y1 in [(-.82, -.640), (.300, .365)]:
         I.grid(lambda u, v, a=y0, b=y1: cabin_in(a + (b - a) * u, v), 5, 7, 5, (-sg, 0, 0), True)
-    I.grid(lambda u, v: cabin_in(y_kink(v) + (1.52 - y_kink(v)) * u, v), 6, 7, 5, (-sg, 0, 0), True)
-    # Windshield inner A-pillar header bar
-    I.tube([cabin_in(-.62 + .60 * u, .97) for u in np.linspace(0, 1, 14)], .014, 5, 6)
+    I.grid(lambda u, v: cabin_in(y_kink(v) + (1.80 - y_kink(v)) * u, v), 6, 7, 5, (-sg, 0, 0), True)
+    I.tube([cabin_in(-.82 + .68 * u, .97) for u in np.linspace(0, 1, 14)], .014, 5, 6)
 
 # 3B. Dashboard + Carbon Trim + BMW Curved Display
 I.prism([(-.67, -.60, .855), (.67, -.60, .855), (.66, -.34, .798), (-.66, -.34, .798)], (0, 0, -1), .125, 3)
@@ -876,27 +870,27 @@ I.prism([(.432, -.525, .295), (.478, -.525, .295), (.478, -.495, .390), (.432, -
 I.prism([(.308, -.515, .312), (.388, -.515, .312), (.388, -.492, .362), (.308, -.492, .362)], (0, 1, 0), .012, 6)
 I.prism([(.236, -.525, .288), (.274, -.525, .288), (.274, -.495, .382), (.236, -.495, .382)], (0, 1, 0), .012, 6)
 
-# 3E. M Carbon Bucket Seats: unmistakable glossy carbon outer shell & central carbon thigh pad (role 4) + matte black cushions (role 3)
+# 3E. M Carbon Bucket Seats: unmistakable glossy carbon outer shell & central carbon thigh pad (role 4) + matte black cushions (role 5)
 for x in [-.355, .355]:
-    # Black leather lower seat cushion (role 3, replacing brown role 22)
-    I.ellipse((x, .105, .548), (.195, .270, .072), 3, 20, 10)
+    # Black leather lower seat cushion (role 5, replacing brown role 22)
+    I.ellipse((x, .105, .548), (.195, .270, .072), 5, 20, 10)
     # Iconic central carbon fiber thigh bolster / crotch pad (role 4) + bright silver base trim ring (role 6)
     I.ellipse((x, -.045, .592), (.054, .088, .046), 4, 16, 10)
-    I.tube([(x + .052 * cos(th), -.045 + .085 * sin(th), .568) for th in np.linspace(0, 2 * pi, 20, endpoint=False)], .0035, 6, 3, True)
+    I.tube([(x + .052 * cos(th), -.045 + .085 * sin(th), .568) for th in np.linspace(0, 2 * pi, 20, endpoint=False)], .0035, 6, 5, True)
     for k in [-1, 1]:
-        # High thigh bolster: matte black leather inner (role 3) + exposed carbon fiber outer wing (role 4)
-        I.ellipse((x + .172 * k, .075, .605), (.050, .222, .075), 3, 16, 8)
+        # High thigh bolster: matte black leather inner (role 5) + exposed carbon fiber outer wing (role 4)
+        I.ellipse((x + .172 * k, .075, .605), (.050, .222, .075), 5, 16, 8)
         I.ellipse((x + .202 * k, .082, .595), (.030, .215, .072), 4, 16, 8)
     # Exposed M Carbon fiber structural backrest shell (role 4) — clean sculpted monocoque shell
     I.ellipse((x, .358, .832), (.214, .078, .292), 4, 22, 12)
-    # Matte black leather backrest center cushion (role 3)
-    I.ellipse((x, .306, .820), (.154, .066, .258), 3, 20, 10)
-    # High lateral torso & shoulder bolsters: matte black inner (role 3) + exposed glossy carbon outer shell (role 4)
+    # Matte black leather backrest center cushion (role 5)
+    I.ellipse((x, .306, .820), (.154, .066, .258), 5, 20, 10)
+    # High lateral torso & shoulder bolsters: matte black inner (role 5) + exposed glossy carbon outer shell (role 4)
     for k in [-1, 1]:
-        I.ellipse((x + .172 * k, .265, .790), (.060, .116, .222), 3, 18, 10)
+        I.ellipse((x + .172 * k, .265, .790), (.060, .116, .222), 5, 18, 10)
         I.ellipse((x + .208 * k, .298, .805), (.038, .108, .240), 4, 18, 10)
-    # Integrated racing headrest: matte black front (role 3) + exposed carbon rear shell (role 4)
-    I.ellipse((x, .328, 1.078), (.115, .066, .092), 3, 18, 8)
+    # Integrated racing headrest: matte black front (role 5) + exposed carbon rear shell (role 4)
+    I.ellipse((x, .328, 1.078), (.115, .066, .092), 5, 18, 8)
     I.ellipse((x, .360, 1.080), (.114, .048, .092), 4, 16, 8)
     for k in [-1, 1]:
         I.prism([(x + k * .068 - .022, .285, .962), (x + k * .068 + .022, .285, .962),
@@ -906,9 +900,9 @@ for x in [-.355, .355]:
     # Headrest M4 metallic emblem badge + tricolor M micro-accent
     I.prism([(x - .026, .270, 1.045), (x + .026, .270, 1.045),
              (x + .026, .270, 1.063), (x - .026, .270, 1.063)], (0, -1, 0), .006, 6)
-    # Rear sport seats in matching black (role 3)
-    I.ellipse((x, .99, .585), (.205, .21, .084), 3, 16, 8)
-    I.ellipse((x, 1.10, .785), (.214, .072, .185), 3, 16, 8)
+    # Rear sport seats in matching black (role 5)
+    I.ellipse((x, .99, .585), (.205, .21, .084), 5, 16, 8)
+    I.ellipse((x, 1.10, .785), (.214, .072, .185), 5, 16, 8)
 
 # 3F. Center Console (carbon inlay) + OEM G82 Square-Headed M Steptronic Gear Selector (P button + side unlock button, NO round knob!)
 I.ellipse((0, -.04, .642), (.116, .374, .079), 3, 20, 8)
@@ -921,14 +915,38 @@ I.prism([(-.030, -.124, .719), (.030, -.124, .719), (.030, -.050, .719), (-.030,
 I.prism([(-.022, -.116, .722), (.022, -.116, .722), (.022, -.058, .722), (-.022, -.058, .722)], (0, 0, 1), .012, 5)
 # Short metallic-collared shaft
 I.prism([(-.008, -.094, .732), (.008, -.094, .732), (.008, -.078, .732), (-.008, -.078, .732)], (0, -.2, 1), .016, 6)
-# Short square-headed grip, slightly tapered, leaning forward (matte black, role 5)
-I.prism([(-.019, -.116, .744), (.019, -.116, .744), (.021, -.062, .744), (-.021, -.062, .744)], (0, -.12, 1), .028, 5)
-# Gloss black top faceplate (role 3)
-I.prism([(-.016, -.118, .771), (.016, -.118, .771), (.018, -.066, .771), (-.018, -.066, .771)], (0, 0, 1), .004, 3)
+# v9: Rounded OEM G82 M Steptronic grip (chamfered/rounded superellipse cross-section, ~40x54x28 mm, leaning forward)
+def _shifter_pt(u, v):
+    th = 2 * pi * u
+    ct, st = cos(th), sin(th)
+    # Rounded rectangle cross-section (superellipse n=3.2)
+    sx = math.copysign(abs(ct)**(2 / 3.2), ct)
+    sy = math.copysign(abs(st)**(2 / 3.2), st)
+    # Vertical bevel profile (chamfered bottom & top edges)
+    prof = [
+        (0.00, .744, .78), (0.14, .747, .96), (0.35, .753, 1.00),
+        (0.68, .763, 1.00), (0.88, .769, .95), (1.00, .772, .80),
+    ]
+    z = interp(v, [(p[0], p[1]) for p in prof])
+    sc = interp(v, [(p[0], p[2]) for p in prof])
+    lean_y = -0.0034 * v
+    rx = (.0205 - .0010 * (1 - sy) * .5) * sc
+    ry = .0270 * sc
+    return (rx * sx, -.089 + lean_y + ry * sy, z)
+I.grid(_shifter_pt, 20, 6, 5, lambda p: (p.x, p.y + .089, (p.z - .758) * .4), True)
+# Rounded gloss black top faceplate (role 3)
+def _shifter_top(u, v):
+    th = 2 * pi * u
+    ct, st = cos(th), sin(th)
+    sx = math.copysign(abs(ct)**(2 / 3.4), ct)
+    sy = math.copysign(abs(st)**(2 / 3.4), st)
+    r = v
+    return (.0165 * r * sx, -.092 + .0235 * r * sy, .7745 - .0022 * v**3)
+I.grid(_shifter_top, 20, 3, 3, (0, 0, 1), True)
 # Left & right satin silver side cheek strips (role 6)
 for sgn in [-1, 1]:
-    I.prism([(sgn * .0205, -.114, .748), (sgn * .0205, -.064, .748),
-             (sgn * .0205, -.067, .770), (sgn * .0205, -.117, .770)], (sgn, 0, 0), .0025, 6)
+    I.prism([(sgn * .0188, -.105, .749), (sgn * .0188, -.073, .749),
+             (sgn * .0188, -.075, .768), (sgn * .0188, -.107, .768)], (sgn, 0, 0), .0022, 6)
 # Square "P" button on top front (role 6)
 I.prism([(.002, -.114, .775), (.013, -.114, .775), (.013, -.102, .775), (.002, -.102, .775)], (0, 0, 1), .003, 6)
 # Drivelogic rocker on top rear (role 6)
@@ -944,34 +962,37 @@ I.ellipse((-.032, .015, .726), (.026, .026, .008), 6, 16, 6)
 # a dark scuttle panel behind the dashboard front edge under the windshield base.
 for sg in [-1, 1]:
     I.grid(lambda u, v: (
-        sg * (.60 + (lowerX(y := -.70 + .34 * u) - .026 - .60) * v),
+        sg * (.60 + (lowerX(y := -.82 + .46 * u) - .026 - .60) * v),
         y,
-        .735 + (beltZ(y) + .010 - .735) * (0.35 + 0.65 * u) * 0 + (beltZ(y) + .010 - .735) * v
+        .735 + (beltZ(y) + .012 - .735) * v
     ), 8, 4, 3, (-sg, 0, 0), False)
-    # vertical dark panel at the front corner between dash side and A-pillar base
     I.grid(lambda u, v: (
-        sg * (.585 + .125 * u),
-        -.665 + .075 * u,
-        .62 + (beltZ(-.665 + .075 * u) + .012 - .62) * v
+        sg * (.585 + .135 * u),
+        -.81 + .14 * u,
+        .62 + (beltZ(-.81 + .14 * u) + .014 - .62) * v
     ), 4, 5, 3, (0, 1, 0), False)
-# scuttle / cowl top inner cover behind the dashboard, across the full width
-I.grid(lambda u, v: ((2 * u - 1) * .70, -.66 + .08 * v, .845 + .075 * v), 8, 3, 3, (0, 1, 0), False)
+I.grid(lambda u, v: ((2 * u - 1) * .71, -.82 + .22 * v, .840 + .120 * v), 8, 3, 3, (0, 1, 0), False)
 addobj(I, 'M Carbon bucket seats / Dark cabin liner / Curved Display / M wheel M1-M2 / Square M Steptronic')
 
 # --- 4. Front Fascia: Beveled Kidney Grille, Layered Dual-L Laser Headlamps, Air-Curtain Recesses, BMW Roundel ---
 F = Builder()
 def ft(x, z): return max(0, min(1, (z - .155) / (topline(FRONT, x) - .155)))
 def fbase(x, z): return warp(FRONT, x, ft(x, z))
-def kidneyL(z): return interp(z, [(.214, .058), (.30, .049), (.55, .039), (.69, .034), (.737, .045)])
-def kidneyR(z): return interp(z, [(.214, .255), (.265, .315), (.42, .359), (.61, .371), (.69, .344), (.737, .301)])
-def lightLo(x): a = max(0, min(1, (abs(x) - .40) / .43)); return .622 + .046 * a - .010 * sin(pi * a)
-def lightHi(x): a = max(0, min(1, (abs(x) - .40) / .43)); return .718 + .024 * a
+# v9: OEM G82 upright hexagonal double kidney (narrower lower taper), slim notched headlights & lower trapezoidal side intakes
+def kidneyL(z): return interp(z, [(.214, .052), (.30, .044), (.52, .036), (.68, .036), (.737, .048)])
+def kidneyR(z): return interp(z, [(.214, .210), (.28, .258), (.44, .322), (.58, .330), (.68, .302), (.737, .255)])
+def lightLo(x):
+    a = max(0, min(1, (abs(x) - .39) / .44))
+    return .622 + .050 * a - .016 * exp(-((a - .42) / .14)**2)
+def lightHi(x):
+    a = max(0, min(1, (abs(x) - .39) / .44))
+    return .686 + .048 * a
 def ftype(x, z):
     u = abs(x)
     if .214 < z < .737 and kidneyL(z) < u < kidneyR(z): return 16
-    if .396 < u < .832 and lightLo(u) < z < lightHi(u): return 14
-    c = .635 if not WIDE else .685; rx = .172 if not WIDE else .198
-    if ((u - c) / rx)**6 + ((z - (.357 - .034 * (u - c) / rx)) / .148)**6 < 1 and z > .198: return 16
+    if .390 < u < .830 and lightLo(u) < z < lightHi(u): return 14
+    c = .615 if not WIDE else .665; rx = .168 if not WIDE else .194
+    if ((u - c) / rx)**4 + ((z - (.308 - .026 * (u - c) / rx)) / .105)**4 < 1 and z > .196: return 16
     if z < .187: return 3
     return 1
 def fpos(u, v):
@@ -1042,23 +1063,22 @@ for sg in [-1, 1]:
     F.tube([lamp(0, 0, .001), lamp(1, 0, .001), lamp(1, 1, .001), lamp(0, 1, .001)], .0038, 3, 6, True)
 
     def wrap(u, v):
-        y = FRONT + .20 * u; z = .680 + .034 * u + .027 * v
+        y = FRONT + .20 * u; z = .690 + .030 * u + .024 * v
         a = arch(y); t = (z - a) / (shoulder(y) - a); x, wy, zz = side(y, max(0, min(1, t)), sg)
         return x + sg * .003, wy, zz
     F.grid(wrap, 23, 7, 14, (sg, 0, 0))
     F.tube([wrap(u, .72) for u in np.linspace(.02, .99, 24)], .0034, 8, 7)
 
-    # Sculpted side intake surround + vertical front air-curtain aerodynamic guide vane
-    c = .635 if not WIDE else .685; rx = .172 if not WIDE else .198
+    c = .615 if not WIDE else .665; rx = .168 if not WIDE else .194
     pts = []
     for a in np.linspace(0, 2 * pi, 84, endpoint=False):
-        x = c + rx * math.copysign(abs(cos(a))**(1 / 3), cos(a))
-        z = .357 - .034 * (x - c) / rx + .148 * math.copysign(abs(sin(a))**(1 / 3), sin(a))
+        x = c + rx * math.copysign(abs(cos(a))**(1 / 2), cos(a))
+        z = .308 - .026 * (x - c) / rx + .105 * math.copysign(abs(sin(a))**(1 / 2), sin(a))
         pts.append(face(x, z, .002))
-    F.tube(pts, .006, 3, 8, True)
-    for z in [.255, .300, .345, .390, .435]:
+    F.tube(pts, .0055, 3, 8, True)
+    for z in [.245, .285, .325, .365]:
         for x in np.linspace(c - rx + .025, c + rx - .025, 10):
-            if ((x - c) / rx)**6 + ((z - (.357 - .034 * (x - c) / rx)) / .148)**6 < .76:
+            if ((x - c) / rx)**4 + ((z - (.308 - .026 * (x - c) / rx)) / .105)**4 < .76:
                 F.tube([face(x - .009, z - .009, .022), face(x + .010, z + .010, .022)], .0019, 3, 5)
     if WIDE:
         # Lowered widebody front dive-planes cleanly below the full-length air curtain (z = 0.200..0.242 vs duct z >= 0.270)
@@ -1066,11 +1086,11 @@ for sg in [-1, 1]:
             poly = [face(a, z0, -.022), face(a + .082, z0 + .011, .022), face(a + .074, z0 + .026, .048), face(a, z0 + .018, -.008)]
             F.prism(poly, (0, 0, 1), .011, 4)
 
-# Front splitter + front plate backing frame
-F.tube([(x, fbase(x, .166) - (.011 if not WIDE else .034), .166) for x in np.linspace(-w(FRONT) * .96, w(FRONT) * .96, 104)], .014, 3, 9)
+# Front splitter + front plate backing frame (centered on mid-lower kidney, flush within FRONT=-2.397)
+F.tube([(x, max(FRONT + .014, fbase(x, .166) + (.006 if not WIDE else -.034)), .166) for x in np.linspace(-w(FRONT) * .96, w(FRONT) * .96, 104)], .013, 3, 9)
 if WIDE:
     F.grid(lambda u, v: (x := (2 * v - 1) * .935, FRONT - .045 + .14 * abs(x)**3 + .12 * u, .136 + .014 * u), 14, 64, 4, (0, 0, 1))
-F.prism([(-.266, -2.398, .266), (.266, -2.398, .266), (.266, -2.398, .394), (-.266, -2.398, .394)], (0, 1, 0), .014, 27)
+F.prism([(-.266, -2.396, .298), (.266, -2.396, .298), (.266, -2.396, .426), (-.266, -2.396, .426)], (0, 1, 0), .014, 27)
 addobj(F, 'G82 beveled kidney / layered headlamps / air-curtain apron')
 for sg in [-1, 1]:
     add_air_curtain(sg)
@@ -1092,18 +1112,18 @@ def rb(x, z):
     delta = warp(REAR, inner_x, t) - rear_curve_y(inner_x, t)
     f = (abs(x)-inner_x)/max(1e-9, edge-inner_x)
     return new + delta*(1-smoothstep(0., .25, f))
-# v6: OEM G82 taillight height (sits cleanly below BMW roundel center z=0.808, above plate recess z=0.595)
+# v9: OEM G82 taillight height aligned with blueprint trunk height (z_top ~ 0.985, roundel z=0.885)
 def tailLo(x):
-    a = max(0, min(1, (abs(x) - .26) / .57))
-    return .634 + .050 * a - .014 * sin(pi * a)
+    a = max(0, min(1, (abs(x) - .26) / .54))
+    return .740 + .046 * a - .014 * sin(pi * a)
 def tailHi(x):
-    a = max(0, min(1, (abs(x) - .26) / .57))
-    return tailLo(x) + .086 + .018 * a
+    a = max(0, min(1, (abs(x) - .26) / .54))
+    return tailLo(x) + .084 + .016 * a
 def rtype(x, z):
     u = abs(x)
-    if .260 < u < .832 and tailLo(u) < z < tailHi(u): return 14
-    if u < .30 and .432 < z < .595: return 27
-    if z < .315: return 19
+    if .260 < u < .800 and tailLo(u) < z < tailHi(u): return 14
+    if u < .30 and .490 < z < .650: return 27
+    if z < .335: return 19
     return 1
 
 n = 148; m = 66; vs = []; by = {}
@@ -1191,8 +1211,8 @@ for sg in [-1, 1]:
     def wrap(u, v):
         y = 2.065 + (REAR - 2.065) * u
         # Tapered forward-pointing G82 side taillight wing aligned with lowered rear taillight (z ~ 0.684..0.788 at REAR)
-        z_lo = .715 - .031 * u
-        z_hi = .752 + .036 * u
+        z_lo = .818 - .030 * u
+        z_hi = .854 + .034 * u
         z = z_lo + (z_hi - z_lo) * v
         a = arch(y); t = max(0, min(1, (z - a) / (shoulder(y) - a))); x, wy, zz = side(y, t, sg)
         return x + sg * .0025, wy + .001, zz
@@ -1218,8 +1238,8 @@ for sg in [-1, 1]:
         pts.append((x, warp(y, x, 1) - .01, z))
     T.tube(pts, .012 if WIDE else .008, 4 if WIDE else 3, 9)
 
-T.prism([(-.270, rb(0, .428) + .002, .428), (.270, rb(0, .428) + .002, .428),
-         (.270, rb(0, .601) + .002, .601), (-.270, rb(0, .601) + .002, .601)], (0, 1, 0), .009, 27)
+T.prism([(-.270, min(REAR - .010, rb(0, .486) - .004), .486), (.270, min(REAR - .010, rb(0, .486) - .004), .486),
+         (.270, min(REAR - .010, rb(0, .656) - .004), .656), (-.270, min(REAR - .010, rb(0, .656) - .004), .656)], (0, 1, 0), .008, 27)
 addobj(T, 'G82 sculpted rear fascia / L tails / diffuser / quad exhaust')
 
 # --- 6. BMW Front & Rear Roundels + Shadowline M4 Competition Rear Emblem (existing materials only) ---
@@ -1243,15 +1263,12 @@ def add_roundel(cx, cy, cz, normal_y, r_outer=.041):
 # Front BMW Roundel on nose above kidneys (angled gently with bonnet nose)
 fy_em = fbase(0, .752) - .005
 add_roundel(0.0, fy_em, .752, -1.0, .040)
-# Rear BMW Roundel on trunk lid
-ry_em = rb(0, .808) + .004
-add_roundel(0.0, ry_em, .808, 1.0, .040)
+# Rear BMW Roundel on trunk lid (v9 blueprint-calibrated height)
+ry_em = min(REAR - .004, rb(0, .885) + .001)
+add_roundel(0.0, ry_em, .885, 1.0, .040)
 
-
-# Rear passenger-side M4 Competition emblem. Viewer behind car sees -X on the right.
-# Positioned slightly below BMW roundel center (z=0.808 -> emblem center z=0.787), above the lowered OEM right taillight.
-# Overall width ~105 mm, height ~32 mm (including Competition sub-line), matching genuine G82 M4 Competition badge proportions.
-bx, bz = -.395, .791
+# Rear passenger-side M4 Competition emblem
+bx, bz = -.395, .868
 
 def badge_point(h, v, offset):
     # h increases toward the viewer's right.
@@ -1321,20 +1338,20 @@ addobj(Em,'BMW front and rear roundels / M4 rear emblem')
 
 # --- 7. Front + Rear Registration Plates (role 28, strictly 8 verts / 4 tris) ---
 P = Builder()
-yy_rear = rb(0, .525) + .014
-P.add([(-.257, yy_rear, .467), (.257, yy_rear, .467), (.257, yy_rear, .581), (-.257, yy_rear, .581)],
+yy_rear = min(REAR, rb(0, .571) + .004)
+P.add([(-.257, yy_rear, .514), (.257, yy_rear, .514), (.257, yy_rear, .628), (-.257, yy_rear, .628)],
       [(0, 1, 2), (0, 2, 3)], 28, False, (0, 1, 0))
-yy_front = -2.400
-P.add([(-.257, yy_front, .273), (.257, yy_front, .273), (.257, yy_front, .387), (-.257, yy_front, .387)],
+yy_front = -2.399
+P.add([(-.257, yy_front, .305), (.257, yy_front, .305), (.257, yy_front, .419), (-.257, yy_front, .419)],
       [(0, 1, 2), (0, 2, 3)], 28, False, (0, -1, 0))
 o_plate = addobj(P, 'Registration')
 uv = o_plate.data.uv_layers.new(name='UVMap')
 for loop in o_plate.data.loops:
     x, y, z = o_plate.data.vertices[loop.vertex_index].co
     if y > 0:
-        uv.data[loop.index].uv = (1 - (x + .257) / .514, (z - .467) / .114)
+        uv.data[loop.index].uv = (1 - (x + .257) / .514, (z - .514) / .114)
     else:
-        uv.data[loop.index].uv = ((x + .257) / .514, (z - .273) / .114)
+        uv.data[loop.index].uv = ((x + .257) / .514, (z - .305) / .114)
 
 # --- 8. Undertray ---
 U = Builder()
@@ -1433,34 +1450,39 @@ for i, (sg, y, r, ww, track, dr, rimR) in enumerate([
                 out.append((p1[0] + nx * d * k, p1[1] + ny * d * k))
             return out
         def y_outline(side_s):
-            # Outline of one Y group in (radius, tangential metres), counter-clockwise for side_s=+1.
-            # Stem from hub boss (r=.050) to fork (r=.112); two arms diverge to rim (r=rimR-.010).
-            R = rimR - .010
+            # v9: photo-measured BMW 826M proportions (from OEM part 36108093837):
+            # Inner fork vertex at r ~ 0.43*R (~104 mm on 19" rim); 10 crisp slim arms (~16 mm wide, ~3.8 deg at 0.78*R)
+            # spanning +/-18 deg at the rim so all 10 arms space cleanly around the barrel.
+            R = rimR - .008
+            rf = 0.43 * R
             pts = [
-                (.050, -.020), (.104, -.024), (.150, -.040), (.205, -.066), (R, -.098),
-                (R, -.066), (.215, -.040), (.166, -.014), (.140, .000),
-                (.166, .014), (.215, .040), (R, .066),
-                (R, .098), (.205, .066), (.150, .040), (.104, .024), (.050, .020),
+                (.052, -.013), (.082, -.014), (.112, -.026), (.165, -.049), (R, -.079),
+                (R, -.063), (.172, -.035), (.124, -.012), (rf, .000),
+                (.124, .012), (.172, .035), (R, .063),
+                (R, .079), (.165, .049), (.112, .026), (.082, .014), (.052, .013),
             ]
             return [(r_, side_s * t_) for r_, t_ in pts] if side_s > 0 else [(r_, side_s * t_) for r_, t_ in reversed(pts)]
         for k in range(5):
             a = 2 * pi * k / 5 + pi / 2
             base = y_outline(1)
-            outer = offset_poly(base, .0035)   # dark flank body slightly wider
-            face = offset_poly(base, -.0045)   # bright machined face inset, leaving dark chamfer border
-            def to3(poly, off):
-                return [pol(r_, a + t_ / max(r_, .02), off) for r_, t_ in poly]
-            back_off = ww * .392
-            face_off = ww * .440
+            outer = offset_poly(base, .0028)   # dark flank body
+            face = offset_poly(base, -.0026)   # bright machined outer face (~10-11 mm wide)
+            # Concave dish slope: inner hub recessed at ww*.380 rising to outer rim at ww*.448
+            def dish_off(r_, base_off):
+                u_r = max(0.0, min(1.0, (r_ - .052) / max(.01, rimR - .060)))
+                return base_off + .018 * u_r
+            def to3(poly, base_off):
+                return [pol(r_, a + t_ / max(r_, .02), dish_off(r_, base_off)) for r_, t_ in poly]
+            back_off = ww * .345
+            face_off = ww * .392
             body = to3(outer, back_off)
-            top = to3(outer, face_off - .004)
-            Rim.prism(body, (sg, 0, 0), (face_off - .004) - back_off, 3, False)
+            Rim.prism(body, (sg, 0, 0), (face_off - .0035) - back_off, 3, False)
             m_p = len(outer)
-            bev_a = to3(outer, face_off - .004)
+            bev_a = to3(outer, face_off - .0035)
             bev_b = to3(face, face_off)
-            # v9 bi-color as in OEM 826M photos: jet-black spoke face (role 3) framed by a bright machined chamfer border (role 6)
-            Rim.add(bev_a + bev_b, [(q, (q + 1) % m_p, m_p + (q + 1) % m_p, m_p + q) for q in range(m_p)], 6, False, (sg, 0, 0))
-            Rim.prism(to3(face, face_off), (sg, 0, 0), .0026, 3, False)
+            # Bi-color 826M: jet-black flanks/chamfer (role 3) + crisp bright machined face (role 6)
+            Rim.add(bev_a + bev_b, [(q, (q + 1) % m_p, m_p + (q + 1) % m_p, m_p + q) for q in range(m_p)], 3, False, (sg, 0, 0))
+            Rim.prism(to3(face, face_off), (sg, 0, 0), .0024, 6, False)
     else:
       for k in range(n_pairs):
         a = 2 * pi * k / n_pairs
@@ -1499,7 +1521,7 @@ for i, (sg, y, r, ww, track, dr, rimR) in enumerate([
                 Rim.prism(p_sec, (-sg, 0, 0), .016, 7, False)
 
     # Recessed center hub bowl with chamfered lip + 5 deep countersunk lug-bolt pockets!
-    hub_base = ww * (.265 if WIDE else .425)
+    hub_base = ww * (.265 if WIDE else .375)
     # Outer beveled hub collar ring (gunmetal role 7) -> concave dished center bowl (gloss black role 3)
     ring(Rim, [
         (hub_base - .016, .068), (hub_base + .024, .068),

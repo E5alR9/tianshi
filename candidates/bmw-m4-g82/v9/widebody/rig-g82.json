@@ -1,0 +1,117 @@
+{
+  "coordinateSystem": {
+    "positiveX": "driver left",
+    "forward": "-Y",
+    "up": "+Z"
+  },
+  "reference": {
+    "year": 2020,
+    "model": "BMW M4 Competition Coupe",
+    "drive": "RWD",
+    "transmission": "8-speed M Steptronic (2 pedals + dead pedal + paddle shifters)",
+    "dinKerbWeightKg": 1725,
+    "powerKw": 375,
+    "torqueNm": 650,
+    "source": "https://www.press.bmwgroup.com/global/article/detail/T0321410EN/specifications-of-the-bmw-m4-coup%C3%A9-and-the-bmw-m4-competition-coup%C3%A9-valid-from-09/2020?language=en"
+  },
+  "variant": "widebody",
+  "carId": null,
+  "tireSpecNote": "工程選定值，無實際改裝件來源，待 GPT 指定",
+  "topSpeedKmh": 328,
+  "topSpeedNote": "tuned",
+  "bounds": [
+    [
+      -1.0575000047683716,
+      -2.441999912261963,
+      0.0
+    ],
+    [
+      1.0575000047683716,
+      2.3970000743865967,
+      1.3883757988611858
+    ]
+  ],
+  "axles": [
+    1.537,
+    1.3200000000000003,
+    0.34850000000000003
+  ],
+  "wheels": [
+    {
+      "group": 1,
+      "caliperGroup": 5,
+      "name": "FR",
+      "center": [
+        -0.886,
+        -1.537,
+        0.34550000000000003
+      ],
+      "radius": 0.34550000000000003,
+      "width": 0.305,
+      "rimRadius": 0.254,
+      "rotorDiameter": 0.38,
+      "steerable": true,
+      "steerRadians": 0.52,
+      "hub": "Hub suspension FR",
+      "knuckle": "Steer knuckle FR",
+      "spin": "Spin FR"
+    },
+    {
+      "group": 2,
+      "caliperGroup": 6,
+      "name": "FL",
+      "center": [
+        0.886,
+        -1.537,
+        0.34550000000000003
+      ],
+      "radius": 0.34550000000000003,
+      "width": 0.305,
+      "rimRadius": 0.254,
+      "rotorDiameter": 0.38,
+      "steerable": true,
+      "steerRadians": 0.52,
+      "hub": "Hub suspension FL",
+      "knuckle": "Steer knuckle FL",
+      "spin": "Spin FL"
+    },
+    {
+      "group": 3,
+      "caliperGroup": 7,
+      "name": "RR",
+      "center": [
+        -0.895,
+        1.3200000000000003,
+        0.35150000000000003
+      ],
+      "radius": 0.35150000000000003,
+      "width": 0.325,
+      "rimRadius": 0.254,
+      "rotorDiameter": 0.37,
+      "steerable": false,
+      "steerRadians": 0,
+      "hub": "Hub suspension RR",
+      "knuckle": "Steer knuckle RR",
+      "spin": "Spin RR"
+    },
+    {
+      "group": 4,
+      "caliperGroup": 8,
+      "name": "RL",
+      "center": [
+        0.895,
+        1.3200000000000003,
+        0.35150000000000003
+      ],
+      "radius": 0.35150000000000003,
+      "width": 0.325,
+      "rimRadius": 0.254,
+      "rotorDiameter": 0.37,
+      "steerable": false,
+      "steerRadians": 0,
+      "hub": "Hub suspension RL",
+      "knuckle": "Steer knuckle RL",
+      "spin": "Spin RL"
+    }
+  ]
+}

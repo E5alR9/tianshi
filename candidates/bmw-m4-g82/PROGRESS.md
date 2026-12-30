@@ -2,43 +2,29 @@
 
 - 工作目錄：`/workspace/tianshi/bmw-m4/git-wt`
 - 分支：`candidate/bmw-m4-grok`（只改動 `candidates/bmw-m4-g82/`，不動 `main`／`gh-pages`／共用檔）
-- 最新完成里程碑：**v8**（減面與輪圈、內裝修正；原廠版與寬體版皆已建置、精簡驗收、對照圖逐張目視複核，私人原檔交接包已備妥）
+- 最新完成里程碑：**v9**（整車藍圖四視比例疊圖校正 + 官方低角度前 3/4 新聞照比對修正 + 寬體疊圖量測 + 排檔桿圓角 + 826M 輪圈分叉／輻條修正 + 坐墊改回 `role 5`；原廠版與寬體版皆已建置、精簡驗收、逐張目視檢查，私人原檔與參考疊圖已備妥）
 
-## v8 完成重點（對照基準 v7 fac097d）
-1. **減面**：只減看不到的幾何（輪拱內襯與內側、底盤護板、輪胎內側環向與胎紋、煞車碟、卡鉗、內裝地板／隔板／內襯／門板／柱內側）。near 叢集格距維持 0.024 m，未拆檔，索引維持 uint16。原廠版 near 61,517 → 54,440（餘量 11,095）；寬體版 near 64,766 → 57,412（餘量 8,123），皆 ≤ 62,535。逐物件表見各版 REPORT.md。
-2. **原廠輪圈 826M**：原廠版改為 5 組 Y、共 10 根粗輻，亮銀倒角邊（role 6）加黑色輻面（role 3）；寬體版輪圈未改。
-3. **坐墊與靠墊**：同光源色票比較後選最黑的 role 3 亮黑飾條（俯視亮度 0.5631，v7 的 role 5 為 0.7638）。
-4. **排檔桿**：縮小為短桿比例，桿頂約在中控台上方 59 mm。
-5. **儀表板後方漏漆**：兩端與擋風玻璃底部補黑色封板；駕駛座視角的車漆色像素原廠版 2,766 → 4。
-- 碳纖斜紋、按鍵字樣、頭燈外罩本段不做。arch(y) 未變。旋轉件 group 1..4 無 role 12/9/13。
-- 報告、驗收腳本、數據與對照圖（左 v7、右 v8）在 v8/stock/、v8/widebody/。
-- 私人原檔在 /workspace/tianshi/private-handoff/bmw-m4-g82/v8/，待 Grok Bot 上傳轉交 Dot。
+## v9 完成重點（對照基準 v8 `f43ac00`）
+1. **原廠版整車四視比例疊圖校正**：以 BMW PressClub 官方 2020 RWD M4 Competition 規格（長 4794、寬 1887、高 1393、軸距 2857、前／後輪距 1617／1605、前／後懸 860／1077 mm）與四視藍圖（地面線 + 軸距 2857 mm 對位）校正整車比例：全長 4811.9 → **4796.0 mm**（+2.0 mm）、不含後視鏡車寬 1910.8 → **1892.0 mm**（+5.0 mm）、車高 1398.2 → **1391.8 mm**（−1.2 mm）、A 柱底／頂前移對齊藍圖（−820／−140 mm）、快背 C 柱後延並抬高（y=+1840, z=1045 mm）連帶抬高行李廂與尾燈。外輪拱線 `arch(y)` 完全不動（`archFunctionUnchanged: true`），並紀錄其較藍圖高 69–76 mm 之衝突。
+2. **低角度前 3/4 比對官方新聞照**：修正直立大雙腎六角輪廓、收薄頭燈並加外側切口、收斂下進氣口、加強引擎蓋雙 V 稜線，並微調前車牌 -2 mm 消除中柱細線穿模。
+3. **寬體版對照 v9 原廠版側視／前視疊圖**：量測不含後視鏡總寬 2115–2118 mm，每側外擴 **+111.5～113.0 mm**（前輪距 +77.5／後輪距 +92.5 mm／側），評估屬偏誇張（寬於 M4 GT3 的 2040 mm），於報告提出收斂至 +65–80 mm／側之建議。
+4. **排檔桿加圓角 + 826M 輪圈修正**：短方頭排檔桿改圓角握把（頂面收口閉合、霧銀側條貼合）；原廠 826M 依實拍照片將 Y 型分叉內移至 `0.43 R`、輻條縮細至 ~15–16 mm。
+5. **坐墊、靠墊改回 `role 5`**：依遊戲著色器（`coach.frag`）表現還原霧面黑色 `role 5`。
+- 頂點數：原廠 near **53,951**（餘量 11,584）；寬體 near **57,660**（餘量 7,875），皆 ≤ 62,535、uint16 單檔；旋轉件無 `role 12/9/13`。
+- 報告、驗收腳本、數據與對照圖（左 v8、右 v9）在 `v9/stock/`、`v9/widebody/`。
+- 第三方藍圖、新聞照、實拍、含第三方圖的疊圖及私人原檔（`.blend`／`.glb`）全部僅存於 `/workspace/tianshi/private-handoff/bmw-m4-g82/v9/`，未入公開 repo。
 
-## v8 未完成處
-- 第 3–6 項：改由 Dot 負責、未驗收。
-- 頭燈外罩、碳纖斜紋、按鍵字樣依指示留待後續。
-- 坐墊 role 3 的判定來自 Blender 預覽；遊戲著色器內 role 5／16 基礎色較暗，需 Dot 在遊戲內確認。
+## v9 未完成處
+- 外輪拱 `arch(y)` 依規範未動（高於藍圖 69–76 mm）。
+- 頭燈透明外罩、碳纖斜紋、按鍵字樣留待後續。
+- 第 3–6 項由 Dot 負責；為節省 CPU 以 `--skip-rebuild` 執行精簡驗收。
 
-## v7 完成重點（對照基準 v6 `3152f72`）
-1. **座艙內側零車身漆外露**：完整補齊左右門板內飾（扶手、碳纖飾條、金屬門把、防刮門檻）、A/B/C 柱內飾板、車頂內襯、地毯與前後隔板；駕駛座與副駕兩側對照圖皆確認零車身漆外露。
-2. **M 碳纖桶椅辨識度**：前後座坐墊、靠墊改為霧面黑色（`role 5`，取代 v6 棕色 `role 22`）；椅背一體式外殼、外側護翼與中央碳纖腿托維持亮面碳纖（`role 4`）加細金屬底環。
-3. **原廠 G82 M Steptronic 短方頭排檔桿**：移除圓頭，改為短方頭梯形手槍握把造型，具金屬側飾框、頂部方形 P 鍵、Drivelogic 撥鍵與駕駛側（`+X`）解鎖按鍵。
-4. **尾燈燻黑燈殼層次 + 前氣簾與輪拱內襯收邊**：
-   - 尾燈採深色燻黑光學燈室（`role 16`）＋ 既有 `role 2` 深色玻璃階梯外框、上下燈眉、燻黑背板與分隔層板（保留浮空 `role 9` 燈絲不被不透明 `role 2` 遮擋）。
-   - 前氣簾出口新增成型翻邊與前輪拱內襯隔板收口，維持導風貫通且無懸空縫隙。
-5. **輪圈倒角與中心沉頭細節**：原廠版 Style 826M 雙層交錯 Y 輻 + 45° 倒角過渡 + 中心沉頭 5 孔螺栓凹槽；寬體版維持 7 雙輻設計並補上 45° 倒角、雙層交錯肋與中心沉頭 5 孔凹槽；旋轉件（group 1..4）零 `role 12 / 9 / 13`。
-- 頭燈透明外罩繼續等 GPT，本段未動；輪拱線 `arch(y)` 0 mm 變動。
-- 原廠版／寬體版交件報告、驗收腳本、數據與 6 組左右對照圖（左 v6、右 v7）位於 `v7/stock/`、`v7/widebody/`。
-- 私人原檔（`.blend`、`.glb`、`README.md`、`SHA256SUMS`）位於 `/workspace/tianshi/private-handoff/bmw-m4-g82/v7/`，待 Grok Bot 上傳轉交 Dot。
-
-## v7 未完成處
-- 頭燈透明外罩等待 GPT 回覆。
-- 第 3–6 項：改由 Dot 負責、未驗收。
-- 為節省 CPU，各版單次建置並以 `--skip-rebuild` 執行精簡驗收。
+## v8 完成重點（對照基準 v7 `fac097d`）
+- 減面（原廠 near 54,440、寬體 near 57,412）、826M 初版改 5 組 Y、坐墊暫試 role 3、排檔桿縮短、儀表板後方補黑板零漏漆。
 
 ## 續跑方式
 ```bash
 cd /workspace/tianshi/bmw-m4/git-wt
-OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 nice -n 19 /home/box/.local/bin/blender -b -t 2 --python-exit-code 1 --python candidates/bmw-m4-g82/v8/tools/build_m4_v8.py -- stock
-OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 nice -n 19 /home/box/.local/bin/blender -b -t 2 --python-exit-code 1 --python candidates/bmw-m4-g82/v8/tools/build_m4_v8.py -- widebody
+OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 nice -n 19 /home/box/.local/bin/blender -b -t 2 --python-exit-code 1 --python candidates/bmw-m4-g82/v9/tools/build_m4_v9.py -- stock
+OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 nice -n 19 /home/box/.local/bin/blender -b -t 2 --python-exit-code 1 --python candidates/bmw-m4-g82/v9/tools/build_m4_v9.py -- widebody
 ```
