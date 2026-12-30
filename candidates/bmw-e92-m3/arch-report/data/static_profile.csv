@@ -37,6 +37,25 @@ near,RF,1,LF,170,inner,733.14,406.5,-646.74,-2102.5,453.91,side brake inlet
 near,RF,1,LF,170,outer,390.53,63.9,-836.25,-1765.1,394.42,rolled arch lip
 near,RF,1,LF,180,inner,705.74,379.1,-756.75,-2086.24,326.6,front fender-1
 near,RF,1,LF,180,outer,409.72,83.08,-808.75,-1790.22,326.6,front fender-1
+near,RF,1,LF,0,visible_lip_side_projection,388.33,61.69,-799.0,-992.4,340.0,rolled arch lip
+near,RF,1,LF,10,visible_lip_side_projection,389.65,63.02,-814.1,-994.2,377.6,rolled arch lip
+near,RF,1,LF,20,visible_lip_side_projection,392.22,65.59,-835.7,-1009.0,452.4,rolled arch lip
+near,RF,1,LF,30,visible_lip_side_projection,394.52,67.88,-853.2,-1038.4,523.1,rolled arch lip
+near,RF,1,LF,40,visible_lip_side_projection,395.79,69.15,-861.0,-1057.9,555.9,rolled arch lip
+near,RF,1,LF,50,visible_lip_side_projection,397.64,71.01,-877.1,-1106.0,614.3,rolled arch lip
+near,RF,1,LF,60,visible_lip_side_projection,399.22,72.59,-886.1,-1164.9,662.6,rolled arch lip
+near,RF,1,LF,70,visible_lip_side_projection,400.45,73.82,-892.7,-1232.0,698.5,rolled arch lip
+near,RF,1,LF,80,visible_lip_side_projection,401.11,74.47,-897.2,-1304.8,720.5,rolled arch lip
+near,RF,1,LF,90,visible_lip_side_projection,401.4,74.76,-898.8,-1380.5,728.0,rolled arch lip
+near,RF,1,LF,100,visible_lip_side_projection,401.11,74.47,-897.3,-1456.2,720.5,rolled arch lip
+near,RF,1,LF,110,visible_lip_side_projection,400.45,73.82,-893.6,-1529.0,698.5,rolled arch lip
+near,RF,1,LF,120,visible_lip_side_projection,399.22,72.59,-888.5,-1596.1,662.6,rolled arch lip
+near,RF,1,LF,130,visible_lip_side_projection,397.58,70.94,-882.0,-1654.9,614.3,rolled arch lip
+near,RF,1,LF,140,visible_lip_side_projection,395.74,69.11,-872.5,-1703.4,555.4,rolled arch lip
+near,RF,1,LF,150,visible_lip_side_projection,394.65,68.02,-862.7,-1722.7,523.2,rolled arch lip
+near,RF,1,LF,160,visible_lip_side_projection,392.16,65.52,-847.9,-1751.9,452.5,rolled arch lip
+near,RF,1,LF,170,visible_lip_side_projection,389.58,62.94,-829.8,-1766.7,377.8,rolled arch lip
+near,RF,1,LF,180,visible_lip_side_projection,388.33,61.69,-817.3,-1768.6,340.0,rolled arch lip
 near,LF,2,RF,0,inner,507.15,180.51,674.25,-873.35,326.6,fixed floor
 near,LF,2,RF,0,outer,589.49,262.86,781.25,-791.01,326.6,front fender1
 near,LF,2,RF,10,inner,,,,,,
@@ -75,6 +94,25 @@ near,LF,2,RF,170,inner,733.14,406.5,646.74,-2102.5,453.91,side brake inlet.001
 near,LF,2,RF,170,outer,390.58,63.95,836.25,-1765.15,394.42,rolled arch lip.002
 near,LF,2,RF,180,inner,716.26,389.63,674.25,-2096.76,326.6,curved bumper True
 near,LF,2,RF,180,outer,405.8,79.16,808.75,-1786.3,326.6,front fender1
+near,LF,2,RF,0,visible_lip_side_projection,388.33,61.69,799.0,-992.4,340.0,rolled arch lip
+near,LF,2,RF,10,visible_lip_side_projection,389.65,63.02,814.1,-994.2,377.6,rolled arch lip
+near,LF,2,RF,20,visible_lip_side_projection,392.22,65.59,835.7,-1009.0,452.4,rolled arch lip
+near,LF,2,RF,30,visible_lip_side_projection,394.52,67.88,853.2,-1038.4,523.1,rolled arch lip
+near,LF,2,RF,40,visible_lip_side_projection,395.79,69.15,861.0,-1057.9,555.9,rolled arch lip
+near,LF,2,RF,50,visible_lip_side_projection,397.64,71.01,877.1,-1106.0,614.3,rolled arch lip
+near,LF,2,RF,60,visible_lip_side_projection,399.22,72.59,886.1,-1164.9,662.6,rolled arch lip
+near,LF,2,RF,70,visible_lip_side_projection,400.45,73.82,892.7,-1232.0,698.5,rolled arch lip
+near,LF,2,RF,80,visible_lip_side_projection,401.11,74.47,897.2,-1304.8,720.5,rolled arch lip
+near,LF,2,RF,90,visible_lip_side_projection,401.4,74.76,898.8,-1380.5,728.0,rolled arch lip
+near,LF,2,RF,100,visible_lip_side_projection,401.11,74.47,897.3,-1456.2,720.5,rolled arch lip
+near,LF,2,RF,110,visible_lip_side_projection,400.45,73.82,893.6,-1529.0,698.5,rolled arch lip
+near,LF,2,RF,120,visible_lip_side_projection,399.22,72.59,888.5,-1596.1,662.6,rolled arch lip
+near,LF,2,RF,130,visible_lip_side_projection,397.58,70.94,882.0,-1654.9,614.3,rolled arch lip
+near,LF,2,RF,140,visible_lip_side_projection,395.74,69.11,872.5,-1703.4,555.4,rolled arch lip
+near,LF,2,RF,150,visible_lip_side_projection,394.65,68.02,862.7,-1722.7,523.2,rolled arch lip
+near,LF,2,RF,160,visible_lip_side_projection,392.16,65.52,847.9,-1751.9,452.5,rolled arch lip
+near,LF,2,RF,170,visible_lip_side_projection,389.58,62.94,829.8,-1766.7,377.8,rolled arch lip
+near,LF,2,RF,180,visible_lip_side_projection,388.33,61.69,817.3,-1768.6,340.0,rolled arch lip
 near,RR,3,LR,0,inner,,,,,,
 near,RR,3,LR,0,outer,427.79,93.15,-797.62,1808.29,334.6,rear quarter-1
 near,RR,3,LR,10,inner,,,,,,
@@ -113,6 +151,25 @@ near,RR,3,LR,170,inner,,,,,,
 near,RR,3,LR,170,outer,401.08,66.44,-827.37,985.51,404.25,rolled arch lip.001
 near,RR,3,LR,180,inner,,,,,,
 near,RR,3,LR,180,outer,416.72,82.08,-782.75,963.78,334.6,rear quarter-1
+near,RR,3,LR,0,visible_lip_side_projection,398.14,63.5,-805.2,1778.6,340.0,rolled arch lip
+near,RR,3,LR,10,visible_lip_side_projection,398.65,64.01,-819.2,1776.7,378.7,rolled arch lip
+near,RR,3,LR,20,visible_lip_side_projection,399.69,65.05,-838.6,1761.5,455.4,rolled arch lip
+near,RR,3,LR,30,visible_lip_side_projection,400.71,66.07,-854.7,1731.5,527.9,rolled arch lip
+near,RR,3,LR,40,visible_lip_side_projection,401.58,66.94,-872.3,1688.4,592.4,rolled arch lip
+near,RR,3,LR,50,visible_lip_side_projection,401.94,67.3,-877.9,1662.1,621.4,rolled arch lip
+near,RR,3,LR,60,visible_lip_side_projection,402.53,67.89,-886.8,1601.7,670.9,rolled arch lip
+near,RR,3,LR,70,visible_lip_side_projection,402.99,68.35,-893.0,1532.8,707.7,rolled arch lip
+near,RR,3,LR,80,visible_lip_side_projection,403.34,68.7,-896.8,1458.1,730.4,rolled arch lip
+near,RR,3,LR,90,visible_lip_side_projection,403.4,68.76,-897.5,1380.5,738.0,rolled arch lip
+near,RR,3,LR,100,visible_lip_side_projection,403.34,68.7,-895.3,1302.9,730.4,rolled arch lip
+near,RR,3,LR,110,visible_lip_side_projection,402.99,68.35,-891.1,1228.2,707.7,rolled arch lip
+near,RR,3,LR,120,visible_lip_side_projection,402.53,67.89,-885.1,1159.3,670.9,rolled arch lip
+near,RR,3,LR,130,visible_lip_side_projection,401.94,67.3,-876.6,1098.9,621.4,rolled arch lip
+near,RR,3,LR,140,visible_lip_side_projection,401.58,66.94,-871.0,1072.6,592.4,rolled arch lip
+near,RR,3,LR,150,visible_lip_side_projection,400.66,66.02,-853.4,1029.5,527.8,rolled arch lip
+near,RR,3,LR,160,visible_lip_side_projection,399.66,65.02,-836.8,999.5,455.3,rolled arch lip
+near,RR,3,LR,170,visible_lip_side_projection,398.65,64.01,-816.2,984.3,378.7,rolled arch lip
+near,RR,3,LR,180,visible_lip_side_projection,398.14,63.5,-801.4,982.4,340.0,rolled arch lip
 near,LR,4,RR,0,inner,,,,,,
 near,LR,4,RR,0,outer,421.7,87.06,797.62,1802.2,334.6,rear quarter1
 near,LR,4,RR,10,inner,,,,,,
@@ -151,6 +208,25 @@ near,LR,4,RR,170,inner,,,,,,
 near,LR,4,RR,170,outer,401.4,66.76,827.37,985.2,404.3,rolled arch lip.003
 near,LR,4,RR,180,inner,,,,,,
 near,LR,4,RR,180,outer,424.92,90.28,797.62,955.58,334.6,rear quarter1
+near,LR,4,RR,0,visible_lip_side_projection,398.14,63.5,805.2,1778.6,340.0,rolled arch lip
+near,LR,4,RR,10,visible_lip_side_projection,398.65,64.01,819.2,1776.7,378.7,rolled arch lip
+near,LR,4,RR,20,visible_lip_side_projection,399.69,65.05,838.6,1761.5,455.4,rolled arch lip
+near,LR,4,RR,30,visible_lip_side_projection,400.71,66.07,854.7,1731.5,527.9,rolled arch lip
+near,LR,4,RR,40,visible_lip_side_projection,401.58,66.94,872.3,1688.4,592.4,rolled arch lip
+near,LR,4,RR,50,visible_lip_side_projection,401.94,67.3,877.9,1662.1,621.4,rolled arch lip
+near,LR,4,RR,60,visible_lip_side_projection,402.53,67.89,886.8,1601.7,670.9,rolled arch lip
+near,LR,4,RR,70,visible_lip_side_projection,402.99,68.35,893.0,1532.8,707.7,rolled arch lip
+near,LR,4,RR,80,visible_lip_side_projection,403.34,68.7,896.8,1458.1,730.4,rolled arch lip
+near,LR,4,RR,90,visible_lip_side_projection,403.4,68.76,897.5,1380.5,738.0,rolled arch lip
+near,LR,4,RR,100,visible_lip_side_projection,403.34,68.7,895.3,1302.9,730.4,rolled arch lip
+near,LR,4,RR,110,visible_lip_side_projection,402.99,68.35,891.1,1228.2,707.7,rolled arch lip
+near,LR,4,RR,120,visible_lip_side_projection,402.53,67.89,885.1,1159.3,670.9,rolled arch lip
+near,LR,4,RR,130,visible_lip_side_projection,401.94,67.3,876.6,1098.9,621.4,rolled arch lip
+near,LR,4,RR,140,visible_lip_side_projection,401.58,66.94,871.0,1072.6,592.4,rolled arch lip
+near,LR,4,RR,150,visible_lip_side_projection,400.66,66.02,853.4,1029.5,527.8,rolled arch lip
+near,LR,4,RR,160,visible_lip_side_projection,399.66,65.02,836.8,999.5,455.3,rolled arch lip
+near,LR,4,RR,170,visible_lip_side_projection,398.65,64.01,816.2,984.3,378.7,rolled arch lip
+near,LR,4,RR,180,visible_lip_side_projection,398.14,63.5,801.4,982.4,340.0,rolled arch lip
 far,RF,1,LF,0,inner,507.15,180.53,-646.74,-873.35,326.6,fixed floor
 far,RF,1,LF,0,outer,391.77,65.15,-781.25,-988.73,326.6,front fender-1
 far,RF,1,LF,10,inner,,,,,,
@@ -189,6 +265,25 @@ far,RF,1,LF,170,inner,733.14,406.52,-646.74,-2102.5,453.91,side brake inlet
 far,RF,1,LF,170,outer,390.53,63.91,-836.25,-1765.1,394.42,rolled arch lip
 far,RF,1,LF,180,inner,685.57,358.94,-756.75,-2066.07,326.6,front fender-1
 far,RF,1,LF,180,outer,447.65,121.02,-795.0,-1828.15,326.6,front fender-1
+far,RF,1,LF,0,visible_lip_side_projection,388.33,61.71,-799.0,-992.4,340.0,rolled arch lip
+far,RF,1,LF,10,visible_lip_side_projection,389.65,63.03,-814.1,-994.2,377.6,rolled arch lip
+far,RF,1,LF,20,visible_lip_side_projection,392.22,65.6,-835.7,-1009.0,452.4,rolled arch lip
+far,RF,1,LF,30,visible_lip_side_projection,394.52,67.9,-853.2,-1038.4,523.1,rolled arch lip
+far,RF,1,LF,40,visible_lip_side_projection,395.79,69.17,-861.0,-1057.9,555.9,rolled arch lip
+far,RF,1,LF,50,visible_lip_side_projection,397.64,71.02,-877.1,-1106.0,614.3,rolled arch lip
+far,RF,1,LF,60,visible_lip_side_projection,399.22,72.6,-886.1,-1164.9,662.6,rolled arch lip
+far,RF,1,LF,70,visible_lip_side_projection,400.45,73.83,-892.7,-1232.0,698.5,rolled arch lip
+far,RF,1,LF,80,visible_lip_side_projection,401.11,74.49,-897.2,-1304.8,720.5,rolled arch lip
+far,RF,1,LF,90,visible_lip_side_projection,401.4,74.78,-898.8,-1380.5,728.0,rolled arch lip
+far,RF,1,LF,100,visible_lip_side_projection,401.11,74.49,-897.3,-1456.2,720.5,rolled arch lip
+far,RF,1,LF,110,visible_lip_side_projection,400.45,73.83,-893.6,-1529.0,698.5,rolled arch lip
+far,RF,1,LF,120,visible_lip_side_projection,399.22,72.6,-888.5,-1596.1,662.6,rolled arch lip
+far,RF,1,LF,130,visible_lip_side_projection,397.58,70.95,-882.0,-1654.9,614.3,rolled arch lip
+far,RF,1,LF,140,visible_lip_side_projection,395.74,69.12,-872.5,-1703.4,555.4,rolled arch lip
+far,RF,1,LF,150,visible_lip_side_projection,394.65,68.03,-862.7,-1722.7,523.2,rolled arch lip
+far,RF,1,LF,160,visible_lip_side_projection,392.16,65.54,-847.9,-1751.9,452.5,rolled arch lip
+far,RF,1,LF,170,visible_lip_side_projection,389.58,62.96,-829.8,-1766.7,377.8,rolled arch lip
+far,RF,1,LF,180,visible_lip_side_projection,388.33,61.71,-817.3,-1768.6,340.0,rolled arch lip
 far,LF,2,RF,0,inner,507.15,180.53,674.25,-873.35,326.6,fixed floor
 far,LF,2,RF,0,outer,382.59,55.96,781.25,-997.91,326.6,front fender1
 far,LF,2,RF,10,inner,,,,,,
@@ -227,6 +322,25 @@ far,LF,2,RF,170,inner,733.14,406.52,646.74,-2102.5,453.91,side brake inlet.001
 far,LF,2,RF,170,outer,390.58,63.96,836.25,-1765.15,394.42,rolled arch lip.002
 far,LF,2,RF,180,inner,693.1,366.48,756.75,-2073.6,326.6,front fender1
 far,LF,2,RF,180,outer,527.53,200.91,795.0,-1908.03,326.6,front fender1
+far,LF,2,RF,0,visible_lip_side_projection,388.33,61.71,799.0,-992.4,340.0,rolled arch lip
+far,LF,2,RF,10,visible_lip_side_projection,389.65,63.03,814.1,-994.2,377.6,rolled arch lip
+far,LF,2,RF,20,visible_lip_side_projection,392.22,65.6,835.7,-1009.0,452.4,rolled arch lip
+far,LF,2,RF,30,visible_lip_side_projection,394.52,67.9,853.2,-1038.4,523.1,rolled arch lip
+far,LF,2,RF,40,visible_lip_side_projection,395.79,69.17,861.0,-1057.9,555.9,rolled arch lip
+far,LF,2,RF,50,visible_lip_side_projection,397.64,71.02,877.1,-1106.0,614.3,rolled arch lip
+far,LF,2,RF,60,visible_lip_side_projection,399.22,72.6,886.1,-1164.9,662.6,rolled arch lip
+far,LF,2,RF,70,visible_lip_side_projection,400.45,73.83,892.7,-1232.0,698.5,rolled arch lip
+far,LF,2,RF,80,visible_lip_side_projection,401.11,74.49,897.2,-1304.8,720.5,rolled arch lip
+far,LF,2,RF,90,visible_lip_side_projection,401.4,74.78,898.8,-1380.5,728.0,rolled arch lip
+far,LF,2,RF,100,visible_lip_side_projection,401.11,74.49,897.3,-1456.2,720.5,rolled arch lip
+far,LF,2,RF,110,visible_lip_side_projection,400.45,73.83,893.6,-1529.0,698.5,rolled arch lip
+far,LF,2,RF,120,visible_lip_side_projection,399.22,72.6,888.5,-1596.1,662.6,rolled arch lip
+far,LF,2,RF,130,visible_lip_side_projection,397.58,70.95,882.0,-1654.9,614.3,rolled arch lip
+far,LF,2,RF,140,visible_lip_side_projection,395.74,69.12,872.5,-1703.4,555.4,rolled arch lip
+far,LF,2,RF,150,visible_lip_side_projection,394.65,68.03,862.7,-1722.7,523.2,rolled arch lip
+far,LF,2,RF,160,visible_lip_side_projection,392.16,65.54,847.9,-1751.9,452.5,rolled arch lip
+far,LF,2,RF,170,visible_lip_side_projection,389.58,62.96,829.8,-1766.7,377.8,rolled arch lip
+far,LF,2,RF,180,visible_lip_side_projection,388.33,61.71,817.3,-1768.6,340.0,rolled arch lip
 far,RR,3,LR,0,inner,,,,,,
 far,RR,3,LR,0,outer,565.29,230.67,-782.75,1945.79,334.6,rear quarter-1
 far,RR,3,LR,10,inner,,,,,,
@@ -265,6 +379,25 @@ far,RR,3,LR,170,inner,,,,,,
 far,RR,3,LR,170,outer,401.08,66.46,-827.37,985.51,404.25,rolled arch lip.001
 far,RR,3,LR,180,inner,,,,,,
 far,RR,3,LR,180,outer,453.46,118.85,-782.75,927.04,334.6,rear quarter-1
+far,RR,3,LR,0,visible_lip_side_projection,398.14,63.52,-805.2,1778.6,340.0,rolled arch lip
+far,RR,3,LR,10,visible_lip_side_projection,398.65,64.03,-819.2,1776.7,378.7,rolled arch lip
+far,RR,3,LR,20,visible_lip_side_projection,399.69,65.07,-838.6,1761.5,455.4,rolled arch lip
+far,RR,3,LR,30,visible_lip_side_projection,400.71,66.09,-854.7,1731.5,527.9,rolled arch lip
+far,RR,3,LR,40,visible_lip_side_projection,401.58,66.96,-872.3,1688.4,592.4,rolled arch lip
+far,RR,3,LR,50,visible_lip_side_projection,401.94,67.32,-877.9,1662.1,621.4,rolled arch lip
+far,RR,3,LR,60,visible_lip_side_projection,402.53,67.91,-886.8,1601.7,670.9,rolled arch lip
+far,RR,3,LR,70,visible_lip_side_projection,402.99,68.37,-893.0,1532.8,707.7,rolled arch lip
+far,RR,3,LR,80,visible_lip_side_projection,403.34,68.72,-896.8,1458.1,730.4,rolled arch lip
+far,RR,3,LR,90,visible_lip_side_projection,403.4,68.78,-897.5,1380.5,738.0,rolled arch lip
+far,RR,3,LR,100,visible_lip_side_projection,403.34,68.72,-895.3,1302.9,730.4,rolled arch lip
+far,RR,3,LR,110,visible_lip_side_projection,402.99,68.37,-891.1,1228.2,707.7,rolled arch lip
+far,RR,3,LR,120,visible_lip_side_projection,402.53,67.91,-885.1,1159.3,670.9,rolled arch lip
+far,RR,3,LR,130,visible_lip_side_projection,401.94,67.32,-876.6,1098.9,621.4,rolled arch lip
+far,RR,3,LR,140,visible_lip_side_projection,401.58,66.96,-871.0,1072.6,592.4,rolled arch lip
+far,RR,3,LR,150,visible_lip_side_projection,400.66,66.04,-853.4,1029.5,527.8,rolled arch lip
+far,RR,3,LR,160,visible_lip_side_projection,399.66,65.04,-836.8,999.5,455.3,rolled arch lip
+far,RR,3,LR,170,visible_lip_side_projection,398.65,64.03,-816.2,984.3,378.7,rolled arch lip
+far,RR,3,LR,180,visible_lip_side_projection,398.14,63.52,-801.4,982.4,340.0,rolled arch lip
 far,LR,4,RR,0,inner,,,,,,
 far,LR,4,RR,0,outer,642.07,307.45,782.75,2022.57,334.6,rear quarter1
 far,LR,4,RR,10,inner,,,,,,
@@ -303,3 +436,22 @@ far,LR,4,RR,170,inner,,,,,,
 far,LR,4,RR,170,outer,401.4,66.78,827.37,985.2,404.3,rolled arch lip.003
 far,LR,4,RR,180,inner,,,,,,
 far,LR,4,RR,180,outer,442.71,108.1,782.75,937.79,334.6,rear quarter1
+far,LR,4,RR,0,visible_lip_side_projection,398.14,63.52,805.2,1778.6,340.0,rolled arch lip
+far,LR,4,RR,10,visible_lip_side_projection,398.65,64.03,819.2,1776.7,378.7,rolled arch lip
+far,LR,4,RR,20,visible_lip_side_projection,399.69,65.07,838.6,1761.5,455.4,rolled arch lip
+far,LR,4,RR,30,visible_lip_side_projection,400.71,66.09,854.7,1731.5,527.9,rolled arch lip
+far,LR,4,RR,40,visible_lip_side_projection,401.58,66.96,872.3,1688.4,592.4,rolled arch lip
+far,LR,4,RR,50,visible_lip_side_projection,401.94,67.32,877.9,1662.1,621.4,rolled arch lip
+far,LR,4,RR,60,visible_lip_side_projection,402.53,67.91,886.8,1601.7,670.9,rolled arch lip
+far,LR,4,RR,70,visible_lip_side_projection,402.99,68.37,893.0,1532.8,707.7,rolled arch lip
+far,LR,4,RR,80,visible_lip_side_projection,403.34,68.72,896.8,1458.1,730.4,rolled arch lip
+far,LR,4,RR,90,visible_lip_side_projection,403.4,68.78,897.5,1380.5,738.0,rolled arch lip
+far,LR,4,RR,100,visible_lip_side_projection,403.34,68.72,895.3,1302.9,730.4,rolled arch lip
+far,LR,4,RR,110,visible_lip_side_projection,402.99,68.37,891.1,1228.2,707.7,rolled arch lip
+far,LR,4,RR,120,visible_lip_side_projection,402.53,67.91,885.1,1159.3,670.9,rolled arch lip
+far,LR,4,RR,130,visible_lip_side_projection,401.94,67.32,876.6,1098.9,621.4,rolled arch lip
+far,LR,4,RR,140,visible_lip_side_projection,401.58,66.96,871.0,1072.6,592.4,rolled arch lip
+far,LR,4,RR,150,visible_lip_side_projection,400.66,66.04,853.4,1029.5,527.8,rolled arch lip
+far,LR,4,RR,160,visible_lip_side_projection,399.66,65.04,836.8,999.5,455.3,rolled arch lip
+far,LR,4,RR,170,visible_lip_side_projection,398.65,64.03,816.2,984.3,378.7,rolled arch lip
+far,LR,4,RR,180,visible_lip_side_projection,398.14,63.52,801.4,982.4,340.0,rolled arch lip

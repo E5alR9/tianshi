@@ -22,7 +22,7 @@ def writecsv(path, rows):
         raise RuntimeError(f"No rows for {path}")
     tmp = path.with_suffix(path.suffix + ".tmp")
     with tmp.open("w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()), lineterminator=chr(10))
         w.writeheader()
         w.writerows(rows)
     tmp.replace(path)
@@ -299,6 +299,22 @@ def run(P, D):
                             body_z_mm=mm(hit[2][2]) if hit else None,
                             component=hit[1] if hit else ""))
 
+                # Side-view projection of the visible rolled lip, which can sit
+                # outboard of the tyre and therefore be missed by axial sections.
+                lipmask=(G==0)&np.array([base_name(n)=="rolled arch lip" for n in names])
+                lipmask &= np.sign(tris[:,:,0].mean(1)) == np.sign(q["hx"])
+                lipmask &= np.abs(tris[:,:,1].mean(1)-hy)<.6
+                lv=tris[lipmask].reshape(-1,3)
+                lr=np.hypot(lv[:,1]-hy,lv[:,2]-hr)
+                la=np.degrees(np.arctan2(lv[:,2]-hr,lv[:,1]-hy))
+                for angle in range(0,181,10):
+                    lm=np.abs(la-angle)<=5
+                    if lm.any():
+                        k=int(np.flatnonzero(lm)[np.argmin(lr[lm])])
+                        profiles.append(dict(**common,profile_angle_deg=angle,band="visible_lip_side_projection",
+                            body_radius_mm=mm(lr[k]),radial_gap_mm=mm(lr[k]-q["R"]),
+                            body_x_mm=mm(lv[k,0]),body_y_mm=mm(lv[k,1]),body_z_mm=mm(lv[k,2]),
+                            component="rolled arch lip"))
                 if front:
                     angles, inner, outer = steer_cases(q)
                 else:
@@ -389,6 +405,27 @@ def run(P, D):
                         limiting_triangle_center_z_mm=mm(limC[2]) if limC is not None else None,
                         **bound_dict(bounds))
                     dynamic.append(row);wheel_rows.append(row)
+
+                # Denser angular check: conservative tyre envelope at every 1 degree.
+                dense_angles=[0.] if not front else sorted(set(
+                    [float(a) for a in range(-math.floor(outer if q["hx"]>0 else inner),
+                                           math.floor(inner if q["hx"]>0 else outer)+1)] + angles))
+                dense_values=[]
+                for da in dense_angles:
+                    dc,di=sw(T,q,math.radians(da),bm,R=conservativeR)
+                    dm,dh=limit(dc,N,T,bumps)
+                    dense_values.append((da,dm,float(dc[i0]),
+                        str(N[di[dh]]) if dh is not None and di[dh]>=0 else ""))
+                valid_dense=[v for v in dense_values if v[1] is not None]
+                worst=min(valid_dense,key=lambda v:v[1]) if valid_dense else None
+                dense_summary=dict(samples=len(dense_values),
+                    neutral_collision_samples=sum(v[1] is None for v in dense_values),
+                    minimum_compression_mm=worst[1] if worst else None,
+                    worst_steer_deg=round(worst[0],3) if worst else None,
+                    worst_component=worst[3] if worst else None,
+                    rows=[dict(steer_deg=round(v[0],3),max_compression_mm=v[1],
+                               neutral_clearance_mm=mm(v[2]),limiting_component=v[3]) for v in dense_values])
+                summary.setdefault("dense_sweep",{})[key]=dense_summary
 
                 # Caliper versus each spinning component class.
                 c0=center

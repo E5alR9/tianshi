@@ -525,6 +525,1616 @@
       "components": 224
     }
   },
+  "dense_sweep": {
+    "near_RF": {
+      "samples": 63,
+      "neutral_collision_samples": 0,
+      "minimum_compression_mm": 74,
+      "worst_steer_deg": -32.0,
+      "worst_component": "rolled arch lip",
+      "rows": [
+        {
+          "steer_deg": -34.262,
+          "max_compression_mm": 75,
+          "neutral_clearance_mm": 56.09,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -34.0,
+          "max_compression_mm": 75,
+          "neutral_clearance_mm": 55.78,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -33.0,
+          "max_compression_mm": 75,
+          "neutral_clearance_mm": 55.01,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -32.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 53.25,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -31.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 52.25,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -30.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 50.48,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -29.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 49.12,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -28.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 47.17,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -27.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 45.53,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -26.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 43.64,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -25.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 43.76,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -24.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 45.8,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -23.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 47.73,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -22.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 49.54,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -21.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 51.24,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -20.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 52.82,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -19.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 54.28,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -18.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 55.63,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -17.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 56.86,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -16.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 57.98,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -15.0,
+          "max_compression_mm": 75,
+          "neutral_clearance_mm": 58.98,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -14.0,
+          "max_compression_mm": 75,
+          "neutral_clearance_mm": 41.32,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -13.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 41.89,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -12.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 43.29,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -11.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 44.89,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -10.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 46.93,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -9.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 48.85,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -8.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 50.67,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -7.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 52.36,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -6.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 53.85,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -5.0,
+          "max_compression_mm": 75,
+          "neutral_clearance_mm": 55.18,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -4.0,
+          "max_compression_mm": 75,
+          "neutral_clearance_mm": 56.39,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -3.0,
+          "max_compression_mm": 75,
+          "neutral_clearance_mm": 57.46,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -2.0,
+          "max_compression_mm": 75,
+          "neutral_clearance_mm": 58.34,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -1.0,
+          "max_compression_mm": 75,
+          "neutral_clearance_mm": 59.08,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 0.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 59.65,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 1.0,
+          "max_compression_mm": 75,
+          "neutral_clearance_mm": 58.71,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 2.0,
+          "max_compression_mm": 75,
+          "neutral_clearance_mm": 57.64,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 3.0,
+          "max_compression_mm": 75,
+          "neutral_clearance_mm": 56.44,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 4.0,
+          "max_compression_mm": 75,
+          "neutral_clearance_mm": 55.1,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 5.0,
+          "max_compression_mm": 75,
+          "neutral_clearance_mm": 53.61,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 6.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 51.99,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 7.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 50.26,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 8.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 48.41,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 9.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 46.44,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 10.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 44.38,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 11.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 43.13,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 12.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 50.94,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 13.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 54.26,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 14.0,
+          "max_compression_mm": 75,
+          "neutral_clearance_mm": 55.43,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 15.0,
+          "max_compression_mm": 75,
+          "neutral_clearance_mm": 54.24,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 16.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 52.94,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 17.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 51.52,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 18.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 49.98,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 19.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 48.33,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 20.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 46.56,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 21.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 44.68,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 22.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 42.69,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 23.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 41.21,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 24.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 42.19,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 25.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 43.96,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 26.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 44.93,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 26.281,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 45.46,
+          "limiting_component": "rolled arch lip"
+        }
+      ]
+    },
+    "near_LF": {
+      "samples": 63,
+      "neutral_collision_samples": 0,
+      "minimum_compression_mm": 74,
+      "worst_steer_deg": -26.281,
+      "worst_component": "rolled arch lip.002",
+      "rows": [
+        {
+          "steer_deg": -26.281,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 45.46,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -26.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 44.93,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -25.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 43.96,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -24.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 42.14,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -23.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 41.19,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -22.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 42.69,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -21.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 44.68,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -20.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 46.56,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -19.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 48.33,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -18.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 49.98,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -17.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 51.52,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -16.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 52.94,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -15.0,
+          "max_compression_mm": 75,
+          "neutral_clearance_mm": 54.24,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -14.0,
+          "max_compression_mm": 75,
+          "neutral_clearance_mm": 55.43,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -13.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 56.5,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -12.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 52.1,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -11.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 43.18,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -10.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 44.38,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -9.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 46.44,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -8.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 48.41,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -7.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 50.26,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -6.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 51.99,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -5.0,
+          "max_compression_mm": 75,
+          "neutral_clearance_mm": 53.61,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -4.0,
+          "max_compression_mm": 75,
+          "neutral_clearance_mm": 55.1,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -3.0,
+          "max_compression_mm": 75,
+          "neutral_clearance_mm": 56.47,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -2.0,
+          "max_compression_mm": 75,
+          "neutral_clearance_mm": 57.72,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -1.0,
+          "max_compression_mm": 75,
+          "neutral_clearance_mm": 58.78,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 0.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 59.66,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 1.0,
+          "max_compression_mm": 75,
+          "neutral_clearance_mm": 59.04,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 2.0,
+          "max_compression_mm": 75,
+          "neutral_clearance_mm": 58.27,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 3.0,
+          "max_compression_mm": 75,
+          "neutral_clearance_mm": 57.37,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 4.0,
+          "max_compression_mm": 75,
+          "neutral_clearance_mm": 56.34,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 5.0,
+          "max_compression_mm": 75,
+          "neutral_clearance_mm": 55.17,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 6.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 53.85,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 7.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 52.36,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 8.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 50.67,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 9.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 48.85,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 10.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 46.93,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 11.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 44.89,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 12.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 43.29,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 13.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 41.77,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 14.0,
+          "max_compression_mm": 75,
+          "neutral_clearance_mm": 41.32,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 15.0,
+          "max_compression_mm": 75,
+          "neutral_clearance_mm": 58.98,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 16.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 57.98,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 17.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 56.86,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 18.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 55.63,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 19.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 54.28,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 20.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 52.82,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 21.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 51.24,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 22.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 49.54,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 23.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 47.73,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 24.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 45.8,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 25.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 43.76,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 26.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 43.85,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 27.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 45.53,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 28.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 47.18,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 29.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 49.21,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 30.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 50.54,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 31.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 52.25,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 32.0,
+          "max_compression_mm": 74,
+          "neutral_clearance_mm": 53.25,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 33.0,
+          "max_compression_mm": 75,
+          "neutral_clearance_mm": 55.01,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 34.0,
+          "max_compression_mm": 75,
+          "neutral_clearance_mm": 55.78,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 34.262,
+          "max_compression_mm": 75,
+          "neutral_clearance_mm": 56.09,
+          "limiting_component": "rolled arch lip.002"
+        }
+      ]
+    },
+    "near_RR": {
+      "samples": 1,
+      "neutral_collision_samples": 1,
+      "minimum_compression_mm": null,
+      "worst_steer_deg": null,
+      "worst_component": null,
+      "rows": [
+        {
+          "steer_deg": 0.0,
+          "max_compression_mm": null,
+          "neutral_clearance_mm": -97.4,
+          "limiting_component": "fixed floor"
+        }
+      ]
+    },
+    "near_LR": {
+      "samples": 1,
+      "neutral_collision_samples": 1,
+      "minimum_compression_mm": null,
+      "worst_steer_deg": null,
+      "worst_component": null,
+      "rows": [
+        {
+          "steer_deg": 0.0,
+          "max_compression_mm": null,
+          "neutral_clearance_mm": -97.4,
+          "limiting_component": "fixed floor"
+        }
+      ]
+    },
+    "far_RF": {
+      "samples": 63,
+      "neutral_collision_samples": 0,
+      "minimum_compression_mm": 65,
+      "worst_steer_deg": -12.0,
+      "worst_component": "front fender-1",
+      "rows": [
+        {
+          "steer_deg": -34.262,
+          "max_compression_mm": 77,
+          "neutral_clearance_mm": 58.1,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -34.0,
+          "max_compression_mm": 77,
+          "neutral_clearance_mm": 57.79,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -33.0,
+          "max_compression_mm": 77,
+          "neutral_clearance_mm": 57.02,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -32.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 55.26,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -31.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 54.26,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -30.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 52.49,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -29.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 51.13,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -28.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 49.18,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -27.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 47.54,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -26.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 45.65,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -25.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 45.77,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -24.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 47.81,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -23.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 49.74,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -22.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 51.55,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -21.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 53.25,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -20.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 54.83,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -19.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 48.25,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -18.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 36.85,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -17.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 28.51,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -16.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 22.91,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -15.0,
+          "max_compression_mm": 77,
+          "neutral_clearance_mm": 19.76,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -14.0,
+          "max_compression_mm": 77,
+          "neutral_clearance_mm": 18.7,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -13.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 18.69,
+          "limiting_component": "front fender-1"
+        },
+        {
+          "steer_deg": -12.0,
+          "max_compression_mm": 65,
+          "neutral_clearance_mm": 20.11,
+          "limiting_component": "front fender-1"
+        },
+        {
+          "steer_deg": -11.0,
+          "max_compression_mm": 65,
+          "neutral_clearance_mm": 22.04,
+          "limiting_component": "front fender-1"
+        },
+        {
+          "steer_deg": -10.0,
+          "max_compression_mm": 67,
+          "neutral_clearance_mm": 23.87,
+          "limiting_component": "front fender-1"
+        },
+        {
+          "steer_deg": -9.0,
+          "max_compression_mm": 71,
+          "neutral_clearance_mm": 25.62,
+          "limiting_component": "front fender-1"
+        },
+        {
+          "steer_deg": -8.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 27.27,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -7.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 28.82,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -6.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 30.27,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -5.0,
+          "max_compression_mm": 77,
+          "neutral_clearance_mm": 31.63,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -4.0,
+          "max_compression_mm": 77,
+          "neutral_clearance_mm": 32.89,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -3.0,
+          "max_compression_mm": 77,
+          "neutral_clearance_mm": 34.04,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -2.0,
+          "max_compression_mm": 77,
+          "neutral_clearance_mm": 35.09,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": -1.0,
+          "max_compression_mm": 78,
+          "neutral_clearance_mm": 36.04,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 0.0,
+          "max_compression_mm": 78,
+          "neutral_clearance_mm": 36.88,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 1.0,
+          "max_compression_mm": 77,
+          "neutral_clearance_mm": 37.61,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 2.0,
+          "max_compression_mm": 77,
+          "neutral_clearance_mm": 38.23,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 3.0,
+          "max_compression_mm": 77,
+          "neutral_clearance_mm": 38.75,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 4.0,
+          "max_compression_mm": 77,
+          "neutral_clearance_mm": 39.15,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 5.0,
+          "max_compression_mm": 77,
+          "neutral_clearance_mm": 39.44,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 6.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 39.62,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 7.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 39.68,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 8.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 39.61,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 9.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 39.39,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 10.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 39.05,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 11.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 38.58,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 12.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 37.97,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 13.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 37.24,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 14.0,
+          "max_compression_mm": 77,
+          "neutral_clearance_mm": 36.38,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 15.0,
+          "max_compression_mm": 77,
+          "neutral_clearance_mm": 35.4,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 16.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 34.3,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 17.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 33.07,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 18.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 31.71,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 19.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 30.22,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 20.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 28.61,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 21.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 26.87,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 22.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 25.0,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 23.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 23.01,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 24.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 21.04,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 25.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 19.67,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 26.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 18.92,
+          "limiting_component": "rolled arch lip"
+        },
+        {
+          "steer_deg": 26.281,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 18.79,
+          "limiting_component": "rolled arch lip"
+        }
+      ]
+    },
+    "far_LF": {
+      "samples": 63,
+      "neutral_collision_samples": 0,
+      "minimum_compression_mm": 65,
+      "worst_steer_deg": 10.0,
+      "worst_component": "front fender1",
+      "rows": [
+        {
+          "steer_deg": -26.281,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 18.93,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -26.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 19.14,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -25.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 20.25,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -24.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 22.0,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -23.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 24.05,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -22.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 25.97,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -21.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 27.77,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -20.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 29.43,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -19.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 30.97,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -18.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 32.38,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -17.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 33.66,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -16.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 34.82,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -15.0,
+          "max_compression_mm": 77,
+          "neutral_clearance_mm": 35.85,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -14.0,
+          "max_compression_mm": 77,
+          "neutral_clearance_mm": 36.76,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -13.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 37.54,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -12.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 38.2,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -11.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 38.73,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -10.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 39.15,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -9.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 39.44,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -8.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 39.57,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -7.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 39.56,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -6.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 39.42,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -5.0,
+          "max_compression_mm": 77,
+          "neutral_clearance_mm": 39.17,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -4.0,
+          "max_compression_mm": 77,
+          "neutral_clearance_mm": 38.81,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -3.0,
+          "max_compression_mm": 77,
+          "neutral_clearance_mm": 38.34,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -2.0,
+          "max_compression_mm": 77,
+          "neutral_clearance_mm": 37.75,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": -1.0,
+          "max_compression_mm": 77,
+          "neutral_clearance_mm": 37.05,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 0.0,
+          "max_compression_mm": 78,
+          "neutral_clearance_mm": 36.25,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 1.0,
+          "max_compression_mm": 78,
+          "neutral_clearance_mm": 35.34,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 2.0,
+          "max_compression_mm": 77,
+          "neutral_clearance_mm": 34.32,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 3.0,
+          "max_compression_mm": 77,
+          "neutral_clearance_mm": 33.2,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 4.0,
+          "max_compression_mm": 77,
+          "neutral_clearance_mm": 31.98,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 5.0,
+          "max_compression_mm": 77,
+          "neutral_clearance_mm": 30.66,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 6.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 29.23,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 7.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 27.71,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 8.0,
+          "max_compression_mm": 73,
+          "neutral_clearance_mm": 26.09,
+          "limiting_component": "front fender1"
+        },
+        {
+          "steer_deg": 9.0,
+          "max_compression_mm": 68,
+          "neutral_clearance_mm": 24.38,
+          "limiting_component": "front fender1"
+        },
+        {
+          "steer_deg": 10.0,
+          "max_compression_mm": 65,
+          "neutral_clearance_mm": 22.57,
+          "limiting_component": "front fender1"
+        },
+        {
+          "steer_deg": 11.0,
+          "max_compression_mm": 65,
+          "neutral_clearance_mm": 20.67,
+          "limiting_component": "front fender1"
+        },
+        {
+          "steer_deg": 12.0,
+          "max_compression_mm": 71,
+          "neutral_clearance_mm": 18.91,
+          "limiting_component": "front fender1"
+        },
+        {
+          "steer_deg": 13.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 18.56,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 14.0,
+          "max_compression_mm": 77,
+          "neutral_clearance_mm": 18.97,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 15.0,
+          "max_compression_mm": 77,
+          "neutral_clearance_mm": 21.21,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 16.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 25.7,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 17.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 32.72,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 18.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 42.56,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 19.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 56.29,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 20.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 54.83,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 21.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 53.25,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 22.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 51.55,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 23.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 49.74,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 24.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 47.81,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 25.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 45.77,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 26.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 45.86,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 27.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 47.54,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 28.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 49.19,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 29.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 51.22,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 30.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 52.55,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 31.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 54.26,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 32.0,
+          "max_compression_mm": 76,
+          "neutral_clearance_mm": 55.26,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 33.0,
+          "max_compression_mm": 77,
+          "neutral_clearance_mm": 57.02,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 34.0,
+          "max_compression_mm": 77,
+          "neutral_clearance_mm": 57.79,
+          "limiting_component": "rolled arch lip.002"
+        },
+        {
+          "steer_deg": 34.262,
+          "max_compression_mm": 77,
+          "neutral_clearance_mm": 58.1,
+          "limiting_component": "rolled arch lip.002"
+        }
+      ]
+    },
+    "far_RR": {
+      "samples": 1,
+      "neutral_collision_samples": 1,
+      "minimum_compression_mm": null,
+      "worst_steer_deg": null,
+      "worst_component": null,
+      "rows": [
+        {
+          "steer_deg": 0.0,
+          "max_compression_mm": null,
+          "neutral_clearance_mm": -95.38,
+          "limiting_component": "fixed floor"
+        }
+      ]
+    },
+    "far_LR": {
+      "samples": 1,
+      "neutral_collision_samples": 1,
+      "minimum_compression_mm": null,
+      "worst_steer_deg": null,
+      "worst_component": null,
+      "rows": [
+        {
+          "steer_deg": 0.0,
+          "max_compression_mm": null,
+          "neutral_clearance_mm": -95.38,
+          "limiting_component": "fixed floor"
+        }
+      ]
+    }
+  },
   "reference_crosscheck": {
     "count": 32,
     "max_difference_mm": 0.0

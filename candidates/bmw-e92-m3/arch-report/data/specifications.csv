@@ -1,0 +1,13 @@
+item,value,classification,source
+長／寬（不含後照鏡）／高,4615 / 1804 / 1424 mm,官方,https://www.press.bmwgroup.com/deutschland/article/attachment/T0082243DE/125133
+軸距,2761 mm,官方,https://www.press.bmwgroup.com/deutschland/article/attachment/T0082243DE/125133
+前／後輪距,1538 / 1539 mm,官方,https://www.press.bmwgroup.com/deutschland/article/attachment/T0082243DE/125133
+前／後輪距（2011 年）,1540 / 1539 mm,官方，年份差異,https://www.press.bmwgroup.com/greece/article/attachment/T0123467EL/180722
+前／後輪胎,245/40 ZR18 / 265/40 ZR18,官方,https://www.press.bmwgroup.com/deutschland/article/attachment/T0082243DE/125133
+前／後輪圈,8.5J × 18 / 9.5J × 18,官方,https://www.press.bmwgroup.com/deutschland/article/attachment/T0082243DE/125133
+空車質量 DIN,1580 kg,官方,https://www.press.bmwgroup.com/deutschland/article/attachment/T0082243DE/125133
+引擎／最大功率／最大扭矩,3999 cc V8 / 309 kW / 400 Nm,官方,https://www.press.bmwgroup.com/japan/article/detail/T0018975JA/%E3%83%8B%E3%83%A5%E3%83%BC-bmw-m3
+前胎名目半徑,326.6 mm,由官方輪胎尺寸計算,(18×25.4 + 2×245×0.40)/2
+後胎名目半徑,334.6 mm,由官方輪胎尺寸計算,(18×25.4 + 2×265×0.40)/2
+前／後懸吊頻率,1.55 / 1.65 Hz,工程估計,GPT 交接檔 spec.json
+實車輪拱間隙及原廠懸吊行程,未取得,未確認,本次查閱資料未提供
