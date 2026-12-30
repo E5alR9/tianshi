@@ -661,7 +661,10 @@ const gridMovie=(()=>{
 function eventLabel(){
  gridMovie.warm();
  const t=tracks[pref.mode===2?0:legacyTrackIndex(pref.track)];
- $('mode').textContent=modes[pref.mode]+'  ·  '+(pref.mode===3?'不限圈數':pref.mode===2?'三站 · 每站 '+validLapCount(pref.savedCup?.lapsTarget??pref.lapsTarget)+' 圈':pref.mode===0?validLapCount(pref.lapsTarget)+' 圈 · '+(t.L*validLapCount(pref.lapsTarget)/1000).toFixed(2)+' km':(t.L/1000).toFixed(2)+' km');
+ const laps=validLapCount(pref.lapsTarget),lapKm=(t.L/1000).toFixed(2),totalKm=(t.L*laps/1000).toFixed(2);
+ const shortModes=['單場','計時','巡迴','巡航'];
+ $('mode').textContent=shortModes[pref.mode]+' · '+(pref.mode===3?'不限圈數':pref.mode===2?'三站 · '+validLapCount(pref.savedCup?.lapsTarget??pref.lapsTarget)+'圈/站':pref.mode===0?laps+'圈 · '+totalKm+'km':lapKm+'km');
+ $('event').title=pref.mode===0?modes[0]+' · '+laps+' 圈 · 單圈 '+lapKm+' km · 全程 '+totalKm+' km':modes[pref.mode]+' · '+$('mode').textContent;
  $('route').textContent=pref.mode===2?'天駛巡迴盃':t.name;
  $('plan').innerHTML=trackIcon(t);$('startText').textContent=pref.mode===3?'出發巡航':pref.mode===2&&pref.savedCup?'繼續巡迴賽':'開始競速'
 }
