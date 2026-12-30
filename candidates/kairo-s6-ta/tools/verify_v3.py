@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Full Acceptance + Original-vs-Candidate Sweep Verification for KAIRO S6 TA v2-clean.
-Tests BOTH near and far for BOTH original (audit/extracted/) and candidate (v2-clean/).
+Full Acceptance + Original-vs-Candidate Sweep Verification for KAIRO S6 TA v3-clean.
+Tests BOTH near and far for BOTH baseline (audit/baseline_0cea55e/) and candidate (v3-clean/).
 """
 import os, sys, csv, json, math, struct, hashlib, ctypes, subprocess, tempfile
 from pathlib import Path
@@ -11,9 +11,9 @@ REPO = Path('/workspace/tianshi/kairo-s6-ta')
 TOOLS = REPO / 'candidates/kairo-s6-ta/tools'
 ORIG_NEAR = REPO / 'audit/baseline_0cea55e/near.bin'
 ORIG_FAR  = REPO / 'audit/baseline_0cea55e/far.bin'
-V2_DIR    = REPO / 'candidates/kairo-s6-ta/v3-clean'
-V2_NEAR   = V2_DIR / 'car20.bin'
-V2_FAR    = V2_DIR / 'far20.bin'
+V3_DIR    = REPO / 'candidates/kairo-s6-ta/v3-clean'
+V3_NEAR   = V3_DIR / 'car20.bin'
+V3_FAR    = V3_DIR / 'far20.bin'
 
 def parse_bin(p):
     b = Path(p).read_bytes()
@@ -115,49 +115,49 @@ def run_sweep_pair(near_bin, far_bin, out_dir):
     mech_rows = list(csv.DictReader(open(out_dir / 'sweep/mechanical_sweep.csv')))
     return tire_rows, mech_rows
 
-def compare_table(orig_rows, v2_rows, has_pair=False):
+def compare_table(orig_rows, v3_rows, has_pair=False):
     key = (lambda r: (r['lod'], r['mode'], r['wheel'], r['pair'], r['rack_rad'], r['travel_mm'], r['spin_deg'])) if has_pair \
      else (lambda r: (r['lod'], r['mode'], r['wheel'], 'tire_body', r['rack_rad'], r['travel_mm'], r['spin_deg']))
     omap = {key(r): r for r in orig_rows}
-    vmap = {key(r): r for r in v2_rows}
+    vmap = {key(r): r for r in v3_rows}
     summary, compare_rows, regressions = {}, [], []
     for k in sorted(omap.keys()):
         o, v = omap[k], vmap[k]
         oh, vh = int(o['triangle_pairs']), int(v['triangle_pairs'])
         od, vd = float(o['distance_mm']), float(v['distance_mm'])
         reg = vh > oh
-        if reg: regressions.append(dict(key=k, orig_hits=oh, v2_hits=vh))
+        if reg: regressions.append(dict(key=k, orig_hits=oh, v3_hits=vh))
         compare_rows.append(dict(
             lod=k[0], mode=k[1], wheel=k[2], pair=k[3], rack_rad=k[4], travel_mm=k[5], spin_deg=k[6],
-            orig_hits=oh, v2_hits=vh, delta_hits=vh-oh,
-            orig_dist_mm=round(od,2), v2_dist_mm=round(vd,2), regression='YES' if reg else 'no'
+            orig_hits=oh, v3_hits=vh, delta_hits=vh-oh,
+            orig_dist_mm=round(od,2), v3_dist_mm=round(vd,2), regression='YES' if reg else 'no'
         ))
         sk = f"{k[0]}_{k[1]}_{k[3]}"
-        s = summary.setdefault(sk, dict(poses=0, orig_hit_poses=0, v2_hit_poses=0,
-                                        orig_tri_pairs=0, v2_tri_pairs=0,
+        s = summary.setdefault(sk, dict(poses=0, orig_hit_poses=0, v3_hit_poses=0,
+                                        orig_tri_pairs=0, v3_tri_pairs=0,
                                         regressions=0))
         s['poses'] += 1
         s['orig_hit_poses'] += int(oh > 0)
-        s['v2_hit_poses']   += int(vh > 0)
+        s['v3_hit_poses']   += int(vh > 0)
         s['orig_tri_pairs'] += oh
-        s['v2_tri_pairs']   += vh
+        s['v3_tri_pairs']   += vh
         s['regressions']    += int(reg)
     return summary, compare_rows, regressions
 
 def main():
     o_near, o_far = parse_bin(ORIG_NEAR), parse_bin(ORIG_FAR)
-    v_near, v_far = parse_bin(V2_NEAR),   parse_bin(V2_FAR)
+    v_near, v_far = parse_bin(V3_NEAR),   parse_bin(V3_FAR)
 
     res = dict(
         orig_near=format_audit(o_near), orig_far=format_audit(o_far),
-        v2_near=format_audit(v_near),   v2_far=format_audit(v_far),
+        v3_near=format_audit(v_near),   v3_far=format_audit(v_far),
         plate_bit_identical_near=check_plate_identical(o_near, v_near),
         plate_bit_identical_far=check_plate_identical(o_far, v_far),
-        glass_vs_interior_v2_near=check_glass_vs_interior(v_near),
+        glass_vs_interior_v3_near=check_glass_vs_interior(v_near),
     )
 
     o_tire, o_mech = run_sweep_pair(ORIG_NEAR, ORIG_FAR, REPO / 'audit/v3_sweep_orig')
-    v_tire, v_mech = run_sweep_pair(V2_NEAR,   V2_FAR,   REPO / 'audit/v3_sweep_cand')
+    v_tire, v_mech = run_sweep_pair(V3_NEAR,   V3_FAR,   REPO / 'audit/v3_sweep_cand')
 
     s_tire, r_tire, reg_tire = compare_table(o_tire, v_tire, has_pair=False)
     s_mech, r_mech, reg_mech = compare_table(o_mech, v_mech, has_pair=True)
@@ -166,29 +166,29 @@ def main():
     all_rows = r_tire + r_mech
     all_regs = reg_tire + reg_mech
 
-    with open(V2_DIR / 'v3_sweep_compare.csv', 'w', newline='') as f:
+    with open(V3_DIR / 'v3_sweep_compare.csv', 'w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=list(all_rows[0].keys()))
         w.writeheader(); w.writerows(all_rows)
 
     failures = [k for k, s in summary.items()
-                if s['v2_hit_poses'] > s['orig_hit_poses'] or s['v2_tri_pairs'] > s['orig_tri_pairs']]
+                if s['v3_hit_poses'] > s['orig_hit_poses'] or s['v3_tri_pairs'] > s['orig_tri_pairs']]
     res['sweep_aggregate_failures'] = failures
     res['sweep_aggregate_pass'] = len(summary) == 16 and not failures
     res['sweep_summary'] = summary
     res['sweep_regressions_count'] = len(all_regs)
     res['sweep_regressions_sample'] = all_regs[:10]
-    (V2_DIR / 'v3_verify.json').write_text(json.dumps(res, ensure_ascii=False, indent=2) + '\n')
+    (V3_DIR / 'v3_verify.json').write_text(json.dumps(res, ensure_ascii=False, indent=2) + '\n')
 
     print('=== FORMAT & HARD RULES ===')
-    for tag in ('v2_near', 'v2_far'):
+    for tag in ('v3_near', 'v3_far'):
         a = res[tag]
         print(f"{tag}: verts={a['vertices']} tris={a['triangles']} {a['index_type']} bad={a['bad_indices']} zeroN={a['zero_normals']} degen={a['degenerate_tris']} r12_rot={a['role12_rotating']} tires={ {k:v['od_mm'] for k,v in a['tires'].items()} } arch={a['arch_top_mm']} lr_asym={a['lr_body']['asym_mm']}mm")
     print('plate_bit_identical:', res['plate_bit_identical_near'], res['plate_bit_identical_far'])
-    print('glass_vs_interior:', res['glass_vs_interior_v2_near'])
-    print('=== SWEEP SUMMARY (ORIG vs V2) ===')
+    print('glass_vs_interior:', res['glass_vs_interior_v3_near'])
+    print('=== SWEEP SUMMARY (BASELINE 0cea55e vs V3) ===')
     for k in sorted(summary.keys()):
         s = summary[k]
-        print(f"  {k:34s}: poses={s['poses']:4d} | hit_poses {s['orig_hit_poses']:4d}->{s['v2_hit_poses']:4d} | tri_pairs {s['orig_tri_pairs']:6d}->{s['v2_tri_pairs']:6d} | regressions={s['regressions']}")
+        print(f"  {k:34s}: poses={s['poses']:4d} | hit_poses {s['orig_hit_poses']:4d}->{s['v3_hit_poses']:4d} | tri_pairs {s['orig_tri_pairs']:6d}->{s['v3_tri_pairs']:6d} | regressions={s['regressions']}")
     print('TOTAL REGRESSIONS:', len(all_regs))
     print('AGGREGATE SWEEP FAILURES:', failures)
     assert len(summary) == 16 and not failures, f'Sweep aggregate regression: {failures}'

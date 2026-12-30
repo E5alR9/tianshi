@@ -1,3 +1,6 @@
+# WARNING (2026-12-30): this script builds g0 from the OLD source/KAIRO-S6-TA.glb body, NOT from the 0cea55e refined body.
+# Its output car20.bin (fd366900..., commit 41f11a6) was rejected. Do not use it to produce deliverables.
+# Corrected v3-clean car20.bin/far20.bin are byte copies of audit/baseline_0cea55e/{near,far}.bin; see REPORT_V3.md.
 #!/usr/bin/env python3
 """
 KAIRO S6 TA (slot 20) v3-clean Build Script (Blender 5.3.1).

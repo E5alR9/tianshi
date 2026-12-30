@@ -118,13 +118,13 @@
   "loadedSha256": {
     "baseline_0cea55e_near": "7f03e8b6634a560e6c3145c65bc90bdbbd242e758a6e475db5d97a90966c18da",
     "baseline_0cea55e_far": "2a5b8cecca2e246a772e97622fed26c72a9d785d0f743e8b86f90b8ead8a8fea",
-    "candidate_v3_near": "fd3669006579d887cd8dbe73f7b4dd48008207fd0c9b34b342914e30fef8af38",
+    "candidate_v3_near": "7f03e8b6634a560e6c3145c65bc90bdbbd242e758a6e475db5d97a90966c18da",
     "candidate_v3_far": "2a5b8cecca2e246a772e97622fed26c72a9d785d0f743e8b86f90b8ead8a8fea"
   },
   "loadedCounts": {
     "v3_near": {
-      "verts": 42238,
-      "idx": 131940
+      "verts": 42197,
+      "idx": 138576
     },
     "v3_far": {
       "verts": 7258,

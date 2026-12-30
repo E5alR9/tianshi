@@ -28,8 +28,8 @@
     "damage_reserve": {
       "status": "PASS",
       "detail": "near + 3000 <= 65535",
-      "vertices": 42238,
-      "remaining": 23297,
+      "vertices": 42197,
+      "remaining": 23338,
       "limit": 62535
     },
     "near_format": {
@@ -37,7 +37,7 @@
       "detail": "format/roles; group0 role12 not blanket banned, baseline and intended accent evidence required",
       "errors": [],
       "body_role12_before": 112,
-      "body_role12_after": 168
+      "body_role12_after": 112
     },
     "side_axle_mapping": {
       "status": "PASS",
@@ -133,8 +133,8 @@
           "duplicate": 0
         },
         "body": {
-          "tris": 27472,
-          "boundary": 7024,
+          "tris": 29684,
+          "boundary": 7224,
           "nonmanifold": 16,
           "duplicate": 0
         }
@@ -204,7 +204,7 @@
       "errors": [
         "zero_normals"
       ],
-      "index_ratio": 0.28251477944520237,
+      "index_ratio": 0.2689859715968133,
       "missing_near_roles": {
         "1": [],
         "2": [],
@@ -287,7 +287,7 @@
     "far_ratio": {
       "status": "PASS",
       "detail": "far index count / near index count; independent of semantic role failures",
-      "ratio": 0.28251477944520237
+      "ratio": 0.2689859715968133
     }
   },
   "metrics": {
@@ -435,11 +435,11 @@
       }
     },
     "candidate_near": {
-      "sha256": "fd3669006579d887cd8dbe73f7b4dd48008207fd0c9b34b342914e30fef8af38",
-      "vertices": 42238,
+      "sha256": "7f03e8b6634a560e6c3145c65bc90bdbbd242e758a6e475db5d97a90966c18da",
+      "vertices": 42197,
       "index_bytes": 2,
-      "indices": 131940,
-      "triangles": 43980,
+      "indices": 138576,
+      "triangles": 46192,
       "header": [
         1.315000057220459,
         1.3049999475479126,
@@ -475,7 +475,7 @@
       "opposed": 1418,
       "severe_opposed": 1404,
       "role12_rotating": 0,
-      "role12_body": 168,
+      "role12_body": 112,
       "plate_v": 8,
       "plate_t": 4,
       "wheel": {
@@ -612,8 +612,8 @@
           "duplicate": 0
         },
         "body": {
-          "tris": 27472,
-          "boundary": 7024,
+          "tris": 29684,
+          "boundary": 7224,
           "nonmanifold": 16,
           "duplicate": 0
         }

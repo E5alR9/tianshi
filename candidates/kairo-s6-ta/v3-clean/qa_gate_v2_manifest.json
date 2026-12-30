@@ -17,7 +17,7 @@
     },
     "candidate_near": {
       "path": "car20.bin",
-      "sha256": "fd3669006579d887cd8dbe73f7b4dd48008207fd0c9b34b342914e30fef8af38"
+      "sha256": "7f03e8b6634a560e6c3145c65bc90bdbbd242e758a6e475db5d97a90966c18da"
     },
     "baseline_far": {
       "path": "/workspace/tianshi/kairo-s6-ta/audit/baseline_0cea55e/far.bin",
@@ -29,7 +29,7 @@
     },
     "source_glb": {
       "path": "/workspace/tianshi/private-handoff/kairo-s6-ta/v3-clean/KAIRO-S6-TA-v3.glb",
-      "sha256": "292e9276958f93eb9ca079f4d18f77d854ed93b0ec26fe395b7d9998f548ba95"
+      "sha256": "a43fe6d3cb1c40398503000ecef41e7724a22ce92c739ef32f9fb75d4e50ea47"
     }
   },
   "evidence": {}

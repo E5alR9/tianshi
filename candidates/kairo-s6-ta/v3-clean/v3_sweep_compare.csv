@@ -1,4 +1,4 @@
-lod,mode,wheel,pair,rack_rad,travel_mm,spin_deg,orig_hits,v2_hits,delta_hits,orig_dist_mm,v2_dist_mm,regression
+lod,mode,wheel,pair,rack_rad,travel_mm,spin_deg,orig_hits,v3_hits,delta_hits,orig_dist_mm,v3_dist_mm,regression
 far,classic,FL_g2,tire_body,-0.13,-10.0,0,26,26,0,0.0,0.0,no
 far,classic,FL_g2,tire_body,-0.13,-20.0,0,24,24,0,0.0,0.0,no
 far,classic,FL_g2,tire_body,-0.13,-30.0,0,26,26,0,0.0,0.0,no

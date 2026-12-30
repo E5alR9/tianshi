@@ -228,11 +228,11 @@
       28
     ]
   },
-  "v2_near": {
-    "bytes": 770756,
-    "sha256": "fd3669006579d887cd8dbe73f7b4dd48008207fd0c9b34b342914e30fef8af38",
-    "vertices": 42238,
-    "triangles": 43980,
+  "v3_near": {
+    "bytes": 783536,
+    "sha256": "7f03e8b6634a560e6c3145c65bc90bdbbd242e758a6e475db5d97a90966c18da",
+    "vertices": 42197,
+    "triangles": 46192,
     "index_type": "uint16",
     "header": [
       1.315,
@@ -245,7 +245,7 @@
     "pad_nonzero": 0,
     "role12_rotating": 0,
     "role12_by_group": {
-      "g0": 168,
+      "g0": 112,
       "g5": 98,
       "g6": 98,
       "g7": 98,
@@ -336,6 +336,7 @@
       9,
       10,
       12,
+      13,
       14,
       16,
       18,
@@ -345,7 +346,7 @@
       28
     ]
   },
-  "v2_far": {
+  "v3_far": {
     "bytes": 161666,
     "sha256": "2a5b8cecca2e246a772e97622fed26c72a9d785d0f743e8b86f90b8ead8a8fea",
     "vertices": 7258,
@@ -458,9 +459,9 @@
   },
   "plate_bit_identical_near": true,
   "plate_bit_identical_far": true,
-  "glass_vs_interior_v2_near": {
+  "glass_vs_interior_v3_near": {
     "glass_tris": 1824,
-    "interior_tris": 1040,
+    "interior_tris": 1340,
     "intersections": 0
   },
   "sweep_aggregate_failures": [],
@@ -469,129 +470,129 @@
     "far_classic_tire_body": {
       "poses": 448,
       "orig_hit_poses": 448,
-      "v2_hit_poses": 448,
+      "v3_hit_poses": 448,
       "orig_tri_pairs": 123199,
-      "v2_tri_pairs": 123199,
+      "v3_tri_pairs": 123199,
       "regressions": 0
     },
     "far_rigid_tire_body": {
       "poses": 528,
       "orig_hit_poses": 528,
-      "v2_hit_poses": 528,
+      "v3_hit_poses": 528,
       "orig_tri_pairs": 183588,
-      "v2_tri_pairs": 183588,
+      "v3_tri_pairs": 183588,
       "regressions": 0
     },
     "near_classic_tire_body": {
       "poses": 448,
       "orig_hit_poses": 448,
-      "v2_hit_poses": 448,
+      "v3_hit_poses": 448,
       "orig_tri_pairs": 202329,
-      "v2_tri_pairs": 202329,
+      "v3_tri_pairs": 202329,
       "regressions": 0
     },
     "near_rigid_tire_body": {
       "poses": 528,
       "orig_hit_poses": 528,
-      "v2_hit_poses": 528,
+      "v3_hit_poses": 528,
       "orig_tri_pairs": 297696,
-      "v2_tri_pairs": 297696,
+      "v3_tri_pairs": 297696,
       "regressions": 0
     },
     "far_classic_caliper_body": {
       "poses": 400,
       "orig_hit_poses": 94,
-      "v2_hit_poses": 94,
+      "v3_hit_poses": 94,
       "orig_tri_pairs": 462,
-      "v2_tri_pairs": 462,
+      "v3_tri_pairs": 462,
       "regressions": 0
     },
     "far_classic_rotating_rim_body": {
       "poses": 448,
       "orig_hit_poses": 448,
-      "v2_hit_poses": 448,
+      "v3_hit_poses": 448,
       "orig_tri_pairs": 6489,
-      "v2_tri_pairs": 6489,
+      "v3_tri_pairs": 6489,
       "regressions": 0
     },
     "far_classic_rotating_wheel_caliper": {
       "poses": 448,
       "orig_hit_poses": 448,
-      "v2_hit_poses": 448,
+      "v3_hit_poses": 448,
       "orig_tri_pairs": 12855,
-      "v2_tri_pairs": 12855,
+      "v3_tri_pairs": 12855,
       "regressions": 0
     },
     "far_rigid_caliper_body": {
       "poses": 480,
       "orig_hit_poses": 64,
-      "v2_hit_poses": 64,
+      "v3_hit_poses": 64,
       "orig_tri_pairs": 334,
-      "v2_tri_pairs": 334,
+      "v3_tri_pairs": 334,
       "regressions": 0
     },
     "far_rigid_rotating_rim_body": {
       "poses": 528,
       "orig_hit_poses": 528,
-      "v2_hit_poses": 528,
+      "v3_hit_poses": 528,
       "orig_tri_pairs": 70099,
-      "v2_tri_pairs": 70099,
+      "v3_tri_pairs": 70099,
       "regressions": 0
     },
     "far_rigid_rotating_wheel_caliper": {
       "poses": 528,
       "orig_hit_poses": 528,
-      "v2_hit_poses": 528,
+      "v3_hit_poses": 528,
       "orig_tri_pairs": 15207,
-      "v2_tri_pairs": 15207,
+      "v3_tri_pairs": 15207,
       "regressions": 0
     },
     "near_classic_caliper_body": {
       "poses": 400,
       "orig_hit_poses": 118,
-      "v2_hit_poses": 118,
+      "v3_hit_poses": 118,
       "orig_tri_pairs": 2926,
-      "v2_tri_pairs": 2926,
+      "v3_tri_pairs": 2926,
       "regressions": 0
     },
     "near_classic_rotating_rim_body": {
       "poses": 448,
       "orig_hit_poses": 448,
-      "v2_hit_poses": 448,
+      "v3_hit_poses": 448,
       "orig_tri_pairs": 28062,
-      "v2_tri_pairs": 28062,
+      "v3_tri_pairs": 28062,
       "regressions": 0
     },
     "near_classic_rotating_wheel_caliper": {
       "poses": 448,
       "orig_hit_poses": 448,
-      "v2_hit_poses": 448,
+      "v3_hit_poses": 448,
       "orig_tri_pairs": 93288,
-      "v2_tri_pairs": 93288,
+      "v3_tri_pairs": 93288,
       "regressions": 0
     },
     "near_rigid_caliper_body": {
       "poses": 480,
       "orig_hit_poses": 104,
-      "v2_hit_poses": 104,
+      "v3_hit_poses": 104,
       "orig_tri_pairs": 2374,
-      "v2_tri_pairs": 2374,
+      "v3_tri_pairs": 2374,
       "regressions": 0
     },
     "near_rigid_rotating_rim_body": {
       "poses": 528,
       "orig_hit_poses": 528,
-      "v2_hit_poses": 528,
+      "v3_hit_poses": 528,
       "orig_tri_pairs": 176179,
-      "v2_tri_pairs": 176179,
+      "v3_tri_pairs": 176179,
       "regressions": 0
     },
     "near_rigid_rotating_wheel_caliper": {
       "poses": 528,
       "orig_hit_poses": 528,
-      "v2_hit_poses": 528,
+      "v3_hit_poses": 528,
       "orig_tri_pairs": 110088,
-      "v2_tri_pairs": 110088,
+      "v3_tri_pairs": 110088,
       "regressions": 0
     }
   },
