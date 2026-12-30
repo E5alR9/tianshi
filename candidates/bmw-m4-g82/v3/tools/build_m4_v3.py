@@ -1,0 +1,1007 @@
+"""BMW M4 G82 v3 aesthetic-refined parametric builder (stock 2020 M4 Competition RWD 8AT + original widebody).
+Preserves exact OEM arch(y) lines (0 mm arch raise).
+Units metres; +X driver left, -Y forward, +Z up.
+Usage: blender -b -t 4 --python build_m4_v3.py -- stock|widebody [--out DIR] [--bin-out DIR]
+"""
+import bpy, math, sys, json, struct, hashlib
+from pathlib import Path
+from mathutils import Vector, Matrix
+import numpy as np
+from math import sin, cos, pi, sqrt, exp
+
+argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else ['stock']
+variant = argv[0]
+assert variant in ('stock', 'widebody')
+WIDE = variant == 'widebody'
+
+def arg_val(flag, default):
+    if flag in argv:
+        return Path(argv[argv.index(flag) + 1]).resolve()
+    return default
+
+HERE = Path(__file__).resolve().parent
+V3 = HERE.parent
+OUT = arg_val('--out', Path('/workspace/tianshi/bmw-m4/v3') / variant)
+BIN_OUT = arg_val('--bin-out', V3 / variant)
+OUT.mkdir(parents=True, exist_ok=True)
+BIN_OUT.mkdir(parents=True, exist_ok=True)
+
+sys.path.insert(0, str(HERE))
+from mesh_format import collapse, encode
+
+bpy.ops.object.select_all(action='SELECT')
+bpy.ops.object.delete(use_global=False)
+for m in list(bpy.data.materials):
+    bpy.data.materials.remove(m)
+
+# Existing global material roles only (no new global materials).
+# role 12 is fixed orange-red metallic paint/clearcoat: used ONLY on fixed widebody calipers (group 5-8).
+M = {
+    1: ('Original widebody red' if WIDE else 'Deep metallic green', (.24, .028, .04) if WIDE else (.025, .16, .079), .42, .30),
+    2: ('Tinted glass', (.030, .050, .071), .12, .16),
+    3: ('High-gloss black trim', (.013, .016, .019), .25, .27),
+    4: ('Carbon roof and aero', (.018, .021, .025), .19, .39),
+    5: ('Rubber gasket', (.013, .015, .017), 0, .60),
+    6: ('Compound brake rotor', (.28, .31, .34), .72, .35),
+    7: ('Forged wheel', (.43, .46, .49) if WIDE else (.21, .24, .27), .69, .27),
+    8: ('Shadowline LED', (.74, .86, .96), .15, .18),
+    9: ('Tail LED', (.53, .010, .019), .12, .23),
+    10: ('Tire', (.016, .018, .020), 0, .69),
+    11: ('Brake caliper', (.015, .08, .38), .38, .36),
+    12: ('Orange-red caliper', (.93, .092, .039), .40, .19),
+    13: ('Amber lens', (.78, .22, .035), .12, .27),
+    14: ('Lamp housing', (.016, .021, .026), .28, .33),
+    15: ('Optical projector', (.20, .28, .36), .58, .18),
+    16: ('Inlet mesh', (.007, .009, .012), .10, .46),
+    19: ('Black diffuser', (.019, .023, .026), .25, .42),
+    22: ('Cabin leather', (.055, .039, .032), .04, .57),
+    25: ('Mount', (.29, .32, .34), .15, .47),
+    26: ('Reverse lamp', (.61, .67, .72), .20, .26),
+    27: ('Plate frame', (.024, .026, .028), .25, .39),
+    28: ('Registration', (.79, .81, .83), .08, .47),
+}
+mats = {}
+for i, (name, c, metal, rough) in M.items():
+    m = bpy.data.materials.new(name)
+    m.diffuse_color = (*c, 1)
+    m.use_nodes = True
+    b = m.node_tree.nodes.get('Principled BSDF')
+    b.inputs['Base Color'].default_value = (*c, 1)
+    b.inputs['Metallic'].default_value = metal
+    b.inputs['Roughness'].default_value = rough
+    if i in (1, 12):
+        b.inputs['Coat Weight'].default_value = .54 if i == 12 else .23
+        b.inputs['Coat Roughness'].default_value = .19 if i == 12 else .32
+    if i == 2:
+        b.inputs['Transmission Weight'].default_value = .39
+        b.inputs['IOR'].default_value = 1.47
+    if i in (8, 9, 13, 26):
+        b.inputs['Emission Color'].default_value = (*c, 1)
+        b.inputs['Emission Strength'].default_value = .20 if i == 8 else .12
+    mats[i] = m
+
+
+class Builder:
+    def __init__(self):
+        self.v = []; self.f = []; self.mid = []; self.smooth = []
+
+    def add(self, v, f, mat, smooth=True, expected=None):
+        off = len(self.v); self.v.extend(v)
+        for face in f:
+            face = list(face)
+            if expected is not None:
+                a, b, c = (Vector(v[i]) for i in face[:3])
+                n = (b - a).cross(c - a)
+                mid = sum((Vector(v[i]) for i in face), Vector((0, 0, 0))) / len(face)
+                want = Vector(expected(mid) if callable(expected) else expected)
+                if n.dot(want) < 0:
+                    face.reverse()
+            self.f.append(tuple(i + off for i in face))
+            self.mid.append(mat)
+            self.smooth.append(smooth)
+
+    def grid(self, fn, nu, nv, mat, expected, smooth=True):
+        v = [fn(i / nu, j / nv) for i in range(nu + 1) for j in range(nv + 1)]
+        f = [(i * (nv + 1) + j, (i + 1) * (nv + 1) + j, (i + 1) * (nv + 1) + j + 1, i * (nv + 1) + j + 1)
+             for i in range(nu) for j in range(nv)]
+        self.add(v, f, mat, smooth, expected)
+
+    def tube(self, pts, rad, mat, segments=8, closed=False):
+        if len(pts) < 2:
+            return
+        pts = [Vector(p) for p in pts]; v = []
+        for i, p in enumerate(pts):
+            prev = pts[i - 1] if i or closed else p
+            nxt = pts[(i + 1) % len(pts)] if i < len(pts) - 1 or closed else p
+            t = (nxt - prev).normalized()
+            up = Vector((0, 0, 1)) if abs(t.z) < .92 else Vector((0, 1, 0))
+            x = t.cross(up).normalized(); y = t.cross(x).normalized()
+            r = rad(i / max(1, len(pts) - 1)) if callable(rad) else rad
+            for j in range(segments):
+                q = 2 * pi * j / segments
+                v.append(tuple(p + r * (x * cos(q) + y * sin(q))))
+        f = []
+        for i in range(len(pts) if closed else len(pts) - 1):
+            j = (i + 1) % len(pts)
+            for k in range(segments):
+                kk = (k + 1) % segments
+                f.append((i * segments + k, j * segments + k, j * segments + kk, i * segments + kk))
+        self.add(v, f, mat, True)
+
+    def ellipse(self, center, radii, mat, nu=28, nv=14):
+        cx, cy, cz = center; rx, ry, rz = radii
+        self.grid(lambda u, v: (cx + rx * sin(pi * v) * cos(2 * pi * u),
+                                cy + ry * sin(pi * v) * sin(2 * pi * u),
+                                cz + rz * cos(pi * v)),
+                  nu, nv, mat, lambda p: (p.x - cx, p.y - cy, p.z - cz))
+
+    def prism(self, poly, direction, depth, mat, smooth=False):
+        d = Vector(direction).normalized() * depth
+        n = len(poly)
+        v = [tuple(Vector(p)) for p in poly] + [tuple(Vector(p) + d) for p in poly]
+        f = [tuple(range(n)), tuple(range(2 * n - 1, n - 1, -1))]
+        for i in range(n):
+            j = (i + 1) % n
+            f.append((i, j, n + j, n + i))
+        self.add(v, f, mat, smooth)
+
+    def obj(self, name, parent=None):
+        me = bpy.data.meshes.new(name)
+        me.from_pydata(self.v, [], self.f)
+        for i in M:
+            me.materials.append(mats[i])
+        ids = list(M)
+        for p, m, s in zip(me.polygons, self.mid, self.smooth):
+            p.material_index = ids.index(m)
+            p.use_smooth = s
+        me.validate(); me.update()
+        o = bpy.data.objects.new(name, me)
+        bpy.context.collection.objects.link(o)
+        o.parent = parent
+        return o
+
+
+def interp(y, ps):
+    if y <= ps[0][0]: return ps[0][1]
+    if y >= ps[-1][0]: return ps[-1][1]
+    i = next(i for i in range(len(ps) - 1) if ps[i][0] <= y <= ps[i + 1][0])
+    x0, v0 = ps[i]; x1, v1 = ps[i + 1]
+    d = (v1 - v0) / (x1 - x0)
+    m0 = (v1 - ps[i - 1][1]) / (x1 - ps[i - 1][0]) if i else d
+    m1 = (ps[i + 2][1] - v0) / (ps[i + 2][0] - x0) if i + 2 < len(ps) else d
+    if d == 0: m0 = m1 = 0
+    else: m0 = max(0, min(3, m0 / d)) * d; m1 = max(0, min(3, m1 / d)) * d
+    t = (y - x0) / (x1 - x0)
+    return (2 * t**3 - 3 * t * t + 1) * v0 + (t**3 - 2 * t * t + t) * (x1 - x0) * m0 + (-2 * t**3 + 3 * t * t) * v1 + (t**3 - t * t) * (x1 - x0) * m1
+
+def smoothstep(a, b, x):
+    q = max(0, min(1, (x - a) / (b - a)))
+    return q * q * (3 - 2 * q)
+
+# 2020 BMW M4 Competition Coupé RWD (8AT) OEM reference (4794 x 1887 x 1393 mm, WB 2857 mm, DIN 1725 kg)
+FRONT, REAR = -2.397, 2.397
+YF = FRONT + .860
+YR = YF + 2.857
+TF, TR = (1.772, 1.790) if WIDE else (1.617, 1.605)
+WF, WR = (.305, .325) if WIDE else (.275, .285)
+RIMF, RIMR = (.254, .254) if WIDE else (.2413, .254)
+RF, RR = (RIMF + WF * .30, RIMR + WR * .30) if WIDE else (RIMF + WF * .35, RIMR + WR * .30)
+# Strict OEM arch lines preserved (0 mm arch raise!)
+FENDER_FRONT = .474 if WIDE else .454
+FENDER_REAR = .477 if WIDE else .452
+CROWN_FRONT = .478 if WIDE else .459
+CROWN_REAR = .478 if WIDE else .450
+
+# Plan-view body width with softer sculpted front/rear bumper corner taper
+W = [(FRONT, .808), (-2.26, .880), (-1.94, .913), (YF, .9435), (-1.15, .929), (-.75, .894),
+     (-.08, .892), (.56, .902), (.86, .921), (YR, .9435), (1.83, .933), (2.16, .902), (REAR, .825)]
+S = [(FRONT, .745), (-2.23, .785), (-1.91, .823), (YF, .889), (-1.12, .918), (-.62, .947),
+     (.05, .930), (.56, .946), (YR, .970), (1.83, .945), (2.15, .893), (REAR, .855)]
+C = [(FRONT, .746), (-2.23, .780), (-1.92, .818), (YF, .848), (-1.05, .901), (-.62, .951),
+     (.84, .972), (1.32, .966), (1.85, .938), (2.20, .892), (REAR, .856)]
+
+def stockw(y): return interp(y, W)
+def flare(y):
+    if not WIDE: return 0
+    return (.100 * exp(-((y - YF) / .52)**4) + .119 * exp(-((y - YR) / .55)**4)
+            + .051 * exp(-((y - FRONT) / .37)**4) + .059 * exp(-((y - REAR) / .40)**4))
+def w(y): return stockw(y) + flare(y)
+def shoulder(y): return interp(y, S) + (.010 * exp(-((y - YR) / .53)**2) if WIDE else 0)
+def core(y): return interp(y, C)
+def topline(y, x):
+    u = min(1, abs(x) / w(y))
+    return core(y) + (shoulder(y) - core(y)) * u**2 + .017 * sin(pi * u)**2
+
+# v3: softer 3D wrap-around bumper corner curvature (eliminates sharp vertical box corners)
+def warp(y, x, t=1):
+    a = min(1, abs(x) / max(.01, w(y)))
+    front_wrap = (.215 * a**2.8 + .055 * 4 * (t - .46)**2) * (1 - smoothstep(FRONT, FRONT + .62, y))
+    rear_wrap = (.205 * a**2.8 + .042 * 4 * (t - .54)**2) * smoothstep(REAR - .60, REAR, y)
+    return y + front_wrap - rear_wrap
+
+def arch(y):
+    z = .145 if WIDE else .155
+    for yc, r, ry, rz in [(YF, RF, FENDER_FRONT, CROWN_FRONT), (YR, RR, FENDER_REAR, CROWN_REAR)]:
+        d = (y - yc) / ry
+        if abs(d) < 1:
+            z = max(z, r + rz * sqrt(max(0, 1 - d * d)))
+    return min(shoulder(y) - .014, z)
+
+def side(y, t, sg):
+    z = arch(y) + (shoulder(y) - arch(y)) * t
+    # Softened corner roll-in at front/rear ends + crisp G82 door undercut & upper shoulder crease
+    end_roll = .028 * ((1 - smoothstep(FRONT, FRONT + .32, y))**2 + smoothstep(REAR - .32, REAR, y)**2)
+    x = w(y) - .071 * (1 - t)**1.65 - .006 * t**7 + .016 * sin(pi * t)**2 - end_roll * (1 - sin(pi * t) * .5)
+    x -= .040 * exp(-((y + .10) / .80)**4) * exp(-((t - .38) / .28)**2)
+    x += .020 * exp(-((t - .78) / .052)**2) * exp(-((y - .02) / 1.25)**4)
+    return sg * x, warp(y, x, t), z
+def endw(y, t): return abs(side(y, t, 1)[0])
+
+root = bpy.data.objects.new('Original G82 M4 Competition ' + variant, None)
+bpy.context.collection.objects.link(root)
+root['original_project_replica'] = True
+root['variant'] = variant
+root['OEM_reference_year'] = 2020
+root['OEM_reference_model'] = 'BMW M4 Competition Coupe'
+root['OEM_reference_drive'] = 'RWD'
+root['OEM_reference_transmission'] = '8-speed M Steptronic (2 pedals)'
+root['OEM_reference_length'] = 4.794
+root['OEM_reference_height'] = 1.393
+root['OEM_reference_width'] = 1.887
+root['wheelbase'] = 2.857
+root['coordinate_system'] = '+X driver left, -Y forward, +Z up'
+
+def addobj(B, name, group=0, parent=root, origin=None):
+    o = B.obj(name, parent)
+    o['gameGroup'] = group
+    if origin is not None:
+        o.data.transform(Matrix.Translation(-Vector(origin)))
+    return o
+
+def empty(name, parent, loc=(0, 0, 0)):
+    o = bpy.data.objects.new(name, None)
+    bpy.context.collection.objects.link(o)
+    o.parent = parent; o.location = loc
+    return o
+
+# --- 1. Body shell, sculpted bonnet, shoulder crease, smooth rolled arch lip ---
+B = Builder(); Kit = Builder()
+for sg in [-1, 1]:
+    ys = sorted(set(np.linspace(FRONT, REAR, 220).tolist()
+                    + [yc + d for yc, ry in ((YF, FENDER_FRONT), (YR, FENDER_REAR))
+                       for d in np.linspace(-ry, ry, 54)]))
+    n = 26
+    vs = [side(y, j / n, sg) for y in ys for j in range(n + 1)]
+    fs = [(i * (n + 1) + j, (i + 1) * (n + 1) + j, (i + 1) * (n + 1) + j + 1, i * (n + 1) + j + 1)
+          for i in range(len(ys) - 1) for j in range(n)]
+    B.add(vs, fs, 1, True, (sg, 0, 0))
+
+    def hood(u, v):
+        y = FRONT + 1.777 * u; x = w(y) * v
+        ridge = .040 * exp(-((abs(x) - (.29 + .10 * u)) / .112)**4) * sin(pi * u)**2
+        indent = -.014 * exp(-((abs(x) - (.165 + .055 * u)) / .056)**2) * sin(pi * min(1, u * 1.12))**2
+        center = .014 * exp(-(x / .26)**6) * sin(pi * u)**2
+        return sg * x, warp(y, x, 1), topline(y, x) + ridge + indent + center
+
+    B.grid(hood, 87, 44, 1, (0, 0, 1))
+    B.grid(lambda u, v: tuple((1 - v) * a + v * b for a, b in zip(hood(u, 1), side(FRONT + 1.777 * u, 1, sg))), 76, 6, 1, (sg, 0, 1))
+
+    def belt(u, v):
+        y = -.620 + 2.18 * u
+        inner = interp(y, [(-.62, .718), (-.22, .688), (.48, .688), (1.06, .660), (1.56, .622)])
+        x = inner + (w(y) - inner) * v
+        return sg * x, warp(y, x, 1), topline(y, x)
+
+    B.grid(belt, 96, 18, 1, (0, 0, 1))
+    B.grid(lambda u, v: tuple((1 - v) * a + v * b for a, b in zip(belt(u, 1), side(-.62 + 2.18 * u, 1, sg))), 88, 6, 1, (sg, 0, 1))
+
+    def deck(u, v):
+        y = 1.56 + (REAR - 1.56) * u; x = w(y) * v
+        return sg * x, warp(y, x, 1), topline(y, x)
+
+    B.grid(deck, 48, 39, 1, (0, 0, 1))
+    B.grid(lambda u, v: tuple((1 - v) * a + v * b for a, b in zip(deck(u, 1), side(1.56 + (REAR - 1.56) * u, 1, sg))), 48, 6, 1, (sg, 0, 1))
+
+    # Exact OEM arch lip + wheelhouse liner
+    for yc, r, ry, rz, inside in [(YF, RF, FENDER_FRONT, CROWN_FRONT, .49 if WIDE else .43),
+                                   (YR, RR, FENDER_REAR, CROWN_REAR, .56 if WIDE else .54)]:
+        pts = []
+        for th in np.linspace(0, pi, 85):
+            y = yc + ry * cos(th); z = r + rz * sin(th); x = abs(side(y, 0, sg)[0])
+            pts.append((sg * (x + .0015), y, z))
+        B.tube(pts, .0055, 1, 8)
+        B.grid(lambda u, v: (sg * (abs(side(y := yc + ry * cos(pi * u), 0, sg)[0]) - .054 * v),
+                             y, r + rz * sin(pi * u) + .018 * v), 72, 6, 3, (0, 0, -1))
+        B.grid(lambda u, v: (sg * inside, y := yc + (2 * u - 1) * .51,
+                             .152 + (min(.88, topline(y, inside) - .046) - .152) * v), 36, 24, 3, (sg, 0, 0))
+        if WIDE:
+            def over(u, v):
+                y = yc + ry * cos(pi * u) + .018 * cos(pi * u) * v
+                z = r + rz * sin(pi * u) + (.012 + .063 * sin(pi * u)**.6) * v
+                a = arch(y); t = max(0, min(1, (z - a) / (shoulder(y) - a)))
+                x, wy, zz = side(y, t, sg)
+                return x + sg * (.009 + .009 * sin(pi * v) * sin(pi * u)), wy, zz
+            Kit.grid(over, 90, 12, 1, (sg, 0, 0))
+            Kit.tube([over(u, 1) for u in np.linspace(.035, .965, 78)], .0030, 3, 6)
+            for u in np.linspace(.12, .88, 7):
+                x, y, z = over(u, .85)
+                Kit.ellipse((x + sg * .002, y, z), (.003, .0044, .0044), 6, 10, 7)
+
+    # Door shutlines
+    for yy, zz0, zz1 in [(-.965, .29, .915), (.75, .29, .945)]:
+        pts = []
+        for z in np.linspace(zz0, zz1, 40):
+            y = yy + .048 * (z - .61); a = arch(y)
+            zz = max(a + .015, min(z, shoulder(y) - .006))
+            x, wy, zz = side(y, (zz - a) / (shoulder(y) - a), sg)
+            pts.append((x + sg * .002, wy, zz))
+        B.tube(pts, .0022, 3, 6)
+
+    # M black sill band
+    pts = []
+    for y in np.linspace(YF + .53, YR - .53, 104):
+        a = arch(y); z = .200 if not WIDE else .177
+        if a + .008 < z < shoulder(y):
+            x, wy, z = side(y, (z - a) / (shoulder(y) - a), sg)
+            pts.append((x + sg * (.006 if not WIDE else .028), wy, z))
+    B.tube(pts, .012 if not WIDE else .017, 3, 8)
+    if WIDE:
+        Kit.grid(lambda u, v: (sg * (abs(side(y := YF + .55 + (YR - YF - 1.1) * u, .025, sg)[0]) + .034 * v),
+                               y, .145 + .013 * v), 75, 7, 4, (0, 0, 1))
+
+    # Door handle & side fender breather
+    y = .50; z = .785; a = arch(y); x, wy, z = side(y, (z - a) / (shoulder(y) - a), sg)
+    B.tube([(x + sg * .002, wy - .071, z), (x + sg * .011, wy - .038, z + .007),
+            (x + sg * .011, wy + .038, z + .007), (x + sg * .002, wy + .067, z)], .007, 1, 8)
+    gy = -1.008; gz = .681
+    def vent(u, v):
+        y = gy - .074 + .14 * u - .028 * v; z = gz - .042 + .096 * v
+        a = arch(y); t = max(.01, min(.99, (z - a) / (shoulder(y) - a)))
+        x, wy, zz = side(y, t, sg)
+        return x + sg * .005, wy, zz
+    B.grid(vent, 22, 13, 16, (sg, 0, 0))
+    for u in [.20, .48, .76]:
+        B.tube([vent(u, v) for v in np.linspace(.12, .86, 18)], .0032, 3, 7)
+
+    # Bonnet shutlines
+    B.tube([(xx, yy, zz + .0018) for u in np.linspace(.05, .965, 90) for xx, yy, zz in [hood(u, .77)]], .0019, 3, 6)
+
+addobj(B, 'G82 panel shell / creased bonnet / door / flared haunch')
+if WIDE:
+    addobj(Kit, 'Original widebody panel kit / fasteners / carbon sill')
+
+# --- 2. Sleek Coupé Greenhouse, True Hofmeister Kink, Double-Bubble Carbon Roof, Shark-Fin, M Twin-Stalk Mirrors ---
+Cab = Builder()
+def topZ(y):
+    # Sleeker fastback coupé tension, exact 1.393 m OEM peak height
+    return interp(y, [(-.62, .952), (-.44, 1.078), (-.22, 1.248), (.04, 1.362), (.26, 1.393),
+                      (.52, 1.384), (.80, 1.330), (1.08, 1.195), (1.34, 1.048), (1.56, .950)])
+def upperX(y):
+    return interp(y, [(-.62, .718), (-.32, .630), (-.01, .576), (.24, .568), (.54, .565),
+                      (.80, .580), (1.06, .605), (1.32, .618), (1.56, .622)])
+def lowerX(y):
+    return interp(y, [(-.62, .718), (-.22, .688), (.48, .688), (1.06, .660), (1.56, .622)])
+def beltZ(y): return topline(y, lowerX(y))
+def roofZ(y, s):
+    return topZ(y) - .036 * s * s * sin(pi * (y + .62) / 2.18) - .009 * exp(-(s / .32)**2) * exp(-((y - .34) / .41)**4)
+
+# Windshield, carbon roof, fastback rear glass
+for a, b, mat in [(-.62, -.02, 2), (-.02, .74, 4), (.74, 1.56, 2)]:
+    Cab.grid(lambda u, v: (upperX(y := a + (b - a) * u) * (s := 2 * v - 1), y, roofZ(y, s)), 60, 45, mat, (0, 0, 1))
+
+# Shark-fin roof antenna
+Cab.prism([(0, .55, roofZ(.55, 0) - .002), (0, .69, roofZ(.69, 0) - .002),
+           (0, .675, roofZ(.675, 0) + .042), (0, .61, roofZ(.61, 0) + .022)], (1, 0, 0), .016, 3)
+Cab.prism([(0, .55, roofZ(.55, 0) - .002), (0, .69, roofZ(.69, 0) - .002),
+           (0, .675, roofZ(.675, 0) + .042), (0, .61, roofZ(.61, 0) + .022)], (-1, 0, 0), .016, 3)
+
+# Hofmeister kink rear window boundary curve y_kink(t)
+def y_kink(t):
+    # Classic BMW forward-hooking Hofmeister kink at the lower rear corner of the C-pillar glass
+    return 1.015 + .075 * t - .072 * exp(-((t - .18) / .17)**2)
+
+for sg in [-1, 1]:
+    def cabin(y, t):
+        return sg * (lowerX(y) + (upperX(y) - lowerX(y)) * t + .009 * sin(pi * t)), y, beltZ(y) + (roofZ(y, sg) - beltZ(y)) * t
+
+    # A-pillar (painted), front door glass, B-pillar (gloss black)
+    for a, b, mat in [(-.62, -.49, 1), (-.49, .305, 2), (.305, .360, 3)]:
+        Cab.grid(lambda u, v: cabin(a + (b - a) * u, v), 42, 22, mat, (sg, 0, 0))
+    # Rear quarter glass bounded by Hofmeister kink curve y_kink(v)
+    Cab.grid(lambda u, v: cabin(.360 + (y_kink(v) - .360) * u, v), 42, 24, 2, (sg, 0, 0))
+    # Sculpted painted C-pillar starting cleanly from y_kink(v) to rear deck 1.56
+    Cab.grid(lambda u, v: cabin(y_kink(v) + (1.56 - y_kink(v)) * u, v), 42, 24, 1, (sg, 0, 0))
+
+    # Shadowline gloss-black window surround wrapping cleanly around Hofmeister kink
+    Cab.tube([cabin(y, .035) for y in np.linspace(-.48, y_kink(.035), 90)], .006, 3, 8)
+    Cab.tube([cabin(y, .965) for y in np.linspace(-.48, y_kink(.965), 90)], .006, 3, 8)
+    Cab.tube([cabin(y_kink(t), t) for t in np.linspace(.035, .965, 32)], .0065, 3, 8)
+
+    # Carbon roof twin longitudinal fins
+    Cab.tube([(sg * .225, y, roofZ(y, sg * .225 / upperX(y)) + .003) for y in np.linspace(.02, .68, 55)], .0034, 4, 6)
+
+    # Authentic M Twin-Stalk Aerodynamic Wing Mirror
+    # Lower stalk + upper aerodynamic horn/wing arm (twin-stalk signature)
+    Cab.tube([(sg * .702, -.516, .952), (sg * .792, -.528, .965), (sg * .852, -.535, .982)], .015, 3, 8)
+    Cab.tube([(sg * .710, -.524, .996), (sg * .778, -.540, 1.032), (sg * .848, -.548, 1.046)], .013, 4 if WIDE else 3, 8)
+    # Sculpted aerodynamic mirror cap with sharp inward wing horn
+    def mcap(u, v):
+        # u: span from inner horn (0) to outer tip (1), v: wrap around cross-section (0..1)
+        th = 2 * pi * v
+        span_x = .795 + .185 * u
+        horn_z = .028 * exp(-((u - .16) / .18)**2)
+        rx_y = .052 * (1 - .38 * (u - .45)**2) * (1 - .35 * max(0, .25 - u))
+        rx_z = .044 * sin(pi * (0.12 + 0.82 * u)) + .008
+        cy = -.540 + .022 * u**2
+        cz = 1.015 + horn_z - .010 * u
+        return sg * span_x, cy + rx_y * cos(th), cz + rx_z * sin(th)
+    Cab.grid(mcap, 28, 18, 4 if WIDE else 3, lambda p: (p.x - sg * .88, p.y + .54, p.z - 1.015))
+    # Slim LED turn signal blade on outer mirror cap
+    Cab.tube([(sg * (.845 + .115 * t), -.586 + .018 * t, 1.016 - .008 * t) for t in np.linspace(0, 1, 14)], .0036, 8, 6)
+    # Rear-facing mirror glass
+    Cab.ellipse((sg * .905, -.490, 1.012), (.072, .010, .036), 15, 24, 10)
+
+addobj(Cab, 'Carbon roof / Hofmeister kink glazing / M twin-stalk mirrors')
+
+# --- 3. LHD Interior: BMW M4 Competition 8-Speed M Steptronic (2 Pedals + Dead Pedal + M Auto Selector + Paddles) ---
+I = Builder()
+# Dashboard
+I.prism([(-.67, -.60, .864), (.67, -.60, .864), (.66, -.34, .803), (-.66, -.34, .803)], (0, 0, -1), .13, 3)
+# Instrument cluster binnacle on +X driver side
+I.ellipse((.35, -.32, .876), (.143, .065, .095), 3, 26, 14)
+# Steering column + M steering wheel + twin shift paddles on +X driver side (+0.35 m)
+I.tube([(.35, -.42, .845), (.35, -.275, .856)], .026, 3, 10)
+I.tube([(.35 + .135 * cos(t), -.27 + .027 * sin(t), .856 + .131 * sin(t)) for t in np.linspace(0, 2 * pi, 48, endpoint=False)], .013, 3, 8, True)
+I.ellipse((.35, -.27, .856), (.048, .022, .048), 3, 16, 10)
+# Twin shift paddles behind steering wheel (- / +)
+for sgn in [-1, 1]:
+    px = .35 + sgn * .088
+    I.prism([(px - .014, -.305, .838), (px + .014, -.305, .838),
+             (px + .016, -.296, .912), (px - .016, -.296, .912)], (0, 1, 0), .008, 7)
+# Infotainment display mirrored for +X driver
+I.prism([(-.187, -.454, .865), (.105, -.454, .865), (.105, -.451, .987), (-.187, -.451, .987)], (0, 1, 0), .011, 15)
+# 8-Speed M Steptronic 2-pedal layout (+ dead pedal footrest on far left; NO clutch pedal!)
+# Dead pedal (+0.455), wide automatic brake pedal (+0.345), organ-style accelerator pedal (+0.255)
+I.prism([(.432, -.525, .295), (.478, -.525, .295), (.478, -.495, .390), (.432, -.495, .390)], (0, 1, 0), .012, 3)
+I.prism([(.308, -.515, .312), (.388, -.515, .312), (.388, -.492, .362), (.308, -.492, .362)], (0, 1, 0), .012, 7)
+I.prism([(.236, -.525, .288), (.274, -.525, .288), (.274, -.495, .382), (.236, -.495, .382)], (0, 1, 0), .012, 7)
+# Sport seats (front & rear)
+for x in [-.355, .355]:
+    I.ellipse((x, .105, .562), (.211, .287, .085), 22)
+    I.ellipse((x, .31, .817), (.207, .115, .278), 22)
+    I.ellipse((x, .33, 1.077), (.112, .077, .084), 22)
+    for k in [-1, 1]:
+        I.ellipse((x + .159 * k, .26, .74), (.068, .114, .20), 22, 24, 12)
+    I.ellipse((x, .99, .585), (.205, .21, .084), 22)
+    I.ellipse((x, 1.10, .785), (.214, .072, .185), 22)
+# Center console + M Steptronic automatic gear selector (short sculpted pistol-grip + silver collar)
+I.ellipse((0, -.04, .642), (.116, .374, .079), 3)
+I.tube([(0, -.08, .700), (0, -.085, .742)], .016, 7, 8)
+I.ellipse((0, -.090, .756), (.024, .036, .022), 3, 18, 10)
+addobj(I, 'Sport seats / LHD 8AT cockpit / 2 pedals / M Steptronic selector')
+
+# --- 4. Front Fascia: Beveled Kidney Grille, Layered Dual-L Laser Headlamps, Air-Curtain Recesses, BMW Roundel ---
+F = Builder()
+def ft(x, z): return max(0, min(1, (z - .155) / (topline(FRONT, x) - .155)))
+def fbase(x, z): return warp(FRONT, x, ft(x, z))
+def kidneyL(z): return interp(z, [(.214, .058), (.30, .049), (.55, .039), (.69, .034), (.737, .045)])
+def kidneyR(z): return interp(z, [(.214, .255), (.265, .315), (.42, .359), (.61, .371), (.69, .344), (.737, .301)])
+def lightLo(x): a = max(0, min(1, (abs(x) - .40) / .43)); return .622 + .046 * a - .010 * sin(pi * a)
+def lightHi(x): a = max(0, min(1, (abs(x) - .40) / .43)); return .718 + .024 * a
+def ftype(x, z):
+    u = abs(x)
+    if .214 < z < .737 and kidneyL(z) < u < kidneyR(z): return 16
+    if .396 < u < .832 and lightLo(u) < z < lightHi(u): return 14
+    c = .635 if not WIDE else .685; rx = .172 if not WIDE else .198
+    if ((u - c) / rx)**6 + ((z - (.357 - .034 * (u - c) / rx)) / .148)**6 < 1 and z > .198: return 16
+    # Outer vertical front air-curtain recess
+    ac_x = .795 if not WIDE else .855
+    if abs(u - ac_x) < .036 and .235 < z < .515: return 16
+    if z < .187: return 3
+    return 1
+def fpos(u, v):
+    x = (2 * u - 1) * endw(FRONT, v); z = .155 + (topline(FRONT, x) - .155) * v; mat = ftype(x, z)
+    depth = .034 if mat == 16 else .024 if mat == 14 else 0.0
+    return x, fbase(x, z) + depth, z
+
+n = 186; m = 82
+vs = [fpos(i / n, j / m) for i in range(n + 1) for j in range(m + 1)]
+by = {}
+for i in range(n):
+    for j in range(m):
+        f = (i * (m + 1) + j, (i + 1) * (m + 1) + j, (i + 1) * (m + 1) + j + 1, i * (m + 1) + j + 1)
+        mid = sum((Vector(vs[k]) for k in f), Vector((0, 0, 0))) * .25
+        by.setdefault(ftype(mid.x, mid.z), []).append(f)
+for mat, fs in by.items():
+    F.add(vs, fs, mat, True, (0, -1, 0))
+
+for sg in [-1, 1]:
+    # Smooth multi-step corner transition between front fascia and side fender
+    F.grid(lambda u, v: tuple((1 - v) * a + v * b for a, b in zip(fpos(0 if sg < 0 else 1, u), side(FRONT, u, sg))), 62, 8, 1, (sg, -1, 0))
+    def face(x, z, off=0): return sg * x, fbase(sg * x, z) + off, z
+
+    # Beveled 3D frameless kidney grille surround (outer rim -> angled inward chamfer)
+    ring_pts = ([face(kidneyL(z), z, 0) for z in np.linspace(.225, .726, 44)]
+                + [face(x, .732, 0) for x in np.linspace(kidneyL(.732), kidneyR(.732), 16)]
+                + [face(kidneyR(z), z, 0) for z in np.linspace(.726, .222, 46)]
+                + [face(x, .218, 0) for x in np.linspace(kidneyR(.218), kidneyL(.218), 16)])
+    cx_k, cz_k = .205, .475
+    def k_bevel(u, v):
+        idx = int(u * (len(ring_pts) - 1))
+        x, y, z = ring_pts[idx]
+        # Angled chamfer sweeping inward (+0.028 m deep) toward kidney center
+        ix = x - sg * .014 * v * math.copysign(1, abs(x) - cx_k)
+        iz = z - .014 * v * math.copysign(1, z - cz_k)
+        return ix, y - .004 + .030 * v, iz
+    F.grid(k_bevel, len(ring_pts) - 1, 4, 3, (0, -1, 0))
+    # 8 pairs of forward-angled beveled horizontal kidney slats
+    for k in range(8):
+        z = .245 + .062 * k
+        if z > .720: continue
+        xs = np.linspace(kidneyL(z) + .018, kidneyR(z) - .016, 36)
+        for dz in [-.005, .005]:
+            F.grid(lambda u, v: (sg * (x := xs[int(u * (len(xs) - 1))]),
+                                 fbase(sg * x, z + dz) + .004 + .022 * v,
+                                 z + dz + .0035 * (1 - v)), len(xs) - 1, 2, 3, (0, -1, 1))
+
+    # Layered Shadowline Laser Headlamps: deep dark bucket, inner baffle, dual L-DRLs, ringed projectors, amber marker, clear lens
+    def lamp(u, v, off=.020):
+        x = .402 + .420 * u; z = lightLo(x) + (lightHi(x) - lightLo(x)) * v
+        return face(x, z, off)
+    F.grid(lambda u, v: lamp(u, v, .022), 54, 14, 14, (0, -1, 0))
+    # Stepped dark internal projector housing shelf
+    F.grid(lambda u, v: lamp(u, .18 + .56 * v, .016), 36, 6, 3, (0, -1, 0))
+    # Dual sharp angular L-shaped Laserlight DRL signatures
+    for a, hook in [(.04, .34), (.50, .38)]:
+        pts = [lamp(a, .78, .006), lamp(a + .02, .18, .005), lamp(a + .09, .12, .005),
+               lamp(a + hook * .82, .12, .005), lamp(a + hook, .58, .006)]
+        F.tube(pts, .0046, 8, 8)
+    # Layered optical projector modules (metallic shroud ring + optical lens core)
+    for a in [.19, .67]:
+        x = .402 + .420 * a; z = (lightLo(x) + lightHi(x)) * .52
+        F.ellipse(face(x, z, .014), (.031, .007, .026), 7, 22, 10)
+        F.ellipse(face(x, z, .010), (.023, .009, .019), 15, 22, 10)
+    # Outer amber side marker
+    F.tube([lamp(.88, .18, .007), lamp(.97, .26, .007), lamp(.97, .66, .007)], .0042, 13, 6)
+    # Flush clear outer headlamp lens
+    F.grid(lambda u, v: lamp(u, v, -.001), 40, 10, 2, (0, -1, 0))
+
+    def wrap(u, v):
+        y = FRONT + .20 * u; z = .680 + .034 * u + .027 * v
+        a = arch(y); t = (z - a) / (shoulder(y) - a); x, wy, zz = side(y, max(0, min(1, t)), sg)
+        return x + sg * .003, wy, zz
+    F.grid(wrap, 23, 7, 14, (sg, 0, 0))
+    F.tube([wrap(u, .72) for u in np.linspace(.02, .99, 24)], .0034, 8, 7)
+
+    # Sculpted side intake surround + vertical front air-curtain aerodynamic guide vane
+    c = .635 if not WIDE else .685; rx = .172 if not WIDE else .198
+    pts = []
+    for a in np.linspace(0, 2 * pi, 84, endpoint=False):
+        x = c + rx * math.copysign(abs(cos(a))**(1 / 3), cos(a))
+        z = .357 - .034 * (x - c) / rx + .148 * math.copysign(abs(sin(a))**(1 / 3), sin(a))
+        pts.append(face(x, z, .002))
+    F.tube(pts, .006, 3, 8, True)
+    ac_x = .795 if not WIDE else .855
+    F.tube([face(ac_x - .034, .235, -.002), face(ac_x - .034, .515, -.002),
+            face(ac_x + .032, .505, .002), face(ac_x + .032, .240, .002)], .0055, 3, 7, True)
+    for z in [.255, .300, .345, .390, .435]:
+        for x in np.linspace(c - rx + .025, c + rx - .025, 10):
+            if ((x - c) / rx)**6 + ((z - (.357 - .034 * (x - c) / rx)) / .148)**6 < .76:
+                F.tube([face(x - .009, z - .009, .022), face(x + .010, z + .010, .022)], .0019, 3, 5)
+    if WIDE:
+        for a in [.80, .86]:
+            poly = [face(a, .254, -.025), face(a + .085, .267, .025), face(a + .076, .289, .055), face(a, .278, -.010)]
+            F.prism(poly, (0, 0, 1), .013, 4)
+
+# Front splitter + front plate backing frame
+F.tube([(x, fbase(x, .166) - (.011 if not WIDE else .034), .166) for x in np.linspace(-w(FRONT) * .96, w(FRONT) * .96, 104)], .014, 3, 9)
+if WIDE:
+    F.grid(lambda u, v: (x := (2 * v - 1) * .935, FRONT - .045 + .14 * abs(x)**3 + .12 * u, .136 + .014 * u), 14, 64, 4, (0, 0, 1))
+F.prism([(-.266, -2.398, .266), (.266, -2.398, .266), (.266, -2.398, .394), (-.266, -2.398, .394)], (0, 1, 0), .014, 27)
+addobj(F, 'G82 beveled kidney / layered headlamps / air-curtain apron')
+
+# --- 5. Rear Fascia: Softer Sculpted Corners, L-Tails, Reverse Lamp, Side Reflectors, Deeper Diffuser ---
+T = Builder()
+def rt(x, z): return max(0, min(1, (z - .155) / (topline(REAR, x) - .155)))
+def rb(x, z): return warp(REAR, x, rt(x, z))
+def tailLo(x): a = max(0, min(1, (abs(x) - .26) / .57)); return .702 + .056 * a
+def tailHi(x): return tailLo(x) + .080
+def rtype(x, z):
+    u = abs(x)
+    if .260 < u < .832 and tailLo(u) < z < tailHi(u): return 14
+    if u < .30 and .432 < z < .595: return 27
+    if z < .315: return 19
+    return 1
+
+n = 148; m = 66; vs = []; by = {}
+for i in range(n + 1):
+    for j in range(m + 1):
+        t = j / m; x = (2 * i / n - 1) * endw(REAR, t); z = .155 + (topline(REAR, x) - .155) * t
+        typ = rtype(x, z); vs.append((x, rb(x, z) - (.010 if typ in (14, 27) else 0), z))
+for i in range(n):
+    for j in range(m):
+        f = (i * (m + 1) + j, (i + 1) * (m + 1) + j, (i + 1) * (m + 1) + j + 1, i * (m + 1) + j + 1)
+        mid = sum((Vector(vs[k]) for k in f), Vector((0, 0, 0))) * .25
+        by.setdefault(rtype(mid.x, mid.z), []).append(f)
+for mat, fs in by.items():
+    T.add(vs, fs, mat, True, (0, 1, 0))
+
+for sg in [-1, 1]:
+    def cap(u):
+        x = sg * endw(REAR, u); z = .155 + (topline(REAR, x) - .155) * u; return x, rb(x, z), z
+    # Smooth multi-step wrap-around rear corner transition
+    T.grid(lambda u, v: tuple((1 - v) * a + v * b for a, b in zip(cap(u), side(REAR, u, sg))), 56, 8, 1, (sg, 1, 0))
+    def lens(u, v):
+        x = .268 + .552 * u; z = tailLo(x) + (tailHi(x) - tailLo(x)) * v
+        return sg * x, rb(sg * x, z) + .002, z
+    T.grid(lens, 60, 12, 14, (0, 1, 0))
+    pts = [lens(u, .74) for u in np.linspace(.03, .92, 52)] + [lens(.97, .22), lens(.78, .17)]
+    T.tube([(x, y + .0045, z) for x, y, z in pts], .0062, 9, 8)
+    T.tube([(x, y + .0042, z) for x, y, z in [lens(u, .32) for u in np.linspace(.04, .62, 32)]], .0044, 9, 7)
+    T.tube([(x, y + .0040, z) for x, y, z in [lens(u, .14) for u in np.linspace(.05, .36, 18)]], .0036, 26, 6)
+    # Vertical rear bumper corner reflector + black trim recess
+    rx_ref = .745 if not WIDE else .805
+    T.tube([(sg * rx_ref, rb(sg * rx_ref, z) + .003, z) for z in np.linspace(.375, .525, 14)], .006, 9, 6)
+    T.tube([(sg * (rx_ref + .018), rb(sg * (rx_ref + .018), z) + .002, z) for z in np.linspace(.365, .535, 14)], .004, 3, 6)
+    def wrap(u, v):
+        y = 2.075 + (REAR - 2.075) * u; z = .766 + .013 * u + .045 * v
+        a = arch(y); t = max(0, min(1, (z - a) / (shoulder(y) - a))); x, wy, zz = side(y, t, sg)
+        return x + sg * .0025, wy + .001, zz
+    T.grid(wrap, 28, 8, 14, (sg, 0, 0))
+    T.tube([wrap(u, .57) for u in np.linspace(.01, .99, 36)], .005, 9, 8)
+    # Quad 100mm exhausts
+    for x0 in ([.465, .608] if not WIDE else [.50, .67]):
+        x = sg * x0; z = .222; yy = rb(x, z) + .016
+        T.grid(lambda u, v: (x + (.041 + .009 * v) * cos(2 * pi * u), yy - .009 * v, z + (.041 + .009 * v) * sin(2 * pi * u)), 48, 4, 7 if not WIDE else 3, (0, 1, 0))
+        T.grid(lambda u, v: (x + .041 * cos(2 * pi * u), yy - .127 * v, z + .041 * sin(2 * pi * u)), 48, 8, 16, lambda p: (x - p.x, 0, z - p.z))
+        T.grid(lambda u, v: (x + .041 * v * cos(2 * pi * u), yy - .127, z + .041 * v * sin(2 * pi * u)), 48, 4, 16, (0, 1, 0))
+    # Deeper multi-fin diffuser
+    for x0 in ([.11, .26, .37, .77] if not WIDE else [.10, .25, .41, .84]):
+        x = sg * x0
+        poly = [(x, 2.00, .152), (x, rb(x, .18) + (.018 if WIDE else -.006), .124), (x, rb(x, .26) - .016, .295), (x, 2.06, .186)]
+        T.prism(poly, (sg, 0, 0), .015 if not WIDE else .021, 19, False)
+    # Rear lip spoiler
+    pts = []
+    for x0 in np.linspace(.032, .805, 63):
+        x = sg * x0; y = REAR - .075
+        z = topline(y, x) + (.030 + .027 * sin(pi * x0 / .82) if WIDE else .013 + .009 * sin(pi * x0 / .82))
+        pts.append((x, warp(y, x, 1) - .01, z))
+    T.tube(pts, .012 if WIDE else .008, 4 if WIDE else 3, 9)
+
+T.prism([(-.270, rb(0, .428) + .002, .428), (.270, rb(0, .428) + .002, .428),
+         (.270, rb(0, .601) + .002, .601), (-.270, rb(0, .601) + .002, .601)], (0, 1, 0), .009, 27)
+addobj(T, 'G82 sculpted rear fascia / L tails / diffuser / quad exhaust')
+
+# --- 6. BMW Front & Rear Roundels + Shadowline M4 Competition Rear Emblem (existing materials only) ---
+Em = Builder()
+def add_roundel(cx, cy, cz, normal_y, r_outer=.041):
+    # Outer black ring (mat=3), chrome bezel (mat=7), 4 inner quadrants (mat=11 blue / mat=26 white)
+    ny = 1.0 if normal_y > 0 else -1.0
+    def disc_ring(r0, r1, y_off, mat, a0=0.0, a1=2 * pi, steps=28):
+        Em.grid(lambda u, v: (cx + (r0 + (r1 - r0) * v) * cos(a0 + (a1 - a0) * u),
+                              cy + ny * y_off,
+                              cz + (r0 + (r1 - r0) * v) * sin(a0 + (a1 - a0) * u)),
+                steps, 2, mat, (0, ny, 0), False)
+    disc_ring(0.0, r_outer, .003, 3, 0, 2 * pi, 32)
+    disc_ring(r_outer * .86, r_outer * .96, .005, 7, 0, 2 * pi, 32)
+    # 4 iconic BMW quadrants (top-left & bottom-right blue mat=11, top-right & bottom-left white mat=26)
+    for qi, (a0, a1, mat) in enumerate([
+        (0, pi / 2, 26), (pi / 2, pi, 11), (pi, 3 * pi / 2, 26), (3 * pi / 2, 2 * pi, 11)
+    ]):
+        disc_ring(0.0, r_outer * .68, .006, mat, a0, a1, 10)
+
+# Front BMW Roundel on nose above kidneys (angled gently with bonnet nose)
+fy_em = fbase(0, .752) - .005
+add_roundel(0.0, fy_em, .752, -1.0, .040)
+# Rear BMW Roundel on trunk lid
+ry_em = rb(0, .808) + .004
+add_roundel(0.0, ry_em, .808, 1.0, .040)
+
+# Rear right-side "M4" Competition Shadowline Emblem (-X is passenger right when viewing rear)
+# Built from crisp geometric strokes (gloss black mat=3 over thin silver contour mat=7)
+def badge_bar(x0, z0, x1, z1, thick=.0065):
+    dx, dz = x1 - x0, z1 - z0
+    ln = max(1e-5, math.hypot(dx, dz))
+    nx, nz = -dz / ln * thick * .5, dx / ln * thick * .5
+    y0 = rb((x0 + x1) * .5, (z0 + z1) * .5) + .004
+    poly_back = [(x0 + nx * 1.25, y0, z0 + nz * 1.25), (x1 + nx * 1.25, y0, z1 + nz * 1.25),
+                 (x1 - nx * 1.25, y0, z1 - nz * 1.25), (x0 - nx * 1.25, y0, z0 - nz * 1.25)]
+    poly_top = [(x0 + nx, y0 + .0025, z0 + nz), (x1 + nx, y0 + .0025, z1 + nz),
+                (x1 - nx, y0 + .0025, z1 - nz), (x0 - nx, y0 + .0025, z0 - nz)]
+    Em.prism(poly_back, (0, 1, 0), .0025, 7)
+    Em.prism(poly_top, (0, 1, 0), .0035, 3)
+
+bx, bz = -.470, .798
+# Slanted M tricolor accent bars (geometric stripes) + "M" + "4"
+badge_bar(bx + .046, bz - .014, bx + .038, bz + .016, .0055)
+badge_bar(bx + .035, bz - .014, bx + .027, bz + .016, .0055)
+# Letter "M"
+badge_bar(bx + .020, bz - .014, bx + .014, bz + .016, .0055)
+badge_bar(bx + .014, bz + .016, bx + .003, bz - .006, .0050)
+badge_bar(bx + .003, bz - .006, bx - .008, bz + .016, .0050)
+badge_bar(bx - .008, bz + .016, bx - .014, bz - .014, .0055)
+# Digit "4"
+badge_bar(bx - .026, bz + .016, bx - .036, bz - .002, .0055)
+badge_bar(bx - .036, bz - .002, bx - .054, bz - .002, .0055)
+badge_bar(bx - .046, bz + .016, bx - .046, bz - .014, .0055)
+addobj(Em, 'BMW front and rear roundels / M4 rear emblem')
+
+# --- 7. Front + Rear Registration Plates (role 28, strictly 8 verts / 4 tris) ---
+P = Builder()
+yy_rear = rb(0, .525) + .014
+P.add([(-.257, yy_rear, .467), (.257, yy_rear, .467), (.257, yy_rear, .581), (-.257, yy_rear, .581)],
+      [(0, 1, 2), (0, 2, 3)], 28, False, (0, 1, 0))
+yy_front = -2.400
+P.add([(-.257, yy_front, .273), (.257, yy_front, .273), (.257, yy_front, .387), (-.257, yy_front, .387)],
+      [(0, 1, 2), (0, 2, 3)], 28, False, (0, -1, 0))
+o_plate = addobj(P, 'Registration')
+uv = o_plate.data.uv_layers.new(name='UVMap')
+for loop in o_plate.data.loops:
+    x, y, z = o_plate.data.vertices[loop.vertex_index].co
+    if y > 0:
+        uv.data[loop.index].uv = (1 - (x + .257) / .514, (z - .467) / .114)
+    else:
+        uv.data[loop.index].uv = ((x + .257) / .514, (z - .273) / .114)
+
+# --- 8. Undertray ---
+U = Builder()
+U.grid(lambda u, v: ((2 * v - 1) * interp(y := FRONT + .08 + (REAR - FRONT - .16) * u,
+                                          [(FRONT, .62), (YF - .55, .60), (YF - .42, .42 if not WIDE else .46),
+                                           (YF + .42, .42 if not WIDE else .46), (YF + .55, .60),
+                                           (YR - .50, .53 if not WIDE else .57), (YR + .50, .53 if not WIDE else .57), (REAR, .61)]),
+                     y, .150 + .008 * sin(pi * u)), 90, 22, 19, (0, 0, -1))
+addobj(U, 'Undertray genuine swept-tire notches')
+
+# --- 9. Wheel Assemblies (+X = left => g1=FR, g2=FL, g3=RR, g4=RL; fixed calipers g5..g8) ---
+CALIPER_MAT = 12 if WIDE else 11
+wheeldata = []
+for i, (sg, y, r, ww, track, dr, rimR) in enumerate([
+    (-1, YF, RF, WF, TF, .380, RIMF),
+    (1, YF, RF, WF, TF, .380, RIMF),
+    (-1, YR, RR, WR, TR, .370, RIMR),
+    (1, YR, RR, WR, TR, .370, RIMR),
+]):
+    tag = ['FR', 'FL', 'RR', 'RL'][i]
+    cx = sg * track / 2; zc = r; centre = (cx, y, zc)
+    hub = empty('Hub suspension ' + tag, root, centre)
+    knuckle = empty('Steer knuckle ' + tag, hub)
+    spin = empty('Spin ' + tag, knuckle)
+    wheeldata.append(dict(
+        group=i + 1, caliperGroup=i + 5, name=tag, center=list(centre),
+        radius=r, width=ww, rimRadius=rimR, rotorDiameter=dr,
+        steerable=i < 2, steerRadians=.52 if i < 2 else 0,
+        hub=hub.name, knuckle=knuckle.name, spin=spin.name
+    ))
+
+    def ring(B, prof, mat, n=104):
+        vs = [(cx + sg * x, y + rad * cos(2 * pi * j / n), zc + rad * sin(2 * pi * j / n)) for j in range(n) for x, rad in prof]
+        m = len(prof)
+        fs = [(j * m + k, ((j + 1) % n) * m + k, ((j + 1) % n) * m + (k + 1) % m, j * m + (k + 1) % m)
+              for j in range(n) for k in range(m)]
+        B.add(vs, fs, mat, True, lambda p: (0, p.y - y, p.z - zc) if abs(p.x - cx) < ww * .44 else (sg * math.copysign(1, p.x - cx), 0, 0))
+
+    A = Builder()
+    prof = [(-ww * .49, rimR - .003), (-ww * .5, r * .82), (-ww * .5, r * .93), (-ww * .44, r * .980),
+            (-ww * .29, r), (-ww * .17, r), (-ww * .145, r - .005), (-ww * .095, r - .005), (-ww * .07, r),
+            (ww * .07, r), (ww * .095, r - .005), (ww * .145, r - .005), (ww * .17, r), (ww * .29, r),
+            (ww * .44, r * .980), (ww * .50, r * .93), (ww * .50, r * .82), (ww * .49, rimR - .003)]
+    ring(A, prof, 10)
+    for j in range(44):
+        a = 2 * pi * j / 44
+        for s in [-1, 1]:
+            A.tube([(cx + sg * s * ww * (.4 - .19 * t), y + (r - .001) * cos(a + .06 * t * s), zc + (r - .001) * sin(a + .06 * t * s))
+                    for t in np.linspace(0, 1, 4)], .0018, 5, 5)
+    addobj(A, 'Tyre ' + tag, i + 1, spin, centre)
+
+    Rim = Builder()
+    ring(Rim, [(-ww * .44, rimR - .014), (-ww * .44, rimR + .003), (ww * .44, rimR + .003),
+               (ww * .482, rimR - .004), (ww * .44, rimR - .018), (-ww * .41, rimR - .018)], 3 if not WIDE else 7)
+    ring(Rim, [(ww * .438, rimR - .015), (ww * .49, rimR - .004), (ww * .483, rimR + .001), (ww * .441, rimR - .004)], 7)
+    for k in range(7 if WIDE else 5):
+        a = 2 * pi * k / (7 if WIDE else 5)
+        for s in [-1, 1]:
+            def pt(rad, ang, off): return (cx + sg * off, y + rad * cos(a + ang), zc + rad * sin(a + ang))
+            if WIDE:
+                poly = [pt(.065, s * .075 - .082, ww * .24), pt(.129, s * .15 - .056, ww * .33),
+                        pt(rimR - .016, s * .22 - .031, ww * .452), pt(rimR - .016, s * .22 + .038, ww * .452),
+                        pt(.129, s * .15 + .060, ww * .33), pt(.065, s * .075 + .082, ww * .24)]
+            else:
+                poly = [pt(.061, s * .080 - .098, ww * .43), pt(.120, s * .14 - .061, ww * .42),
+                        pt(rimR - .015, s * .22 - .041, ww * .448), pt(rimR - .015, s * .22 + .048, ww * .448),
+                        pt(.122, s * .14 + .063, ww * .42), pt(.061, s * .08 + .098, ww * .43)]
+            Rim.prism(poly, (-sg, 0, 0), .027, 7, True)
+    Rim.ellipse((cx + sg * ww * (.29 if WIDE else .45), y, zc), (.024, .065, .065), 3, 30, 15)
+    for j in range(5):
+        a = 2 * pi * j / 5
+        Rim.ellipse((cx + sg * ww * (.35 if WIDE else .488), y + .046 * cos(a), zc + .046 * sin(a)), (.007, .007, .007), 6, 14, 9)
+    addobj(Rim, ('Custom concave rim ' if WIDE else 'Forged twin-spoke rim ') + tag, i + 1, spin, centre)
+
+    Rotor = Builder(); disk = dr * .5
+    ring(Rotor, [(ww * .065, .071), (ww * .065, disk), (ww * .18, disk), (ww * .18, .071)], 6, 106)
+    for j in range(34):
+        a = 2 * pi * j / 34
+        for rr in [disk * .74, disk * .88]:
+            Rotor.ellipse((cx + sg * (ww * .18 + .0005), y + rr * cos(a), zc + rr * sin(a)), (.0015, .0033, .0033), 3, 8, 5)
+    addobj(Rotor, 'Compound ventilated rotor ' + tag, i + 1, spin, centre)
+
+    Cali = Builder(); a = pi * .72 if i < 2 else pi * .31
+    def oval(ax, rad, tan, rx, rr, tt, mat=CALIPER_MAT):
+        def fn(u, v):
+            th = 2 * pi * u; ph = pi * v
+            dr2 = rad + rr * cos(th) * sin(ph); dt = tan + tt * sin(th) * sin(ph)
+            return cx + sg * (ax + rx * cos(ph)), y + dr2 * cos(a) - dt * sin(a), zc + dr2 * sin(a) + dt * cos(a)
+        center = Vector((cx + sg * ax, y + rad * cos(a) - tan * sin(a), zc + rad * sin(a) + tan * cos(a)))
+        Cali.grid(fn, 30, 16, mat, lambda p: p - center)
+    inner = ww * .065 - .011; outer = ww * .18 + .011; arc = .050 if i < 2 else .034
+    oval(inner, disk * .86, 0, .0085, .028, arc)
+    oval(outer, disk * .86, 0, .0085, .028, arc)
+    oval((inner + outer) * .5, disk + .017, 0, (outer - inner) * .5 + .006, .010, arc * .79)
+    if i < 2:
+        for t in [-.028, 0, .028]:
+            oval(outer + .007, disk * .84, t, .0045, .012, .012)
+            oval(inner - .007, disk * .84, t, .0045, .012, .012)
+    addobj(Cali, 'Nonspinning caliper ' + tag, i + 5, knuckle, centre)
+
+bpy.context.view_layer.update()
+bpy.ops.object.select_all(action='DESELECT')
+def walk(o):
+    yield o
+    for c in o.children:
+        yield from walk(c)
+for o in walk(root):
+    o.select_set(True)
+bpy.context.view_layer.objects.active = root
+for sc in bpy.data.scenes:
+    sc.render.filepath = '//render.png'
+for sc in bpy.data.screens:
+    for area in sc.areas:
+        for sp in area.spaces:
+            if sp.type == 'FILE_BROWSER' and sp.params:
+                sp.params.directory = b'//'; sp.params.filename = ''
+
+bpy.ops.wm.save_as_mainfile(filepath=str(OUT / 'G82-v3.blend'))
+bpy.ops.export_scene.gltf(
+    filepath=str(OUT / 'G82-v3.glb'), use_selection=True, export_extras=True,
+    export_format='GLB', export_yup=True, export_apply=True, export_animations=False, export_materials='EXPORT'
+)
+if OUT != BIN_OUT:
+    (BIN_OUT / 'G82-v3.blend').write_bytes((OUT / 'G82-v3.blend').read_bytes())
+    (BIN_OUT / 'G82-v3.glb').write_bytes((OUT / 'G82-v3.glb').read_bytes())
+
+# --- Binary extraction & zero-normal-free quantization ---
+def read_attr(items, attr, width, dtype=np.float32):
+    d = np.empty(len(items) * width, dtype=dtype)
+    items.foreach_get(attr, d)
+    return d.reshape(-1, width)
+
+data = []
+for o in walk(root):
+    if o.type != 'MESH':
+        continue
+    me = o.data; me.calc_loop_triangles()
+    pos = read_attr(me.vertices, 'co', 3)
+    mat = np.array(o.matrix_world)
+    pos = pos @ mat[:3, :3].T + mat[:3, 3]
+    corners = read_attr(me.loops, 'vertex_index', 1, np.int32).ravel()
+    loops = read_attr(me.loop_triangles, 'loops', 3, np.int32).ravel()
+    pos = pos[corners[loops]]
+    normal = read_attr(me.corner_normals, 'vector', 3)[loops] @ mat[:3, :3].T
+    mi = np.repeat(np.take(list(M), read_attr(me.loop_triangles, 'material_index', 1, np.int32).ravel()), 3)
+    g = int(o['gameGroup'])
+    if o.name == 'Registration':
+        uv_arr = read_attr(me.uv_layers['UVMap'].data, 'uv', 2)[loops]
+        normal[:, 0] = uv_arr[:, 0] * 2 - 1
+        normal[:, 1] = np.where(pos[:, 1] > 0, 1.0, -1.0)
+        normal[:, 2] = 1 - uv_arr[:, 1] * 2
+        mi[:] = 28
+    data.append(np.column_stack((pos, normal, mi, np.full(len(pos), g))))
+
+a = np.vstack(data)
+keys = np.rint(a * [10000, 10000, 10000, 127, 127, 127, 1, 1]).astype('<i4')
+_, first, inv = np.unique(keys, axis=0, return_index=True, return_inverse=True)
+v = a[first]; faces = inv.reshape(-1, 3)
+
+def clean(v, f):
+    p = np.rint(v[:, :3] * 10000).astype(np.int64)
+    q = p[f]
+    return f[np.any(np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0]) != 0, axis=1)]
+
+def fix_zero_normals(v, f):
+    v = v.copy()
+    qn = np.rint(v[:, 3:6] * 127).astype(np.int32)
+    zeros = np.flatnonzero(np.all(qn == 0, axis=1) & (np.rint(v[:, 6]) != 28))
+    for i in zeros:
+        inc = f[np.any(f == i, axis=1)]
+        nbrs = set(int(k) for row in inc for k in row if int(k) != int(i))
+        tot = np.zeros(3)
+        for k in sorted(nbrs):
+            if np.rint(v[k, 6]) == np.rint(v[i, 6]) and np.rint(v[k, 7]) == np.rint(v[i, 7]):
+                tot += v[k, 3:6]
+        nrm = np.linalg.norm(tot)
+        if nrm < 1e-6 and len(inc):
+            p = v[:, :3]
+            tot = sum(np.cross(p[r[1]] - p[r[0]], p[r[2]] - p[r[0]]) for r in inc)
+            nrm = np.linalg.norm(tot)
+        v[i, 3:6] = tot / nrm if nrm > 1e-9 else np.array([0.0, 0.0, 1.0])
+    return v
+
+def orient(v, f):
+    p = np.rint(v[:, :3] * 10000).astype(np.int64); q = p[f]
+    cross = np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0])
+    unit = cross / np.maximum(1, np.linalg.norm(cross, axis=1))[:, None]
+    dots = (v[f, 3:6] * unit[:, None, :]).sum(axis=2)
+    bad = (dots.max(axis=1) < -.2) & (np.rint(v[f[:, 0], 6]) != 28)
+    f = f.copy(); f[bad] = f[bad][:, [0, 2, 1]]
+    return f
+
+faces = clean(v, faces)
+v = fix_zero_normals(v, faces)
+faces = orient(v, faces)
+ax = [-YF, YR, (RF + RR) / 2]
+
+def near_reduce(v, f, grid):
+    q = np.rint(v[:, :3] / grid)
+    p = np.rint(v[:, 6]) == 28
+    q[p, 0] = np.arange(p.sum())
+    _, ix = np.unique(np.c_[q, np.rint(v[:, 6:])], axis=0, return_inverse=True)
+    ix = ix.ravel()
+    g = ix[f]
+    g = g[np.all(g != np.roll(g, 1, axis=1), axis=1)]
+    _, first = np.unique(np.sort(g, axis=1), axis=0, return_index=True)
+    used, map_ = np.unique(g[np.sort(first)], return_inverse=True)
+    s = np.stack([np.bincount(ix, weights=x) for x in v.T], axis=1)
+    low = s[used] / np.bincount(ix)[used, None]
+    norm = low[:, 3:6]
+    non_plate = np.rint(low[:, 6]) != 28
+    norm[non_plate] /= np.maximum(.005, np.linalg.norm(norm[non_plate], axis=1, keepdims=True))
+    return low, clean(low, map_.reshape(-1, 3))
+
+nv, nf = v, faces
+for grid in [.002, .003, .004, .005, .006, .008, .010, .012, .014, .016, .018, .020, .024, .028]:
+    if len(nv) <= 65535:
+        break
+    nv, nf = near_reduce(v, faces, grid)
+assert len(nv) <= 65535
+nv = fix_zero_normals(nv, nf)
+nf = orient(nv, nf)
+
+lv, lf = collapse(nv, nf)
+lf = clean(lv, lf)
+lv = fix_zero_normals(lv, lf)
+lf = orient(lv, lf)
+
+near_bytes = encode(nv, nf, ax)
+far_bytes = encode(lv, lf, ax)
+(BIN_OUT / 'near-g82.bin').write_bytes(near_bytes)
+(BIN_OUT / 'far-g82.bin').write_bytes(far_bytes)
+
+rig = {
+    'coordinateSystem': {'positiveX': 'driver left', 'forward': '-Y', 'up': '+Z'},
+    'reference': {
+        'year': 2020, 'model': 'BMW M4 Competition Coupe', 'drive': 'RWD',
+        'transmission': '8-speed M Steptronic (2 pedals + dead pedal + paddle shifters)',
+        'dinKerbWeightKg': 1725, 'powerKw': 375, 'torqueNm': 650,
+        'source': 'https://www.press.bmwgroup.com/global/article/detail/T0321410EN/specifications-of-the-bmw-m4-coup%C3%A9-and-the-bmw-m4-competition-coup%C3%A9-valid-from-09/2020?language=en',
+    },
+    'variant': variant,
+    'carId': 15 if not WIDE else None,
+    'tireSpecNote': '工程選定值，無實際改裝件來源，待 GPT 指定' if WIDE else 'OEM 275/35 ZR19 front, 285/30 ZR20 rear',
+    'topSpeedKmh': 328,
+    'topSpeedNote': 'tuned',
+    'bounds': [nv[:, :3].min(0).tolist(), nv[:, :3].max(0).tolist()],
+    'axles': ax,
+    'wheels': wheeldata,
+}
+(BIN_OUT / 'rig-g82.json').write_text(json.dumps(rig, indent=2, ensure_ascii=False) + '\n')
+
+stats = {
+    'variant': variant,
+    'cinemaVertices': len(v), 'cinemaTriangles': len(faces),
+    'nearVertices': len(nv), 'nearTriangles': len(nf),
+    'farVertices': len(lv), 'farTriangles': len(lf),
+    'nearSha256': hashlib.sha256(near_bytes).hexdigest(),
+    'farSha256': hashlib.sha256(far_bytes).hexdigest(),
+    'bounds': [nv[:, :3].min(0).tolist(), nv[:, :3].max(0).tolist()],
+}
+(BIN_OUT / 'geometry-stats.json').write_text(json.dumps(stats, indent=2) + '\n')
+print('BUILD_V3_DONE', json.dumps(stats))
