@@ -1,0 +1,159 @@
+{
+  "variant": "stock",
+  "files": {
+    "blend": {
+      "path": "candidates/bmw-m4-g82/v2/stock/G82-v2.blend",
+      "bytes": 4110587,
+      "sha256": "add578e4acec3ffff375c019812bb449b0f69c3eff2d347e2d7290f988485bf1"
+    },
+    "glb": {
+      "path": "candidates/bmw-m4-g82/v2/stock/G82-v2.glb",
+      "bytes": 6492532,
+      "sha256": "3e0ee49a1d1032c34861fa68cca0bcbc5f3dc01ca29b44f324f5862291ce39cb"
+    },
+    "near": {
+      "path": "candidates/bmw-m4-g82/v2/stock/near-g82.bin",
+      "bytes": 1285970,
+      "sha256": "bd0062d59085f02c8960b92b8e739bf11bedd3beb9cc8d5b430c1979c5316eba"
+    },
+    "far": {
+      "path": "candidates/bmw-m4-g82/v2/stock/far-g82.bin",
+      "bytes": 252320,
+      "sha256": "e88913fee3f3da9c08de300b0f5d853a7e7ca6ee78c1d90d732cf0d9a6fa7413"
+    }
+  },
+  "item1_reproducible": {
+    "skipped": false,
+    "nearMatch": true,
+    "farMatch": true,
+    "blendCreated": true,
+    "glbCreated": true,
+    "nearSha256": "bd0062d59085f02c8960b92b8e739bf11bedd3beb9cc8d5b430c1979c5316eba",
+    "farSha256": "e88913fee3f3da9c08de300b0f5d853a7e7ca6ee78c1d90d732cf0d9a6fa7413"
+  },
+  "item2_format": {
+    "pass": true,
+    "bboxDeltaNearFarMm": [
+      34.0,
+      0.0,
+      2.4
+    ],
+    "near": {
+      "file": "near-g82.bin",
+      "bytes": 1285970,
+      "expectedBytes": 1285970,
+      "sizeMatch": true,
+      "nV": 55211,
+      "nI": 311709,
+      "nF": 103903,
+      "uint16Ok": true,
+      "ax": [
+        1.537,
+        1.32,
+        0.338525
+      ],
+      "boundsMin": [
+        -1.0358,
+        -2.4,
+        0.0
+      ],
+      "boundsMax": [
+        1.0361,
+        2.4109,
+        1.3933
+      ],
+      "dimsM": [
+        2.0719,
+        4.8109,
+        1.3933
+      ],
+      "groups": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "allGroups0to8": true,
+      "plateVerts": 8,
+      "plateTris": 4,
+      "plateFront": true,
+      "plateRear": true,
+      "plateOk": true,
+      "zeroNormals": 0,
+      "degenerateTris": 0,
+      "badIndices": 0,
+      "role12ByGroup": {},
+      "role12Rotating": 0,
+      "role12Calipers": 0,
+      "role12Ok": true,
+      "sha256": "bd0062d59085f02c8960b92b8e739bf11bedd3beb9cc8d5b430c1979c5316eba"
+    },
+    "far": {
+      "file": "far-g82.bin",
+      "bytes": 252320,
+      "expectedBytes": 252320,
+      "sizeMatch": true,
+      "nV": 11060,
+      "nI": 59790,
+      "nF": 19930,
+      "uint16Ok": true,
+      "ax": [
+        1.537,
+        1.32,
+        0.338525
+      ],
+      "boundsMin": [
+        -1.019,
+        -2.4,
+        0.0004
+      ],
+      "boundsMax": [
+        1.0189,
+        2.4109,
+        1.3913
+      ],
+      "dimsM": [
+        2.0379,
+        4.8109,
+        1.3909
+      ],
+      "groups": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "allGroups0to8": true,
+      "plateVerts": 8,
+      "plateTris": 4,
+      "plateFront": true,
+      "plateRear": true,
+      "plateOk": true,
+      "zeroNormals": 0,
+      "degenerateTris": 0,
+      "badIndices": 0,
+      "role12ByGroup": {},
+      "role12Rotating": 0,
+      "role12Calipers": 0,
+      "role12Ok": true,
+      "sha256": "e88913fee3f3da9c08de300b0f5d853a7e7ca6ee78c1d90d732cf0d9a6fa7413"
+    }
+  },
+  "item3_to_6": "\u6539\u7531 Dot \u8ca0\u8cac\u3001\u672a\u9a57\u6536",
+  "item8_scope": {
+    "branch": "candidate/bmw-m4-grok",
+    "outOfScopeFiles": [],
+    "scopeOk": true
+  },
+  "partsCount": 36
+}
