@@ -1,0 +1,839 @@
+{
+ "format": "tianshi-i8-collision-hull-v2",
+ "magic": "I8CH",
+ "version": 2,
+ "units": "metres",
+ "coordinates": "engine model space: +X driver left, -Y forward, +Z up",
+ "source": "near LOD group 0 exterior parts (excluding mirrors, interior, wheels, calipers, plates)",
+ "pieceCount": 47,
+ "totalVertices": 530,
+ "totalTriangles": 872,
+ "intrudingPieces": 0,
+ "binBytes": 11980,
+ "binSha256": "16b23080d6f314306e55afc35dd7a7b2628cc12b91c15f2fdb8cec1d407c0321",
+ "sourceBounds": {
+  "min": [
+   -0.971,
+   -2.3445,
+   0.098
+  ],
+  "max": [
+   0.971,
+   2.3445,
+   1.293
+  ]
+ },
+ "hullBounds": {
+  "min": [
+   -0.97091,
+   -2.3445,
+   0.098
+  ],
+  "max": [
+   0.97091,
+   2.3445,
+   1.26183
+  ]
+ },
+ "pieces": [
+  {
+   "name": "center_nose",
+   "vertices": 11,
+   "triangles": 18,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    -0.4791,
+    -2.3445,
+    0.098
+   ],
+   "boundsMax": [
+    0.4791,
+    -1.8516,
+    0.768
+   ]
+  },
+  {
+   "name": "center_hood",
+   "vertices": 12,
+   "triangles": 20,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    -0.4669,
+    -1.8383,
+    0.098
+   ],
+   "boundsMax": [
+    0.4669,
+    -0.402,
+    1.1609
+   ]
+  },
+  {
+   "name": "center_cabin",
+   "vertices": 16,
+   "triangles": 28,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    -0.4794,
+    -0.3954,
+    0.098
+   ],
+   "boundsMax": [
+    0.478,
+    0.9594,
+    1.2618
+   ]
+  },
+  {
+   "name": "center_rear",
+   "vertices": 16,
+   "triangles": 28,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    -0.4794,
+    0.9627,
+    0.098
+   ],
+   "boundsMax": [
+    0.48,
+    1.8383,
+    1.1041
+   ]
+  },
+  {
+   "name": "center_tail",
+   "vertices": 10,
+   "triangles": 16,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    -0.4797,
+    1.8516,
+    0.098
+   ],
+   "boundsMax": [
+    0.4791,
+    2.3445,
+    0.9121
+   ]
+  },
+  {
+   "name": "nose_L",
+   "vertices": 17,
+   "triangles": 30,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    0.4811,
+    -2.3445,
+    0.098
+   ],
+   "boundsMax": [
+    0.9328,
+    -1.8472,
+    0.798
+   ]
+  },
+  {
+   "name": "tail_L",
+   "vertices": 19,
+   "triangles": 34,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    0.4806,
+    1.847,
+    0.098
+   ],
+   "boundsMax": [
+    0.9475,
+    2.3445,
+    1.0042
+   ]
+  },
+  {
+   "name": "sill_door_L",
+   "vertices": 12,
+   "triangles": 20,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    0.4817,
+    -0.9591,
+    0.098
+   ],
+   "boundsMax": [
+    0.965,
+    0.96,
+    1.2064
+   ]
+  },
+  {
+   "name": "fender_front_L0",
+   "vertices": 10,
+   "triangles": 16,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    0.4982,
+    -1.8383,
+    0.12
+   ],
+   "boundsMax": [
+    0.9386,
+    -1.7438,
+    0.8072
+   ]
+  },
+  {
+   "name": "fender_front_L1",
+   "vertices": 7,
+   "triangles": 10,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    0.5009,
+    -1.737,
+    0.5963
+   ],
+   "boundsMax": [
+    0.9431,
+    -1.6518,
+    0.8301
+   ]
+  },
+  {
+   "name": "fender_front_L2",
+   "vertices": 9,
+   "triangles": 14,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    0.5031,
+    -1.6444,
+    0.6903
+   ],
+   "boundsMax": [
+    0.947,
+    -1.5514,
+    0.8495
+   ]
+  },
+  {
+   "name": "fender_front_L3",
+   "vertices": 9,
+   "triangles": 14,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    0.5053,
+    -1.5452,
+    0.7419
+   ],
+   "boundsMax": [
+    0.9496,
+    -1.4502,
+    0.8683
+   ]
+  },
+  {
+   "name": "fender_front_L4",
+   "vertices": 9,
+   "triangles": 14,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    0.5064,
+    -1.4473,
+    0.7651
+   ],
+   "boundsMax": [
+    0.95,
+    -1.3514,
+    0.8725
+   ]
+  },
+  {
+   "name": "fender_front_L5",
+   "vertices": 12,
+   "triangles": 20,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    0.505,
+    -1.349,
+    0.7442
+   ],
+   "boundsMax": [
+    0.9494,
+    -1.2586,
+    0.8663
+   ]
+  },
+  {
+   "name": "fender_front_L6",
+   "vertices": 8,
+   "triangles": 12,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    0.5023,
+    -1.2522,
+    0.6902
+   ],
+   "boundsMax": [
+    0.9463,
+    -1.1581,
+    0.8594
+   ]
+  },
+  {
+   "name": "fender_front_L7",
+   "vertices": 9,
+   "triangles": 14,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    0.4979,
+    -1.1539,
+    0.5963
+   ],
+   "boundsMax": [
+    0.9405,
+    -1.063,
+    0.8535
+   ]
+  },
+  {
+   "name": "fender_front_L8",
+   "vertices": 12,
+   "triangles": 20,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    0.4909,
+    -1.0562,
+    0.12
+   ],
+   "boundsMax": [
+    0.9318,
+    -0.9672,
+    0.8549
+   ]
+  },
+  {
+   "name": "fender_rear_L0",
+   "vertices": 11,
+   "triangles": 18,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    0.4811,
+    0.96,
+    0.112
+   ],
+   "boundsMax": [
+    0.967,
+    1.0565,
+    1.0482
+   ]
+  },
+  {
+   "name": "fender_rear_L1",
+   "vertices": 11,
+   "triangles": 18,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    0.4806,
+    1.06,
+    0.5537
+   ],
+   "boundsMax": [
+    0.9689,
+    1.1532,
+    1.0834
+   ]
+  },
+  {
+   "name": "fender_rear_L2",
+   "vertices": 13,
+   "triangles": 22,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    0.4832,
+    1.1586,
+    0.6673
+   ],
+   "boundsMax": [
+    0.9702,
+    1.2522,
+    1.0992
+   ]
+  },
+  {
+   "name": "fender_rear_L3",
+   "vertices": 13,
+   "triangles": 22,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    0.4852,
+    1.2607,
+    0.7225
+   ],
+   "boundsMax": [
+    0.9703,
+    1.3508,
+    1.1058
+   ]
+  },
+  {
+   "name": "fender_rear_L4",
+   "vertices": 12,
+   "triangles": 20,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    0.4853,
+    1.3528,
+    0.7436
+   ],
+   "boundsMax": [
+    0.9709,
+    1.4483,
+    1.1063
+   ]
+  },
+  {
+   "name": "fender_rear_L5",
+   "vertices": 10,
+   "triangles": 16,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    0.484,
+    1.4531,
+    0.7189
+   ],
+   "boundsMax": [
+    0.9706,
+    1.5453,
+    1.1045
+   ]
+  },
+  {
+   "name": "fender_rear_L6",
+   "vertices": 13,
+   "triangles": 22,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    0.4821,
+    1.5487,
+    0.6682
+   ],
+   "boundsMax": [
+    0.9679,
+    1.6395,
+    1.0938
+   ]
+  },
+  {
+   "name": "fender_rear_L7",
+   "vertices": 11,
+   "triangles": 18,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    0.4802,
+    1.6467,
+    0.5537
+   ],
+   "boundsMax": [
+    0.9636,
+    1.7397,
+    1.0772
+   ]
+  },
+  {
+   "name": "fender_rear_L8",
+   "vertices": 13,
+   "triangles": 22,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    0.5073,
+    1.7453,
+    0.112
+   ],
+   "boundsMax": [
+    0.9579,
+    1.8385,
+    1.0305
+   ]
+  },
+  {
+   "name": "nose_R",
+   "vertices": 14,
+   "triangles": 24,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    -0.9328,
+    -2.3445,
+    0.098
+   ],
+   "boundsMax": [
+    -0.4824,
+    -1.8472,
+    0.7972
+   ]
+  },
+  {
+   "name": "tail_R",
+   "vertices": 18,
+   "triangles": 32,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    -0.9475,
+    1.847,
+    0.098
+   ],
+   "boundsMax": [
+    -0.4805,
+    2.3445,
+    1.016
+   ]
+  },
+  {
+   "name": "sill_door_R",
+   "vertices": 14,
+   "triangles": 24,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    -0.965,
+    -0.9591,
+    0.098
+   ],
+   "boundsMax": [
+    -0.4807,
+    0.96,
+    1.2049
+   ]
+  },
+  {
+   "name": "fender_front_R0",
+   "vertices": 10,
+   "triangles": 16,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    -0.9386,
+    -1.8383,
+    0.12
+   ],
+   "boundsMax": [
+    -0.4985,
+    -1.7438,
+    0.8093
+   ]
+  },
+  {
+   "name": "fender_front_R1",
+   "vertices": 7,
+   "triangles": 10,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    -0.9431,
+    -1.737,
+    0.5963
+   ],
+   "boundsMax": [
+    -0.5009,
+    -1.6518,
+    0.8301
+   ]
+  },
+  {
+   "name": "fender_front_R2",
+   "vertices": 10,
+   "triangles": 16,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    -0.947,
+    -1.6444,
+    0.6903
+   ],
+   "boundsMax": [
+    -0.5033,
+    -1.5514,
+    0.8508
+   ]
+  },
+  {
+   "name": "fender_front_R3",
+   "vertices": 9,
+   "triangles": 14,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    -0.9496,
+    -1.5452,
+    0.7419
+   ],
+   "boundsMax": [
+    -0.5055,
+    -1.4502,
+    0.8691
+   ]
+  },
+  {
+   "name": "fender_front_R4",
+   "vertices": 8,
+   "triangles": 12,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    -0.9497,
+    -1.4473,
+    0.7651
+   ],
+   "boundsMax": [
+    -0.5065,
+    -1.3514,
+    0.8725
+   ]
+  },
+  {
+   "name": "fender_front_R5",
+   "vertices": 9,
+   "triangles": 14,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    -0.9487,
+    -1.349,
+    0.7442
+   ],
+   "boundsMax": [
+    -0.5048,
+    -1.2586,
+    0.8655
+   ]
+  },
+  {
+   "name": "fender_front_R6",
+   "vertices": 8,
+   "triangles": 12,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    -0.9463,
+    -1.2522,
+    0.6902
+   ],
+   "boundsMax": [
+    -0.5025,
+    -1.1581,
+    0.8459
+   ]
+  },
+  {
+   "name": "fender_front_R7",
+   "vertices": 8,
+   "triangles": 12,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    -0.9405,
+    -1.1539,
+    0.5963
+   ],
+   "boundsMax": [
+    -0.4978,
+    -1.063,
+    0.8504
+   ]
+  },
+  {
+   "name": "fender_front_R8",
+   "vertices": 9,
+   "triangles": 14,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    -0.9318,
+    -1.0562,
+    0.12
+   ],
+   "boundsMax": [
+    -0.4903,
+    -0.9672,
+    0.8551
+   ]
+  },
+  {
+   "name": "fender_rear_R0",
+   "vertices": 11,
+   "triangles": 18,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    -0.967,
+    0.96,
+    0.112
+   ],
+   "boundsMax": [
+    -0.4865,
+    1.0547,
+    1.0593
+   ]
+  },
+  {
+   "name": "fender_rear_R1",
+   "vertices": 11,
+   "triangles": 18,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    -0.9672,
+    1.0603,
+    0.5537
+   ],
+   "boundsMax": [
+    -0.4803,
+    1.1532,
+    1.0834
+   ]
+  },
+  {
+   "name": "fender_rear_R2",
+   "vertices": 10,
+   "triangles": 16,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    -0.9702,
+    1.1596,
+    0.6673
+   ],
+   "boundsMax": [
+    -0.4832,
+    1.2522,
+    1.0992
+   ]
+  },
+  {
+   "name": "fender_rear_R3",
+   "vertices": 12,
+   "triangles": 20,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    -0.9703,
+    1.2607,
+    0.7225
+   ],
+   "boundsMax": [
+    -0.4852,
+    1.3508,
+    1.1058
+   ]
+  },
+  {
+   "name": "fender_rear_R4",
+   "vertices": 11,
+   "triangles": 18,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    -0.9709,
+    1.3528,
+    0.7436
+   ],
+   "boundsMax": [
+    -0.4853,
+    1.4483,
+    1.1063
+   ]
+  },
+  {
+   "name": "fender_rear_R5",
+   "vertices": 10,
+   "triangles": 16,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    -0.9706,
+    1.4531,
+    0.7189
+   ],
+   "boundsMax": [
+    -0.484,
+    1.5453,
+    1.1045
+   ]
+  },
+  {
+   "name": "fender_rear_R6",
+   "vertices": 13,
+   "triangles": 22,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    -0.9679,
+    1.5487,
+    0.6682
+   ],
+   "boundsMax": [
+    -0.4821,
+    1.6395,
+    1.0938
+   ]
+  },
+  {
+   "name": "fender_rear_R7",
+   "vertices": 10,
+   "triangles": 16,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    -0.9636,
+    1.6467,
+    0.5537
+   ],
+   "boundsMax": [
+    -0.4802,
+    1.7397,
+    1.0772
+   ]
+  },
+  {
+   "name": "fender_rear_R8",
+   "vertices": 13,
+   "triangles": 22,
+   "wheelIntrusionSamples": 0,
+   "maxIntrusionMm": 0.0,
+   "boundsMin": [
+    -0.9579,
+    1.745,
+    0.112
+   ],
+   "boundsMax": [
+    -0.5067,
+    1.8385,
+    1.0505
+   ]
+  }
+ ]
+}

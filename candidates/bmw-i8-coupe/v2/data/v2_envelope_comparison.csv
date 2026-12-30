@@ -1,0 +1,13 @@
+lod,wheel,v1_min_compression_mm,v2_min_compression_mm,gain_mm,worst_steer_deg,limiting_part,v2_worst_droop_mm,droop_part
+near,FL,51.0,64.3,13.3,-22.47,BATCH_BODY_Ionic silver white,-220.0,NONE
+near,FR,51.0,64.3,13.3,22.47,BATCH_BODY_Ionic silver white,-220.0,NONE
+near,RL,36.94,44.94,8.0,0.0,BATCH_BODY_Ionic silver white,-220.0,NONE
+near,RR,36.94,44.94,8.0,0.0,BATCH_BODY_Ionic silver white,-220.0,NONE
+mid,FL,49.88,64.3,14.42,-22.47,BATCH_BODY_Ionic silver white,-220.0,NONE
+mid,FR,49.88,64.3,14.42,22.47,BATCH_BODY_Ionic silver white,-220.0,NONE
+mid,RL,35.82,44.94,9.12,0.0,BATCH_BODY_Ionic silver white,-220.0,NONE
+mid,RR,35.82,44.94,9.12,0.0,BATCH_BODY_Ionic silver white,-220.0,NONE
+far,FL,48.91,64.3,15.39,-22.47,LOD2_BODY_Ionic silver white,-220.0,NONE
+far,FR,48.91,64.3,15.39,22.47,LOD2_BODY_Ionic silver white,-220.0,NONE
+far,RL,36.27,44.94,8.67,0.0,LOD2_BODY_Ionic silver white,-220.0,NONE
+far,RR,36.27,44.94,8.67,0.0,LOD2_BODY_Ionic silver white,-220.0,NONE

@@ -1,0 +1,39 @@
+{
+ "near": {
+  "lod": "near",
+  "patchInfo": {
+   "origLen": 861110,
+   "newLen": 1290344
+  },
+  "pick": "car0 (isolated local swap -> BMW-i8-v2-near.bin)",
+  "loaded": {
+   "Start-00.bin": 200
+  },
+  "errors": [],
+  "blockedNonLocal": [],
+  "wsBlocked": [],
+  "shots": [
+   "garage_near_front.png",
+   "garage_near_side.png",
+   "garage_near_rear.png"
+  ]
+ },
+ "far": {
+  "lod": "far",
+  "patchInfo": {
+   "origLen": 861110,
+   "newLen": 513824
+  },
+  "pick": "car0 (isolated local swap -> BMW-i8-v2-far.bin)",
+  "loaded": {
+   "Start-00.bin": 200
+  },
+  "errors": [],
+  "blockedNonLocal": [],
+  "wsBlocked": [],
+  "shots": [
+   "garage_far_front.png"
+  ]
+ },
+ "totalErrors": 0
+}

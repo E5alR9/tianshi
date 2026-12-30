@@ -1,0 +1,7 @@
+lod,wheel,max_outer_arch_drift_mm,mean_outer_arch_drift_mm,gap_90deg_v1_mm,gap_90deg_v2_mm
+near,FL,0.005,0.003,65.0,65.0
+near,RL,0.005,0.002,45.0,45.0
+mid,FL,0.005,0.003,65.0,65.0
+mid,RL,0.005,0.002,45.0,45.0
+far,FL,0.005,0.003,65.0,65.0
+far,RL,0.005,0.002,45.0,45.0

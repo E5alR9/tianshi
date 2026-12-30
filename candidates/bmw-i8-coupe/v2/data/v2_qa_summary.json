@@ -1,0 +1,343 @@
+{
+ "fleet_id": "待分配",
+ "lhd_steering_wheel_x_m": 0.33,
+ "lhd_pass": true,
+ "pbr_check": {
+  "near": {
+   "materials": 14,
+   "pbr_materials": 14
+  },
+  "mid": {
+   "materials": 14,
+   "pbr_materials": 14
+  },
+  "far": {
+   "materials": 12,
+   "pbr_materials": 12
+  }
+ },
+ "all_cal_disc_clear": true,
+ "all_cal_rim_clear": true,
+ "max_outer_arch_drift_mm": 0.005,
+ "collision_pieces": 47,
+ "collision_intruding": 0,
+ "binary_all_clean": true,
+ "envelope_summary": [
+  {
+   "lod": "near",
+   "wheel": "FL",
+   "v1_min_compression_mm": 51.0,
+   "v2_min_compression_mm": 64.3,
+   "gain_mm": 13.3,
+   "worst_steer_deg": -22.47,
+   "limiting_part": "BATCH_BODY_Ionic silver white",
+   "v2_worst_droop_mm": -220.0,
+   "droop_part": "NONE"
+  },
+  {
+   "lod": "near",
+   "wheel": "FR",
+   "v1_min_compression_mm": 51.0,
+   "v2_min_compression_mm": 64.3,
+   "gain_mm": 13.3,
+   "worst_steer_deg": 22.47,
+   "limiting_part": "BATCH_BODY_Ionic silver white",
+   "v2_worst_droop_mm": -220.0,
+   "droop_part": "NONE"
+  },
+  {
+   "lod": "near",
+   "wheel": "RL",
+   "v1_min_compression_mm": 36.94,
+   "v2_min_compression_mm": 44.94,
+   "gain_mm": 8.0,
+   "worst_steer_deg": 0.0,
+   "limiting_part": "BATCH_BODY_Ionic silver white",
+   "v2_worst_droop_mm": -220.0,
+   "droop_part": "NONE"
+  },
+  {
+   "lod": "near",
+   "wheel": "RR",
+   "v1_min_compression_mm": 36.94,
+   "v2_min_compression_mm": 44.94,
+   "gain_mm": 8.0,
+   "worst_steer_deg": 0.0,
+   "limiting_part": "BATCH_BODY_Ionic silver white",
+   "v2_worst_droop_mm": -220.0,
+   "droop_part": "NONE"
+  },
+  {
+   "lod": "mid",
+   "wheel": "FL",
+   "v1_min_compression_mm": 49.88,
+   "v2_min_compression_mm": 64.3,
+   "gain_mm": 14.42,
+   "worst_steer_deg": -22.47,
+   "limiting_part": "BATCH_BODY_Ionic silver white",
+   "v2_worst_droop_mm": -220.0,
+   "droop_part": "NONE"
+  },
+  {
+   "lod": "mid",
+   "wheel": "FR",
+   "v1_min_compression_mm": 49.88,
+   "v2_min_compression_mm": 64.3,
+   "gain_mm": 14.42,
+   "worst_steer_deg": 22.47,
+   "limiting_part": "BATCH_BODY_Ionic silver white",
+   "v2_worst_droop_mm": -220.0,
+   "droop_part": "NONE"
+  },
+  {
+   "lod": "mid",
+   "wheel": "RL",
+   "v1_min_compression_mm": 35.82,
+   "v2_min_compression_mm": 44.94,
+   "gain_mm": 9.12,
+   "worst_steer_deg": 0.0,
+   "limiting_part": "BATCH_BODY_Ionic silver white",
+   "v2_worst_droop_mm": -220.0,
+   "droop_part": "NONE"
+  },
+  {
+   "lod": "mid",
+   "wheel": "RR",
+   "v1_min_compression_mm": 35.82,
+   "v2_min_compression_mm": 44.94,
+   "gain_mm": 9.12,
+   "worst_steer_deg": 0.0,
+   "limiting_part": "BATCH_BODY_Ionic silver white",
+   "v2_worst_droop_mm": -220.0,
+   "droop_part": "NONE"
+  },
+  {
+   "lod": "far",
+   "wheel": "FL",
+   "v1_min_compression_mm": 48.91,
+   "v2_min_compression_mm": 64.3,
+   "gain_mm": 15.39,
+   "worst_steer_deg": -22.47,
+   "limiting_part": "LOD2_BODY_Ionic silver white",
+   "v2_worst_droop_mm": -220.0,
+   "droop_part": "NONE"
+  },
+  {
+   "lod": "far",
+   "wheel": "FR",
+   "v1_min_compression_mm": 48.91,
+   "v2_min_compression_mm": 64.3,
+   "gain_mm": 15.39,
+   "worst_steer_deg": 22.47,
+   "limiting_part": "LOD2_BODY_Ionic silver white",
+   "v2_worst_droop_mm": -220.0,
+   "droop_part": "NONE"
+  },
+  {
+   "lod": "far",
+   "wheel": "RL",
+   "v1_min_compression_mm": 36.27,
+   "v2_min_compression_mm": 44.94,
+   "gain_mm": 8.67,
+   "worst_steer_deg": 0.0,
+   "limiting_part": "LOD2_BODY_Ionic silver white",
+   "v2_worst_droop_mm": -220.0,
+   "droop_part": "NONE"
+  },
+  {
+   "lod": "far",
+   "wheel": "RR",
+   "v1_min_compression_mm": 36.27,
+   "v2_min_compression_mm": 44.94,
+   "gain_mm": 8.67,
+   "worst_steer_deg": 0.0,
+   "limiting_part": "LOD2_BODY_Ionic silver white",
+   "v2_worst_droop_mm": -220.0,
+   "droop_part": "NONE"
+  }
+ ],
+ "arch_preservation": [
+  {
+   "lod": "near",
+   "wheel": "FL",
+   "max_outer_arch_drift_mm": 0.005,
+   "mean_outer_arch_drift_mm": 0.003,
+   "gap_90deg_v1_mm": 65.0,
+   "gap_90deg_v2_mm": 65.0
+  },
+  {
+   "lod": "near",
+   "wheel": "RL",
+   "max_outer_arch_drift_mm": 0.005,
+   "mean_outer_arch_drift_mm": 0.002,
+   "gap_90deg_v1_mm": 45.0,
+   "gap_90deg_v2_mm": 45.0
+  },
+  {
+   "lod": "mid",
+   "wheel": "FL",
+   "max_outer_arch_drift_mm": 0.005,
+   "mean_outer_arch_drift_mm": 0.003,
+   "gap_90deg_v1_mm": 65.0,
+   "gap_90deg_v2_mm": 65.0
+  },
+  {
+   "lod": "mid",
+   "wheel": "RL",
+   "max_outer_arch_drift_mm": 0.005,
+   "mean_outer_arch_drift_mm": 0.002,
+   "gap_90deg_v1_mm": 45.0,
+   "gap_90deg_v2_mm": 45.0
+  },
+  {
+   "lod": "far",
+   "wheel": "FL",
+   "max_outer_arch_drift_mm": 0.005,
+   "mean_outer_arch_drift_mm": 0.003,
+   "gap_90deg_v1_mm": 65.0,
+   "gap_90deg_v2_mm": 65.0
+  },
+  {
+   "lod": "far",
+   "wheel": "RL",
+   "max_outer_arch_drift_mm": 0.005,
+   "mean_outer_arch_drift_mm": 0.002,
+   "gap_90deg_v1_mm": 45.0,
+   "gap_90deg_v2_mm": 45.0
+  }
+ ],
+ "interference": [
+  {
+   "lod": "near",
+   "wheel": "FL",
+   "v1_cal_disc_mm": 7.0,
+   "v2_cal_disc_mm": 3.0,
+   "v1_cal_disc_pen_verts": 0,
+   "v2_cal_disc_pen_verts": 0,
+   "v1_cal_rim_radial_mm": 17.64,
+   "v2_cal_rim_radial_mm": 42.0,
+   "v2_cal_rim_3d_mm": 45.1
+  },
+  {
+   "lod": "near",
+   "wheel": "FR",
+   "v1_cal_disc_mm": 7.0,
+   "v2_cal_disc_mm": 3.0,
+   "v1_cal_disc_pen_verts": 0,
+   "v2_cal_disc_pen_verts": 0,
+   "v1_cal_rim_radial_mm": 17.64,
+   "v2_cal_rim_radial_mm": 42.0,
+   "v2_cal_rim_3d_mm": 45.1
+  },
+  {
+   "lod": "near",
+   "wheel": "RL",
+   "v1_cal_disc_mm": 7.0,
+   "v2_cal_disc_mm": 3.0,
+   "v1_cal_disc_pen_verts": 0,
+   "v2_cal_disc_pen_verts": 0,
+   "v1_cal_rim_radial_mm": 17.64,
+   "v2_cal_rim_radial_mm": 47.0,
+   "v2_cal_rim_3d_mm": 49.79
+  },
+  {
+   "lod": "near",
+   "wheel": "RR",
+   "v1_cal_disc_mm": 7.0,
+   "v2_cal_disc_mm": 3.0,
+   "v1_cal_disc_pen_verts": 0,
+   "v2_cal_disc_pen_verts": 0,
+   "v1_cal_rim_radial_mm": 17.64,
+   "v2_cal_rim_radial_mm": 47.0,
+   "v2_cal_rim_3d_mm": 49.79
+  },
+  {
+   "lod": "mid",
+   "wheel": "FL",
+   "v1_cal_disc_mm": 7.0,
+   "v2_cal_disc_mm": 3.0,
+   "v1_cal_disc_pen_verts": 0,
+   "v2_cal_disc_pen_verts": 0,
+   "v1_cal_rim_radial_mm": 23.4,
+   "v2_cal_rim_radial_mm": 42.0,
+   "v2_cal_rim_3d_mm": 44.95
+  },
+  {
+   "lod": "mid",
+   "wheel": "FR",
+   "v1_cal_disc_mm": 7.0,
+   "v2_cal_disc_mm": 3.0,
+   "v1_cal_disc_pen_verts": 0,
+   "v2_cal_disc_pen_verts": 0,
+   "v1_cal_rim_radial_mm": 23.4,
+   "v2_cal_rim_radial_mm": 42.0,
+   "v2_cal_rim_3d_mm": 44.95
+  },
+  {
+   "lod": "mid",
+   "wheel": "RL",
+   "v1_cal_disc_mm": 7.0,
+   "v2_cal_disc_mm": 3.0,
+   "v1_cal_disc_pen_verts": 0,
+   "v2_cal_disc_pen_verts": 0,
+   "v1_cal_rim_radial_mm": 26.12,
+   "v2_cal_rim_radial_mm": 47.0,
+   "v2_cal_rim_3d_mm": 49.65
+  },
+  {
+   "lod": "mid",
+   "wheel": "RR",
+   "v1_cal_disc_mm": 7.0,
+   "v2_cal_disc_mm": 3.0,
+   "v1_cal_disc_pen_verts": 0,
+   "v2_cal_disc_pen_verts": 0,
+   "v1_cal_rim_radial_mm": 26.12,
+   "v2_cal_rim_radial_mm": 47.0,
+   "v2_cal_rim_3d_mm": 49.65
+  },
+  {
+   "lod": "far",
+   "wheel": "FL",
+   "v1_cal_disc_mm": -3.0,
+   "v2_cal_disc_mm": 3.0,
+   "v1_cal_disc_pen_verts": 1,
+   "v2_cal_disc_pen_verts": 0,
+   "v1_cal_rim_radial_mm": 33.95,
+   "v2_cal_rim_radial_mm": 42.0,
+   "v2_cal_rim_3d_mm": 45.1
+  },
+  {
+   "lod": "far",
+   "wheel": "FR",
+   "v1_cal_disc_mm": -3.0,
+   "v2_cal_disc_mm": 3.0,
+   "v1_cal_disc_pen_verts": 1,
+   "v2_cal_disc_pen_verts": 0,
+   "v1_cal_rim_radial_mm": 33.95,
+   "v2_cal_rim_radial_mm": 42.0,
+   "v2_cal_rim_3d_mm": 45.1
+  },
+  {
+   "lod": "far",
+   "wheel": "RL",
+   "v1_cal_disc_mm": -3.0,
+   "v2_cal_disc_mm": 3.0,
+   "v1_cal_disc_pen_verts": 1,
+   "v2_cal_disc_pen_verts": 0,
+   "v1_cal_rim_radial_mm": 25.34,
+   "v2_cal_rim_radial_mm": 47.0,
+   "v2_cal_rim_3d_mm": 49.79
+  },
+  {
+   "lod": "far",
+   "wheel": "RR",
+   "v1_cal_disc_mm": -3.0,
+   "v2_cal_disc_mm": 3.0,
+   "v1_cal_disc_pen_verts": 1,
+   "v2_cal_disc_pen_verts": 0,
+   "v1_cal_rim_radial_mm": 25.34,
+   "v2_cal_rim_radial_mm": 47.0,
+   "v2_cal_rim_3d_mm": 49.79
+  }
+ ]
+}
