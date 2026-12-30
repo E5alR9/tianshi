@@ -1461,24 +1461,29 @@ let viewportRefreshFrame=0,viewportRefreshForce=false;
 function fitGrantedFullscreenViewport(){
  const app=$('app'),vv=window.visualViewport,body=fullscreenRoot.getBoundingClientRect();
  const active=currentFullscreen()===fullscreenRoot,field=document.activeElement;
- // Keyboard and pinch zoom must not resize gameplay, which retains its last
- // stable visible rectangle. The existing modal keyboard handler remains separate.
+ const clear=()=>{app.classList.remove('fs-visible-viewport');for(const key of ['left','top','width','height'])app.style.removeProperty('--fs-visible-'+key)};
+ // A granted fullscreen body is the top-layer viewport. Safari and embedded
+ // browsers may later emit an old browser-chrome VisualViewport (e.g. top=153,
+ // height=920 on a 1073px screen). Never displace or shrink the fullscreen game
+ // using those transient visual offsets. The keyboard is handled per modal.
+ if(active){clear();return}
  if(field?.matches?.(selectableGameField))return;
- const valid=vv&&Math.abs((vv.scale||1)-1)<.01&&Number.isFinite(vv.width)&&Number.isFinite(vv.height)&&vv.width>0&&vv.height>0;
+ // A pinch gesture is not an orientation/viewport resize.
+ if(vv&&Math.abs((vv.scale||1)-1)>=.01)return;
+ const valid=vv&&Number.isFinite(vv.width)&&Number.isFinite(vv.height)&&vv.width>0&&vv.height>0;
  if(valid){
-  const x=Number(vv.offsetLeft)||0,y=Number(vv.offsetTop)||0,shifted=Math.abs(x-body.left)>1||Math.abs(y-body.top)>1;
+  const x=Number(vv.offsetLeft)||0,y=Number(vv.offsetTop)||0;
+  const shifted=Math.abs(x)>1||Math.abs(y)>1;
   const differs=Math.abs(vv.width-body.width)>1||Math.abs(vv.height-body.height)>1;
-  // Normal browser chrome may change only visualViewport. In genuine fullscreen
-  // prefer a larger real top-layer body over a stale smaller, unshifted VV;
-  // otherwise use actual reported available dimensions, never screen.height.
-  if((!active&&(differs||shifted))||(active&&(vv.width>body.width+1||vv.height>body.height+1||shifted&&vv.height<=body.height+1))){
-   app.style.setProperty('--fs-visible-left',x+'px');app.style.setProperty('--fs-visible-top',y+'px');
+  // In host/browser fullscreen without a DOM fullscreen element, a nonzero
+  // offset similarly must not be applied a second time to the fixed app.
+  // Keep the layout viewport until the visual viewport settles at the origin.
+  if(!shifted&&differs){
+   app.style.setProperty('--fs-visible-left','0px');app.style.setProperty('--fs-visible-top','0px');
    app.style.setProperty('--fs-visible-width',vv.width+'px');app.style.setProperty('--fs-visible-height',vv.height+'px');app.classList.add('fs-visible-viewport');return
   }
  }
- // A pinch gesture is not an orientation/viewport resize; preserve the stable fit.
- if(vv&&Math.abs((vv.scale||1)-1)>=.01)return;
- app.classList.remove('fs-visible-viewport');for(const key of ['left','top','width','height'])app.style.removeProperty('--fs-visible-'+key)
+ clear()
 }
 function scheduleViewportRefresh(force=false){
  viewportRefreshForce=viewportRefreshForce||force;if(viewportRefreshFrame)return;
