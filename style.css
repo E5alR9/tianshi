@@ -644,3 +644,6 @@ html,body,#app,#race,#race *{-webkit-touch-callout:none;-webkit-user-drag:none}
  #film.running:before{background:linear-gradient(90deg,#030710eb,rgba(5,12,24,.75) 20%,rgba(5,12,24,.12) 47%,transparent 59%,transparent 83%,#03071060),linear-gradient(0deg,#0307108c,transparent 21%,transparent 78%,#03071022)}
 }
 @media(orientation:portrait){#film .movieStage .filmBackdrop{display:none}}
+
+/* TouchDrive explicit drift label: immediate hit target; surrounding half screen still swipes. */
+#race[data-touch-mode="0"] .touch-zones [data-touch-action=drift] span{pointer-events:auto;min-height:44px;padding:5px 10px;touch-action:none;cursor:pointer}

@@ -1166,10 +1166,14 @@ for(const zone of document.querySelectorAll('[data-touch-action]')){
   if(mode===1){if(side==='nitro')toggleTouchNitro();else hold(e.pointerId,'drift');return}
   const g={x:e.clientX,y:e.clientY,side,swiped:false,timer:null};
   touchGestures.set(e.pointerId,g);
-  if(side==='drift')g.timer=setTimeout(()=>{if(touchGestures.get(e.pointerId)===g&&!g.swiped&&state==='racing')hold(e.pointerId,'drift')},90)
+    // Explicit drift label responds immediately; empty half-screen retains swipe detection.
+    if(side==='drift'){
+     if(e.target.closest('span')){g.direct=true;hold(e.pointerId,'drift')}
+     else g.timer=setTimeout(()=>{if(touchGestures.get(e.pointerId)===g&&!g.swiped&&state==='racing')hold(e.pointerId,'drift')},90)
+    }
  };
  zone.onpointermove=e=>{
-  const g=touchGestures.get(e.pointerId);if(!g||g.swiped)return;
+  const g=touchGestures.get(e.pointerId);if(!g||g.swiped||g.direct)return;
   const dx=e.clientX-g.x,dy=e.clientY-g.y;
   if(abs(dx)>=max(28,innerWidth*.045)&&abs(dx)>abs(dy)*1.15){
    clearTimeout(g.timer);hold(e.pointerId,null);g.swiped=true;touchLane=limit(touchLane+Math.sign(dx),-1,1);updateDriveHint()

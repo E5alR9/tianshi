@@ -358,7 +358,9 @@ function step(sim,keys,dt,sfx=()=>{}){
   const vBefore=c.v;
   c.crashCool=max(0,(c.crashCool||0)-dt);
   let sliding=own&&keys.drift&&going&&!c.air&&abs(steer)>.1;
-  let gas=own&&keys.nitro&&sim.nitro>(c.firing?.003:.065)&&!c.finish;
+  const classicBeta=abs(atan2(c.lateral,max(14,c.v))-c.slip);
+  const measuredSlide=sliding&&classicBeta>=.12&&classicBeta<=.94;
+  let gas=own&&keys.nitro&&!keys.drift&&!brake&&sim.nitro>(c.firing?.003:.065)&&!c.finish;
   let top=m.speed/3.6,individual=!own&&sim.mixedAI&&Number.isInteger(c.aiSkill),skill=individual?[.74,.81,.88,.95,1][c.aiSkill]:[.859,.975,1.115][sim.level],goal=top;
   c.burst=max(0,c.burst-dt);c.hit=max(0,c.hit-dt);
   if(individual){
@@ -396,11 +398,11 @@ function step(sim,keys,dt,sfx=()=>{}){
    if(!gas)c.firing=false;
    drive(c,!!throttle,dt,sfx);
    if(gas&&!c.firing)sfx('jet');
-   if(sliding){
+   if(measuredSlide){
     sim.drift+=c.v*dt;c.drift+=dt;
     sim.nitro=min(1,sim.nitro+dt*(m.i===1?.32:m.i===7?.35:.219));
    }else if(c.drift>0){
-    if(c.drift>.32){c.burst=.37+min(.51,c.drift*.26);msg('甩尾出彎');sfx('pickup')}
+    // Drift exit is regrip, not a synthetic automatic boost. Physical track pads still boost.
     c.drift=0;
    }
    if(going&&c.y<.12)goal*=1-min(.3,k*(sliding?4:13)+(steer?(.029+(1-grip)*.092):0));
@@ -420,8 +422,8 @@ function step(sim,keys,dt,sfx=()=>{}){
   const driftBias=m.driftBias;
   c.sliding=mix(c.sliding,sliding?1:0,1-exp(-dt*(sliding?6.5:3.9)));
   const pull=(1+.08*abs(bend)*190)*c.v*c.v;
-  if(own&&sliding){sim.streak+=dt;sim.combo+=dt*c.v*(1+min(2,sim.streak*.67))*1.6}
-  if(own&&!sliding&&sim.streak){
+  if(own&&measuredSlide){sim.streak+=dt;sim.combo+=dt*c.v*(1+min(2,sim.streak*.67))*1.6}
+  if(own&&!measuredSlide&&sim.streak){
    if(sim.combo>=24){sim.points+=round(sim.combo);msg('甩尾  +'+round(sim.combo),.85)}
    sim.combo=sim.streak=0
   }
@@ -462,7 +464,7 @@ function step(sim,keys,dt,sfx=()=>{}){
   const motion=advanceChassis(c,t,prev,start,dt);
   if(own&&motion.launched){msg('飛躍');sfx('jet')}
   if(motion.airTime>.22){
-   c.burst=.68;
+   if(!own)c.burst=.68; // airborne landing awards resource, not automatic player boost
    if(own){
     sim.shake=limit(motion.impact*.006,.025,.09);sim.air+=motion.airTime;sim.jumps++;
     msg('飛躍  '+motion.airTime.toFixed(2)+' 秒');sim.nitro=min(1,sim.nitro+.27);sfx('land')
