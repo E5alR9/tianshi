@@ -1,0 +1,248 @@
+{
+  "near": {
+    "vertices": 43861,
+    "triangles": 49408,
+    "index_type": "uint16",
+    "header_ax": [
+      1.315000057220459,
+      1.3049999475479126,
+      0.3440000116825104
+    ],
+    "bad_indices": 0,
+    "degenerate_faces": 0,
+    "zero_normals": 0,
+    "mixed_group_faces": 0,
+    "mixed_role_faces": 0,
+    "plate_vertices": 8,
+    "plate_faces": 4,
+    "bbox": [
+      [
+        -1.225,
+        -2.5209,
+        0.0007
+      ],
+      [
+        1.225,
+        2.4573,
+        1.3405
+      ]
+    ],
+    "size": [
+      2.45,
+      4.9782,
+      1.3398
+    ],
+    "sha256": "4f4949ab7566b20e1d42239dd531e293741b1ac6cea595f757ec2dddbdfa0610"
+  },
+  "far": {
+    "vertices": 23288,
+    "triangles": 21394,
+    "index_type": "uint16",
+    "header_ax": [
+      1.315000057220459,
+      1.3049999475479126,
+      0.3440000116825104
+    ],
+    "bad_indices": 0,
+    "degenerate_faces": 0,
+    "zero_normals": 0,
+    "mixed_group_faces": 0,
+    "mixed_role_faces": 0,
+    "plate_vertices": 8,
+    "plate_faces": 4,
+    "bbox": [
+      [
+        -1.225,
+        -2.5209,
+        0.0039
+      ],
+      [
+        1.225,
+        2.4591,
+        1.3405
+      ]
+    ],
+    "size": [
+      2.45,
+      4.98,
+      1.3366
+    ],
+    "sha256": "8509ae3009101bb210d1a0c17bef907e41154d85d20bec89d044de3a62f0ee8f"
+  },
+  "pitfalls": {
+    "p1_no_vertex_cluster_merge": true,
+    "p2_glass_to_interior_min_clearance_mm": 167.8,
+    "p3_far_rebuilt_from_new_near": true,
+    "p4_plate_exact_near": true,
+    "p4_plate_exact_far": true,
+    "p5_near_verts_ge_3000": true
+  },
+  "role12": {
+    "near": {
+      "by_group": {
+        "g0": {
+          "vertices": 112,
+          "faces": 152
+        },
+        "g5": {
+          "vertices": 98,
+          "faces": 164
+        },
+        "g6": {
+          "vertices": 98,
+          "faces": 164
+        },
+        "g7": {
+          "vertices": 98,
+          "faces": 164
+        },
+        "g8": {
+          "vertices": 98,
+          "faces": 164
+        }
+      },
+      "rotating_defects": 0
+    },
+    "far": {
+      "by_group": {
+        "g0": {
+          "vertices": 24,
+          "faces": 20
+        },
+        "g5": {
+          "vertices": 72,
+          "faces": 112
+        },
+        "g6": {
+          "vertices": 72,
+          "faces": 112
+        },
+        "g7": {
+          "vertices": 72,
+          "faces": 112
+        },
+        "g8": {
+          "vertices": 72,
+          "faces": 112
+        }
+      },
+      "rotating_defects": 0
+    }
+  },
+  "wheels": {
+    "near": {
+      "g1": {
+        "center_m": [
+          -0.9651,
+          -1.3153,
+          0.3443
+        ],
+        "outer_radius_mm": 344.01,
+        "outer_diameter_mm": 688.02,
+        "min_z_mm": 0.7,
+        "max_z_mm": 687.8
+      },
+      "g2": {
+        "center_m": [
+          0.9651,
+          -1.3153,
+          0.3443
+        ],
+        "outer_radius_mm": 344.01,
+        "outer_diameter_mm": 688.02,
+        "min_z_mm": 0.7,
+        "max_z_mm": 687.8
+      },
+      "g3": {
+        "center_m": [
+          -0.9858,
+          1.3047,
+          0.3443
+        ],
+        "outer_radius_mm": 344.01,
+        "outer_diameter_mm": 688.02,
+        "min_z_mm": 0.7,
+        "max_z_mm": 687.8
+      },
+      "g4": {
+        "center_m": [
+          0.9858,
+          1.3047,
+          0.3443
+        ],
+        "outer_radius_mm": 344.01,
+        "outer_diameter_mm": 688.02,
+        "min_z_mm": 0.7,
+        "max_z_mm": 687.8
+      }
+    },
+    "far": {
+      "g1": {
+        "center_m": [
+          -0.9652,
+          -1.3157,
+          0.344
+        ],
+        "outer_radius_mm": 344.02,
+        "outer_diameter_mm": 688.04,
+        "min_z_mm": 3.9,
+        "max_z_mm": 684.0
+      },
+      "g2": {
+        "center_m": [
+          0.9652,
+          -1.3157,
+          0.344
+        ],
+        "outer_radius_mm": 344.02,
+        "outer_diameter_mm": 688.04,
+        "min_z_mm": 3.9,
+        "max_z_mm": 684.0
+      },
+      "g3": {
+        "center_m": [
+          -0.9859,
+          1.3043,
+          0.344
+        ],
+        "outer_radius_mm": 344.02,
+        "outer_diameter_mm": 688.04,
+        "min_z_mm": 3.9,
+        "max_z_mm": 684.0
+      },
+      "g4": {
+        "center_m": [
+          0.9859,
+          1.3043,
+          0.344
+        ],
+        "outer_radius_mm": 344.02,
+        "outer_diameter_mm": 688.04,
+        "min_z_mm": 3.9,
+        "max_z_mm": 684.0
+      }
+    }
+  },
+  "arch_top_z": {
+    "FR": {
+      "orig_near_arch_z_mm": 710.0,
+      "new_near_arch_z_mm": 710.0,
+      "new_far_arch_z_mm": 710.05
+    },
+    "FL": {
+      "orig_near_arch_z_mm": 710.0,
+      "new_near_arch_z_mm": 710.0,
+      "new_far_arch_z_mm": 710.05
+    },
+    "RR": {
+      "orig_near_arch_z_mm": 710.0,
+      "new_near_arch_z_mm": 710.0,
+      "new_far_arch_z_mm": 711.56
+    },
+    "RL": {
+      "orig_near_arch_z_mm": 710.0,
+      "new_near_arch_z_mm": 710.0,
+      "new_far_arch_z_mm": 711.56
+    }
+  }
+}
