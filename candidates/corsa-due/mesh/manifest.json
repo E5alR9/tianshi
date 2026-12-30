@@ -1,0 +1,24 @@
+{
+  "car": 23,
+  "indexSource": "track.js carlist",
+  "assets": {
+    "media/car23.bin": {
+      "file": "car23.bin",
+      "pack": "Start-23.bin",
+      "offset": 0,
+      "packedBytes": 1154828,
+      "bytes": 1154828,
+      "checksumVerified": false,
+      "sha256": "96f59ad9a100c1120a5aaf9a767ef168626e21e2a3dab01378261d3598713f2d"
+    },
+    "media/far23.bin": {
+      "file": "far23.bin",
+      "pack": "Mesh-4.bin",
+      "offset": 356882,
+      "packedBytes": 155059,
+      "bytes": 265004,
+      "checksumVerified": true,
+      "sha256": "8cf2f99951961de1cba737d8b9ecffd6f455858dba9339e0e0adbbef707dcb51"
+    }
+  }
+}
