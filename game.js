@@ -26,7 +26,7 @@ const saveKey='tianshi.v1',backupKey='tianshi.v1.backup',saveFileLimit=64*1024;
 const CUSTOM_RIM_IDS=new Set([1,2,3,4,5,6,7,8,9,10,13,16,17,19,20,21,22,23]);
 function customRimSupported(id){return CUSTOM_RIM_IDS.has(id)}
 function sanitizeRims(value,models){return models.map((c,i)=>customRimSupported(c.i??i)&&Array.isArray(value)&&Number.isInteger(value[i])&&value[i]>=0&&value[i]<=3?value[i]:0)}
-const saveDefaults=()=>({car:0,track:0,level:1,aiMixed:true,mode:0,lapsTarget:1,camera:0,sound:true,quality:1,bests:{},total:0,wins:0,crowns:0,jumps:0,top:0,savedCup:null,help:false,auto:true,touchMode:1,rigidTest:true,rayTrace:false,rims:[]});
+const saveDefaults=()=>({car:0,track:0,level:1,aiMixed:true,mode:0,lapsTarget:1,camera:0,sound:true,quality:1,bests:{},total:0,wins:0,crowns:0,jumps:0,top:0,savedCup:null,help:false,auto:true,touchMode:1,tiltSensitivity:1,rigidTest:true,rayTrace:false,rims:[]});
 // Portable saves use the game's original JSON shape. Only these fields cross
 // the file boundary. Session storage and the local music library stay separate.
 function readPortableSave(raw){
@@ -39,7 +39,7 @@ function readPortableSave(raw){
  const file=JSON.parse(raw),save=saveDefaults();
  fields(file,[...Object.keys(save),'plate','paint','fps','bgm','vol']);
  requireValue(Object.hasOwn(file,'car'));
- const ranges={car:lastCar,track:lastTrack,level:2,mode:3,camera:1,quality:4,touchMode:2,
+ const ranges={car:lastCar,track:lastTrack,level:2,mode:3,camera:1,quality:4,touchMode:2,tiltSensitivity:2,
   total:1e9,wins:1e9,crowns:1e9,jumps:1e9,top:10000};
  for(const [key,hi] of Object.entries(ranges)){
   if(Object.hasOwn(file,key))save[key]=number(file[key],hi,true)
@@ -106,6 +106,7 @@ if(!Number.isInteger(pref.quality)||pref.quality<0||pref.quality>4)pref.quality=
 pref.rayTrace=pref.rayTrace===true;pref.aiMixed=pref.aiMixed!==false;pref.rims=sanitizeRims(pref.rims,carlist);
  var rimUI;
 if(!Number.isInteger(pref.touchMode)||pref.touchMode<0||pref.touchMode>2)pref.touchMode=1;
+if(!Number.isInteger(pref.tiltSensitivity)||pref.tiltSensitivity<0||pref.tiltSensitivity>2)pref.tiltSensitivity=1;
 pref.plate=cleanPlate(pref.plate)||rollPlate();
 paint=carlist.map(({i})=>{
  const saved=pref.paint?.[i];
@@ -119,7 +120,7 @@ if(pref.savedCup){
  saved.drivers=carlist.map(({i})=>saved.drivers[i]||{pts:0,time:0});
   if(saved.lineup){const lineup=validRaceLineup(saved.lineup,carlist[saved.car],saved.roster);if(lineup)saved.lineup=lineup;else delete saved.lineup}
 }
-let touchLane=0,tiltBase=null,tiltRaw=null,tiltAxis=0,tiltStamp=-Infinity,touchActive=navigator.maxTouchPoints>0||matchMedia('(pointer:coarse),(any-pointer:coarse)').matches;
+let touchLane=0,tiltBase=null,tiltRaw=null,tiltAxis=0,tiltTarget=0,tiltDelta=0,tiltAngle=null,tiltStamp=-Infinity,tiltFilterStamp=-Infinity,touchActive=navigator.maxTouchPoints>0||matchMedia('(pointer:coarse),(any-pointer:coarse)').matches;
 const touchGestures=new Map();
 let sim=null,state='garage',keys={},pressed={},cup=null,passId=0,audioCtx,master,motor,filter,revs,buzz,whine,rush,airVol,toastId=0,last=0,elapsed=0;
 function persist(){try{if($('paintBooth').hidden)pref.paint=paint.slice();localStorage.setItem(saveKey,JSON.stringify(pref))}catch{}}
@@ -762,7 +763,7 @@ function config(back=closePanel){
  const scroll=$('panel').dataset.dialogLayout==='settings'?$('panel').querySelector('.dialogBody')?.scrollTop||0:0;
  const row=(label,key,opt,n)=>'<div class="row"><span>'+label+'</span>'+switchset(key,opt,n)+'</div>';
  dialog('遊戲設定','<div class="row"><span>全螢幕</span><div class="choices"><button id="settingsFullscreen" type="button">開啟全螢幕</button></div></div>'+(!sim?row('AI 對手','level',['混合隨機','入門測試','挑戰測試','高手測試'],pref.aiMixed?0:pref.level+1):'')+row('畫質','quality',['低','中','高','極高','最高'],pref.quality)+row('全局混合光追（最高畫質）','rayTraceToggle',['關閉','開啟'],+(pref.rayTrace&&pref.quality===4))+row('視角','cam',['追車','廣角'],pref.camera)+row('音效','snd',['關閉','開啟'],+pref.sound)+
- row('真實物理（測試）','realPhysics',['關閉','開啟'],+!!pref.rigidTest)+row(pref.touchMode===0?'一般油門（非 TouchDrive）':'油門','driveStyle',['手動','自動'],+pref.auto)+row('駕駛輔助／觸控','touchDriveMode',['TouchDrive','重力感應','點擊轉向'],pref.touchMode)+(pref.touchMode===1?'<div class="row"><span>重力感應校正</span><div class="choices"><button id="tiltCalibration">啟用／校正</button></div></div>':'')+row('顯示 FPS','perfToggle',['關閉','開啟'],+!!pref.fps)+'<div class="row"><span>背景音樂</span><div class="choices"><button id="radioSettings">車載音樂</button></div></div><p class="device"><span id="renderDebug" hidden><b id="resolution"></b><br><span id="renderer"></span><br></span><span id="rayStatus"></span></p>'+
+ row('真實物理（測試）','realPhysics',['關閉','開啟'],+!!pref.rigidTest)+row(pref.touchMode===0?'一般油門（非 TouchDrive）':'油門','driveStyle',['手動','自動'],+pref.auto)+row('駕駛輔助／觸控','touchDriveMode',['TouchDrive','重力感應','點擊轉向'],pref.touchMode)+(pref.touchMode===1?row('重力感應靈敏度','tiltSensitivity',['低','中','高'],pref.tiltSensitivity)+'<div class="row"><span>重力感應校正</span><div class="choices"><button id="tiltCalibration">啟用／校正</button></div></div>':'')+row('顯示 FPS','perfToggle',['關閉','開啟'],+!!pref.fps)+'<div class="row"><span>背景音樂</span><div class="choices"><button id="radioSettings">車載音樂</button></div></div><p class="device"><span id="renderDebug" hidden><b id="resolution"></b><br><span id="renderer"></span><br></span><span id="rayStatus"></span></p>'+
  '<p><b>全局混合光追（實驗）</b>　車庫：以原車遠景三角網格運算主燈投影；賽道：鄰近車輛及局部路面光線交點。仍保留一般渲染、平面反射和其他環境光；不是完整硬體光追。不相容或網格不符時自動回退。<br><a href="lab/raytrace/?w=640&amp;mesh=medium&amp;spp=24" target="_blank" rel="noopener" style="color:inherit">獨立 WebGPU 車庫光追展示</a></p><p><b>真實物理</b>　開啟後以實際物理引擎進行全部離線賽事，自由掉頭、倒車與真實碰撞。多人連線仍使用原本伺服器，直至新版驗證完成。<br></p><p><b>操作</b>　左右方向鍵或 A、D 轉向，按住空白鍵配合轉向甩尾，放開後出彎加速。手動油門用 W 或 ↑，Shift 使用氮氣，S 煞車，C 換視角，Esc 暫停。</p><p><b>觸控</b>　TouchDrive：自動加速與車道輔助，左右滑動選車道。重力感應：傾斜手機轉向，左半屏甩尾、右半屏按住氮氣。點擊轉向：左／右半屏轉向，另有甩尾與氮氣控制。未允許感應時仍可使用方向鍵。藍色晶體補充氮氣，藍色加速帶衝刺，橘色斜坡飛躍。</p><div class="actions">'+(!sim?'<button class="secondary" id="againMovie">重播車剪</button>':'')+'<button class="primary" id="done">完成</button></div>',back);
  $('renderDebug').hidden=new URLSearchParams(location.search).get('debug')!=='1';
  $('renderer').textContent=gpuInfo()+' · '+qualityProfile().label+(pref.quality===4?' · '+ '高階硬體目標':'');$('resolution').textContent='渲染解析度　'+renderSize();
@@ -772,8 +773,13 @@ function config(back=closePanel){
  const credits=document.createElement('button');credits.className='secondary';credits.id='assetCredits';credits.textContent='關於・模型授權';$('done').parentElement.insertBefore(credits,$('done'));credits.onclick=()=>{dialog('模型來源及授權',"<p><b>PULSE LT / LC-LMDH</b><br>原始模型 <a href=\"https://sketchfab.com/3d-models/porsche-963-lmdh-hypercar-d786aa263a804254aa92543dda11dba0\" target=\"_blank\" rel=\"noopener\">Porsche 963 LMDh Hypercar</a>，作者 <a href=\"https://sketchfab.com/kilianhoffmann13\" target=\"_blank\" rel=\"noopener\">kilianhoffmann13</a>。採用 <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0 國際授權</a>。</p><p>LibreCorsa 衍生版本 LC-LMDH：優化、重新塗裝、移除原有塗裝編號與標誌、獨立車輪和轉向組件、移除空氣千斤頂動畫。<a href=\"https://github.com/librecorsa/librecorsa/blob/main/CREDITS.md\" target=\"_blank\" rel=\"noopener\">LibreCorsa 授權來源</a>。</p><p>天馳修改：轉換座標與遊戲網格格式、分級簡化、保留材質 UV、煞車卡鉗與虛構車牌、車輪尺寸對應物理、重新繪製預覽。不代表原作者、Porsche 或 LibreCorsa 贊助或認可本遊戲。</p><div class=\"actions\"><button class=\"primary\" id=\"creditsBack\">返回設定</button></div>",()=>config(back));$('creditsBack').onclick=()=>config(back)};
  if($('againMovie'))$('againMovie').onclick=()=>{closePanel();introFilm.show(true)};
  listen('realPhysics',i=>{pref.rigidTest=!!i;persist();config(back);toast(pref.rigidTest?'下次開始將使用真實物理':'下次開始將回到正式賽事')});
- listen('touchDriveMode',i=>{pref.touchMode=i;touchLane=sim?limit(round(sim.me.x/4.5),-1,1):0;clearKeys();if(i===1)requestTilt();else tiltBase=null;applyTouchMode();if(sim){controls();resize();viewRace(sim,0)}persist();config(back)});
+ listen('touchDriveMode',i=>{pref.touchMode=i;touchLane=sim?limit(round(sim.me.x/4.5),-1,1):0;clearKeys();if(i===1)requestTilt();else resetTilt();applyTouchMode();if(sim){controls();resize();viewRace(sim,0)}persist();config(back)});
  if($('tiltCalibration'))$('tiltCalibration').onclick=()=>requestTilt();
+ if($('tiltSensitivity')){
+  const group=$('tiltSensitivity');group.setAttribute('role','group');group.setAttribute('aria-label','重力感應靈敏度');
+  [...group.children].forEach((button,i)=>button.setAttribute('aria-pressed',String(i===pref.tiltSensitivity)));
+  listen('tiltSensitivity',i=>{setTiltSensitivity(i);persist();config(back)});
+ }
  listen('driveStyle',i=>{pref.auto=!!i;if(sim){controls();resize();viewRace(sim,0)}persist();config(back)});
  listen('perfToggle',i=>{pref.fps=!!i;fpsStart=0;persist();config(back)});
  if(!sim)listen('level',i=>{pref.aiMixed=i===0;if(i>0)pref.level=i-1;persist();config(back)});
@@ -932,7 +938,7 @@ async function startRace(netRace=null,trial=false,environmentOverride=null,repla
  const ticket=++raceLoadSerial;
  if(sim?.rigid)sim.rigid.dispose();clearDamageGeometry();document.body.classList.remove('post-finish');
  renderScale=1;light=false;lowTime=fastTime=0;fpsStart=0;fpsFrames=0;$('perf').hidden=true;
- closePanel();clearKeys();touchLane=0;tiltBase=null;tiltAxis=0;state='loading';let t=netRace?.track||(trial?.longRoute?trial:trial?speedTrialTrack:tracks[cup?cup.round:pref.track]);
+ closePanel();clearKeys();touchLane=0;resetTilt();state='loading';let t=netRace?.track||(trial?.longRoute?trial:trial?speedTrialTrack:tracks[cup?cup.round:pref.track]);
  const lineup=cup?.lineup||validRaceLineup(replayLineup,carlist[pref.car]);
  const roster=cup?.roster||(lineup?lineup.map(v=>v.model):pref.aiMixed?undefined:raceGrid(carlist[pref.car]));
  sim=netRace||newRace(carlist[pref.car],t,trial?.sprint?(pref.mode===1?1:0):trial?.longRoute?(pref.mode===0?0:pref.mode===1?1:3):trial?3:real&&pref.mode===3?0:pref.mode,cup?cup.level:pref.level,roster,livery(carlist[pref.car],paint[pref.car],pref.plate),lineup,cup?.lapsTarget??lapsOverride??(pref.mode===0||pref.mode===2?pref.lapsTarget:1));
@@ -1150,7 +1156,33 @@ for(let b of document.querySelectorAll('[data-action]')){
 }
 // Three phone schemes share one input state and the authoritative race protocol.
 const touchDisplay=matchMedia('(pointer:coarse),(any-pointer:coarse),(max-width:900px)');
-function sensorFresh(){return performance.now()-tiltStamp<1300}
+// Sensitivity changes only gravity steering. Full tilt is dead + span (degrees).
+// Medium is the default; high retains the old response curve if desired.
+const TILT_PROFILES=Object.freeze([
+ {dead:4,span:32,exponent:1.2,tau:45},
+ {dead:3,span:25,exponent:1.06,tau:35},
+ {dead:2.5,span:17,exponent:.86,tau:25}
+]);
+function tiltProfile(value=pref.tiltSensitivity){return TILT_PROFILES[value]||TILT_PROFILES[1]}
+function tiltCurve(delta,value=pref.tiltSensitivity){
+ const p=tiltProfile(value);return Math.sign(delta)*Math.pow(limit((Math.abs(delta)-p.dead)/p.span,0,1),p.exponent)
+}
+function sensorFresh(now=performance.now()){return now-tiltStamp<1300}
+function resetTilt(){tiltBase=null;tiltRaw=null;tiltAxis=0;tiltTarget=0;tiltDelta=0;tiltAngle=null;tiltStamp=-Infinity;tiltFilterStamp=-Infinity}
+// Millisecond time constant, not frame- or event-rate dependent. Advance on
+// both sensor events and actual input reads so event throttling cannot freeze a partial turn.
+function filteredTilt(now=performance.now()){
+ if(!sensorFresh(now)){tiltAxis=0;tiltFilterStamp=now;return 0}
+ const dt=Number.isFinite(tiltFilterStamp)?Math.max(0,Math.min(120,now-tiltFilterStamp)):0;
+ tiltFilterStamp=now;tiltAxis+=(tiltTarget-tiltAxis)*(1-Math.exp(-dt/tiltProfile().tau));
+ if(tiltTarget===0&&Math.abs(tiltAxis)<.002)tiltAxis=0;
+ return tiltAxis
+}
+function setTiltSensitivity(value){filteredTilt();pref.tiltSensitivity=Number.isInteger(value)&&value>=0&&value<=2?value:1;tiltTarget=tiltCurve(tiltDelta)}
+function tiltOrientation(){
+ const a=typeof window.orientation==='number'&&Number.isFinite(window.orientation)?window.orientation:(screen.orientation?.angle||0);
+ return ((Math.round(a/90)*90%360)+360)%360
+}
 function applyTouchMode(){
  const race=$('race'),m=pref.touchMode;
  race.dataset.touchMode=m;
@@ -1172,7 +1204,7 @@ function updateDriveHint(){
  }
 }
 async function requestTilt(){
- tiltBase=null;tiltAxis=0;
+ resetTilt();
  try{
   if(typeof DeviceOrientationEvent==='undefined'){toast('此瀏覽器未提供重力感應，仍可使用方向鍵');return}
   if(typeof DeviceOrientationEvent.requestPermission==='function'){
@@ -1181,18 +1213,18 @@ async function requestTilt(){
   toast('請將手機擺正，系統將自動校正')
  }catch{toast('重力感應不可用，仍可使用方向鍵')}
 }
-addEventListener('orientationchange',()=>{tiltBase=null;tiltAxis=0;tiltStamp=-Infinity});
+addEventListener('orientationchange',resetTilt);
 addEventListener('deviceorientation',event=>{
- const a=typeof window.orientation==='number'?window.orientation:(screen.orientation?.angle||0);
- const landscape=Math.abs(a)%180===90;
+ const a=tiltOrientation(),landscape=a===90||a===270;
  const raw=landscape?event.beta:event.gamma;
  if(raw===null||!Number.isFinite(raw))return;
- tiltRaw=raw;if(tiltBase===null)tiltBase=raw;
+ // Some WebViews update orientation angle without firing orientationchange.
+ if(tiltAngle!==null&&tiltAngle!==a)resetTilt();
+ const now=performance.now();filteredTilt(now);tiltAngle=a;tiltRaw=raw;
+ if(tiltBase===null)tiltBase=raw;
  let delta=((raw-tiltBase+540)%360)-180;
- if(landscape&&a<0||a===270)delta=-delta;
- const dead=2.5,sign=Math.sign(delta);
- // Reach full steering with a comfortable phone tilt; retain a neutral dead zone.
- tiltAxis=sign*Math.pow(limit((Math.abs(delta)-dead)/17,0,1),.86);tiltStamp=performance.now()
+ if(a===180||a===270)delta=-delta;
+ tiltDelta=delta;tiltTarget=tiltCurve(delta);tiltStamp=now
 },{passive:true});
 for(const zone of document.querySelectorAll('[data-touch-action]')){
  zone.querySelector('span').insertAdjacentHTML('afterbegin',svg(zone.dataset.touchAction));
@@ -1255,8 +1287,9 @@ function touchInputs(base){
  if(m!==0&&(!touchDisplay.matches||!touchActive))return base;
  if(m===2)return base;
  if(m===1){
-  if(!sensorFresh()||base.left||base.right)return base;
-  return {...base,axis:tiltAxis}
+  if(!sensorFresh()){filteredTilt();return base}
+  if(base.left||base.right)return base;
+  return {...base,axis:filteredTilt()}
  }
  if(base.left||base.right)return {...base,throttle:true,touchDrive:true};
  if(sim.rigid)return {...base,axis:sim.rigid.assist(touchLane),throttle:true,touchDrive:true,assisted:true,manualPedal:!!base.throttle};

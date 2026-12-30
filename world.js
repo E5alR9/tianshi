@@ -254,7 +254,8 @@ void main(){
   float x=info.x,z=info.y,y=abs(x)/halfRoad;
   float aa=clamp(depth*.00072,.012,.29);
   vec4 stone=texture2D(surface,info.xy*.48);
-  float patch=texture2D(surface,info.xy*vec2(.095,.037)).g;
+  vec2 paving=texture2D(surface,info.xy*vec2(.095,.037)).gb;
+  float patch=paving.x;
   float seat=abs(fract(x/4.6+.5)-.5)*4.6;
   float tire=band(seat-.94,.20,.42);
   float repair=smoothstep(.38,.71,patch);
@@ -271,6 +272,11 @@ void main(){
   // Sparse wandering repairs in the asphalt, not a repeating clean colour block.
   float oldPatch=smoothstep(.52,.78,texture2D(surface,info.xy*vec2(.18,.08)).b);
   c*=1.-.09*oldPatch;
+  float dash=band(mod(z+4.,14.)-7.,2.9,aa);
+  float paint=max(band(seat,.055,aa)*dash*step(y,.74),band(abs(x)-halfRoad+.52,.058,aa));
+  float rain=step(.5,raceWeather.x)*raceWeather.w*(1.-step(color.r,.09));
+  float rough=mix(.95,.57,repair)*mix(1.,.72,night);
+  float sheen=1.;
   if(realism>.5&&worldDetail>.5&&depth<66.&&color.r>.09&&m<.06){
    // Sparse repaired pavement and non-loop fatigue paths, existing metre tile only.
    // Antialias by projected footprint and fade before the grain turns into flicker.
@@ -294,26 +300,42 @@ void main(){
    float crack=max(lineA*step(.62,seedA*.5+seedB*.5),lineC*step(.68,seedC))*close*(1.-fix);
    c*=1.-.18*fix-.34*crack;
    c=mix(c,c*.56,tar*.62);
+   if(worldDetail>1.5){
+    // Centre wheel pairs in each lane using the fleet averages for half-track
+    // (.873 m) and tread (.271 m). Work in absolute course metres.
+    float lane=floor(x/4.6),centre=(lane+.5)*4.6;
+    float drift=.18*sin(.081*z+1.71*lane)+.42*(paving.y-.5);
+    float track=abs(x-centre-drift)-.87;
+    float traffic=band(track,.135,.135+.12*paving.y+aa)*smoothstep(.85,1.5,halfRoad-abs(centre));
+    float wear=traffic*smoothstep(.24,.68,.76*patch+.24*paving.y+.10*(stone.g-.5))*(1.-fix);
+    float area=close*(1.-paint)*smoothstep(.70,1.5,halfRoad-abs(x))*smoothstep(1.65,6.,min(z,size-z));
+    // Unwind the old constant bands locally. New repairs interrupt compaction.
+    c*=1.+area*(.10*tire-.31*wear);
+    // Compaction polishes dry stone. In rain, tyres clear a narrow strip
+    // of the water film. Avoid amplifying the broad wetness field twice.
+    float finish=mix(.90-.11*repair-.17*wear,.55+.044*(patch-.5)+.075*wear,rain);
+    rough=mix(rough,finish,area);
+    // Only the raster glints change. Keep wet, view and reflected for RT.
+    sheen+=area*clamp(1.55*(mix(.765,.51,rain)-finish),-.22,.12);
+   }
   }
   vec2 worldView=normalize(origin-worldPos).xz;
   float sunPath=pow(max(0.,dot(-worldView,normalize(sun.xz))),8.);
   float wet=.32+.68*smoothstep(.27,.73,patch+.18*(stone.r-.5));
   if(realism>.5)wet=mix(.20,.44,night)*(.55+.45*smoothstep(.33,.72,patch));
-  float rain=step(.5,raceWeather.x)*raceWeather.w*(1.-step(color.r,.09));
   wet=mix(wet,.80+.19*patch,rain);
   c*=1.-.19*rain;
   vec3 sunset=mix(vec3(.27,.122,.058),vec3(.060,.070,.185),night);
-  c+=sunset*(.12+sunPath*mix(.88,.34,night))*wet*(.52+.48*stone.g);
+  c+=sheen*sunset*(.12+sunPath*mix(.88,.34,night))*wet*(.52+.48*stone.g);
   c+=mix(vec3(.075,.048,.035)*(.22+.78*pow(y,3.)),vec3(.016,.015,.040),night)*wet;
-  float rough=mix(.95,.57,repair)*mix(1.,.72,night);
   vec3 view=normalize(origin-worldPos);
   vec3 reflected=reflect(-view,vec3(0.,1.,0.));
   float horizon=pow(1.-max(view.y,.0),4.);
-  if(rain>.5)c+=skySample(reflected,2.8)*(.055+.24*horizon)*wet;
+  if(rain>.5)c+=sheen*skySample(reflected,2.8)*(.055+.24*horizon)*wet;
   if(useStreet>.5&&depth<100.){
    vec3 normal=normalize(vec3(.021*(stone.g-.5),1.,.029*(patch-.5)));
    vec3 street=textureCube(streetEnv,reflect(-view,normal),2.8).rgb;
-   c+=street*(.04+.21*night+.26*rain)*horizon*wet*(1.-smoothstep(45.,100.,depth));
+   c+=sheen*street*(.04+.21*night+.26*rain)*horizon*wet*(1.-smoothstep(45.,100.,depth));
   }
   if(realism>.5&&worldDetail>.5&&depth<65.){
    // Real-size aggregate is sampled from the original tile's spare alpha.
@@ -328,7 +350,7 @@ void main(){
    c*=1.+.11*detail*(grainHeight-.48)+.18*detail*dot(n-vec3(0.,1.,0.),normalize(sun));
   }
   float sunLobe=pow(max(dot(reflected,sun),0.),mix(60.,18.,rough));
-  c+=horizon*(mix(vec3(.072,.079,.095),vec3(.034,.036,.070),night)
+  c+=sheen*horizon*(mix(vec3(.072,.079,.095),vec3(.034,.036,.070),night)
     +vec3(.26,.15,.078)*sunLobe*(1.-night)*(.6+repair*.5));
   // Expansion joints are confined to the elevated deck. Lane paint wears with the binder.
   float joint=band(mod(z+1.4,28.)-14.,.026,aa);
@@ -341,8 +363,6 @@ void main(){
   float grateWidth=band(abs(x)-halfRoad+.27,.134,aa);
   float grate=grateWidth*band(mod(z,24.)-12.,.62,aa)*near;
   c=mix(c,vec3(.094,.103,.114)+.15*band(mod(z,.17)-.085,.021,aa),grate*.90);
-  float dash=band(mod(z+4.,14.)-7.,2.9,aa);
-  float paint=max(band(seat,.055,aa)*dash*step(y,.74),band(abs(x)-halfRoad+.52,.058,aa));
   vec3 marking=mix(vec3(.80,.77,.70),vec3(.66,.73,.80),night)*(.80+.17*stone.r);
   // Broken paint edges and wear along the wheel paths rather than uniform white tape.
   float paintWear=smoothstep(.47,.78,.55*stone.r+.45*aggregate)*near*(.16+.20*tire);
@@ -2174,6 +2194,8 @@ function drawWorld(s,cam,drivers=s.cars){
    w.u('mirrorInfo',1,scene.seaLevel,1/screenEl.width,1/screenEl.height)
   }
  }
+ // Level 2 is main-view asphalt only. Each draw starts at 0/1 for probes and water.
+ if(pref.quality>=3&&!light&&railMobile?.matches===false&&!t.speedTrial)w.u('worldDetail',2);
  w.u('useStreet',probe.available&&pref.quality>0&&!light?1:0);
  vehicleLamps(w,s,cam);camera(cam.p,cam.r,cam.u,cam.f,cam.lens);
  for(let i=0;i<8;i++){
