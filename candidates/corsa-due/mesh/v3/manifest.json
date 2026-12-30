@@ -1,0 +1,41 @@
+{
+  "near": {
+    "source_sha256": "97fb36175d31f82ae072ef01b824df1e522ec810cc0bb08fc17d457403454a18",
+    "sha256": "a0dda37ef2bd5e3e8fd9f8ff9cd22fe5672c849f614449a681d6a0c4cd3ad242",
+    "vertices": 56840,
+    "triangles": 78688,
+    "seam": {
+      "limit_m": 0.006,
+      "clear_m": 0.0004,
+      "moved_positions": 42,
+      "pairs_before": 104,
+      "pairs_after": 15,
+      "glass_vertices_changed": 0
+    },
+    "subdiv": null
+  },
+  "far": {
+    "source_sha256": "c659a068093c4bab8b5a46fb6aa4c82624b80b51396cb39d59065d55b1fab66e",
+    "sha256": "f3190f4819ddf1e6f2de02a6619ecbc67f417829e5db13e2fcc286a2599efcc4",
+    "vertices": 12100,
+    "triangles": 21508,
+    "seam": {
+      "limit_m": 0.006,
+      "clear_m": 0.0004,
+      "moved_positions": 10,
+      "pairs_before": 56,
+      "pairs_after": 43,
+      "glass_vertices_changed": 0
+    },
+    "subdiv": {
+      "arch_edges": 216,
+      "arch_new_vertices": 216,
+      "rim_edges": 184,
+      "rim_new_vertices": 184,
+      "triangles_before": 20960,
+      "triangles_after": 21508,
+      "vertices_before": 11700,
+      "vertices_after": 12100
+    }
+  }
+}

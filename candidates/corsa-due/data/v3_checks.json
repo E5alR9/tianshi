@@ -1,0 +1,42 @@
+{
+  "open_export": {
+    "garage_passed": true,
+    "errors": 0
+  },
+  "format": {
+    "near": {
+      "vertices": 56840,
+      "triangles": 78688,
+      "bad_index": 0,
+      "degenerate": 0,
+      "zero_normal": 0
+    },
+    "far": {
+      "vertices": 12100,
+      "triangles": 21508,
+      "bad_index": 0,
+      "degenerate": 0,
+      "zero_normal": 0
+    }
+  },
+  "role12": {
+    "near": 696,
+    "far": 168,
+    "unchanged_from_v2": true
+  },
+  "scope": "candidates/corsa-due only",
+  "glass_role1_pairs": {
+    "near": [
+      104,
+      15
+    ],
+    "far": [
+      56,
+      43
+    ]
+  },
+  "far_triangles": {
+    "before": 20960,
+    "after": 21508
+  }
+}
