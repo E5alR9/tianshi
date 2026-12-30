@@ -1,0 +1,105 @@
+{
+  "car_slot": 20,
+  "car_name": "KAIRO S6 TA",
+  "milestone": "v3-clean",
+  "baseline_commit": "0cea55e2c957999dff603e2108a027ef23e24508",
+  "scope": "body-only (g1-g8 rig & far20.bin byte-identical to 0cea55e)",
+  "blender_version": "5.3.1",
+  "coordinate_transform": "engine (X, Y, Z) = (GLB x, -GLB z, GLB y); labels remapped, no mirroring",
+  "header": {
+    "front_axle_m": 1.315,
+    "rear_axle_m": 1.305,
+    "wheel_radius_m": 0.344
+  },
+  "merge_threshold_mm": 0.0,
+  "vertex_cluster_quantization": false,
+  "new_part_overlaps": 0,
+  "private_panels_qa_gate_v2": {
+    "status": "PASS",
+    "detail": "named panel local mesh position-welded topology (0.1mm), not whole-car watertight expectation",
+    "errors": [],
+    "components": {
+      "Panel_Door_L": {
+        "boundary": 0,
+        "nonmanifold": 0,
+        "same_direction_twice": 0,
+        "degenerate": 0,
+        "faces": 552
+      },
+      "Panel_Door_R": {
+        "boundary": 0,
+        "nonmanifold": 0,
+        "same_direction_twice": 0,
+        "degenerate": 0,
+        "faces": 552
+      },
+      "Panel_Front_Bumper": {
+        "boundary": 0,
+        "nonmanifold": 0,
+        "same_direction_twice": 0,
+        "degenerate": 0,
+        "faces": 572
+      },
+      "Panel_Hood": {
+        "boundary": 0,
+        "nonmanifold": 0,
+        "same_direction_twice": 0,
+        "degenerate": 0,
+        "faces": 1084
+      },
+      "Panel_Rear_Bumper": {
+        "boundary": 0,
+        "nonmanifold": 0,
+        "same_direction_twice": 0,
+        "degenerate": 0,
+        "faces": 976
+      },
+      "Panel_Trunk": {
+        "boundary": 0,
+        "nonmanifold": 0,
+        "same_direction_twice": 0,
+        "degenerate": 0,
+        "faces": 612
+      }
+    }
+  },
+  "near": {
+    "path": "/workspace/tianshi/kairo-s6-ta/candidates/kairo-s6-ta/v3-clean/car20.bin",
+    "bytes": 770756,
+    "sha256": "fd3669006579d887cd8dbe73f7b4dd48008207fd0c9b34b342914e30fef8af38",
+    "vertices": 42238,
+    "triangles": 43980,
+    "indices": 131940,
+    "index_type": "uint16"
+  },
+  "far": {
+    "path": "/workspace/tianshi/kairo-s6-ta/candidates/kairo-s6-ta/v3-clean/far20.bin",
+    "bytes": 161666,
+    "sha256": "2a5b8cecca2e246a772e97622fed26c72a9d785d0f743e8b86f90b8ead8a8fea",
+    "vertices": 7258,
+    "triangles": 12425,
+    "indices": 37275,
+    "index_type": "uint16",
+    "byte_identical_to_0cea55e_far": true
+  },
+  "game_parts": [
+    "Body_Main",
+    "Caliper_FL",
+    "Caliper_FR",
+    "Caliper_RL",
+    "Caliper_RR",
+    "Interior_Console_Carbon",
+    "Interior_Dashboard",
+    "Interior_Rollcage_Hardware",
+    "Interior_Seatbelts_Role12",
+    "Interior_Seats",
+    "Interior_Steering_Wheel",
+    "Interior_Telemetry_LED",
+    "Interior_Tub",
+    "Registration_Plate",
+    "Wheel_FL",
+    "Wheel_FR",
+    "Wheel_RL",
+    "Wheel_RR"
+  ]
+}
