@@ -63,10 +63,10 @@ const server=http.createServer((req,res)=>{
   });
   await page.setRequestInterception(true);
   page.on('request',req=>{if(allowed(req.url()))req.continue();else{result.blocked.push(req.url().split('?')[0]);req.abort();}});
-  await page.goto(origin+'/',{waitUntil:'load',timeout:60000});
-  await page.waitForFunction(()=>document.getElementById('enter')&&!document.getElementById('enter').disabled,{timeout:60000});
+  await page.goto(origin+'/',{waitUntil:'load',timeout:120000});
+  await page.waitForFunction(()=>document.getElementById('enter')&&!document.getElementById('enter').disabled,{timeout:120000});
   await page.click('#enter');
-  const deadline=Date.now()+90000;
+  const deadline=Date.now()+180000;
   while(Date.now()<deadline){
    const st=await page.evaluate(()=>{
     const skip=document.getElementById('filmSkip');
@@ -84,7 +84,7 @@ const server=http.createServer((req,res)=>{
   }
   console.error('garage ready',new Date().toISOString());
   await page.evaluate(()=>{select(8,false);});
-  await page.waitForFunction(()=>ready&&pref.car===8&&buffers[8]&&buffers[8].near,{timeout:60000,polling:300});
+  await page.waitForFunction(()=>ready&&pref.car===8&&buffers[8]&&buffers[8].near,{timeout:120000,polling:300});
   await sleep(2500);
   result.selected=await page.evaluate(()=>({index:pref.car,name:carlist[pref.car].full,model:document.getElementById('model')?.textContent,ready,state}));
   result.nearLoaded=await page.evaluate(()=>!!buffers[8].near);

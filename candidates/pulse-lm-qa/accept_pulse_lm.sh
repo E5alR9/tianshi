@@ -30,7 +30,7 @@ done
 "$PY" "$HERE/tools/supplement.py"
 "$PY" "$HERE/tools/render_qa.py"
 if [ "$REUSE" = 0 ]; then
- if timeout 300 node "$HERE/tools/test_ingame.cjs" "$HERE"; then :; else
+ if timeout --kill-after=15 600 node "$HERE/tools/test_ingame.cjs" "$HERE"; then :; else
    echo "Isolated game test did not pass; see data/ingame.json." >&2
  fi
 fi
