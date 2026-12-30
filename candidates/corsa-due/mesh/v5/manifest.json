@@ -1,0 +1,79 @@
+{
+  "near": {
+    "source_sha256": "2db20720fcb89ebf77d0f204ddf0d8ae11a65d477e4b29518e594eb07772c432",
+    "sha256": "8217b33a5a8e7c7618a1615766e21d1c50432f19114cfde263aeca4781dd38ff",
+    "vertices_before": 61234,
+    "vertices_after": 61746,
+    "uint16_headroom": 3789,
+    "triangles_before": 82672,
+    "triangles_after": 83316,
+    "hood_vents": {
+      "removed_tris": 360,
+      "removed_verts": 636,
+      "added_verts": 248,
+      "added_tris": 176
+    },
+    "shut_lines": {
+      "doors": {
+        "verts": 372,
+        "tris": 336
+      },
+      "hood": {
+        "verts": 222,
+        "tris": 204
+      },
+      "rear_lid": {
+        "verts": 186,
+        "tris": 168
+      },
+      "fuel_cap": {
+        "verts": 120,
+        "tris": 120
+      },
+      "total": {
+        "verts": 900,
+        "tris": 828
+      }
+    },
+    "apillar": {
+      "pairs_before": 15,
+      "pairs_after": 11,
+      "body_positions_moved": 42,
+      "limit_mm": 15.0
+    },
+    "smooth_paint_normals_changed": 37,
+    "mixed_role_tris": {
+      "before": 0,
+      "after": 0
+    }
+  },
+  "far": {
+    "source_sha256": "4ebcee0a95fe56af10a9f2934703365ed32a08dab6d6d8ccd9f586d07203fb89",
+    "sha256": "57bc075ffe0e61afe08a08800d70cf670582c9d969ee1cf3c90d2b46438e12f9",
+    "vertices_before": 17472,
+    "vertices_after": 17552,
+    "uint16_headroom": 47983,
+    "triangles_before": 24700,
+    "triangles_after": 24728,
+    "hood_vents": {
+      "removed_tris": 76,
+      "removed_verts": 72,
+      "added_verts": 152,
+      "added_tris": 104
+    },
+    "shut_lines": {
+      "skipped": "far stays normal-only"
+    },
+    "apillar": {
+      "pairs_before": 43,
+      "pairs_after": 2,
+      "body_positions_moved": 27,
+      "limit_mm": 18.0
+    },
+    "smooth_paint_normals_changed": 41,
+    "mixed_role_tris": {
+      "before": 1,
+      "after": 1
+    }
+  }
+}
