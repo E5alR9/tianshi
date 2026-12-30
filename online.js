@@ -55,7 +55,7 @@ const online=(()=>{
   lounge.open()
  }
  function practice(){
-  const worker=new SharedWorker('practice-worker.js?v=5570ee3cef34ded5','tianshi-v5-5570ee3cef34ded5'),port=worker.port;
+  const worker=new SharedWorker('practice-worker.js?v=962b6741458677d2','tianshi-v5-962b6741458677d2'),port=worker.port;
   const sock={worker,readyState:0,send:s=>port.postMessage(s),close(){port.close();this.readyState=3}};
   worker.onerror=()=>sock.onclose?.({code:4100});
   port.onmessage=({data})=>typeof data==='string'?sock.onmessage({data}):sock.onclose(data);
@@ -84,6 +84,7 @@ const online=(()=>{
   retry=setTimeout(dial,min(delay,max(0,until-Date.now())))
  }
  function dial(){
+  if((local||rigidTransport())&&(pref.car===26||handshake?.e30Queue===1)&&!sim?.online)return fail('BMW M3 E30 目前不支援內部練習或遠端剛體多人引擎。');
   forgetSocket(false);
   if(!identity||!sim?.online){buffer=[];rigFrames=[];goal=null;framePeriod=50}
   if(until&&Date.now()>=until)return fail(messages.EXPIRED);
@@ -93,7 +94,7 @@ const online=(()=>{
   handTimer=setTimeout(()=>{if(wire===w)lost(0)},until?min(7000,max(1,until-Date.now())):7000);
   w.onopen=()=>{
    if(w!==wire)return;
-   send({...hello,t:'hello',environmentProtocol:1,loadingProtocol:1,postFinishProtocol:1,pingProtocol:1,lapProtocol:1,publicReadyProtocol:1,x5AssetRevision:"x5-v7-28dcb531-4b34c7a5-f743e5ac",...(rigidTransport()?{compact:1}:{})});alive=Date.now();send({t:'ping',at:alive,ts:alive});
+   send({...hello,t:'hello',environmentProtocol:1,loadingProtocol:1,postFinishProtocol:1,pingProtocol:1,lapProtocol:1,publicReadyProtocol:1,x5AssetRevision:"x5-v7-28dcb531-4b34c7a5-f743e5ac",e30AssetRevision:"e30-f-6a0d014c-e34c539b-4ebed5b3",...(rigidTransport()?{compact:1}:{})});alive=Date.now();send({t:'ping',at:alive,ts:alive});
    timer=setInterval(()=>{
     if(Date.now()-alive>9500)return lost(0);
     const stamp=Date.now();send({t:'ping',at:stamp,ts:stamp});remember()
@@ -108,10 +109,11 @@ const online=(()=>{
  }
  function connect(options){
   if(state!=='garage')return;
+  if((local||rigidTransport())&&(pref.car===26||options.e30Queue===1))return lounge.error('BMW M3 E30 目前支援離線及相容多人引擎，不支援內部練習或遠端剛體伺服器。');
   if((local||rigidTransport())&&(pref.car===25||options.x5Queue===1))return lounge.error('BMW X5 目前僅支援相容多人引擎，未支援內部練習或遠端剛體伺服器。');
   if(!local&&!endpoint)return lounge.error('多人伺服器暫未設定。');
   enableSound();until=attempt=0;identity=room=null;timings=[];latency=null;
-  handshake={...(options.kind==='matchAny'?{kind:'matchAny',mode:0}:options),livery:livery(carlist[pref.car],paint[pref.car],pref.plate),manual:!pref.auto};
+  handshake={...(options.kind==='matchAny'?{kind:'matchAny',mode:0,lapsTarget:options.lapsTarget,x5Queue:options.x5Queue,e30Queue:options.e30Queue}:options),livery:livery(carlist[pref.car],paint[pref.car],pref.plate,pref.nitroUpgrades[pref.car]),manual:!pref.auto};
   lounge.busy(options.kind==='join'?'加入房間中…':options.kind==='matchAny'?'搜尋公開房間…':options.kind==='match'?'尋找車手…':'建立房間中…');
   dial()
  }
@@ -151,6 +153,7 @@ const online=(()=>{
   }
   if(!identity)return;
   if(d.t==='room'){
+   if((local||rigidTransport())&&d.players?.some(p=>p.model===26||p.livery?.model===26))return fail(messages.MODEL_VERSION);
    if(handshake?.kind==='matchAny'&&d.mode!==0)return fail(messages.PROTOCOL);
    if(!local&&!rigidTransport()&&d.quick&&d.phase==='lobby'&&d.publicReadyVersion!==1)return fail(messages.READY_VERSION);
    if(['create','match','matchAny'].includes(handshake?.kind)&&(handshake.lapsTarget||1)>1&&(d.lapVersion!==1||d.lapsTarget!==handshake.lapsTarget))return fail('伺服器尚未支援所選圈數，請改為一圈。');
@@ -220,7 +223,11 @@ const online=(()=>{
  function validatedEnvironment(e){return e&&['dawn','day','sunset','night'].includes(e.time)&&['clear','cloudy','rain','fog'].includes(e.weather)&&Number.isInteger(e.seed)&&e.seed>=0&&e.seed<=0xffffffff?{time:e.time,weather:e.weather,seed:e.seed}:null}
  function onlineRace(d,me){
   const t=tracks[d.track],n=d.players.length;
-  const spawn=p=>newRace(carlist[p.livery.model],t,d.mode===3?3:1,1,undefined,p.livery);
+  const spawn=p=>{const r=newRace(carlist[p.livery.model],t,d.mode===3?3:1,1,undefined,p.livery);
+   // Old compatible race servers use a fixed tank. Only enable expanded
+   // capacity after the authority advertises support; never change prediction alone.
+   if(d.nitroCapacityVersion!==1||rigidTransport()){r.nitroCapacity=100;r.me.nitroCapacity=100;delete r.me.livery.nitroUpgrade}return r
+  };
   const s=spawn(me);s.mode=d.mode;s.lapsTarget=d.mode===0&&[1,2,3,5,10].includes(d.lapsTarget)?d.lapsTarget:1;const environment=validatedEnvironment(d.raceEnvironment);if(environment)s.raceEnvironment=environment;s.online=true;s.local=local;s.round=d.round;s.manual=typeof me.manual==='boolean'?me.manual:!pref.auto;
   if(rigidTransport()){s.rigidRemote=true;s.rigid={remote:true,dispose(){},assist(lane){const c=s.me,look=t.view(c.d+max(10,c.v*.65));const err=ang(look.h-(c.phys?.heading??look.h));return limit(err*2.35+(lane*4.5-c.x)*.16,-1,1)}}}
   s.cars=[me,...d.players.filter(p=>p!==me)].map((p,i)=>{

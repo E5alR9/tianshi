@@ -23,6 +23,9 @@ uniform vec2 sunRoad;
 uniform vec4 roadFrame;
 varying vec3 localPoint;
 uniform vec4 lightPower,lampMount;
+// Nearest rival headlights and rear glow, in world metres and real chassis heading.
+uniform vec4 rivalLamp[4],rivalForward[4],rivalRear[4];
+uniform float rivalLampCount;
 uniform vec4 outlets;
 uniform vec3 wheels;
 uniform vec2 bulbSize;
@@ -240,6 +243,26 @@ vec3 vehicleLight(){
  float boost=lightPower.z/(1.+jetX*jetX*2.9+jetY*jetY*6.2+trail*trail*.74);
  float outward=smoothstep(-1.2,.3,back);
  return outward*(vec3(.48,.029,.011)*brakes+vec3(.024,.35,.68)*boost);
+}
+vec3 rivalVehicleLight(){
+ vec3 glow=vec3(0.);
+ for(int i=0;i<4;i++){
+  if(float(i)>=rivalLampCount)break;
+  vec3 delta=worldPos-rivalLamp[i].xyz;
+  vec3 f=rivalForward[i].xyz;
+  float z=dot(delta,f);
+  if(z>0.&&z<48.&&rivalLamp[i].w>.001){
+   vec3 right=normalize(cross(vec3(0.,1.,0.),f));
+   float x=abs(dot(delta,right)),inv=1./max(1.1,z),pan=(x-rivalForward[i].w)*inv;
+   float slope=delta.y*inv;
+   float beam=(.38*(1.-smoothstep(.22,.55,abs(pan-.075)))+.62*(1.-smoothstep(.06,.25,abs(pan-.035))))*smoothstep(-.59,-.15,slope)*(1.-smoothstep(-.021,.006,slope))/(1.+.00155*z*z);
+   glow+=vec3(.305,.336,.355)*rivalLamp[i].w*beam;
+  }
+  vec3 back=worldPos-rivalRear[i].xyz;
+  float behind=-dot(back,f);
+  if(behind> -1.2&&behind<9.)glow+=vec3(.48,.029,.011)*rivalRear[i].w*smoothstep(-1.2,.3,behind)/(1.+dot(back,back)*.65);
+ }
+ return glow;
 }
 void main(){
  float m=info.z,night=state.x;
@@ -676,7 +699,7 @@ void main(){
   float air=1.-exp(-max(0.,depth-mix(34.,5.,raceWeather.z))*mix(.0015,.025,raceWeather.z));
   fog=max(fog,air*(enclosed?.30:1.));
  }
- if(receiver>.0)c+=receiver*vehicleLight();
+ if(receiver>.0)c+=receiver*(vehicleLight()+rivalVehicleLight());
  gl_FragColor=vec4(mix(c,haze(),min(raceWeather.x>.5?.96:.90,fog)),1.);
 }`;
 
@@ -2089,7 +2112,24 @@ function vehicleLamps(w,s,cam){
  const lamp=car.raceIllumination,night=lamp?max(lamp.headlights,scene?.visual?.night||0) : +(t.index===1||isTunnel(t,car.d));
  w.u('lightPower',lamp?lamp.headlights:night,(car.braking||car.drift>.05?1:.13)*mix(.68,1,night),(rear[4].length?car.turbo:0)*mix(.72,1,night),1)
 }
-// Colour and depth are capped at 192 / 320 pixels on the longest side.
+function rivalVehicleLamps(w,s,cam,drivers){
+ const t=s.track,cap=light||pref.quality===0?2:4;
+ const list=drivers.filter(c=>c!==s.me).map(c=>({c,p:carPose(t,c,cam)}))
+  .filter(v=>v.p.v[2]>-30&&v.p.v[2]<105&&(v.c.raceIllumination?.headlights>.025||v.c.braking))
+  .sort((a,b)=>Math.hypot(a.p.v[0],a.p.v[1],a.p.v[2])-Math.hypot(b.p.v[0],b.p.v[1],b.p.v[2])).slice(0,cap);
+ w.u('rivalLampCount',list.length);
+ list.forEach(({c,p},i)=>{
+  const axes=[[1,0,0],[0,1,0],[0,0,1]].map(o=>p.mat(o));
+  const world=(x,y,z)=>{const a=bodyMount(t,c,x,y,z);return [p.a.x+dot(a,axes[0]),p.a.y+dot(a,axes[1]),p.a.z+dot(a,axes[2])]};
+  const id=c.model.i,led=fleetHeadlamps[id-20],front=plateMounts[id],rear=rearAnchors[id];
+  const head=world(0,led?led[1]:front[0]+.16,led?led[2]:front[1]+.32),tail=world(0,rear[5]??rear[2]-.082,rear[1]);
+  const center=world(0,0,0),ahead=world(0,-1,0),dir=ahead.map((v,j)=>v-center[j]),len=Math.hypot(...dir)||1;
+  w.u('rivalLamp['+i+']',...head,c.raceIllumination?.headlights??0);
+  w.u('rivalForward['+i+']',...dir.map(v=>v/len),led?led[0]:.735);
+  w.u('rivalRear['+i+']',...tail,c.braking?1:.13);
+ });
+}
+ // Colour and depth are capped at 192 / 320 pixels on the longest side.
 function mirrorTarget(scene,width,height){
  let m=scene.mirror;
  if(!m)m=scene.mirror={tex:gl.createTexture(),depth:gl.createRenderbuffer(),fbo:gl.createFramebuffer()};
@@ -2163,7 +2203,7 @@ function drawWorld(s,cam,drivers=s.cars){
   if(probe.enabled){
    gl.viewport(0,0,probe.res,probe.res);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
    for(let i=0;i<8;i++)w.u('car'+i,100,0,0,0);
-   w.u('lightPower',0,0,0,0);camera(probe.p,...cubeViews[probe.face],[1,1,0,0]);
+   w.u('lightPower',0,0,0,0);w.u('rivalLampCount',0);camera(probe.p,...cubeViews[probe.face],[1,1,0,0]);
    scenery(floor(probe.at/4)-28,56);
    if(++probe.face===6){
     probe.face=0;probe.read=1-probe.read;gl.bindTexture(gl.TEXTURE_CUBE_MAP,probe.maps[probe.read]);
@@ -2185,7 +2225,7 @@ function drawWorld(s,cam,drivers=s.cars){
    gl.activeTexture(gl.TEXTURE6);gl.bindTexture(gl.TEXTURE_2D,signs);gl.activeTexture(gl.TEXTURE0);
    gl.bindFramebuffer(gl.FRAMEBUFFER,mirror.fbo);gl.viewport(0,0,mirror.width,mirror.height);
    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-   w.u('mirrorInfo',-1,scene.seaLevel,0,0);w.u('lightPower',0,0,0,0);
+   w.u('mirrorInfo',-1,scene.seaLevel,0,0);w.u('lightPower',0,0,0,0);w.u('rivalLampCount',0);
    const flip=axis=>[axis[0],-axis[1],axis[2]];
    camera({x:cam.p.x,y:2*scene.seaLevel-cam.p.y,z:cam.p.z},flip(cam.r),flip(cam.u),flip(cam.f),cam.lens);
    scenery(floor(distance/4)-(Number.isFinite(cam.sceneD)||cam.grid?floor(profile.waterScene/2):18),profile.waterScene+12);
@@ -2197,7 +2237,7 @@ function drawWorld(s,cam,drivers=s.cars){
  // Level 2 is main-view asphalt only. Each draw starts at 0/1 for probes and water.
  if(pref.quality>=3&&!light&&railMobile?.matches===false&&!t.speedTrial)w.u('worldDetail',2);
  w.u('useStreet',probe.available&&pref.quality>0&&!light?1:0);
- vehicleLamps(w,s,cam);camera(cam.p,cam.r,cam.u,cam.f,cam.lens);
+ vehicleLamps(w,s,cam);rivalVehicleLamps(w,s,cam,drivers);camera(cam.p,cam.r,cam.u,cam.f,cam.lens);
  for(let i=0;i<8;i++){
   const car=drivers[i],fade=cam.fades?.get(car);
   const y=car?car.y+car.ramp:0,height=fade?((1+y*1.4)/fade-1)/1.4:y;
@@ -2684,7 +2724,7 @@ const rearAnchors=[
  [.644,.651,2.2623,.227,[-.7038,.7038],2.276],[.749,.688,2.3925,.224,[-.8689,-.6558,.6558,.8689],2.352],
  [.795,.697,1.9932,.278,[-.113,.113],1.922],[.553,.689,2.3155,.354,[-.312,.312],2.229],
  [.61,.722,2.7538,.522,[-.4755,.4755],2.679]
-,[1.082496503555641,0.8104622647732038,2.2143506880677433,0,[],2.2143506880677433]];
+,[1.082496503555641,0.8104622647732038,2.2143506880677433,0,[],2.2143506880677433],[0.6627388796233099,0.5434187620835788,2.12385,0.22559999999999997,[-0.47045,-0.39349999999999996],2.0508940444060793]];
 const tagObstacles=new Map();
 function messageBounds(){
  const boxes=[];

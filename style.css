@@ -717,3 +717,102 @@ body:-webkit-full-screen{position:fixed;inset:0;width:100%;height:100%;max-width
  #quickSettings .quickSettingRow{padding:4px 7px}
  #quickSettings .quickPut,#quickSettings .quickRemove{min-height:32px;padding:4px 9px}
 }
+
+/* Hand placement: dedicated controls at thumb reach, rather than text
+   labels scattered across the canvas. Existing held/tier state is shared. */
+@media(pointer:coarse),(any-pointer:coarse),(max-width:900px){
+ #race{--drive-button:clamp(52px,13.5vmin,90px);--drive-small:clamp(44px,10.8vmin,74px);--drive-gap:clamp(6px,1.8vmin,13px);--drive-left:max(4vw,calc(env(safe-area-inset-left) + 10px));--drive-right:max(4vw,calc(env(safe-area-inset-right) + 10px));--drive-bottom:max(4vh,calc(env(safe-area-inset-bottom) + 10px));}
+ #race .touch-zones span{display:none!important}
+ #race .pads,#race .tap-actions{left:var(--drive-left);right:var(--drive-right);bottom:var(--drive-bottom);height:var(--drive-button);pointer-events:none;z-index:7}
+ #race .tap-actions{display:flex;justify-content:space-between;align-items:flex-end}
+ #race .pads{justify-content:space-between;align-items:flex-end}
+ #race .pads>div,#race .tap-actions{pointer-events:none}
+ #race .pads button,#race .tap-actions button{pointer-events:auto;touch-action:none;width:var(--drive-button);height:var(--drive-button);max-width:none;aspect-ratio:1;border-radius:50%;background:#091627a6;box-shadow:inset 0 0 0 2px #ffffffad;font-size:clamp(22px,5vmin,38px)}
+ #race .tap-actions button[data-action=nitro]{color:#b3f9ff;background:#0b2b4bbd;box-shadow:inset 0 0 0 2px #6eeeff}
+ #race .pads button.held,#race .tap-actions button.held{background:#ffd5369c;transform:scale(.94);color:white}
+ #race .pads .steer{gap:var(--drive-gap)}
+ /* Smart and gravity: main two thumb actions at opposite lower corners. */
+ #race[data-touch-mode="0"] .pads .steer,#race[data-touch-mode="1"].tilt-ready .pads .steer{display:none}
+ #race[data-touch-mode="0"] .pads .pedals,#race[data-touch-mode="1"] .pads .pedals{position:absolute;right:calc(var(--drive-button) + var(--drive-gap));bottom:0;gap:var(--drive-gap)}
+ #race[data-touch-mode="0"] .pads .pedals button,#race[data-touch-mode="1"] .pads .pedals button{width:var(--drive-small);height:var(--drive-small)}
+ #race[data-touch-mode="1"]:not(.tilt-ready) .pads .steer{position:absolute;left:0;bottom:calc(var(--drive-button) + var(--drive-gap))}
+ #race[data-touch-mode="0"] .pads button[data-action=throttle]{display:none}
+ /* Tap-steer/master: two left arrows; nitro above brake on the right.
+    Preserve independent handbrake/drift and optional gas beside the brake. */
+ #race[data-touch-mode="2"] .touch-zones{display:none}
+ #race[data-touch-mode="2"] .pads{bottom:var(--drive-bottom)}
+ #race[data-touch-mode="2"] .pads .steer{display:flex}
+ #race[data-touch-mode="2"] .pads .steer button{border-radius:15px;width:var(--drive-button)}
+ #race[data-touch-mode="2"] .pads .pedals{position:absolute;right:0;bottom:0;display:flex;flex-direction:row-reverse;gap:var(--drive-gap)}
+ #race[data-touch-mode="2"] .pads .pedals button{width:var(--drive-small);height:var(--drive-small)}
+ #race[data-touch-mode="2"] .tap-actions button[data-action=nitro]{position:absolute;right:0;bottom:calc(var(--drive-small) + var(--drive-gap))}
+ #race[data-touch-mode="2"] .tap-actions button[data-action=drift]{position:absolute;right:calc(var(--drive-small) + var(--drive-gap));bottom:calc(var(--drive-small) + var(--drive-gap));width:var(--drive-small);height:var(--drive-small)}
+ #race #speedo,#race.manual #speedo{right:50%;width:clamp(130px,25vw,240px);bottom:calc(var(--drive-bottom) + var(--drive-button) + var(--drive-gap));transform:translateX(50%) skewX(-9deg);text-align:center}
+ #race #driveHint,#race[data-touch-mode="2"] #driveHint{bottom:calc(var(--drive-bottom) + var(--drive-button) + 13vmin);font-size:clamp(10px,1.7vmin,13px)}
+ #race.gridShots .tap-actions{opacity:.24}
+ #race.gridShots .tap-actions:has(.held){opacity:.9}
+}
+@media(max-width:490px) and (orientation:portrait){
+ #race{--drive-button:clamp(48px,15vmin,72px);--drive-small:clamp(42px,12.5vmin,62px)}
+ #race #speedo,#race.manual #speedo{width:32vw;bottom:calc(var(--drive-bottom) + var(--drive-button) + 2.2vmin)}
+}
+@media(pointer:coarse),(any-pointer:coarse),(max-width:900px){
+ #race[data-touch-mode="2"] .pads,#race[data-touch-mode="2"] .tap-actions{
+  position:absolute; top:auto; left:var(--drive-left);right:var(--drive-right);bottom:var(--drive-bottom);height:var(--drive-button);justify-content:space-between;
+ }
+ #race[data-touch-mode="2"] .pads .steer{position:absolute;left:0;bottom:0;display:flex}
+ #race[data-touch-mode="2"] .pads .pedals{position:absolute;left:auto;right:0;top:auto;bottom:0}
+ #race[data-touch-mode="2"] .tap-actions button[data-action=nitro],#race[data-touch-mode="2"] .tap-actions button[data-action=drift]{top:auto}
+}
+@media(pointer:coarse),(any-pointer:coarse),(max-width:900px){
+ #race #speedo,#race.manual #speedo{bottom:var(--drive-bottom);width:clamp(106px,23vw,214px)}
+ #race #driveHint,#race[data-touch-mode="2"] #driveHint{bottom:calc(var(--drive-bottom) + max(72px,17vmin));max-width:46vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media(pointer:coarse),(any-pointer:coarse),(max-width:900px){
+ /* Identical full-race positioning contexts; no inherited old pedal-row offsets. */
+ #race .pads,#race .tap-actions,#race[data-touch-mode="2"] .pads,#race[data-touch-mode="2"] .tap-actions{
+  position:absolute!important;inset:0!important;height:auto!important;transform:none!important;pointer-events:none;
+ }
+ #race .pads .steer,#race[data-touch-mode="2"] .pads .steer{position:absolute;left:var(--drive-left);right:auto;top:auto;bottom:var(--drive-bottom)}
+ #race[data-touch-mode="1"]:not(.tilt-ready) .pads .steer{bottom:calc(var(--drive-bottom) + var(--drive-button) + var(--drive-gap))}
+ #race[data-touch-mode="0"] .pads .pedals,#race[data-touch-mode="1"] .pads .pedals{
+  position:absolute;right:calc(var(--drive-right) + var(--drive-button) + var(--drive-gap));bottom:var(--drive-bottom);top:auto;
+ }
+ #race[data-touch-mode="2"] .pads .pedals{position:absolute;right:var(--drive-right);left:auto;top:auto;bottom:var(--drive-bottom)}
+ #race .tap-actions button[data-action=drift]{position:absolute;left:var(--drive-left);right:auto;top:auto;bottom:var(--drive-bottom)}
+ #race .tap-actions button[data-action=nitro]{position:absolute;right:var(--drive-right);left:auto;top:auto;bottom:var(--drive-bottom)}
+ #race[data-touch-mode="2"] .tap-actions button[data-action=nitro]{right:var(--drive-right);left:auto;bottom:calc(var(--drive-bottom) + var(--drive-small) + var(--drive-gap))}
+ #race[data-touch-mode="2"] .tap-actions button[data-action=drift]{right:calc(var(--drive-right) + var(--drive-small) + var(--drive-gap));left:auto;bottom:calc(var(--drive-bottom) + var(--drive-small) + var(--drive-gap))}
+}
+@media(max-width:490px) and (orientation:portrait){
+ #race #speedo,#race.manual #speedo{width:30vw;bottom:calc(var(--drive-bottom) + var(--drive-button) + 15px)}
+ #race #driveHint,#race[data-touch-mode="2"] #driveHint{bottom:calc(var(--drive-bottom) + var(--drive-button) + 96px)}
+}
+
+#touchLayoutEditor{display:grid;gap:12px;max-width:720px;margin:auto}
+#touchLayoutEditor p{margin:0}
+#layoutModes,#layoutOrients{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+#layoutPreview{position:relative;width:min(100%,580px);aspect-ratio:16/9;margin:auto;border:1px solid #6e91b6;border-radius:14px;overflow:hidden;touch-action:none;background:linear-gradient(162deg,#284663 0%,#517c99 38%,#414a58 39%,#151e2d 100%);box-shadow:inset 0 0 0 5px #111c30,0 8px 28px #0006}
+#layoutPreview[data-orientation=portrait]{width:min(52%,206px);aspect-ratio:9/16}
+#layoutPreview::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49%,#f5f5f54d 49.6%,#f5f5f54d 50.4%,transparent 51%);pointer-events:none}
+.layoutPreviewButton{position:absolute;translate:-50% -50%;display:grid;place-items:center;border-radius:50%;border:2px solid #b7c7de;background:#0c1b2cb8;color:white;touch-action:none;cursor:grab;font-size:clamp(15px,3vmin,25px)}
+.layoutPreviewButton[data-layout-action=left],.layoutPreviewButton[data-layout-action=right]{border-radius:12px}
+.layoutPreviewButton[data-layout-action=nitro]{color:#9afaff}
+.layoutPreviewButton.on{border-color:var(--accent);box-shadow:0 0 0 3px #fbd2414a;z-index:2}
+.layoutSizeRow{display:flex;align-items:center;justify-content:center;gap:14px}
+.layoutSizeRow button{min-width:50px;min-height:40px}
+#touchLayoutEditor .actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+@media(max-width:480px){#layoutPreview{width:100%}#touchLayoutEditor .actions button{flex:1 1 100px}}
+@media(orientation:landscape) and (max-height:600px){
+ #panel:has(#touchLayoutEditor){width:min(94vw,840px);max-height:94vh;padding:12px 16px}
+ #touchLayoutEditor{grid-template-columns:minmax(145px,1fr) minmax(220px,1.65fr);grid-template-areas:"intro preview" "modes preview" "orient preview" "size preview" "actions actions";gap:7px 12px;align-items:center}
+ #touchLayoutEditor>p{grid-area:intro;font-size:12px;line-height:1.35}
+ #layoutModes{grid-area:modes;justify-content:flex-start;gap:4px}
+ #layoutOrients{grid-area:orient;justify-content:flex-start;gap:4px}
+ #layoutModes button,#layoutOrients button{font-size:11px;padding:5px 7px}
+ #layoutPreview{grid-area:preview;width:min(100%,calc(47vh * 16 / 9))}
+ #layoutPreview[data-orientation=portrait]{width:min(100%,calc(47vh * 9 / 16))}
+ .layoutSizeRow{grid-area:size;gap:7px;font-size:12px;justify-content:flex-start}
+ #touchLayoutEditor .actions{grid-area:actions;margin:0}
+ #touchLayoutEditor .actions button{min-height:40px;padding:6px 10px}
+}
