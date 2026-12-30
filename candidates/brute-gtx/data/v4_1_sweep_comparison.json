@@ -3,11 +3,11 @@
     "baseline_near": "c72eeca1162e3abb08a504f575ad2fcbf40709f1ec628ede6288c18a3e8d3e6f",
     "v3_near": "0a18a88cd3cda8533b3086e3c51fb8cb21bbab1cf6178b93eb9ee345aa516210",
     "v4_near": "06714e9cc77a4ecb30b4c538e8633fe0b00c3881a9e360f5769f780f72320ae0",
-    "v4.1_near": "3c0572c0d76d6d2fc936b5427c2fa27955c8d74c61d55d4393db5ac121f6158b",
+    "v4.1_near": "478424370869d664f4c8e62f772a10b7ef5b9e01fef7dd609ab63cc902a6d3c0",
     "baseline_far": "527da8026255cb4a04de9ead5a96fb1eef3f7bfc6f941d3b248a238c00874d5a",
     "v3_far": "bcbb76ce15e69ae65a3d5c28f91c4773353eaa29099f83333370fe88a3f14b92",
     "v4_far": "9b3e6e42514aca0528cf11ad79e5064d266275cd95672a506c5fc8ae1b03ae86",
-    "v4.1_far": "b6495a82d29317c535de3779cfbb500a0fb1a349be5f199f293fcb156e3391ec"
+    "v4.1_far": "2763e4d74f8dbb3d9abff7aa80e68a78bc2982441c4316383c46387581b82b74"
   },
   "sampling": {
     "bumpsMm": {
@@ -64,7 +64,7 @@
       "v4_hits": 0,
       "v4_min_mm": 20.52,
       "v4.1_hits": 0,
-      "v4.1_min_mm": 12.1,
+      "v4.1_min_mm": 59.99,
       "v4.1_le_baseline": true,
       "poses": 1
     },
@@ -96,7 +96,7 @@
       "v4_hits": 0,
       "v4_min_mm": 100.18,
       "v4.1_hits": 0,
-      "v4.1_min_mm": 91.69,
+      "v4.1_min_mm": 110.0,
       "v4.1_le_baseline": true,
       "poses": 1
     },
@@ -112,7 +112,7 @@
       "v4_hits": 0,
       "v4_min_mm": 20.52,
       "v4.1_hits": 0,
-      "v4.1_min_mm": 12.1,
+      "v4.1_min_mm": 59.99,
       "v4.1_le_baseline": true,
       "poses": 1
     },
@@ -127,9 +127,9 @@
       "v3_min_mm": 0.0,
       "v4_hits": 216,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 397,
+      "v4.1_hits": 117,
       "v4.1_min_mm": 0.0,
-      "v4.1_le_baseline": false,
+      "v4.1_le_baseline": true,
       "poses": 200
     },
     {
@@ -160,7 +160,7 @@
       "v4_hits": 0,
       "v4_min_mm": 15.27,
       "v4.1_hits": 0,
-      "v4.1_min_mm": 8.43,
+      "v4.1_min_mm": 40.25,
       "v4.1_le_baseline": true,
       "poses": 200
     },
@@ -175,9 +175,9 @@
       "v3_min_mm": 0.0,
       "v4_hits": 216,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 397,
+      "v4.1_hits": 117,
       "v4.1_min_mm": 0.0,
-      "v4.1_le_baseline": false,
+      "v4.1_le_baseline": true,
       "poses": 200
     },
     {
@@ -191,7 +191,7 @@
       "v3_min_mm": 0.0,
       "v4_hits": 323,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 547,
+      "v4.1_hits": 549,
       "v4.1_min_mm": 0.0,
       "v4.1_le_baseline": false,
       "poses": 200
@@ -223,7 +223,7 @@
       "v3_min_mm": 0.0,
       "v4_hits": 1002,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 1653,
+      "v4.1_hits": 1110,
       "v4.1_min_mm": 0.0,
       "v4.1_le_baseline": false,
       "poses": 200
@@ -239,7 +239,7 @@
       "v3_min_mm": 0.0,
       "v4_hits": 1308,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 2133,
+      "v4.1_hits": 1522,
       "v4.1_min_mm": 0.0,
       "v4.1_le_baseline": false,
       "poses": 200
@@ -256,7 +256,7 @@
       "v4_hits": 0,
       "v4_min_mm": 22.23,
       "v4.1_hits": 0,
-      "v4.1_min_mm": 12.1,
+      "v4.1_min_mm": 59.99,
       "v4.1_le_baseline": true,
       "poses": 1
     },
@@ -288,7 +288,7 @@
       "v4_hits": 0,
       "v4_min_mm": 102.26,
       "v4.1_hits": 0,
-      "v4.1_min_mm": 91.69,
+      "v4.1_min_mm": 110.0,
       "v4.1_le_baseline": true,
       "poses": 1
     },
@@ -304,7 +304,7 @@
       "v4_hits": 0,
       "v4_min_mm": 22.23,
       "v4.1_hits": 0,
-      "v4.1_min_mm": 12.1,
+      "v4.1_min_mm": 59.99,
       "v4.1_le_baseline": true,
       "poses": 1
     },
@@ -319,9 +319,9 @@
       "v3_min_mm": 0.0,
       "v4_hits": 222,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 414,
+      "v4.1_hits": 115,
       "v4.1_min_mm": 0.0,
-      "v4.1_le_baseline": false,
+      "v4.1_le_baseline": true,
       "poses": 200
     },
     {
@@ -352,7 +352,7 @@
       "v4_hits": 0,
       "v4_min_mm": 15.59,
       "v4.1_hits": 0,
-      "v4.1_min_mm": 8.43,
+      "v4.1_min_mm": 40.25,
       "v4.1_le_baseline": true,
       "poses": 200
     },
@@ -367,9 +367,9 @@
       "v3_min_mm": 0.0,
       "v4_hits": 222,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 414,
+      "v4.1_hits": 115,
       "v4.1_min_mm": 0.0,
-      "v4.1_le_baseline": false,
+      "v4.1_le_baseline": true,
       "poses": 200
     },
     {
@@ -383,7 +383,7 @@
       "v3_min_mm": 0.0,
       "v4_hits": 329,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 539,
+      "v4.1_hits": 551,
       "v4.1_min_mm": 0.0,
       "v4.1_le_baseline": false,
       "poses": 200
@@ -415,7 +415,7 @@
       "v3_min_mm": 0.0,
       "v4_hits": 1005,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 1678,
+      "v4.1_hits": 1120,
       "v4.1_min_mm": 0.0,
       "v4.1_le_baseline": false,
       "poses": 200
@@ -431,7 +431,7 @@
       "v3_min_mm": 0.0,
       "v4_hits": 1304,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 2162,
+      "v4.1_hits": 1584,
       "v4.1_min_mm": 0.0,
       "v4.1_le_baseline": false,
       "poses": 200
@@ -448,7 +448,7 @@
       "v4_hits": 0,
       "v4_min_mm": 20.06,
       "v4.1_hits": 0,
-      "v4.1_min_mm": 9.85,
+      "v4.1_min_mm": 63.28,
       "v4.1_le_baseline": true,
       "poses": 1
     },
@@ -480,7 +480,7 @@
       "v4_hits": 0,
       "v4_min_mm": 98.83,
       "v4.1_hits": 0,
-      "v4.1_min_mm": 88.71,
+      "v4.1_min_mm": 110.0,
       "v4.1_le_baseline": true,
       "poses": 1
     },
@@ -496,7 +496,7 @@
       "v4_hits": 0,
       "v4_min_mm": 20.06,
       "v4.1_hits": 0,
-      "v4.1_min_mm": 9.85,
+      "v4.1_min_mm": 63.28,
       "v4.1_le_baseline": true,
       "poses": 1
     },
@@ -511,9 +511,9 @@
       "v3_min_mm": 0.0,
       "v4_hits": 157,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 344,
+      "v4.1_hits": 49,
       "v4.1_min_mm": 0.0,
-      "v4.1_le_baseline": false,
+      "v4.1_le_baseline": true,
       "poses": 40
     },
     {
@@ -544,7 +544,7 @@
       "v4_hits": 0,
       "v4_min_mm": 18.85,
       "v4.1_hits": 0,
-      "v4.1_min_mm": 11.89,
+      "v4.1_min_mm": 52.9,
       "v4.1_le_baseline": true,
       "poses": 40
     },
@@ -559,9 +559,9 @@
       "v3_min_mm": 0.0,
       "v4_hits": 157,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 344,
+      "v4.1_hits": 49,
       "v4.1_min_mm": 0.0,
-      "v4.1_le_baseline": false,
+      "v4.1_le_baseline": true,
       "poses": 40
     },
     {
@@ -575,7 +575,7 @@
       "v3_min_mm": 0.0,
       "v4_hits": 492,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 732,
+      "v4.1_hits": 731,
       "v4.1_min_mm": 0.0,
       "v4.1_le_baseline": false,
       "poses": 40
@@ -607,9 +607,9 @@
       "v3_min_mm": 0.0,
       "v4_hits": 905,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 1372,
+      "v4.1_hits": 852,
       "v4.1_min_mm": 0.0,
-      "v4.1_le_baseline": false,
+      "v4.1_le_baseline": true,
       "poses": 40
     },
     {
@@ -623,7 +623,7 @@
       "v3_min_mm": 0.0,
       "v4_hits": 1366,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 2066,
+      "v4.1_hits": 1583,
       "v4.1_min_mm": 0.0,
       "v4.1_le_baseline": false,
       "poses": 40
@@ -640,7 +640,7 @@
       "v4_hits": 0,
       "v4_min_mm": 21.07,
       "v4.1_hits": 0,
-      "v4.1_min_mm": 12.1,
+      "v4.1_min_mm": 62.86,
       "v4.1_le_baseline": true,
       "poses": 1
     },
@@ -672,7 +672,7 @@
       "v4_hits": 0,
       "v4_min_mm": 101.76,
       "v4.1_hits": 0,
-      "v4.1_min_mm": 91.61,
+      "v4.1_min_mm": 110.0,
       "v4.1_le_baseline": true,
       "poses": 1
     },
@@ -688,7 +688,7 @@
       "v4_hits": 0,
       "v4_min_mm": 21.07,
       "v4.1_hits": 0,
-      "v4.1_min_mm": 12.1,
+      "v4.1_min_mm": 62.86,
       "v4.1_le_baseline": true,
       "poses": 1
     },
@@ -703,9 +703,9 @@
       "v3_min_mm": 0.0,
       "v4_hits": 145,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 352,
+      "v4.1_hits": 44,
       "v4.1_min_mm": 0.0,
-      "v4.1_le_baseline": false,
+      "v4.1_le_baseline": true,
       "poses": 40
     },
     {
@@ -736,7 +736,7 @@
       "v4_hits": 0,
       "v4_min_mm": 21.91,
       "v4.1_hits": 0,
-      "v4.1_min_mm": 11.67,
+      "v4.1_min_mm": 52.9,
       "v4.1_le_baseline": true,
       "poses": 40
     },
@@ -751,9 +751,9 @@
       "v3_min_mm": 0.0,
       "v4_hits": 145,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 352,
+      "v4.1_hits": 44,
       "v4.1_min_mm": 0.0,
-      "v4.1_le_baseline": false,
+      "v4.1_le_baseline": true,
       "poses": 40
     },
     {
@@ -767,7 +767,7 @@
       "v3_min_mm": 0.0,
       "v4_hits": 480,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 771,
+      "v4.1_hits": 735,
       "v4.1_min_mm": 0.0,
       "v4.1_le_baseline": false,
       "poses": 40
@@ -799,9 +799,9 @@
       "v3_min_mm": 0.0,
       "v4_hits": 825,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 1422,
+      "v4.1_hits": 837,
       "v4.1_min_mm": 0.0,
-      "v4.1_le_baseline": false,
+      "v4.1_le_baseline": true,
       "poses": 40
     },
     {
@@ -815,7 +815,7 @@
       "v3_min_mm": 0.0,
       "v4_hits": 1305,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 2166,
+      "v4.1_hits": 1572,
       "v4.1_min_mm": 0.0,
       "v4.1_le_baseline": false,
       "poses": 40
@@ -832,7 +832,7 @@
       "v4_hits": 0,
       "v4_min_mm": 25.53,
       "v4.1_hits": 0,
-      "v4.1_min_mm": 12.7,
+      "v4.1_min_mm": 58.57,
       "v4.1_le_baseline": true,
       "poses": 1
     },
@@ -864,7 +864,7 @@
       "v4_hits": 0,
       "v4_min_mm": 103.76,
       "v4.1_hits": 0,
-      "v4.1_min_mm": 91.62,
+      "v4.1_min_mm": 103.9,
       "v4.1_le_baseline": true,
       "poses": 1
     },
@@ -880,7 +880,7 @@
       "v4_hits": 0,
       "v4_min_mm": 25.53,
       "v4.1_hits": 0,
-      "v4.1_min_mm": 12.7,
+      "v4.1_min_mm": 58.57,
       "v4.1_le_baseline": true,
       "poses": 1
     },
@@ -895,9 +895,9 @@
       "v3_min_mm": 0.0,
       "v4_hits": 102,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 279,
+      "v4.1_hits": 68,
       "v4.1_min_mm": 0.0,
-      "v4.1_le_baseline": false,
+      "v4.1_le_baseline": true,
       "poses": 200
     },
     {
@@ -928,7 +928,7 @@
       "v4_hits": 0,
       "v4_min_mm": 22.74,
       "v4.1_hits": 0,
-      "v4.1_min_mm": 9.85,
+      "v4.1_min_mm": 35.84,
       "v4.1_le_baseline": true,
       "poses": 200
     },
@@ -943,9 +943,9 @@
       "v3_min_mm": 0.0,
       "v4_hits": 102,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 279,
+      "v4.1_hits": 68,
       "v4.1_min_mm": 0.0,
-      "v4.1_le_baseline": false,
+      "v4.1_le_baseline": true,
       "poses": 200
     },
     {
@@ -959,7 +959,7 @@
       "v3_min_mm": 0.0,
       "v4_hits": 143,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 404,
+      "v4.1_hits": 367,
       "v4.1_min_mm": 0.0,
       "v4.1_le_baseline": false,
       "poses": 200
@@ -991,7 +991,7 @@
       "v3_min_mm": 0.0,
       "v4_hits": 347,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 1092,
+      "v4.1_hits": 701,
       "v4.1_min_mm": 0.0,
       "v4.1_le_baseline": false,
       "poses": 200
@@ -1007,7 +1007,7 @@
       "v3_min_mm": 0.0,
       "v4_hits": 473,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 1453,
+      "v4.1_hits": 1008,
       "v4.1_min_mm": 0.0,
       "v4.1_le_baseline": false,
       "poses": 200
@@ -1024,7 +1024,7 @@
       "v4_hits": 0,
       "v4_min_mm": 27.23,
       "v4.1_hits": 0,
-      "v4.1_min_mm": 12.7,
+      "v4.1_min_mm": 58.13,
       "v4.1_le_baseline": true,
       "poses": 1
     },
@@ -1056,7 +1056,7 @@
       "v4_hits": 0,
       "v4_min_mm": 104.27,
       "v4.1_hits": 0,
-      "v4.1_min_mm": 91.62,
+      "v4.1_min_mm": 103.9,
       "v4.1_le_baseline": true,
       "poses": 1
     },
@@ -1072,7 +1072,7 @@
       "v4_hits": 0,
       "v4_min_mm": 27.23,
       "v4.1_hits": 0,
-      "v4.1_min_mm": 12.7,
+      "v4.1_min_mm": 58.13,
       "v4.1_le_baseline": true,
       "poses": 1
     },
@@ -1087,9 +1087,9 @@
       "v3_min_mm": 0.0,
       "v4_hits": 117,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 266,
+      "v4.1_hits": 63,
       "v4.1_min_mm": 0.0,
-      "v4.1_le_baseline": false,
+      "v4.1_le_baseline": true,
       "poses": 200
     },
     {
@@ -1120,7 +1120,7 @@
       "v4_hits": 0,
       "v4_min_mm": 22.98,
       "v4.1_hits": 0,
-      "v4.1_min_mm": 9.85,
+      "v4.1_min_mm": 35.84,
       "v4.1_le_baseline": true,
       "poses": 200
     },
@@ -1135,9 +1135,9 @@
       "v3_min_mm": 0.0,
       "v4_hits": 117,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 266,
+      "v4.1_hits": 63,
       "v4.1_min_mm": 0.0,
-      "v4.1_le_baseline": false,
+      "v4.1_le_baseline": true,
       "poses": 200
     },
     {
@@ -1151,7 +1151,7 @@
       "v3_min_mm": 0.0,
       "v4_hits": 135,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 398,
+      "v4.1_hits": 380,
       "v4.1_min_mm": 0.0,
       "v4.1_le_baseline": false,
       "poses": 200
@@ -1183,7 +1183,7 @@
       "v3_min_mm": 0.0,
       "v4_hits": 394,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 1118,
+      "v4.1_hits": 765,
       "v4.1_min_mm": 0.0,
       "v4.1_le_baseline": false,
       "poses": 200
@@ -1199,7 +1199,7 @@
       "v3_min_mm": 0.0,
       "v4_hits": 505,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 1457,
+      "v4.1_hits": 1045,
       "v4.1_min_mm": 0.0,
       "v4.1_le_baseline": false,
       "poses": 200
@@ -1216,7 +1216,7 @@
       "v4_hits": 0,
       "v4_min_mm": 27.77,
       "v4.1_hits": 0,
-      "v4.1_min_mm": 12.7,
+      "v4.1_min_mm": 60.98,
       "v4.1_le_baseline": true,
       "poses": 1
     },
@@ -1248,7 +1248,7 @@
       "v4_hits": 0,
       "v4_min_mm": 105.53,
       "v4.1_hits": 0,
-      "v4.1_min_mm": 91.62,
+      "v4.1_min_mm": 103.92,
       "v4.1_le_baseline": true,
       "poses": 1
     },
@@ -1264,7 +1264,7 @@
       "v4_hits": 0,
       "v4_min_mm": 27.77,
       "v4.1_hits": 0,
-      "v4.1_min_mm": 12.7,
+      "v4.1_min_mm": 60.98,
       "v4.1_le_baseline": true,
       "poses": 1
     },
@@ -1279,9 +1279,9 @@
       "v3_min_mm": 0.0,
       "v4_hits": 95,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 203,
+      "v4.1_hits": 17,
       "v4.1_min_mm": 0.0,
-      "v4.1_le_baseline": false,
+      "v4.1_le_baseline": true,
       "poses": 40
     },
     {
@@ -1312,7 +1312,7 @@
       "v4_hits": 0,
       "v4_min_mm": 25.61,
       "v4.1_hits": 0,
-      "v4.1_min_mm": 11.71,
+      "v4.1_min_mm": 52.44,
       "v4.1_le_baseline": true,
       "poses": 40
     },
@@ -1327,9 +1327,9 @@
       "v3_min_mm": 0.0,
       "v4_hits": 95,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 203,
+      "v4.1_hits": 17,
       "v4.1_min_mm": 0.0,
-      "v4.1_le_baseline": false,
+      "v4.1_le_baseline": true,
       "poses": 40
     },
     {
@@ -1343,7 +1343,7 @@
       "v3_min_mm": 0.0,
       "v4_hits": 228,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 475,
+      "v4.1_hits": 486,
       "v4.1_min_mm": 0.0,
       "v4.1_le_baseline": false,
       "poses": 40
@@ -1375,7 +1375,7 @@
       "v3_min_mm": 0.0,
       "v4_hits": 289,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 934,
+      "v4.1_hits": 580,
       "v4.1_min_mm": 0.0,
       "v4.1_le_baseline": false,
       "poses": 40
@@ -1391,7 +1391,7 @@
       "v3_min_mm": 0.0,
       "v4_hits": 468,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 1401,
+      "v4.1_hits": 1061,
       "v4.1_min_mm": 0.0,
       "v4.1_le_baseline": false,
       "poses": 40
@@ -1408,7 +1408,7 @@
       "v4_hits": 0,
       "v4_min_mm": 28.36,
       "v4.1_hits": 0,
-      "v4.1_min_mm": 12.7,
+      "v4.1_min_mm": 60.73,
       "v4.1_le_baseline": true,
       "poses": 1
     },
@@ -1440,7 +1440,7 @@
       "v4_hits": 0,
       "v4_min_mm": 104.65,
       "v4.1_hits": 0,
-      "v4.1_min_mm": 91.62,
+      "v4.1_min_mm": 103.92,
       "v4.1_le_baseline": true,
       "poses": 1
     },
@@ -1456,7 +1456,7 @@
       "v4_hits": 0,
       "v4_min_mm": 28.36,
       "v4.1_hits": 0,
-      "v4.1_min_mm": 12.7,
+      "v4.1_min_mm": 60.73,
       "v4.1_le_baseline": true,
       "poses": 1
     },
@@ -1471,9 +1471,9 @@
       "v3_min_mm": 0.0,
       "v4_hits": 80,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 217,
+      "v4.1_hits": 18,
       "v4.1_min_mm": 0.0,
-      "v4.1_le_baseline": false,
+      "v4.1_le_baseline": true,
       "poses": 40
     },
     {
@@ -1504,7 +1504,7 @@
       "v4_hits": 0,
       "v4_min_mm": 24.82,
       "v4.1_hits": 0,
-      "v4.1_min_mm": 11.71,
+      "v4.1_min_mm": 52.46,
       "v4.1_le_baseline": true,
       "poses": 40
     },
@@ -1519,9 +1519,9 @@
       "v3_min_mm": 0.0,
       "v4_hits": 80,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 217,
+      "v4.1_hits": 18,
       "v4.1_min_mm": 0.0,
-      "v4.1_le_baseline": false,
+      "v4.1_le_baseline": true,
       "poses": 40
     },
     {
@@ -1567,7 +1567,7 @@
       "v3_min_mm": 0.0,
       "v4_hits": 303,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 935,
+      "v4.1_hits": 564,
       "v4.1_min_mm": 0.0,
       "v4.1_le_baseline": false,
       "poses": 40
@@ -1583,45 +1583,13 @@
       "v3_min_mm": 0.0,
       "v4_hits": 504,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 1379,
+      "v4.1_hits": 1028,
       "v4.1_min_mm": 0.0,
       "v4.1_le_baseline": false,
       "poses": 40
     }
   ],
   "failures": [
-    {
-      "lod": "near",
-      "wheel": "RF",
-      "range": "real80",
-      "metric": "tire_body",
-      "baseline_hits": 357,
-      "baseline_min_mm": 0.0,
-      "v3_hits": 470,
-      "v3_min_mm": 0.0,
-      "v4_hits": 216,
-      "v4_min_mm": 0.0,
-      "v4.1_hits": 397,
-      "v4.1_min_mm": 0.0,
-      "v4.1_le_baseline": false,
-      "poses": 200
-    },
-    {
-      "lod": "near",
-      "wheel": "RF",
-      "range": "real80",
-      "metric": "whole_wheel_body",
-      "baseline_hits": 357,
-      "baseline_min_mm": 0.0,
-      "v3_hits": 470,
-      "v3_min_mm": 0.0,
-      "v4_hits": 216,
-      "v4_min_mm": 0.0,
-      "v4.1_hits": 397,
-      "v4.1_min_mm": 0.0,
-      "v4.1_le_baseline": false,
-      "poses": 200
-    },
     {
       "lod": "near",
       "wheel": "RF",
@@ -1633,7 +1601,7 @@
       "v3_min_mm": 0.0,
       "v4_hits": 323,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 547,
+      "v4.1_hits": 549,
       "v4.1_min_mm": 0.0,
       "v4.1_le_baseline": false,
       "poses": 200
@@ -1649,7 +1617,7 @@
       "v3_min_mm": 0.0,
       "v4_hits": 1002,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 1653,
+      "v4.1_hits": 1110,
       "v4.1_min_mm": 0.0,
       "v4.1_le_baseline": false,
       "poses": 200
@@ -1665,39 +1633,7 @@
       "v3_min_mm": 0.0,
       "v4_hits": 1308,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 2133,
-      "v4.1_min_mm": 0.0,
-      "v4.1_le_baseline": false,
-      "poses": 200
-    },
-    {
-      "lod": "near",
-      "wheel": "LF",
-      "range": "real80",
-      "metric": "tire_body",
-      "baseline_hits": 357,
-      "baseline_min_mm": 0.0,
-      "v3_hits": 487,
-      "v3_min_mm": 0.0,
-      "v4_hits": 222,
-      "v4_min_mm": 0.0,
-      "v4.1_hits": 414,
-      "v4.1_min_mm": 0.0,
-      "v4.1_le_baseline": false,
-      "poses": 200
-    },
-    {
-      "lod": "near",
-      "wheel": "LF",
-      "range": "real80",
-      "metric": "whole_wheel_body",
-      "baseline_hits": 357,
-      "baseline_min_mm": 0.0,
-      "v3_hits": 487,
-      "v3_min_mm": 0.0,
-      "v4_hits": 222,
-      "v4_min_mm": 0.0,
-      "v4.1_hits": 414,
+      "v4.1_hits": 1522,
       "v4.1_min_mm": 0.0,
       "v4.1_le_baseline": false,
       "poses": 200
@@ -1713,7 +1649,7 @@
       "v3_min_mm": 0.0,
       "v4_hits": 329,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 539,
+      "v4.1_hits": 551,
       "v4.1_min_mm": 0.0,
       "v4.1_le_baseline": false,
       "poses": 200
@@ -1729,7 +1665,7 @@
       "v3_min_mm": 0.0,
       "v4_hits": 1005,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 1678,
+      "v4.1_hits": 1120,
       "v4.1_min_mm": 0.0,
       "v4.1_le_baseline": false,
       "poses": 200
@@ -1745,42 +1681,10 @@
       "v3_min_mm": 0.0,
       "v4_hits": 1304,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 2162,
+      "v4.1_hits": 1584,
       "v4.1_min_mm": 0.0,
       "v4.1_le_baseline": false,
       "poses": 200
-    },
-    {
-      "lod": "near",
-      "wheel": "RR",
-      "range": "real80",
-      "metric": "tire_body",
-      "baseline_hits": 314,
-      "baseline_min_mm": 0.0,
-      "v3_hits": 362,
-      "v3_min_mm": 0.0,
-      "v4_hits": 157,
-      "v4_min_mm": 0.0,
-      "v4.1_hits": 344,
-      "v4.1_min_mm": 0.0,
-      "v4.1_le_baseline": false,
-      "poses": 40
-    },
-    {
-      "lod": "near",
-      "wheel": "RR",
-      "range": "real80",
-      "metric": "whole_wheel_body",
-      "baseline_hits": 314,
-      "baseline_min_mm": 0.0,
-      "v3_hits": 362,
-      "v3_min_mm": 0.0,
-      "v4_hits": 157,
-      "v4_min_mm": 0.0,
-      "v4.1_hits": 344,
-      "v4.1_min_mm": 0.0,
-      "v4.1_le_baseline": false,
-      "poses": 40
     },
     {
       "lod": "near",
@@ -1793,23 +1697,7 @@
       "v3_min_mm": 0.0,
       "v4_hits": 492,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 732,
-      "v4.1_min_mm": 0.0,
-      "v4.1_le_baseline": false,
-      "poses": 40
-    },
-    {
-      "lod": "near",
-      "wheel": "RR",
-      "range": "univ220",
-      "metric": "other_rotating_body",
-      "baseline_hits": 951,
-      "baseline_min_mm": 0.0,
-      "v3_hits": 1386,
-      "v3_min_mm": 0.0,
-      "v4_hits": 905,
-      "v4_min_mm": 0.0,
-      "v4.1_hits": 1372,
+      "v4.1_hits": 731,
       "v4.1_min_mm": 0.0,
       "v4.1_le_baseline": false,
       "poses": 40
@@ -1825,39 +1713,7 @@
       "v3_min_mm": 0.0,
       "v4_hits": 1366,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 2066,
-      "v4.1_min_mm": 0.0,
-      "v4.1_le_baseline": false,
-      "poses": 40
-    },
-    {
-      "lod": "near",
-      "wheel": "LR",
-      "range": "real80",
-      "metric": "tire_body",
-      "baseline_hits": 314,
-      "baseline_min_mm": 0.0,
-      "v3_hits": 378,
-      "v3_min_mm": 0.0,
-      "v4_hits": 145,
-      "v4_min_mm": 0.0,
-      "v4.1_hits": 352,
-      "v4.1_min_mm": 0.0,
-      "v4.1_le_baseline": false,
-      "poses": 40
-    },
-    {
-      "lod": "near",
-      "wheel": "LR",
-      "range": "real80",
-      "metric": "whole_wheel_body",
-      "baseline_hits": 314,
-      "baseline_min_mm": 0.0,
-      "v3_hits": 378,
-      "v3_min_mm": 0.0,
-      "v4_hits": 145,
-      "v4_min_mm": 0.0,
-      "v4.1_hits": 352,
+      "v4.1_hits": 1583,
       "v4.1_min_mm": 0.0,
       "v4.1_le_baseline": false,
       "poses": 40
@@ -1873,23 +1729,7 @@
       "v3_min_mm": 0.0,
       "v4_hits": 480,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 771,
-      "v4.1_min_mm": 0.0,
-      "v4.1_le_baseline": false,
-      "poses": 40
-    },
-    {
-      "lod": "near",
-      "wheel": "LR",
-      "range": "univ220",
-      "metric": "other_rotating_body",
-      "baseline_hits": 963,
-      "baseline_min_mm": 0.0,
-      "v3_hits": 1433,
-      "v3_min_mm": 0.0,
-      "v4_hits": 825,
-      "v4_min_mm": 0.0,
-      "v4.1_hits": 1422,
+      "v4.1_hits": 735,
       "v4.1_min_mm": 0.0,
       "v4.1_le_baseline": false,
       "poses": 40
@@ -1905,42 +1745,10 @@
       "v3_min_mm": 0.0,
       "v4_hits": 1305,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 2166,
+      "v4.1_hits": 1572,
       "v4.1_min_mm": 0.0,
       "v4.1_le_baseline": false,
       "poses": 40
-    },
-    {
-      "lod": "far",
-      "wheel": "RF",
-      "range": "real80",
-      "metric": "tire_body",
-      "baseline_hits": 197,
-      "baseline_min_mm": 0.0,
-      "v3_hits": 303,
-      "v3_min_mm": 0.0,
-      "v4_hits": 102,
-      "v4_min_mm": 0.0,
-      "v4.1_hits": 279,
-      "v4.1_min_mm": 0.0,
-      "v4.1_le_baseline": false,
-      "poses": 200
-    },
-    {
-      "lod": "far",
-      "wheel": "RF",
-      "range": "real80",
-      "metric": "whole_wheel_body",
-      "baseline_hits": 197,
-      "baseline_min_mm": 0.0,
-      "v3_hits": 303,
-      "v3_min_mm": 0.0,
-      "v4_hits": 102,
-      "v4_min_mm": 0.0,
-      "v4.1_hits": 279,
-      "v4.1_min_mm": 0.0,
-      "v4.1_le_baseline": false,
-      "poses": 200
     },
     {
       "lod": "far",
@@ -1953,7 +1761,7 @@
       "v3_min_mm": 0.0,
       "v4_hits": 143,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 404,
+      "v4.1_hits": 367,
       "v4.1_min_mm": 0.0,
       "v4.1_le_baseline": false,
       "poses": 200
@@ -1969,7 +1777,7 @@
       "v3_min_mm": 0.0,
       "v4_hits": 347,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 1092,
+      "v4.1_hits": 701,
       "v4.1_min_mm": 0.0,
       "v4.1_le_baseline": false,
       "poses": 200
@@ -1985,39 +1793,7 @@
       "v3_min_mm": 0.0,
       "v4_hits": 473,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 1453,
-      "v4.1_min_mm": 0.0,
-      "v4.1_le_baseline": false,
-      "poses": 200
-    },
-    {
-      "lod": "far",
-      "wheel": "LF",
-      "range": "real80",
-      "metric": "tire_body",
-      "baseline_hits": 197,
-      "baseline_min_mm": 0.0,
-      "v3_hits": 297,
-      "v3_min_mm": 0.0,
-      "v4_hits": 117,
-      "v4_min_mm": 0.0,
-      "v4.1_hits": 266,
-      "v4.1_min_mm": 0.0,
-      "v4.1_le_baseline": false,
-      "poses": 200
-    },
-    {
-      "lod": "far",
-      "wheel": "LF",
-      "range": "real80",
-      "metric": "whole_wheel_body",
-      "baseline_hits": 197,
-      "baseline_min_mm": 0.0,
-      "v3_hits": 297,
-      "v3_min_mm": 0.0,
-      "v4_hits": 117,
-      "v4_min_mm": 0.0,
-      "v4.1_hits": 266,
+      "v4.1_hits": 1008,
       "v4.1_min_mm": 0.0,
       "v4.1_le_baseline": false,
       "poses": 200
@@ -2033,7 +1809,7 @@
       "v3_min_mm": 0.0,
       "v4_hits": 135,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 398,
+      "v4.1_hits": 380,
       "v4.1_min_mm": 0.0,
       "v4.1_le_baseline": false,
       "poses": 200
@@ -2049,7 +1825,7 @@
       "v3_min_mm": 0.0,
       "v4_hits": 394,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 1118,
+      "v4.1_hits": 765,
       "v4.1_min_mm": 0.0,
       "v4.1_le_baseline": false,
       "poses": 200
@@ -2065,42 +1841,10 @@
       "v3_min_mm": 0.0,
       "v4_hits": 505,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 1457,
+      "v4.1_hits": 1045,
       "v4.1_min_mm": 0.0,
       "v4.1_le_baseline": false,
       "poses": 200
-    },
-    {
-      "lod": "far",
-      "wheel": "RR",
-      "range": "real80",
-      "metric": "tire_body",
-      "baseline_hits": 194,
-      "baseline_min_mm": 0.0,
-      "v3_hits": 212,
-      "v3_min_mm": 0.0,
-      "v4_hits": 95,
-      "v4_min_mm": 0.0,
-      "v4.1_hits": 203,
-      "v4.1_min_mm": 0.0,
-      "v4.1_le_baseline": false,
-      "poses": 40
-    },
-    {
-      "lod": "far",
-      "wheel": "RR",
-      "range": "real80",
-      "metric": "whole_wheel_body",
-      "baseline_hits": 194,
-      "baseline_min_mm": 0.0,
-      "v3_hits": 212,
-      "v3_min_mm": 0.0,
-      "v4_hits": 95,
-      "v4_min_mm": 0.0,
-      "v4.1_hits": 203,
-      "v4.1_min_mm": 0.0,
-      "v4.1_le_baseline": false,
-      "poses": 40
     },
     {
       "lod": "far",
@@ -2113,7 +1857,7 @@
       "v3_min_mm": 0.0,
       "v4_hits": 228,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 475,
+      "v4.1_hits": 486,
       "v4.1_min_mm": 0.0,
       "v4.1_le_baseline": false,
       "poses": 40
@@ -2129,7 +1873,7 @@
       "v3_min_mm": 0.0,
       "v4_hits": 289,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 934,
+      "v4.1_hits": 580,
       "v4.1_min_mm": 0.0,
       "v4.1_le_baseline": false,
       "poses": 40
@@ -2145,39 +1889,7 @@
       "v3_min_mm": 0.0,
       "v4_hits": 468,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 1401,
-      "v4.1_min_mm": 0.0,
-      "v4.1_le_baseline": false,
-      "poses": 40
-    },
-    {
-      "lod": "far",
-      "wheel": "LR",
-      "range": "real80",
-      "metric": "tire_body",
-      "baseline_hits": 194,
-      "baseline_min_mm": 0.0,
-      "v3_hits": 227,
-      "v3_min_mm": 0.0,
-      "v4_hits": 80,
-      "v4_min_mm": 0.0,
-      "v4.1_hits": 217,
-      "v4.1_min_mm": 0.0,
-      "v4.1_le_baseline": false,
-      "poses": 40
-    },
-    {
-      "lod": "far",
-      "wheel": "LR",
-      "range": "real80",
-      "metric": "whole_wheel_body",
-      "baseline_hits": 194,
-      "baseline_min_mm": 0.0,
-      "v3_hits": 227,
-      "v3_min_mm": 0.0,
-      "v4_hits": 80,
-      "v4_min_mm": 0.0,
-      "v4.1_hits": 217,
+      "v4.1_hits": 1061,
       "v4.1_min_mm": 0.0,
       "v4.1_le_baseline": false,
       "poses": 40
@@ -2209,7 +1921,7 @@
       "v3_min_mm": 0.0,
       "v4_hits": 303,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 935,
+      "v4.1_hits": 564,
       "v4.1_min_mm": 0.0,
       "v4.1_le_baseline": false,
       "poses": 40
@@ -2225,7 +1937,7 @@
       "v3_min_mm": 0.0,
       "v4_hits": 504,
       "v4_min_mm": 0.0,
-      "v4.1_hits": 1379,
+      "v4.1_hits": 1028,
       "v4.1_min_mm": 0.0,
       "v4.1_le_baseline": false,
       "poses": 40

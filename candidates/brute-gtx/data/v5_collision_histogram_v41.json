@@ -1,0 +1,642 @@
+{
+  "near_RF_real80_tire_body": {
+    "worst": 397,
+    "pose": [
+      80,
+      0.381,
+      0
+    ],
+    "top_parts": [
+      [
+        "BG21_Body_Main",
+        226,
+        166
+      ],
+      [
+        "BG21_ArchLiner_FR",
+        109,
+        58
+      ],
+      [
+        "BG21_FenderFlare_FR",
+        62,
+        18
+      ]
+    ]
+  },
+  "near_RF_univ220_tire_body": {
+    "worst": 547,
+    "pose": [
+      220,
+      0.218,
+      180
+    ],
+    "top_parts": [
+      [
+        "BG21_Body_Main",
+        298,
+        192
+      ],
+      [
+        "BG21_FenderFlare_FR",
+        157,
+        93
+      ],
+      [
+        "BG21_ArchLiner_FR",
+        92,
+        44
+      ]
+    ]
+  },
+  "near_RF_univ220_other_rot": {
+    "worst": 1653,
+    "pose": [
+      220,
+      0.0,
+      90
+    ],
+    "top_parts": [
+      [
+        "BG21_Body_Main",
+        1121,
+        482
+      ],
+      [
+        "BG21_ArchLiner_FR",
+        290,
+        33
+      ],
+      [
+        "BG21_FenderFlare_FR",
+        242,
+        44
+      ]
+    ]
+  },
+  "near_LF_real80_tire_body": {
+    "worst": 414,
+    "pose": [
+      80,
+      -0.381,
+      0
+    ],
+    "top_parts": [
+      [
+        "BG21_Body_Main",
+        241,
+        173
+      ],
+      [
+        "BG21_ArchLiner_FL",
+        110,
+        58
+      ],
+      [
+        "BG21_FenderFlare_FL",
+        63,
+        22
+      ]
+    ]
+  },
+  "near_LF_univ220_tire_body": {
+    "worst": 539,
+    "pose": [
+      220,
+      -0.218,
+      180
+    ],
+    "top_parts": [
+      [
+        "BG21_Body_Main",
+        287,
+        183
+      ],
+      [
+        "BG21_FenderFlare_FL",
+        160,
+        93
+      ],
+      [
+        "BG21_ArchLiner_FL",
+        92,
+        44
+      ]
+    ]
+  },
+  "near_LF_univ220_other_rot": {
+    "worst": 1678,
+    "pose": [
+      220,
+      0.0,
+      270
+    ],
+    "top_parts": [
+      [
+        "BG21_Body_Main",
+        1129,
+        526
+      ],
+      [
+        "BG21_ArchLiner_FL",
+        296,
+        33
+      ],
+      [
+        "BG21_FenderFlare_FL",
+        253,
+        45
+      ]
+    ]
+  },
+  "near_RR_real80_tire_body": {
+    "worst": 344,
+    "pose": [
+      80,
+      0.0,
+      0
+    ],
+    "top_parts": [
+      [
+        "BG21_Body_Main",
+        165,
+        119
+      ],
+      [
+        "BG21_ArchLiner_RR",
+        132,
+        62
+      ],
+      [
+        "BG21_FenderFlare_RR",
+        47,
+        11
+      ]
+    ]
+  },
+  "near_RR_univ220_tire_body": {
+    "worst": 732,
+    "pose": [
+      220,
+      0.0,
+      270
+    ],
+    "top_parts": [
+      [
+        "BG21_Body_Main",
+        491,
+        286
+      ],
+      [
+        "BG21_ArchLiner_RR",
+        104,
+        39
+      ],
+      [
+        "BG21_FenderFlare_RR",
+        93,
+        36
+      ],
+      [
+        "BG21_Exterior_Trim",
+        28,
+        26
+      ],
+      [
+        "BG21_Glass_Side_R",
+        16,
+        9
+      ]
+    ]
+  },
+  "near_RR_univ220_other_rot": {
+    "worst": 1372,
+    "pose": [
+      220,
+      0.0,
+      90
+    ],
+    "top_parts": [
+      [
+        "BG21_Body_Main",
+        840,
+        379
+      ],
+      [
+        "BG21_ArchLiner_RR",
+        290,
+        33
+      ],
+      [
+        "BG21_FenderFlare_RR",
+        242,
+        44
+      ]
+    ]
+  },
+  "near_LR_real80_tire_body": {
+    "worst": 352,
+    "pose": [
+      80,
+      0.0,
+      45
+    ],
+    "top_parts": [
+      [
+        "BG21_Body_Main",
+        193,
+        143
+      ],
+      [
+        "BG21_ArchLiner_RL",
+        127,
+        61
+      ],
+      [
+        "BG21_FenderFlare_RL",
+        32,
+        8
+      ]
+    ]
+  },
+  "near_LR_univ220_tire_body": {
+    "worst": 771,
+    "pose": [
+      220,
+      0.0,
+      45
+    ],
+    "top_parts": [
+      [
+        "BG21_Body_Main",
+        530,
+        325
+      ],
+      [
+        "BG21_ArchLiner_RL",
+        103,
+        39
+      ],
+      [
+        "BG21_FenderFlare_RL",
+        93,
+        38
+      ],
+      [
+        "BG21_Exterior_Trim",
+        29,
+        25
+      ],
+      [
+        "BG21_Glass_Side_L",
+        16,
+        9
+      ]
+    ]
+  },
+  "near_LR_univ220_other_rot": {
+    "worst": 1422,
+    "pose": [
+      220,
+      0.0,
+      270
+    ],
+    "top_parts": [
+      [
+        "BG21_Body_Main",
+        873,
+        399
+      ],
+      [
+        "BG21_ArchLiner_RL",
+        296,
+        33
+      ],
+      [
+        "BG21_FenderFlare_RL",
+        253,
+        45
+      ]
+    ]
+  },
+  "far_RF_real80_tire_body": {
+    "worst": 279,
+    "pose": [
+      80,
+      0.381,
+      315
+    ],
+    "top_parts": [
+      [
+        "BG21_Body_Main",
+        177,
+        124
+      ],
+      [
+        "BG21_ArchLiner_FR",
+        53,
+        21
+      ],
+      [
+        "BG21_FenderFlare_FR",
+        49,
+        12
+      ]
+    ]
+  },
+  "far_RF_univ220_tire_body": {
+    "worst": 404,
+    "pose": [
+      220,
+      0.218,
+      180
+    ],
+    "top_parts": [
+      [
+        "BG21_Body_Main",
+        238,
+        147
+      ],
+      [
+        "BG21_FenderFlare_FR",
+        107,
+        63
+      ],
+      [
+        "BG21_ArchLiner_FR",
+        59,
+        24
+      ]
+    ]
+  },
+  "far_RF_univ220_other_rot": {
+    "worst": 1092,
+    "pose": [
+      220,
+      0.0,
+      90
+    ],
+    "top_parts": [
+      [
+        "BG21_Body_Main",
+        732,
+        286
+      ],
+      [
+        "BG21_FenderFlare_FR",
+        188,
+        41
+      ],
+      [
+        "BG21_ArchLiner_FR",
+        172,
+        13
+      ]
+    ]
+  },
+  "far_LF_real80_tire_body": {
+    "worst": 266,
+    "pose": [
+      80,
+      0.52,
+      0
+    ],
+    "top_parts": [
+      [
+        "BG21_Body_Main",
+        163,
+        106
+      ],
+      [
+        "BG21_ArchLiner_FL",
+        57,
+        23
+      ],
+      [
+        "BG21_FenderFlare_FL",
+        46,
+        16
+      ]
+    ]
+  },
+  "far_LF_univ220_tire_body": {
+    "worst": 398,
+    "pose": [
+      220,
+      0.26,
+      135
+    ],
+    "top_parts": [
+      [
+        "BG21_Body_Main",
+        237,
+        146
+      ],
+      [
+        "BG21_FenderFlare_FL",
+        116,
+        62
+      ],
+      [
+        "BG21_ArchLiner_FL",
+        45,
+        23
+      ]
+    ]
+  },
+  "far_LF_univ220_other_rot": {
+    "worst": 1118,
+    "pose": [
+      220,
+      0.0,
+      270
+    ],
+    "top_parts": [
+      [
+        "BG21_Body_Main",
+        757,
+        316
+      ],
+      [
+        "BG21_ArchLiner_FL",
+        185,
+        13
+      ],
+      [
+        "BG21_FenderFlare_FL",
+        176,
+        34
+      ]
+    ]
+  },
+  "far_RR_real80_tire_body": {
+    "worst": 203,
+    "pose": [
+      80,
+      0.0,
+      135
+    ],
+    "top_parts": [
+      [
+        "BG21_Body_Main",
+        107,
+        74
+      ],
+      [
+        "BG21_ArchLiner_RR",
+        62,
+        20
+      ],
+      [
+        "BG21_FenderFlare_RR",
+        34,
+        9
+      ]
+    ]
+  },
+  "far_RR_univ220_tire_body": {
+    "worst": 475,
+    "pose": [
+      220,
+      0.0,
+      180
+    ],
+    "top_parts": [
+      [
+        "BG21_Body_Main",
+        329,
+        202
+      ],
+      [
+        "BG21_FenderFlare_RR",
+        72,
+        30
+      ],
+      [
+        "BG21_ArchLiner_RR",
+        52,
+        17
+      ],
+      [
+        "BG21_Exterior_Trim",
+        11,
+        11
+      ],
+      [
+        "BG21_Glass_Side_R",
+        11,
+        5
+      ]
+    ]
+  },
+  "far_RR_univ220_other_rot": {
+    "worst": 934,
+    "pose": [
+      220,
+      0.0,
+      90
+    ],
+    "top_parts": [
+      [
+        "BG21_Body_Main",
+        581,
+        243
+      ],
+      [
+        "BG21_FenderFlare_RR",
+        180,
+        39
+      ],
+      [
+        "BG21_ArchLiner_RR",
+        173,
+        12
+      ]
+    ]
+  },
+  "far_LR_real80_tire_body": {
+    "worst": 217,
+    "pose": [
+      80,
+      0.0,
+      135
+    ],
+    "top_parts": [
+      [
+        "BG21_Body_Main",
+        125,
+        91
+      ],
+      [
+        "BG21_ArchLiner_RL",
+        62,
+        20
+      ],
+      [
+        "BG21_FenderFlare_RL",
+        30,
+        7
+      ]
+    ]
+  },
+  "far_LR_univ220_tire_body": {
+    "worst": 478,
+    "pose": [
+      220,
+      0.0,
+      90
+    ],
+    "top_parts": [
+      [
+        "BG21_Body_Main",
+        327,
+        211
+      ],
+      [
+        "BG21_FenderFlare_RL",
+        79,
+        29
+      ],
+      [
+        "BG21_ArchLiner_RL",
+        51,
+        16
+      ],
+      [
+        "BG21_Exterior_Trim",
+        11,
+        7
+      ],
+      [
+        "BG21_Glass_Side_L",
+        10,
+        5
+      ]
+    ]
+  },
+  "far_LR_univ220_other_rot": {
+    "worst": 935,
+    "pose": [
+      220,
+      0.0,
+      270
+    ],
+    "top_parts": [
+      [
+        "BG21_Body_Main",
+        581,
+        253
+      ],
+      [
+        "BG21_ArchLiner_RL",
+        178,
+        12
+      ],
+      [
+        "BG21_FenderFlare_RL",
+        176,
+        34
+      ]
+    ]
+  }
+}
