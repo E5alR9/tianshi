@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Render modest same-camera, same-light before/after comparisons for near & far."""
-import argparse, math, sys
+import argparse, sys
 from pathlib import Path
 import bpy
 from mathutils import Vector
@@ -51,10 +51,14 @@ def setup_scene():
     sc.render.threads = 4
     return sc, cam
 
-def render_views(blend_path: Path, out_dir: Path, prefix: str, views):
+def render_views(blend_path: Path, out_dir: Path, prefix: str, views, hide_glass_on=()):
     bpy.ops.wm.open_mainfile(filepath=str(blend_path))
     sc, cam = setup_scene()
     for name, loc, target, lens in views:
+        hide = name in hide_glass_on
+        for o in bpy.data.objects:
+            if o.type == "MESH" and (int(o.get("role", 0)) in (2, 4) or "roof" in o.name.lower()):
+                o.hide_render = hide
         cam.location = Vector(loc)
         cam.data.lens = lens
         cam.rotation_euler = (Vector(target) - cam.location).to_track_quat("-Z", "Y").to_euler()
@@ -72,15 +76,16 @@ def main():
 
     near_views = [
         ("3q", (4.5, -5.6, 2.0), (0.0, 0.0, 0.65), 55),
-        ("side", (7.4, 0.0, 0.95), (0.0, 0.0, 0.65), 70),
+        ("side", (7.4, 0.1, 0.85), (0.0, 0.1, 0.65), 48),
         ("rear_wheel", (2.15, 0.85, 0.52), (0.72, 1.38, 0.38), 55),
+        ("cabin", (0.0, 1.05, 1.65), (0.0, -0.35, 0.85), 35),
     ]
     far_views = [
         ("3q", (4.5, -5.6, 2.0), (0.0, 0.0, 0.65), 55),
-        ("side", (7.4, 0.0, 0.95), (0.0, 0.0, 0.65), 70),
+        ("side", (7.4, 0.1, 0.85), (0.0, 0.1, 0.65), 48),
     ]
-    render_views(a.before / "near.blend", a.tmp, "before_near", near_views)
-    render_views(a.after / "near.blend",  a.tmp, "after_near",  near_views)
+    render_views(a.before / "near.blend", a.tmp, "before_near", near_views, hide_glass_on=("cabin",))
+    render_views(a.after / "near.blend",  a.tmp, "after_near",  near_views, hide_glass_on=("cabin",))
     render_views(a.before / "far.blend",  a.tmp, "before_far",  far_views)
     render_views(a.after / "far.blend",   a.tmp, "after_far",   far_views)
 

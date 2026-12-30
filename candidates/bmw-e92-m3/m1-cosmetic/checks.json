@@ -5,15 +5,15 @@
       "opens": true,
       "mesh_objects": 523,
       "bytes": 7509348,
-      "sha256": "46213ed3aa735d418359a72cf68a713806b357dd054c12eb189f47a1fbb761bd"
+      "sha256": "07f4693af01d9bdebd3531cde9ee36684d20de559c6b597b0509ce3dee2b42d2"
     },
     "glb": {
-      "bytes": 1805288,
+      "bytes": 1805368,
       "meshes": 523,
       "materials": 17,
-      "sha256": "72067ddb4193fe6669cc28a553c513d50b61dc3378d51f2a9ef3cea33dcd1f0b"
+      "sha256": "b2af8f605353c207ebd98d24eea8866e5fb0cd4dea9d75ed404bfac068e4450a"
     },
-    "bin_sha256": "1bfc201f5c6b95528be64e1eb2eaabc06492afb5e6db888fc9cbc951044053f5",
+    "bin_sha256": "d6be8387886e256ea4115c0d32e05b787a70357082cd508f07f78dc036188e40",
     "header": [
       -1.3805,
       1.3805,
@@ -125,15 +125,15 @@
       "opens": true,
       "mesh_objects": 235,
       "bytes": 4520806,
-      "sha256": "24050ba37c9d29b43b534183ced0bbc91e8650124fb324439e20d6ab06de7e21"
+      "sha256": "3634add647f518cf076dffce16b68477c4eee7759eb0dec3081d5097d1934426"
     },
     "glb": {
-      "bytes": 1133076,
+      "bytes": 1133152,
       "meshes": 235,
       "materials": 17,
-      "sha256": "69e1cb470a214d7f75faa3d933ec1731dc002ce347602729af1ef12c4e34a761"
+      "sha256": "370eb1d5dcf4acd23f50d73013a227418a1a6ab3d7f9b3210ad3acae4474a86f"
     },
-    "bin_sha256": "ba771e28ac1ab42a3a72b4c23c2b4f4fc0e505549022876a6eb5d908f0220900",
+    "bin_sha256": "56e315db34ef352f943461715efa77b1c0adc89e7f9a47ecae953899cd56c685",
     "header": [
       -1.3805,
       1.3805,

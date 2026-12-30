@@ -13,11 +13,11 @@ OUT="$REPO/local-m1"
 PY="${PYTHON:-/usr/bin/python3}"
 export PYTHONDONTWRITEBYTECODE=1
 
-nice -n 15 blender -b --factory-startup --python "$ROOT/build_m1.py" -- --input "$INPUT" --output "$OUT"
+nice -n 15 blender -b --factory-startup --python-exit-code 1 --python "$ROOT/build_m1.py" -- --input "$INPUT" --output "$OUT"
 nice -n 15 "$PY" "$ROOT/verify_m1.py" --orig "$INPUT" --out "$OUT" --repo "$REPO" --report "$ROOT/checks.json"
 
 if [ "$RENDER" -eq 1 ]; then
   TMP="$OUT/render-tmp"
-  nice -n 15 blender -b --factory-startup --python "$ROOT/render_compare.py" -- --before "$INPUT" --after "$OUT" --tmp "$TMP"
+  nice -n 15 blender -b --factory-startup --python-exit-code 1 --python "$ROOT/render_compare.py" -- --before "$INPUT" --after "$OUT" --tmp "$TMP"
   nice -n 15 "$PY" "$ROOT/compose_compare.py" "$TMP" "$ROOT/renders"
 fi

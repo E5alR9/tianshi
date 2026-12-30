@@ -105,12 +105,14 @@ def fix_lr_names():
 def move_steering_to_plus_x():
     """Move steering wheel to +X (+370 mm, LHD driver side in engine coords) and add column/binnacle."""
     dx = 0.740  # -0.370 -> +0.370 m
+    dy = 0.280  # -0.360 -> -0.080 m (clear of dash rear face at -0.160 m)
     moved = 0
     for o in list(bpy.data.objects):
         if o.type != "MESH":
             continue
         if o.name.startswith("steering rim") or o.name.startswith("steering spoke"):
             o.location.x += dx
+            o.location.y += dy
             moved += 1
     assert moved == 4, f"Expected 4 steering objects, found {moved}"
 
@@ -123,7 +125,7 @@ def move_steering_to_plus_x():
     rot_x = Vector((1, 0, 0))
     from mathutils import Matrix
     bmesh.ops.rotate(bm, verts=bm.verts, cent=(0, 0, 0), matrix=Matrix.Rotation(math.pi / 2, 3, "X"))
-    bmesh.ops.translate(bm, verts=bm.verts, vec=(0.370, -0.354, 0.910))
+    bmesh.ops.translate(bm, verts=bm.verts, vec=(0.370, -0.085, 0.910))
     me = bpy.data.meshes.new("steering hub")
     bm.to_mesh(me); bm.free(); me.update()
     o = bpy.data.objects.new("steering hub", me)
@@ -138,7 +140,7 @@ def move_steering_to_plus_x():
         radius1=0.036, radius2=0.042, depth=0.140
     )
     bmesh.ops.rotate(bm, verts=bm.verts, cent=(0, 0, 0), matrix=Matrix.Rotation(math.pi / 2 + 0.22, 3, "X"))
-    bmesh.ops.translate(bm, verts=bm.verts, vec=(0.370, -0.415, 0.892))
+    bmesh.ops.translate(bm, verts=bm.verts, vec=(0.370, -0.165, 0.896))
     me = bpy.data.meshes.new("steering column")
     bm.to_mesh(me); bm.free(); me.update()
     o = bpy.data.objects.new("steering column", me)
@@ -152,7 +154,7 @@ def move_steering_to_plus_x():
     bmesh.ops.create_cube(bm, size=1.0)
     bmesh.ops.scale(bm, vec=(0.34, 0.22, 0.08), verts=bm.verts)
     bmesh.ops.bevel(bm, geom=bm.edges[:], offset=0.025, segments=2, affect="EDGES", clamp_overlap=True)
-    bmesh.ops.translate(bm, verts=bm.verts, vec=(0.370, -0.355, 0.975))
+    bmesh.ops.translate(bm, verts=bm.verts, vec=(0.370, -0.310, 0.975))
     me = bpy.data.meshes.new("LHD instrument binnacle")
     bm.to_mesh(me); bm.free(); me.update()
     o = bpy.data.objects.new("LHD instrument binnacle", me)
