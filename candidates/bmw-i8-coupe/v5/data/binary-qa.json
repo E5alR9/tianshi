@@ -1,0 +1,233 @@
+{
+  "near": {
+    "file": "BMW-i8-v5-near.bin",
+    "vertices": 38060,
+    "triangles": 49686,
+    "index_type": "uint16",
+    "bytes": 754856,
+    "sha256": "0957bdc1c79ee56eb29271e3362123613da3a06f94bfcebc4d4940ba0738226d",
+    "header_axles_m": [
+      1.4,
+      1.4
+    ],
+    "header_radius_m": 0.351125,
+    "physical_radii_m": [
+      0.3515,
+      0.35075
+    ],
+    "groups": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "roles": [
+      1,
+      2,
+      3,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      15,
+      16,
+      28
+    ],
+    "role12_present": true,
+    "role12_tris_by_group": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 140,
+      "6": 140,
+      "7": 140,
+      "8": 140
+    },
+    "role12_tris_calipers": 560,
+    "role12_tris_rotating_wheels": 0,
+    "registration_vertices": 8,
+    "registration_triangles": 4,
+    "zero_normals": 0,
+    "degenerate_tris": 0,
+    "bad_indices": 0,
+    "bounds_min_m": [
+      -1.04,
+      -2.3445,
+      0.0
+    ],
+    "bounds_max_m": [
+      1.04,
+      2.3445,
+      1.293
+    ],
+    "size_lwh_m": [
+      4.689,
+      2.08,
+      1.293
+    ],
+    "fleet_id": "\u5f85\u5206\u914d"
+  },
+  "mid": {
+    "file": "BMW-i8-v5-mid.bin",
+    "vertices": 32158,
+    "triangles": 40111,
+    "index_type": "uint16",
+    "bytes": 626582,
+    "sha256": "162681a83b1c9e0d84d6d90e3b862f96c3cfb1878143dc99f92894a5edd13c89",
+    "header_axles_m": [
+      1.4,
+      1.4
+    ],
+    "header_radius_m": 0.351125,
+    "physical_radii_m": [
+      0.3515,
+      0.35075
+    ],
+    "groups": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "roles": [
+      1,
+      2,
+      3,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      15,
+      16,
+      28
+    ],
+    "role12_present": true,
+    "role12_tris_by_group": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 108,
+      "6": 108,
+      "7": 108,
+      "8": 108
+    },
+    "role12_tris_calipers": 432,
+    "role12_tris_rotating_wheels": 0,
+    "registration_vertices": 8,
+    "registration_triangles": 4,
+    "zero_normals": 0,
+    "degenerate_tris": 0,
+    "bad_indices": 0,
+    "bounds_min_m": [
+      -1.04,
+      -2.3445,
+      0.0
+    ],
+    "bounds_max_m": [
+      1.04,
+      2.3445,
+      1.293
+    ],
+    "size_lwh_m": [
+      4.689,
+      2.08,
+      1.293
+    ],
+    "fleet_id": "\u5f85\u5206\u914d"
+  },
+  "far": {
+    "file": "BMW-i8-v5-far.bin",
+    "vertices": 22056,
+    "triangles": 28573,
+    "index_type": "uint16",
+    "bytes": 436130,
+    "sha256": "b8ea6994096e5bfc0113563a7fbc3da0cc15f9b8d83290948ceb41b766ef4c86",
+    "header_axles_m": [
+      1.4,
+      1.4
+    ],
+    "header_radius_m": 0.351125,
+    "physical_radii_m": [
+      0.3515,
+      0.35075
+    ],
+    "groups": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "roles": [
+      1,
+      2,
+      3,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      15,
+      16,
+      28
+    ],
+    "role12_present": true,
+    "role12_tris_by_group": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 76,
+      "6": 76,
+      "7": 76,
+      "8": 76
+    },
+    "role12_tris_calipers": 304,
+    "role12_tris_rotating_wheels": 0,
+    "registration_vertices": 8,
+    "registration_triangles": 4,
+    "zero_normals": 0,
+    "degenerate_tris": 0,
+    "bad_indices": 0,
+    "bounds_min_m": [
+      -1.04,
+      -2.3445,
+      0.0
+    ],
+    "bounds_max_m": [
+      1.04,
+      2.3445,
+      1.293
+    ],
+    "size_lwh_m": [
+      4.689,
+      2.08,
+      1.293
+    ],
+    "fleet_id": "\u5f85\u5206\u914d"
+  }
+}
