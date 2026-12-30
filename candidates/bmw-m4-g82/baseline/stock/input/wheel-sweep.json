@@ -1,0 +1,1664 @@
+{
+  "method": "Blender BVHTree.FromPolygons overlap on actual static body and tyre triangulated surfaces at 4 wheel positions. Discrete not continuous. Intersections are conservative technical base defects, not proof of vehicle collision behavior.",
+  "actualStaticTriangles": 258446,
+  "neutral": {
+    "cases": 4,
+    "clear": 4,
+    "intersections": 0,
+    "maxPairs": 0
+  },
+  "ordinaryTravel": {
+    "cases": 100,
+    "clear": 100,
+    "intersections": 0,
+    "maxPairs": 0
+  },
+  "stressFullTravel": {
+    "cases": 220,
+    "clear": 170,
+    "intersections": 50,
+    "maxPairs": 923
+  },
+  "records": [
+    {
+      "wheel": "FL",
+      "steerRadians": -0.52,
+      "bumpMetres": -0.22,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.52,
+      "bumpMetres": -0.165,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.52,
+      "bumpMetres": -0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.52,
+      "bumpMetres": -0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.52,
+      "bumpMetres": -0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.52,
+      "bumpMetres": 0,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.52,
+      "bumpMetres": 0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.52,
+      "bumpMetres": 0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.52,
+      "bumpMetres": 0.11,
+      "trianglePairs": 12,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 12
+      }
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.52,
+      "bumpMetres": 0.165,
+      "trianglePairs": 347,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 347
+      }
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.52,
+      "bumpMetres": 0.22,
+      "trianglePairs": 793,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 793
+      }
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.39,
+      "bumpMetres": -0.22,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.39,
+      "bumpMetres": -0.165,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.39,
+      "bumpMetres": -0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.39,
+      "bumpMetres": -0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.39,
+      "bumpMetres": -0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.39,
+      "bumpMetres": 0,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.39,
+      "bumpMetres": 0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.39,
+      "bumpMetres": 0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.39,
+      "bumpMetres": 0.11,
+      "trianglePairs": 14,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 14
+      }
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.39,
+      "bumpMetres": 0.165,
+      "trianglePairs": 342,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 342
+      }
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.39,
+      "bumpMetres": 0.22,
+      "trianglePairs": 867,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 867
+      }
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.26,
+      "bumpMetres": -0.22,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.26,
+      "bumpMetres": -0.165,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.26,
+      "bumpMetres": -0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.26,
+      "bumpMetres": -0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.26,
+      "bumpMetres": -0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.26,
+      "bumpMetres": 0,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.26,
+      "bumpMetres": 0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.26,
+      "bumpMetres": 0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.26,
+      "bumpMetres": 0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.26,
+      "bumpMetres": 0.165,
+      "trianglePairs": 360,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 360
+      }
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.26,
+      "bumpMetres": 0.22,
+      "trianglePairs": 843,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 843
+      }
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.13,
+      "bumpMetres": -0.22,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.13,
+      "bumpMetres": -0.165,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.13,
+      "bumpMetres": -0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.13,
+      "bumpMetres": -0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.13,
+      "bumpMetres": -0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.13,
+      "bumpMetres": 0,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.13,
+      "bumpMetres": 0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.13,
+      "bumpMetres": 0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.13,
+      "bumpMetres": 0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.13,
+      "bumpMetres": 0.165,
+      "trianglePairs": 409,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 409
+      }
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.13,
+      "bumpMetres": 0.22,
+      "trianglePairs": 879,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 879
+      }
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0,
+      "bumpMetres": -0.22,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0,
+      "bumpMetres": -0.165,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0,
+      "bumpMetres": -0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0,
+      "bumpMetres": -0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0,
+      "bumpMetres": -0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0,
+      "bumpMetres": 0,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0,
+      "bumpMetres": 0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0,
+      "bumpMetres": 0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0,
+      "bumpMetres": 0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0,
+      "bumpMetres": 0.165,
+      "trianglePairs": 438,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 438
+      }
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0,
+      "bumpMetres": 0.22,
+      "trianglePairs": 842,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 842
+      }
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.13,
+      "bumpMetres": -0.22,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.13,
+      "bumpMetres": -0.165,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.13,
+      "bumpMetres": -0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.13,
+      "bumpMetres": -0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.13,
+      "bumpMetres": -0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.13,
+      "bumpMetres": 0,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.13,
+      "bumpMetres": 0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.13,
+      "bumpMetres": 0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.13,
+      "bumpMetres": 0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.13,
+      "bumpMetres": 0.165,
+      "trianglePairs": 447,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 447
+      }
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.13,
+      "bumpMetres": 0.22,
+      "trianglePairs": 888,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 888
+      }
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.26,
+      "bumpMetres": -0.22,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.26,
+      "bumpMetres": -0.165,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.26,
+      "bumpMetres": -0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.26,
+      "bumpMetres": -0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.26,
+      "bumpMetres": -0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.26,
+      "bumpMetres": 0,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.26,
+      "bumpMetres": 0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.26,
+      "bumpMetres": 0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.26,
+      "bumpMetres": 0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.26,
+      "bumpMetres": 0.165,
+      "trianglePairs": 388,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 388
+      }
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.26,
+      "bumpMetres": 0.22,
+      "trianglePairs": 848,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 848
+      }
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.39,
+      "bumpMetres": -0.22,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.39,
+      "bumpMetres": -0.165,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.39,
+      "bumpMetres": -0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.39,
+      "bumpMetres": -0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.39,
+      "bumpMetres": -0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.39,
+      "bumpMetres": 0,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.39,
+      "bumpMetres": 0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.39,
+      "bumpMetres": 0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.39,
+      "bumpMetres": 0.11,
+      "trianglePairs": 8,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 8
+      }
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.39,
+      "bumpMetres": 0.165,
+      "trianglePairs": 400,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 400
+      }
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.39,
+      "bumpMetres": 0.22,
+      "trianglePairs": 923,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 923
+      }
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.52,
+      "bumpMetres": -0.22,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.52,
+      "bumpMetres": -0.165,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.52,
+      "bumpMetres": -0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.52,
+      "bumpMetres": -0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.52,
+      "bumpMetres": -0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.52,
+      "bumpMetres": 0,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.52,
+      "bumpMetres": 0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.52,
+      "bumpMetres": 0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.52,
+      "bumpMetres": 0.11,
+      "trianglePairs": 18,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 18
+      }
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.52,
+      "bumpMetres": 0.165,
+      "trianglePairs": 403,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 403
+      }
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.52,
+      "bumpMetres": 0.22,
+      "trianglePairs": 906,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 906
+      }
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.52,
+      "bumpMetres": -0.22,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.52,
+      "bumpMetres": -0.165,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.52,
+      "bumpMetres": -0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.52,
+      "bumpMetres": -0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.52,
+      "bumpMetres": -0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.52,
+      "bumpMetres": 0,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.52,
+      "bumpMetres": 0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.52,
+      "bumpMetres": 0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.52,
+      "bumpMetres": 0.11,
+      "trianglePairs": 18,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 18
+      }
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.52,
+      "bumpMetres": 0.165,
+      "trianglePairs": 382,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 382
+      }
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.52,
+      "bumpMetres": 0.22,
+      "trianglePairs": 870,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 870
+      }
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.39,
+      "bumpMetres": -0.22,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.39,
+      "bumpMetres": -0.165,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.39,
+      "bumpMetres": -0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.39,
+      "bumpMetres": -0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.39,
+      "bumpMetres": -0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.39,
+      "bumpMetres": 0,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.39,
+      "bumpMetres": 0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.39,
+      "bumpMetres": 0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.39,
+      "bumpMetres": 0.11,
+      "trianglePairs": 8,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 8
+      }
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.39,
+      "bumpMetres": 0.165,
+      "trianglePairs": 372,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 372
+      }
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.39,
+      "bumpMetres": 0.22,
+      "trianglePairs": 889,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 889
+      }
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.26,
+      "bumpMetres": -0.22,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.26,
+      "bumpMetres": -0.165,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.26,
+      "bumpMetres": -0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.26,
+      "bumpMetres": -0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.26,
+      "bumpMetres": -0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.26,
+      "bumpMetres": 0,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.26,
+      "bumpMetres": 0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.26,
+      "bumpMetres": 0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.26,
+      "bumpMetres": 0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.26,
+      "bumpMetres": 0.165,
+      "trianglePairs": 380,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 380
+      }
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.26,
+      "bumpMetres": 0.22,
+      "trianglePairs": 849,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 849
+      }
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.13,
+      "bumpMetres": -0.22,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.13,
+      "bumpMetres": -0.165,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.13,
+      "bumpMetres": -0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.13,
+      "bumpMetres": -0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.13,
+      "bumpMetres": -0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.13,
+      "bumpMetres": 0,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.13,
+      "bumpMetres": 0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.13,
+      "bumpMetres": 0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.13,
+      "bumpMetres": 0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.13,
+      "bumpMetres": 0.165,
+      "trianglePairs": 426,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 426
+      }
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.13,
+      "bumpMetres": 0.22,
+      "trianglePairs": 892,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 892
+      }
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0,
+      "bumpMetres": -0.22,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0,
+      "bumpMetres": -0.165,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0,
+      "bumpMetres": -0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0,
+      "bumpMetres": -0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0,
+      "bumpMetres": -0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0,
+      "bumpMetres": 0,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0,
+      "bumpMetres": 0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0,
+      "bumpMetres": 0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0,
+      "bumpMetres": 0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0,
+      "bumpMetres": 0.165,
+      "trianglePairs": 437,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 437
+      }
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0,
+      "bumpMetres": 0.22,
+      "trianglePairs": 830,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 830
+      }
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.13,
+      "bumpMetres": -0.22,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.13,
+      "bumpMetres": -0.165,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.13,
+      "bumpMetres": -0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.13,
+      "bumpMetres": -0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.13,
+      "bumpMetres": -0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.13,
+      "bumpMetres": 0,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.13,
+      "bumpMetres": 0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.13,
+      "bumpMetres": 0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.13,
+      "bumpMetres": 0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.13,
+      "bumpMetres": 0.165,
+      "trianglePairs": 418,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 418
+      }
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.13,
+      "bumpMetres": 0.22,
+      "trianglePairs": 879,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 879
+      }
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.26,
+      "bumpMetres": -0.22,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.26,
+      "bumpMetres": -0.165,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.26,
+      "bumpMetres": -0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.26,
+      "bumpMetres": -0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.26,
+      "bumpMetres": -0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.26,
+      "bumpMetres": 0,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.26,
+      "bumpMetres": 0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.26,
+      "bumpMetres": 0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.26,
+      "bumpMetres": 0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.26,
+      "bumpMetres": 0.165,
+      "trianglePairs": 363,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 363
+      }
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.26,
+      "bumpMetres": 0.22,
+      "trianglePairs": 866,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 866
+      }
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.39,
+      "bumpMetres": -0.22,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.39,
+      "bumpMetres": -0.165,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.39,
+      "bumpMetres": -0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.39,
+      "bumpMetres": -0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.39,
+      "bumpMetres": -0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.39,
+      "bumpMetres": 0,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.39,
+      "bumpMetres": 0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.39,
+      "bumpMetres": 0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.39,
+      "bumpMetres": 0.11,
+      "trianglePairs": 8,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 8
+      }
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.39,
+      "bumpMetres": 0.165,
+      "trianglePairs": 371,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 371
+      }
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.39,
+      "bumpMetres": 0.22,
+      "trianglePairs": 891,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 891
+      }
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.52,
+      "bumpMetres": -0.22,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.52,
+      "bumpMetres": -0.165,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.52,
+      "bumpMetres": -0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.52,
+      "bumpMetres": -0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.52,
+      "bumpMetres": -0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.52,
+      "bumpMetres": 0,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.52,
+      "bumpMetres": 0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.52,
+      "bumpMetres": 0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.52,
+      "bumpMetres": 0.11,
+      "trianglePairs": 18,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 18
+      }
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.52,
+      "bumpMetres": 0.165,
+      "trianglePairs": 374,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 374
+      }
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.52,
+      "bumpMetres": 0.22,
+      "trianglePairs": 834,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 834
+      }
+    },
+    {
+      "wheel": "RL",
+      "steerRadians": 0,
+      "bumpMetres": -0.22,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "RL",
+      "steerRadians": 0,
+      "bumpMetres": -0.165,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "RL",
+      "steerRadians": 0,
+      "bumpMetres": -0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "RL",
+      "steerRadians": 0,
+      "bumpMetres": -0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "RL",
+      "steerRadians": 0,
+      "bumpMetres": -0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "RL",
+      "steerRadians": 0,
+      "bumpMetres": 0,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "RL",
+      "steerRadians": 0,
+      "bumpMetres": 0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "RL",
+      "steerRadians": 0,
+      "bumpMetres": 0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "RL",
+      "steerRadians": 0,
+      "bumpMetres": 0.11,
+      "trianglePairs": 244,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 244
+      }
+    },
+    {
+      "wheel": "RL",
+      "steerRadians": 0,
+      "bumpMetres": 0.165,
+      "trianglePairs": 528,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 528
+      }
+    },
+    {
+      "wheel": "RL",
+      "steerRadians": 0,
+      "bumpMetres": 0.22,
+      "trianglePairs": 668,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 668
+      }
+    },
+    {
+      "wheel": "RR",
+      "steerRadians": 0,
+      "bumpMetres": -0.22,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "RR",
+      "steerRadians": 0,
+      "bumpMetres": -0.165,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "RR",
+      "steerRadians": 0,
+      "bumpMetres": -0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "RR",
+      "steerRadians": 0,
+      "bumpMetres": -0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "RR",
+      "steerRadians": 0,
+      "bumpMetres": -0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "RR",
+      "steerRadians": 0,
+      "bumpMetres": 0,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "RR",
+      "steerRadians": 0,
+      "bumpMetres": 0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "RR",
+      "steerRadians": 0,
+      "bumpMetres": 0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "RR",
+      "steerRadians": 0,
+      "bumpMetres": 0.11,
+      "trianglePairs": 258,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 258
+      }
+    },
+    {
+      "wheel": "RR",
+      "steerRadians": 0,
+      "bumpMetres": 0.165,
+      "trianglePairs": 527,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 527
+      }
+    },
+    {
+      "wheel": "RR",
+      "steerRadians": 0,
+      "bumpMetres": 0.22,
+      "trianglePairs": 671,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 671
+      }
+    }
+  ]
+}

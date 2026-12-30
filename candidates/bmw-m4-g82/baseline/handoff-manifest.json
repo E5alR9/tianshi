@@ -1,0 +1,214 @@
+{
+  "build.py": {
+    "bytes": 32249,
+    "sha256": "669509aab3590d2f9dd466c5ba05f59074321aed3e8baea3e5790b711b5dbcab"
+  },
+  "finalize.py": {
+    "bytes": 1489,
+    "sha256": "23b1f5c04cb77460dfa13fb614c72ac47fbf40967ae807cef4bda5cca0d7731c"
+  },
+  "mesh_format.py": {
+    "bytes": 1857,
+    "sha256": "7b9fab8b5d2ae537579338d876fb9666e6884c5a8e4ea7308fccf463750485d9"
+  },
+  "README.md": {
+    "bytes": 7241,
+    "sha256": "6355e526fc65513ef9ef575d43f64f61c4348d1a103a87587cadf93998d90a0e"
+  },
+  "repair-winding.py": {
+    "bytes": 1124,
+    "sha256": "152613c28832fdf195e0fe9c6ccd5933201f5bdda4fb2bb36bd02da12316883a"
+  },
+  "stock/binary-QA.json": {
+    "bytes": 5825,
+    "sha256": "2d65fdfa849b56947d63bbb2dd74ad4769eb11be34bac9ebe43af6d4314e31ab"
+  },
+  "stock/BLEND-geometry-check.json": {
+    "bytes": 2809,
+    "sha256": "979e4d3f4d2cfafccb7b1bf26b6db7e38c6e402cfe6f3411c011969031867063"
+  },
+  "stock/brake-spin.json": {
+    "bytes": 24855,
+    "sha256": "0cc74c53f5a26916f2d2f05c7d19a86daf5776f7730ace5537572c7744faa731"
+  },
+  "stock/brake-spin.py": {
+    "bytes": 1239,
+    "sha256": "1af66a8b9059f0ba0eaf3c7dec5c37e4ffe7f633eb5a9a92a635d954c01c6857"
+  },
+  "stock/check-rig.py": {
+    "bytes": 1590,
+    "sha256": "8b54827809f4dbedd6c82c7760fd1f4b411831f763831bde8076b96e23469138"
+  },
+  "stock/cinema-g82.bin": {
+    "bytes": 6396188,
+    "sha256": "3d78e3ad3fb452c68e9b680f8be152113b9cac4d4a93e9351e94e79f2f7329d0"
+  },
+  "stock/contact.jpg": {
+    "bytes": 84635,
+    "sha256": "4cbef5f98b84d7f6f075f687b9e2646f56501bf51c7f00856f3778e8c18a5168"
+  },
+  "stock/far-g82.bin": {
+    "bytes": 251378,
+    "sha256": "e428b216eef97dc1821e6ffa587d63e75e037bc2502eab9cf8e168d1c7cb169e"
+  },
+  "stock/front.png": {
+    "bytes": 347300,
+    "sha256": "f9c0279991539d31ee5622fb588d2b21f16d0eb02cf558525eee2165a7c7c2de"
+  },
+  "stock/G82-original.blend": {
+    "bytes": 15095784,
+    "sha256": "ae2dace9acd9ec721041605a8d6caeaa377ea0ddb41e92c846f928a5a516bb21"
+  },
+  "stock/G82-original.glb": {
+    "bytes": 6478776,
+    "sha256": "3a64b6b3e28653672155b41ac5e5640fb3c0a8a78dd5795b87939802540ba883"
+  },
+  "stock/geometry-stats.json": {
+    "bytes": 362,
+    "sha256": "0bd679496f290632d1e1007fb61bc63288dccb9041024874580ae807384c4957"
+  },
+  "stock/near-g82.bin": {
+    "bytes": 1283240,
+    "sha256": "76c60299165c893ac021551577397703cd35f550d8015909c505a9701262f68a"
+  },
+  "stock/physics-candidate.json": {
+    "bytes": 46018,
+    "sha256": "40694a1e788cbdda4fd310c56270ba74411be8cf3b1ef46e2c25b0c22a965d08"
+  },
+  "stock/qa.py": {
+    "bytes": 3659,
+    "sha256": "179a2150c3b35e4b177a814aa364c378d25a698b58fe091a164a36c3d40c8275"
+  },
+  "stock/rear.png": {
+    "bytes": 337566,
+    "sha256": "cb8101791dab7d697026e926e0bc52e9bd0cafe1ce6925ffdd68b448a94ce4c0"
+  },
+  "stock/render.py": {
+    "bytes": 2236,
+    "sha256": "64f8daebfa566c1860a1ce5061ebec15e0087ebae01a0a6071fdf5bb164df310"
+  },
+  "stock/rig-g82.json": {
+    "bytes": 1905,
+    "sha256": "e3d1e34c8905dc1f7f95db493107a70731701b1fe2b323643a36626e6a34d92a"
+  },
+  "stock/rig-hierarchy-QA.json": {
+    "bytes": 1906,
+    "sha256": "66b5e7b37bc93d212b8cc107ab525117f87496fb8b2b9ba12a9ecdf3f44d098a"
+  },
+  "stock/side.png": {
+    "bytes": 334532,
+    "sha256": "20c526f1e7e7db0322e5b005a11a4f0572ff4103f302c03781e40f34f41f6ffa"
+  },
+  "stock/sweep.py": {
+    "bytes": 2632,
+    "sha256": "545ae80585912482d64a36578dd362198b77cb6298545f02088b49ba6041dcf3"
+  },
+  "stock/top.png": {
+    "bytes": 346231,
+    "sha256": "b3607ec787093ad4c03a87a35c6d4b510bde6bc385ce450d7e7e1942cafe2eda"
+  },
+  "stock/wheel-sweep.json": {
+    "bytes": 35330,
+    "sha256": "e9ca0aa8186f067781d0dfc5b0999a696f3ad7182791ff022f759e1e708c5198"
+  },
+  "stock/winding-quantized-repair.json": {
+    "bytes": 181,
+    "sha256": "7a4cce5de5b727dacd6b7fda3e78bb854f38e063a5bbfef96f3daa25b5741c44"
+  },
+  "widebody/binary-QA.json": {
+    "bytes": 5999,
+    "sha256": "fdaf73025e0b2c0729ad6eaa9a4737c67d912acce5e85b82ba005a349ea9a355"
+  },
+  "widebody/BLEND-geometry-check.json": {
+    "bytes": 2934,
+    "sha256": "c720138170f34b70efbe2a17ac19e41f9f0c0838a38810c7bb24c98f677c8905"
+  },
+  "widebody/brake-spin.json": {
+    "bytes": 24663,
+    "sha256": "0be89196c215e6db1cf4e4434cbf68cecad43d331cdce5cfca774463c447d9be"
+  },
+  "widebody/brake-spin.py": {
+    "bytes": 1239,
+    "sha256": "1af66a8b9059f0ba0eaf3c7dec5c37e4ffe7f633eb5a9a92a635d954c01c6857"
+  },
+  "widebody/check-rig.py": {
+    "bytes": 1584,
+    "sha256": "33e4d2b71cca6c7e28b0266d8676ba9c39d2f728e1e09d5a3460af4c987c3f25"
+  },
+  "widebody/cinema-g82.bin": {
+    "bytes": 6799496,
+    "sha256": "605ee6a30b2c26b89b2a59d8ff5b4b808328ecfe784eb0b2a94151bfe7fb029f"
+  },
+  "widebody/contact.jpg": {
+    "bytes": 89054,
+    "sha256": "bdde2ed520973b3076f16f49240417b96efadcdcf5bdf0e2ecdfd6852135da47"
+  },
+  "widebody/far-g82.bin": {
+    "bytes": 260738,
+    "sha256": "13c876baaecfd10325db1ccac865219d17030fd1715d612882f2806cd98dab82"
+  },
+  "widebody/front.png": {
+    "bytes": 355127,
+    "sha256": "8e8dd59cf7c3333144d894ec6bf9fb996b1180aca9144887e9222c044b1dfb17"
+  },
+  "widebody/G82-original.blend": {
+    "bytes": 15876360,
+    "sha256": "05925498d399580f31c83110d8f3c11709d46fbad0fe06a57bcb29a3f8c0c60d"
+  },
+  "widebody/G82-original.glb": {
+    "bytes": 6880188,
+    "sha256": "ad8e58f6f0f11874b959c53d7f976f93e9901d8cf9b4b9a81cd4ec39c21e4655"
+  },
+  "widebody/geometry-stats.json": {
+    "bytes": 362,
+    "sha256": "634c4afc5ef0f7ac39f47080168bd05f9c211a7e2a4e3cdb892bfa14148f7d2a"
+  },
+  "widebody/near-g82.bin": {
+    "bytes": 1364948,
+    "sha256": "b93e9f70eb89fe97da6d8a03ba6bf3be3e93a8974b7bf94edef32c3b4f9509be"
+  },
+  "widebody/physics-candidate.json": {
+    "bytes": 38575,
+    "sha256": "2b549ac1022c7a1cd9dfb49eadf5163c394d4c009e42a271fea1850a3c045385"
+  },
+  "widebody/qa.py": {
+    "bytes": 3663,
+    "sha256": "43bbc5fff41615009d812193a0909f99d8f9acd09175d983ba8e034834d095fd"
+  },
+  "widebody/rear.png": {
+    "bytes": 341890,
+    "sha256": "4334c6d0f5b29b55feb422d1f34059611801ccbe1933c420c1499ffcb2a15462"
+  },
+  "widebody/render.py": {
+    "bytes": 2236,
+    "sha256": "64f8daebfa566c1860a1ce5061ebec15e0087ebae01a0a6071fdf5bb164df310"
+  },
+  "widebody/rig-g82.json": {
+    "bytes": 2010,
+    "sha256": "bf9fd840a9ec8cdf99e57f158e005694a60c29bae1d9ca2400f7ba71e1d5b5db"
+  },
+  "widebody/rig-hierarchy-QA.json": {
+    "bytes": 1892,
+    "sha256": "183a49dc33885b25ebb6335559d4e52f954ec65dc6b888c64b95e56fae524fed"
+  },
+  "widebody/side.png": {
+    "bytes": 342452,
+    "sha256": "b9782f7d59e113a40507493e44e342fe37797a1ad9f61068c651a3ff7971b78a"
+  },
+  "widebody/sweep.py": {
+    "bytes": 2632,
+    "sha256": "545ae80585912482d64a36578dd362198b77cb6298545f02088b49ba6041dcf3"
+  },
+  "widebody/top.png": {
+    "bytes": 353497,
+    "sha256": "1de8c1e29885914760f329480b4e4c64f85c0ea76d1cb1901beef9c47563cd14"
+  },
+  "widebody/wheel-sweep.json": {
+    "bytes": 37387,
+    "sha256": "ba062993db2b88fa074eeee6c7c80e3a1f2d5b37ecab0f263313139307fc13e2"
+  },
+  "widebody/winding-quantized-repair.json": {
+    "bytes": 181,
+    "sha256": "7a4cce5de5b727dacd6b7fda3e78bb854f38e063a5bbfef96f3daa25b5741c44"
+  }
+}

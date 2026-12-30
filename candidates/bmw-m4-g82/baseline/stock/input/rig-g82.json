@@ -1,0 +1,93 @@
+{
+  "bounds": [
+    [
+      -1.0357574820518494,
+      -2.397491788864136,
+      0.0
+    ],
+    [
+      1.0360830757353041,
+      2.410850763320923,
+      1.3932507435480754
+    ]
+  ],
+  "axles": [
+    1.537,
+    1.3200000000000003,
+    0.338525
+  ],
+  "wheels": [
+    {
+      "group": 1,
+      "caliperGroup": 5,
+      "center": [
+        -0.8085,
+        -1.537,
+        0.33755
+      ],
+      "radius": 0.33755,
+      "width": 0.275,
+      "rimRadius": 0.2413,
+      "rotorDiameter": 0.38,
+      "steerable": true,
+      "steerRadians": 0.52,
+      "hub": "Hub suspension FL",
+      "knuckle": "Steer knuckle FL",
+      "spin": "Spin FL"
+    },
+    {
+      "group": 2,
+      "caliperGroup": 6,
+      "center": [
+        0.8085,
+        -1.537,
+        0.33755
+      ],
+      "radius": 0.33755,
+      "width": 0.275,
+      "rimRadius": 0.2413,
+      "rotorDiameter": 0.38,
+      "steerable": true,
+      "steerRadians": 0.52,
+      "hub": "Hub suspension FR",
+      "knuckle": "Steer knuckle FR",
+      "spin": "Spin FR"
+    },
+    {
+      "group": 3,
+      "caliperGroup": 7,
+      "center": [
+        -0.8025,
+        1.3200000000000003,
+        0.3395
+      ],
+      "radius": 0.3395,
+      "width": 0.285,
+      "rimRadius": 0.254,
+      "rotorDiameter": 0.37,
+      "steerable": false,
+      "steerRadians": 0,
+      "hub": "Hub suspension RL",
+      "knuckle": "Steer knuckle RL",
+      "spin": "Spin RL"
+    },
+    {
+      "group": 4,
+      "caliperGroup": 8,
+      "center": [
+        0.8025,
+        1.3200000000000003,
+        0.3395
+      ],
+      "radius": 0.3395,
+      "width": 0.285,
+      "rimRadius": 0.254,
+      "rotorDiameter": 0.37,
+      "steerable": false,
+      "steerRadians": 0,
+      "hub": "Hub suspension RR",
+      "knuckle": "Steer knuckle RR",
+      "spin": "Spin RR"
+    }
+  ]
+}

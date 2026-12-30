@@ -1,0 +1,239 @@
+{
+  "near": {
+    "vertices": 58295,
+    "triangles": 110898,
+    "indexBytes": 2,
+    "axles": [
+      1.5369999408721924,
+      1.3200000524520874,
+      0.34850001335144043
+    ],
+    "zeroArea": 0,
+    "plateVertices": 4,
+    "groupVertices": {
+      "0": 49156,
+      "1": 2152,
+      "2": 2145,
+      "3": 2309,
+      "4": 2303,
+      "5": 68,
+      "6": 68,
+      "7": 47,
+      "8": 47
+    },
+    "normalOppositeAllCorners": 0,
+    "wheels": [
+      {
+        "group": 1,
+        "caliperGroup": 5,
+        "actualMaxRadius": 0.34554572779879666,
+        "nominalRadius": 0.34550000000000003,
+        "actualTyreWidth": 0.30499999999999994,
+        "nominalWidth": 0.305,
+        "rotorVerticesMaterial6": 195,
+        "caliperVertices": 68
+      },
+      {
+        "group": 2,
+        "caliperGroup": 6,
+        "actualMaxRadius": 0.34554572779879666,
+        "nominalRadius": 0.34550000000000003,
+        "actualTyreWidth": 0.30499999999999994,
+        "nominalWidth": 0.305,
+        "rotorVerticesMaterial6": 195,
+        "caliperVertices": 68
+      },
+      {
+        "group": 3,
+        "caliperGroup": 7,
+        "actualMaxRadius": 0.35153982704666653,
+        "nominalRadius": 0.35150000000000003,
+        "actualTyreWidth": 0.32500000000000007,
+        "nominalWidth": 0.325,
+        "rotorVerticesMaterial6": 168,
+        "caliperVertices": 47
+      },
+      {
+        "group": 4,
+        "caliperGroup": 8,
+        "actualMaxRadius": 0.35153982704666653,
+        "nominalRadius": 0.35150000000000003,
+        "actualTyreWidth": 0.32500000000000007,
+        "nominalWidth": 0.325,
+        "rotorVerticesMaterial6": 168,
+        "caliperVertices": 47
+      }
+    ],
+    "bounds": [
+      [
+        -1.0647,
+        -2.442,
+        0.0
+      ],
+      [
+        1.0647,
+        2.4109,
+        1.3933
+      ]
+    ],
+    "sha256": "b93e9f70eb89fe97da6d8a03ba6bf3be3e93a8974b7bf94edef32c3b4f9509be"
+  },
+  "far": {
+    "vertices": 11420,
+    "triangles": 20613,
+    "indexBytes": 2,
+    "axles": [
+      1.5369999408721924,
+      1.3200000524520874,
+      0.34850001335144043
+    ],
+    "zeroArea": 0,
+    "plateVertices": 4,
+    "groupVertices": {
+      "0": 9513,
+      "1": 459,
+      "2": 456,
+      "3": 480,
+      "4": 480,
+      "5": 8,
+      "6": 8,
+      "7": 8,
+      "8": 8
+    },
+    "normalOppositeAllCorners": 0,
+    "wheels": [
+      {
+        "group": 1,
+        "caliperGroup": 5,
+        "actualMaxRadius": 0.34554572779879666,
+        "nominalRadius": 0.34550000000000003,
+        "actualTyreWidth": 0.30499999999999994,
+        "nominalWidth": 0.305,
+        "rotorVerticesMaterial6": 31,
+        "caliperVertices": 8
+      },
+      {
+        "group": 2,
+        "caliperGroup": 6,
+        "actualMaxRadius": 0.34554572779879666,
+        "nominalRadius": 0.34550000000000003,
+        "actualTyreWidth": 0.30499999999999994,
+        "nominalWidth": 0.305,
+        "rotorVerticesMaterial6": 31,
+        "caliperVertices": 8
+      },
+      {
+        "group": 3,
+        "caliperGroup": 7,
+        "actualMaxRadius": 0.35152361229368395,
+        "nominalRadius": 0.35150000000000003,
+        "actualTyreWidth": 0.32500000000000007,
+        "nominalWidth": 0.325,
+        "rotorVerticesMaterial6": 56,
+        "caliperVertices": 8
+      },
+      {
+        "group": 4,
+        "caliperGroup": 8,
+        "actualMaxRadius": 0.35152361229368395,
+        "nominalRadius": 0.35150000000000003,
+        "actualTyreWidth": 0.32500000000000007,
+        "nominalWidth": 0.325,
+        "rotorVerticesMaterial6": 56,
+        "caliperVertices": 8
+      }
+    ],
+    "bounds": [
+      [
+        -1.0618,
+        -2.4101,
+        0.0004
+      ],
+      [
+        1.0618,
+        2.4109,
+        1.3913
+      ]
+    ],
+    "sha256": "13c876baaecfd10325db1ccac865219d17030fd1715d612882f2806cd98dab82"
+  },
+  "cinema": {
+    "vertices": 202731,
+    "triangles": 363892,
+    "indexBytes": 4,
+    "axles": [
+      1.5369999408721924,
+      1.3200000524520874,
+      0.34850001335144043
+    ],
+    "zeroArea": 0,
+    "plateVertices": 4,
+    "groupVertices": {
+      "0": 149505,
+      "1": 10182,
+      "2": 10182,
+      "3": 10182,
+      "4": 10182,
+      "5": 4695,
+      "6": 4697,
+      "7": 1553,
+      "8": 1553
+    },
+    "normalOppositeAllCorners": 0,
+    "wheels": [
+      {
+        "group": 1,
+        "caliperGroup": 5,
+        "actualMaxRadius": 0.34554572779879666,
+        "nominalRadius": 0.34550000000000003,
+        "actualTyreWidth": 0.30499999999999994,
+        "nominalWidth": 0.305,
+        "rotorVerticesMaterial6": 1174,
+        "caliperVertices": 4695
+      },
+      {
+        "group": 2,
+        "caliperGroup": 6,
+        "actualMaxRadius": 0.34554572779879666,
+        "nominalRadius": 0.34550000000000003,
+        "actualTyreWidth": 0.30499999999999994,
+        "nominalWidth": 0.305,
+        "rotorVerticesMaterial6": 1174,
+        "caliperVertices": 4697
+      },
+      {
+        "group": 3,
+        "caliperGroup": 7,
+        "actualMaxRadius": 0.35153982704666653,
+        "nominalRadius": 0.35150000000000003,
+        "actualTyreWidth": 0.32500000000000007,
+        "nominalWidth": 0.325,
+        "rotorVerticesMaterial6": 1174,
+        "caliperVertices": 1553
+      },
+      {
+        "group": 4,
+        "caliperGroup": 8,
+        "actualMaxRadius": 0.35153982704666653,
+        "nominalRadius": 0.35150000000000003,
+        "actualTyreWidth": 0.32500000000000007,
+        "nominalWidth": 0.325,
+        "rotorVerticesMaterial6": 1174,
+        "caliperVertices": 1553
+      }
+    ],
+    "bounds": [
+      [
+        -1.0669,
+        -2.442,
+        -0.0007
+      ],
+      [
+        1.0669,
+        2.4109,
+        1.3966
+      ]
+    ],
+    "sha256": "605ee6a30b2c26b89b2a59d8ff5b4b808328ecfe784eb0b2a94151bfe7fb029f"
+  }
+}

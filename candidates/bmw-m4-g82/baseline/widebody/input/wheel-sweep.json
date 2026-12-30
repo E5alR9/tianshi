@@ -1,0 +1,1684 @@
+{
+  "method": "Blender BVHTree.FromPolygons overlap on actual static body and tyre triangulated surfaces at 4 wheel positions. Discrete not continuous. Intersections are conservative technical base defects, not proof of vehicle collision behavior.",
+  "actualStaticTriangles": 278698,
+  "neutral": {
+    "cases": 4,
+    "clear": 4,
+    "intersections": 0,
+    "maxPairs": 0
+  },
+  "ordinaryTravel": {
+    "cases": 100,
+    "clear": 100,
+    "intersections": 0,
+    "maxPairs": 0
+  },
+  "stressFullTravel": {
+    "cases": 220,
+    "clear": 180,
+    "intersections": 40,
+    "maxPairs": 1093
+  },
+  "records": [
+    {
+      "wheel": "FL",
+      "steerRadians": -0.52,
+      "bumpMetres": -0.22,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.52,
+      "bumpMetres": -0.165,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.52,
+      "bumpMetres": -0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.52,
+      "bumpMetres": -0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.52,
+      "bumpMetres": -0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.52,
+      "bumpMetres": 0,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.52,
+      "bumpMetres": 0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.52,
+      "bumpMetres": 0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.52,
+      "bumpMetres": 0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.52,
+      "bumpMetres": 0.165,
+      "trianglePairs": 425,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 321,
+        "Original widebody panel kit / fasteners / carbon sill": 104
+      }
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.52,
+      "bumpMetres": 0.22,
+      "trianglePairs": 1001,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 711,
+        "Original widebody panel kit / fasteners / carbon sill": 290
+      }
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.39,
+      "bumpMetres": -0.22,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.39,
+      "bumpMetres": -0.165,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.39,
+      "bumpMetres": -0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.39,
+      "bumpMetres": -0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.39,
+      "bumpMetres": -0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.39,
+      "bumpMetres": 0,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.39,
+      "bumpMetres": 0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.39,
+      "bumpMetres": 0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.39,
+      "bumpMetres": 0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.39,
+      "bumpMetres": 0.165,
+      "trianglePairs": 418,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 303,
+        "Original widebody panel kit / fasteners / carbon sill": 115
+      }
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.39,
+      "bumpMetres": 0.22,
+      "trianglePairs": 955,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 707,
+        "Original widebody panel kit / fasteners / carbon sill": 248
+      }
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.26,
+      "bumpMetres": -0.22,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.26,
+      "bumpMetres": -0.165,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.26,
+      "bumpMetres": -0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.26,
+      "bumpMetres": -0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.26,
+      "bumpMetres": -0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.26,
+      "bumpMetres": 0,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.26,
+      "bumpMetres": 0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.26,
+      "bumpMetres": 0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.26,
+      "bumpMetres": 0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.26,
+      "bumpMetres": 0.165,
+      "trianglePairs": 486,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 356,
+        "Original widebody panel kit / fasteners / carbon sill": 130
+      }
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.26,
+      "bumpMetres": 0.22,
+      "trianglePairs": 959,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 679,
+        "Original widebody panel kit / fasteners / carbon sill": 280
+      }
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.13,
+      "bumpMetres": -0.22,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.13,
+      "bumpMetres": -0.165,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.13,
+      "bumpMetres": -0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.13,
+      "bumpMetres": -0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.13,
+      "bumpMetres": -0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.13,
+      "bumpMetres": 0,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.13,
+      "bumpMetres": 0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.13,
+      "bumpMetres": 0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.13,
+      "bumpMetres": 0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.13,
+      "bumpMetres": 0.165,
+      "trianglePairs": 551,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 393,
+        "Original widebody panel kit / fasteners / carbon sill": 158
+      }
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": -0.13,
+      "bumpMetres": 0.22,
+      "trianglePairs": 1016,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 744,
+        "Original widebody panel kit / fasteners / carbon sill": 272
+      }
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0,
+      "bumpMetres": -0.22,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0,
+      "bumpMetres": -0.165,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0,
+      "bumpMetres": -0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0,
+      "bumpMetres": -0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0,
+      "bumpMetres": -0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0,
+      "bumpMetres": 0,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0,
+      "bumpMetres": 0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0,
+      "bumpMetres": 0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0,
+      "bumpMetres": 0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0,
+      "bumpMetres": 0.165,
+      "trianglePairs": 591,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 421,
+        "Original widebody panel kit / fasteners / carbon sill": 170
+      }
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0,
+      "bumpMetres": 0.22,
+      "trianglePairs": 1093,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 852,
+        "Original widebody panel kit / fasteners / carbon sill": 241
+      }
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.13,
+      "bumpMetres": -0.22,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.13,
+      "bumpMetres": -0.165,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.13,
+      "bumpMetres": -0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.13,
+      "bumpMetres": -0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.13,
+      "bumpMetres": -0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.13,
+      "bumpMetres": 0,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.13,
+      "bumpMetres": 0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.13,
+      "bumpMetres": 0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.13,
+      "bumpMetres": 0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.13,
+      "bumpMetres": 0.165,
+      "trianglePairs": 563,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 400,
+        "Original widebody panel kit / fasteners / carbon sill": 163
+      }
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.13,
+      "bumpMetres": 0.22,
+      "trianglePairs": 1088,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 837,
+        "Original widebody panel kit / fasteners / carbon sill": 251
+      }
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.26,
+      "bumpMetres": -0.22,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.26,
+      "bumpMetres": -0.165,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.26,
+      "bumpMetres": -0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.26,
+      "bumpMetres": -0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.26,
+      "bumpMetres": -0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.26,
+      "bumpMetres": 0,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.26,
+      "bumpMetres": 0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.26,
+      "bumpMetres": 0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.26,
+      "bumpMetres": 0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.26,
+      "bumpMetres": 0.165,
+      "trianglePairs": 521,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 364,
+        "Original widebody panel kit / fasteners / carbon sill": 157
+      }
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.26,
+      "bumpMetres": 0.22,
+      "trianglePairs": 1041,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 800,
+        "Original widebody panel kit / fasteners / carbon sill": 241
+      }
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.39,
+      "bumpMetres": -0.22,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.39,
+      "bumpMetres": -0.165,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.39,
+      "bumpMetres": -0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.39,
+      "bumpMetres": -0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.39,
+      "bumpMetres": -0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.39,
+      "bumpMetres": 0,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.39,
+      "bumpMetres": 0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.39,
+      "bumpMetres": 0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.39,
+      "bumpMetres": 0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.39,
+      "bumpMetres": 0.165,
+      "trianglePairs": 470,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 338,
+        "Original widebody panel kit / fasteners / carbon sill": 132
+      }
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.39,
+      "bumpMetres": 0.22,
+      "trianglePairs": 1072,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 874,
+        "Original widebody panel kit / fasteners / carbon sill": 198
+      }
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.52,
+      "bumpMetres": -0.22,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.52,
+      "bumpMetres": -0.165,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.52,
+      "bumpMetres": -0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.52,
+      "bumpMetres": -0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.52,
+      "bumpMetres": -0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.52,
+      "bumpMetres": 0,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.52,
+      "bumpMetres": 0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.52,
+      "bumpMetres": 0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.52,
+      "bumpMetres": 0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.52,
+      "bumpMetres": 0.165,
+      "trianglePairs": 446,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 323,
+        "Original widebody panel kit / fasteners / carbon sill": 123
+      }
+    },
+    {
+      "wheel": "FL",
+      "steerRadians": 0.52,
+      "bumpMetres": 0.22,
+      "trianglePairs": 1084,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 835,
+        "Original widebody panel kit / fasteners / carbon sill": 249
+      }
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.52,
+      "bumpMetres": -0.22,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.52,
+      "bumpMetres": -0.165,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.52,
+      "bumpMetres": -0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.52,
+      "bumpMetres": -0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.52,
+      "bumpMetres": -0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.52,
+      "bumpMetres": 0,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.52,
+      "bumpMetres": 0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.52,
+      "bumpMetres": 0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.52,
+      "bumpMetres": 0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.52,
+      "bumpMetres": 0.165,
+      "trianglePairs": 406,
+      "parts": {
+        "Original widebody panel kit / fasteners / carbon sill": 113,
+        "G82 panel shell / creased bonnet / door / flared haunch": 293
+      }
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.52,
+      "bumpMetres": 0.22,
+      "trianglePairs": 1042,
+      "parts": {
+        "Original widebody panel kit / fasteners / carbon sill": 242,
+        "G82 panel shell / creased bonnet / door / flared haunch": 800
+      }
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.39,
+      "bumpMetres": -0.22,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.39,
+      "bumpMetres": -0.165,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.39,
+      "bumpMetres": -0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.39,
+      "bumpMetres": -0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.39,
+      "bumpMetres": -0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.39,
+      "bumpMetres": 0,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.39,
+      "bumpMetres": 0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.39,
+      "bumpMetres": 0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.39,
+      "bumpMetres": 0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.39,
+      "bumpMetres": 0.165,
+      "trianglePairs": 442,
+      "parts": {
+        "Original widebody panel kit / fasteners / carbon sill": 121,
+        "G82 panel shell / creased bonnet / door / flared haunch": 321
+      }
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.39,
+      "bumpMetres": 0.22,
+      "trianglePairs": 1025,
+      "parts": {
+        "Original widebody panel kit / fasteners / carbon sill": 184,
+        "G82 panel shell / creased bonnet / door / flared haunch": 841
+      }
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.26,
+      "bumpMetres": -0.22,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.26,
+      "bumpMetres": -0.165,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.26,
+      "bumpMetres": -0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.26,
+      "bumpMetres": -0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.26,
+      "bumpMetres": -0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.26,
+      "bumpMetres": 0,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.26,
+      "bumpMetres": 0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.26,
+      "bumpMetres": 0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.26,
+      "bumpMetres": 0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.26,
+      "bumpMetres": 0.165,
+      "trianglePairs": 490,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 341,
+        "Original widebody panel kit / fasteners / carbon sill": 149
+      }
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.26,
+      "bumpMetres": 0.22,
+      "trianglePairs": 1024,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 794,
+        "Original widebody panel kit / fasteners / carbon sill": 230
+      }
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.13,
+      "bumpMetres": -0.22,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.13,
+      "bumpMetres": -0.165,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.13,
+      "bumpMetres": -0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.13,
+      "bumpMetres": -0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.13,
+      "bumpMetres": -0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.13,
+      "bumpMetres": 0,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.13,
+      "bumpMetres": 0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.13,
+      "bumpMetres": 0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.13,
+      "bumpMetres": 0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.13,
+      "bumpMetres": 0.165,
+      "trianglePairs": 550,
+      "parts": {
+        "Original widebody panel kit / fasteners / carbon sill": 159,
+        "G82 panel shell / creased bonnet / door / flared haunch": 391
+      }
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": -0.13,
+      "bumpMetres": 0.22,
+      "trianglePairs": 1091,
+      "parts": {
+        "Original widebody panel kit / fasteners / carbon sill": 241,
+        "G82 panel shell / creased bonnet / door / flared haunch": 850
+      }
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0,
+      "bumpMetres": -0.22,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0,
+      "bumpMetres": -0.165,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0,
+      "bumpMetres": -0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0,
+      "bumpMetres": -0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0,
+      "bumpMetres": -0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0,
+      "bumpMetres": 0,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0,
+      "bumpMetres": 0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0,
+      "bumpMetres": 0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0,
+      "bumpMetres": 0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0,
+      "bumpMetres": 0.165,
+      "trianglePairs": 579,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 413,
+        "Original widebody panel kit / fasteners / carbon sill": 166
+      }
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0,
+      "bumpMetres": 0.22,
+      "trianglePairs": 1074,
+      "parts": {
+        "Original widebody panel kit / fasteners / carbon sill": 242,
+        "G82 panel shell / creased bonnet / door / flared haunch": 832
+      }
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.13,
+      "bumpMetres": -0.22,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.13,
+      "bumpMetres": -0.165,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.13,
+      "bumpMetres": -0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.13,
+      "bumpMetres": -0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.13,
+      "bumpMetres": -0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.13,
+      "bumpMetres": 0,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.13,
+      "bumpMetres": 0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.13,
+      "bumpMetres": 0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.13,
+      "bumpMetres": 0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.13,
+      "bumpMetres": 0.165,
+      "trianglePairs": 558,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 399,
+        "Original widebody panel kit / fasteners / carbon sill": 159
+      }
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.13,
+      "bumpMetres": 0.22,
+      "trianglePairs": 1038,
+      "parts": {
+        "Original widebody panel kit / fasteners / carbon sill": 281,
+        "G82 panel shell / creased bonnet / door / flared haunch": 757
+      }
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.26,
+      "bumpMetres": -0.22,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.26,
+      "bumpMetres": -0.165,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.26,
+      "bumpMetres": -0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.26,
+      "bumpMetres": -0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.26,
+      "bumpMetres": -0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.26,
+      "bumpMetres": 0,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.26,
+      "bumpMetres": 0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.26,
+      "bumpMetres": 0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.26,
+      "bumpMetres": 0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.26,
+      "bumpMetres": 0.165,
+      "trianglePairs": 508,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 370,
+        "Original widebody panel kit / fasteners / carbon sill": 138
+      }
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.26,
+      "bumpMetres": 0.22,
+      "trianglePairs": 968,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 684,
+        "Original widebody panel kit / fasteners / carbon sill": 284
+      }
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.39,
+      "bumpMetres": -0.22,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.39,
+      "bumpMetres": -0.165,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.39,
+      "bumpMetres": -0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.39,
+      "bumpMetres": -0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.39,
+      "bumpMetres": -0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.39,
+      "bumpMetres": 0,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.39,
+      "bumpMetres": 0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.39,
+      "bumpMetres": 0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.39,
+      "bumpMetres": 0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.39,
+      "bumpMetres": 0.165,
+      "trianglePairs": 447,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 324,
+        "Original widebody panel kit / fasteners / carbon sill": 123
+      }
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.39,
+      "bumpMetres": 0.22,
+      "trianglePairs": 976,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 720,
+        "Original widebody panel kit / fasteners / carbon sill": 256
+      }
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.52,
+      "bumpMetres": -0.22,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.52,
+      "bumpMetres": -0.165,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.52,
+      "bumpMetres": -0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.52,
+      "bumpMetres": -0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.52,
+      "bumpMetres": -0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.52,
+      "bumpMetres": 0,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.52,
+      "bumpMetres": 0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.52,
+      "bumpMetres": 0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.52,
+      "bumpMetres": 0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.52,
+      "bumpMetres": 0.165,
+      "trianglePairs": 462,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 351,
+        "Original widebody panel kit / fasteners / carbon sill": 111
+      }
+    },
+    {
+      "wheel": "FR",
+      "steerRadians": 0.52,
+      "bumpMetres": 0.22,
+      "trianglePairs": 1040,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 737,
+        "Original widebody panel kit / fasteners / carbon sill": 303
+      }
+    },
+    {
+      "wheel": "RL",
+      "steerRadians": 0,
+      "bumpMetres": -0.22,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "RL",
+      "steerRadians": 0,
+      "bumpMetres": -0.165,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "RL",
+      "steerRadians": 0,
+      "bumpMetres": -0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "RL",
+      "steerRadians": 0,
+      "bumpMetres": -0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "RL",
+      "steerRadians": 0,
+      "bumpMetres": -0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "RL",
+      "steerRadians": 0,
+      "bumpMetres": 0,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "RL",
+      "steerRadians": 0,
+      "bumpMetres": 0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "RL",
+      "steerRadians": 0,
+      "bumpMetres": 0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "RL",
+      "steerRadians": 0,
+      "bumpMetres": 0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "RL",
+      "steerRadians": 0,
+      "bumpMetres": 0.165,
+      "trianglePairs": 705,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 510,
+        "Original widebody panel kit / fasteners / carbon sill": 195
+      }
+    },
+    {
+      "wheel": "RL",
+      "steerRadians": 0,
+      "bumpMetres": 0.22,
+      "trianglePairs": 724,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 438,
+        "Original widebody panel kit / fasteners / carbon sill": 286
+      }
+    },
+    {
+      "wheel": "RR",
+      "steerRadians": 0,
+      "bumpMetres": -0.22,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "RR",
+      "steerRadians": 0,
+      "bumpMetres": -0.165,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "RR",
+      "steerRadians": 0,
+      "bumpMetres": -0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "RR",
+      "steerRadians": 0,
+      "bumpMetres": -0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "RR",
+      "steerRadians": 0,
+      "bumpMetres": -0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "RR",
+      "steerRadians": 0,
+      "bumpMetres": 0,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "RR",
+      "steerRadians": 0,
+      "bumpMetres": 0.04,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "RR",
+      "steerRadians": 0,
+      "bumpMetres": 0.08,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "RR",
+      "steerRadians": 0,
+      "bumpMetres": 0.11,
+      "trianglePairs": 0,
+      "parts": {}
+    },
+    {
+      "wheel": "RR",
+      "steerRadians": 0,
+      "bumpMetres": 0.165,
+      "trianglePairs": 705,
+      "parts": {
+        "Original widebody panel kit / fasteners / carbon sill": 204,
+        "G82 panel shell / creased bonnet / door / flared haunch": 501
+      }
+    },
+    {
+      "wheel": "RR",
+      "steerRadians": 0,
+      "bumpMetres": 0.22,
+      "trianglePairs": 726,
+      "parts": {
+        "G82 panel shell / creased bonnet / door / flared haunch": 435,
+        "Original widebody panel kit / fasteners / carbon sill": 291
+      }
+    }
+  ]
+}
