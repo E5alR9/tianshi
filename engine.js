@@ -1419,6 +1419,48 @@ const fleetHeadlamps=[[.586,-2.339,.497],[.723,-2.613,.578],[.589,-2.008,.634],[
 // envelope on narrow screens, including intermediate drag angles.
 const fleetBounds=[[1.23,-2.53,2.46,1.35],[1.28,-2.78,2.50,1.20],
  [1.18,-2.15,2.04,1.66],[1.10,-2.36,2.40,1.05],[1.014,-2.705,2.407,1.363]];
+// Garage-only portrait fit, from the 52 far/near/cinema meshes. Each row
+// is [max span, top, bottom, ...mirrored footprint xy] in 1/10000 units.
+// XY encloses (x,y)/(8.14-sin(.137)*max(z,0)) across every LOD. Regenerate
+// if geometry, camera distance, aim heights or the pitch range change.
+const garageFootprints=[
+ [6512,973,1703,460,-2986,904,-2875,1234,-2627.5,1468,-2218,1288,2902,1292,2901,1313,2885.25,1468,2614],
+ [6304,995,1635,220,-2960,948,-2778,1035,-2712.75,1409,-2058.25,732,2906,1294,2765.5,1313,2751.25,1409,2583.25],
+ [6461,903,1694,624,-3014,1004,-2919,1149,-2810.25,1466,-2255.5,724,2964,1052,2882,1216,2759,1466,2321.5],
+ [6357,951,1578,380,-3052,934,-2913.5,1087,-2798.75,1529,-2025.25,652,2887,1150,2762.5,1294,2654.5,1529,2243.25],
+ [5544,1077,1620,312,-2716,862,-2578.5,995,-2478.75,1414,-1745.5,448,2552,984,2418,1096,2334,1414,1777.5],
+ [6364,874,1662,360,-3108,932,-2965,1016,-2902,1446,-2149.5,596,2894,922,2812.5,1061,2708.25,1446,2034.5],
+ [5909,698,1460,460,-2822,824,-2731,1103,-2521.75,1297,-2182.25,468,2768,952,2647,1172,2482,1297,2263.25],
+ [6164,843,1667,472,-3032,980,-2905,1030,-2867.5,1274,-2440.5,696,2732,926,2674.5,1007,2613.75,1274,2146.5],
+ [6778,1043,1733,848,-3129,1166,-3049.5,1271,-2970.75,1417,-2715.25,908,2993,1316,2891,1375,2846.75,1417,2773.25],
+ [6445,1012,1630,376,-3005,934,-2865.5,1107,-2735.75,1520,-2013,592,3057,1064,2939,1344,2729,1520,2421],
+ [6201,920,1649,348,-2940,952,-2789,1060,-2708,1409,-2097.25,776,2863,994,2808.5,1099,2729.75,1409,2187.25],
+ [5130,928,1226,260,-2448,716,-2334,998,-2122.5,1195,-1777.75,360,2497,746,2400.5,975,2228.75,1195,1843.75],
+ [5916,931,1545,336,-2794,862,-2662.5,962,-2587.5,1353,-1903.25,440,2845,892,2732,993,2656.25,1353,2026.25],
+ [5880,755,1472,340,-2805,868,-2673,1005,-2570.25,1331,-1999.75,504,2767,986,2646.5,1059,2591.75,1331,2115.75],
+ [5764,904,1505,424,-2749,736,-2671,998,-2474.5,1282,-1977.5,436,2729,894,2614.5,1033,2510.25,1282,2074.5],
+ [6276,965,1707,376,-2842,846,-2724.5,980,-2624,1391,-1904.75,468,3111,942,2992.5,1032,2925,1391,2296.75],
+ [6005,906,1438,272,-2885,918,-2723.5,1068,-2611,1288,-2226,920,2681,1126,2629.5,1190,2581.5,1288,2410],
+ [6113,785,1553,296,-2935,806,-2807.5,1084,-2599,1378,-2084.5,504,2846,1068,2705,1116,2669,1378,2210.5],
+ [6502,758,1587,476,-3068,866,-2970.5,1148,-2759,1393,-2330.25,456,3048,1108,2885,1144,2858,1393,2422.25],
+ [5931,829,1523,300,-2889,864,-2748,924,-2703,1340,-1975,296,2786,980,2615,1108,2519,1340,2113],
+ [7002,1111,1681,752,-3105,1138,-3008.5,1196,-2965,1539,-2364.75,1508,3064,1514,3062.5,1531,3049.75,1539,3035.75],
+ [7411,796,1865,1020,-3420,1198,-3375.5,1200,-3374,1586,-2698.5,1360,3086,1372,3083,1370,3084.5,1586,2706.5],
+ [5648,1260,1582,688,-2636,1072,-2540,1226,-2424.5,1471,-1995.75,1064,2505,1064,2505,1189,2411.25,1471,1917.75],
+ [6568,795,1597,916,-2899,1074,-2859.5,1150,-2802.5,1356,-2442,1196,2967,1198,2966.5,1197,2967.25,1356,2689],
+ [6951,1012,1589,256,-3350,926,-3182.5,1171,-2998.75,1250,-2860.5,1200,3015,1204,3014,1204,3014,1250,2933.5]
+];
+const garageTouch=typeof matchMedia==='function'&&matchMedia('(pointer:coarse)');
+let garageInsets;
+function garageSafeBox(){
+ if(!garageInsets){
+  garageInsets=document.createElement('div');
+  garageInsets.style.cssText='position:fixed;visibility:hidden;pointer-events:none;contain:strict;inset:0;top:env(safe-area-inset-top,0px);right:env(safe-area-inset-right,0px);bottom:env(safe-area-inset-bottom,0px);left:env(safe-area-inset-left,0px)';
+  document.body.appendChild(garageInsets)
+ }
+ // Read alongside the plinth. The insets can change without a resize.
+ return garageInsets.getBoundingClientRect()
+}
 function garageRender(){
  if(!dirty)return;
  ctx.clearRect(0,0,W,H);
@@ -1426,12 +1468,33 @@ function garageRender(){
  hero.hidden=true;lacquer2D.off();
  // Camera state is advanced by the rAF clock, not by the renderer.
  dirty=false;
- const b=plinth.getBoundingClientRect(),w=b.width,cy=b.top-gameViewportTop+b.height/2;
- let cx=b.left-gameViewportLeft+w/2;
+ const b=plinth.getBoundingClientRect(),w=b.width;
+ let cx=b.left-gameViewportLeft+w/2,cy=b.top-gameViewportTop+b.height/2;
  let pitch=.137+.028*(1-sin(yaw)*sin(yaw)),q=sin(yaw),s=cos(yaw),a=sin(pitch),c=cos(pitch);
  const height=[.621,.606,.636,.583,.684,.619,.531,.624,.619,.582,.656,.584,.616,.574,.623,.667,.568,.597,.57,.583,.596,.582,.731,.568,.586][pref.car];
  let f=w*1.42*[1,1.024,.968,.962,1.085,.957,1.029,1.056,.943,.954,.98,1.116,1,1.023,1.042,.962,1.029,1,.93,1,.96,.895,1.067,1,.865][pref.car]*garageZoom,d=8.14;
- if(W<H&&pref.car>=20){
+ if(W<H&&garageTouch.matches&&garageFootprints[pref.car]){
+  const box=garageSafeBox(),bounds=garageFootprints[pref.car];
+  const x0=max(0,box.left-gameViewportLeft),x1=min(W,box.right-gameViewportLeft);
+  const y0=max(0,box.top-gameViewportTop),y1=min(H,box.bottom-gameViewportTop);
+  const pad=min(8.5,(x1-x0)*.1,(y1-y0)*.1),span=x1-x0-2*pad;
+  // Account for pitch above .137 using z/(d-sin(.137)*z) <= .21.
+  // Denominator stays positive, so the extrema occur at polygon corners.
+  const depth=10000-2100*(a-sin(.137));
+  let left=0,right=0;
+  for(let i=3;i<bounds.length;i+=2){
+   const x=bounds[i],y=bounds[i+1],z=depth+s*c*y;
+   const p=(s*x+q*y)/(z-q*c*x),m=(-s*x+q*y)/(z+q*c*x);
+   left=min(left,p,m);right=max(right,p,m)
+  }
+  // One focal length for the entire orbit. Only intentional zoom-in
+  // can reach the tighter, current-angle cap. Move the aim only as needed.
+  if(span>0&&y1>y0){
+   f=min(f,garageZoom*span*10000/bounds[0],span/(right-left),(y1-y0-2*pad)*10000/(bounds[1]+bounds[2]));
+   cx=limit(cx,x0+pad-f*left,x1-pad-f*right);
+   cy=limit(cy,y0+pad+f*bounds[1]/10000,y1-pad-f*bounds[2]/10000)
+  }
+ }else if(W<H&&pref.car>=20){
   const [half,nose,tail,roof]=fleetBounds[pref.car-20],pad=max(10,W*.034);
   let left=Infinity,right=-Infinity;
   for(const x of [-half,half])for(const y of [nose,tail]){
