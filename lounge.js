@@ -384,7 +384,7 @@ const racePlayerList=(()=>{
  function relabel(){document.querySelectorAll('[data-neo-key]').forEach(e=>e.textContent=tr(e.dataset.neoKey));syncLive()}
  const brandOf=c=>String(c.brand||c.manufacturer||(c.replica?c.style.split('·')[0]:c.name)).trim();
  function click(id){const el=$n(id);if(el&&!el.disabled)el.click()}
- function chooseMode(next){mode=next;document.body.classList.toggle('neo-garage-page',mode==='garage');localized($n('neoHeading'),next==='garage'?'garage':'lobby');$n('neoHeadingCode').textContent=next==='garage'?'GARAGE':'LOBBY';dirty=true;syncLive()}
+ function chooseMode(next,restoreFocus=false){mode=next;document.body.classList.toggle('neo-garage-page',mode==='garage');localized($n('neoHeading'),next==='garage'?'garage':'lobby');$n('neoHeadingCode').textContent=next==='garage'?'GARAGE':'LOBBY';dirty=true;syncLive();if(restoreFocus)(mode==='garage'?$n('neoBrandValue'):$n('neoGarageOpen'))?.focus({preventScroll:false})}
  function modelStep(direction){
   const c=carlist[pref.car],group=carlist.filter(v=>brandOf(v).toUpperCase()===brandOf(c).toUpperCase());if(group.length<2){click('brandGarageOpen');return}
   const index=group.findIndex(v=>v.i===pref.car);select(group[mod(index+direction,group.length)].i);syncLive()
@@ -408,8 +408,12 @@ const racePlayerList=(()=>{
   function set(id,value){const el=$n(id);if(el&&el.textContent!==String(value))el.textContent=String(value)}
   set('neoModelNo',String(c.i).padStart(2,'0'));set('neoVehicleBrand',brandOf(c));set('neoPlateText',pref.plate);
   $n('neoPlatePaint').style.background=color;set('neoBrandValue',brandOf(c));set('neoModelValue',c.full);set('neoPaintValue',color.toUpperCase());set('neoPlateValue',pref.plate);
-  set('neoRimValue',customRimSupported(pref.car)?I18N.translate(CUSTOM_RIM_NAMES[pref.rims[pref.car]||0]||'原廠'):tr('stockonly'));
-  $n('neoRimValue').disabled=!customRimSupported(pref.car);
+  // The original editor owns readiness, renderer support, external-asset and model gates.
+  const rimSource=$n('openRims'),rimValue=$n('neoRimValue'),rimStatus=$n('rimLabel').textContent,rimReason=rimSource.title;
+  rimValue.disabled=rimSource.disabled;
+  set('neoRimValue',rimSource.disabled&&rimReason?rimStatus+' · '+rimReason:rimStatus);
+  rimValue.title=rimReason;
+  rimValue.setAttribute('aria-label',rimSource.disabled&&rimReason?rimStatus+' · '+rimReason:rimStatus);
   set('neoNitroValue',capacity+' U · Lv '+upgrade);set('neoNitroNumber',capacity);set('neoNitroLevel','U · Lv '+upgrade);
   $n('neoNitroBar').style.width=Math.min(100,capacity/1.8)+'%';
   $n('neoPaintValue').style.setProperty('--neo-color',color);
@@ -448,14 +452,14 @@ const racePlayerList=(()=>{
   const current=n('div','neoCurrent');current.append(label('currenttrack'),eventGroup);entry.prepend(current);
   const lobby=n('nav','neoLobbyMenu');lobby.id='neoLobbyMenu';
   lobby.append(button('single','flag',()=>click('event'),{primary:true,number:'01'}),
-    button('garage','car',()=>chooseMode('garage'),{number:'02'}));
+    button('garage','car',()=>chooseMode('garage',true),{number:'02'}));lobby.lastElementChild.id='neoGarageOpen';
   multi.classList.add('neoMenuButton');multi.append(n('small','neoBtnNum','03'),n('span','neoArrow','›'));lobby.append(multi,
     button('settings','option',()=>click('settings'),{number:'04'}),button('intro','camera',()=>introFilm.show(true)));
   entry.append(lobby);
   const shortcuts=n('div','neoShortcuts');shortcuts.id='neoShortcuts';shortcuts.append(career,random,start);entry.append(shortcuts);
   const gmenu=n('div','neoGarageMenu');gmenu.id='neoGarageMenu';
   gmenu.append(row('brand','neoBrandValue',()=>click('brandGarageOpen')),row('model','neoModelValue',()=>click('brandGarageOpen'),true),row('paint','neoPaintValue',()=>openCategory('paint')),row('rim','neoRimValue',()=>openCategory('rim')),row('nitro','neoNitroValue',()=>openCategory('nitro')),row('plate','neoPlateValue',()=>openCategory('plate')));
-  const colors=$n('colors');gmenu.append(colors);gmenu.append(button('backlobby','recover',()=>chooseMode('lobby'),{primary:true}));rail.append(gmenu);
+  const colors=$n('colors');gmenu.append(colors);gmenu.append(button('backlobby','recover',()=>chooseMode('lobby',true),{primary:true}));rail.append(gmenu);
   const tag=spec.querySelector('.tag'),number=n('b','neoModelNo');number.id='neoModelNo';const maker=n('b','neoVehicleBrand');maker.id='neoVehicleBrand';tag.prepend(number,maker);
   const plate=n('div','neoPlate');plate.id='neoPlate';const swatch=n('i');swatch.id='neoPlatePaint';const pt=n('b');pt.id='neoPlateText';pt.dataset.i18nIgnore='';plate.append(swatch,pt);garage.append(plate);
   const favorites=n('div','neoFavorites');favorites.id='neoFavorites';favorites.append(selection);garage.append(favorites);
@@ -469,15 +473,16 @@ const racePlayerList=(()=>{
   document.addEventListener('skydrive-languagechange',()=>{relabel();lastPanel='';syncPanel()});
   const obs=new MutationObserver(()=>{syncLive();syncPanel();const screen=document.body.dataset.screen;if(screen!==lastScreen){if(screen==='garage'&&lastScreen&&lastScreen!=='garage')chooseMode('lobby');lastScreen=screen}});
   obs.observe($n('model'),{childList:true,subtree:true,characterData:true});obs.observe($n('bars'),{childList:true,subtree:true});obs.observe($n('plateLabel'),{childList:true,characterData:true,subtree:true});obs.observe($n('panel'),{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['class','data-dialog-layout']});
+  obs.observe($n('rimLabel'),{childList:true,characterData:true,subtree:true});obs.observe($n('openRims'),{attributes:true,attributeFilter:['disabled','title']});
   obs.observe($n('modal'),{attributes:true,attributeFilter:['hidden']});obs.observe(document.body,{attributes:true,attributeFilter:['data-screen']});obs.observe($n('race'),{attributes:true,attributeFilter:['hidden']});
   const update=()=>{syncLive();syncPanel()};document.addEventListener('click',()=>requestAnimationFrame(update),true);
   document.addEventListener('keydown',e=>{
    if(state!=='garage'||!film.hidden||!$n('modal').hidden||$n('app').classList.contains('painting')||$n('app').classList.contains('rimming')||$n('app').classList.contains('plating')||e.target.matches?.('input,textarea,select,[contenteditable]'))return;
    const menu=mode==='garage'?gmenu:entry;
-   if(e.key==='Escape'&&mode==='garage'){e.preventDefault();e.stopImmediatePropagation();chooseMode('lobby');return}
+   if(e.key==='Escape'&&mode==='garage'){e.preventDefault();e.stopImmediatePropagation();chooseMode('lobby',true);return}
    if(e.key==='ArrowUp'||e.key==='ArrowDown'){
     const buttons=[...menu.querySelectorAll('button:not(:disabled)')].filter(v=>v.getClientRects().length&&!v.hidden);
-    if(!buttons.length)return;const i=buttons.indexOf(document.activeElement);buttons[mod(i+(e.key==='ArrowUp'?-1:1),buttons.length)].focus({preventScroll:false});e.preventDefault();e.stopImmediatePropagation();return
+    if(!buttons.length)return;const i=buttons.indexOf(document.activeElement);buttons[i<0?(e.key==='ArrowUp'?buttons.length-1:0):mod(i+(e.key==='ArrowUp'?-1:1),buttons.length)].focus({preventScroll:false});e.preventDefault();e.stopImmediatePropagation();return
    }
    if(mode==='garage'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();e.stopImmediatePropagation();modelStep(e.key==='ArrowLeft'?-1:1);return}
    if(e.key.toLowerCase()==='q'||e.key.toLowerCase()==='e'){e.preventDefault();e.stopImmediatePropagation();yaw+=e.key.toLowerCase()==='q'?.18:-.18;gyro=0;dirty=true}
