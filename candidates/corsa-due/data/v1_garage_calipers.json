@@ -1,0 +1,457 @@
+{
+  "passed": true,
+  "car": 23,
+  "errors": [],
+  "blocked": [],
+  "responses": [],
+  "screenshots": [
+    {
+      "file": "renders/v1_calipers_near_blue_spin0.png",
+      "lod": "near",
+      "vertices": 56840,
+      "indices": 236064,
+      "spin": 0,
+      "paint": "#6badd3",
+      "camera": [
+        [
+          6.123233995736766e-17,
+          1,
+          0
+        ],
+        [
+          -0.13657184316802362,
+          8.362613529468723e-18,
+          0.9906301689599851
+        ],
+        [
+          -0.9906301689599851,
+          6.065860327778238e-17,
+          -0.13657184316802362
+        ],
+        [
+          0,
+          -0.568,
+          8.14
+        ],
+        [
+          2.7987919189453128,
+          4.4780670703125,
+          0.30000000000000004,
+          0.020000000000000018
+        ]
+      ],
+      "wheels": {
+        "FL": [
+          508.5067963877395,
+          478.23265646334977
+        ],
+        "RL": [
+          1153.8063912246853,
+          479.0646507429921
+        ]
+      }
+    },
+    {
+      "file": "renders/v1_calipers_near_green_spin0.png",
+      "lod": "near",
+      "vertices": 56840,
+      "indices": 236064,
+      "spin": 0,
+      "paint": "#3fae62",
+      "camera": [
+        [
+          6.123233995736766e-17,
+          1,
+          0
+        ],
+        [
+          -0.13657184316802362,
+          8.362613529468723e-18,
+          0.9906301689599851
+        ],
+        [
+          -0.9906301689599851,
+          6.065860327778238e-17,
+          -0.13657184316802362
+        ],
+        [
+          0,
+          -0.568,
+          8.14
+        ],
+        [
+          2.7987919189453128,
+          4.4780670703125,
+          0.30000000000000004,
+          0.020000000000000018
+        ]
+      ],
+      "wheels": {
+        "FL": [
+          508.5067963877395,
+          478.23265646334977
+        ],
+        "RL": [
+          1153.8063912246853,
+          479.0646507429921
+        ]
+      }
+    },
+    {
+      "file": "renders/v1_calipers_near_blue_spin90.png",
+      "lod": "near",
+      "vertices": 56840,
+      "indices": 236064,
+      "spin": 1.5707963267948966,
+      "paint": "#6badd3",
+      "camera": [
+        [
+          6.123233995736766e-17,
+          1,
+          0
+        ],
+        [
+          -0.13657184316802362,
+          8.362613529468723e-18,
+          0.9906301689599851
+        ],
+        [
+          -0.9906301689599851,
+          6.065860327778238e-17,
+          -0.13657184316802362
+        ],
+        [
+          0,
+          -0.568,
+          8.14
+        ],
+        [
+          2.7987919189453128,
+          4.4780670703125,
+          0.30000000000000004,
+          0.020000000000000018
+        ]
+      ],
+      "wheels": {
+        "FL": [
+          508.5067963877395,
+          478.23265646334977
+        ],
+        "RL": [
+          1153.8063912246853,
+          479.0646507429921
+        ]
+      }
+    },
+    {
+      "file": "renders/v1_calipers_far_blue_spin0.png",
+      "lod": "far",
+      "vertices": 11700,
+      "indices": 62880,
+      "spin": 0,
+      "paint": "#6badd3",
+      "camera": [
+        [
+          6.123233995736766e-17,
+          1,
+          0
+        ],
+        [
+          -0.13657184316802362,
+          8.362613529468723e-18,
+          0.9906301689599851
+        ],
+        [
+          -0.9906301689599851,
+          6.065860327778238e-17,
+          -0.13657184316802362
+        ],
+        [
+          0,
+          -0.568,
+          8.14
+        ],
+        [
+          2.7987919189453128,
+          4.4780670703125,
+          0.30000000000000004,
+          0.020000000000000018
+        ]
+      ],
+      "wheels": {
+        "FL": [
+          508.5067963877395,
+          478.23265646334977
+        ],
+        "RL": [
+          1153.8063912246853,
+          479.0646507429921
+        ]
+      }
+    },
+    {
+      "file": "renders/v1_calipers_far_green_spin0.png",
+      "lod": "far",
+      "vertices": 11700,
+      "indices": 62880,
+      "spin": 0,
+      "paint": "#3fae62",
+      "camera": [
+        [
+          6.123233995736766e-17,
+          1,
+          0
+        ],
+        [
+          -0.13657184316802362,
+          8.362613529468723e-18,
+          0.9906301689599851
+        ],
+        [
+          -0.9906301689599851,
+          6.065860327778238e-17,
+          -0.13657184316802362
+        ],
+        [
+          0,
+          -0.568,
+          8.14
+        ],
+        [
+          2.7987919189453128,
+          4.4780670703125,
+          0.30000000000000004,
+          0.020000000000000018
+        ]
+      ],
+      "wheels": {
+        "FL": [
+          508.5067963877395,
+          478.23265646334977
+        ],
+        "RL": [
+          1153.8063912246853,
+          479.0646507429921
+        ]
+      }
+    },
+    {
+      "file": "renders/v1_calipers_far_blue_spin90.png",
+      "lod": "far",
+      "vertices": 11700,
+      "indices": 62880,
+      "spin": 1.5707963267948966,
+      "paint": "#6badd3",
+      "camera": [
+        [
+          6.123233995736766e-17,
+          1,
+          0
+        ],
+        [
+          -0.13657184316802362,
+          8.362613529468723e-18,
+          0.9906301689599851
+        ],
+        [
+          -0.9906301689599851,
+          6.065860327778238e-17,
+          -0.13657184316802362
+        ],
+        [
+          0,
+          -0.568,
+          8.14
+        ],
+        [
+          2.7987919189453128,
+          4.4780670703125,
+          0.30000000000000004,
+          0.020000000000000018
+        ]
+      ],
+      "wheels": {
+        "FL": [
+          508.5067963877395,
+          478.23265646334977
+        ],
+        "RL": [
+          1153.8063912246853,
+          479.0646507429921
+        ]
+      }
+    }
+  ],
+  "httpErrors": [],
+  "release": "6f4e82f95481a1f1e4507478b2afa3917fc6cd7a",
+  "sha256": {
+    "near": "9c185a049161e86d47ba9778c34a13337f75bae738c33cf7db4aa39eccf1f23d",
+    "far": "ae291184218efefe8e1363f7e4459f7eec2aa1f0576890f8848933ed23d89783"
+  },
+  "state": {
+    "state": "garage",
+    "car": 23,
+    "quality": 1,
+    "blockedWebSockets": []
+  },
+  "comparison": {
+    "near": {
+      "same_camera": true,
+      "matches_delivered_mesh": true,
+      "paint_changed_body_pixels": 25938,
+      "wheels": {
+        "FL": {
+          "red_pixels": [
+            338,
+            338,
+            320
+          ],
+          "paint_change_red_iou": 1.0,
+          "wheel_rotation_red_iou": 0.3623,
+          "rotation_changed_wheel_pixels": 3817,
+          "paint_change_mean_red_rgb_diff": 0.0,
+          "red_centroid_from_wheel_center_px": [
+            [
+              48.71,
+              4.0
+            ],
+            [
+              48.71,
+              4.0
+            ],
+            [
+              48.93,
+              9.04
+            ]
+          ],
+          "red_centroid_angle_deg": [
+            4.69,
+            4.69,
+            10.47
+          ],
+          "rotation_centroid_distance_px": 5.05,
+          "red_fraction_within_45deg_of_caliper_side": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "RL": {
+          "red_pixels": [
+            467,
+            467,
+            458
+          ],
+          "paint_change_red_iou": 1.0,
+          "wheel_rotation_red_iou": 0.3464,
+          "rotation_changed_wheel_pixels": 4128,
+          "paint_change_mean_red_rgb_diff": 0.0,
+          "red_centroid_from_wheel_center_px": [
+            [
+              57.05,
+              0.97
+            ],
+            [
+              57.05,
+              0.97
+            ],
+            [
+              56.79,
+              7.06
+            ]
+          ],
+          "red_centroid_angle_deg": [
+            0.98,
+            0.98,
+            7.09
+          ],
+          "rotation_centroid_distance_px": 6.09,
+          "red_fraction_within_45deg_of_caliper_side": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    "far": {
+      "same_camera": true,
+      "matches_delivered_mesh": true,
+      "paint_changed_body_pixels": 26969,
+      "wheels": {
+        "FL": {
+          "red_pixels": [
+            344,
+            344,
+            277
+          ],
+          "paint_change_red_iou": 1.0,
+          "wheel_rotation_red_iou": 0.3678,
+          "rotation_changed_wheel_pixels": 7062,
+          "paint_change_mean_red_rgb_diff": 0.0,
+          "red_centroid_from_wheel_center_px": [
+            [
+              51.79,
+              5.81
+            ],
+            [
+              51.79,
+              5.81
+            ],
+            [
+              51.94,
+              5.56
+            ]
+          ],
+          "red_centroid_angle_deg": [
+            6.4,
+            6.4,
+            6.11
+          ],
+          "rotation_centroid_distance_px": 0.29,
+          "red_fraction_within_45deg_of_caliper_side": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "RL": {
+          "red_pixels": [
+            479,
+            479,
+            561
+          ],
+          "paint_change_red_iou": 1.0,
+          "wheel_rotation_red_iou": 0.5272,
+          "rotation_changed_wheel_pixels": 7620,
+          "paint_change_mean_red_rgb_diff": 0.0,
+          "red_centroid_from_wheel_center_px": [
+            [
+              56.36,
+              1.69
+            ],
+            [
+              56.36,
+              1.69
+            ],
+            [
+              56.05,
+              5.34
+            ]
+          ],
+          "red_centroid_angle_deg": [
+            1.72,
+            1.72,
+            5.44
+          ],
+          "rotation_centroid_distance_px": 3.66,
+          "red_fraction_within_45deg_of_caliper_side": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      }
+    }
+  }
+}

@@ -25,12 +25,12 @@ total=sum(int(r['operating_poses']) for r in dy)
 hits=sum(int(r['operating_collision_poses']) for r in dy)
 rt=sum(int(r['poses']) for r in rg);rh=sum(int(r['collision_poses']) for r in rg)
 rebuild_ok=all(a['identical'] for a in rb['assets'].values()) and rb['base_packages_identical'] is not False
-format_ok=all(not fmt[l]['degenerate_by_part'] and not fmt[l]['zero_normals_by_role'] and not fmt[l]['bad_indices'] and not fmt[l]['role12_used'] and fmt[l]['plate_vertices']==8 and fmt[l]['plate_triangles']==4 and fmt[l]['groups']==list(range(9)) for l in L)
+format_ok=all(not fmt[l]['degenerate_by_part'] and not fmt[l]['zero_normals_by_role'] and not fmt[l]['bad_indices'] and not any(x['lod']==l and int(x['role'])==12 and 1<=int(x['group'])<=4 and (int(x['triangles'])>0 or int(x['vertices'])>0) for x in roles) and fmt[l]['plate_vertices']==8 and fmt[l]['plate_triangles']==4 and fmt[l]['groups']==list(range(9)) for l in L)
 game_ok=bool(game.get('passed')) and len(game.get('screenshots',[]))==3 and all((ROOT/p).exists() for p in game['screenshots'])
 worst=min(dy,key=lambda r:float(r['operating_min_clearance_mm']))
 checks=[
 (1,'可重跑',rebuild_ok,'從原始封包重新提取 near/far，交付檔逐位元相同；SHA256 見第 1 節。'),
-(2,'格式',format_ok,'near：100 個退化面、4 個零法線；far：0 個退化面、100 個零法線。兩者皆使用 role 12（near 696 面、far 168 面）。標頭、groups 0–8、車牌及 uint16 索引符合要求；壞索引 0。'),
+(2,'格式',format_ok,'基準 near：100 個退化面、4 個零法線；far：0 個退化面、100 個零法線。依 14:01 更正，基準 role 12（near 696 面、far 168 面）使用位置正確，不再視為錯誤。標頭、groups 0–8、車牌及 uint16 索引符合要求；壞索引 0。修正後的 v1 另見第 10–11 節。'),
 (3,'輪胎對車身',hits==0 and rh==0,f"經典模式 −72～+105 mm：{hits}/{total} 姿態干涉；推算剛體行程：{rh}/{rt} 姿態干涉。最深經典模式徑向值 {worst['operating_min_clearance_mm']} mm（{worst['lod']} {worst['wheel']}，{worst['min_part']}）。"),
 (4,'機械件',calhits==0 and whhits==0 and spin_w==0 and spin_t==0,f"經典模式取樣：卡鉗↔車身 {calhits}/{len(op)} 姿態、旋轉輪件↔車身 {whhits}/{len(op)} 姿態干涉；旋轉輪件↔自身卡鉗 {spin_w}/{len(sp)} 取樣干涉。"),
 (5,'輪拱真實性',False,'已分開官方規格與工程估計，輪拱線未改。near 拱頂間隙約 10.4–10.7 mm，小於同級跑車 20–50 mm 的工程粗估；虛構車，無真車官方間隙，故真實性未通過。'),
@@ -68,9 +68,9 @@ add(table(['項目','near','far'],[
 ['壞索引／退化面／零法線',*[f"{fmt[l]['bad_indices']}／{inv[l]['degenerate_triangles']}／{inv[l]['zero_normal_vertices']}" for l in L]],
 ['role 12 頂點／三角形',*[f"{inv[l]['role12_vertices']}／{inv[l]['role12_triangles']}" for l in L]]])+'\n')
 add('兩級都未超過 uint16 上限，不需要 fallback。交付檔相對 main 的 bbox 變化為 0；far 相對 near 僅最高點低 6 mm。所有 group 均在 0–8。\n')
-add('**role 12 有使用。** role 是頂點 offset 9，group 是 offset 10。coach.frag:147 將 role 12 定義為橘紅色烤漆：\n')
+add('**role 12 有使用，且在正式版 6f4e82f 中是正常的固定橘紅金屬漆／清漆。** role 是頂點 offset 9，group 是 offset 10。coach.frag:147 將 role 12 定義為橘紅色烤漆：\n')
 add(table(['LOD','座艙內 g0 三角形','卡鉗 g5–8 三角形'],[(l,sum(int(r['triangles']) for r in roles if r['lod']==l and r['role']=='12' and r['group']=='0'),sum(int(r['triangles']) for r in roles if r['lod']==l and r['role']=='12' and r['group']!='0')) for l in L])+'\n')
-add('建議卡鉗改用 role 3、座艙安全帶改用 role 20，依據見第 9.2 節。完整資料：data/roles.csv、data/format.json。\n')
+add('卡鉗與原始紅色安全帶都保留 role 12；先前更換材質的建議已撤回，見第 9.2、11 節。完整資料：data/roles.csv、data/format.json。\n')
 add('## 3. 靜止穿模\n')
 add('輪胎以各輪 role 10 的範圍建立實心圓柱，沿用 arch-report 的方法。徑向間隙只計算輪胎軸向範圍內的車身；負值是從輪心量得的穿入深度，不等於排除碰撞所需的最短位移。另做原始三角形相交檢查，相交對數不等於缺陷面積。\n')
 add(table(['LOD','輪','輪胎↔車身相交對','相交部位','圓柱最小徑向間隙 mm','旋轉輪件↔車身','卡鉗↔車身'],[
@@ -137,6 +137,6 @@ add((ROOT/'tools/followup.md').read_text(encoding='utf-8').strip()+'\n')
 add('## 協調依據\n')
 add('- [分工：CORSA DUE 交由 Grok 精修，CORSA SP 不碰](https://ae-kdr4375.slack.com/archives/C0CS0TH6PGW/p1798588993136449)\n- [天駛主討論串：獨立候選分支、保留輪組及車牌](https://ae-kdr4375.slack.com/archives/C0CS0TH6PGW/p1798588677327289)\n- [最新進度：role 12 清理、+X 為駕駛者左側、保留拱頂](https://ae-kdr4375.slack.com/archives/C0CS0TH6PGW/p1798608663950099?thread_ts=1798588677.327289)\n')
 add('## 未完成處與建議順序\n')
-add('1. 優先修正兩級 LOD 的輪拱內襯及下緣，消除四輪靜止穿模，保留原有外側輪拱線。\n2. 修正內轉時卡鉗與內襯的干涉，檢查輪圈、煞車盤與卡鉗的接合。\n3. v1 已清理近景退化面與兩級零法線，並替換 role 12（卡鉗 role 3、座艙安全帶 role 20）；待確認實機顯示。\n4. 與負責引擎的人員協調所需視覺懸吊行程，不以抬高拱口換取通過。\n5. 依第 9.3 節修正引擎蓋通風口、縱向飾條及前擋交界，改善遠景輪拱和輪圈。\n6. 未測試比賽中的動態畫面、自訂輪圈、損傷變形或完整剛體運動；也沒有同級真車的輪拱間隙實測。\n7. 已產生輕量修正 v1，尚未進行大型建模；未打包或發布任何遊戲資產。\n8. 待 GPT 決定的提案：新增共用的不發光固定色卡鉗材質；若獲核准，將卡鉗改回橘紅色。\n9. 開始建模前，關閉反光驗證前擋中央色塊的成因。\n10. 已產出輕量修正 v1（第 10 節）；尚未對 v1 執行完整驗收、遊戲內檢查或出圖，現有驗收腳本仍以基準檔為對象。引擎蓋縱向飾條、前擋與車身相交、輪拱內襯、卡鉗及輪組干涉、輪拱線均留待建模階段。')
+add('1. 優先修正兩級 LOD 的輪拱內襯及下緣，消除四輪靜止穿模，保留原有外側輪拱線。\n2. 修正內轉時卡鉗與內襯的干涉，檢查輪圈、煞車盤與卡鉗的接合。\n3. v1 已清理近景退化面與兩級零法線，並保留原設計的 role 12 卡鉗和安全帶；實機卡鉗檢查見第 11 節。\n4. 與負責引擎的人員協調所需視覺懸吊行程，不以抬高拱口換取通過。\n5. 依第 9.3 節修正引擎蓋通風口、縱向飾條及前擋交界，改善遠景輪拱和輪圈。\n6. 未測試比賽中的動態畫面、自訂輪圈、損傷變形或完整剛體運動；也沒有同級真車的輪拱間隙實測。\n7. 已產生輕量修正 v1，尚未進行大型建模；未打包或發布任何遊戲資產。\n8. 先前新增共用卡鉗材質的提案已撤回，不新增全域或共用材質。\n9. 開始建模前，關閉反光驗證前擋中央色塊的成因。\n10. 修正版 v1（第 10–11 節）只完成車庫卡鉗檢查，尚未執行完整 8 項驗收；現有驗收腳本仍以基準檔為對象。引擎蓋縱向飾條、前擋與車身相交、輪拱內襯、卡鉗及輪組干涉均留待建模階段，輪拱線保持不動。幾何問題修正並通過完整驗收前，不發布此版本。')
 (ROOT/'REPORT.md').write_text('\n'.join(out)+'\n',encoding='utf-8')
 if '--strict' in sys.argv and any(not c[2] for c in checks):sys.exit(2)

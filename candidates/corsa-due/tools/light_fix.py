@@ -38,29 +38,36 @@ def counts(b,v,idx):
   plate_vertices=int((v['role']==28).sum()),plate_triangles=int((roles==28).sum()),
   role_vertices={str(int(r)):int((v['role']==r).sum()) for r in np.unique(v['role'])},
   role_triangles={str(int(r)):int((roles==r).sum()) for r in np.unique(roles)},
+  role12_triangles_by_group={str(g):int(((roles==12)&(v['group'][idx[:,0]]==g)).sum()) for g in range(9)},
+  assembly_triangles_by_group={str(g):{str(int(r)):int(((roles==r)&(v['group'][idx[:,0]]==g)).sum()) for r in np.unique(roles[v['group'][idx[:,0]]==g])} for g in range(1,9)},
   groups=sorted(int(g) for g in np.unique(v['group'])),
   bounds_int=[v['p'].min(0).astype(int).tolist(),v['p'].max(0).astype(int).tolist()],
   sha256=hashlib.sha256(b).hexdigest())
-
-def seatbelt(p):
- # Four strips: two on each of the two seats. Coordinates are 0.1 mm units.
- x,y,z=abs(int(p[0])),int(p[1]),int(p[2])
- on_strip=(2530<=x<=2810) or (4380<=x<=4680)
- return on_strip and 950<=y<=2920 and 4100<=z<=8230
 
 def fix(path):
  b,v,idx=read(path)
  before=counts(b,v,idx)
  original=v.copy();original_idx=idx.copy()
- mapping={}
- other=[]
+ # Release 6f4e82f: role 12 is fixed orange-red metallic paint with clearcoat.
+ # Preserve fixed calipers (groups 5-8) and original fixed body details,
+ # including the red seatbelts. Only replace it on rotating wheel parts.
+ rotating=[]
  for j in np.flatnonzero(v['role']==12):
   g=int(v['group'][j])
-  if 5<=g<=8:new=3
-  elif g==0 and seatbelt(v['p'][j]):new=20
-  else:
-   new=3;other.append(int(j))
-  v['role'][j]=new
+  if 1<=g<=4:
+   neighbours=np.unique(idx[np.any(idx==j,axis=1)])
+   neighbours=[int(k) for k in neighbours if int(v['role'][k]) not in (10,12,28)]
+   choices=collections.Counter(int(original['role'][k]) for k in neighbours)
+   new=min(choices,key=lambda r:(-choices[r],r)) if choices else 7
+   v['role'][j]=new
+   rotating.append(dict(vertex=int(j),group=g,role=new))
+ # Every fixed caliper group must correspond to its own wheel.
+ for g in range(5,9):
+  p=v['p'][v['group']==g].astype(float)/10000
+  if not len(p):raise ValueError(f'Missing caliper group {g}')
+  w=g-4
+  if not np.all(p[:,0]<0 if w%2 else p[:,0]>0):raise ValueError('Caliper on wrong side')
+  if not np.all(p[:,1]<0 if w<=2 else p[:,1]>0):raise ValueError('Caliper on wrong axle')
 
  cr=crosses(v,idx)
  deg=np.linalg.norm(cr,axis=1)<1e-10
@@ -149,7 +156,7 @@ def fix(path):
  struct.pack_into('<II',header,0,len(v),int(idx.size))
  out=bytes(header)+v.tobytes()+idx.astype('<u2').tobytes()
  changes=dict(removed_degenerate_triangles=removed,repaired_normal_vertices=[int(j) for j in zero],
-  split_normal_vertices=split,normal_methods=dict(methods),other_role12_vertices=other,
+  split_normal_vertices=split,normal_methods=dict(methods),rotating_role12_vertices_changed=rotating,moved_caliper_vertices=[],
   flipped_plate_triangles_in_output=flipped)
  return out,before,changes,original,original_idx
 
@@ -169,7 +176,9 @@ def main():
   dst.write_bytes(out)
   b,v,idx=read(dst)
   after=counts(b,v,idx)
-  assert after['role12_vertices']==after['role12_triangles']==0
+  assert not np.any((v['role']==12)&(v['group']>=1)&(v['group']<=4))
+  fixed=(ov['role']==12)&((ov['group']==0)|((ov['group']>=5)&(ov['group']<=8)))
+  assert np.all(v['role'][:len(ov)][fixed]==12)
   assert after['zero_normals']==after['degenerate_triangles']==0
   assert np.array_equal(v['p'][:len(ov)],ov['p'])
   assert np.array_equal(v['group'][:len(ov)],ov['group'])
@@ -190,7 +199,7 @@ def main():
         'role12',before['role12_triangles'],'->',after['role12_triangles'],
         'zero normals',before['zero_normals'],'->',after['zero_normals'],
         'degenerate',before['degenerate_triangles'],'->',after['degenerate_triangles'],
-        'other role12',changes['other_role12_vertices'])
+        'rotating role12 changed',len(changes['rotating_role12_vertices_changed']))
  (args.output/'manifest.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+chr(10),encoding='utf-8')
 
 if __name__=='__main__':main()
