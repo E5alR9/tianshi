@@ -271,7 +271,7 @@ def make_blueprint_overlay(new_near):
     d.text((10, sheet.size[1] - 20),
            "Source: the-blueprints.com (McLaren P1 2016 4-view, reference only) | Ground Z=0 (green), WB=2,670mm | Note: model has raised active wing & Zmax=1,233mm (unchanged per constraint)",
            fill=(220, 226, 234))
-    out = RENDERS / "v1_blueprint_overlay.png"
+    out = Path("/workspace/tianshi/private-handoff/p1/v1-appearance/v1_blueprint_overlay.png")
     sheet.save(out)
     return out
 
