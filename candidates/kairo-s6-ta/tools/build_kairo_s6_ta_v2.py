@@ -18,7 +18,7 @@ REPO = Path('/workspace/tianshi/kairo-s6-ta')
 SOURCE_GLB = REPO / 'source/KAIRO-S6-TA.glb'
 ORIG_NEAR_BIN = REPO / 'audit/extracted/near.bin'
 PUB_OUT = REPO / 'candidates/kairo-s6-ta/v2-clean'
-PRIV_OUT = Path('/workspace/tianshi/private-handoff/kairo-s6-ta/v2-clean')
+PRIV_OUT = Path(os.environ.get('KAIRO_PRIVATE_OUT', '/workspace/tianshi/private-handoff/kairo-s6-ta/v2-clean'))
 PUB_OUT.mkdir(parents=True, exist_ok=True)
 PRIV_OUT.mkdir(parents=True, exist_ok=True)
 
@@ -595,6 +595,69 @@ def build_far_from_near(near_objs):
         far_objs.append(dup)
     return col_far, far_objs
 
+def substitute_original_far_rims(out_path):
+    """Allowed fallback for the far LOD only:
+    keep the far rebuilt from the new near, replacing only g1-g4 non-tire rims
+    with the original far rims, which preserve the original round rim and spokes.
+    No welding or vertex clustering is performed.
+    """
+    def unpack(path):
+        b = Path(path).read_bytes()
+        n, c = struct.unpack_from('<II', b, 0)
+        width = (len(b) - 20 - 12 * n) // c
+        raw = np.frombuffer(b, np.uint8, n * 12, 20).reshape(n, 12)
+        idx = np.frombuffer(b, '<u2' if width == 2 else '<u4', c, 20 + 12 * n).astype(np.int64).reshape(-1, 3)
+        return b, raw, idx
+
+    orig_far = REPO / 'candidates/kairo-s6-ta/fixed/far20.bin'
+    b, cur, ci = unpack(out_path)
+    ob, orig, oi = unpack(orig_far)
+    assert b[8:20] == ob[8:20]
+
+    def rim_mask(raw, idx):
+        g = raw[idx[:, 0], 10]
+        return (g >= 1) & (g <= 4) & (raw[idx[:, 0], 9] != 10)
+
+    slices = [
+        (cur, ci[(~rim_mask(cur, ci)) & (cur[ci[:, 0], 9] != 28)]),
+        (orig, oi[rim_mask(orig, oi)]),
+        (cur, ci[cur[ci[:, 0], 9] == 28]),
+    ]
+    vv, tt, off = [], [], 0
+    for raw, tris in slices:
+        used, inv = np.unique(tris, return_inverse=True)
+        vv.append(raw[used].copy())
+        tt.append(inv.reshape(-1, 3) + off)
+        off += len(used)
+    # Give the reused rims clearance from the rebuilt far body while retaining
+    # their original roundness and visible spoke pattern.
+    rim = vv[1]
+    p = rim[:, 0:6].copy().view('<i2').reshape(-1, 3).astype(np.float64) / 10000.0
+    for g in range(1, 5):
+        m = rim[:, 10] == g
+        hy = -HEADER_FRONT_AXLE if g <= 2 else HEADER_REAR_AXLE
+        p[m, 1] = hy + (p[m, 1] - hy) * 0.97
+        p[m, 2] = HEADER_WHEEL_RADIUS + (p[m, 2] - HEADER_WHEEL_RADIUS) * 0.97
+        p[m, 0] += np.sign(p[m, 0]) * 0.008
+    rim[:, 0:6] = np.rint(p * 10000.0).astype('<i2').view(np.uint8).reshape(-1, 6)
+    all_v, all_t = np.concatenate(vv), np.concatenate(tt)
+    n = len(all_v)
+    assert n <= 65535
+    h = bytearray(b[:20])
+    struct.pack_into('<II', h, 0, n, all_t.size)
+    blob = bytes(h) + all_v.tobytes() + all_t.astype('<u2').tobytes()
+    Path(out_path).write_bytes(blob)
+    info = dict(path=str(out_path), bytes=len(blob), sha256=hashlib.sha256(blob).hexdigest(),
+                vertices=int(n), triangles=int(len(all_t)), indices=int(all_t.size), index_type='uint16')
+    source = dict(source='candidates/kairo-s6-ta/fixed/far20.bin',
+                  source_sha256=hashlib.sha256(ob).hexdigest(),
+                  replaced='far g1-g4, all roles except tire role 10',
+                  rim_triangles=int(len(slices[1][1])),
+                  remaining='body, tires and calipers rebuilt from new near',
+                  radial_scale=0.97, outward_shift_mm=8.0)
+    return info, source
+
+
 def main():
     clear_scene()
     bpy.ops.import_scene.gltf(filepath=str(SOURCE_GLB))
@@ -671,7 +734,8 @@ def main():
     print('Exported NEAR:', json.dumps(near_info))
 
     col_far, far_objs = build_far_from_near(near_objs)
-    far_info = export_game_bin(far_objs, PUB_OUT / 'far20.bin', plate_raw, plate_tris, force_uint16=True)
+    export_game_bin(far_objs, PUB_OUT / 'far20.bin', plate_raw, plate_tris, force_uint16=True)
+    far_info, far_rim_source = substitute_original_far_rims(PUB_OUT / 'far20.bin')
     print('Exported FAR :', json.dumps(far_info))
 
     settings = dict(
@@ -683,6 +747,7 @@ def main():
         new_part_overlaps=len(overlaps),
         private_closed_panels=panel_stats,
         near=near_info, far=far_info,
+        far_rim_source=far_rim_source,
         game_parts=sorted([o.name for o in near_objs]),
     )
     (PUB_OUT / 'export_settings.json').write_text(json.dumps(settings, ensure_ascii=False, indent=2) + '\n')

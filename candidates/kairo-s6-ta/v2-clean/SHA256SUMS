@@ -1,0 +1,12 @@
+a3724eb48a0a383042ae672d5bd97f11195e10151e9aeead16112f167a445907  candidates/kairo-s6-ta/tools/build_kairo_s6_ta_v2.py
+1e13010c545f08dcbaa363aabb66e0dbcfc5f3d6e895ca9ea56f7cafaf722de0  candidates/kairo-s6-ta/tools/v2_game_test.cjs
+23cdd9a07c218d7aff0a6823b4bf7d8c1a1ce28a38123c792551cd3eab3d61aa  candidates/kairo-s6-ta/tools/verify_v2.py
+2665db8958bee1f8c1727c5bd877a7518391c08cf1406f87c04209aec57308e9  candidates/kairo-s6-ta/v2-clean/car20.bin
+dd05ed853ca63c07cef45a163e8a7637e9f082049f3bdf7f15bd088837e04101  candidates/kairo-s6-ta/v2-clean/export_settings.json
+bbc10067db1a9bb6465ab54122c6f3dff80e45c9952492cf59cd2a37c760ad13  candidates/kairo-s6-ta/v2-clean/far20.bin
+43291cebe45b14d0c563ba969ad114ffed61c23c2129ea53a3805464a173a770  candidates/kairo-s6-ta/v2-clean/renders/caliper_verify_v2.png
+73fd8a188124b60216a4580eecd00d57d22edb77a21b26486f126afbce0a945f  candidates/kairo-s6-ta/v2-clean/renders/compare_far_v2.png
+bb6d1413ccf55e798527a3a16fd59a4e7e0d71f011ad645508f9b28dfae7adf8  candidates/kairo-s6-ta/v2-clean/renders/compare_near_v2.png
+48913f227c8a4b5a5b76b5a568ffbc7289fcbbb957b49ee30a48985f807fd43d  candidates/kairo-s6-ta/v2-clean/v2_game_test.json
+9d7fb359984770d820f15040b69a111e06a8f1f2fd5b639d6c7d6ebcc99d9daf  candidates/kairo-s6-ta/v2-clean/v2_sweep_compare.csv
+7a00a53c6bf617804a75ad44ea43ff8c498877fdf13f50c43bf60454c64d1d81  candidates/kairo-s6-ta/v2-clean/v2_verify.json

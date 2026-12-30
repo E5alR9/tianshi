@@ -61,12 +61,21 @@
   },
   "far": {
     "path": "/workspace/tianshi/kairo-s6-ta/candidates/kairo-s6-ta/v2-clean/far20.bin",
-    "bytes": 190286,
-    "sha256": "7acc480802435434a2227f2dc1c9e06b2a2e9b7d839f8071290ea87ec7105c88",
-    "vertices": 11316,
-    "triangles": 9079,
-    "indices": 27237,
+    "bytes": 177608,
+    "sha256": "bbc10067db1a9bb6465ab54122c6f3dff80e45c9952492cf59cd2a37c760ad13",
+    "vertices": 10142,
+    "triangles": 9314,
+    "indices": 27942,
     "index_type": "uint16"
+  },
+  "far_rim_source": {
+    "source": "candidates/kairo-s6-ta/fixed/far20.bin",
+    "source_sha256": "3b4d2bb6dfd5e4ebde01efc8a9182c75a7172afc65af2fdf09702159bfa91e66",
+    "replaced": "far g1-g4, all roles except tire role 10",
+    "rim_triangles": 1575,
+    "remaining": "body, tires and calipers rebuilt from new near",
+    "radial_scale": 0.97,
+    "outward_shift_mm": 8.0
   },
   "game_parts": [
     "Body_Main",

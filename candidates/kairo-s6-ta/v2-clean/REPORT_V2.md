@@ -21,6 +21,14 @@
 - 新增零件 vs 新增零件：**0 組交疊（0 三角形交錯）**
 - 玻璃（`role 2`，1,824 面）vs 內裝（`role 18`，1,040 面）：**0 交錯、0 共面**
 
+### 1.1 遠景輪圈碰撞回歸修正
+
+前一版（5855d7b）的 far rotating_rim_body 交錯三角對總數高於原版（classic 6,489 → 12,451；rigid 70,099 → 70,529）。依本次允許的方式，far 的 g1–g4 僅輪圈（非輪胎 role 10）改用原版遠景輪圈（取自 candidates/kairo-s6-ta/fixed/far20.bin，其中輪圈與原版逐位元相同），保留原有圓形輪圈與輻條。為了與重建後的遠景車身及卡鉗取得足夠間隙，這 4 個遠景輪圈以各自輪心為中心，將 Y／Z 向半徑縮小 3%，並向車外側平移 8 mm。直接套用未調整的原版遠景輪圈仍會超標，因此加入此小幅調整。
+
+其餘遠景車身、輪胎與卡鉗仍由新 near 重建，與前一版相同；near 完全不變。私人 .blend / .glb 保存近景主模型與 6 件獨立板件，本次未變更；遠景轉換設定記錄於建置腳本及 export_settings.json 的 far_rim_source。
+
+**修正後全部 16 列的碰撞姿態數與交錯三角對總數均 ≤ 原版。**
+
 ---
 
 ## 2. 產出檔案、頂點／面數與 SHA256 清單
@@ -30,9 +38,9 @@
 | 檔案路徑 | 大小 (bytes) | 頂點數 | 三角形數 | 索引型別 | SHA256 |
 |---|---:|---:|---:|---|---|
 | `candidates/kairo-s6-ta/v2-clean/car20.bin` | 751,232 | 40,611 | 43,980 | `uint16` | `2665db8958bee1f8c1727c5bd877a7518391c08cf1406f87c04209aec57308e9` |
-| `candidates/kairo-s6-ta/v2-clean/far20.bin` | 190,286 | 11,316 | 9,079 | `uint16` | `7acc480802435434a2227f2dc1c9e06b2a2e9b7d839f8071290ea87ec7105c88` |
-| 原版對照 `audit/extracted/near.bin` | 732,056 | 39,771 | 42,454 | `uint16` | `（來自 Start-20.bin 既有資產）` |
-| 原版對照 `audit/extracted/far.bin` | 161,666 | 7,258 | 12,425 | `uint16` | `（來自 Mesh-4.bin 既有資產）` |
+| `candidates/kairo-s6-ta/v2-clean/far20.bin` | 177,608 | 10,142 | 9,314 | `uint16` | `bbc10067db1a9bb6465ab54122c6f3dff80e45c9952492cf59cd2a37c760ad13` |
+| 原版對照 `audit/extracted/near.bin` | 731,996 | 39,771 | 42,454 | `uint16` | `43307021a29febb14df6442cf55cfc2c9ef4a9d906a922150771afe58ea1f904` |
+| 原版對照 `audit/extracted/far.bin` | 161,666 | 7,258 | 12,425 | `uint16` | `2a5b8cecca2e246a772e97622fed26c72a9d785d0f743e8b86f90b8ead8a8fea` |
 
 ### 2.2 私人原檔備份（未提交至 Git，位於 `/workspace/tianshi/private-handoff/kairo-s6-ta/v2-clean/`）
 
@@ -71,9 +79,9 @@
 | `role 12` 旋轉零件禁用 | `g1~g4` 必須為 0 | `0`（僅固定件 `g0` 裝飾／安全帶與 `g5~g8` 卡鉗） | `0`（僅 `g0` 與 `g5~g8` 卡鉗） | 通過 |
 | 坑 1：禁止頂點群聚量化／合併 | `merge_threshold_mm = 0.0`（`< 0.1 mm`） | `0.0 mm`（未啟用群聚量化） | `0.0 mm` | 通過 |
 | 坑 2：玻璃與內裝不可交疊共面 | `0` 交錯 | `0` 交錯（玻璃 1,824 面 vs 內裝 1,040 面） | FAR 不含內裝，`0` 交錯 | 通過 |
-| 坑 3：`far` 由新 `near` 重建 | 乾淨 `uint16` | — | 由 v2 `near` 重建，`11,316` 頂點 `uint16` | 通過 |
+| 坑 3：`far` 由新 `near` 重建 | 乾淨 `uint16` | — | 車身、輪胎與卡鉗由 v2 near 重建；僅遠景輪圈依本次允許沿用並微調原版遠景輪圈，10,142 頂點 uint16 | 通過（具說明之例外） |
 | 坑 4：車牌 `role 28` | 與原版 bit-identical | `True`（8 verts / 4 tris 完全逐位元相同） | `True`（完全逐位元相同） | 通過 |
-| 坑 5：`near` 頂點下限 | `≥ 3,000` 頂點 | `40,611` 頂點（`uint16`） | `11,316` 頂點（`uint16`） | 通過 |
+| 坑 5：`near` 頂點下限 | `≥ 3,000` 頂點 | `40,611` 頂點（`uint16`） | `10,142` 頂點（`uint16`） | 通過 |
 | 新增零件交疊數 | 必須為 `0` | `0`（BVH 全對驗證） | `0` | 通過 |
 | 全域材質與共用封包 | 不新增全域材質，不動共用檔 | 僅使用既有 `coach.frag` roles；共用檔未改 | 同左 | 通過 |
 
@@ -87,27 +95,27 @@
 
 | 測試模式與配對 | 測試姿態數 | 原版碰撞姿態數 | v2 碰撞姿態數 | 原版交錯三角對總數 | v2 交錯三角對總數 | 比較結果 |
 |---|---:|---:|---:|---:|---:|---|
-| `near / classic / tire_body` | 448 | 448 | **448** | 202,329 | **196,703** | **下降 (-2.8%)** |
-| `near / classic / rotating_rim_body` | 448 | 448 | **448** | 28,062 | **28,062** | **持平 (0 退步)** |
-| `near / classic / rotating_wheel_caliper` | 448 | 448 | **448** | 93,288 | **93,288** | **持平 (0 退步)** |
-| `near / classic / caliper_body` | 400 | 118 | **118** | 2,926 | **2,926** | **持平 (0 退步)** |
-| `near / rigid / tire_body` | 528 | 528 | **528** | 297,698 | **291,865** | **下降 (-2.0%)** |
-| `near / rigid / rotating_rim_body` | 528 | 528 | **528** | 176,179 | **176,179** | **持平 (0 退步)** |
-| `near / rigid / rotating_wheel_caliper` | 528 | 528 | **528** | 110,088 | **110,088** | **持平 (0 退步)** |
-| `near / rigid / caliper_body` | 480 | 104 | **104** | 2,374 | **2,374** | **持平 (0 退步)** |
+| `near / classic / tire_body` | 448 | 448 | **448** | 202,329 | **196,703** | **下降（-2.8%）** |
+| `near / classic / rotating_rim_body` | 448 | 448 | **448** | 28,062 | **28,062** | **持平（通過）** |
+| `near / classic / rotating_wheel_caliper` | 448 | 448 | **448** | 93,288 | **93,288** | **持平（通過）** |
+| `near / classic / caliper_body` | 400 | 118 | **118** | 2,926 | **2,926** | **持平（通過）** |
+| `near / rigid / tire_body` | 528 | 528 | **528** | 297,698 | **291,865** | **下降（-2.0%）** |
+| `near / rigid / rotating_rim_body` | 528 | 528 | **528** | 176,179 | **176,179** | **持平（通過）** |
+| `near / rigid / rotating_wheel_caliper` | 528 | 528 | **528** | 110,088 | **110,088** | **持平（通過）** |
+| `near / rigid / caliper_body` | 480 | 104 | **104** | 2,374 | **2,374** | **持平（通過）** |
 
 ### 4.2 FAR 動態掃描對照（原版 vs v2）
 
 | 測試模式與配對 | 測試姿態數 | 原版碰撞姿態數 | v2 碰撞姿態數 | 原版交錯三角對總數 | v2 交錯三角對總數 | 比較結果 |
 |---|---:|---:|---:|---:|---:|---|
-| `far / classic / tire_body` | 448 | 448 | **448** | 123,199 | **101,632** | **大幅下降 (-17.5%)** |
-| `far / classic / rotating_rim_body` | 448 | 448 | **432** | 6,489 | 12,451 | 碰撞姿態數下降（448→432）；三角對數因保留清晰輪圈輻條略高（見第 6 節誠實說明） |
-| `far / classic / rotating_wheel_caliper` | 448 | 448 | **448** | 12,855 | **11,212** | **下降 (-12.8%)** |
-| `far / classic / caliper_body` | 400 | 94 | **50** | 462 | **454** | **大幅下降 (-46.8% 姿態)** |
-| `far / rigid / tire_body` | 528 | 528 | **528** | 183,588 | **148,935** | **大幅下降 (-18.9%)** |
-| `far / rigid / rotating_rim_body` | 528 | 528 | **512** | 70,099 | 70,529 | 碰撞姿態數下降（528→512）；三角對數近持平 (+0.6%) |
-| `far / rigid / rotating_wheel_caliper` | 528 | 528 | **528** | 15,207 | **13,212** | **下降 (-13.1%)** |
-| `far / rigid / caliper_body` | 480 | 64 | **26** | 334 | **232** | **大幅下降 (-59.4% 姿態)** |
+| `far / classic / tire_body` | 448 | 448 | **448** | 123,199 | **101,632** | **下降（-17.5%）** |
+| `far / classic / rotating_rim_body` | 448 | 448 | **430** | 6,489 | **6,326** | **下降（-2.5%）** |
+| `far / classic / rotating_wheel_caliper` | 448 | 448 | **448** | 12,855 | **11,749** | **下降（-8.6%）** |
+| `far / classic / caliper_body` | 400 | 94 | **50** | 462 | **454** | **下降（-1.7%）** |
+| `far / rigid / tire_body` | 528 | 528 | **528** | 183,588 | **148,935** | **下降（-18.9%）** |
+| `far / rigid / rotating_rim_body` | 528 | 528 | **510** | 70,099 | **59,678** | **下降（-14.9%）** |
+| `far / rigid / rotating_wheel_caliper` | 528 | 528 | **528** | 15,207 | **13,941** | **下降（-8.3%）** |
+| `far / rigid / caliper_body` | 480 | 64 | **26** | 334 | **232** | **下降（-30.5%）** |
 
 ### 4.3 卡鉗與左右對稱檢查
 - `g5`（右前 `-X`）、`g6`（左前 `+X`）、`g7`（右後 `-X`）、`g8`（左後 `+X`）全部位於正確側別，`near` 與 `far` 均保留 `role 12` 固定橘紅塗裝。
@@ -118,7 +126,7 @@
 
 ## 5. 遊戲實景隔離驗證（`v2_game_test.cjs`）
 
-於本機隔離靜態伺服器載入真實遊戲車庫頁面，封鎖所有外部網路與 WebSocket（`blocked` 僅紀錄外部連線並阻斷），動態掛載 v2 `car20.bin`（`40,611` 頂點）與 `far20.bin`（`11,316` 頂點）：
+於本機隔離靜態伺服器載入真實遊戲車庫頁面，封鎖所有外部網路與 WebSocket（`blocked` 僅紀錄外部連線並阻斷），動態掛載 v2 `car20.bin`（`40,611` 頂點）與 `far20.bin`（`10,142` 頂點）：
 - **JS Console Errors / Page Errors**：`0`
 - **HTTP Errors (`≥ 400`)**：`0`
 - **實機截圖目視檢查**（存於 `candidates/kairo-s6-ta/v2-clean/renders/`）：
@@ -130,7 +138,29 @@
 
 ## 6. 尚未解決與誠實揭露事項
 
-1. **原車既有底盤幾何碰撞**：原車 `Start-20.bin` 在極端轉向／懸吊行程下即存在輪胎／內輪圈與內輪拱襯板（`role 5`）的既有交錯（見表 4.1 原版欄）；本次 v2 嚴守「不改輪拱頂 z、不壓低開口、不改 header／輪心／車高」規範，已使 `near` 全部 8 項與 `far` 全部 8 項的碰撞姿態數均 `≤ 原版`，但未改動原車內襯幾何以強行消除原版既有的極限行程干涉。
-2. **`far` `rotating_rim_body` 三角對數取捨**：在 `far` LOD 中，為避免過度減面導致輪圈變成難看的多邊形（六角輪），我們保留了圓潤胎面與清晰銀色輻條；此舉使 `far` `rotating_rim_body` 碰撞姿態數優於原版（`448→432`、`528→512`），但因輻條細分略高於原版 `far`，`classic` 交錯三角對數為 `12,451`（原版 `6,489`）、`rigid` 為 `70,529`（原版 `70,099`）。若合包端嚴格要求 `far` `rotating_rim_body` 三角對數亦須低於原版，可由合包端決定續用原版 `far` 或將 `mod1.ratio` 降至 `0.16`。
-3. **車身獨立板件脫落機制**：目前《天駛》引擎尚未實作車身板件脫落系統（屬於 Dot 的引擎範圍），因此本次遊戲 `.bin` 仍維持整體 `g0` 車身，6 件完全封閉的獨立板件僅存於私人 `.blend` / `.glb` 中備用。
-4. **輸出設定檔**：完整匯出參數紀錄於 `candidates/kairo-s6-ta/v2-clean/export_settings.json`。
+1. **原車既有底盤幾何碰撞**：原車在極端轉向／懸吊行程下即存在輪胎、輪圈與內輪拱襯板的交錯。v2 沒有變更 header、輪心、車高或輪拱，因此這些既有干涉仍未完全消除。
+2. **個別姿態的交錯三角對增加**：本次以 16 列各分類的碰撞姿態數與交錯三角對總數判定，16 列全部通過。但 7,616 筆逐姿態紀錄中，仍有 1,615 筆候選的交錯三角對數高於原版，其中 0 筆是原版無交錯、候選有交錯的紀錄；細節見 v2_sweep_compare.csv 的 regression 欄。若要求每一個姿態都不得增加，則尚未完全滿足。
+3. **遠景輪圈的小幅調整**：遠景輪圈半徑縮小 3%、向外平移 8 mm，與近景輪圈並非完全同尺寸；遊戲截圖中輪圈仍圓潤，輻條與卡鉗可見。遠景卡鉗沿用前一版 v2 的縮小版本。
+4. **車身獨立板件脫落機制**：引擎目前尚無板件脫落系統（屬 Dot 範圍），遊戲 .bin 維持整體 g0 車身；6 件封閉獨立板件僅存於私人 .blend / .glb。原車遊戲網格本體並非每一片板件都封閉。
+5. **驗收範圍**：隔離車庫載入無誤不等於最終驗收，仍待 Dot 抽驗與整合。未新增共用封包或全域材質。
+
+---
+
+## 7. 其他交付檔案 SHA256
+
+匯出設定見 export_settings.json。下列清單另存於同目錄 SHA256SUMS（不含報告本身，避免循環相依）。
+
+| 檔案（相對儲存庫） | SHA256 |
+|---|---|
+| candidates/kairo-s6-ta/tools/build_kairo_s6_ta_v2.py | a3724eb48a0a383042ae672d5bd97f11195e10151e9aeead16112f167a445907 |
+| candidates/kairo-s6-ta/tools/v2_game_test.cjs | 1e13010c545f08dcbaa363aabb66e0dbcfc5f3d6e895ca9ea56f7cafaf722de0 |
+| candidates/kairo-s6-ta/tools/verify_v2.py | 23cdd9a07c218d7aff0a6823b4bf7d8c1a1ce28a38123c792551cd3eab3d61aa |
+| candidates/kairo-s6-ta/v2-clean/car20.bin | 2665db8958bee1f8c1727c5bd877a7518391c08cf1406f87c04209aec57308e9 |
+| candidates/kairo-s6-ta/v2-clean/export_settings.json | dd05ed853ca63c07cef45a163e8a7637e9f082049f3bdf7f15bd088837e04101 |
+| candidates/kairo-s6-ta/v2-clean/far20.bin | bbc10067db1a9bb6465ab54122c6f3dff80e45c9952492cf59cd2a37c760ad13 |
+| candidates/kairo-s6-ta/v2-clean/renders/caliper_verify_v2.png | 43291cebe45b14d0c563ba969ad114ffed61c23c2129ea53a3805464a173a770 |
+| candidates/kairo-s6-ta/v2-clean/renders/compare_far_v2.png | 73fd8a188124b60216a4580eecd00d57d22edb77a21b26486f126afbce0a945f |
+| candidates/kairo-s6-ta/v2-clean/renders/compare_near_v2.png | bb6d1413ccf55e798527a3a16fd59a4e7e0d71f011ad645508f9b28dfae7adf8 |
+| candidates/kairo-s6-ta/v2-clean/v2_game_test.json | 48913f227c8a4b5a5b76b5a568ffbc7289fcbbb957b49ee30a48985f807fd43d |
+| candidates/kairo-s6-ta/v2-clean/v2_sweep_compare.csv | 9d7fb359984770d820f15040b69a111e06a8f1f2fd5b639d6c7d6ebcc99d9daf |
+| candidates/kairo-s6-ta/v2-clean/v2_verify.json | 7a00a53c6bf617804a75ad44ea43ff8c498877fdf13f50c43bf60454c64d1d81 |

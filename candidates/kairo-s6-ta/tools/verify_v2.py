@@ -170,6 +170,10 @@ def main():
         w = csv.DictWriter(f, fieldnames=list(all_rows[0].keys()))
         w.writeheader(); w.writerows(all_rows)
 
+    failures = [k for k, s in summary.items()
+                if s['v2_hit_poses'] > s['orig_hit_poses'] or s['v2_tri_pairs'] > s['orig_tri_pairs']]
+    res['sweep_aggregate_failures'] = failures
+    res['sweep_aggregate_pass'] = len(summary) == 16 and not failures
     res['sweep_summary'] = summary
     res['sweep_regressions_count'] = len(all_regs)
     res['sweep_regressions_sample'] = all_regs[:10]
@@ -186,6 +190,8 @@ def main():
         s = summary[k]
         print(f"  {k:34s}: poses={s['poses']:4d} | hit_poses {s['orig_hit_poses']:4d}->{s['v2_hit_poses']:4d} | tri_pairs {s['orig_tri_pairs']:6d}->{s['v2_tri_pairs']:6d} | regressions={s['regressions']}")
     print('TOTAL REGRESSIONS:', len(all_regs))
+    print('AGGREGATE SWEEP FAILURES:', failures)
+    assert len(summary) == 16 and not failures, f'Sweep aggregate regression: {failures}'
 
 if __name__ == '__main__':
     main()

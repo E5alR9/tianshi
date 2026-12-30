@@ -344,10 +344,10 @@
     ]
   },
   "v2_far": {
-    "bytes": 190286,
-    "sha256": "7acc480802435434a2227f2dc1c9e06b2a2e9b7d839f8071290ea87ec7105c88",
-    "vertices": 11316,
-    "triangles": 9079,
+    "bytes": 177608,
+    "sha256": "bbc10067db1a9bb6465ab54122c6f3dff80e45c9952492cf59cd2a37c760ad13",
+    "vertices": 10142,
+    "triangles": 9314,
     "index_type": "uint16",
     "header": [
       1.315,
@@ -466,6 +466,8 @@
     "interior_tris": 1040,
     "intersections": 0
   },
+  "sweep_aggregate_failures": [],
+  "sweep_aggregate_pass": true,
   "sweep_summary": {
     "far_classic_tire_body": {
       "poses": 448,
@@ -510,18 +512,18 @@
     "far_classic_rotating_rim_body": {
       "poses": 448,
       "orig_hit_poses": 448,
-      "v2_hit_poses": 432,
+      "v2_hit_poses": 430,
       "orig_tri_pairs": 6489,
-      "v2_tri_pairs": 12451,
-      "regressions": 407
+      "v2_tri_pairs": 6326,
+      "regressions": 313
     },
     "far_classic_rotating_wheel_caliper": {
       "poses": 448,
       "orig_hit_poses": 448,
       "v2_hit_poses": 448,
       "orig_tri_pairs": 12855,
-      "v2_tri_pairs": 11212,
-      "regressions": 50
+      "v2_tri_pairs": 11749,
+      "regressions": 238
     },
     "far_rigid_caliper_body": {
       "poses": 480,
@@ -534,18 +536,18 @@
     "far_rigid_rotating_rim_body": {
       "poses": 528,
       "orig_hit_poses": 528,
-      "v2_hit_poses": 512,
+      "v2_hit_poses": 510,
       "orig_tri_pairs": 70099,
-      "v2_tri_pairs": 70529,
-      "regressions": 385
+      "v2_tri_pairs": 59678,
+      "regressions": 258
     },
     "far_rigid_rotating_wheel_caliper": {
       "poses": 528,
       "orig_hit_poses": 528,
       "v2_hit_poses": 528,
       "orig_tri_pairs": 15207,
-      "v2_tri_pairs": 13212,
-      "regressions": 54
+      "v2_tri_pairs": 13941,
+      "regressions": 282
     },
     "near_classic_caliper_body": {
       "poses": 400,
@@ -596,7 +598,7 @@
       "regressions": 0
     }
   },
-  "sweep_regressions_count": 1420,
+  "sweep_regressions_count": 1615,
   "sweep_regressions_sample": [
     {
       "key": [
