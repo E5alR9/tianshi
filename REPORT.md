@@ -204,3 +204,24 @@ near 每個輪內還有 8 個固定在 body 的 role 7 小面，左前輪約在 
 ## 8. 建議的第一個大段建模
 
 等待建模名額後，一次完成 **輪拱＋前後保險桿＋四輪組**：封閉輪拱內襯並保留現有合理拱線；收窄或切開中央底板以避免穿入輪胎；重做圓弧前保桿、後保桿與擴散區並修正車長；重做 17 吋五星輪、校正前胎直徑及煞車配置；同步處理 role 12。完成整段後再統一跑驗收。控制 near 頂點數。
+
+## 9. 輕量修正與後續建模約束（2026-12-30，台北時間）
+
+### 輕量修正
+
+- 使用 `/usr/bin/python3 -B candidates/f40/tools/build_fix.py --extracted candidates/f40/extracted`，從原始遊戲封裝重建候選檔 `candidates/f40/media/car16.bin` 與 `candidates/f40/media/far16.bin`。
+- role 12 全部改為 role 3：near 500 面、far 44 面。
+- far 的 10 個零法線依相鄰面重新計算。其中頂點 5676、5790 由正反兩面共用，因此各複製一個同位置頂點，使兩側都有正確法線；far 頂點數由 11,508 變為 11,510，仍為 uint16。
+- 輕量確認：兩個 LOD 的 role 12、零法線、壞索引皆為 0。所有三角形的頂點位置、輪拱與尺寸均未改變。建置明細見 `candidates/f40/fix/build.json`。
+- 修正後的檔案目前是候選交付檔，尚未寫回遊戲的 Start-16.bin／Mesh-3.bin 封裝，因此遊戲封裝仍是原始內容。
+- 前文與 `candidates/f40/data/` 保留未修改模型的基準紀錄。之後 `candidates/f40/tools/accept_f40.sh` 會從原始封裝重建修正版、與交付檔逐位元比對，並把新驗收結果寫到 `candidates/f40/candidate-data/`。本次未執行完整驗收，也未出圖。
+
+### 質量
+
+practice-worker.js 的碰撞質量 **1240 kg** 與 Ferrari 官方乾重 **1100 kg** 不同，依指示**不修改**。所有物理參數維持原樣。
+
+### 後續建模約束
+
+- near 可以使用 uint32 索引，但**必須提供 fallback**（例如不支援 uint32 時改用 uint16 版本）。
+- far **一律使用 uint16**。
+- **總長、車身側面、前胎直徑**要對齊 [Ferrari Classiche F40 官方尺寸](http://www.ferrari.com/English/GT_Sport%20Cars/Classiche/All_Models/Pages/F40.aspx)：總長 4358 mm；車身側面依官方車寬 1970 mm、高度 1124 mm、軸距 2450 mm 等尺寸對齊；前胎 245/40 ZR 17，依標示計算的名目直徑為 627.8 mm（17 × 25.4 + 2 × 245 × 0.40）。

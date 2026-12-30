@@ -11,3 +11,4 @@
 - 2026-12-30 14:00（台北時間）：基準調查完成，報告為 REPORT.md，CSV 為 candidates/f40/data/*.csv。第 2、3、4 項未通過，第 5 項已記錄官方規格與工程估計。
 - 下一步：等待 Grok Bot 通知建模名額。第一大段建議為輪拱、前後保險桿、四輪組，同時修正中央底板與 role 12；目前未建模。
 - 一鍵重跑：candidates/f40/tools/accept_f40.sh。game_test.cjs 已改成 F40 參數，但本階段未執行瀏覽器測試。
+- 2026-12-30 14:03（台北時間）：完成輕量修正。candidates/f40/tools/build_fix.py 重建 candidates/f40/media/car16.bin、far16.bin；near 500 面與 far 44 面由 role 12 改 role 3，far 10 個零法線已修復。輕量確認 role 12、零法線、壞索引均為 0。未改幾何、輪拱、尺寸、1240 kg 質量或物理。REPORT.md 已補質量說明與後續建模約束。本次未跑驗收、未出圖；候選檔尚未寫回遊戲封裝。下一步仍等待建模名額。

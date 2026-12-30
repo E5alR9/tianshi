@@ -26,17 +26,18 @@ with tempfile.TemporaryDirectory(prefix='f40-rebuild-') as td:
  subprocess.run(['node',str(ROOT/'tools/extract.mjs'),str(REPO),td],check=True,stdout=subprocess.DEVNULL)
  A['rebuild']={}
  for lod in ['near','far']:
+  from build_fix import fix as build_fix, NAMES
   raw=(Path(td)/(lod+'.bin')).read_bytes()
-  rebuilt=qa.write(qa.parse(raw))
+  rebuilt,_=build_fix(raw,lod)
   (ROOT/'extracted'/(lod+'.bin')).write_bytes(rebuilt)
-  delivered=(ROOT/'baseline'/f'f40_{lod}.bin').read_bytes()
+  delivered=(ROOT/'media'/NAMES[lod]).read_bytes()
   rec=D['extract']['meshes'][lod]
   # Compare the input package with the fixed original main tree.
   pkg=rec['package']
   original=subprocess.check_output(['git','-C',str(REPO),'show',f'{BASE}:{pkg}'])
   assert hashlib.sha256(original).digest()==hashlib.sha256((REPO/pkg).read_bytes()).digest(),pkg
   A['rebuild'][lod]=dict(rebuiltSha256=sha(rebuilt),deliveredSha256=sha(delivered),
-    identical=rebuilt==delivered==raw,bytes=len(raw),sourcePackage=pkg,sourceMatchesMain=True)
+    identical=rebuilt==delivered,bytes=len(raw),sourcePackage=pkg,sourceMatchesMain=True)
 
 A['format']={}
 tire_rows=[];mech_rows=[]
@@ -163,7 +164,7 @@ for lod in ['near','far']:
 A['sweepSummary']=summary
 
 A['appearance']=dict(geometryChanged=False,
- note='本輪沒有修改車模；只附現況圖，無修改前後對照。',
+ note='輕量修正只改材質 role 與零法線，幾何位置不變。',
  files=['candidates/f40/renders/overview.png'])
 
 changed=set(git('diff','--name-only',BASE).splitlines())

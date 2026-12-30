@@ -6,7 +6,7 @@ import numpy as np
 
 ROOT=Path(__file__).resolve().parent.parent
 REPO=ROOT.parent.parent
-DATA=ROOT/'data'
+DATA=Path(os.environ.get('F40_QA_DATA',str(ROOT/'data')))
 DATA.mkdir(exist_ok=True)
 TMP=tempfile.TemporaryDirectory(prefix='f40qa-')
 LIBPATH=Path(TMP.name)/'geom.so'
