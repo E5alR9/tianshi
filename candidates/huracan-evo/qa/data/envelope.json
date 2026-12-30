@@ -1,0 +1,942 @@
+{
+ "huracan_near": {
+  "g1": {
+   "tyre": {
+    "R": 0.3416,
+    "width": 0.2362,
+    "hx": -0.8311,
+    "hy": -1.31,
+    "hz": 0.34
+   },
+   "innerAckermannDeg": 34.98,
+   "outerAckermannDeg": 25.85,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -49.55,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": 177.4,
+      "x": -0.949,
+      "y": -1.602,
+      "z": 0.353
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -54.21,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": 178.4,
+      "x": -0.914,
+      "y": -1.608,
+      "z": 0.348
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -40.56,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": 173.2,
+      "x": -0.944,
+      "y": -1.603,
+      "z": 0.375
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -57.86,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -178.1,
+      "x": -0.785,
+      "y": -1.622,
+      "z": 0.33
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -43.66,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 175.7,
+      "x": -0.785,
+      "y": -1.621,
+      "z": 0.364
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -59.86,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -178.1,
+      "x": -0.785,
+      "y": -1.622,
+      "z": 0.33
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -51.05,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 175.7,
+      "x": -0.785,
+      "y": -1.621,
+      "z": 0.364
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -59.44,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 175.7,
+      "x": -0.785,
+      "y": -1.621,
+      "z": 0.364
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -56.26,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 175.7,
+      "x": -0.785,
+      "y": -1.621,
+      "z": 0.364
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -78.19,
+     "limiting": {
+      "part": "m19 underbody|g0",
+      "angleDeg": -118.4,
+      "x": -0.218,
+      "y": -1.423,
+      "z": 0.13
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -59.26,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -178.1,
+      "x": -0.785,
+      "y": -1.622,
+      "z": 0.33
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -72.02,
+     "limiting": {
+      "part": "m19 underbody|g0",
+      "angleDeg": -118.4,
+      "x": -0.218,
+      "y": -1.423,
+      "z": 0.13
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -59.93,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -178.1,
+      "x": -0.785,
+      "y": -1.622,
+      "z": 0.33
+     }
+    },
+    {
+     "steerDeg": 34.98,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -66.7,
+     "limiting": {
+      "part": "m19 underbody|g0",
+      "angleDeg": -118.4,
+      "x": -0.218,
+      "y": -1.423,
+      "z": 0.13
+     }
+    },
+    {
+     "steerDeg": 34.98,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -58.02,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -178.1,
+      "x": -0.785,
+      "y": -1.622,
+      "z": 0.33
+     }
+    }
+   ]
+  },
+  "g2": {
+   "tyre": {
+    "R": 0.3416,
+    "width": 0.2362,
+    "hx": 0.8311,
+    "hy": -1.31,
+    "hz": 0.34
+   },
+   "innerAckermannDeg": 34.98,
+   "outerAckermannDeg": 25.85,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -49.55,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": 177.4,
+      "x": 0.949,
+      "y": -1.602,
+      "z": 0.353
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -40.56,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": 173.2,
+      "x": 0.944,
+      "y": -1.603,
+      "z": 0.375
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -54.21,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": 178.4,
+      "x": 0.914,
+      "y": -1.608,
+      "z": 0.348
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -43.66,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 175.7,
+      "x": 0.785,
+      "y": -1.621,
+      "z": 0.364
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -57.86,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -178.1,
+      "x": 0.785,
+      "y": -1.622,
+      "z": 0.33
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -51.05,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 175.7,
+      "x": 0.785,
+      "y": -1.621,
+      "z": 0.364
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -59.86,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -178.1,
+      "x": 0.785,
+      "y": -1.622,
+      "z": 0.33
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -56.26,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 175.7,
+      "x": 0.785,
+      "y": -1.621,
+      "z": 0.364
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -59.44,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 175.7,
+      "x": 0.785,
+      "y": -1.621,
+      "z": 0.364
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -59.26,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -178.1,
+      "x": 0.785,
+      "y": -1.622,
+      "z": 0.33
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -78.19,
+     "limiting": {
+      "part": "m19 underbody|g0",
+      "angleDeg": -118.4,
+      "x": -0.218,
+      "y": -1.423,
+      "z": 0.13
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -59.93,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -178.1,
+      "x": 0.785,
+      "y": -1.622,
+      "z": 0.33
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -72.02,
+     "limiting": {
+      "part": "m19 underbody|g0",
+      "angleDeg": -118.4,
+      "x": -0.218,
+      "y": -1.423,
+      "z": 0.13
+     }
+    },
+    {
+     "steerDeg": 34.98,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -58.02,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": -178.1,
+      "x": 0.785,
+      "y": -1.622,
+      "z": 0.33
+     }
+    },
+    {
+     "steerDeg": 34.98,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -66.7,
+     "limiting": {
+      "part": "m19 underbody|g0",
+      "angleDeg": -118.4,
+      "x": -0.218,
+      "y": -1.423,
+      "z": 0.13
+     }
+    }
+   ]
+  },
+  "g3": {
+   "tyre": {
+    "R": 0.3416,
+    "width": 0.2662,
+    "hx": -0.8067,
+    "hy": 1.31,
+    "hz": 0.34
+   },
+   "innerAckermannDeg": 0.0,
+   "outerAckermannDeg": 0.0,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -43.58,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": -0.6,
+      "x": -0.925,
+      "y": 1.61,
+      "z": 0.337
+     }
+    }
+   ]
+  },
+  "g4": {
+   "tyre": {
+    "R": 0.3416,
+    "width": 0.2662,
+    "hx": 0.8067,
+    "hy": 1.31,
+    "hz": 0.34
+   },
+   "innerAckermannDeg": 0.0,
+   "outerAckermannDeg": 0.0,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -43.58,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": -0.6,
+      "x": 0.925,
+      "y": 1.61,
+      "z": 0.337
+     }
+    }
+   ]
+  }
+ },
+ "huracan_far": {
+  "g1": {
+   "tyre": {
+    "R": 0.3416,
+    "width": 0.2362,
+    "hx": -0.8311,
+    "hy": -1.31,
+    "hz": 0.34
+   },
+   "innerAckermannDeg": 34.98,
+   "outerAckermannDeg": 25.85,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -49.7,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": 166.6,
+      "x": -0.94,
+      "y": -1.599,
+      "z": 0.409
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -53.84,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": -171.1,
+      "x": -0.938,
+      "y": -1.606,
+      "z": 0.294
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -40.58,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": 166.6,
+      "x": -0.94,
+      "y": -1.599,
+      "z": 0.409
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -58.75,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 175.7,
+      "x": -0.785,
+      "y": -1.62,
+      "z": 0.363
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -44.28,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 175.7,
+      "x": -0.785,
+      "y": -1.62,
+      "z": 0.363
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -60.77,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 175.7,
+      "x": -0.785,
+      "y": -1.62,
+      "z": 0.363
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -51.74,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 175.7,
+      "x": -0.785,
+      "y": -1.62,
+      "z": 0.363
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -60.36,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 175.7,
+      "x": -0.785,
+      "y": -1.62,
+      "z": 0.363
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -57.03,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 175.7,
+      "x": -0.785,
+      "y": -1.62,
+      "z": 0.363
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -57.22,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 175.7,
+      "x": -0.785,
+      "y": -1.62,
+      "z": 0.363
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -60.11,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 175.7,
+      "x": -0.785,
+      "y": -1.62,
+      "z": 0.363
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -50.89,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 175.7,
+      "x": -0.785,
+      "y": -1.62,
+      "z": 0.363
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -60.87,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 175.7,
+      "x": -0.785,
+      "y": -1.62,
+      "z": 0.363
+     }
+    },
+    {
+     "steerDeg": 34.98,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -40.71,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 175.7,
+      "x": -0.785,
+      "y": -1.62,
+      "z": 0.363
+     }
+    },
+    {
+     "steerDeg": 34.98,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -59.06,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 175.7,
+      "x": -0.785,
+      "y": -1.62,
+      "z": 0.363
+     }
+    }
+   ]
+  },
+  "g2": {
+   "tyre": {
+    "R": 0.3416,
+    "width": 0.2362,
+    "hx": 0.8311,
+    "hy": -1.31,
+    "hz": 0.34
+   },
+   "innerAckermannDeg": 34.98,
+   "outerAckermannDeg": 25.85,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -49.7,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": 166.6,
+      "x": 0.94,
+      "y": -1.599,
+      "z": 0.409
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -40.58,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": 166.6,
+      "x": 0.94,
+      "y": -1.599,
+      "z": 0.409
+     }
+    },
+    {
+     "steerDeg": 5.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -53.84,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": -171.1,
+      "x": 0.938,
+      "y": -1.606,
+      "z": 0.294
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -44.28,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 175.7,
+      "x": 0.785,
+      "y": -1.62,
+      "z": 0.363
+     }
+    },
+    {
+     "steerDeg": 10.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -58.75,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 175.7,
+      "x": 0.785,
+      "y": -1.62,
+      "z": 0.363
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -51.74,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 175.7,
+      "x": 0.785,
+      "y": -1.62,
+      "z": 0.363
+     }
+    },
+    {
+     "steerDeg": 15.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -60.77,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 175.7,
+      "x": 0.785,
+      "y": -1.62,
+      "z": 0.363
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -57.03,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 175.7,
+      "x": 0.785,
+      "y": -1.62,
+      "z": 0.363
+     }
+    },
+    {
+     "steerDeg": 20.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -60.36,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 175.7,
+      "x": 0.785,
+      "y": -1.62,
+      "z": 0.363
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -60.11,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 175.7,
+      "x": 0.785,
+      "y": -1.62,
+      "z": 0.363
+     }
+    },
+    {
+     "steerDeg": 25.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -57.22,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 175.7,
+      "x": 0.785,
+      "y": -1.62,
+      "z": 0.363
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -60.87,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 175.7,
+      "x": 0.785,
+      "y": -1.62,
+      "z": 0.363
+     }
+    },
+    {
+     "steerDeg": 30.0,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -50.89,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 175.7,
+      "x": 0.785,
+      "y": -1.62,
+      "z": 0.363
+     }
+    },
+    {
+     "steerDeg": 34.98,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -59.07,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 175.7,
+      "x": 0.785,
+      "y": -1.62,
+      "z": 0.363
+     }
+    },
+    {
+     "steerDeg": 34.98,
+     "yawSign": -1,
+     "maxCompressionMm": null,
+     "restClearMm": -40.71,
+     "limiting": {
+      "part": "m5 sidewall/liner|g0",
+      "angleDeg": 175.7,
+      "x": 0.785,
+      "y": -1.62,
+      "z": 0.363
+     }
+    }
+   ]
+  },
+  "g3": {
+   "tyre": {
+    "R": 0.3416,
+    "width": 0.2662,
+    "hx": -0.8067,
+    "hy": 1.31,
+    "hz": 0.34
+   },
+   "innerAckermannDeg": 0.0,
+   "outerAckermannDeg": 0.0,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -44.55,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": -2.3,
+      "x": -0.941,
+      "y": 1.607,
+      "z": 0.328
+     }
+    }
+   ]
+  },
+  "g4": {
+   "tyre": {
+    "R": 0.3416,
+    "width": 0.2662,
+    "hx": 0.8067,
+    "hy": 1.31,
+    "hz": 0.34
+   },
+   "innerAckermannDeg": 0.0,
+   "outerAckermannDeg": 0.0,
+   "rows": [
+    {
+     "steerDeg": 0.0,
+     "yawSign": 1,
+     "maxCompressionMm": null,
+     "restClearMm": -44.55,
+     "limiting": {
+      "part": "m1 paint body|g0",
+      "angleDeg": -2.3,
+      "x": 0.941,
+      "y": 1.607,
+      "z": 0.328
+     }
+    }
+   ]
+  }
+ }
+}

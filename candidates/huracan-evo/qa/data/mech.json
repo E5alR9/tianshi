@@ -1,0 +1,898 @@
+{
+ "huracan_near": {
+  "g1": {
+   "caliperTris": 12,
+   "wheelTris": 6064,
+   "caliperVsBody": {
+    "poses": 225,
+    "hitPoses": 38,
+    "firstHitBumpMm": 155,
+    "restHits": 0,
+    "hits": [
+     {
+      "steerDeg": 0,
+      "bumpMm": 175,
+      "pairs": 4,
+      "bodyRoles": [
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 180,
+      "pairs": 13,
+      "bodyRoles": [
+       "m1",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 185,
+      "pairs": 17,
+      "bodyRoles": [
+       "m1",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 190,
+      "pairs": 27,
+      "bodyRoles": [
+       "m1",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 195,
+      "pairs": 31,
+      "bodyRoles": [
+       "m1",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 200,
+      "pairs": 36,
+      "bodyRoles": [
+       "m1",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 205,
+      "pairs": 52,
+      "bodyRoles": [
+       "m1",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 210,
+      "pairs": 62,
+      "bodyRoles": [
+       "m1",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 215,
+      "pairs": 73,
+      "bodyRoles": [
+       "m1",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 220,
+      "pairs": 80,
+      "bodyRoles": [
+       "m1",
+       "m5"
+      ]
+     }
+    ]
+   },
+   "caliperVsWheelRestPairs": 218,
+   "wheelVsBodyRestPairs": 470,
+   "wheelVsBodyRestByRole": {
+    "wheel_m10_vs_body_m1": 208,
+    "wheel_m10_vs_body_m5": 127,
+    "wheel_m5_vs_body_m5": 19,
+    "wheel_m5_vs_body_m1": 6,
+    "wheel_m10_vs_body_m4": 97,
+    "wheel_m5_vs_body_m4": 13
+   }
+  },
+  "g2": {
+   "caliperTris": 12,
+   "wheelTris": 6064,
+   "caliperVsBody": {
+    "poses": 225,
+    "hitPoses": 38,
+    "firstHitBumpMm": 155,
+    "restHits": 0,
+    "hits": [
+     {
+      "steerDeg": 0,
+      "bumpMm": 175,
+      "pairs": 5,
+      "bodyRoles": [
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 180,
+      "pairs": 14,
+      "bodyRoles": [
+       "m1",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 185,
+      "pairs": 19,
+      "bodyRoles": [
+       "m1",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 190,
+      "pairs": 27,
+      "bodyRoles": [
+       "m1",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 195,
+      "pairs": 31,
+      "bodyRoles": [
+       "m1",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 200,
+      "pairs": 34,
+      "bodyRoles": [
+       "m1",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 205,
+      "pairs": 48,
+      "bodyRoles": [
+       "m1",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 210,
+      "pairs": 58,
+      "bodyRoles": [
+       "m1",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 215,
+      "pairs": 71,
+      "bodyRoles": [
+       "m1",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 220,
+      "pairs": 78,
+      "bodyRoles": [
+       "m1",
+       "m5"
+      ]
+     }
+    ]
+   },
+   "caliperVsWheelRestPairs": 174,
+   "wheelVsBodyRestPairs": 464,
+   "wheelVsBodyRestByRole": {
+    "wheel_m10_vs_body_m1": 205,
+    "wheel_m10_vs_body_m5": 128,
+    "wheel_m10_vs_body_m4": 97,
+    "wheel_m5_vs_body_m5": 17,
+    "wheel_m5_vs_body_m4": 12,
+    "wheel_m5_vs_body_m1": 5
+   }
+  },
+  "g3": {
+   "caliperTris": 12,
+   "wheelTris": 6064,
+   "caliperVsBody": {
+    "poses": 45,
+    "hitPoses": 11,
+    "firstHitBumpMm": 170,
+    "restHits": 0,
+    "hits": [
+     {
+      "steerDeg": 0,
+      "bumpMm": 170,
+      "pairs": 4,
+      "bodyRoles": [
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 175,
+      "pairs": 7,
+      "bodyRoles": [
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 180,
+      "pairs": 12,
+      "bodyRoles": [
+       "m1",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 185,
+      "pairs": 24,
+      "bodyRoles": [
+       "m1",
+       "m4",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 190,
+      "pairs": 28,
+      "bodyRoles": [
+       "m1",
+       "m4",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 195,
+      "pairs": 28,
+      "bodyRoles": [
+       "m1",
+       "m4",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 200,
+      "pairs": 34,
+      "bodyRoles": [
+       "m1",
+       "m4",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 205,
+      "pairs": 38,
+      "bodyRoles": [
+       "m1",
+       "m4",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 210,
+      "pairs": 41,
+      "bodyRoles": [
+       "m1",
+       "m4",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 215,
+      "pairs": 46,
+      "bodyRoles": [
+       "m1",
+       "m4",
+       "m5"
+      ]
+     }
+    ]
+   },
+   "caliperVsWheelRestPairs": 152,
+   "wheelVsBodyRestPairs": 458,
+   "wheelVsBodyRestByRole": {
+    "wheel_m10_vs_body_m1": 161,
+    "wheel_m10_vs_body_m5": 148,
+    "wheel_m10_vs_body_m4": 117,
+    "wheel_m5_vs_body_m4": 16,
+    "wheel_m5_vs_body_m5": 16
+   }
+  },
+  "g4": {
+   "caliperTris": 12,
+   "wheelTris": 6064,
+   "caliperVsBody": {
+    "poses": 45,
+    "hitPoses": 11,
+    "firstHitBumpMm": 170,
+    "restHits": 0,
+    "hits": [
+     {
+      "steerDeg": 0,
+      "bumpMm": 170,
+      "pairs": 5,
+      "bodyRoles": [
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 175,
+      "pairs": 7,
+      "bodyRoles": [
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 180,
+      "pairs": 11,
+      "bodyRoles": [
+       "m1",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 185,
+      "pairs": 24,
+      "bodyRoles": [
+       "m1",
+       "m4",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 190,
+      "pairs": 28,
+      "bodyRoles": [
+       "m1",
+       "m4",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 195,
+      "pairs": 28,
+      "bodyRoles": [
+       "m1",
+       "m4",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 200,
+      "pairs": 34,
+      "bodyRoles": [
+       "m1",
+       "m4",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 205,
+      "pairs": 38,
+      "bodyRoles": [
+       "m1",
+       "m4",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 210,
+      "pairs": 42,
+      "bodyRoles": [
+       "m1",
+       "m4",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 215,
+      "pairs": 47,
+      "bodyRoles": [
+       "m1",
+       "m4",
+       "m5"
+      ]
+     }
+    ]
+   },
+   "caliperVsWheelRestPairs": 108,
+   "wheelVsBodyRestPairs": 467,
+   "wheelVsBodyRestByRole": {
+    "wheel_m10_vs_body_m1": 164,
+    "wheel_m10_vs_body_m5": 154,
+    "wheel_m10_vs_body_m4": 117,
+    "wheel_m5_vs_body_m4": 16,
+    "wheel_m5_vs_body_m5": 16
+   }
+  }
+ },
+ "huracan_far": {
+  "g1": {
+   "caliperTris": 4,
+   "wheelTris": 1128,
+   "caliperVsBody": {
+    "poses": 225,
+    "hitPoses": 35,
+    "firstHitBumpMm": 155,
+    "restHits": 0,
+    "hits": [
+     {
+      "steerDeg": 0,
+      "bumpMm": 190,
+      "pairs": 3,
+      "bodyRoles": [
+       "m1"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 195,
+      "pairs": 3,
+      "bodyRoles": [
+       "m1"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 200,
+      "pairs": 5,
+      "bodyRoles": [
+       "m1",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 205,
+      "pairs": 5,
+      "bodyRoles": [
+       "m1",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 210,
+      "pairs": 11,
+      "bodyRoles": [
+       "m1",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 215,
+      "pairs": 14,
+      "bodyRoles": [
+       "m1",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 220,
+      "pairs": 17,
+      "bodyRoles": [
+       "m1",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 34.98,
+      "bumpMm": 155,
+      "pairs": 3,
+      "bodyRoles": [
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 34.98,
+      "bumpMm": 160,
+      "pairs": 3,
+      "bodyRoles": [
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 34.98,
+      "bumpMm": 165,
+      "pairs": 8,
+      "bodyRoles": [
+       "m4",
+       "m5"
+      ]
+     }
+    ]
+   },
+   "caliperVsWheelRestPairs": 52,
+   "wheelVsBodyRestPairs": 171,
+   "wheelVsBodyRestByRole": {
+    "wheel_m10_vs_body_m1": 83,
+    "wheel_m10_vs_body_m5": 49,
+    "wheel_m10_vs_body_m4": 39
+   }
+  },
+  "g2": {
+   "caliperTris": 4,
+   "wheelTris": 1126,
+   "caliperVsBody": {
+    "poses": 225,
+    "hitPoses": 35,
+    "firstHitBumpMm": 155,
+    "restHits": 0,
+    "hits": [
+     {
+      "steerDeg": 0,
+      "bumpMm": 190,
+      "pairs": 3,
+      "bodyRoles": [
+       "m1"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 195,
+      "pairs": 3,
+      "bodyRoles": [
+       "m1"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 200,
+      "pairs": 5,
+      "bodyRoles": [
+       "m1",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 205,
+      "pairs": 5,
+      "bodyRoles": [
+       "m1",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 210,
+      "pairs": 11,
+      "bodyRoles": [
+       "m1",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 215,
+      "pairs": 14,
+      "bodyRoles": [
+       "m1",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 220,
+      "pairs": 17,
+      "bodyRoles": [
+       "m1",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": -34.98,
+      "bumpMm": 155,
+      "pairs": 3,
+      "bodyRoles": [
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": -34.98,
+      "bumpMm": 160,
+      "pairs": 3,
+      "bodyRoles": [
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": -34.98,
+      "bumpMm": 165,
+      "pairs": 8,
+      "bodyRoles": [
+       "m4",
+       "m5"
+      ]
+     }
+    ]
+   },
+   "caliperVsWheelRestPairs": 52,
+   "wheelVsBodyRestPairs": 157,
+   "wheelVsBodyRestByRole": {
+    "wheel_m10_vs_body_m5": 45,
+    "wheel_m10_vs_body_m4": 40,
+    "wheel_m10_vs_body_m1": 72
+   }
+  },
+  "g3": {
+   "caliperTris": 12,
+   "wheelTris": 1115,
+   "caliperVsBody": {
+    "poses": 45,
+    "hitPoses": 11,
+    "firstHitBumpMm": 170,
+    "restHits": 0,
+    "hits": [
+     {
+      "steerDeg": 0,
+      "bumpMm": 170,
+      "pairs": 7,
+      "bodyRoles": [
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 175,
+      "pairs": 7,
+      "bodyRoles": [
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 180,
+      "pairs": 11,
+      "bodyRoles": [
+       "m4",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 185,
+      "pairs": 16,
+      "bodyRoles": [
+       "m1",
+       "m4",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 190,
+      "pairs": 19,
+      "bodyRoles": [
+       "m1",
+       "m4",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 195,
+      "pairs": 19,
+      "bodyRoles": [
+       "m1",
+       "m4",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 200,
+      "pairs": 18,
+      "bodyRoles": [
+       "m1",
+       "m4",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 205,
+      "pairs": 20,
+      "bodyRoles": [
+       "m1",
+       "m4",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 210,
+      "pairs": 27,
+      "bodyRoles": [
+       "m1",
+       "m4",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 215,
+      "pairs": 28,
+      "bodyRoles": [
+       "m1",
+       "m4",
+       "m5"
+      ]
+     }
+    ]
+   },
+   "caliperVsWheelRestPairs": 80,
+   "wheelVsBodyRestPairs": 171,
+   "wheelVsBodyRestByRole": {
+    "wheel_m10_vs_body_m1": 75,
+    "wheel_m10_vs_body_m5": 56,
+    "wheel_m10_vs_body_m4": 40
+   }
+  },
+  "g4": {
+   "caliperTris": 12,
+   "wheelTris": 1115,
+   "caliperVsBody": {
+    "poses": 45,
+    "hitPoses": 11,
+    "firstHitBumpMm": 170,
+    "restHits": 0,
+    "hits": [
+     {
+      "steerDeg": 0,
+      "bumpMm": 170,
+      "pairs": 7,
+      "bodyRoles": [
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 175,
+      "pairs": 7,
+      "bodyRoles": [
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 180,
+      "pairs": 12,
+      "bodyRoles": [
+       "m4",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 185,
+      "pairs": 16,
+      "bodyRoles": [
+       "m1",
+       "m4",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 190,
+      "pairs": 20,
+      "bodyRoles": [
+       "m1",
+       "m4",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 195,
+      "pairs": 20,
+      "bodyRoles": [
+       "m1",
+       "m4",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 200,
+      "pairs": 20,
+      "bodyRoles": [
+       "m1",
+       "m4",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 205,
+      "pairs": 21,
+      "bodyRoles": [
+       "m1",
+       "m4",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 210,
+      "pairs": 28,
+      "bodyRoles": [
+       "m1",
+       "m4",
+       "m5"
+      ]
+     },
+     {
+      "steerDeg": 0,
+      "bumpMm": 215,
+      "pairs": 28,
+      "bodyRoles": [
+       "m1",
+       "m4",
+       "m5"
+      ]
+     }
+    ]
+   },
+   "caliperVsWheelRestPairs": 53,
+   "wheelVsBodyRestPairs": 172,
+   "wheelVsBodyRestByRole": {
+    "wheel_m10_vs_body_m4": 43,
+    "wheel_m10_vs_body_m5": 51,
+    "wheel_m10_vs_body_m1": 78
+   }
+  }
+ }
+}

@@ -1,0 +1,2758 @@
+{
+ "huracan_near": {
+  "g1": {
+   "tyreRadiusMm": 341.6,
+   "tyreTopAboveCentreMm": 341.6,
+   "centreHeightMm": 340.0,
+   "topLip": {
+    "radiusMm": 359.4,
+    "gapMm": 17.9,
+    "heightAboveCentreMm": 359.4,
+    "part": "m5 sidewall/liner|g0",
+    "x": -0.864
+   },
+   "topWell": {
+    "radiusMm": 357.1,
+    "gapMm": 15.5,
+    "heightAboveCentreMm": 357.1,
+    "part": "m5 sidewall/liner|g0",
+    "x": -0.726
+   },
+   "rows": [
+    {
+     "angleDeg": 0,
+     "lip": {
+      "radiusMm": 370.4,
+      "gapMm": 28.9,
+      "heightAboveCentreMm": 30.9,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.864
+     },
+     "well": {
+      "radiusMm": 370.2,
+      "gapMm": 28.6,
+      "heightAboveCentreMm": 31.4,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.739
+     }
+    },
+    {
+     "angleDeg": 10,
+     "lip": {
+      "radiusMm": 368.5,
+      "gapMm": 26.9,
+      "heightAboveCentreMm": 94.3,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.866
+     },
+     "well": {
+      "radiusMm": 367.7,
+      "gapMm": 26.2,
+      "heightAboveCentreMm": 94.7,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.74
+     }
+    },
+    {
+     "angleDeg": 20,
+     "lip": {
+      "radiusMm": 366.7,
+      "gapMm": 25.1,
+      "heightAboveCentreMm": 154.5,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.869
+     },
+     "well": {
+      "radiusMm": 365.7,
+      "gapMm": 24.1,
+      "heightAboveCentreMm": 152.2,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.741
+     }
+    },
+    {
+     "angleDeg": 30,
+     "lip": {
+      "radiusMm": 365.1,
+      "gapMm": 23.5,
+      "heightAboveCentreMm": 207.6,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.872
+     },
+     "well": {
+      "radiusMm": 363.3,
+      "gapMm": 21.7,
+      "heightAboveCentreMm": 206.9,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.712
+     }
+    },
+    {
+     "angleDeg": 40,
+     "lip": {
+      "radiusMm": 363.2,
+      "gapMm": 21.6,
+      "heightAboveCentreMm": 255.8,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.845
+     },
+     "well": {
+      "radiusMm": 361.4,
+      "gapMm": 19.8,
+      "heightAboveCentreMm": 255.3,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.715
+     }
+    },
+    {
+     "angleDeg": 50,
+     "lip": {
+      "radiusMm": 361.9,
+      "gapMm": 20.3,
+      "heightAboveCentreMm": 289.9,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.849
+     },
+     "well": {
+      "radiusMm": 360.0,
+      "gapMm": 18.4,
+      "heightAboveCentreMm": 289.2,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.718
+     }
+    },
+    {
+     "angleDeg": 60,
+     "lip": {
+      "radiusMm": 360.7,
+      "gapMm": 19.1,
+      "heightAboveCentreMm": 324.1,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.855
+     },
+     "well": {
+      "radiusMm": 358.6,
+      "gapMm": 17.0,
+      "heightAboveCentreMm": 323.0,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.721
+     }
+    },
+    {
+     "angleDeg": 70,
+     "lip": {
+      "radiusMm": 359.9,
+      "gapMm": 18.3,
+      "heightAboveCentreMm": 346.4,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.86
+     },
+     "well": {
+      "radiusMm": 339.4,
+      "gapMm": -2.2,
+      "heightAboveCentreMm": 326.9,
+      "part": "m1 paint body|g0",
+      "x": -0.714
+     }
+    },
+    {
+     "angleDeg": 80,
+     "lip": {
+      "radiusMm": 359.5,
+      "gapMm": 17.9,
+      "heightAboveCentreMm": 357.9,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.863
+     },
+     "well": {
+      "radiusMm": 332.3,
+      "gapMm": -9.2,
+      "heightAboveCentreMm": 322.3,
+      "part": "m1 paint body|g0",
+      "x": -0.716
+     }
+    },
+    {
+     "angleDeg": 90,
+     "lip": {
+      "radiusMm": 359.4,
+      "gapMm": 17.9,
+      "heightAboveCentreMm": 359.4,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.864
+     },
+     "well": {
+      "radiusMm": 357.1,
+      "gapMm": 15.5,
+      "heightAboveCentreMm": 357.1,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.726
+     }
+    },
+    {
+     "angleDeg": 100,
+     "lip": {
+      "radiusMm": 359.5,
+      "gapMm": 17.9,
+      "heightAboveCentreMm": 357.9,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.864
+     },
+     "well": {
+      "radiusMm": 357.1,
+      "gapMm": 15.6,
+      "heightAboveCentreMm": 355.5,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.726
+     }
+    },
+    {
+     "angleDeg": 110,
+     "lip": {
+      "radiusMm": 358.7,
+      "gapMm": 17.1,
+      "heightAboveCentreMm": 325.3,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.861
+     },
+     "well": {
+      "radiusMm": 357.1,
+      "gapMm": 15.6,
+      "heightAboveCentreMm": 324.2,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.725
+     }
+    },
+    {
+     "angleDeg": 120,
+     "lip": {
+      "radiusMm": 350.8,
+      "gapMm": 9.2,
+      "heightAboveCentreMm": 287.7,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.926
+     },
+     "well": {
+      "radiusMm": 350.8,
+      "gapMm": 9.2,
+      "heightAboveCentreMm": 287.7,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.926
+     }
+    },
+    {
+     "angleDeg": 130,
+     "lip": {
+      "radiusMm": 336.8,
+      "gapMm": -4.8,
+      "heightAboveCentreMm": 238.6,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.923
+     },
+     "well": {
+      "radiusMm": 336.8,
+      "gapMm": -4.8,
+      "heightAboveCentreMm": 238.6,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.923
+     }
+    },
+    {
+     "angleDeg": 140,
+     "lip": {
+      "radiusMm": 320.6,
+      "gapMm": -21.0,
+      "heightAboveCentreMm": 184.9,
+      "part": "m1 paint body|g0",
+      "x": -0.948
+     },
+     "well": {
+      "radiusMm": 320.6,
+      "gapMm": -21.0,
+      "heightAboveCentreMm": 184.9,
+      "part": "m1 paint body|g0",
+      "x": -0.948
+     }
+    },
+    {
+     "angleDeg": 150,
+     "lip": {
+      "radiusMm": 306.3,
+      "gapMm": -35.3,
+      "heightAboveCentreMm": 130.4,
+      "part": "m1 paint body|g0",
+      "x": -0.95
+     },
+     "well": {
+      "radiusMm": 306.3,
+      "gapMm": -35.3,
+      "heightAboveCentreMm": 130.4,
+      "part": "m1 paint body|g0",
+      "x": -0.95
+     }
+    },
+    {
+     "angleDeg": 160,
+     "lip": {
+      "radiusMm": 297.0,
+      "gapMm": -44.6,
+      "heightAboveCentreMm": 78.1,
+      "part": "m1 paint body|g0",
+      "x": -0.949
+     },
+     "well": {
+      "radiusMm": 297.0,
+      "gapMm": -44.6,
+      "heightAboveCentreMm": 78.1,
+      "part": "m1 paint body|g0",
+      "x": -0.949
+     }
+    },
+    {
+     "angleDeg": 170,
+     "lip": {
+      "radiusMm": 292.6,
+      "gapMm": -49.0,
+      "heightAboveCentreMm": 26.2,
+      "part": "m1 paint body|g0",
+      "x": -0.951
+     },
+     "well": {
+      "radiusMm": 292.6,
+      "gapMm": -49.0,
+      "heightAboveCentreMm": 26.2,
+      "part": "m1 paint body|g0",
+      "x": -0.951
+     }
+    },
+    {
+     "angleDeg": 180,
+     "lip": {
+      "radiusMm": 291.7,
+      "gapMm": -49.8,
+      "heightAboveCentreMm": 4.8,
+      "part": "m1 paint body|g0",
+      "x": -0.951
+     },
+     "well": {
+      "radiusMm": 291.7,
+      "gapMm": -49.8,
+      "heightAboveCentreMm": 4.8,
+      "part": "m1 paint body|g0",
+      "x": -0.951
+     }
+    }
+   ]
+  },
+  "g2": {
+   "tyreRadiusMm": 341.6,
+   "tyreTopAboveCentreMm": 341.6,
+   "centreHeightMm": 340.0,
+   "topLip": {
+    "radiusMm": 359.4,
+    "gapMm": 17.9,
+    "heightAboveCentreMm": 359.4,
+    "part": "m5 sidewall/liner|g0",
+    "x": 0.864
+   },
+   "topWell": {
+    "radiusMm": 357.1,
+    "gapMm": 15.5,
+    "heightAboveCentreMm": 357.1,
+    "part": "m5 sidewall/liner|g0",
+    "x": 0.726
+   },
+   "rows": [
+    {
+     "angleDeg": 0,
+     "lip": {
+      "radiusMm": 370.4,
+      "gapMm": 28.9,
+      "heightAboveCentreMm": 30.9,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.864
+     },
+     "well": {
+      "radiusMm": 370.2,
+      "gapMm": 28.6,
+      "heightAboveCentreMm": 31.4,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.739
+     }
+    },
+    {
+     "angleDeg": 10,
+     "lip": {
+      "radiusMm": 368.5,
+      "gapMm": 26.9,
+      "heightAboveCentreMm": 94.3,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.866
+     },
+     "well": {
+      "radiusMm": 367.7,
+      "gapMm": 26.2,
+      "heightAboveCentreMm": 94.7,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.74
+     }
+    },
+    {
+     "angleDeg": 20,
+     "lip": {
+      "radiusMm": 366.7,
+      "gapMm": 25.1,
+      "heightAboveCentreMm": 154.5,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.869
+     },
+     "well": {
+      "radiusMm": 365.7,
+      "gapMm": 24.1,
+      "heightAboveCentreMm": 152.2,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.741
+     }
+    },
+    {
+     "angleDeg": 30,
+     "lip": {
+      "radiusMm": 365.1,
+      "gapMm": 23.5,
+      "heightAboveCentreMm": 207.6,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.872
+     },
+     "well": {
+      "radiusMm": 363.3,
+      "gapMm": 21.7,
+      "heightAboveCentreMm": 206.9,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.712
+     }
+    },
+    {
+     "angleDeg": 40,
+     "lip": {
+      "radiusMm": 363.2,
+      "gapMm": 21.6,
+      "heightAboveCentreMm": 255.8,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.845
+     },
+     "well": {
+      "radiusMm": 361.4,
+      "gapMm": 19.8,
+      "heightAboveCentreMm": 255.3,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.715
+     }
+    },
+    {
+     "angleDeg": 50,
+     "lip": {
+      "radiusMm": 361.9,
+      "gapMm": 20.3,
+      "heightAboveCentreMm": 289.9,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.849
+     },
+     "well": {
+      "radiusMm": 360.0,
+      "gapMm": 18.4,
+      "heightAboveCentreMm": 289.2,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.718
+     }
+    },
+    {
+     "angleDeg": 60,
+     "lip": {
+      "radiusMm": 360.7,
+      "gapMm": 19.1,
+      "heightAboveCentreMm": 324.1,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.855
+     },
+     "well": {
+      "radiusMm": 358.6,
+      "gapMm": 17.0,
+      "heightAboveCentreMm": 323.0,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.721
+     }
+    },
+    {
+     "angleDeg": 70,
+     "lip": {
+      "radiusMm": 359.9,
+      "gapMm": 18.3,
+      "heightAboveCentreMm": 346.4,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.86
+     },
+     "well": {
+      "radiusMm": 339.4,
+      "gapMm": -2.2,
+      "heightAboveCentreMm": 326.9,
+      "part": "m1 paint body|g0",
+      "x": 0.714
+     }
+    },
+    {
+     "angleDeg": 80,
+     "lip": {
+      "radiusMm": 359.5,
+      "gapMm": 17.9,
+      "heightAboveCentreMm": 357.9,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.863
+     },
+     "well": {
+      "radiusMm": 332.3,
+      "gapMm": -9.2,
+      "heightAboveCentreMm": 322.3,
+      "part": "m1 paint body|g0",
+      "x": 0.716
+     }
+    },
+    {
+     "angleDeg": 90,
+     "lip": {
+      "radiusMm": 359.4,
+      "gapMm": 17.9,
+      "heightAboveCentreMm": 359.4,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.864
+     },
+     "well": {
+      "radiusMm": 357.1,
+      "gapMm": 15.5,
+      "heightAboveCentreMm": 357.1,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.726
+     }
+    },
+    {
+     "angleDeg": 100,
+     "lip": {
+      "radiusMm": 359.5,
+      "gapMm": 17.9,
+      "heightAboveCentreMm": 357.9,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.864
+     },
+     "well": {
+      "radiusMm": 357.1,
+      "gapMm": 15.6,
+      "heightAboveCentreMm": 355.5,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.726
+     }
+    },
+    {
+     "angleDeg": 110,
+     "lip": {
+      "radiusMm": 358.7,
+      "gapMm": 17.1,
+      "heightAboveCentreMm": 325.3,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.861
+     },
+     "well": {
+      "radiusMm": 357.1,
+      "gapMm": 15.6,
+      "heightAboveCentreMm": 324.2,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.725
+     }
+    },
+    {
+     "angleDeg": 120,
+     "lip": {
+      "radiusMm": 350.8,
+      "gapMm": 9.2,
+      "heightAboveCentreMm": 287.7,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.926
+     },
+     "well": {
+      "radiusMm": 350.8,
+      "gapMm": 9.2,
+      "heightAboveCentreMm": 287.7,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.926
+     }
+    },
+    {
+     "angleDeg": 130,
+     "lip": {
+      "radiusMm": 336.8,
+      "gapMm": -4.8,
+      "heightAboveCentreMm": 238.6,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.923
+     },
+     "well": {
+      "radiusMm": 336.8,
+      "gapMm": -4.8,
+      "heightAboveCentreMm": 238.6,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.923
+     }
+    },
+    {
+     "angleDeg": 140,
+     "lip": {
+      "radiusMm": 320.6,
+      "gapMm": -21.0,
+      "heightAboveCentreMm": 184.9,
+      "part": "m1 paint body|g0",
+      "x": 0.948
+     },
+     "well": {
+      "radiusMm": 320.6,
+      "gapMm": -21.0,
+      "heightAboveCentreMm": 184.9,
+      "part": "m1 paint body|g0",
+      "x": 0.948
+     }
+    },
+    {
+     "angleDeg": 150,
+     "lip": {
+      "radiusMm": 306.3,
+      "gapMm": -35.3,
+      "heightAboveCentreMm": 130.4,
+      "part": "m1 paint body|g0",
+      "x": 0.95
+     },
+     "well": {
+      "radiusMm": 306.3,
+      "gapMm": -35.3,
+      "heightAboveCentreMm": 130.4,
+      "part": "m1 paint body|g0",
+      "x": 0.95
+     }
+    },
+    {
+     "angleDeg": 160,
+     "lip": {
+      "radiusMm": 297.0,
+      "gapMm": -44.6,
+      "heightAboveCentreMm": 78.1,
+      "part": "m1 paint body|g0",
+      "x": 0.949
+     },
+     "well": {
+      "radiusMm": 297.0,
+      "gapMm": -44.6,
+      "heightAboveCentreMm": 78.1,
+      "part": "m1 paint body|g0",
+      "x": 0.949
+     }
+    },
+    {
+     "angleDeg": 170,
+     "lip": {
+      "radiusMm": 292.6,
+      "gapMm": -49.0,
+      "heightAboveCentreMm": 26.2,
+      "part": "m1 paint body|g0",
+      "x": 0.951
+     },
+     "well": {
+      "radiusMm": 292.6,
+      "gapMm": -49.0,
+      "heightAboveCentreMm": 26.2,
+      "part": "m1 paint body|g0",
+      "x": 0.951
+     }
+    },
+    {
+     "angleDeg": 180,
+     "lip": {
+      "radiusMm": 291.7,
+      "gapMm": -49.8,
+      "heightAboveCentreMm": 4.8,
+      "part": "m1 paint body|g0",
+      "x": 0.951
+     },
+     "well": {
+      "radiusMm": 291.7,
+      "gapMm": -49.8,
+      "heightAboveCentreMm": 4.8,
+      "part": "m1 paint body|g0",
+      "x": 0.951
+     }
+    }
+   ]
+  },
+  "g3": {
+   "tyreRadiusMm": 341.6,
+   "tyreTopAboveCentreMm": 341.6,
+   "centreHeightMm": 340.0,
+   "topLip": {
+    "radiusMm": 358.8,
+    "gapMm": 17.3,
+    "heightAboveCentreMm": 358.8,
+    "part": "m5 sidewall/liner|g0",
+    "x": -0.829
+   },
+   "topWell": {
+    "radiusMm": 356.5,
+    "gapMm": 15.0,
+    "heightAboveCentreMm": 356.5,
+    "part": "m5 sidewall/liner|g0",
+    "x": -0.692
+   },
+   "rows": [
+    {
+     "angleDeg": 0,
+     "lip": {
+      "radiusMm": 298.3,
+      "gapMm": -43.3,
+      "heightAboveCentreMm": -8.6,
+      "part": "m1 paint body|g0",
+      "x": -0.938
+     },
+     "well": {
+      "radiusMm": 298.3,
+      "gapMm": -43.3,
+      "heightAboveCentreMm": -8.6,
+      "part": "m1 paint body|g0",
+      "x": -0.938
+     }
+    },
+    {
+     "angleDeg": 10,
+     "lip": {
+      "radiusMm": 300.1,
+      "gapMm": -41.5,
+      "heightAboveCentreMm": 28.1,
+      "part": "m1 paint body|g0",
+      "x": -0.938
+     },
+     "well": {
+      "radiusMm": 300.1,
+      "gapMm": -41.5,
+      "heightAboveCentreMm": 28.1,
+      "part": "m1 paint body|g0",
+      "x": -0.938
+     }
+    },
+    {
+     "angleDeg": 20,
+     "lip": {
+      "radiusMm": 306.1,
+      "gapMm": -35.5,
+      "heightAboveCentreMm": 80.9,
+      "part": "m1 paint body|g0",
+      "x": -0.938
+     },
+     "well": {
+      "radiusMm": 306.1,
+      "gapMm": -35.5,
+      "heightAboveCentreMm": 80.9,
+      "part": "m1 paint body|g0",
+      "x": -0.938
+     }
+    },
+    {
+     "angleDeg": 30,
+     "lip": {
+      "radiusMm": 315.3,
+      "gapMm": -26.2,
+      "heightAboveCentreMm": 134.4,
+      "part": "m1 paint body|g0",
+      "x": -0.938
+     },
+     "well": {
+      "radiusMm": 315.3,
+      "gapMm": -26.2,
+      "heightAboveCentreMm": 134.4,
+      "part": "m1 paint body|g0",
+      "x": -0.938
+     }
+    },
+    {
+     "angleDeg": 40,
+     "lip": {
+      "radiusMm": 327.0,
+      "gapMm": -14.6,
+      "heightAboveCentreMm": 189.4,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.929
+     },
+     "well": {
+      "radiusMm": 327.0,
+      "gapMm": -14.6,
+      "heightAboveCentreMm": 189.4,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.929
+     }
+    },
+    {
+     "angleDeg": 50,
+     "lip": {
+      "radiusMm": 339.4,
+      "gapMm": -2.2,
+      "heightAboveCentreMm": 240.7,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.93
+     },
+     "well": {
+      "radiusMm": 339.4,
+      "gapMm": -2.2,
+      "heightAboveCentreMm": 240.7,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.93
+     }
+    },
+    {
+     "angleDeg": 60,
+     "lip": {
+      "radiusMm": 350.7,
+      "gapMm": 9.2,
+      "heightAboveCentreMm": 287.7,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.931
+     },
+     "well": {
+      "radiusMm": 350.7,
+      "gapMm": 9.2,
+      "heightAboveCentreMm": 287.7,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.931
+     }
+    },
+    {
+     "angleDeg": 70,
+     "lip": {
+      "radiusMm": 357.2,
+      "gapMm": 15.7,
+      "heightAboveCentreMm": 324.7,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.829
+     },
+     "well": {
+      "radiusMm": 355.5,
+      "gapMm": 14.0,
+      "heightAboveCentreMm": 322.4,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.691
+     }
+    },
+    {
+     "angleDeg": 80,
+     "lip": {
+      "radiusMm": 358.9,
+      "gapMm": 17.3,
+      "heightAboveCentreMm": 357.3,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.829
+     },
+     "well": {
+      "radiusMm": 356.6,
+      "gapMm": 15.0,
+      "heightAboveCentreMm": 355.0,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.692
+     }
+    },
+    {
+     "angleDeg": 90,
+     "lip": {
+      "radiusMm": 358.8,
+      "gapMm": 17.3,
+      "heightAboveCentreMm": 358.8,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.829
+     },
+     "well": {
+      "radiusMm": 356.5,
+      "gapMm": 15.0,
+      "heightAboveCentreMm": 356.5,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.692
+     }
+    },
+    {
+     "angleDeg": 100,
+     "lip": {
+      "radiusMm": 358.9,
+      "gapMm": 17.3,
+      "heightAboveCentreMm": 357.3,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.829
+     },
+     "well": {
+      "radiusMm": 356.6,
+      "gapMm": 15.0,
+      "heightAboveCentreMm": 355.0,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.692
+     }
+    },
+    {
+     "angleDeg": 110,
+     "lip": {
+      "radiusMm": 359.3,
+      "gapMm": 17.8,
+      "heightAboveCentreMm": 345.9,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.828
+     },
+     "well": {
+      "radiusMm": 357.1,
+      "gapMm": 15.5,
+      "heightAboveCentreMm": 344.3,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.691
+     }
+    },
+    {
+     "angleDeg": 120,
+     "lip": {
+      "radiusMm": 360.1,
+      "gapMm": 18.6,
+      "heightAboveCentreMm": 323.5,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.826
+     },
+     "well": {
+      "radiusMm": 358.0,
+      "gapMm": 16.5,
+      "heightAboveCentreMm": 322.4,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.69
+     }
+    },
+    {
+     "angleDeg": 130,
+     "lip": {
+      "radiusMm": 361.4,
+      "gapMm": 19.8,
+      "heightAboveCentreMm": 289.3,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.822
+     },
+     "well": {
+      "radiusMm": 359.5,
+      "gapMm": 18.0,
+      "heightAboveCentreMm": 288.7,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.688
+     }
+    },
+    {
+     "angleDeg": 140,
+     "lip": {
+      "radiusMm": 363.2,
+      "gapMm": 21.6,
+      "heightAboveCentreMm": 255.8,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.853
+     },
+     "well": {
+      "radiusMm": 361.0,
+      "gapMm": 19.4,
+      "heightAboveCentreMm": 254.8,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.687
+     }
+    },
+    {
+     "angleDeg": 150,
+     "lip": {
+      "radiusMm": 364.7,
+      "gapMm": 23.2,
+      "heightAboveCentreMm": 207.0,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.85
+     },
+     "well": {
+      "radiusMm": 362.9,
+      "gapMm": 21.4,
+      "heightAboveCentreMm": 206.3,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.685
+     }
+    },
+    {
+     "angleDeg": 160,
+     "lip": {
+      "radiusMm": 366.4,
+      "gapMm": 24.9,
+      "heightAboveCentreMm": 154.0,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.848
+     },
+     "well": {
+      "radiusMm": 365.1,
+      "gapMm": 23.5,
+      "heightAboveCentreMm": 153.6,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.684
+     }
+    },
+    {
+     "angleDeg": 170,
+     "lip": {
+      "radiusMm": 368.3,
+      "gapMm": 26.7,
+      "heightAboveCentreMm": 93.7,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.846
+     },
+     "well": {
+      "radiusMm": 367.4,
+      "gapMm": 25.9,
+      "heightAboveCentreMm": 93.5,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.683
+     }
+    },
+    {
+     "angleDeg": 180,
+     "lip": {
+      "radiusMm": 370.4,
+      "gapMm": 28.8,
+      "heightAboveCentreMm": 30.3,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.845
+     },
+     "well": {
+      "radiusMm": 370.1,
+      "gapMm": 28.5,
+      "heightAboveCentreMm": 30.2,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.683
+     }
+    }
+   ]
+  },
+  "g4": {
+   "tyreRadiusMm": 341.6,
+   "tyreTopAboveCentreMm": 341.6,
+   "centreHeightMm": 340.0,
+   "topLip": {
+    "radiusMm": 358.8,
+    "gapMm": 17.3,
+    "heightAboveCentreMm": 358.8,
+    "part": "m5 sidewall/liner|g0",
+    "x": 0.829
+   },
+   "topWell": {
+    "radiusMm": 356.5,
+    "gapMm": 15.0,
+    "heightAboveCentreMm": 356.5,
+    "part": "m5 sidewall/liner|g0",
+    "x": 0.692
+   },
+   "rows": [
+    {
+     "angleDeg": 0,
+     "lip": {
+      "radiusMm": 298.3,
+      "gapMm": -43.3,
+      "heightAboveCentreMm": -8.6,
+      "part": "m1 paint body|g0",
+      "x": 0.938
+     },
+     "well": {
+      "radiusMm": 298.3,
+      "gapMm": -43.3,
+      "heightAboveCentreMm": -8.6,
+      "part": "m1 paint body|g0",
+      "x": 0.938
+     }
+    },
+    {
+     "angleDeg": 10,
+     "lip": {
+      "radiusMm": 300.1,
+      "gapMm": -41.5,
+      "heightAboveCentreMm": 28.1,
+      "part": "m1 paint body|g0",
+      "x": 0.938
+     },
+     "well": {
+      "radiusMm": 300.1,
+      "gapMm": -41.5,
+      "heightAboveCentreMm": 28.1,
+      "part": "m1 paint body|g0",
+      "x": 0.938
+     }
+    },
+    {
+     "angleDeg": 20,
+     "lip": {
+      "radiusMm": 306.1,
+      "gapMm": -35.5,
+      "heightAboveCentreMm": 80.9,
+      "part": "m1 paint body|g0",
+      "x": 0.938
+     },
+     "well": {
+      "radiusMm": 306.1,
+      "gapMm": -35.5,
+      "heightAboveCentreMm": 80.9,
+      "part": "m1 paint body|g0",
+      "x": 0.938
+     }
+    },
+    {
+     "angleDeg": 30,
+     "lip": {
+      "radiusMm": 315.3,
+      "gapMm": -26.2,
+      "heightAboveCentreMm": 134.4,
+      "part": "m1 paint body|g0",
+      "x": 0.938
+     },
+     "well": {
+      "radiusMm": 315.3,
+      "gapMm": -26.2,
+      "heightAboveCentreMm": 134.4,
+      "part": "m1 paint body|g0",
+      "x": 0.938
+     }
+    },
+    {
+     "angleDeg": 40,
+     "lip": {
+      "radiusMm": 327.0,
+      "gapMm": -14.6,
+      "heightAboveCentreMm": 189.4,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.929
+     },
+     "well": {
+      "radiusMm": 327.0,
+      "gapMm": -14.6,
+      "heightAboveCentreMm": 189.4,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.929
+     }
+    },
+    {
+     "angleDeg": 50,
+     "lip": {
+      "radiusMm": 339.4,
+      "gapMm": -2.2,
+      "heightAboveCentreMm": 240.7,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.93
+     },
+     "well": {
+      "radiusMm": 339.4,
+      "gapMm": -2.2,
+      "heightAboveCentreMm": 240.7,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.93
+     }
+    },
+    {
+     "angleDeg": 60,
+     "lip": {
+      "radiusMm": 350.7,
+      "gapMm": 9.2,
+      "heightAboveCentreMm": 287.7,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.931
+     },
+     "well": {
+      "radiusMm": 350.7,
+      "gapMm": 9.2,
+      "heightAboveCentreMm": 287.7,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.931
+     }
+    },
+    {
+     "angleDeg": 70,
+     "lip": {
+      "radiusMm": 357.2,
+      "gapMm": 15.7,
+      "heightAboveCentreMm": 324.7,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.829
+     },
+     "well": {
+      "radiusMm": 355.5,
+      "gapMm": 14.0,
+      "heightAboveCentreMm": 322.4,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.691
+     }
+    },
+    {
+     "angleDeg": 80,
+     "lip": {
+      "radiusMm": 358.9,
+      "gapMm": 17.3,
+      "heightAboveCentreMm": 357.3,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.829
+     },
+     "well": {
+      "radiusMm": 356.6,
+      "gapMm": 15.0,
+      "heightAboveCentreMm": 355.0,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.692
+     }
+    },
+    {
+     "angleDeg": 90,
+     "lip": {
+      "radiusMm": 358.8,
+      "gapMm": 17.3,
+      "heightAboveCentreMm": 358.8,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.829
+     },
+     "well": {
+      "radiusMm": 356.5,
+      "gapMm": 15.0,
+      "heightAboveCentreMm": 356.5,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.692
+     }
+    },
+    {
+     "angleDeg": 100,
+     "lip": {
+      "radiusMm": 358.9,
+      "gapMm": 17.3,
+      "heightAboveCentreMm": 357.3,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.829
+     },
+     "well": {
+      "radiusMm": 356.6,
+      "gapMm": 15.0,
+      "heightAboveCentreMm": 355.0,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.692
+     }
+    },
+    {
+     "angleDeg": 110,
+     "lip": {
+      "radiusMm": 359.3,
+      "gapMm": 17.8,
+      "heightAboveCentreMm": 345.9,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.828
+     },
+     "well": {
+      "radiusMm": 357.1,
+      "gapMm": 15.5,
+      "heightAboveCentreMm": 344.3,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.691
+     }
+    },
+    {
+     "angleDeg": 120,
+     "lip": {
+      "radiusMm": 360.1,
+      "gapMm": 18.6,
+      "heightAboveCentreMm": 323.5,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.826
+     },
+     "well": {
+      "radiusMm": 358.0,
+      "gapMm": 16.5,
+      "heightAboveCentreMm": 322.4,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.69
+     }
+    },
+    {
+     "angleDeg": 130,
+     "lip": {
+      "radiusMm": 361.4,
+      "gapMm": 19.8,
+      "heightAboveCentreMm": 289.3,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.822
+     },
+     "well": {
+      "radiusMm": 359.5,
+      "gapMm": 18.0,
+      "heightAboveCentreMm": 288.7,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.688
+     }
+    },
+    {
+     "angleDeg": 140,
+     "lip": {
+      "radiusMm": 363.2,
+      "gapMm": 21.6,
+      "heightAboveCentreMm": 255.8,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.853
+     },
+     "well": {
+      "radiusMm": 361.0,
+      "gapMm": 19.4,
+      "heightAboveCentreMm": 254.8,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.687
+     }
+    },
+    {
+     "angleDeg": 150,
+     "lip": {
+      "radiusMm": 364.7,
+      "gapMm": 23.2,
+      "heightAboveCentreMm": 207.0,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.85
+     },
+     "well": {
+      "radiusMm": 362.9,
+      "gapMm": 21.4,
+      "heightAboveCentreMm": 206.3,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.685
+     }
+    },
+    {
+     "angleDeg": 160,
+     "lip": {
+      "radiusMm": 366.4,
+      "gapMm": 24.9,
+      "heightAboveCentreMm": 154.0,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.848
+     },
+     "well": {
+      "radiusMm": 365.1,
+      "gapMm": 23.5,
+      "heightAboveCentreMm": 153.6,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.684
+     }
+    },
+    {
+     "angleDeg": 170,
+     "lip": {
+      "radiusMm": 368.3,
+      "gapMm": 26.7,
+      "heightAboveCentreMm": 93.7,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.846
+     },
+     "well": {
+      "radiusMm": 367.4,
+      "gapMm": 25.9,
+      "heightAboveCentreMm": 93.5,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.683
+     }
+    },
+    {
+     "angleDeg": 180,
+     "lip": {
+      "radiusMm": 370.4,
+      "gapMm": 28.8,
+      "heightAboveCentreMm": 30.3,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.845
+     },
+     "well": {
+      "radiusMm": 370.1,
+      "gapMm": 28.5,
+      "heightAboveCentreMm": 30.2,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.683
+     }
+    }
+   ]
+  }
+ },
+ "huracan_far": {
+  "g1": {
+   "tyreRadiusMm": 341.6,
+   "tyreTopAboveCentreMm": 341.6,
+   "centreHeightMm": 340.0,
+   "topLip": {
+    "radiusMm": 358.0,
+    "gapMm": 16.4,
+    "heightAboveCentreMm": 356.9,
+    "part": "m5 sidewall/liner|g0",
+    "x": -0.863
+   },
+   "topWell": {
+    "radiusMm": 355.7,
+    "gapMm": 14.1,
+    "heightAboveCentreMm": 354.6,
+    "part": "m5 sidewall/liner|g0",
+    "x": -0.725
+   },
+   "rows": [
+    {
+     "angleDeg": 0,
+     "lip": {
+      "radiusMm": 368.9,
+      "gapMm": 27.4,
+      "heightAboveCentreMm": 30.7,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.865
+     },
+     "well": {
+      "radiusMm": 368.7,
+      "gapMm": 27.2,
+      "heightAboveCentreMm": 28.3,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.739
+     }
+    },
+    {
+     "angleDeg": 10,
+     "lip": {
+      "radiusMm": 367.1,
+      "gapMm": 25.5,
+      "heightAboveCentreMm": 91.2,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.866
+     },
+     "well": {
+      "radiusMm": 366.3,
+      "gapMm": 24.7,
+      "heightAboveCentreMm": 94.2,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.74
+     }
+    },
+    {
+     "angleDeg": 20,
+     "lip": {
+      "radiusMm": 365.1,
+      "gapMm": 23.6,
+      "heightAboveCentreMm": 153.9,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.869
+     },
+     "well": {
+      "radiusMm": 364.1,
+      "gapMm": 22.6,
+      "heightAboveCentreMm": 151.5,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.741
+     }
+    },
+    {
+     "angleDeg": 30,
+     "lip": {
+      "radiusMm": 363.5,
+      "gapMm": 22.0,
+      "heightAboveCentreMm": 206.6,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.872
+     },
+     "well": {
+      "radiusMm": 361.9,
+      "gapMm": 20.3,
+      "heightAboveCentreMm": 203.7,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.711
+     }
+    },
+    {
+     "angleDeg": 40,
+     "lip": {
+      "radiusMm": 361.0,
+      "gapMm": 19.4,
+      "heightAboveCentreMm": 255.2,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.844
+     },
+     "well": {
+      "radiusMm": 359.3,
+      "gapMm": 17.8,
+      "heightAboveCentreMm": 252.8,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.714
+     }
+    },
+    {
+     "angleDeg": 50,
+     "lip": {
+      "radiusMm": 359.6,
+      "gapMm": 18.0,
+      "heightAboveCentreMm": 277.7,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.848
+     },
+     "well": {
+      "radiusMm": 357.8,
+      "gapMm": 16.2,
+      "heightAboveCentreMm": 275.4,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.716
+     }
+    },
+    {
+     "angleDeg": 60,
+     "lip": {
+      "radiusMm": 358.5,
+      "gapMm": 16.9,
+      "heightAboveCentreMm": 317.7,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.854
+     },
+     "well": {
+      "radiusMm": 357.1,
+      "gapMm": 15.5,
+      "heightAboveCentreMm": 316.6,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.72
+     }
+    },
+    {
+     "angleDeg": 70,
+     "lip": {
+      "radiusMm": 358.4,
+      "gapMm": 16.8,
+      "heightAboveCentreMm": 345.7,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.86
+     },
+     "well": {
+      "radiusMm": 340.5,
+      "gapMm": -1.0,
+      "heightAboveCentreMm": 328.1,
+      "part": "m1 paint body|g0",
+      "x": -0.716
+     }
+    },
+    {
+     "angleDeg": 80,
+     "lip": {
+      "radiusMm": 358.0,
+      "gapMm": 16.4,
+      "heightAboveCentreMm": 356.4,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.863
+     },
+     "well": {
+      "radiusMm": 333.5,
+      "gapMm": -8.0,
+      "heightAboveCentreMm": 323.5,
+      "part": "m1 paint body|g0",
+      "x": -0.717
+     }
+    },
+    {
+     "angleDeg": 90,
+     "lip": {
+      "radiusMm": 358.0,
+      "gapMm": 16.4,
+      "heightAboveCentreMm": 356.9,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.863
+     },
+     "well": {
+      "radiusMm": 355.7,
+      "gapMm": 14.1,
+      "heightAboveCentreMm": 354.6,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.725
+     }
+    },
+    {
+     "angleDeg": 100,
+     "lip": {
+      "radiusMm": 358.0,
+      "gapMm": 16.4,
+      "heightAboveCentreMm": 356.4,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.864
+     },
+     "well": {
+      "radiusMm": 355.6,
+      "gapMm": 14.1,
+      "heightAboveCentreMm": 354.0,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.726
+     }
+    },
+    {
+     "angleDeg": 110,
+     "lip": {
+      "radiusMm": 357.7,
+      "gapMm": 16.1,
+      "heightAboveCentreMm": 324.2,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.861
+     },
+     "well": {
+      "radiusMm": 356.6,
+      "gapMm": 15.0,
+      "heightAboveCentreMm": 324.3,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.725
+     }
+    },
+    {
+     "angleDeg": 120,
+     "lip": {
+      "radiusMm": 350.8,
+      "gapMm": 9.2,
+      "heightAboveCentreMm": 287.7,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.926
+     },
+     "well": {
+      "radiusMm": 350.8,
+      "gapMm": 9.2,
+      "heightAboveCentreMm": 287.7,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.926
+     }
+    },
+    {
+     "angleDeg": 130,
+     "lip": {
+      "radiusMm": 336.9,
+      "gapMm": -4.6,
+      "heightAboveCentreMm": 239.5,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.923
+     },
+     "well": {
+      "radiusMm": 336.9,
+      "gapMm": -4.6,
+      "heightAboveCentreMm": 239.5,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.923
+     }
+    },
+    {
+     "angleDeg": 140,
+     "lip": {
+      "radiusMm": 321.8,
+      "gapMm": -19.8,
+      "heightAboveCentreMm": 184.7,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.921
+     },
+     "well": {
+      "radiusMm": 321.8,
+      "gapMm": -19.8,
+      "heightAboveCentreMm": 184.7,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.921
+     }
+    },
+    {
+     "angleDeg": 150,
+     "lip": {
+      "radiusMm": 307.6,
+      "gapMm": -34.0,
+      "heightAboveCentreMm": 130.9,
+      "part": "m1 paint body|g0",
+      "x": -0.95
+     },
+     "well": {
+      "radiusMm": 307.6,
+      "gapMm": -34.0,
+      "heightAboveCentreMm": 130.9,
+      "part": "m1 paint body|g0",
+      "x": -0.95
+     }
+    },
+    {
+     "angleDeg": 160,
+     "lip": {
+      "radiusMm": 297.0,
+      "gapMm": -44.6,
+      "heightAboveCentreMm": 77.6,
+      "part": "m1 paint body|g0",
+      "x": -0.95
+     },
+     "well": {
+      "radiusMm": 297.0,
+      "gapMm": -44.6,
+      "heightAboveCentreMm": 77.6,
+      "part": "m1 paint body|g0",
+      "x": -0.95
+     }
+    },
+    {
+     "angleDeg": 170,
+     "lip": {
+      "radiusMm": 292.0,
+      "gapMm": -49.6,
+      "heightAboveCentreMm": 29.5,
+      "part": "m1 paint body|g0",
+      "x": -0.95
+     },
+     "well": {
+      "radiusMm": 292.0,
+      "gapMm": -49.6,
+      "heightAboveCentreMm": 29.5,
+      "part": "m1 paint body|g0",
+      "x": -0.95
+     }
+    },
+    {
+     "angleDeg": 180,
+     "lip": {
+      "radiusMm": 291.7,
+      "gapMm": -49.8,
+      "heightAboveCentreMm": 19.6,
+      "part": "m1 paint body|g0",
+      "x": -0.95
+     },
+     "well": {
+      "radiusMm": 291.7,
+      "gapMm": -49.8,
+      "heightAboveCentreMm": 19.6,
+      "part": "m1 paint body|g0",
+      "x": -0.95
+     }
+    }
+   ]
+  },
+  "g2": {
+   "tyreRadiusMm": 341.6,
+   "tyreTopAboveCentreMm": 341.6,
+   "centreHeightMm": 340.0,
+   "topLip": {
+    "radiusMm": 358.0,
+    "gapMm": 16.4,
+    "heightAboveCentreMm": 356.9,
+    "part": "m5 sidewall/liner|g0",
+    "x": 0.863
+   },
+   "topWell": {
+    "radiusMm": 355.7,
+    "gapMm": 14.1,
+    "heightAboveCentreMm": 354.6,
+    "part": "m5 sidewall/liner|g0",
+    "x": 0.725
+   },
+   "rows": [
+    {
+     "angleDeg": 0,
+     "lip": {
+      "radiusMm": 368.9,
+      "gapMm": 27.4,
+      "heightAboveCentreMm": 30.7,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.865
+     },
+     "well": {
+      "radiusMm": 368.7,
+      "gapMm": 27.2,
+      "heightAboveCentreMm": 28.3,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.739
+     }
+    },
+    {
+     "angleDeg": 10,
+     "lip": {
+      "radiusMm": 367.1,
+      "gapMm": 25.5,
+      "heightAboveCentreMm": 91.2,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.866
+     },
+     "well": {
+      "radiusMm": 366.3,
+      "gapMm": 24.7,
+      "heightAboveCentreMm": 94.2,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.74
+     }
+    },
+    {
+     "angleDeg": 20,
+     "lip": {
+      "radiusMm": 365.1,
+      "gapMm": 23.6,
+      "heightAboveCentreMm": 153.9,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.869
+     },
+     "well": {
+      "radiusMm": 364.1,
+      "gapMm": 22.6,
+      "heightAboveCentreMm": 151.5,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.741
+     }
+    },
+    {
+     "angleDeg": 30,
+     "lip": {
+      "radiusMm": 363.5,
+      "gapMm": 22.0,
+      "heightAboveCentreMm": 206.6,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.872
+     },
+     "well": {
+      "radiusMm": 361.9,
+      "gapMm": 20.3,
+      "heightAboveCentreMm": 203.7,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.711
+     }
+    },
+    {
+     "angleDeg": 40,
+     "lip": {
+      "radiusMm": 361.0,
+      "gapMm": 19.4,
+      "heightAboveCentreMm": 255.2,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.844
+     },
+     "well": {
+      "radiusMm": 359.3,
+      "gapMm": 17.8,
+      "heightAboveCentreMm": 252.8,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.714
+     }
+    },
+    {
+     "angleDeg": 50,
+     "lip": {
+      "radiusMm": 359.6,
+      "gapMm": 18.0,
+      "heightAboveCentreMm": 277.7,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.848
+     },
+     "well": {
+      "radiusMm": 357.8,
+      "gapMm": 16.2,
+      "heightAboveCentreMm": 275.4,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.716
+     }
+    },
+    {
+     "angleDeg": 60,
+     "lip": {
+      "radiusMm": 358.5,
+      "gapMm": 16.9,
+      "heightAboveCentreMm": 317.7,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.854
+     },
+     "well": {
+      "radiusMm": 357.1,
+      "gapMm": 15.5,
+      "heightAboveCentreMm": 316.6,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.72
+     }
+    },
+    {
+     "angleDeg": 70,
+     "lip": {
+      "radiusMm": 358.4,
+      "gapMm": 16.8,
+      "heightAboveCentreMm": 345.7,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.86
+     },
+     "well": {
+      "radiusMm": 340.5,
+      "gapMm": -1.0,
+      "heightAboveCentreMm": 328.1,
+      "part": "m1 paint body|g0",
+      "x": 0.716
+     }
+    },
+    {
+     "angleDeg": 80,
+     "lip": {
+      "radiusMm": 358.0,
+      "gapMm": 16.4,
+      "heightAboveCentreMm": 356.4,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.863
+     },
+     "well": {
+      "radiusMm": 333.5,
+      "gapMm": -8.0,
+      "heightAboveCentreMm": 323.5,
+      "part": "m1 paint body|g0",
+      "x": 0.717
+     }
+    },
+    {
+     "angleDeg": 90,
+     "lip": {
+      "radiusMm": 358.0,
+      "gapMm": 16.4,
+      "heightAboveCentreMm": 356.9,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.863
+     },
+     "well": {
+      "radiusMm": 355.7,
+      "gapMm": 14.1,
+      "heightAboveCentreMm": 354.6,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.725
+     }
+    },
+    {
+     "angleDeg": 100,
+     "lip": {
+      "radiusMm": 358.0,
+      "gapMm": 16.4,
+      "heightAboveCentreMm": 356.4,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.864
+     },
+     "well": {
+      "radiusMm": 355.6,
+      "gapMm": 14.1,
+      "heightAboveCentreMm": 354.0,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.726
+     }
+    },
+    {
+     "angleDeg": 110,
+     "lip": {
+      "radiusMm": 357.7,
+      "gapMm": 16.1,
+      "heightAboveCentreMm": 324.2,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.861
+     },
+     "well": {
+      "radiusMm": 356.6,
+      "gapMm": 15.0,
+      "heightAboveCentreMm": 324.3,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.725
+     }
+    },
+    {
+     "angleDeg": 120,
+     "lip": {
+      "radiusMm": 350.8,
+      "gapMm": 9.2,
+      "heightAboveCentreMm": 287.7,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.926
+     },
+     "well": {
+      "radiusMm": 350.8,
+      "gapMm": 9.2,
+      "heightAboveCentreMm": 287.7,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.926
+     }
+    },
+    {
+     "angleDeg": 130,
+     "lip": {
+      "radiusMm": 336.9,
+      "gapMm": -4.6,
+      "heightAboveCentreMm": 239.5,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.923
+     },
+     "well": {
+      "radiusMm": 336.9,
+      "gapMm": -4.6,
+      "heightAboveCentreMm": 239.5,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.923
+     }
+    },
+    {
+     "angleDeg": 140,
+     "lip": {
+      "radiusMm": 321.8,
+      "gapMm": -19.8,
+      "heightAboveCentreMm": 184.7,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.921
+     },
+     "well": {
+      "radiusMm": 321.8,
+      "gapMm": -19.8,
+      "heightAboveCentreMm": 184.7,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.921
+     }
+    },
+    {
+     "angleDeg": 150,
+     "lip": {
+      "radiusMm": 307.6,
+      "gapMm": -34.0,
+      "heightAboveCentreMm": 130.9,
+      "part": "m1 paint body|g0",
+      "x": 0.95
+     },
+     "well": {
+      "radiusMm": 307.6,
+      "gapMm": -34.0,
+      "heightAboveCentreMm": 130.9,
+      "part": "m1 paint body|g0",
+      "x": 0.95
+     }
+    },
+    {
+     "angleDeg": 160,
+     "lip": {
+      "radiusMm": 297.0,
+      "gapMm": -44.6,
+      "heightAboveCentreMm": 77.6,
+      "part": "m1 paint body|g0",
+      "x": 0.95
+     },
+     "well": {
+      "radiusMm": 297.0,
+      "gapMm": -44.6,
+      "heightAboveCentreMm": 77.6,
+      "part": "m1 paint body|g0",
+      "x": 0.95
+     }
+    },
+    {
+     "angleDeg": 170,
+     "lip": {
+      "radiusMm": 292.0,
+      "gapMm": -49.6,
+      "heightAboveCentreMm": 29.5,
+      "part": "m1 paint body|g0",
+      "x": 0.95
+     },
+     "well": {
+      "radiusMm": 292.0,
+      "gapMm": -49.6,
+      "heightAboveCentreMm": 29.5,
+      "part": "m1 paint body|g0",
+      "x": 0.95
+     }
+    },
+    {
+     "angleDeg": 180,
+     "lip": {
+      "radiusMm": 291.7,
+      "gapMm": -49.8,
+      "heightAboveCentreMm": 19.6,
+      "part": "m1 paint body|g0",
+      "x": 0.95
+     },
+     "well": {
+      "radiusMm": 291.7,
+      "gapMm": -49.8,
+      "heightAboveCentreMm": 19.6,
+      "part": "m1 paint body|g0",
+      "x": 0.95
+     }
+    }
+   ]
+  },
+  "g3": {
+   "tyreRadiusMm": 341.6,
+   "tyreTopAboveCentreMm": 341.6,
+   "centreHeightMm": 340.0,
+   "topLip": {
+    "radiusMm": 357.4,
+    "gapMm": 15.8,
+    "heightAboveCentreMm": 356.3,
+    "part": "m5 sidewall/liner|g0",
+    "x": -0.829
+   },
+   "topWell": {
+    "radiusMm": 355.1,
+    "gapMm": 13.5,
+    "heightAboveCentreMm": 354.0,
+    "part": "m5 sidewall/liner|g0",
+    "x": -0.692
+   },
+   "rows": [
+    {
+     "angleDeg": 0,
+     "lip": {
+      "radiusMm": 297.1,
+      "gapMm": -44.4,
+      "heightAboveCentreMm": -2.1,
+      "part": "m1 paint body|g0",
+      "x": -0.938
+     },
+     "well": {
+      "radiusMm": 297.1,
+      "gapMm": -44.4,
+      "heightAboveCentreMm": -2.1,
+      "part": "m1 paint body|g0",
+      "x": -0.938
+     }
+    },
+    {
+     "angleDeg": 10,
+     "lip": {
+      "radiusMm": 298.3,
+      "gapMm": -43.3,
+      "heightAboveCentreMm": 30.2,
+      "part": "m1 paint body|g0",
+      "x": -0.94
+     },
+     "well": {
+      "radiusMm": 298.3,
+      "gapMm": -43.3,
+      "heightAboveCentreMm": 30.2,
+      "part": "m1 paint body|g0",
+      "x": -0.94
+     }
+    },
+    {
+     "angleDeg": 20,
+     "lip": {
+      "radiusMm": 305.7,
+      "gapMm": -35.8,
+      "heightAboveCentreMm": 81.0,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.928
+     },
+     "well": {
+      "radiusMm": 305.7,
+      "gapMm": -35.8,
+      "heightAboveCentreMm": 81.0,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.928
+     }
+    },
+    {
+     "angleDeg": 30,
+     "lip": {
+      "radiusMm": 315.0,
+      "gapMm": -26.6,
+      "heightAboveCentreMm": 134.5,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.928
+     },
+     "well": {
+      "radiusMm": 315.0,
+      "gapMm": -26.6,
+      "heightAboveCentreMm": 134.5,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.928
+     }
+    },
+    {
+     "angleDeg": 40,
+     "lip": {
+      "radiusMm": 326.9,
+      "gapMm": -14.6,
+      "heightAboveCentreMm": 189.4,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.929
+     },
+     "well": {
+      "radiusMm": 326.9,
+      "gapMm": -14.6,
+      "heightAboveCentreMm": 189.4,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.929
+     }
+    },
+    {
+     "angleDeg": 50,
+     "lip": {
+      "radiusMm": 339.9,
+      "gapMm": -1.6,
+      "heightAboveCentreMm": 242.8,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.93
+     },
+     "well": {
+      "radiusMm": 339.9,
+      "gapMm": -1.6,
+      "heightAboveCentreMm": 242.8,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.93
+     }
+    },
+    {
+     "angleDeg": 60,
+     "lip": {
+      "radiusMm": 350.6,
+      "gapMm": 9.1,
+      "heightAboveCentreMm": 288.9,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.828
+     },
+     "well": {
+      "radiusMm": 350.6,
+      "gapMm": 9.0,
+      "heightAboveCentreMm": 289.5,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.691
+     }
+    },
+    {
+     "angleDeg": 70,
+     "lip": {
+      "radiusMm": 356.7,
+      "gapMm": 15.1,
+      "heightAboveCentreMm": 324.2,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.829
+     },
+     "well": {
+      "radiusMm": 355.1,
+      "gapMm": 13.5,
+      "heightAboveCentreMm": 342.8,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.692
+     }
+    },
+    {
+     "angleDeg": 80,
+     "lip": {
+      "radiusMm": 357.3,
+      "gapMm": 15.8,
+      "heightAboveCentreMm": 345.2,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.829
+     },
+     "well": {
+      "radiusMm": 355.1,
+      "gapMm": 13.5,
+      "heightAboveCentreMm": 353.5,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.692
+     }
+    },
+    {
+     "angleDeg": 90,
+     "lip": {
+      "radiusMm": 357.4,
+      "gapMm": 15.8,
+      "heightAboveCentreMm": 356.3,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.829
+     },
+     "well": {
+      "radiusMm": 355.1,
+      "gapMm": 13.5,
+      "heightAboveCentreMm": 354.0,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.692
+     }
+    },
+    {
+     "angleDeg": 100,
+     "lip": {
+      "radiusMm": 357.4,
+      "gapMm": 15.8,
+      "heightAboveCentreMm": 355.8,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.829
+     },
+     "well": {
+      "radiusMm": 355.1,
+      "gapMm": 13.5,
+      "heightAboveCentreMm": 353.5,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.692
+     }
+    },
+    {
+     "angleDeg": 110,
+     "lip": {
+      "radiusMm": 358.1,
+      "gapMm": 16.5,
+      "heightAboveCentreMm": 324.7,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.826
+     },
+     "well": {
+      "radiusMm": 356.5,
+      "gapMm": 14.9,
+      "heightAboveCentreMm": 343.3,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.691
+     }
+    },
+    {
+     "angleDeg": 120,
+     "lip": {
+      "radiusMm": 357.6,
+      "gapMm": 16.1,
+      "heightAboveCentreMm": 314.8,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.825
+     },
+     "well": {
+      "radiusMm": 355.7,
+      "gapMm": 14.2,
+      "heightAboveCentreMm": 309.2,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.69
+     }
+    },
+    {
+     "angleDeg": 130,
+     "lip": {
+      "radiusMm": 359.1,
+      "gapMm": 17.6,
+      "heightAboveCentreMm": 277.1,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.822
+     },
+     "well": {
+      "radiusMm": 357.3,
+      "gapMm": 15.8,
+      "heightAboveCentreMm": 274.8,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.688
+     }
+    },
+    {
+     "angleDeg": 140,
+     "lip": {
+      "radiusMm": 360.6,
+      "gapMm": 19.0,
+      "heightAboveCentreMm": 254.6,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.82
+     },
+     "well": {
+      "radiusMm": 358.9,
+      "gapMm": 17.4,
+      "heightAboveCentreMm": 252.2,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.687
+     }
+    },
+    {
+     "angleDeg": 150,
+     "lip": {
+      "radiusMm": 363.2,
+      "gapMm": 21.6,
+      "heightAboveCentreMm": 206.0,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.85
+     },
+     "well": {
+      "radiusMm": 361.5,
+      "gapMm": 20.0,
+      "heightAboveCentreMm": 203.1,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.686
+     }
+    },
+    {
+     "angleDeg": 160,
+     "lip": {
+      "radiusMm": 364.9,
+      "gapMm": 23.3,
+      "heightAboveCentreMm": 153.3,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.848
+     },
+     "well": {
+      "radiusMm": 363.6,
+      "gapMm": 22.1,
+      "heightAboveCentreMm": 150.4,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.684
+     }
+    },
+    {
+     "angleDeg": 170,
+     "lip": {
+      "radiusMm": 366.9,
+      "gapMm": 25.4,
+      "heightAboveCentreMm": 90.6,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.846
+     },
+     "well": {
+      "radiusMm": 366.0,
+      "gapMm": 24.4,
+      "heightAboveCentreMm": 93.1,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.683
+     }
+    },
+    {
+     "angleDeg": 180,
+     "lip": {
+      "radiusMm": 369.0,
+      "gapMm": 27.4,
+      "heightAboveCentreMm": 31.2,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.91
+     },
+     "well": {
+      "radiusMm": 369.0,
+      "gapMm": 27.4,
+      "heightAboveCentreMm": 31.2,
+      "part": "m5 sidewall/liner|g0",
+      "x": -0.91
+     }
+    }
+   ]
+  },
+  "g4": {
+   "tyreRadiusMm": 341.6,
+   "tyreTopAboveCentreMm": 341.6,
+   "centreHeightMm": 340.0,
+   "topLip": {
+    "radiusMm": 357.4,
+    "gapMm": 15.8,
+    "heightAboveCentreMm": 356.3,
+    "part": "m5 sidewall/liner|g0",
+    "x": 0.829
+   },
+   "topWell": {
+    "radiusMm": 355.1,
+    "gapMm": 13.5,
+    "heightAboveCentreMm": 354.0,
+    "part": "m5 sidewall/liner|g0",
+    "x": 0.692
+   },
+   "rows": [
+    {
+     "angleDeg": 0,
+     "lip": {
+      "radiusMm": 297.1,
+      "gapMm": -44.4,
+      "heightAboveCentreMm": -2.1,
+      "part": "m1 paint body|g0",
+      "x": 0.938
+     },
+     "well": {
+      "radiusMm": 297.1,
+      "gapMm": -44.4,
+      "heightAboveCentreMm": -2.1,
+      "part": "m1 paint body|g0",
+      "x": 0.938
+     }
+    },
+    {
+     "angleDeg": 10,
+     "lip": {
+      "radiusMm": 298.3,
+      "gapMm": -43.3,
+      "heightAboveCentreMm": 30.2,
+      "part": "m1 paint body|g0",
+      "x": 0.94
+     },
+     "well": {
+      "radiusMm": 298.3,
+      "gapMm": -43.3,
+      "heightAboveCentreMm": 30.2,
+      "part": "m1 paint body|g0",
+      "x": 0.94
+     }
+    },
+    {
+     "angleDeg": 20,
+     "lip": {
+      "radiusMm": 305.7,
+      "gapMm": -35.8,
+      "heightAboveCentreMm": 81.0,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.928
+     },
+     "well": {
+      "radiusMm": 305.7,
+      "gapMm": -35.8,
+      "heightAboveCentreMm": 81.0,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.928
+     }
+    },
+    {
+     "angleDeg": 30,
+     "lip": {
+      "radiusMm": 315.0,
+      "gapMm": -26.6,
+      "heightAboveCentreMm": 134.5,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.928
+     },
+     "well": {
+      "radiusMm": 315.0,
+      "gapMm": -26.6,
+      "heightAboveCentreMm": 134.5,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.928
+     }
+    },
+    {
+     "angleDeg": 40,
+     "lip": {
+      "radiusMm": 326.9,
+      "gapMm": -14.6,
+      "heightAboveCentreMm": 189.4,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.929
+     },
+     "well": {
+      "radiusMm": 326.9,
+      "gapMm": -14.6,
+      "heightAboveCentreMm": 189.4,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.929
+     }
+    },
+    {
+     "angleDeg": 50,
+     "lip": {
+      "radiusMm": 339.9,
+      "gapMm": -1.6,
+      "heightAboveCentreMm": 242.8,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.93
+     },
+     "well": {
+      "radiusMm": 339.9,
+      "gapMm": -1.6,
+      "heightAboveCentreMm": 242.8,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.93
+     }
+    },
+    {
+     "angleDeg": 60,
+     "lip": {
+      "radiusMm": 350.6,
+      "gapMm": 9.1,
+      "heightAboveCentreMm": 288.9,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.828
+     },
+     "well": {
+      "radiusMm": 350.6,
+      "gapMm": 9.0,
+      "heightAboveCentreMm": 289.5,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.691
+     }
+    },
+    {
+     "angleDeg": 70,
+     "lip": {
+      "radiusMm": 356.7,
+      "gapMm": 15.1,
+      "heightAboveCentreMm": 324.2,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.829
+     },
+     "well": {
+      "radiusMm": 355.1,
+      "gapMm": 13.5,
+      "heightAboveCentreMm": 342.8,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.692
+     }
+    },
+    {
+     "angleDeg": 80,
+     "lip": {
+      "radiusMm": 357.3,
+      "gapMm": 15.8,
+      "heightAboveCentreMm": 345.2,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.829
+     },
+     "well": {
+      "radiusMm": 355.1,
+      "gapMm": 13.5,
+      "heightAboveCentreMm": 353.5,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.692
+     }
+    },
+    {
+     "angleDeg": 90,
+     "lip": {
+      "radiusMm": 357.4,
+      "gapMm": 15.8,
+      "heightAboveCentreMm": 356.3,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.829
+     },
+     "well": {
+      "radiusMm": 355.1,
+      "gapMm": 13.5,
+      "heightAboveCentreMm": 354.0,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.692
+     }
+    },
+    {
+     "angleDeg": 100,
+     "lip": {
+      "radiusMm": 357.4,
+      "gapMm": 15.8,
+      "heightAboveCentreMm": 355.8,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.829
+     },
+     "well": {
+      "radiusMm": 355.1,
+      "gapMm": 13.5,
+      "heightAboveCentreMm": 353.5,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.692
+     }
+    },
+    {
+     "angleDeg": 110,
+     "lip": {
+      "radiusMm": 358.1,
+      "gapMm": 16.5,
+      "heightAboveCentreMm": 324.7,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.826
+     },
+     "well": {
+      "radiusMm": 356.5,
+      "gapMm": 14.9,
+      "heightAboveCentreMm": 343.3,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.691
+     }
+    },
+    {
+     "angleDeg": 120,
+     "lip": {
+      "radiusMm": 357.6,
+      "gapMm": 16.1,
+      "heightAboveCentreMm": 314.8,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.825
+     },
+     "well": {
+      "radiusMm": 355.7,
+      "gapMm": 14.2,
+      "heightAboveCentreMm": 309.2,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.69
+     }
+    },
+    {
+     "angleDeg": 130,
+     "lip": {
+      "radiusMm": 359.1,
+      "gapMm": 17.6,
+      "heightAboveCentreMm": 277.1,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.822
+     },
+     "well": {
+      "radiusMm": 357.3,
+      "gapMm": 15.8,
+      "heightAboveCentreMm": 274.8,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.688
+     }
+    },
+    {
+     "angleDeg": 140,
+     "lip": {
+      "radiusMm": 360.6,
+      "gapMm": 19.0,
+      "heightAboveCentreMm": 254.6,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.82
+     },
+     "well": {
+      "radiusMm": 358.9,
+      "gapMm": 17.4,
+      "heightAboveCentreMm": 252.2,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.687
+     }
+    },
+    {
+     "angleDeg": 150,
+     "lip": {
+      "radiusMm": 363.2,
+      "gapMm": 21.6,
+      "heightAboveCentreMm": 206.0,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.85
+     },
+     "well": {
+      "radiusMm": 361.5,
+      "gapMm": 20.0,
+      "heightAboveCentreMm": 203.1,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.686
+     }
+    },
+    {
+     "angleDeg": 160,
+     "lip": {
+      "radiusMm": 364.9,
+      "gapMm": 23.3,
+      "heightAboveCentreMm": 153.3,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.848
+     },
+     "well": {
+      "radiusMm": 363.6,
+      "gapMm": 22.1,
+      "heightAboveCentreMm": 150.4,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.684
+     }
+    },
+    {
+     "angleDeg": 170,
+     "lip": {
+      "radiusMm": 366.9,
+      "gapMm": 25.4,
+      "heightAboveCentreMm": 90.6,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.846
+     },
+     "well": {
+      "radiusMm": 366.0,
+      "gapMm": 24.4,
+      "heightAboveCentreMm": 93.1,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.683
+     }
+    },
+    {
+     "angleDeg": 180,
+     "lip": {
+      "radiusMm": 369.0,
+      "gapMm": 27.4,
+      "heightAboveCentreMm": 31.2,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.91
+     },
+     "well": {
+      "radiusMm": 369.0,
+      "gapMm": 27.4,
+      "heightAboveCentreMm": 31.2,
+      "part": "m5 sidewall/liner|g0",
+      "x": 0.91
+     }
+    }
+   ]
+  }
+ }
+}
