@@ -1,0 +1,161 @@
+{
+  "car": 1,
+  "definition": [
+    "KAIRO",
+    "S6",
+    "甩尾跑車",
+    "RWD",
+    317,
+    3,
+    96,
+    "#08d5ef",
+    0.344,
+    1.29,
+    1.145,
+    "冰川藍"
+  ],
+  "meshes": {
+    "near": {
+      "key": "media/car1.bin",
+      "package": "Start-01.bin",
+      "offset": 0,
+      "packedBytes": 1926248,
+      "decodedBytes": 1926248,
+      "packed": false,
+      "sha256": "0190f6215db380dcf599ce96e9143d11bf993662f088c391d589c33cfdef059d"
+    },
+    "far": {
+      "key": "media/far1.bin",
+      "package": "Mesh-0.bin",
+      "offset": 156451,
+      "packedBytes": 518150,
+      "decodedBytes": 890708,
+      "packed": true,
+      "sha256": "f2485b9b3ab807654ecae152166b4a00be7806173eb578ac58ab75e41bd77b7a"
+    }
+  },
+  "format": {
+    "near": {
+      "sha256": "0190f6215db380dcf599ce96e9143d11bf993662f088c391d589c33cfdef059d",
+      "bytes": 1926248,
+      "header_hex": "65270100e6e20300ec51a83f3d0aa73fc520b03e",
+      "header_ax": [
+        1.315000057220459,
+        1.3049999475479126,
+        0.3440000116825104
+      ],
+      "vertices": 75621,
+      "indices": 254694,
+      "index_type": "uint32",
+      "max_index": 75620,
+      "indices_above_65535": 40112,
+      "unique_vertex_records": 75621,
+      "unique_positions": 51176,
+      "triangles": 84898,
+      "bad_indices": 0,
+      "degenerate_faces": 0,
+      "exact_degenerate_faces": 0,
+      "zero_normals": 0,
+      "role12_vertices": 192,
+      "role12_faces": 340,
+      "unused_vertices": 0,
+      "mixed_group_faces": 0,
+      "mixed_role_faces": 0,
+      "extra_byte11": {
+        "0": 75621
+      },
+      "plate_vertices": 8,
+      "plate_faces": 4,
+      "plate_bbox": [
+        [
+          -0.202,
+          -2.331,
+          0.2251
+        ],
+        [
+          0.202,
+          2.224,
+          0.5385
+        ]
+      ],
+      "bbox": [
+        [
+          -1.127,
+          -2.403,
+          -0.0015
+        ],
+        [
+          1.127,
+          2.359,
+          1.2502
+        ]
+      ],
+      "size": [
+        2.254,
+        4.762,
+        1.2517
+      ]
+    },
+    "far": {
+      "sha256": "f2485b9b3ab807654ecae152166b4a00be7806173eb578ac58ab75e41bd77b7a",
+      "bytes": 890708,
+      "header_hex": "aabb0000a4650200ec51a83f3d0aa73fc520b03e",
+      "header_ax": [
+        1.315000057220459,
+        1.3049999475479126,
+        0.3440000116825104
+      ],
+      "vertices": 48042,
+      "indices": 157092,
+      "index_type": "uint16",
+      "max_index": 48041,
+      "indices_above_65535": 0,
+      "unique_vertex_records": 48042,
+      "unique_positions": 35586,
+      "triangles": 52364,
+      "bad_indices": 0,
+      "degenerate_faces": 0,
+      "exact_degenerate_faces": 0,
+      "zero_normals": 0,
+      "role12_vertices": 100,
+      "role12_faces": 156,
+      "unused_vertices": 0,
+      "mixed_group_faces": 0,
+      "mixed_role_faces": 0,
+      "extra_byte11": {
+        "0": 48042
+      },
+      "plate_vertices": 8,
+      "plate_faces": 4,
+      "plate_bbox": [
+        [
+          -0.202,
+          -2.331,
+          0.2251
+        ],
+        [
+          0.202,
+          2.224,
+          0.5385
+        ]
+      ],
+      "bbox": [
+        [
+          -1.127,
+          -2.403,
+          0.0016
+        ],
+        [
+          1.127,
+          2.359,
+          1.2502
+        ]
+      ],
+      "size": [
+        2.254,
+        4.762,
+        1.2486
+      ]
+    }
+  }
+}

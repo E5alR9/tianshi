@@ -1,0 +1,37 @@
+{
+  "car": 20,
+  "definition": [
+    "KAIRO",
+    "S6 TA",
+    "寬體計時賽車",
+    "RWD",
+    339,
+    2.95,
+    96,
+    "#39d7aa",
+    0.344,
+    1.19,
+    1.158,
+    "孔雀綠"
+  ],
+  "meshes": {
+    "near": {
+      "key": "media/car20.bin",
+      "package": "Start-20.bin",
+      "offset": 0,
+      "packedBytes": 731996,
+      "decodedBytes": 731996,
+      "packed": false,
+      "sha256": "43307021a29febb14df6442cf55cfc2c9ef4a9d906a922150771afe58ea1f904"
+    },
+    "far": {
+      "key": "media/far20.bin",
+      "package": "Mesh-4.bin",
+      "offset": 0,
+      "packedBytes": 95877,
+      "decodedBytes": 161666,
+      "packed": true,
+      "sha256": "2a5b8cecca2e246a772e97622fed26c72a9d785d0f743e8b86f90b8ead8a8fea"
+    }
+  }
+}

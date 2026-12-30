@@ -1,0 +1,65 @@
+{
+  "errors": [],
+  "warnings": [],
+  "blocked": [],
+  "websockets": [],
+  "httpErrors": [],
+  "loaded": [
+    {
+      "url": "/Mesh-4.bin?v=52099aba72005432",
+      "status": 200
+    },
+    {
+      "url": "/Start-20.bin?v=6972d2343a4c2038",
+      "status": 200
+    }
+  ],
+  "draws": {
+    "near": 73,
+    "far": 11
+  },
+  "screenshots": [
+    {
+      "view": "front",
+      "file": "audit/ingame_front.png",
+      "car": 20,
+      "name": "KAIRO S6 TA",
+      "make": "寬體計時賽車",
+      "ready": true,
+      "near": true,
+      "far": true,
+      "introHidden": true,
+      "newDraws": 16,
+      "state": "garage"
+    },
+    {
+      "view": "side",
+      "file": "audit/ingame_side.png",
+      "car": 20,
+      "name": "KAIRO S6 TA",
+      "make": "寬體計時賽車",
+      "ready": true,
+      "near": true,
+      "far": true,
+      "introHidden": true,
+      "newDraws": 18,
+      "state": "garage"
+    },
+    {
+      "view": "rear",
+      "file": "audit/ingame_rear.png",
+      "car": 20,
+      "name": "KAIRO S6 TA",
+      "make": "寬體計時賽車",
+      "ready": true,
+      "near": true,
+      "far": true,
+      "introHidden": true,
+      "newDraws": 18,
+      "state": "garage"
+    }
+  ],
+  "browserBlocked": [],
+  "blockSelfTest": true,
+  "pass": true
+}
