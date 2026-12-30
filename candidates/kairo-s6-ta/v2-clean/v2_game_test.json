@@ -1,0 +1,129 @@
+{
+  "errors": [],
+  "warnings": [],
+  "blocked": [],
+  "websockets": [],
+  "httpErrors": [],
+  "screenshots": [
+    {
+      "name": "orig_near_front",
+      "key": "orig_near",
+      "yaw": 0.65,
+      "zoom": 1,
+      "paint": "#39d7aa",
+      "spin": 0,
+      "file": "/workspace/tianshi/kairo-s6-ta/audit/v2_shots/orig_near_front.png"
+    },
+    {
+      "name": "v2_near_front",
+      "key": "v2_near",
+      "yaw": 0.65,
+      "zoom": 1,
+      "paint": "#39d7aa",
+      "spin": 0,
+      "file": "/workspace/tianshi/kairo-s6-ta/audit/v2_shots/v2_near_front.png"
+    },
+    {
+      "name": "orig_near_side",
+      "key": "orig_near",
+      "yaw": 1.5707963267948966,
+      "zoom": 1.15,
+      "paint": "#39d7aa",
+      "spin": 0,
+      "file": "/workspace/tianshi/kairo-s6-ta/audit/v2_shots/orig_near_side.png"
+    },
+    {
+      "name": "v2_near_side",
+      "key": "v2_near",
+      "yaw": 1.5707963267948966,
+      "zoom": 1.15,
+      "paint": "#39d7aa",
+      "spin": 0,
+      "file": "/workspace/tianshi/kairo-s6-ta/audit/v2_shots/v2_near_side.png"
+    },
+    {
+      "name": "orig_near_rear",
+      "key": "orig_near",
+      "yaw": 2.5,
+      "zoom": 1,
+      "paint": "#39d7aa",
+      "spin": 0,
+      "file": "/workspace/tianshi/kairo-s6-ta/audit/v2_shots/orig_near_rear.png"
+    },
+    {
+      "name": "v2_near_rear",
+      "key": "v2_near",
+      "yaw": 2.5,
+      "zoom": 1,
+      "paint": "#39d7aa",
+      "spin": 0,
+      "file": "/workspace/tianshi/kairo-s6-ta/audit/v2_shots/v2_near_rear.png"
+    },
+    {
+      "name": "orig_far_front",
+      "key": "orig_far",
+      "yaw": 0.65,
+      "zoom": 1,
+      "paint": "#39d7aa",
+      "spin": 0,
+      "file": "/workspace/tianshi/kairo-s6-ta/audit/v2_shots/orig_far_front.png"
+    },
+    {
+      "name": "v2_far_front",
+      "key": "v2_far",
+      "yaw": 0.65,
+      "zoom": 1,
+      "paint": "#39d7aa",
+      "spin": 0,
+      "file": "/workspace/tianshi/kairo-s6-ta/audit/v2_shots/v2_far_front.png"
+    },
+    {
+      "name": "orig_far_side",
+      "key": "orig_far",
+      "yaw": 1.5707963267948966,
+      "zoom": 1.15,
+      "paint": "#39d7aa",
+      "spin": 0,
+      "file": "/workspace/tianshi/kairo-s6-ta/audit/v2_shots/orig_far_side.png"
+    },
+    {
+      "name": "v2_far_side",
+      "key": "v2_far",
+      "yaw": 1.5707963267948966,
+      "zoom": 1.15,
+      "paint": "#39d7aa",
+      "spin": 0,
+      "file": "/workspace/tianshi/kairo-s6-ta/audit/v2_shots/v2_far_side.png"
+    },
+    {
+      "name": "v2_near_blue_spin90",
+      "key": "v2_near",
+      "yaw": 1.5707963267948966,
+      "zoom": 1.35,
+      "paint": "#3050e0",
+      "spin": 1.5707963267948966,
+      "file": "/workspace/tianshi/kairo-s6-ta/audit/v2_shots/v2_near_blue_spin90.png"
+    },
+    {
+      "name": "v2_far_blue_spin90",
+      "key": "v2_far",
+      "yaw": 1.5707963267948966,
+      "zoom": 1.35,
+      "paint": "#3050e0",
+      "spin": 1.5707963267948966,
+      "file": "/workspace/tianshi/kairo-s6-ta/audit/v2_shots/v2_far_blue_spin90.png"
+    }
+  ],
+  "pass": true,
+  "loadedCounts": {
+    "v2_near": {
+      "verts": 40611,
+      "idx": 131940
+    },
+    "v2_far": {
+      "verts": 11316,
+      "idx": 27237
+    }
+  },
+  "blockSelfTest": true
+}

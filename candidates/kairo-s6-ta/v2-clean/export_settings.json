@@ -1,0 +1,91 @@
+{
+  "car_slot": 20,
+  "car_name": "KAIRO S6 TA",
+  "milestone": "v2-clean",
+  "blender_version": "5.3.1",
+  "coordinate_transform": "engine (X, Y, Z) = (GLB x, -GLB z, GLB y); labels remapped, no mirroring",
+  "header": {
+    "front_axle_m": 1.315,
+    "rear_axle_m": 1.305,
+    "wheel_radius_m": 0.344
+  },
+  "merge_threshold_mm": 0.0,
+  "vertex_cluster_quantization": false,
+  "new_part_overlaps": 0,
+  "private_closed_panels": {
+    "Panel_Hood": {
+      "vertices": 636,
+      "faces": 1096,
+      "open_boundary_edges": 0,
+      "closed": true
+    },
+    "Panel_Door_L": {
+      "vertices": 322,
+      "faces": 535,
+      "open_boundary_edges": 0,
+      "closed": true
+    },
+    "Panel_Door_R": {
+      "vertices": 322,
+      "faces": 535,
+      "open_boundary_edges": 0,
+      "closed": true
+    },
+    "Panel_Trunk": {
+      "vertices": 368,
+      "faces": 600,
+      "open_boundary_edges": 0,
+      "closed": true
+    },
+    "Panel_Front_Bumper": {
+      "vertices": 332,
+      "faces": 526,
+      "open_boundary_edges": 0,
+      "closed": true
+    },
+    "Panel_Rear_Bumper": {
+      "vertices": 660,
+      "faces": 978,
+      "open_boundary_edges": 0,
+      "closed": true
+    }
+  },
+  "near": {
+    "path": "/workspace/tianshi/kairo-s6-ta/candidates/kairo-s6-ta/v2-clean/car20.bin",
+    "bytes": 751232,
+    "sha256": "2665db8958bee1f8c1727c5bd877a7518391c08cf1406f87c04209aec57308e9",
+    "vertices": 40611,
+    "triangles": 43980,
+    "indices": 131940,
+    "index_type": "uint16"
+  },
+  "far": {
+    "path": "/workspace/tianshi/kairo-s6-ta/candidates/kairo-s6-ta/v2-clean/far20.bin",
+    "bytes": 190286,
+    "sha256": "7acc480802435434a2227f2dc1c9e06b2a2e9b7d839f8071290ea87ec7105c88",
+    "vertices": 11316,
+    "triangles": 9079,
+    "indices": 27237,
+    "index_type": "uint16"
+  },
+  "game_parts": [
+    "Body_Main",
+    "Caliper_FL",
+    "Caliper_FR",
+    "Caliper_RL",
+    "Caliper_RR",
+    "Interior_Console_Carbon",
+    "Interior_Dashboard",
+    "Interior_Rollcage_Hardware",
+    "Interior_Seatbelts_Role12",
+    "Interior_Seats",
+    "Interior_Steering_Wheel",
+    "Interior_Telemetry_LED",
+    "Interior_Tub",
+    "Registration_Plate",
+    "Wheel_FL",
+    "Wheel_FR",
+    "Wheel_RL",
+    "Wheel_RR"
+  ]
+}
