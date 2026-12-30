@@ -1,0 +1,48 @@
+{
+  "near": {
+    "source_sha256": "a0dda37ef2bd5e3e8fd9f8ff9cd22fe5672c849f614449a681d6a0c4cd3ad242",
+    "sha256": "8c0773e6855d220c32dbf4ef77e8b429c16bdeb0dc0ea67412f2a5cd59394715",
+    "vertices_before": 56840,
+    "vertices_after": 61108,
+    "triangles_before": 78688,
+    "triangles_after": 82672,
+    "added_procedural_verts": 4268,
+    "added_procedural_tris": 3984,
+    "wheels": {
+      "rotor_verts_to_role11": 5280
+    },
+    "interior": {
+      "leather_19": 40,
+      "alcantara_16": 719
+    },
+    "exterior": {
+      "fuel_cap_z": 0.7406
+    },
+    "far_door_pokethrough_recessed": 0,
+    "smooth_paint_normals_changed": 10643
+  },
+  "far": {
+    "source_sha256": "f3190f4819ddf1e6f2de02a6619ecbc67f417829e5db13e2fcc286a2599efcc4",
+    "sha256": "178580eb019f4a89a18a7c8a9ec4ab0e515335f84b61649435c3ad9af4d437de",
+    "vertices_before": 12100,
+    "vertices_after": 17406,
+    "triangles_before": 21508,
+    "triangles_after": 24700,
+    "added_procedural_verts": 2012,
+    "added_procedural_tris": 1768,
+    "wheels": {
+      "removed_tris": 1920,
+      "added_tris": 3344,
+      "added_verts": 4324
+    },
+    "interior": {
+      "leather_19": 24,
+      "alcantara_16": 264
+    },
+    "exterior": {
+      "fuel_cap_z": 0.7394
+    },
+    "far_door_pokethrough_recessed": 8,
+    "smooth_paint_normals_changed": 3336
+  }
+}
