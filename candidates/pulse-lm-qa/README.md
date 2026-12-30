@@ -12,6 +12,8 @@ tools/ 內的 arch_sweep.py、caliper_body.py、reference_validate_v9.mjs、refe
 
     /usr/bin/python3 candidates/pulse-lm-qa/tools/fix_light.py
 
-腳本從保留不變的 `baseline/` 產生 `fixed/car8.bin` 與 `fixed/far8.bin`：輪心 role 12 改為 role 3、刪除退化面、修正零或過短法線。保留頂點位置與索引，車牌法線資料不變；未重新封裝遊戲容器。前後統計見 `fixed/counts.json`。
+腳本從保留不變的 `baseline/` 產生 `fixed/car8.bin` 與 `fixed/far8.bin`：依 group 與幾何逐面分類 role 12：旋轉輪組上的 role 12 改為 role 3；卡鉗及其他固定部件保留正式版的橘紅金屬漆 role 12。另刪除退化面並修正零或過短法線。保留頂點位置與索引，車牌法線資料不變；未重新封裝遊戲容器。前後統計見 `fixed/counts.json`。
 
 `REPORT.md`、`data/` 與 `renders/` 是上一輪 baseline 的驗收紀錄；現有 `accept_pulse_lm.sh` 仍檢查 baseline，尚未更新或執行於 `fixed/`。
+
+`tools/acceptance.py` 與上一輪報告仍使用舊的「不得使用 role 12」規則；下次驗收前須依新規則更新。

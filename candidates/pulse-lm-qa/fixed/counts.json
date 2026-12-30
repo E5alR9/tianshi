@@ -96,7 +96,46 @@
       "zeroOrShortNormals": 0,
       "exactZeroNormals": 0
     },
-    "normalFixes": {}
+    "normalFixes": {},
+    "originalRole12Faces": {
+      "rotatingWheel": {
+        "faces": 320,
+        "byGroups": [
+          {
+            "originalGroup": 1,
+            "outputGroup": 1,
+            "outputRole": 3,
+            "faces": 80
+          },
+          {
+            "originalGroup": 2,
+            "outputGroup": 2,
+            "outputRole": 3,
+            "faces": 80
+          },
+          {
+            "originalGroup": 3,
+            "outputGroup": 3,
+            "outputRole": 3,
+            "faces": 80
+          },
+          {
+            "originalGroup": 4,
+            "outputGroup": 4,
+            "outputRole": 3,
+            "faces": 80
+          }
+        ]
+      },
+      "fixedCaliper": {
+        "faces": 0,
+        "byGroups": []
+      },
+      "otherFixedOrange": {
+        "faces": 0,
+        "byGroups": []
+      }
+    }
   },
   "far8.bin": {
     "before": {
@@ -199,6 +238,45 @@
       "normalizedOriginal": 40,
       "adjacentFaces": 72,
       "neighborNormals": 2
+    },
+    "originalRole12Faces": {
+      "rotatingWheel": {
+        "faces": 6,
+        "byGroups": [
+          {
+            "originalGroup": 1,
+            "outputGroup": 1,
+            "outputRole": 3,
+            "faces": 1
+          },
+          {
+            "originalGroup": 2,
+            "outputGroup": 2,
+            "outputRole": 3,
+            "faces": 1
+          },
+          {
+            "originalGroup": 3,
+            "outputGroup": 3,
+            "outputRole": 3,
+            "faces": 2
+          },
+          {
+            "originalGroup": 4,
+            "outputGroup": 4,
+            "outputRole": 3,
+            "faces": 2
+          }
+        ]
+      },
+      "fixedCaliper": {
+        "faces": 0,
+        "byGroups": []
+      },
+      "otherFixedOrange": {
+        "faces": 0,
+        "byGroups": []
+      }
     }
   }
 }
