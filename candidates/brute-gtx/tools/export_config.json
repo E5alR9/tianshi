@@ -1,0 +1,62 @@
+{
+  "carId": 21,
+  "name": "BRUTE GTX",
+  "baselineCommit": "6f4e82f95481a1f1e4507478b2afa3917fc6cd7a",
+  "headerAx": [
+    1.4110000133514404,
+    1.3890000581741333,
+    0.37400001287460327
+  ],
+  "targetTireRadiusM": 0.37525,
+  "coordinateTransform": "pure_rotation_det_plus1: engine(X,Y,Z) = glb(x,-z,y)",
+  "damageHeadroom": {
+    "engineMaxVerticesUint16": 65535,
+    "damageMaxAdded": 3000,
+    "nearSafeMaxVertices": 62535,
+    "basis": "engine.js:610 subdivideBodyMeshForDamage (maxAdded=3000, maxVertices=65535) and engine.js:407495 caller (canWide ? base.vertexCount+3000 : 65535)"
+  },
+  "groupMap": {
+    "0": "Body + Registration (fixed chassis, interior, glass, lamps, trim)",
+    "1": "Wheel Right-Front (GLB Wheel FL at -X)",
+    "2": "Wheel Left-Front (GLB Wheel FR at +X)",
+    "3": "Wheel Right-Rear (GLB Wheel RL at -X)",
+    "4": "Wheel Left-Rear (GLB Wheel RR at +X)",
+    "5": "Caliper Right-Front (GLB Caliper FL at -X, fixed, keeps role 12)",
+    "6": "Caliper Left-Front (GLB Caliper FR at +X, fixed, keeps role 12)",
+    "7": "Caliper Right-Rear (GLB Caliper RL at -X, fixed, keeps role 12)",
+    "8": "Caliper Left-Rear (GLB Caliper RR at +X, fixed, keeps role 12)"
+  },
+  "materialToRole": {
+    "BRUTE GTX · pearl": 1,
+    "Tinted glass": 2,
+    "Satin black": 3,
+    "Carbon": 4,
+    "Seals": 5,
+    "Chrome": 6,
+    "Forged alloy": 7,
+    "LED": 8,
+    "Tail LED": 9,
+    "Tyre": 10,
+    "Stripes": 12,
+    "Signal": 13,
+    "Housing": 14,
+    "Projector": 15,
+    "Inlet": 16,
+    "Interior matte": 18,
+    "Diffuser": 19,
+    "Plate": 25,
+    "Plate frame": 27,
+    "BRUTE GTX · Registration": 28
+  },
+  "farDecimate": {
+    "bodyRatio": 0.3,
+    "wheelRatio": 0.38,
+    "caliperRatio": 0.55,
+    "interiorRatio": 0.25,
+    "preserveRegistration": true
+  },
+  "exportRules": {
+    "vertexMergeThresholdM": 0,
+    "note": "No vertex cluster quantization or merging on export; coordinates quantized directly to int16 (0.1 mm). Role 28 Registration copied verbatim from baseline."
+  }
+}

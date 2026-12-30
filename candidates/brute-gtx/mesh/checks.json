@@ -1,1015 +1,556 @@
 {
   "car": 21,
   "name": "BRUTE GTX",
-  "baseline": "6f4e82f95481a1f1e4507478b2afa3917fc6cd7a",
-  "format": "原始解碼後的遊戲網格 bin；far 亦為解碼後格式，待 Dot 整合封裝",
-  "meshes": {
-    "near": {
-      "before": {
-        "sha256": "c72eeca1162e3abb08a504f575ad2fcbf40709f1ec628ede6288c18a3e8d3e6f",
-        "bytes": 823952,
-        "vertices": 41985,
-        "triangles": 53352,
-        "indexBits": 16,
-        "zeroNormals": 47,
-        "degenerateTriangles": 789,
-        "badIndices": 0,
-        "unusedVertices": 0,
-        "bboxMin": [
-          -12738,
-          -27778,
-          -10
-        ],
-        "bboxMax": [
-          12738,
-          24912,
-          11883
-        ]
-      },
-      "after": {
-        "sha256": "2a697983db5c0121798eea50022862cee132c41a0f6e57da584dd93768d922a2",
-        "bytes": 819218,
-        "vertices": 41985,
-        "triangles": 52563,
-        "indexBits": 16,
-        "zeroNormals": 0,
-        "degenerateTriangles": 0,
-        "badIndices": 0,
-        "unusedVertices": 16,
-        "bboxMin": [
-          -12738,
-          -27778,
-          -10
-        ],
-        "bboxMax": [
-          12738,
-          24912,
-          11883
-        ]
-      },
-      "deltaVertices": 0,
-      "deltaTriangles": -789,
-      "protectedCalipersUnchanged": true,
-      "methods": {
-        "incident_area_weighted": 31,
-        "coincident_same_group": 16
-      },
-      "repairedNormals": [
-        {
-          "vertex": 12173,
-          "role": 2,
-          "group": 0,
-          "normal": [
-            62,
-            2,
-            -111
-          ],
-          "method": "incident_area_weighted"
-        },
-        {
-          "vertex": 12218,
-          "role": 2,
-          "group": 0,
-          "normal": [
-            46,
-            -2,
-            -118
-          ],
-          "method": "coincident_same_group"
-        },
-        {
-          "vertex": 12252,
-          "role": 2,
-          "group": 0,
-          "normal": [
-            41,
-            -2,
-            -120
-          ],
-          "method": "coincident_same_group"
-        },
-        {
-          "vertex": 12296,
-          "role": 2,
-          "group": 0,
-          "normal": [
-            35,
-            -1,
-            -122
-          ],
-          "method": "coincident_same_group"
-        },
-        {
-          "vertex": 12332,
-          "role": 2,
-          "group": 0,
-          "normal": [
-            29,
-            0,
-            -124
-          ],
-          "method": "coincident_same_group"
-        },
-        {
-          "vertex": 12366,
-          "role": 2,
-          "group": 0,
-          "normal": [
-            22,
-            0,
-            -125
-          ],
-          "method": "coincident_same_group"
-        },
-        {
-          "vertex": 12401,
-          "role": 2,
-          "group": 0,
-          "normal": [
-            14,
-            0,
-            -126
-          ],
-          "method": "coincident_same_group"
-        },
-        {
-          "vertex": 12422,
-          "role": 2,
-          "group": 0,
-          "normal": [
-            6,
-            -15,
-            -126
-          ],
-          "method": "coincident_same_group"
-        },
-        {
-          "vertex": 12545,
-          "role": 2,
-          "group": 0,
-          "normal": [
-            -20,
-            -27,
-            -122
-          ],
-          "method": "coincident_same_group"
-        },
-        {
-          "vertex": 13335,
-          "role": 16,
-          "group": 0,
-          "normal": [
-            -25,
-            120,
-            -35
-          ],
-          "method": "incident_area_weighted"
-        },
-        {
-          "vertex": 13976,
-          "role": 16,
-          "group": 0,
-          "normal": [
-            -31,
-            -120,
-            -25
-          ],
-          "method": "incident_area_weighted"
-        },
-        {
-          "vertex": 13977,
-          "role": 4,
-          "group": 0,
-          "normal": [
-            -31,
-            -120,
-            -25
-          ],
-          "method": "incident_area_weighted"
-        },
-        {
-          "vertex": 14008,
-          "role": 14,
-          "group": 0,
-          "normal": [
-            -31,
-            -122,
-            15
-          ],
-          "method": "incident_area_weighted"
-        },
-        {
-          "vertex": 14034,
-          "role": 14,
-          "group": 0,
-          "normal": [
-            -31,
-            -122,
-            15
-          ],
-          "method": "incident_area_weighted"
-        },
-        {
-          "vertex": 15898,
-          "role": 16,
-          "group": 0,
-          "normal": [
-            -13,
-            121,
-            -35
-          ],
-          "method": "incident_area_weighted"
-        },
-        {
-          "vertex": 17062,
-          "role": 14,
-          "group": 0,
-          "normal": [
-            -19,
-            -125,
-            15
-          ],
-          "method": "incident_area_weighted"
-        },
-        {
-          "vertex": 17096,
-          "role": 14,
-          "group": 0,
-          "normal": [
-            -18,
-            -125,
-            15
-          ],
-          "method": "incident_area_weighted"
-        },
-        {
-          "vertex": 17794,
-          "role": 4,
-          "group": 0,
-          "normal": [
-            11,
-            -121,
-            37
-          ],
-          "method": "incident_area_weighted"
-        },
-        {
-          "vertex": 17796,
-          "role": 19,
-          "group": 0,
-          "normal": [
-            11,
-            -121,
-            37
-          ],
-          "method": "incident_area_weighted"
-        },
-        {
-          "vertex": 17980,
-          "role": 4,
-          "group": 0,
-          "normal": [
-            11,
-            -125,
-            -22
-          ],
-          "method": "incident_area_weighted"
-        },
-        {
-          "vertex": 17981,
-          "role": 16,
-          "group": 0,
-          "normal": [
-            11,
-            -125,
-            -22
-          ],
-          "method": "incident_area_weighted"
-        },
-        {
-          "vertex": 20727,
-          "role": 16,
-          "group": 0,
-          "normal": [
-            0,
-            127,
-            -11
-          ],
-          "method": "incident_area_weighted"
-        },
-        {
-          "vertex": 20751,
-          "role": 4,
-          "group": 0,
-          "normal": [
-            0,
-            126,
-            -11
-          ],
-          "method": "incident_area_weighted"
-        },
-        {
-          "vertex": 20762,
-          "role": 16,
-          "group": 0,
-          "normal": [
-            0,
-            124,
-            28
-          ],
-          "method": "incident_area_weighted"
-        },
-        {
-          "vertex": 20767,
-          "role": 4,
-          "group": 0,
-          "normal": [
-            0,
-            124,
-            28
-          ],
-          "method": "incident_area_weighted"
-        },
-        {
-          "vertex": 21249,
-          "role": 4,
-          "group": 0,
-          "normal": [
-            0,
-            126,
-            -12
-          ],
-          "method": "incident_area_weighted"
-        },
-        {
-          "vertex": 24001,
-          "role": 4,
-          "group": 0,
-          "normal": [
-            11,
-            125,
-            22
-          ],
-          "method": "incident_area_weighted"
-        },
-        {
-          "vertex": 24002,
-          "role": 16,
-          "group": 0,
-          "normal": [
-            11,
-            125,
-            22
-          ],
-          "method": "incident_area_weighted"
-        },
-        {
-          "vertex": 24185,
-          "role": 4,
-          "group": 0,
-          "normal": [
-            11,
-            121,
-            -37
-          ],
-          "method": "incident_area_weighted"
-        },
-        {
-          "vertex": 24187,
-          "role": 19,
-          "group": 0,
-          "normal": [
-            11,
-            121,
-            -37
-          ],
-          "method": "incident_area_weighted"
-        },
-        {
-          "vertex": 24875,
-          "role": 14,
-          "group": 0,
-          "normal": [
-            -18,
-            125,
-            -15
-          ],
-          "method": "incident_area_weighted"
-        },
-        {
-          "vertex": 24925,
-          "role": 14,
-          "group": 0,
-          "normal": [
-            19,
-            -125,
-            15
-          ],
-          "method": "incident_area_weighted"
-        },
-        {
-          "vertex": 26057,
-          "role": 16,
-          "group": 0,
-          "normal": [
-            13,
-            121,
-            -35
-          ],
-          "method": "incident_area_weighted"
-        },
-        {
-          "vertex": 27937,
-          "role": 14,
-          "group": 0,
-          "normal": [
-            -31,
-            122,
-            -15
-          ],
-          "method": "incident_area_weighted"
-        },
-        {
-          "vertex": 27979,
-          "role": 14,
-          "group": 0,
-          "normal": [
-            31,
-            -122,
-            15
-          ],
-          "method": "incident_area_weighted"
-        },
-        {
-          "vertex": 27994,
-          "role": 16,
-          "group": 0,
-          "normal": [
-            -31,
-            120,
-            25
-          ],
-          "method": "incident_area_weighted"
-        },
-        {
-          "vertex": 27995,
-          "role": 4,
-          "group": 0,
-          "normal": [
-            -31,
-            120,
-            25
-          ],
-          "method": "incident_area_weighted"
-        },
-        {
-          "vertex": 28617,
-          "role": 16,
-          "group": 0,
-          "normal": [
-            25,
-            120,
-            -35
-          ],
-          "method": "incident_area_weighted"
-        },
-        {
-          "vertex": 29418,
-          "role": 2,
-          "group": 0,
-          "normal": [
-            -20,
-            27,
-            122
-          ],
-          "method": "coincident_same_group"
-        },
-        {
-          "vertex": 29547,
-          "role": 2,
-          "group": 0,
-          "normal": [
-            6,
-            15,
-            126
-          ],
-          "method": "coincident_same_group"
-        },
-        {
-          "vertex": 29566,
-          "role": 2,
-          "group": 0,
-          "normal": [
-            14,
-            0,
-            126
-          ],
-          "method": "coincident_same_group"
-        },
-        {
-          "vertex": 29586,
-          "role": 2,
-          "group": 0,
-          "normal": [
-            22,
-            0,
-            125
-          ],
-          "method": "coincident_same_group"
-        },
-        {
-          "vertex": 29620,
-          "role": 2,
-          "group": 0,
-          "normal": [
-            29,
-            0,
-            124
-          ],
-          "method": "coincident_same_group"
-        },
-        {
-          "vertex": 29659,
-          "role": 2,
-          "group": 0,
-          "normal": [
-            35,
-            1,
-            122
-          ],
-          "method": "coincident_same_group"
-        },
-        {
-          "vertex": 29696,
-          "role": 2,
-          "group": 0,
-          "normal": [
-            41,
-            2,
-            120
-          ],
-          "method": "coincident_same_group"
-        },
-        {
-          "vertex": 29737,
-          "role": 2,
-          "group": 0,
-          "normal": [
-            46,
-            2,
-            118
-          ],
-          "method": "coincident_same_group"
-        },
-        {
-          "vertex": 29770,
-          "role": 2,
-          "group": 0,
-          "normal": [
-            62,
-            -2,
-            111
-          ],
-          "method": "incident_area_weighted"
-        }
+  "milestone": "v1-appearance",
+  "baselineCommit": "6f4e82f95481a1f1e4507478b2afa3917fc6cd7a",
+  "near": {
+    "name": "near",
+    "sha256": "1bf391c1ff57a553c33da574a098bf7a579432cfd0e64ce894ae07a1069fff6e",
+    "bytes": 917888,
+    "vertices": 47985,
+    "triangles": 57008,
+    "indexBits": 16,
+    "damageHeadroomBelow65535": 17550,
+    "meets3000DamageHeadroom": true,
+    "headerAx": [
+      1.411,
+      1.389,
+      0.374
+    ],
+    "groups": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "plateVertices": 8,
+    "plateTriangles": 4,
+    "plateExactMatchBaseline": true,
+    "zeroNormals": 0,
+    "degenerateTriangles": 0,
+    "badIndices": 0,
+    "mixedGroupTriangles": 0,
+    "role12RotatingVertices": 0,
+    "role12CaliperVertices": 680,
+    "tireMaxRadiusM": {
+      "g1_FL": 0.37529,
+      "g2_FR": 0.37529,
+      "g3_RL": 0.37529,
+      "g4_RR": 0.37529
+    },
+    "bboxMin": [
+      -1.2738,
+      -2.7778,
+      -0.0006
+    ],
+    "bboxMax": [
+      1.2738,
+      2.4912,
+      1.1883
+    ],
+    "bboxSize": [
+      2.5476,
+      5.269,
+      1.1889
+    ]
+  },
+  "far": {
+    "name": "far",
+    "sha256": "365945b6e4359b342b25df26f0730f9850b6121e54f84931474cb96d31d7efb7",
+    "bytes": 363536,
+    "vertices": 20905,
+    "triangles": 18776,
+    "indexBits": 16,
+    "damageHeadroomBelow65535": 44630,
+    "meets3000DamageHeadroom": true,
+    "headerAx": [
+      1.411,
+      1.389,
+      0.374
+    ],
+    "groups": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "plateVertices": 8,
+    "plateTriangles": 4,
+    "plateExactMatchBaseline": true,
+    "zeroNormals": 0,
+    "degenerateTriangles": 0,
+    "badIndices": 0,
+    "mixedGroupTriangles": 0,
+    "role12RotatingVertices": 0,
+    "role12CaliperVertices": 352,
+    "tireMaxRadiusM": {
+      "g1_FL": 0.37529,
+      "g2_FR": 0.37529,
+      "g3_RL": 0.37529,
+      "g4_RR": 0.37529
+    },
+    "bboxMin": [
+      -1.2738,
+      -2.7778,
+      0.0015
+    ],
+    "bboxMax": [
+      1.2738,
+      2.4912,
+      1.1886
+    ],
+    "bboxSize": [
+      2.5476,
+      5.269,
+      1.1871
+    ]
+  },
+  "parts": [
+    {
+      "name": "BG21_ArchLiner_FL",
+      "group": 0,
+      "glbOriginalName": "BRUTE GTX · Body",
+      "vertices": 405,
+      "triangles": 537,
+      "materials": [
+        "Seals"
       ]
     },
-    "far": {
-      "before": {
-        "sha256": "527da8026255cb4a04de9ead5a96fb1eef3f7bfc6f941d3b248a238c00874d5a",
-        "bytes": 221360,
-        "vertices": 9893,
-        "triangles": 17104,
-        "indexBits": 16,
-        "zeroNormals": 24,
-        "degenerateTriangles": 0,
-        "badIndices": 0,
-        "unusedVertices": 0,
-        "bboxMin": [
-          -12723,
-          -27778,
-          -10
-        ],
-        "bboxMax": [
-          12723,
-          24912,
-          11883
-        ]
-      },
-      "after": {
-        "sha256": "bee83535396162c70e31932d1b0cd62f84f5846eba71b2c838e07ed2c9284eda",
-        "bytes": 221600,
-        "vertices": 9913,
-        "triangles": 17104,
-        "indexBits": 16,
-        "zeroNormals": 0,
-        "degenerateTriangles": 0,
-        "badIndices": 0,
-        "unusedVertices": 0,
-        "bboxMin": [
-          -12723,
-          -27778,
-          -10
-        ],
-        "bboxMax": [
-          12723,
-          24912,
-          11883
-        ]
-      },
-      "deltaVertices": 20,
-      "deltaTriangles": 0,
-      "protectedCalipersUnchanged": true,
-      "methods": {
-        "incident_area_weighted": 4,
-        "split_centerline_opposite_normals": 20
-      },
-      "repairedNormals": [
-        {
-          "vertex": 2652,
-          "role": 16,
-          "group": 0,
-          "normal": [
-            -23,
-            118,
-            -41
-          ],
-          "method": "incident_area_weighted"
-        },
-        {
-          "vertex": 3347,
-          "role": 16,
-          "group": 0,
-          "normal": [
-            -13,
-            121,
-            -35
-          ],
-          "method": "incident_area_weighted"
-        },
-        {
-          "vertex": 4852,
-          "role": 4,
-          "group": 0,
-          "normal": [
-            0,
-            -18,
-            -126
-          ],
-          "method": "split_centerline_opposite_normals",
-          "duplicateVertex": 9893,
-          "duplicateNormal": [
-            0,
-            18,
-            126
-          ]
-        },
-        {
-          "vertex": 4853,
-          "role": 4,
-          "group": 0,
-          "normal": [
-            1,
-            -105,
-            72
-          ],
-          "method": "split_centerline_opposite_normals",
-          "duplicateVertex": 9894,
-          "duplicateNormal": [
-            1,
-            105,
-            -72
-          ]
-        },
-        {
-          "vertex": 4874,
-          "role": 1,
-          "group": 0,
-          "normal": [
-            -6,
-            127,
-            5
-          ],
-          "method": "split_centerline_opposite_normals",
-          "duplicateVertex": 9895,
-          "duplicateNormal": [
-            -6,
-            -127,
-            -5
-          ]
-        },
-        {
-          "vertex": 4879,
-          "role": 4,
-          "group": 0,
-          "normal": [
-            0,
-            -8,
-            -127
-          ],
-          "method": "split_centerline_opposite_normals",
-          "duplicateVertex": 9896,
-          "duplicateNormal": [
-            0,
-            8,
-            127
-          ]
-        },
-        {
-          "vertex": 4889,
-          "role": 16,
-          "group": 0,
-          "normal": [
-            -10,
-            -124,
-            -28
-          ],
-          "method": "split_centerline_opposite_normals",
-          "duplicateVertex": 9897,
-          "duplicateNormal": [
-            -10,
-            124,
-            28
-          ]
-        },
-        {
-          "vertex": 4890,
-          "role": 16,
-          "group": 0,
-          "normal": [
-            -13,
-            -126,
-            6
-          ],
-          "method": "split_centerline_opposite_normals",
-          "duplicateVertex": 9898,
-          "duplicateNormal": [
-            -13,
-            126,
-            -6
-          ]
-        },
-        {
-          "vertex": 4916,
-          "role": 1,
-          "group": 0,
-          "normal": [
-            0,
-            -20,
-            -125
-          ],
-          "method": "split_centerline_opposite_normals",
-          "duplicateVertex": 9899,
-          "duplicateNormal": [
-            0,
-            20,
-            125
-          ]
-        },
-        {
-          "vertex": 4919,
-          "role": 1,
-          "group": 0,
-          "normal": [
-            0,
-            -20,
-            -125
-          ],
-          "method": "split_centerline_opposite_normals",
-          "duplicateVertex": 9900,
-          "duplicateNormal": [
-            0,
-            20,
-            125
-          ]
-        },
-        {
-          "vertex": 4993,
-          "role": 1,
-          "group": 0,
-          "normal": [
-            0,
-            -9,
-            127
-          ],
-          "method": "split_centerline_opposite_normals",
-          "duplicateVertex": 9901,
-          "duplicateNormal": [
-            0,
-            9,
-            -127
-          ]
-        },
-        {
-          "vertex": 5006,
-          "role": 4,
-          "group": 0,
-          "normal": [
-            0,
-            2,
-            127
-          ],
-          "method": "split_centerline_opposite_normals",
-          "duplicateVertex": 9902,
-          "duplicateNormal": [
-            0,
-            -2,
-            -127
-          ]
-        },
-        {
-          "vertex": 5007,
-          "role": 1,
-          "group": 0,
-          "normal": [
-            10,
-            126,
-            -6
-          ],
-          "method": "split_centerline_opposite_normals",
-          "duplicateVertex": 9903,
-          "duplicateNormal": [
-            10,
-            -126,
-            6
-          ]
-        },
-        {
-          "vertex": 5009,
-          "role": 19,
-          "group": 0,
-          "normal": [
-            8,
-            123,
-            -30
-          ],
-          "method": "split_centerline_opposite_normals",
-          "duplicateVertex": 9904,
-          "duplicateNormal": [
-            8,
-            -123,
-            30
-          ]
-        },
-        {
-          "vertex": 5010,
-          "role": 4,
-          "group": 0,
-          "normal": [
-            0,
-            -94,
-            -86
-          ],
-          "method": "split_centerline_opposite_normals",
-          "duplicateVertex": 9905,
-          "duplicateNormal": [
-            0,
-            94,
-            86
-          ]
-        },
-        {
-          "vertex": 5011,
-          "role": 4,
-          "group": 0,
-          "normal": [
-            -1,
-            -118,
-            -46
-          ],
-          "method": "split_centerline_opposite_normals",
-          "duplicateVertex": 9906,
-          "duplicateNormal": [
-            -1,
-            118,
-            46
-          ]
-        },
-        {
-          "vertex": 5013,
-          "role": 19,
-          "group": 0,
-          "normal": [
-            5,
-            121,
-            -37
-          ],
-          "method": "split_centerline_opposite_normals",
-          "duplicateVertex": 9907,
-          "duplicateNormal": [
-            5,
-            -121,
-            37
-          ]
-        },
-        {
-          "vertex": 5014,
-          "role": 4,
-          "group": 0,
-          "normal": [
-            -1,
-            125,
-            25
-          ],
-          "method": "split_centerline_opposite_normals",
-          "duplicateVertex": 9908,
-          "duplicateNormal": [
-            -1,
-            -125,
-            -25
-          ]
-        },
-        {
-          "vertex": 5016,
-          "role": 16,
-          "group": 0,
-          "normal": [
-            0,
-            125,
-            24
-          ],
-          "method": "split_centerline_opposite_normals",
-          "duplicateVertex": 9909,
-          "duplicateNormal": [
-            0,
-            -125,
-            -24
-          ]
-        },
-        {
-          "vertex": 5019,
-          "role": 4,
-          "group": 0,
-          "normal": [
-            -16,
-            -95,
-            83
-          ],
-          "method": "split_centerline_opposite_normals",
-          "duplicateVertex": 9910,
-          "duplicateNormal": [
-            -16,
-            95,
-            -83
-          ]
-        },
-        {
-          "vertex": 5025,
-          "role": 4,
-          "group": 0,
-          "normal": [
-            0,
-            125,
-            25
-          ],
-          "method": "split_centerline_opposite_normals",
-          "duplicateVertex": 9911,
-          "duplicateNormal": [
-            0,
-            -125,
-            -25
-          ]
-        },
-        {
-          "vertex": 5026,
-          "role": 16,
-          "group": 0,
-          "normal": [
-            0,
-            125,
-            24
-          ],
-          "method": "split_centerline_opposite_normals",
-          "duplicateVertex": 9912,
-          "duplicateNormal": [
-            0,
-            -125,
-            -24
-          ]
-        },
-        {
-          "vertex": 6786,
-          "role": 16,
-          "group": 0,
-          "normal": [
-            13,
-            121,
-            -35
-          ],
-          "method": "incident_area_weighted"
-        },
-        {
-          "vertex": 7346,
-          "role": 16,
-          "group": 0,
-          "normal": [
-            23,
-            118,
-            -41
-          ],
-          "method": "incident_area_weighted"
-        }
+    {
+      "name": "BG21_ArchLiner_FR",
+      "group": 0,
+      "glbOriginalName": "BRUTE GTX · Body",
+      "vertices": 405,
+      "triangles": 537,
+      "materials": [
+        "Seals"
+      ]
+    },
+    {
+      "name": "BG21_ArchLiner_RL",
+      "group": 0,
+      "glbOriginalName": "BRUTE GTX · Body",
+      "vertices": 405,
+      "triangles": 537,
+      "materials": [
+        "Seals"
+      ]
+    },
+    {
+      "name": "BG21_ArchLiner_RR",
+      "group": 0,
+      "glbOriginalName": "BRUTE GTX · Body",
+      "vertices": 405,
+      "triangles": 537,
+      "materials": [
+        "Seals"
+      ]
+    },
+    {
+      "name": "BG21_Body_Main",
+      "group": 0,
+      "glbOriginalName": "BRUTE GTX · Body",
+      "vertices": 7782,
+      "triangles": 12276,
+      "materials": [
+        "BRUTE GTX · pearl"
+      ]
+    },
+    {
+      "name": "BG21_Bumper_Front",
+      "group": 0,
+      "glbOriginalName": "BRUTE GTX · Body",
+      "vertices": 2225,
+      "triangles": 3815,
+      "materials": [
+        "Carbon",
+        "Inlet"
+      ]
+    },
+    {
+      "name": "BG21_Bumper_Rear",
+      "group": 0,
+      "glbOriginalName": "BRUTE GTX · Body",
+      "vertices": 1501,
+      "triangles": 2652,
+      "materials": [
+        "Carbon",
+        "Inlet"
+      ]
+    },
+    {
+      "name": "BG21_Diffuser_Rear",
+      "group": 0,
+      "glbOriginalName": "BRUTE GTX · Body",
+      "vertices": 668,
+      "triangles": 918,
+      "materials": [
+        "Diffuser"
+      ]
+    },
+    {
+      "name": "BG21_Exhaust",
+      "group": 0,
+      "glbOriginalName": "BRUTE GTX · Body",
+      "vertices": 604,
+      "triangles": 864,
+      "materials": [
+        "Forged alloy",
+        "Inlet"
+      ]
+    },
+    {
+      "name": "BG21_Exterior_Trim",
+      "group": 0,
+      "glbOriginalName": "BRUTE GTX · Body",
+      "vertices": 4653,
+      "triangles": 4220,
+      "materials": [
+        "Carbon",
+        "Seals",
+        "Chrome",
+        "Forged alloy",
+        "Inlet"
+      ]
+    },
+    {
+      "name": "BG21_FenderFlare_FL",
+      "group": 0,
+      "glbOriginalName": "BRUTE GTX · Body",
+      "vertices": 568,
+      "triangles": 778,
+      "materials": [
+        "BRUTE GTX · pearl",
+        "Forged alloy"
+      ]
+    },
+    {
+      "name": "BG21_FenderFlare_FR",
+      "group": 0,
+      "glbOriginalName": "BRUTE GTX · Body",
+      "vertices": 568,
+      "triangles": 778,
+      "materials": [
+        "BRUTE GTX · pearl",
+        "Forged alloy"
+      ]
+    },
+    {
+      "name": "BG21_FenderFlare_RL",
+      "group": 0,
+      "glbOriginalName": "BRUTE GTX · Body",
+      "vertices": 568,
+      "triangles": 778,
+      "materials": [
+        "BRUTE GTX · pearl",
+        "Forged alloy"
+      ]
+    },
+    {
+      "name": "BG21_FenderFlare_RR",
+      "group": 0,
+      "glbOriginalName": "BRUTE GTX · Body",
+      "vertices": 568,
+      "triangles": 778,
+      "materials": [
+        "BRUTE GTX · pearl",
+        "Forged alloy"
+      ]
+    },
+    {
+      "name": "BG21_FrontAero_Details",
+      "group": 0,
+      "glbOriginalName": "BRUTE GTX · FrontAero (new)",
+      "vertices": 96,
+      "triangles": 168,
+      "materials": [
+        "Carbon",
+        "Chrome",
+        "Forged alloy",
+        "Inlet"
+      ]
+    },
+    {
+      "name": "BG21_Glass_Rear",
+      "group": 0,
+      "glbOriginalName": "BRUTE GTX · Body",
+      "vertices": 374,
+      "triangles": 640,
+      "materials": [
+        "Tinted glass"
+      ]
+    },
+    {
+      "name": "BG21_Glass_Side_L",
+      "group": 0,
+      "glbOriginalName": "BRUTE GTX · Body",
+      "vertices": 220,
+      "triangles": 309,
+      "materials": [
+        "Tinted glass"
+      ]
+    },
+    {
+      "name": "BG21_Glass_Side_R",
+      "group": 0,
+      "glbOriginalName": "BRUTE GTX · Body",
+      "vertices": 220,
+      "triangles": 309,
+      "materials": [
+        "Tinted glass"
+      ]
+    },
+    {
+      "name": "BG21_Glass_Windshield",
+      "group": 0,
+      "glbOriginalName": "BRUTE GTX · Body",
+      "vertices": 374,
+      "triangles": 640,
+      "materials": [
+        "Tinted glass"
+      ]
+    },
+    {
+      "name": "BG21_Hood_Details",
+      "group": 0,
+      "glbOriginalName": "BRUTE GTX · Body",
+      "vertices": 970,
+      "triangles": 676,
+      "materials": [
+        "BRUTE GTX · pearl",
+        "Carbon",
+        "Inlet"
+      ]
+    },
+    {
+      "name": "BG21_Interior",
+      "group": 0,
+      "glbOriginalName": "BRUTE GTX · Interior (new)",
+      "vertices": 616,
+      "triangles": 1060,
+      "materials": [
+        "Interior matte",
+        "Satin black",
+        "Carbon",
+        "Forged alloy",
+        "Chrome",
+        "Seals"
+      ]
+    },
+    {
+      "name": "BG21_Lamp_Details",
+      "group": 0,
+      "glbOriginalName": "BRUTE GTX · LampDetails (new)",
+      "vertices": 336,
+      "triangles": 664,
+      "materials": [
+        "Chrome",
+        "Housing",
+        "LED",
+        "Tail LED"
+      ]
+    },
+    {
+      "name": "BG21_Lamps_Front",
+      "group": 0,
+      "glbOriginalName": "BRUTE GTX · Body",
+      "vertices": 1872,
+      "triangles": 2244,
+      "materials": [
+        "LED",
+        "Housing",
+        "Projector"
+      ]
+    },
+    {
+      "name": "BG21_Lamps_Rear",
+      "group": 0,
+      "glbOriginalName": "BRUTE GTX · Body",
+      "vertices": 792,
+      "triangles": 866,
+      "materials": [
+        "Tail LED"
+      ]
+    },
+    {
+      "name": "BG21_PlateMounts",
+      "group": 0,
+      "glbOriginalName": "BRUTE GTX · Body",
+      "vertices": 535,
+      "triangles": 470,
+      "materials": [
+        "Plate",
+        "Plate frame"
+      ]
+    },
+    {
+      "name": "BG21_RearExhaust_Details",
+      "group": 0,
+      "glbOriginalName": "BRUTE GTX · RearExhaust (new)",
+      "vertices": 360,
+      "triangles": 700,
+      "materials": [
+        "Carbon",
+        "Chrome",
+        "Forged alloy",
+        "Inlet"
+      ]
+    },
+    {
+      "name": "BG21_RearLouvers",
+      "group": 0,
+      "glbOriginalName": "BRUTE GTX · Body",
+      "vertices": 196,
+      "triangles": 168,
+      "materials": [
+        "Satin black"
+      ]
+    },
+    {
+      "name": "BG21_Registration",
+      "group": 0,
+      "glbOriginalName": "BRUTE GTX · Registration",
+      "vertices": 8,
+      "triangles": 4,
+      "materials": [
+        "BRUTE GTX · Registration"
+      ]
+    },
+    {
+      "name": "BG21_SideMarkers",
+      "group": 0,
+      "glbOriginalName": "BRUTE GTX · Body",
+      "vertices": 40,
+      "triangles": 36,
+      "materials": [
+        "Signal"
+      ]
+    },
+    {
+      "name": "BG21_Splitter_Front",
+      "group": 0,
+      "glbOriginalName": "BRUTE GTX · Body",
+      "vertices": 170,
+      "triangles": 256,
+      "materials": [
+        "Carbon"
+      ]
+    },
+    {
+      "name": "BG21_Spoiler_Rear",
+      "group": 0,
+      "glbOriginalName": "BRUTE GTX · Body",
+      "vertices": 69,
+      "triangles": 89,
+      "materials": [
+        "BRUTE GTX · pearl"
+      ]
+    },
+    {
+      "name": "BG21_Wheel_RF",
+      "group": 1,
+      "glbOriginalName": "BRUTE GTX · Wheel FL",
+      "vertices": 3659,
+      "triangles": 3987,
+      "materials": [
+        "Satin black",
+        "Chrome",
+        "Forged alloy",
+        "Tyre"
+      ]
+    },
+    {
+      "name": "BG21_Wheel_LF",
+      "group": 2,
+      "glbOriginalName": "BRUTE GTX · Wheel FR",
+      "vertices": 3659,
+      "triangles": 3987,
+      "materials": [
+        "Satin black",
+        "Chrome",
+        "Forged alloy",
+        "Tyre"
+      ]
+    },
+    {
+      "name": "BG21_Wheel_RR",
+      "group": 3,
+      "glbOriginalName": "BRUTE GTX · Wheel RL",
+      "vertices": 3659,
+      "triangles": 3987,
+      "materials": [
+        "Satin black",
+        "Chrome",
+        "Forged alloy",
+        "Tyre"
+      ]
+    },
+    {
+      "name": "BG21_Wheel_LR",
+      "group": 4,
+      "glbOriginalName": "BRUTE GTX · Wheel RR",
+      "vertices": 3659,
+      "triangles": 3987,
+      "materials": [
+        "Satin black",
+        "Chrome",
+        "Forged alloy",
+        "Tyre"
+      ]
+    },
+    {
+      "name": "BG21_Caliper_RF",
+      "group": 5,
+      "glbOriginalName": "BRUTE GTX · Caliper FL",
+      "vertices": 298,
+      "triangles": 440,
+      "materials": [
+        "Chrome",
+        "Stripes"
+      ]
+    },
+    {
+      "name": "BG21_Caliper_LF",
+      "group": 6,
+      "glbOriginalName": "BRUTE GTX · Caliper FR",
+      "vertices": 298,
+      "triangles": 440,
+      "materials": [
+        "Chrome",
+        "Stripes"
+      ]
+    },
+    {
+      "name": "BG21_Caliper_RR",
+      "group": 7,
+      "glbOriginalName": "BRUTE GTX · Caliper RL",
+      "vertices": 298,
+      "triangles": 440,
+      "materials": [
+        "Chrome",
+        "Stripes"
+      ]
+    },
+    {
+      "name": "BG21_Caliper_LR",
+      "group": 8,
+      "glbOriginalName": "BRUTE GTX · Caliper RR",
+      "vertices": 298,
+      "triangles": 440,
+      "materials": [
+        "Chrome",
+        "Stripes"
       ]
     }
-  }
+  ]
 }
