@@ -1,0 +1,53 @@
+record,lod,wheel,side,group,handoff_label,steer_deg,pose,compression_mm,wheel_center_mm,body_part,location,recorded_triangle_center_x_mm,recorded_triangle_center_y_mm,recorded_triangle_center_z_mm,clearance_mm,overlap_depth_mm,collision_intervals_mm,source
+1,near,RR,−X 駕駛者右側,3,LR,0.0,參考伸展,-276.95,"(-769.5, 1380.5, 57.65)",fixed floor,X -710～-637; Y 1045.86～1145; Z 242.5～327.5 mm（既有包圍盒交集，非精確接觸點）,,,,-20.57,20.57,"[[-284, 208]]",data/component_interference.csv
+2,near,RR,−X 駕駛者右側,3,LR,0.0,靜止,0,"(-769.5, 1380.5, 334.6)",fixed floor,"已記錄的限制三角面中心 (-225, 1145, 287.5) mm；非精確接觸點",-225.0,1145.0,287.5,-95.41,95.41,"[[-284, 208]]",data/component_interference.csv
+3,near,RR,−X 駕駛者右側,3,LR,0.0,壓縮 60,60,"(-769.5, 1380.5, 394.6)",fixed floor,X -710～-637; Y 1045.86～1145; Z 242.5～327.5 mm（既有包圍盒交集，非精確接觸點）,,,,-79.98,79.98,"[[-284, 208]]",data/component_interference.csv
+4,near,RR,−X 駕駛者右側,3,LR,0.0,壓縮 120,120,"(-769.5, 1380.5, 454.6)",fixed floor,X -710～-637; Y 1045.86～1145; Z 242.5～327.5 mm（既有包圍盒交集，非精確接觸點）,,,,-54.27,54.27,"[[-284, 208]]",data/component_interference.csv
+5,near,RR,−X 駕駛者右側,3,LR,0.0,參考壓縮,163.05,"(-769.5, 1380.5, 497.65)",fixed floor,X -710～-637; Y 1045.86～1145; Z 242.5～327.5 mm（既有包圍盒交集，非精確接觸點）,,,,-29.83,29.83,"[[-284, 208]]",data/component_interference.csv
+6,near,RR,−X 駕駛者右側,3,LR,0.0,全掃描最大深度（姿態未記錄）,,,fixed floor,X -710～-637; Y 1045.86～1145; Z 242.5～327.5 mm（既有包圍盒交集，非精確接觸點）,,,,-99.14,99.14,"[[-284, 208]]",data/component_interference.csv
+7,near,RR,−X 駕駛者右側,3,LR,0.0,壓縮 120,120,"(-769.5, 1380.5, 454.6)",rear quarter-1,−X 後輪上方輪拱；頂點參考見 REPORT.md 輪拱剖面（此姿態未記錄精確接觸點）,,,,-45.04,45.04,"[[75, 225]]",data/component_interference.csv
+8,near,RR,−X 駕駛者右側,3,LR,0.0,參考壓縮,163.05,"(-769.5, 1380.5, 497.65)",rear quarter-1,−X 後輪上方輪拱；頂點參考見 REPORT.md 輪拱剖面（此姿態未記錄精確接觸點）,,,,-88.08,88.08,"[[75, 225]]",data/component_interference.csv
+9,near,RR,−X 駕駛者右側,3,LR,0.0,全掃描最大深度（姿態未記錄）,,,rear quarter-1,−X 後輪上方輪拱；頂點參考見 REPORT.md 輪拱剖面（此姿態未記錄精確接觸點）,,,,-150.03,150.03,"[[75, 225]]",data/component_interference.csv
+10,near,RR,−X 駕駛者右側,3,LR,0.0,壓縮 120,120,"(-769.5, 1380.5, 454.6)",rolled arch lip.001,−X 後輪上方輪拱；頂點參考見 REPORT.md 輪拱剖面（此姿態未記錄精確接觸點）,,,,-51.58,51.58,"[[69, 225]]",data/component_interference.csv
+11,near,RR,−X 駕駛者右側,3,LR,0.0,參考壓縮,163.05,"(-769.5, 1380.5, 497.65)",rolled arch lip.001,−X 後輪上方輪拱；頂點參考見 REPORT.md 輪拱剖面（此姿態未記錄精確接觸點）,,,,-94.57,94.57,"[[69, 225]]",data/component_interference.csv
+12,near,RR,−X 駕駛者右側,3,LR,0.0,全掃描最大深度（姿態未記錄）,,,rolled arch lip.001,−X 後輪上方輪拱；頂點參考見 REPORT.md 輪拱剖面（此姿態未記錄精確接觸點）,,,,-156.45,156.45,"[[69, 225]]",data/component_interference.csv
+13,near,LR,+X 駕駛者左側,4,RR,0.0,參考伸展,-276.95,"(769.5, 1380.5, 57.65)",fixed floor,X 637～710; Y 1045.86～1145; Z 242.5～327.5 mm（既有包圍盒交集，非精確接觸點）,,,,-20.57,20.57,"[[-284, 208]]",data/component_interference.csv
+14,near,LR,+X 駕駛者左側,4,RR,0.0,靜止,0,"(769.5, 1380.5, 334.6)",fixed floor,"已記錄的限制三角面中心 (-225, 1145, 287.5) mm；非精確接觸點",-225.0,1145.0,287.5,-95.41,95.41,"[[-284, 208]]",data/component_interference.csv
+15,near,LR,+X 駕駛者左側,4,RR,0.0,壓縮 60,60,"(769.5, 1380.5, 394.6)",fixed floor,X 637～710; Y 1045.86～1145; Z 242.5～327.5 mm（既有包圍盒交集，非精確接觸點）,,,,-79.98,79.98,"[[-284, 208]]",data/component_interference.csv
+16,near,LR,+X 駕駛者左側,4,RR,0.0,壓縮 120,120,"(769.5, 1380.5, 454.6)",fixed floor,X 637～710; Y 1045.86～1145; Z 242.5～327.5 mm（既有包圍盒交集，非精確接觸點）,,,,-54.27,54.27,"[[-284, 208]]",data/component_interference.csv
+17,near,LR,+X 駕駛者左側,4,RR,0.0,參考壓縮,163.05,"(769.5, 1380.5, 497.65)",fixed floor,X 637～710; Y 1045.86～1145; Z 242.5～327.5 mm（既有包圍盒交集，非精確接觸點）,,,,-29.83,29.83,"[[-284, 208]]",data/component_interference.csv
+18,near,LR,+X 駕駛者左側,4,RR,0.0,全掃描最大深度（姿態未記錄）,,,fixed floor,X 637～710; Y 1045.86～1145; Z 242.5～327.5 mm（既有包圍盒交集，非精確接觸點）,,,,-99.14,99.14,"[[-284, 208]]",data/component_interference.csv
+19,near,LR,+X 駕駛者左側,4,RR,0.0,壓縮 120,120,"(769.5, 1380.5, 454.6)",rear quarter1,+X 後輪上方輪拱；頂點參考見 REPORT.md 輪拱剖面（此姿態未記錄精確接觸點）,,,,-45.14,45.14,"[[75, 225]]",data/component_interference.csv
+20,near,LR,+X 駕駛者左側,4,RR,0.0,參考壓縮,163.05,"(769.5, 1380.5, 497.65)",rear quarter1,+X 後輪上方輪拱；頂點參考見 REPORT.md 輪拱剖面（此姿態未記錄精確接觸點）,,,,-88.18,88.18,"[[75, 225]]",data/component_interference.csv
+21,near,LR,+X 駕駛者左側,4,RR,0.0,全掃描最大深度（姿態未記錄）,,,rear quarter1,+X 後輪上方輪拱；頂點參考見 REPORT.md 輪拱剖面（此姿態未記錄精確接觸點）,,,,-150.13,150.13,"[[75, 225]]",data/component_interference.csv
+22,near,LR,+X 駕駛者左側,4,RR,0.0,壓縮 120,120,"(769.5, 1380.5, 454.6)",rolled arch lip.003,+X 後輪上方輪拱；頂點參考見 REPORT.md 輪拱剖面（此姿態未記錄精確接觸點）,,,,-51.58,51.58,"[[69, 225]]",data/component_interference.csv
+23,near,LR,+X 駕駛者左側,4,RR,0.0,參考壓縮,163.05,"(769.5, 1380.5, 497.65)",rolled arch lip.003,+X 後輪上方輪拱；頂點參考見 REPORT.md 輪拱剖面（此姿態未記錄精確接觸點）,,,,-94.57,94.57,"[[69, 225]]",data/component_interference.csv
+24,near,LR,+X 駕駛者左側,4,RR,0.0,全掃描最大深度（姿態未記錄）,,,rolled arch lip.003,+X 後輪上方輪拱；頂點參考見 REPORT.md 輪拱剖面（此姿態未記錄精確接觸點）,,,,-156.45,156.45,"[[69, 225]]",data/component_interference.csv
+25,far,RR,−X 駕駛者右側,3,LR,0.0,參考伸展,-276.95,"(-769.5, 1380.5, 57.65)",fixed floor,X -710～-637; Y 1045.88～1145; Z 242.5～327.5 mm（既有包圍盒交集，非精確接觸點）,,,,-20.54,20.54,"[[-284, 208]]",data/component_interference.csv
+26,far,RR,−X 駕駛者右側,3,LR,0.0,靜止,0,"(-769.5, 1380.5, 334.6)",fixed floor,"已記錄的限制三角面中心 (-225, 1145, 287.5) mm；非精確接觸點",-225.0,1145.0,287.5,-95.38,95.38,"[[-284, 208]]",data/component_interference.csv
+27,far,RR,−X 駕駛者右側,3,LR,0.0,壓縮 60,60,"(-769.5, 1380.5, 394.6)",fixed floor,X -710～-637; Y 1045.88～1145; Z 242.5～327.5 mm（既有包圍盒交集，非精確接觸點）,,,,-79.96,79.96,"[[-284, 208]]",data/component_interference.csv
+28,far,RR,−X 駕駛者右側,3,LR,0.0,壓縮 120,120,"(-769.5, 1380.5, 454.6)",fixed floor,X -710～-637; Y 1045.88～1145; Z 242.5～327.5 mm（既有包圍盒交集，非精確接觸點）,,,,-54.25,54.25,"[[-284, 208]]",data/component_interference.csv
+29,far,RR,−X 駕駛者右側,3,LR,0.0,參考壓縮,163.05,"(-769.5, 1380.5, 497.65)",fixed floor,X -710～-637; Y 1045.88～1145; Z 242.5～327.5 mm（既有包圍盒交集，非精確接觸點）,,,,-29.81,29.81,"[[-284, 208]]",data/component_interference.csv
+30,far,RR,−X 駕駛者右側,3,LR,0.0,全掃描最大深度（姿態未記錄）,,,fixed floor,X -710～-637; Y 1045.88～1145; Z 242.5～327.5 mm（既有包圍盒交集，非精確接觸點）,,,,-99.12,99.12,"[[-284, 208]]",data/component_interference.csv
+31,far,RR,−X 駕駛者右側,3,LR,0.0,壓縮 120,120,"(-769.5, 1380.5, 454.6)",rear quarter-1,−X 後輪上方輪拱；頂點參考見 REPORT.md 輪拱剖面（此姿態未記錄精確接觸點）,,,,-47.32,47.32,"[[73, 225]]",data/component_interference.csv
+32,far,RR,−X 駕駛者右側,3,LR,0.0,參考壓縮,163.05,"(-769.5, 1380.5, 497.65)",rear quarter-1,−X 後輪上方輪拱；頂點參考見 REPORT.md 輪拱剖面（此姿態未記錄精確接觸點）,,,,-89.95,89.95,"[[73, 225]]",data/component_interference.csv
+33,far,RR,−X 駕駛者右側,3,LR,0.0,全掃描最大深度（姿態未記錄）,,,rear quarter-1,−X 後輪上方輪拱；頂點參考見 REPORT.md 輪拱剖面（此姿態未記錄精確接觸點）,,,,-151.3,151.3,"[[73, 225]]",data/component_interference.csv
+34,far,RR,−X 駕駛者右側,3,LR,0.0,壓縮 120,120,"(-769.5, 1380.5, 454.6)",rolled arch lip.001,−X 後輪上方輪拱；頂點參考見 REPORT.md 輪拱剖面（此姿態未記錄精確接觸點）,,,,-51.55,51.55,"[[69, 225]]",data/component_interference.csv
+35,far,RR,−X 駕駛者右側,3,LR,0.0,參考壓縮,163.05,"(-769.5, 1380.5, 497.65)",rolled arch lip.001,−X 後輪上方輪拱；頂點參考見 REPORT.md 輪拱剖面（此姿態未記錄精確接觸點）,,,,-94.55,94.55,"[[69, 225]]",data/component_interference.csv
+36,far,RR,−X 駕駛者右側,3,LR,0.0,全掃描最大深度（姿態未記錄）,,,rolled arch lip.001,−X 後輪上方輪拱；頂點參考見 REPORT.md 輪拱剖面（此姿態未記錄精確接觸點）,,,,-156.43,156.43,"[[69, 225]]",data/component_interference.csv
+37,far,LR,+X 駕駛者左側,4,RR,0.0,參考伸展,-276.95,"(769.5, 1380.5, 57.65)",fixed floor,X 637～710; Y 1045.88～1145; Z 242.5～327.5 mm（既有包圍盒交集，非精確接觸點）,,,,-20.54,20.54,"[[-284, 208]]",data/component_interference.csv
+38,far,LR,+X 駕駛者左側,4,RR,0.0,靜止,0,"(769.5, 1380.5, 334.6)",fixed floor,"已記錄的限制三角面中心 (-225, 1145, 287.5) mm；非精確接觸點",-225.0,1145.0,287.5,-95.38,95.38,"[[-284, 208]]",data/component_interference.csv
+39,far,LR,+X 駕駛者左側,4,RR,0.0,壓縮 60,60,"(769.5, 1380.5, 394.6)",fixed floor,X 637～710; Y 1045.88～1145; Z 242.5～327.5 mm（既有包圍盒交集，非精確接觸點）,,,,-79.96,79.96,"[[-284, 208]]",data/component_interference.csv
+40,far,LR,+X 駕駛者左側,4,RR,0.0,壓縮 120,120,"(769.5, 1380.5, 454.6)",fixed floor,X 637～710; Y 1045.88～1145; Z 242.5～327.5 mm（既有包圍盒交集，非精確接觸點）,,,,-54.25,54.25,"[[-284, 208]]",data/component_interference.csv
+41,far,LR,+X 駕駛者左側,4,RR,0.0,參考壓縮,163.05,"(769.5, 1380.5, 497.65)",fixed floor,X 637～710; Y 1045.88～1145; Z 242.5～327.5 mm（既有包圍盒交集，非精確接觸點）,,,,-29.81,29.81,"[[-284, 208]]",data/component_interference.csv
+42,far,LR,+X 駕駛者左側,4,RR,0.0,全掃描最大深度（姿態未記錄）,,,fixed floor,X 637～710; Y 1045.88～1145; Z 242.5～327.5 mm（既有包圍盒交集，非精確接觸點）,,,,-99.12,99.12,"[[-284, 208]]",data/component_interference.csv
+43,far,LR,+X 駕駛者左側,4,RR,0.0,壓縮 120,120,"(769.5, 1380.5, 454.6)",rear quarter1,+X 後輪上方輪拱；頂點參考見 REPORT.md 輪拱剖面（此姿態未記錄精確接觸點）,,,,-47.46,47.46,"[[73, 225]]",data/component_interference.csv
+44,far,LR,+X 駕駛者左側,4,RR,0.0,參考壓縮,163.05,"(769.5, 1380.5, 497.65)",rear quarter1,+X 後輪上方輪拱；頂點參考見 REPORT.md 輪拱剖面（此姿態未記錄精確接觸點）,,,,-90.08,90.08,"[[73, 225]]",data/component_interference.csv
+45,far,LR,+X 駕駛者左側,4,RR,0.0,全掃描最大深度（姿態未記錄）,,,rear quarter1,+X 後輪上方輪拱；頂點參考見 REPORT.md 輪拱剖面（此姿態未記錄精確接觸點）,,,,-151.43,151.43,"[[73, 225]]",data/component_interference.csv
+46,far,LR,+X 駕駛者左側,4,RR,0.0,壓縮 120,120,"(769.5, 1380.5, 454.6)",rolled arch lip.003,+X 後輪上方輪拱；頂點參考見 REPORT.md 輪拱剖面（此姿態未記錄精確接觸點）,,,,-51.55,51.55,"[[69, 225]]",data/component_interference.csv
+47,far,LR,+X 駕駛者左側,4,RR,0.0,參考壓縮,163.05,"(769.5, 1380.5, 497.65)",rolled arch lip.003,+X 後輪上方輪拱；頂點參考見 REPORT.md 輪拱剖面（此姿態未記錄精確接觸點）,,,,-94.55,94.55,"[[69, 225]]",data/component_interference.csv
+48,far,LR,+X 駕駛者左側,4,RR,0.0,全掃描最大深度（姿態未記錄）,,,rolled arch lip.003,+X 後輪上方輪拱；頂點參考見 REPORT.md 輪拱剖面（此姿態未記錄精確接觸點）,,,,-156.43,156.43,"[[69, 225]]",data/component_interference.csv
+49,near,RR,−X 駕駛者右側,3,LR,0.0,既有驗收最差姿態,-55,"(-769.5, 1380.5, 279.6)",fixed floor,"已記錄的限制三角面中心 (-225, 1145, 287.5) mm；非精確接觸點",-225.0,1145.0,287.5,-101.13,101.13,,data/acceptance.json
+50,near,LR,+X 駕駛者左側,4,RR,0.0,既有驗收最差姿態,-55,"(769.5, 1380.5, 279.6)",fixed floor,"已記錄的限制三角面中心 (225, 1145, 282.5) mm；非精確接觸點",225.0,1145.0,282.5,-101.13,101.13,,data/acceptance.json
+51,far,RR,−X 駕駛者右側,3,LR,0.0,既有驗收最差姿態,-55,"(-769.5, 1380.5, 279.6)",fixed floor,"已記錄的限制三角面中心 (-225, 1145, 287.5) mm；非精確接觸點",-225.0,1145.0,287.5,-99.12,99.12,,data/acceptance.json
+52,far,LR,+X 駕駛者左側,4,RR,0.0,既有驗收最差姿態,-55,"(769.5, 1380.5, 279.6)",fixed floor,"已記錄的限制三角面中心 (225, 1145, 282.5) mm；非精確接觸點",225.0,1145.0,282.5,-99.12,99.12,,data/acceptance.json
