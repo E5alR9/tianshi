@@ -196,7 +196,7 @@ const lounge=(()=>{
  function refreshQueueClock(){
   const q=document.getElementById('netQueueClock');if(!q||q.closest('[hidden]'))return;
   const left=Math.max(0,Math.ceil((Number(q.dataset.until)-online.serverNow())/1000));
-  const text=left?'還有 '+left+' 秒收集車手':'等待伺服器確認出發';
+  const text=left?'還有 '+left+' 秒配對時間':q.dataset.ready==='1'?'全員準備，等待伺服器開始':'等待全員準備';
   if(q.textContent!==text)q.textContent=text
  }
  setInterval(refreshQueueClock,250);
@@ -207,24 +207,32 @@ const lounge=(()=>{
   const cruise=r.mode===3,pending=ended&&r.phase!=='results';
   const players=[...r.players];
   const active=players.filter(p=>p.online);
-  const allReady=active.length>=2&&players.every(p=>p.online&&(p.ready||p.id===r.host));
+  const publicReady=!ended&&r.quick&&r.publicReadyVersion===1;
+  const allReady=active.length>=2&&players.every(p=>p.online&&(p.ready||!publicReady&&p.id===r.host));
   if(ended&&!cruise)players.sort((a,b)=>(a.rank||Infinity)-(b.rank||Infinity)||(a.finish??Infinity)-(b.finish??Infinity));
   function row(p){
    const rank=ended&&!cruise?`<b class="netRank">${Number.isInteger(p.rank)&&p.rank>0?p.rank:'–'}</b>`:'';
    const state=ended?(cruise?(p.dnf?'已離開':'已結束'):(p.dnf?'未完成 (DNF)':p.finish==null?(pending?'比賽中':'未完成'):fmt(p.finish))):
-    !p.online?'離線':r.quick?'已加入':p.id===r.host?'房主':p.ready?'已準備':'準備中';
-   const lit=ended?p.rank===1&&!cruise:p.online&&(p.ready||r.quick||p.id===r.host);
+    !p.online?'離線':publicReady?(p.ready?'已準備':'未準備'):r.quick?'已加入':p.id===r.host?'房主':p.ready?'已準備':'準備中';
+   const lit=ended?p.rank===1&&!cruise:p.online&&(p.ready||!publicReady&&(r.quick||p.id===r.host));
    return `<div role="listitem" class="netDriver${p.id===id?' netSelf':''}">${rank}${driver(p.livery)}${p.id===id?'<em>你</em>':''}<span class="netState${lit?' lit':''}">${state}</span></div>`;
   }
-  const collecting=!ended&&r.quick&&r.mode===0&&r.queueVersion===1&&r.phase==='lobby';
-  const target=collecting&&Number.isInteger(r.queueTarget)?r.queueTarget:8;
-  const collectingHint=active.length<players.length?'等待離線車手重連，座位保留 30 秒':active.length<2?'等待至少兩位車手加入；滿 '+target+' 人即可提早出發':active.length>=target?'已滿 '+target+' 人，等待伺服器確認出發':Number.isFinite(r.queueAt)&&r.queueAt>0?'已加入 '+active.length+' / '+target+' 人；':'等待伺服器準備配對';
-  const hint=collecting?collectingHint:active.length<players.length?'等待離線車手重連，座位保留 30 秒':online.local&&active.length<2?'等待測試客戶端':r.quick?(r.queueAt&&active.length>=2?'配對成功，即將自動出發':'配對成功後自動出發'):active.length<2?'等待另一名車手加入':!allReady?'等待所有車手準備就緒':host?'全員就緒，可以出發':'等待房主出發';
+  const collecting=publicReady&&r.phase==='lobby';
+  const capacity=Number.isInteger(r.queueCapacity)&&r.queueCapacity>=2?r.queueCapacity:8;
+  const target=collecting&&Number.isInteger(r.queueTarget)?r.queueTarget:capacity;
+  const gathering=collecting&&active.length>=2&&active.length===players.length&&r.queueAt>online.serverNow()&&(!r.mode?active.length<target:true);
+  const collectingHint=active.length<players.length?'等待離線車手重連，座位保留 30 秒':
+   active.length<2?'等待至少兩位車手加入，再開始計時':
+   gathering?'已加入 '+active.length+' / '+capacity+' 人，可以先準備或取消':
+   allReady?'全員準備，等待伺服器開始':'等待全員準備';
+  const hint=collecting?collectingHint:active.length<players.length?'等待離線車手重連，座位保留 30 秒':
+   online.local&&active.length<2?'等待測試客戶端':r.quick?(r.queueAt&&active.length>=2?'配對成功，即將自動出發':'配對成功後自動出發'):
+   active.length<2?'等待另一名車手加入':!allReady?'等待所有車手準備就緒':host?'隊伍就緒，可以出發':'等待房主出發';
   const best=ended&&!cruise?r.leaders?.[0]:null;
   const tied=Number.isFinite(best?.time)&&r.leaders.some(entry=>entry.time===best.time&&entry.plate!==best.plate);
   const record=Number.isFinite(best?.time)?'<div class="netHint">賽道最快單圈　'+(tied?'並列':esc(best.plate))+'　'+fmt(best.time)+'</div>':'';
-  const action=ended?'再來一場':host?(cruise?'出發巡航':'開始競速'):me?.ready?'取消準備':'準備就緒';
-  const actionButton=pending||!ended&&r.quick?'':`<button class="primary" id="netGo" ${!ended&&host&&!allReady?'disabled':''}>${action}</button>`;
+  const action=ended?'再來一場':publicReady?(me?.ready?'取消準備':'準備'):host?(cruise?'出發巡航':'開始競速'):me?.ready?'取消準備':'準備就緒';
+  const actionButton=pending||!ended&&r.quick&&!publicReady?'':`<button class="primary" id="netGo" ${publicReady?`aria-pressed="${!!me?.ready}"`:!ended&&host&&!allReady?'disabled':''}>${action}</button>`;
   const invite=!ended&&!r.quick?`
     <div class="netShare">
      <button id="netCopy" aria-label="複製房號">房號 <strong>${clean(r.code)}</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg></button>
@@ -241,11 +249,11 @@ const lounge=(()=>{
   const scroll=oldList?.dataset.code===r.code?oldList.scrollTop:0;
   const bodyScroll=oldList?.dataset.code===r.code?oldList.closest('.netScrollBody')?.scrollTop||0:0;
   panel(ended?(cruise?'巡航結束':'比賽成績'):r.quick?'快速配對':online.local?'練習房間':'好友房間',`
-    <div class="netLocation">${trackIcon(trackInfo)}<strong>${esc(trackInfo.name)}</strong><small>${modeLabel(r.mode)}${r.mode===0?' ・ '+(r.lapsTarget||1)+' 圈':''}</small><span>${ended?players.length+' 人':players.length+' / 8 席'}<small id="netScrollNote" hidden>滑動名單</small></span></div>
+    <div class="netLocation">${trackIcon(trackInfo)}<strong>${esc(trackInfo.name)}</strong><small>${modeLabel(r.mode)}${r.mode===0?' ・ '+(r.lapsTarget||1)+' 圈':''}</small><span>${ended?players.length+' 人':players.length+' / '+capacity+' 席'}<small id="netScrollNote" hidden>滑動名單</small></span></div>
     ${invite}
     ${envBlock}
     <div class="netList${players.length>4?' netFullGrid':''}" data-code="${clean(r.code)}" role="list" aria-label="車手名單">${players.map(row).join('')}</div>
-    ${ended?(pending?'<div class="netHint">其他車手仍在比賽，實際通過終點才更新成績。</div>':record):`<div class="netHint" role="status">${esc(hint)}${collecting&&active.length===players.length&&active.length>=2&&active.length<target&&Number.isFinite(r.queueAt)&&r.queueAt>0?'<span id="netQueueClock" data-until="'+r.queueAt+'"></span>':''}</div>`}
+    ${ended?(pending?'<div class="netHint">其他車手仍在比賽，實際通過終點才更新成績。</div>':record):`<div class="netHint" role="status">${esc(hint)}${gathering?'<span id="netQueueClock" data-until="'+r.queueAt+'" data-ready="'+(allReady?'1':'0')+'"></span>':''}</div>`}
     <div class="actions"><button class="secondary" id="netLeave">${!ended&&r.quick?'取消配對':'離開房間'}</button>${actionButton}</div>`,null,ended?'':'room');
   $('panel').querySelector('.netList').scrollTop=scroll;
   const body=$('panel').querySelector('.netScrollBody');if(body)body.scrollTop=bodyScroll;
@@ -256,7 +264,7 @@ const lounge=(()=>{
   }
   if(supportsEnvironment&&r.environmentCompatible&&!ended&&!r.quick&&host)bindEnvironment(envSettings,null,online.environment);
   $('netLeave').onclick=leave;
-  if(actionButton)$('netGo').onclick=()=>ended?online.rematch():host?online.start():online.ready(!me?.ready);
+  if(actionButton)$('netGo').onclick=()=>ended?online.rematch():publicReady||!host?online.ready(!me?.ready):online.start();
  }
  return {open,busy,error,room,results,connection};
 })();

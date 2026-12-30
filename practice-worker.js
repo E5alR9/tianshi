@@ -684,7 +684,7 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
  const tell=(r,data)=>{const raw=JSON.stringify(data);for(const p of r.players)if(p.w)try{p.w.send(raw)}catch{}};
  function status(r){
   return {t:'room',ts:now(),code:r.code,mode:r.mode,track:r.track,lapVersion:1,lapsTarget:r.lapsTarget||1,nitroVersion:1,quick:r.quick,host:r.host,phase:r.phase,
-   queueAt:r.queueAt,queueVersion:1,queueTarget:r.quick&&r.mode===0?cap:2,queueWaitMs:r.quick&&r.mode===0?30000:2600,startAt:r.startAt,round:r.round,endAt:r.endAt,environmentVersion:1,environmentCompatible:compatible(r),environmentOptions:r.quick?randomOptions():(environmentOptions(r.environmentOptions)||randomOptions()),raceEnvironment:r.raceEnvironment??null,loadingVersion:1,loadingCompatible:loadCompatible(r),postFinishVersion:1,contactVersion:1,loadingDeadline:r.loadingDeadline||0,loadingError:r.loadingError||null,leaders:r.phase==='results'&&!r.mode&&(r.lapsTarget||1)===1?records[r.track]:[],
+   queueAt:r.queueAt,queueVersion:r.quick&&r.publicReadyVersion===1?2:1,publicReadyVersion:r.quick?r.publicReadyVersion||0:0,queueCapacity:cap,queueTarget:r.quick&&r.mode===0?cap:2,queueWaitMs:r.quick&&r.mode===0?30000:2600,startAt:r.startAt,round:r.round,endAt:r.endAt,environmentVersion:1,environmentCompatible:compatible(r),environmentOptions:r.quick?randomOptions():(environmentOptions(r.environmentOptions)||randomOptions()),raceEnvironment:r.raceEnvironment??null,loadingVersion:1,loadingCompatible:loadCompatible(r),postFinishVersion:1,contactVersion:1,loadingDeadline:r.loadingDeadline||0,loadingError:r.loadingError||null,leaders:r.phase==='results'&&!r.mode&&(r.lapsTarget||1)===1?records[r.track]:[],
    players:r.players.map(p=>({id:p.id,livery:p.look,online:!!p.w,manual:p.manual,ready:p.ready,loaded:!!p.loaded,slot:p.slot,dnf:p.dnf,finish:p.finish,rank:p.rank,lap:p.finish!=null?(r.lapsTarget||1):p.s?.laps||0,lapTimes:p.lapTimes||[],pingMs:p.w&&Number.isInteger(p.pingMs)?p.pingMs:null,pingAt:p.w&&p.pingAt||0}))}
  }
  function announce(r){tell(r,status(r))}
@@ -692,30 +692,36 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
   send(w,{t:'error',error,fatal});
   if(fatal){detach(w);try{w.close(4001,error)}catch{}}
  }
- // Competitive public matchmaking waits for the real connected/ready roster.
- function queueReady(r){return r.quick&&r.players.length>=2&&r.players.every(p=>p.w&&p.ready&&!p.quit)}
- // A previously persisted v17 lobby may still contain a 2.6s deadline.
- // Rebase only competitive lobbies; never disturb active/loading races.
- function ensureQueuePolicy(r){
-  if(!r.quick||r.mode!==0||r.phase!=='lobby'||r.queuePolicy===1)return false;
-  r.queuePolicy=1;r.queueAt=queueReady(r)?now()+(r.players.length>=cap?0:30000):0;return true
+ // Public rooms collect connected humans before waiting on explicit readiness.
+ const readyVersion=1;
+ const waitingMs=r=>r.mode===0?30000:2600;
+ const publicClient=a=>a.publicReadyProtocol===readyVersion&&loadProtocol(a)===1;
+ const queueReady=r=>r.quick&&r.publicReadyVersion===readyVersion&&r.players.length>=2&&
+  r.players.every(p=>p.w&&p.readyProtocol===readyVersion&&p.ready===true&&!p.quit);
+ const mayAutoStart=(r,at)=>r.phase==='lobby'&&queueReady(r)&&
+  (r.mode===0&&r.players.length>=cap||r.queueAt>0&&r.queueAt<=at);
+ function syncQueue(r){
+  if(!r.quick||r.phase!=='lobby')return false;
+  let changed=false;
+  if(r.publicReadyVersion!==readyVersion){
+   // Old quick lobbies were implicitly marked ready. They must not launch on
+   // their old deadline, but already loading/racing rounds remain untouched.
+   r.publicReadyVersion=readyVersion;r.queueAt=0;
+   for(const p of r.players){p.ready=false;p.readyProtocol=0}
+   changed=true
+  }
+  const connected=r.players.filter(p=>p.w&&!p.quit).length;
+  const at=connected>=2?r.queueAt||now()+waitingMs(r):0;
+  if(r.queueAt!==at){r.queueAt=at;changed=true}
+  return changed
  }
  function govern(r){
   if(!r.players.length){rooms.delete(r.code);return}
   if(!r.players.some(p=>p.id===r.host&&p.w)){
    const next=r.players.find(p=>p.w);
-   if(next){r.host=next.id;next.ready=true}
+   if(next){r.host=next.id;if(!r.quick)next.ready=true}
   }
-  if(r.phase==='lobby'){
-   ensureQueuePolicy(r);
-   if(queueReady(r)){
-    // Preserve the original quick-cruise timing. Competitive rooms collect
-    // eight humans or wait thirty seconds from the second ready participant.
-    if(r.mode===0&&r.players.length>=cap)r.queueAt=now();
-    else if(!r.queueAt)r.queueAt=now()+(r.mode===0?30000:2600)
-   }else r.queueAt=0
-  }
-  announce(r)
+  syncQueue(r);announce(r)
  }
  function detach(w,quit=false){
   const connection=peers.get(w);
@@ -724,6 +730,7 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
   const {r,p}=connection;
   if(p.w!==w)return;
   p.w=null;p.lost=now();p.keys={};p.nitroGesture=createNitroGesture();
+  if(r.quick&&r.phase==='lobby')p.ready=false;
   const loading=r.phase==='loading',counting=r.loadingEnabled&&r.phase==='race'&&now()<r.startAt;
   if(loading||counting)p.loaded=false;
   if(quit){
@@ -744,7 +751,7 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
   for(let i=0;i<6;i++){
    const code=codeGen();
    if(rooms.has(code))continue;
-   const r={code,track,mode,quick,lapsTarget,players:[],host:'',phase:'lobby',queueAt:0,round:0,startAt:0,endAt:0,born:now(),environmentOptions:quick?randomOptions():options,raceEnvironment:null,environmentProtocol:protocol,loadingProtocol,loadingEnabled:false,loadingDeadline:0,loadingError:null};
+   const r={code,track,mode,quick,publicReadyVersion:quick?readyVersion:0,lapsTarget,players:[],host:'',phase:'lobby',queueAt:0,round:0,startAt:0,endAt:0,born:now(),environmentOptions:quick?randomOptions():options,raceEnvironment:null,environmentProtocol:protocol,loadingProtocol,loadingEnabled:false,loadingDeadline:0,loadingError:null};
    rooms.set(code,r);return r
   }
  }
@@ -753,13 +760,16 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
   if(!['create','match','matchAny','join','resume'].includes(kind))return fail(w,'PROTOCOL',true);
   if((kind==='join'||kind==='resume')&&!/^[A-Z0-9]{6}$/.test(code))return fail(w,'NO_ROOM',true);
   let r=rooms.get(code),p;
+  if(quick&&!publicClient(a))return fail(w,'READY_VERSION',true);
   if(kind==='resume'){
    p=r?.players.find(q=>!q.quit&&q.token&&q.token===a.token);
    if(!p||(!p.w&&now()-p.lost>rejoinMs))return fail(w,'EXPIRED',true);
+   if(r.quick&&r.phase==='lobby'&&!publicClient(a))return fail(w,'READY_VERSION',true);
    if((r.lapsTarget||1)>1&&!lapProtocol)return fail(w,'PROTOCOL',true);
    if(r.phase==='race'&&r.raceEnvironment&&protocol!==1)return fail(w,'PROTOCOL',true);
    if((r.phase==='loading'||r.phase==='race'&&r.loadingEnabled)&&loadingProtocol!==1)return fail(w,'PROTOCOL',true);
    if(r.phase==='lobby'&&r.quick&&((r.environmentProtocol||0)!==protocol||(r.loadingProtocol||0)!==loadingProtocol))return fail(w,'PROTOCOL',true);
+   if(r.quick){if(r.phase==='lobby'){syncQueue(r);p.ready=false}p.readyProtocol=publicClient(a)?readyVersion:0}
    p.environmentProtocol=protocol;p.loadingProtocol=loadingProtocol;p.postProtocol=a.postFinishProtocol===1?1:0;if(r.phase==='loading')p.loaded=false;
    const old=p.w;
    if(old){peers.delete(old);try{old.close(4003,'REPLACED')}catch{}}
@@ -770,18 +780,20 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
     if(any){const random=crypto.getRandomValues(new Uint32Array(1));track=random[0]%Math.min(3,tracks.length);mode=0;}
     if(!Number.isInteger(track)||!tracks[track]||![0,3].includes(mode))return fail(w,'PROTOCOL',true);
     const lapsTarget=networkLaps(mode,track,lapProtocol?a.lapsTarget:1);
-    r=quick&&Array.from(rooms.values()).find(q=>(q.lapsTarget||1)===lapsTarget&&q.phase==='lobby'&&q.quick&&(q.environmentProtocol||0)===protocol&&(q.loadingProtocol||0)===loadingProtocol&&(any?q.track>=0&&q.track<Math.min(3,tracks.length)&&q.mode===0:q.track===track&&q.mode===mode)&&q.players.length>0&&q.players.length<cap&&q.players.every(x=>x.w)&&(!any||!q.queueAt||q.queueAt>now()));
+    r=quick&&Array.from(rooms.values()).find(q=>q.publicReadyVersion===readyVersion&&(q.lapsTarget||1)===lapsTarget&&q.phase==='lobby'&&q.quick&&(q.environmentProtocol||0)===protocol&&(q.loadingProtocol||0)===loadingProtocol&&(any?q.track>=0&&q.track<Math.min(3,tracks.length)&&q.mode===0:q.track===track&&q.mode===mode)&&q.players.length>0&&q.players.length<cap&&q.players.every(x=>x.w&&x.readyProtocol===readyVersion)&&!mayAutoStart(q,now()));
     const options=quick?randomOptions():environmentOptions(a.environmentOptions);
     if(!options)return fail(w,'ENV',true);
     if(!r)r=fresh(mode,track,quick,options,protocol,loadingProtocol,lapsTarget)
    }
    if(!r)return fail(w,kind==='join'?'NO_ROOM':'FULL',true);
+   if(r.quick&&r.phase==='lobby'&&!publicClient(a))return fail(w,'READY_VERSION',true);
    if((r.lapsTarget||1)>1&&!lapProtocol)return fail(w,'PROTOCOL',true);
    if(r.phase!=='lobby')return fail(w,'STARTED',true);
    if(r.players.length>=cap)return fail(w,'FULL',true);
+   if(r.quick)syncQueue(r);
    const id=crypto.randomUUID().slice(0,8);
    if(!r.host)r.host=id;
-   p={id,token:crypto.randomUUID(),ready:r.quick||id===r.host,look:livery(carlist[look.model],look.paint,look.plate),keys:{},manual:!!a.manual,environmentProtocol:protocol,loadingProtocol,postProtocol:a.postFinishProtocol===1?1:0,loaded:false,quit:false,dnf:false,finish:null,rank:0};
+   p={id,token:crypto.randomUUID(),ready:!r.quick&&id===r.host,readyProtocol:r.quick?readyVersion:0,look:livery(carlist[look.model],look.paint,look.plate),keys:{},manual:!!a.manual,environmentProtocol:protocol,loadingProtocol,postProtocol:a.postFinishProtocol===1?1:0,loaded:false,quit:false,dnf:false,finish:null,rank:0};
    r.players.push(p)
   }
   p.w=w;c.r=r;c.p=p;p.lost=0;p.pingMs=null;p.pingAt=0;c.pingProtocol=a.pingProtocol===1;
@@ -810,11 +822,11 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
  }
  function abortLoading(r,error){
   r.phase='lobby';r.startAt=r.endAt=r.queueAt=r.loadingDeadline=0;r.raceEnvironment=null;r.loadingError=error;r.loadingEnabled=false;
-  // An aborted quick match becomes a normal private lobby so a delayed seat
-  // cannot trigger an endless automatic retry. Remaining players may retry.
-  r.quick=false;
+  // New public rooms never turn into a manual-start private lobby. A retry
+  // requires new explicit readiness. Preserve the old behavior for old rounds.
+  if(r.quick&&r.publicReadyVersion!==readyVersion)r.quick=false;
   r.players=r.players.filter(p=>!p.quit);
-  for(const p of r.players){p.s=null;p.post=null;p.loaded=false;p.finish=null;p.dnf=false;p.rank=0;p.ready=p.id===r.host}
+  for(const p of r.players){p.s=null;p.post=null;p.loaded=false;p.finish=null;p.dnf=false;p.rank=0;p.ready=!r.quick&&p.id===r.host}
   govern(r)
  }
  function input(w,raw){
@@ -856,12 +868,12 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
    else announce(r);
    return
   }
-  if(at-c.lastAction<90)return;
-  c.lastAction=at;
+  // A rapid public cancel is not discarded by the ordinary menu throttle.
+  if(a.t!=='ready'||!r.quick){if(at-c.lastAction<90)return;c.lastAction=at}
   if(r.phase==='results'&&a.t==='rematch'){
    r.phase='lobby';r.startAt=r.endAt=r.queueAt=r.loadingDeadline=0;r.raceEnvironment=null;r.loadingError=null;r.loadingEnabled=false;
    r.players=r.players.filter(q=>!q.quit&&(q.w||at-q.lost<=rejoinMs));
-   for(const q of r.players){q.s=null;q.post=null;q.loaded=false;q.finish=null;q.dnf=false;q.rank=0;q.ready=r.quick||q.id===r.host||p===q}
+   for(const q of r.players){q.s=null;q.post=null;q.loaded=false;q.finish=null;q.dnf=false;q.rank=0;q.ready=!r.quick&&(q.id===r.host||p===q)}
    govern(r);return
   }
   if(a.t==='environment'){
@@ -870,13 +882,17 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
    r.environmentOptions=options;announce(r);return;
   }
   if(r.phase!=='lobby')return;
-  if(a.t==='ready'&&!r.quick&&p.id!==r.host){p.ready=!!a.ready;announce(r)}
+  if(r.quick){
+   if(a.t==='start')return fail(w,p.readyProtocol===readyVersion?'WAIT':'READY_VERSION');
+   if(a.t==='ready'){
+    if(p.readyProtocol!==readyVersion)return fail(w,'READY_VERSION');
+    if(typeof a.ready==='boolean'&&p.ready!==a.ready){p.ready=a.ready;govern(r)}
+   }
+   return
+  }
+  if(a.t==='ready'&&p.id!==r.host){p.ready=!!a.ready;announce(r)}
   if(a.t==='start'){
    if(r.host!==p.id)return fail(w,'HOST');
-   if(r.quick&&r.mode===0){
-    if(ensureQueuePolicy(r))announce(r);
-    if(!queueReady(r)||!r.queueAt||r.queueAt>at)return fail(w,'WAIT');
-   }
    if(r.players.length<2||!r.players.every(q=>q.w&&q.ready))return fail(w,'WAIT');
    begin(r)
   }
@@ -983,14 +999,14 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
     if(r.phase==='lobby'||r.mode===3)r.players=r.players.filter(p=>!p.quit);
     govern(r)
    }
-   if(ensureQueuePolicy(r))announce(r);
-   if(r.queueAt&&r.queueAt<=t&&r.phase==='lobby'){if(queueReady(r))begin(r);else govern(r)}
+   if(syncQueue(r))announce(r);
+   if(mayAutoStart(r,t))begin(r);
    if(r.phase==='race')run(r,t);
    else if(postRunning(r)){const from=r.postAt??r.done??t,n=Math.min(60,Math.max(0,floor((t-from)/1000/dt)));for(let i=0;i<n;i++){for(const p of r.players)if(p.finish!=null&&!p.dnf)stepPost(p);onlineContactStep(r,dt);}r.postAt=from+n*dt*1000;if(t-r.postAt>500)r.postAt=t;if(n&&!storage?.manualFrames)tell(r,frame(r));}
   }
  }
  // Optional access for the D1 adapter to persist one authoritative room.
- if(storage)Object.assign(storage,{rooms,peers,records,status,frame});
+ if(storage)Object.assign(storage,{rooms,peers,records,status,frame,mayAutoStart});
  return {attach,detach,input,tick,stats:()=>({rooms:rooms.size,connections:peers.size})}
 }
 // Full race simulation shared by windows on the same device. No network.

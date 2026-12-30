@@ -18,7 +18,7 @@ const online=(()=>{
  const endpoint=rigidEndpoint||window.TIANSHI_SERVER||'';
  const testAccess=typeof URL==='function'&&typeof location!=='undefined'&&new URL(location.href).searchParams.get('practice')==='1';let local=testAccess;
  const rigidTransport=()=>!!rigidEndpoint&&!local;let rigFrames=[];
- const messages={ENV:'時間或天氣設定不正確，請重新選擇。',NO_ROOM:'找不到這個房號，請確認房號和房主是否在線。',FULL:'房間或伺服器已滿。',WAIT:'還有車手沒準備好。',HOST:'只有房主能開始比賽。',EXPIRED:'連線保留時間已過，請重新加入。',STARTED:'這場比賽已經開始，請等下一場。',SLOW:'傳送過於頻繁，請稍後重試。',LOOK:'請先確認車牌和車色。',MODEL_VERSION:'房間車款版本不同，請更新網頁。',PROTOCOL:'遊戲版本不同，請更新網頁。'};
+ const messages={ENV:'時間或天氣設定不正確，請重新選擇。',NO_ROOM:'找不到這個房號，請確認房號和房主是否在線。',FULL:'房間或伺服器已滿。',WAIT:'還有車手沒準備好。',HOST:'只有房主能開始比賽。',EXPIRED:'連線保留時間已過，請重新加入。',STARTED:'這場比賽已經開始，請等下一場。',SLOW:'傳送過於頻繁，請稍後重試。',LOOK:'請先確認車牌和車色。',MODEL_VERSION:'房間車款版本不同，請更新網頁。',READY_VERSION:'公開配對需要新版準備功能。請重新整理遊戲後再試。',PROTOCOL:'遊戲版本不同，請更新網頁。'};
  const sessionKey=()=>'tianshi.room.4.'+(local?'practice':endpoint);
  let wire,identity,room,handshake,alive=0,attempt=0,until=0,timer,retry,handTimer;
  let offset=0,latency=null,seq=0,lastSend=0,buffer=[],lastMsg='',lastSent='',timings=[],accum=0,goal=null;
@@ -55,7 +55,7 @@ const online=(()=>{
   lounge.open()
  }
  function practice(){
-  const worker=new SharedWorker('practice-worker.js?v=ca32c3779b35ff12','tianshi-v5-ca32c3779b35ff12'),port=worker.port;
+  const worker=new SharedWorker('practice-worker.js?v=5570ee3cef34ded5','tianshi-v5-5570ee3cef34ded5'),port=worker.port;
   const sock={worker,readyState:0,send:s=>port.postMessage(s),close(){port.close();this.readyState=3}};
   worker.onerror=()=>sock.onclose?.({code:4100});
   port.onmessage=({data})=>typeof data==='string'?sock.onmessage({data}):sock.onclose(data);
@@ -93,7 +93,7 @@ const online=(()=>{
   handTimer=setTimeout(()=>{if(wire===w)lost(0)},until?min(7000,max(1,until-Date.now())):7000);
   w.onopen=()=>{
    if(w!==wire)return;
-   send({...hello,t:'hello',environmentProtocol:1,loadingProtocol:1,postFinishProtocol:1,pingProtocol:1,lapProtocol:1,x5AssetRevision:"x5-v7-28dcb531-4b34c7a5-f743e5ac",...(rigidTransport()?{compact:1}:{})});alive=Date.now();send({t:'ping',at:alive,ts:alive});
+   send({...hello,t:'hello',environmentProtocol:1,loadingProtocol:1,postFinishProtocol:1,pingProtocol:1,lapProtocol:1,publicReadyProtocol:1,x5AssetRevision:"x5-v7-28dcb531-4b34c7a5-f743e5ac",...(rigidTransport()?{compact:1}:{})});alive=Date.now();send({t:'ping',at:alive,ts:alive});
    timer=setInterval(()=>{
     if(Date.now()-alive>9500)return lost(0);
     const stamp=Date.now();send({t:'ping',at:stamp,ts:stamp});remember()
@@ -152,6 +152,7 @@ const online=(()=>{
   if(!identity)return;
   if(d.t==='room'){
    if(handshake?.kind==='matchAny'&&d.mode!==0)return fail(messages.PROTOCOL);
+   if(!local&&!rigidTransport()&&d.quick&&d.phase==='lobby'&&d.publicReadyVersion!==1)return fail(messages.READY_VERSION);
    if(['create','match','matchAny'].includes(handshake?.kind)&&(handshake.lapsTarget||1)>1&&(d.lapVersion!==1||d.lapsTarget!==handshake.lapsTarget))return fail('伺服器尚未支援所選圈數，請改為一圈。');
    const id=identity.id,me=d.players.find(p=>p.id===id);
    if(!me)return fail(messages.EXPIRED);
