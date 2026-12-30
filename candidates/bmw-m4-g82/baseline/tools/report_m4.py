@@ -15,6 +15,7 @@ import arch_sweep as a
 def readcsv(p):
  with open(p,encoding='utf8') as f:return list(csv.DictReader(f))
 def md(cols,rows):
+ rows=[[str(x).replace('|',' / ') for x in row] for row in rows]
  return '\n'.join(['| '+' | '.join(map(str,cols))+' |','|'+'---|'*len(cols)]+['| '+' | '.join(str(x) for x in r)+' |' for r in rows])
 def fmt(x):
  if x is None or x=='':return '—'
@@ -149,13 +150,14 @@ def draw(v,out):
   T,N=m.local_body(C,c)
   for tri,n in zip(T,N):
    if not n.startswith('m1 ') and not n.startswith('m3 '):continue
-   for j,k in ((0,1),(1,2),(2,0)):
-    p,q=tri[j],tri[k]
-    x=c['hx']+c['halfw']-.035
-    if (p[0]-x)*(q[0]-x)<0:
-     h=p+(q-p)*(x-p[0])/(q[0]-p[0])
-     if abs(h[1]-c['hy'])<.55 and -0.15<=h[2]<1.05:
-      X,Y=pt(h[1],h[2]);dr.point((X,Y),fill=(30,30,30))
+   poly=a._clip(list(tri),c['hx']+c['halfw']-.045,1)
+   poly=a._clip(poly,c['hx']+c['halfw']+.01,-1) if poly else poly
+   # Project only the lower arch region, excluding upper body surfaces.
+   if len(poly)<2:continue
+   for j in range(len(poly)):
+    p0,p1=poly[j],poly[(j+1)%len(poly)]
+    ok=all(abs(q[1]-c['hy'])<.50 and .20<q[2]<c['hz']+c['R']+.18 for q in (p0,p1))
+    if ok:dr.line([pt(p0[1],p0[2]),pt(p1[1],p1[2])],fill=(150,150,150),width=1)
   rec=data['recommendations']['front' if g<=2 else 'rear']
   for b,col in [(0,(0,0,0)),(-70,(30,100,220)),(rec['hardLimitMm'],(0,150,60)),(116.6,(220,30,30))]:
    z=c['hz']+b/1000
@@ -164,7 +166,7 @@ def draw(v,out):
   dr.line([pt(c['hy']-.55,0),pt(c['hy']+.55,0)],fill=(120,120,120))
   dr.text((i*600+20,650),f'{v} near - '+('front left' if g==2 else 'rear left'),fill='black',font=font)
   dr.text((i*600+20,675),f"green: recommended {rec['hardLimitMm']} mm",fill=(0,120,40),font=font)
- dr.text((20,720),'Section outer wheel band (points). Tyres: black=rest, blue=-70 mm, green=recommended limit, red=+116.6 mm',fill='black',font=font)
+ dr.text((20,720),'Grey: outer arch band; Tyres: black=rest, blue=-70 mm, green=recommended limit, red=+116.6 mm',fill='black',font=font)
  im.save(out/'envelope.png')
 
 def report(v,out,dest):
