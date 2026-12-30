@@ -582,10 +582,14 @@ function resize(){
  if(gl)gl.viewport(0,0,screenEl.width,screenEl.height);
  dirty=true
 }
-function program(v,f){
- const p=gl.createProgram(),att={},un=Object.create(null);
+function linkedProgram(p){
+ const att={},un=Object.create(null);
  // A linked program never changes locations. Cache inactive (null) uniforms too.
  const loc=name=>name in un?un[name]:(un[name]=gl.getUniformLocation(p,name));
+ return {use(){gl.useProgram(p)},unit(name,n){const l=loc(name);if(l!==null)gl.uniform1i(l,n)},off(name){let i=att[name]??(att[name]=gl.getAttribLocation(p,name));if(i>=0){gl.disableVertexAttribArray(i);gl.vertexAttrib2f(i,0,0)}},a(name,count,t,n,stride,offset){let i=att[name]??(att[name]=gl.getAttribLocation(p,name));if(i>=0){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,count,t,n,stride,offset)}},u(name,...val){const l=loc(name);if(l!==null)gl['uniform'+val.length+'f'](l,...val)},v4(name,val){const l=loc(name);if(l!==null)gl.uniform4fv(l,val)}}
+}
+function program(v,f){
+ const p=gl.createProgram();
  for(let s=0;s<2;s++){
   const a=gl.createShader(s?gl.FRAGMENT_SHADER:gl.VERTEX_SHADER);
   gl.shaderSource(a,s?f:v);gl.compileShader(a);
@@ -593,8 +597,52 @@ function program(v,f){
   gl.attachShader(p,a)
  }
  gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
- return {use(){gl.useProgram(p)},unit(name,n){const l=loc(name);if(l!==null)gl.uniform1i(l,n)},off(name){let i=att[name]??(att[name]=gl.getAttribLocation(p,name));if(i>=0){gl.disableVertexAttribArray(i);gl.vertexAttrib2f(i,0,0)}},a(name,count,t,n,stride,offset){let i=att[name]??(att[name]=gl.getAttribLocation(p,name));if(i>=0){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,count,t,n,stride,offset)}},u(name,...val){const l=loc(name);if(l!==null)gl['uniform'+val.length+'f'](l,...val)},v4(name,val){const l=loc(name);if(l!==null)gl.uniform4fv(l,val)}}
+ return linkedProgram(p)
 }
+
+// Driver link validation can block the main thread for seconds on a cold
+ // ANGLE shader cache. Only boot's known CP/WP pair uses asynchronous compile.
+ // The shader sources, checked status, and renderer ready gate remain identical.
+ async function bootPrograms(v,f,generation){
+  const context=gl,extension=context.getExtension('KHR_parallel_shader_compile');
+  const valid=()=>generation===glGeneration&&gl===context&&!context.isContextLost();
+  if(!extension)return [program(v,f),program(envV,envF)];
+  const jobs=[];let success=false;
+  try{
+   for(const [vert,frag] of [[v,f],[envV,envF]]){
+    const p=context.createProgram(),job={p,shaders:[]};jobs.push(job);
+    if(!p)throw Error('Shader program unavailable');
+    for(const [type,source] of [[context.VERTEX_SHADER,vert],[context.FRAGMENT_SHADER,frag]]){
+     const a=context.createShader(type);if(!a)throw Error('Shader unavailable');
+     job.shaders.push(a);context.shaderSource(a,source);context.compileShader(a);context.attachShader(p,a)
+    }
+    context.linkProgram(p)
+   }
+   const start=performance.now();
+   while(valid()){
+    let done=true;
+    try{done=jobs.every(({p})=>context.getProgramParameter(p,extension.COMPLETION_STATUS_KHR))}
+    catch{break} // A problematic extension still takes the checked path below.
+    if(done||performance.now()-start>=30000)break;
+    // Do not use rAF alone: a hidden document must not strand the readiness gate.
+    await new Promise(resolve=>setTimeout(resolve,16))
+   }
+   if(!valid())return null;
+   // Check genuine compiler diagnostics and link status, even after timeout.
+   for(const {p,shaders} of jobs){
+    for(const a of shaders)if(!context.getShaderParameter(a,context.COMPILE_STATUS))throw Error(context.getShaderInfoLog(a));
+    if(!context.getProgramParameter(p,context.LINK_STATUS))throw Error(context.getProgramInfoLog(p))
+   }
+   success=true;return jobs.map(({p})=>linkedProgram(p))
+  }finally{
+   // Linked programs retain their executables. Cancelled/failed jobs cannot leak
+   // shader or program handles into an overlapping context restoration.
+   for(const {p,shaders} of jobs){
+    for(const a of shaders)context.deleteShader(a);
+    if(!success&&p)context.deleteProgram(p)
+   }
+  }
+ }
 /* Opt-in hybrid rays: actual existing far-LOD triangle BVH, bounded stackless
  traversal on WebGL float textures. No extra CPU or GPU work while disabled. */
 const rtGLSL=`
@@ -1089,7 +1137,9 @@ async function initGL(advance=()=>{}){
    progress(mesh(selected,true).catch(()=>null)),...carlist.map(c=>progress(mesh(c.i,false)))
   ]);
   if(generation!==glGeneration||gl.isContextLost())return;
-  CP=program(v,f);WP=program(envV,envF);rtInit(v,f);tyreContactFX.prepare();
+  const bootPair=await bootPrograms(v,f,generation);
+  if(!bootPair||generation!==glGeneration||gl.isContextLost())return;
+  [CP,WP]=bootPair;rtInit(v,f);tyreContactFX.prepare();
   WP.use();
   for(const [name,unit] of [['surface',0],['lightMap',1],['signMap',2],['skyPlate',4],['streetEnv',5]])WP.unit(name,unit);
   plates.clear();CP.use();CP.unit('uStreet',0);CP.unit('uPlate',1);CP.unit('uLocalEnv',3);CP.unit('uGarageSky',4);
