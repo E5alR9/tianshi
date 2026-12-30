@@ -7,7 +7,7 @@
     "baseline_far": "527da8026255cb4a04de9ead5a96fb1eef3f7bfc6f941d3b248a238c00874d5a",
     "v3_far": "bcbb76ce15e69ae65a3d5c28f91c4773353eaa29099f83333370fe88a3f14b92",
     "v4_far": "9b3e6e42514aca0528cf11ad79e5064d266275cd95672a506c5fc8ae1b03ae86",
-    "v4.1_far": "0933b39e6f6251e08e67a035f359f1717a0250fb6be0bb7499f0a1e71c02511d"
+    "v4.1_far": "b6495a82d29317c535de3779cfbb500a0fb1a349be5f199f293fcb156e3391ec"
   },
   "sampling": {
     "bumpsMm": {
@@ -912,7 +912,7 @@
       "v4_hits": 0,
       "v4_min_mm": 7.09,
       "v4.1_hits": 0,
-      "v4.1_min_mm": 7.09,
+      "v4.1_min_mm": 7.13,
       "v4.1_le_baseline": true,
       "poses": 200
     },
@@ -976,7 +976,7 @@
       "v4_hits": 0,
       "v4_min_mm": 7.09,
       "v4.1_hits": 0,
-      "v4.1_min_mm": 7.09,
+      "v4.1_min_mm": 7.13,
       "v4.1_le_baseline": true,
       "poses": 200
     },
@@ -1104,7 +1104,7 @@
       "v4_hits": 0,
       "v4_min_mm": 7.09,
       "v4.1_hits": 0,
-      "v4.1_min_mm": 7.09,
+      "v4.1_min_mm": 7.13,
       "v4.1_le_baseline": true,
       "poses": 200
     },
@@ -1168,7 +1168,7 @@
       "v4_hits": 0,
       "v4_min_mm": 7.09,
       "v4.1_hits": 0,
-      "v4.1_min_mm": 7.09,
+      "v4.1_min_mm": 7.13,
       "v4.1_le_baseline": true,
       "poses": 200
     },
@@ -1232,7 +1232,7 @@
       "v4_hits": 0,
       "v4_min_mm": 7.34,
       "v4.1_hits": 0,
-      "v4.1_min_mm": 7.28,
+      "v4.1_min_mm": 7.34,
       "v4.1_le_baseline": true,
       "poses": 1
     },
@@ -1296,7 +1296,7 @@
       "v4_hits": 0,
       "v4_min_mm": 7.09,
       "v4.1_hits": 0,
-      "v4.1_min_mm": 7.09,
+      "v4.1_min_mm": 7.13,
       "v4.1_le_baseline": true,
       "poses": 40
     },
@@ -1360,7 +1360,7 @@
       "v4_hits": 0,
       "v4_min_mm": 7.09,
       "v4.1_hits": 0,
-      "v4.1_min_mm": 7.09,
+      "v4.1_min_mm": 7.13,
       "v4.1_le_baseline": true,
       "poses": 40
     },
@@ -1424,7 +1424,7 @@
       "v4_hits": 0,
       "v4_min_mm": 7.34,
       "v4.1_hits": 0,
-      "v4.1_min_mm": 7.32,
+      "v4.1_min_mm": 7.34,
       "v4.1_le_baseline": true,
       "poses": 1
     },
@@ -1488,7 +1488,7 @@
       "v4_hits": 0,
       "v4_min_mm": 7.09,
       "v4.1_hits": 0,
-      "v4.1_min_mm": 7.09,
+      "v4.1_min_mm": 7.13,
       "v4.1_le_baseline": true,
       "poses": 40
     },
@@ -1552,7 +1552,7 @@
       "v4_hits": 0,
       "v4_min_mm": 7.09,
       "v4.1_hits": 0,
-      "v4.1_min_mm": 7.09,
+      "v4.1_min_mm": 7.13,
       "v4.1_le_baseline": true,
       "poses": 40
     },

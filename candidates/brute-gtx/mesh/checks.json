@@ -52,11 +52,11 @@
   },
   "far": {
     "file": "far.bin",
-    "sha256": "0933b39e6f6251e08e67a035f359f1717a0250fb6be0bb7499f0a1e71c02511d",
-    "bytes": 508436,
-    "vertices": 28927,
-    "triangles": 26882,
-    "uint16Headroom": 36608,
+    "sha256": "b6495a82d29317c535de3779cfbb500a0fb1a349be5f199f293fcb156e3391ec",
+    "bytes": 516020,
+    "vertices": 29315,
+    "triangles": 27370,
+    "uint16Headroom": 36220,
     "meets3000DamageHeadroom": true,
     "headerAx": [
       1.4110000133514404,
@@ -68,7 +68,7 @@
     "badIndices": 0,
     "mixedGroupTriangles": 0,
     "role12RotatingVertices": 0,
-    "role12CaliperVertices": 1172,
+    "role12CaliperVertices": 1488,
     "plateExactBaselineMatch": true,
     "tireMaxRadiusM": {
       "1": 0.3753,

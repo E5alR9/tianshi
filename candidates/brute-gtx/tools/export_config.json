@@ -51,7 +51,7 @@
   "farDecimate": {
     "bodyRatio": 0.28,
     "wheelRatio": 0.36,
-    "caliperRatio": 0.55,
+    "caliperRatio": 1.0,
     "interiorRatio": 0.25,
     "preserveRegistration": true,
     "detailRatio": 0.45

@@ -609,7 +609,7 @@ def main():
     far_cfg = {
         "bodyRatio": 0.28,
         "wheelRatio": 0.36,
-        "caliperRatio": 0.55,
+        "caliperRatio": 1.0,  # Rebuilt calipers are already compact; retain their geometry.
         "interiorRatio": 0.25,
         "detailRatio": 0.45,
         "preserveRegistration": True,
