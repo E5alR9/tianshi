@@ -2,3 +2,12 @@ extracted/near.bin
 extracted/far.bin
 __pycache__/
 *.so
+# Private original and editable derivatives; keep outside the repository
+*.glb
+*.gltf
+*.blend
+*.blend1
+*.zip
+source/
+private/
+BRUTE-GTX*
