@@ -9,6 +9,7 @@ import numpy as np
 
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else ['all']
 requested = argv[0]
+ONLY_VIEWS = set(argv[1].split(',')) if len(argv) > 1 else None
 assert requested in ('stock', 'widebody', 'all')
 HERE = Path(__file__).resolve().parent
 PRIVATE = Path('/workspace/tianshi/private-handoff/bmw-m4-g82/v6')
@@ -16,10 +17,10 @@ PRIVATE = Path('/workspace/tianshi/private-handoff/bmw-m4-g82/v6')
 VIEWS = [
     ('front_34',   (-3.55, -4.60, 1.48), (0.0, -0.05, 0.58), 42),
     ('rear_34',    (-3.45,  4.65, 1.52), (0.0,  0.05, 0.58), 42),
-    ('side',       (-5.80,  0.00, 1.05), (0.0,  0.00, 0.62), 46),
+    ('side',       (-7.20,  0.00, 1.02), (0.0,  0.00, 0.62), 44),
     ('tail_badge', (-0.95,  4.55, 1.02), (-0.30, 2.35, 0.72), 68),
     ('air_curtain',(-1.75, -3.55, 0.58), (-0.80, -2.14, 0.37), 64),
-    ('interior',   ( 0.02,  0.76, 1.02), ( 0.24, -0.35, 0.80), 26),
+    ('interior',   (-0.22,  0.18, 0.96), ( 0.26, -0.30, 0.82), 21),
     ('wheel',      (-2.15, -1.54, 0.40), (-0.86, -1.54, 0.35), 62),
 ]
 
@@ -71,7 +72,7 @@ def render_blend(blend_path: Path, prefix: str, renders_dir: Path):
     cab_ld.shadow_soft_size = 0.18
     cab_lo = bpy.data.objects.new('CabinFill', cab_ld)
     bpy.context.collection.objects.link(cab_lo)
-    cab_lo.location = (0.0, 0.18, 1.18)
+    cab_lo.location = (-0.08, -0.05, 1.15)
 
     cd = bpy.data.cameras.new('Cam')
     co = bpy.data.objects.new('Cam', cd)
@@ -80,7 +81,8 @@ def render_blend(blend_path: Path, prefix: str, renders_dir: Path):
 
     out_paths = {}
     for vname, loc, tgt, lens in VIEWS:
-        cab_ld.energy = 18.0 if vname == 'interior' else 0.0
+        if ONLY_VIEWS and vname not in ONLY_VIEWS: continue
+        cab_ld.energy = 26.0 if vname == 'interior' else 0.0
         co.location = loc
         cd.lens = lens
         cd.clip_start = 0.02 if vname == 'interior' else 0.1
@@ -116,6 +118,7 @@ for variant in (['stock', 'widebody'] if requested == 'all' else [requested]):
     b_paths = render_blend(BEFORE_BLEND, 'v5', RENDERS)
     a_paths = render_blend(AFTER_BLEND, 'v6', RENDERS)
     for vname, *_ in VIEWS:
+        if ONLY_VIEWS and vname not in ONLY_VIEWS: continue
         left = load_rgba_u8(b_paths[vname]); right = load_rgba_u8(a_paths[vname])
         sep = np.full((left.shape[0], 4, 4), 255, dtype=np.uint8)
         write_png_rgba(RENDERS / f'compare_{vname}.png', np.concatenate([left, sep, right], axis=1))
