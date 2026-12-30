@@ -1,14 +1,14 @@
 {
-  "mergedMain": "6f4e82f95481a1f1e4507478b2afa3917fc6cd7a",
+  "mergedMain": "b28a609",
   "originalBase": "7104ab9fa16b1f8a2e1c9ae71b407ffef2698b89",
   "meshes": {
     "near": {
       "key": "media/car19.bin",
       "file": "candidates/p1/output/p1_near.bin",
-      "bytes": 985382,
-      "sha256": "00fb9246e27e58de24ec38aea80de6dbc69e9d62ecabe51f9ea52ec9150e4418",
+      "bytes": 1080482,
+      "sha256": "05521ca72079174785a912558968016c0991796b99fb66f76ef4bd3250ea3312",
       "sourceSha256": "24007ba4e549887a5d917784186aa3e17240d1f50c08fe219ccc6057743bf6d9",
-      "suggestedCacheVersion": "Start-19.bin?v=00fb9246e27e58de",
+      "suggestedCacheVersion": "Start-19.bin?v=05521ca720791747",
       "sourceUnchanged": true,
       "beforeMerge": {
         "packageSha256": "7b493399de5c2fd122bd6cc1899f67e714fb0412909772ee10f703e43c9f9eea",
@@ -34,10 +34,10 @@
     "far": {
       "key": "media/far19.bin",
       "file": "candidates/p1/output/p1_far.bin",
-      "bytes": 206384,
-      "sha256": "1ef245203ed59e546df497ab6d5816ae2b9bf155941c822e2e084187d1890ce0",
+      "bytes": 267140,
+      "sha256": "6b278c63f23b3dc545f4f80f470f5837cf88bbeedf8b7314e3c4f61414492e03",
       "sourceSha256": "15ade9a79fc0ca132f8cf69a7dfd758822d67b5c0c84de98a34057bc8f8c8542",
-      "suggestedCacheVersion": "Mesh-3.bin?v=1ef245203ed59e54",
+      "suggestedCacheVersion": "Mesh-3.bin?v=6b278c63f23b3dc5",
       "sourceUnchanged": true,
       "beforeMerge": {
         "packageSha256": "918428f66d155c591dce79b93082c7908f136b23f310a38e7baa2589c6c6fd84",
@@ -67,5 +67,6 @@
       }
     }
   },
-  "instructions": "由 Dot 整合。替換下列封包中的 P1 網格；far 可維持 packed 或改為未壓縮，但須同步 manifest、meshRecords、後續資料位移及快取版本。共用封包在本分支未修改。"
+  "instructions": "由 Dot 整合。替換下列封包中的 P1 網格；far 可維持 packed 或改為未壓縮，但須同步 manifest、meshRecords、後續資料位移及快取版本。共用封包在本分支未修改。",
+  "milestone": "v1-appearance"
 }

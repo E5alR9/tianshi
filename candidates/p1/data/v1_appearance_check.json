@@ -1,0 +1,137 @@
+{
+  "milestone": "v1-appearance",
+  "handoff": {
+    "blend": {
+      "file": "/workspace/tianshi/private-handoff/p1/v1-appearance/McLaren-P1-v1-appearance.blend",
+      "bytes": 1411092,
+      "sha256": "8a07880d3c5a762bd69d11a7d3a274b6d14bf53bbe7159169ad05926a8cbb5b2"
+    },
+    "glb": {
+      "file": "/workspace/tianshi/private-handoff/p1/v1-appearance/McLaren-P1-v1-appearance.glb",
+      "bytes": 2835804,
+      "sha256": "923d03fae7d342916adc3f31f505e2983e575238ef2849f10525bae05cc40409",
+      "gltfVersion": 2
+    }
+  },
+  "format": {
+    "near": {
+      "pass": true,
+      "vertices": 57570,
+      "triangles": 64937,
+      "indexBits": 16,
+      "uniqueVertexRecords": 56252,
+      "uniquePositions": 40897,
+      "ax": [
+        1.335,
+        1.335,
+        0.35
+      ],
+      "groups": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "plateTriangles": 4,
+      "plateVertices": 8,
+      "zeroNormals": 0,
+      "degenerateTriangles": 0,
+      "badIndices": 0,
+      "role12ByGroup": {
+        "5": 208,
+        "6": 208,
+        "7": 196,
+        "8": 196
+      },
+      "role12Ok": true,
+      "tyreOuterRadiusMm": {
+        "1": 350.018,
+        "2": 350.018,
+        "3": 350.001,
+        "4": 350.001
+      },
+      "tyreRadiusOk": true,
+      "zMaxMm": 1233.0,
+      "heightUnchanged": true,
+      "bboxDeltaMm_minXYZ_maxXYZ": [
+        0.0,
+        0.0,
+        1.7,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sha256": "05521ca72079174785a912558968016c0991796b99fb66f76ef4bd3250ea3312",
+      "bytes": 1080482
+    },
+    "far": {
+      "pass": true,
+      "vertices": 13678,
+      "triangles": 17164,
+      "indexBits": 16,
+      "uniqueVertexRecords": 12143,
+      "uniquePositions": 9942,
+      "ax": [
+        1.335,
+        1.335,
+        0.35
+      ],
+      "groups": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "plateTriangles": 4,
+      "plateVertices": 8,
+      "zeroNormals": 0,
+      "degenerateTriangles": 0,
+      "badIndices": 0,
+      "role12ByGroup": {
+        "5": 92,
+        "6": 92,
+        "7": 92,
+        "8": 92
+      },
+      "role12Ok": true,
+      "tyreOuterRadiusMm": {
+        "1": 349.995,
+        "2": 349.995,
+        "3": 349.985,
+        "4": 349.985
+      },
+      "tyreRadiusOk": true,
+      "zMaxMm": 1232.8,
+      "heightUnchanged": true,
+      "bboxDeltaMm_minXYZ_maxXYZ": [
+        0.0,
+        0.0,
+        1.5,
+        0.0,
+        1.5,
+        0.0
+      ],
+      "sha256": "6b278c63f23b3dc545f4f80f470f5837cf88bbeedf8b7314e3c4f61414492e03",
+      "bytes": 267140
+    }
+  },
+  "scope": {
+    "branch": "candidate/p1-grok",
+    "outsideFiles": [],
+    "pass": true
+  },
+  "renders": {
+    "beforeAfter": "/workspace/tianshi/p1/candidates/p1/renders/v1_before_after.png",
+    "blueprintOverlay": "/workspace/tianshi/p1/candidates/p1/renders/v1_blueprint_overlay.png"
+  }
+}

@@ -1,3 +1,43 @@
+## 第三階段（v1-appearance）：外觀精修、藍圖對位與分件交接
+
+以 merge 同步最新 `origin/main`（`b28a609`），未 rebase。已核對 `Start-19.bin` 與 `Mesh-3.bin` 與原基底 `7104ab9` 逐位元一致。
+
+本階段在現有 near/far 網格上就地精修（未從零以 Sub-D 重鋪車殼），由 Blender 5.3.1（`candidates/p1/tools/build_appearance.py`）確定性生成：
+- **輪胎外徑精確修正**：near 與 far 四輪輪胎（role 10 與內胎紋 role 5）徑向對齊 bin header 輪徑 `0.3500 m`（直徑 700.0 mm，near 350.00–350.02 mm、far 349.99–350.00 mm，受 int16 0.1 mm 量化精度限制），落地 `Z ≈ 0`。
+- **硬性限制全數保留**：header `ax = (1.335, 1.335, 0.35)`、輪心位置、車高（near `Z_max = 1233.0 mm`、far `1232.8 mm`）與輪拱線均未改動；車牌 role 28（8 頂點／4 面）未改動；未新增全域材質。
+- **外觀與分件精修**：
+  - 車漆（role 1）與玻璃（role 2）角度加權平滑法線重算（不移動頂點，保留銳利特徵線）。
+  - 補建左駕（+X）座艙內裝（碳纖單體座艙底板／中央通道／後隔板、雙碳纖桶椅與麂皮坐墊、儀表台、懸浮中控台、平底碳纖方向盤與換檔撥片）及後玻璃下方可見雙渦輪 V8 碳纖集氣箱與進氣歧管。
+  - 精修車頭雙 LED 投射燈鍍鉻環、車尾中央梯形鈦金屬排氣外框與深喉內管、6 片碳纖後下擾流直鰭、主動尾翼液壓支撐連桿、中央駐車雨刷與前蓋進氣導流片。
+  - 輪心維持不發光的 `role 7`（與自訂輪圈相容）；四輪卡鉗保留 `role 12` 並置於固定 `groups 5–8`，由原本穿出輪輻的平面方塊改建為立體單體卡鉗並內縮至輪輻內側（前輪於碟盤後側、後輪移至碟盤前側，符合真車藍圖配置），另於 `groups 1–4` 補建 `role 11` 煞車碟盤中心帽（不影響自訂輪圈替換）。
+- **藍圖與照片來源**：
+  - 4 視圖藍圖（僅供對位參考，未收入公開 repo 原圖）：[the-blueprints.com — McLaren P1 (2016)](https://www.the-blueprints.com/blueprints/cars/mclaren/77184/view/mclaren_p1/)
+  - 官方規格：[McLaren P1 Press Kit (2018 存檔)](https://web.archive.org/web/20180513152352/https:/www.cars.mclaren.press/press-kits/mclaren-p1)（軸距 2,670 mm）、[Owner's Handbook p.224–225](https://www.manualslib.com/manual/1643049/Mclaren-P1.html?page=224)
+  - 側視實車照片：[Wikimedia Commons — P1 side (14355555293).jpg](<https://commons.wikimedia.org/wiki/File:P1_side_(14355555293).jpg>)（CC 授權）
+
+### 最低限度檢查結果（依 14:14 分工調整）
+
+| 檢查項目 | 結果 | 數據與證據 |
+| --- | --- | --- |
+| 檔案可開／可匯出 | 通過 | `McLaren-P1-v1-appearance.blend`（37 個分件、5 個集合，Blender 5.3.1 可正常開啟）與 `McLaren-P1-v1-appearance.glb`（glTF 2.0 驗證通過），放於 `/workspace/tianshi/private-handoff/p1/v1-appearance/` 附 `SHA256SUMS` 與 `README.md`。 |
+| 1. 可重跑 | 通過 | `bash candidates/p1/accept_p1.sh --min-check` 重建結果與交付檔逐位元相同。near SHA256 `05521ca72079174785a912558968016c0991796b99fb66f76ef4bd3250ea3312`；far SHA256 `6b278c63f23b3dc545f4f80f470f5837cf88bbeedf8b7314e3c4f61414492e03`。 |
+| 2. 格式 | 通過 | near：57,570 頂點、64,937 面、uint16；far：13,678 頂點、17,164 面、uint16。兩者 header `ax=(1.335,1.335,0.35)`、groups 0..8、車牌 role 28（8 頂點／4 面）、零法線 0、退化面 0、壞索引 0、車高未變、輪胎外徑對齊 header 350.0 mm。 |
+| role 12 規則 | 通過 | role 12 僅存在於固定卡鉗 groups 5–8（near 各 208/208/196/196 面；far 各 92 面）；旋轉輪組 groups 1–4 為 0 面（輪心維持 role 7）。 |
+| 7. 外觀對照與藍圖疊圖 | 通過 | `candidates/p1/renders/v1_before_after.png`（同鏡頭同光前後對照）與 `candidates/p1/renders/v1_blueprint_overlay.png`（側／前／後／頂四視圖，以地面線 Z=0 與軸距 2,670 mm 對位）。 |
+| 8. 範圍 | 通過 | 僅修改 `candidates/p1/` 與 `PROGRESS.md`，僅推送 `candidate/p1-grok`；未動 main、gh-pages、共用物理或共用打包檔；`.blend`/`.glb` 未進公開 repo。 |
+| 3–6. 物理掃掠／實機 | 未驗收（依分工交由 Dot） | 完整轉向×懸吊掃掠、機械件動態干涉、輪拱間隙工程驗證、隔離車庫載入與截圖未於本階段重跑。 |
+
+![前後對照](renders/v1_before_after.png)
+
+![四視圖藍圖疊圖](renders/v1_blueprint_overlay.png)
+
+**仍不像真車的地方（誠實列出）：**
+- 依硬性限制保留原車高（1,233 mm）與等徑輪胎（前後皆 350 mm），與真車手冊車高 1,188 mm 及前 19 吋／後 20 吋輪徑差仍有差距；四視圖藍圖疊圖中可見車頂略高、前輪略大、側裙略低，且模型為升起尾翼狀態（藍圖為收合狀態）。
+- 因保留原車殼拓撲（未從零 Sub-D 重鋪），車頭保桿、葉子板轉折與側門進氣口仍有既有網格的折面邊界；輪圈仍沿用既有 10 輻簡化幾何。
+- 後尾燈與蜂巢網格為幾何著色表現，尚未加上高解析度獨立貼圖。
+
+---
+
 ## 第二階段：輪心材質、far 法線與軸距出處
 
 以 merge（`513adb5`）同步 origin/main `6f4e82f`，未 rebase。Start-19.bin 與 Mesh-3.bin 整個檔案、P1 在 packages.js 的位置、壓縮紀錄及解碼後網格，均與原基底 `7104ab9` 相同。

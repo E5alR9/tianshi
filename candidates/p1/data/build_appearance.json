@@ -1,0 +1,112 @@
+{
+  "milestone": "v1-appearance",
+  "blenderVersion": "5.3.1",
+  "lods": {
+    "near": {
+      "lod": "near",
+      "vertices": 57570,
+      "triangles": 64937,
+      "indexBits": 16,
+      "bytes": 1080482,
+      "sha256": "05521ca72079174785a912558968016c0991796b99fb66f76ef4bd3250ea3312",
+      "ax": [
+        1.335,
+        1.335,
+        0.35
+      ],
+      "zMaxMm": 1233.0,
+      "zMinMm": 0.1,
+      "tyreOuterRadiusMm": {
+        "1": 350.018,
+        "2": 350.018,
+        "3": 350.001,
+        "4": 350.001
+      },
+      "zeroNormals": 0,
+      "degenerateTriangles": 0,
+      "badIndices": 0,
+      "plateTriangles": 4,
+      "plateVertices": 8,
+      "role12ByGroup": {
+        "5": 208,
+        "6": 208,
+        "7": 196,
+        "8": 196
+      },
+      "role12Total": 808,
+      "partNames": [
+        "P1_Body_Shell/P1_Body_Paint",
+        "P1_Body_Shell/P1_Glass_Canopy",
+        "P1_Body_Shell/P1_Body_CarbonTrim",
+        "P1_Body_Shell/P1_Underbody_Liner",
+        "P1_Body_Shell/P1_License_Plate",
+        "P1_Lights/P1_Headlights_Front",
+        "P1_Lights/P1_Taillights_Rear",
+        "P1_Wheels_Brakes/Wheel_FR",
+        "P1_Wheels_Brakes/Wheel_FL",
+        "P1_Wheels_Brakes/Wheel_RR",
+        "P1_Wheels_Brakes/Wheel_RL",
+        "P1_Cabin_Interior/P1_Cabin_Tub",
+        "P1_Cabin_Interior/P1_Seats_CarbonShell",
+        "P1_Cabin_Interior/P1_Seats_Alcantara",
+        "P1_Cabin_Interior/P1_Dashboard_Alcantara",
+        "P1_Cabin_Interior/P1_Center_Console",
+        "P1_Cabin_Interior/P1_IRIS_Screen",
+        "P1_Cabin_Interior/P1_Steering_Wheel_LHD",
+        "P1_Cabin_Interior/P1_Shift_Paddles",
+        "P1_Cabin_Interior/P1_Engine_Bay_Surround",
+        "P1_Cabin_Interior/P1_V8_Carbon_Plenum",
+        "P1_Cabin_Interior/P1_V8_Intake_Manifolds",
+        "P1_Lights/P1_Headlight_Projector_Rings",
+        "P1_Aero_Details/P1_Exhaust_Titanium_Shroud",
+        "P1_Aero_Details/P1_Exhaust_Inner_Throat",
+        "P1_Aero_Details/P1_Rear_Diffuser_Strakes",
+        "P1_Aero_Details/P1_Rear_Wing_Actuators",
+        "P1_Aero_Details/P1_Windshield_Wiper",
+        "P1_Aero_Details/P1_Hood_Nostril_Vanes",
+        "P1_Wheels_Brakes/Caliper_FR",
+        "P1_Wheels_Brakes/Caliper_FL",
+        "P1_Wheels_Brakes/Caliper_RR",
+        "P1_Wheels_Brakes/Caliper_RL",
+        "P1_Wheels_Brakes/Brake_RotorHat_FR",
+        "P1_Wheels_Brakes/Brake_RotorHat_FL",
+        "P1_Wheels_Brakes/Brake_RotorHat_RR",
+        "P1_Wheels_Brakes/Brake_RotorHat_RL"
+      ]
+    },
+    "far": {
+      "lod": "far",
+      "vertices": 13678,
+      "triangles": 17164,
+      "indexBits": 16,
+      "bytes": 267140,
+      "sha256": "6b278c63f23b3dc545f4f80f470f5837cf88bbeedf8b7314e3c4f61414492e03",
+      "ax": [
+        1.335,
+        1.335,
+        0.35
+      ],
+      "zMaxMm": 1232.8,
+      "zMinMm": 3.8,
+      "tyreOuterRadiusMm": {
+        "1": 349.995,
+        "2": 349.995,
+        "3": 349.985,
+        "4": 349.985
+      },
+      "zeroNormals": 0,
+      "degenerateTriangles": 0,
+      "badIndices": 0,
+      "plateTriangles": 4,
+      "plateVertices": 8,
+      "role12ByGroup": {
+        "5": 92,
+        "6": 92,
+        "7": 92,
+        "8": 92
+      },
+      "role12Total": 368,
+      "partNames": []
+    }
+  }
+}

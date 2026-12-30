@@ -15,3 +15,5 @@
 - 2026-12-30：已 merge origin/main 6f4e82f，P1 來源不變。輪心 role 12 改 role 9，卡鉗保留 role 12；far 10 個零法線已修復。交付檔在 candidates/p1/output/。等待大段建模排隊；本階段未跑完整驗收、未出圖。
 
 - 2026-12-30：依更正將 near、far 輪心由發光的 role 9 改為各輪圈最多的 role 7；卡鉗保留。軸距維持 2,670 mm。未跑完整驗收、未出圖。
+
+- 2026-12-30 16:22（台北時間）：完成 v1-appearance 外觀精修大段建模。已 merge origin/main b28a609（Start-19.bin / Mesh-3.bin 不變）。透過 candidates/p1/tools/build_appearance.py（Blender 5.3.1）產出 near（57,570v / 64,937t）與 far（13,678v / 17,164t），輪胎外徑對齊 header 350.0 mm、車高與輪心與輪拱線不變、輪心維持 role 7、卡鉗改為立體內縮 3D（role 12, groups 5–8）、補建左駕座艙內裝／V8 引擎室／鈦排氣／後擴散器鰭片／頭燈環與平滑車漆法線。.blend 與 .glb 放於 /workspace/tianshi/private-handoff/p1/v1-appearance/（附 SHA256SUMS 與 README.md）。已跑最低限度檢查（檔案開檔、可重跑、第 2 項格式、role 12 規則、第 8 項範圍）與出圖（v1_before_after.png、v1_blueprint_overlay.png）。續作步驟：交由 Dot 執行第 3–6 項工程驗收與封包整合。
