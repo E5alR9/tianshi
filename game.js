@@ -1292,15 +1292,59 @@ function touchLayoutDefaults(mode,w,h){
  if(mode===1){raw.left[1]-=large+gap;raw.right[1]-=large+gap}
  return Object.fromEntries(Object.entries(raw).map(([a,[x,y,z]])=>[a,{x:x/w,y:y/h,size:limit(z/unit,.085,.27)}]))
 }
+var liveTouchLayout=null;
 function applyTouchLayout(){
  const race=$('race');if(!race)return;const box=race.getBoundingClientRect(),buttons=[...race.querySelectorAll('[data-action]')];
  for(const b of buttons){b.style.removeProperty('translate');b.style.removeProperty('width');b.style.removeProperty('height')}
- if(box.width<10||box.height<10||!matchMedia('(pointer:coarse),(any-pointer:coarse),(max-width:900px)').matches)return;
- const cfg=pref.touchLayouts?.[pref.touchMode]?.[touchLayoutOrientation(box.width,box.height)];if(!cfg)return;
+ if(box.width<10||box.height<10||(!liveTouchLayout&&!matchMedia('(pointer:coarse),(any-pointer:coarse),(max-width:900px)').matches))return;
+ const cfg=(liveTouchLayout?.draft??pref.touchLayouts)?.[pref.touchMode]?.[touchLayoutOrientation(box.width,box.height)];if(!cfg)return;
  for(const b of buttons){const v=cfg[b.dataset.action];if(!v||!b.getBoundingClientRect().width)continue;const z=limit(v.size*min(box.width,box.height),42,min(box.width,box.height)*.28);b.style.width=z+'px';b.style.height=z+'px'}
  for(const b of buttons){const v=cfg[b.dataset.action],r=b.getBoundingClientRect();if(!v||!r.width)continue;const x=box.left+limit(v.x*box.width,r.width/2+4,box.width-r.width/2-4),y=box.top+limit(v.y*box.height,r.height/2+4,box.height-r.height/2-4);b.style.translate=(x-r.left-r.width/2)+'px '+(y-r.top-r.height/2)+'px'}
 }
+// Edit the original racing buttons in place. The same DOM, dimensions and
+// pointer hit targets are used during play, so there is no scaled mock-up.
 function openTouchLayoutEditor(back){
+ if(liveTouchLayout)return;
+ const race=$('race'),garage=$('garage'),hadRace=!race.hidden,hadGarage=!garage.hidden;
+ const labels={left:'左轉',right:'右轉',drift:'甩尾',nitro:'氮氣',brake:'煞車',throttle:'油門'};
+ const draft=sanitizeTouchLayouts(pref.touchLayouts),editor={draft,selected:'nitro',drag:null};
+ liveTouchLayout=editor;closePanel();clearKeys();race.hidden=false;if(hadGarage)garage.hidden=true;
+ race.classList.add('layout-editing');race.classList.toggle('layout-garage-preview',!hadRace);
+ applyTouchMode();applyTouchLayout();
+ const bar=document.createElement('div');bar.id='liveTouchEditor';bar.className='liveTouchEditor';
+ bar.setAttribute('role','group');bar.setAttribute('aria-label','實際遊戲按鍵配置');
+ bar.innerHTML='<div class="layoutHudTitle"><b>拖曳畫面上的按鍵</b><small>'+ (sim?.online?'連線賽事不會暫停':'目前方向 · 實際按鍵位置') +'</small></div><div class="layoutHudSize"><button type="button" data-layout="smaller" aria-label="縮小">−</button><strong id="liveLayoutSize"></strong><button type="button" data-layout="larger" aria-label="放大">＋</button></div><div class="layoutHudActions"><button type="button" data-layout="reset">恢復預設</button><button type="button" data-layout="cancel">取消</button><button type="button" data-layout="save" class="on">儲存</button></div>';
+ race.append(bar);
+ const button=a=>race.querySelector('[data-action="'+a+'"]'),box=()=>race.getBoundingClientRect();
+ function configFor(){const r=box(),o=touchLayoutOrientation(r.width,r.height);draft[pref.touchMode]??={};return draft[pref.touchMode][o]??={}}
+ function actual(a){const b=button(a),r=box(),q=b.getBoundingClientRect();return {x:(q.left+q.width/2-r.left)/r.width,y:(q.top+q.height/2-r.top)/r.height,size:limit(q.width/min(r.width,r.height),.085,.27)}}
+ function visible(){return [...race.querySelectorAll('[data-action]')].filter(b=>b.getBoundingClientRect().width>0&&getComputedStyle(b).visibility==='visible')}
+ function refresh(){const items=visible();if(!items.some(b=>b.dataset.action===editor.selected))editor.selected=items[0]?.dataset.action||'nitro';for(const b of items)b.classList.toggle('layout-selected',b.dataset.action===editor.selected);const v=actual(editor.selected);$('liveLayoutSize').textContent=labels[editor.selected]+' '+round(v.size*100)+'%'}
+ function bind(e){const b=e.target.closest('[data-action]');if(!b||!race.contains(b))return;
+  e.preventDefault();e.stopImmediatePropagation();
+  if(e.type==='pointerdown'){if(e.button!==0||editor.drag)return;editor.selected=b.dataset.action;const r=b.getBoundingClientRect();editor.drag={id:e.pointerId,a:editor.selected,dx:e.clientX-r.left-r.width/2,dy:e.clientY-r.top-r.height/2};b.setPointerCapture(e.pointerId);refresh()}
+  else if(e.type==='pointermove'&&editor.drag?.id===e.pointerId){const r=box(),a=editor.drag.a,v=actual(a),h=button(a).getBoundingClientRect().width/2+4;configFor()[a]={...v,x:limit((e.clientX-r.left-editor.drag.dx)/r.width,h/r.width,1-h/r.width),y:limit((e.clientY-r.top-editor.drag.dy)/r.height,h/r.height,1-h/r.height)};applyTouchLayout();refresh()}
+  else if(['pointerup','pointercancel','lostpointercapture'].includes(e.type)&&editor.drag?.id===e.pointerId)editor.drag=null
+ }
+ const events=['pointerdown','pointermove','pointerup','pointercancel','lostpointercapture'];
+ for(const evt of events)race.addEventListener(evt,bind,true);
+ function keyboard(e){if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();finish(false)}else if(bindings[e.code]){e.preventDefault();e.stopImmediatePropagation()}}
+ window.addEventListener('keydown',keyboard,true);
+ function onresize(){if(liveTouchLayout===editor){applyTouchLayout();refresh()}}
+ window.addEventListener('resize',onresize);
+ function finish(save){for(const evt of events)race.removeEventListener(evt,bind,true);window.removeEventListener('resize',onresize);window.removeEventListener('keydown',keyboard,true);
+  for(const b of race.querySelectorAll('.layout-selected'))b.classList.remove('layout-selected');bar.remove();race.classList.remove('layout-editing','layout-garage-preview');
+  if(save){pref.touchLayouts=sanitizeTouchLayouts(draft);persist()}liveTouchLayout=null;race.hidden=!hadRace;garage.hidden=!hadGarage;clearKeys();applyTouchLayout();
+  back();if(save)toast('已儲存實際按鍵配置')
+ }
+ bar.addEventListener('click',e=>{const a=e.target.closest('[data-layout]')?.dataset.layout;if(!a)return;
+  if(a==='save'||a==='cancel')return finish(a==='save');
+  if(a==='reset'){const r=box();delete draft[pref.touchMode]?.[touchLayoutOrientation(r.width,r.height)];applyTouchLayout();refresh();return}
+  const v=actual(editor.selected);configFor()[editor.selected]={...v,size:limit(v.size+(a==='larger'?.015:-.015),.085,.27)};applyTouchLayout();refresh()
+ });
+ refresh();
+}
+function openTouchLayoutPreview(back){
  let mode=pref.touchMode,orientation=touchLayoutOrientation(innerWidth,innerHeight),selected='nitro',draft=sanitizeTouchLayouts(pref.touchLayouts);
  const labels={left:'左轉',right:'右轉',drift:'甩尾',nitro:'氮氣',brake:'煞車',throttle:'油門'};
  const actionList=()=>mode===0?['drift','nitro','brake']:['left','right','drift','nitro','brake','throttle'];

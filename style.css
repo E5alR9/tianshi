@@ -816,3 +816,28 @@ body:-webkit-full-screen{position:fixed;inset:0;width:100%;height:100%;max-width
  #touchLayoutEditor .actions{grid-area:actions;margin:0}
  #touchLayoutEditor .actions button{min-height:40px;padding:6px 10px}
 }
+
+/* Live layout editor: original HUD and original input nodes, full game viewport. */
+#race.layout-editing .touch-zones,#race.layout-editing #centerMsg,#race.layout-editing #feat,#race.layout-editing #driveHint,#race.layout-editing #keyTips{visibility:hidden!important;pointer-events:none!important}
+#race.layout-editing .hudRight,#race.layout-editing .hudLeft,#race.layout-editing #rProgress,#race.layout-editing #speedo{pointer-events:none;opacity:.65}
+#race.layout-editing .hudRight *{pointer-events:none!important}
+#race.layout-garage-preview .hudRight,#race.layout-garage-preview .hudLeft,#race.layout-garage-preview #rProgress,#race.layout-garage-preview #perf{visibility:hidden!important}
+#race.layout-editing [data-action]{cursor:grab;touch-action:none;outline:1px dashed #ffe476;outline-offset:3px}
+#race.layout-editing [data-action].layout-selected{outline:2px solid #ffe476;outline-offset:4px;box-shadow:0 0 16px #ffd43d66}
+#race.layout-editing [data-action]:active{cursor:grabbing}
+.liveTouchEditor{position:absolute;top:max(5px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;width:max-content;max-width:calc(100% - 16px);padding:8px 12px;z-index:21;background:#08111bed;border:1px solid #ffe47666;border-radius:10px;box-shadow:0 4px 18px #0009;color:#f8f5ec;pointer-events:auto;touch-action:manipulation}
+.layoutHudTitle{display:flex;flex-direction:column;gap:3px;text-align:center;font-size:14px}.layoutHudTitle small{font-size:10px;color:#bec7d5}
+.layoutHudSize,.layoutHudActions{display:flex;gap:5px;align-items:center;justify-content:center}.layoutHudSize strong{min-width:82px;text-align:center;font-size:12px}
+.liveTouchEditor button{min-height:38px;min-width:38px;padding:6px 10px;border:1px solid #8792a655;border-radius:7px;background:#1c2b3c;color:#fff;font:700 12px sans-serif}
+.liveTouchEditor button.on{background:#ffcc33;color:#171a20;border-color:#ffcc33}
+@media(max-width:480px){.liveTouchEditor{gap:6px;padding:6px 8px;width:calc(100% - 16px)}.layoutHudTitle{flex-basis:100%}.liveTouchEditor button{min-height:34px}}
+@media(pointer:fine) and (min-width:901px){
+ #race.layout-editing .pads,#race.layout-editing .tap-actions{display:flex!important;position:absolute;inset:0;pointer-events:none}
+ #race.layout-editing .pads>div,#race.layout-editing .tap-actions button{pointer-events:none}
+ #race.layout-editing .pads button,#race.layout-editing .tap-actions button{pointer-events:auto;display:grid;place-items:center;width:72px;height:72px;border-radius:13px;background:#101c2fd9;color:#fff;border:2px solid #afb9c9;touch-action:none}
+ #race.layout-editing .steer{position:absolute;left:4%;bottom:4%;display:flex;gap:10px}
+ #race.layout-editing .pedals{position:absolute;right:4%;bottom:4%;display:flex;gap:10px}
+ #race.layout-editing .tap-actions [data-action=nitro]{position:absolute;right:4%;bottom:calc(4% + 84px)}
+ #race.layout-editing .tap-actions [data-action=drift]{position:absolute;right:calc(4% + 84px);bottom:calc(4% + 84px)}
+ #race.layout-editing[data-touch-mode="0"] .steer,#race.layout-editing[data-touch-mode="0"] [data-action=throttle],#race.layout-editing[data-touch-mode="1"].tilt-ready .steer{display:none!important}
+}
