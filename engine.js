@@ -1967,58 +1967,142 @@ function chaseCamera(s,film=false,width=W,height=H){
 function countdownGridPoses(s){
  return s.cars.filter(c=>!c.dnf&&Number.isFinite(c.d)&&Number.isFinite(c.x)).map(c=>({c,p:c.phys?.origin||s.track.view(c.d,c.x,(c.y||0)+(c.ramp||0)+.009)})).filter(v=>[v.p.x,v.p.y,v.p.z].every(Number.isFinite));
 }
+// Broadcast cameras share one view-only road-space planner. Actual grid/chassis
+// transforms and per-car dimensions are the source; no cars, clocks or readiness change.
+function broadcastGrid(s){
+ const all=countdownGridPoses(s),m=s.me,t=s.track,L=t.L;
+ const delta=v=>t.sprint?v.c.d-m.d:mod(v.c.d-m.d+L*.5,L)-L*.5;
+ const ordered=all.slice().sort((a,b)=>delta(b)-delta(a)||a.c.i-b.c.i);
+ const player=all.find(v=>v.c===m)||ordered[0],front=ordered[0],rivals=ordered.filter(v=>v.c!==m);
+ const rows=front?ordered.filter(v=>delta(front)-delta(v)<=12.4).slice(0,6):[];
+ const frontGroup=rows.slice(0,4);
+ const frontHero=front?outerFront():player;
+ function outerFront(){return ordered.filter(v=>delta(front)-delta(v)<=3.6).sort((a,b)=>abs(b.c.x)-abs(a.c.x)||a.c.i-b.c.i)[0]||front}
+ const outer=(items)=>items.slice().sort((a,b)=>abs(b.c.x)-abs(a.c.x)||delta(b)-delta(a)||a.c.i-b.c.i)[0];
+ const detail=outer(rivals.slice(0,6))||front||player;
+ const middle=outer(rivals.slice(Math.max(0,floor(rivals.length*.30)),Math.max(2,Math.ceil(rivals.length*.75))))||detail;
+ const pair=(hero)=>hero?[hero,...ordered.filter(v=>v!==hero&&abs(delta(v)-delta(hero))<6.8).sort((a,b)=>abs(delta(a)-delta(hero))-abs(delta(b)-delta(hero))||abs(a.c.x-hero.c.x)-abs(b.c.x-hero.c.x)).slice(0,1)]:[];
+ const bound=all.map(v=>{
+  const spec=s.rigid?.entries?.find(e=>e.c===v.c||e.c?.i===v.c.i)?.vehicle?.spec;
+  return {...v,l:limit(spec?.length||4.75,3.6,5.7),w:limit(spec?.width||2.02,1.65,2.35),h:limit(spec?.height||1.48,.9,1.95),heading:v.c.phys?.heading??t.view(v.c.d,v.c.x).h}
+ });
+ return {all,m,t,delta,ordered,player,front,frontHero,rows,frontGroup,detail,middle,pair,bound}
+}
+function broadcastSubjects(data,kind){
+ if(kind==='establish')return data.frontHero?[data.frontHero]:[];
+ if(kind==='lineup')return data.frontGroup;
+ if(kind==='detail')return data.detail?[data.detail]:[];
+ if(kind==='tele')return data.middle?[data.middle]:[];
+ return data.player?[data.player]:[]
+}
 function countdownGridSubjects(s,beat){
- const all=countdownGridPoses(s),player=all.find(v=>v.c===s.me),rivals=all.filter(v=>v.c!==s.me);if(!player||!rivals.length)return all;
- const L=s.track.L,delta=v=>s.track.sprint?v.c.d-s.me.d:mod(v.c.d-s.me.d+L*.5,L)-L*.5;
- const ordered=all.slice().sort((a,b)=>delta(b)-delta(a)||a.c.i-b.c.i),front=ordered[0],others=ordered.filter(v=>v.c!==s.me);
- if(beat===3)return ordered.filter(v=>abs(delta(v)-delta(front))<5.4).slice(0,2);
- if(beat===2)return [others[Math.floor((others.length-1)*.5)]||front];
- return [player]
+ return broadcastSubjects(broadcastGrid(s),beat===3?'lineup':beat===2?'tele':'handoff')
+}
+function broadcastGridShot(s,width,height,kind,u,cut,loading,chase){
+ const g=broadcastGrid(s),{t,m,all,bound,delta}=g,subjects=broadcastSubjects(g,kind);
+ if(!subjects.length)return null;
+ const tall=width<height,solo=all.length===1,ease=v=>v*v*(3-2*v),edge=t.width*.88;
+ const meanD=m.d+subjects.reduce((a,v)=>a+delta(v)/subjects.length,0);
+ const span=max(...subjects.map(delta))-min(...subjects.map(delta));
+ const center=subjects.reduce((a,v)=>({x:a.x+v.p.x/subjects.length,y:a.y+v.p.y/subjects.length,z:a.z+v.p.z/subjects.length}),{x:0,y:0,z:0});
+ const meanX=subjects.reduce((a,v)=>a+v.c.x/subjects.length,0),hero=subjects[0],road=t.view(meanD);
+ // Each shot has a deliberately distinct camera/lens and aim point:
+ // establish from the roadside; low leading rows; illuminated nose/front tyre;
+ // a parallel telephoto truck; a restrained rear pull-out into the chase camera.
+ const outerSide=kind==='lineup'?(Math.sign(g.frontHero?.c.x)||1)*-1:Math.sign(hero.c.x)||1;
+ const shift=kind==='detail'?1.34:kind==='handoff'?-.12:kind==='establish'?-.58:0,sideAim=kind==='establish'?-outerSide*.48:0;
+ const heightAim=kind==='detail'?.53:kind==='handoff'?.73:kind==='lineup'?.62:.72;
+ const target={x:center.x+sin(road.h)*shift+cos(road.h)*sideAim,y:center.y+heightAim,z:center.z+cos(road.h)*shift-sin(road.h)*sideAim};
+ const horizon=height*(loading?(tall?.51:kind==='establish'?.435:kind==='detail'?.46:.51):(tall?.62:.665));
+ const bottom=height*(loading?(tall?.79:width/height>1.95?.690:.73):.955);
+ const top=height*(loading?.075:.355);
+ const baseLens=kind==='establish'?min(width*1.03,height*1.68):kind==='lineup'?min(width*1.10,height*1.60):kind==='detail'?min(width*1.12,height*1.52):kind==='tele'?min(width*1.10,height*1.72):min(width*.94,height*1.25);
+ function requested(v,opt){
+  const [extra,lift,flip]=opt,sg=outerSide*flip,k=ease(v);
+  let along,lateral,h;
+  if(kind==='establish'){along=4.35+.46*k+extra;lateral=meanX+sg*(2.86+.42*k+extra*.25);h=.72+.15*k}
+  else if(kind==='lineup'){along=span*.5+(solo?4.65:4.7)+.72*k+extra;lateral=sg*min(edge,abs(meanX)+4.7)-sg*.36*k;h=.86+.16*k}
+  else if(kind==='detail'){along=3.65-.5*k+extra;lateral=meanX+sg*(2.48+.43*k+extra*.24);h=.56+.15*k}
+  else if(kind==='tele'){along=2.1-3.45*k+extra*(.5-k);lateral=meanX+sg*(3.25+.26*k+extra*.30);h=.88+.16*k}
+  else{along=-5.8-.6*k-extra;lateral=meanX+sg*(2.15-1.1*k);h=1.22+.35*k}
+  lateral=limit(lateral,-edge,edge);
+  let cd=meanD+along;
+  // Allow the short start tangent approach, but never sample beyond a sprint.
+  const sample=t.sprint?limit(cd,0,t.L):cd,q=t.view(sample,lateral);
+  const offset=t.sprint?cd-sample:0;
+  const surface=rampContact(t,sample,lateral).height||0;
+  return {x:q.x+sin(q.h)*offset,z:q.z+cos(q.h)*offset,y:q.y+surface+h+lift}
+ }
+ function axes(p){
+  const y=atan2(target.x-p.x,target.z-p.z),pitch=atan2(target.y-p.y,hypot(target.x-p.x,target.z-p.z));
+  const R=[cos(y),0,-sin(y)],U=[-sin(y)*sin(pitch),cos(pitch),-cos(y)*sin(pitch)],F=[sin(y)*cos(pitch),sin(pitch),cos(y)*cos(pitch)];
+  return {p,y,pitch,R,U,F}
+ }
+ function clear(p){
+  for(const v of bound){
+   const dx=p.x-v.p.x,dz=p.z-v.p.z,sy=sin(v.heading),cy=cos(v.heading);
+   if(abs(dx*cy-dz*sy)<v.w*.5+.45&&abs(dx*sy+dz*cy)<v.l*.5+.45&&p.y>v.p.y-.25&&p.y<v.p.y+v.h+.42)return false
+  }
+  return !s.rigid?.cameraClearance||s.rigid.cameraClearance({...target,y:max(target.y,road.y+.78)},p)>.985
+ }
+ function fit(a){
+  let focus=baseLens;
+  for(const chosen of subjects){
+   const v=bound.find(b=>b.c===chosen.c),sy=sin(v.heading),cy=cos(v.heading),w=v.w*.5+.08,l=v.l*.5+.1;
+   // A loading close-up intentionally composes the visible nose/front axle, not
+   // the complete rear silhouette. Near-plane safety checks the entire car.
+   const lengths=kind==='detail'&&loading?[0,l]:[-l,l];
+   for(const x of [-w,w])for(const d of lengths)for(const h of [.04,v.h+.05]){
+    const q=[v.p.x+x*cy+d*sy-a.p.x,v.p.y+h-a.p.y,v.p.z-x*sy+d*cy-a.p.z],depth=dot(q,a.F),rx=dot(q,a.R),uy=dot(q,a.U);
+    if(depth<.46)return 0;
+    focus=min(focus,width*.46*depth/max(.05,abs(rx)),uy>0?(horizon-top)*depth/max(.05,uy):(bottom-horizon)*depth/max(.05,-uy))
+   }
+  }
+  return focus
+ }
+ function blend(shot,v){
+  if(kind!=='handoff'||!chase)return shot;
+  const w=ease(limit((v-.28)/.72,0,1));
+  for(const axis of ['x','y','z'])shot.p[axis]=mix(shot.p[axis],chase.p[axis],w);
+  for(const attr of ['pitch','focus','horiz','origin'])shot[attr]=mix(shot[attr],chase[attr],w);
+  shot.y+=ang(chase.y-shot.y)*w;shot.sceneD=m.d;return shot
+ }
+ const key=[loading?'loading':'countdown',cut,kind,width,height,subjects.map(v=>v.c.i).join(',')].join(':');
+ const cache=s.broadcastGridPlans??(s.broadcastGridPlans=new Map());
+ let plan=cache.get(key);
+ if(plan&&plan.anchor&&(hypot(plan.anchor.x-center.x,plan.anchor.z-center.z)>.45||abs(plan.anchor.y-center.y)>.3))plan=null;
+ if(!plan){
+  // Evaluate an entire eased truck once; select a low, safe route with useful
+  // framing. This eliminates frame-to-frame fallback flips and high drone shots.
+  const options=[[0,0,1],[.7,0,1],[0,.28,1],[.9,.3,1],[0,0,-1],[1,.35,-1],[1.6,.68,1],[1.8,.8,-1],[2.6,1.15,1],[3.4,1.65,-1]];
+  for(const option of options){
+   let focus=Infinity,valid=true;
+   for(const phase of [0,.125,.25,.375,.5,.625,.75,.875,1]){
+    const pos=requested(phase,option),a=axes(pos),f=fit(a);
+    if(f<height*.24||!clear(pos)){valid=false;break}
+    focus=min(focus,f)
+   }
+   if(valid&&kind==='handoff'&&chase){
+    for(const phase of [.3,.5,.75,1]){
+     const a=axes(requested(phase,option)),p=blend({p:{...a.p},y:a.y,pitch:a.pitch,focus,origin:width*.5,horiz:horizon},phase).p;
+     if(!clear(p)){valid=false;break}
+    }
+   }
+   if(valid){plan={option,focus,anchor:center};break}
+  }
+  if(!plan)plan={safeFallback:true};cache.set(key,plan);
+  if(cache.size>14)cache.delete(cache.keys().next().value)
+ }
+ if(plan.safeFallback)return {...(chase||chaseCamera(s,false,width,height)),sceneD:m.d,shotMode:loading?'loading-safe-fallback':'grid-safe-fallback'};
+ const a=axes(requested(u,plan.option));
+ const mode=loading?({establish:'loading-establish',lineup:'loading-low-lineup',detail:'loading-front-detail',tele:'loading-tele-truck'}[kind]):({lineup:'grid-lineup',tele:'grid-rivals',handoff:'grid-player'}[kind]);
+ return blend({p:{...a.p},y:a.y,pitch:a.pitch,focus:plan.focus,origin:width*.5,horiz:horizon,sceneD:meanD,shotMode:mode},u)
 }
 function countdownGridMontage(s,chase,width,height){
- const t=s.track,beat=limit(Math.ceil(s.count),1,3),u=limit(beat-s.count,0,1),ease=v=>v*v*(3-2*v),k=.76*u+.24*ease(u),tall=width<height;
- const all=countdownGridPoses(s);if(all.length<2)return null;
- const m=s.me,L=t.L,delta=v=>t.sprint?v.c.d-m.d:mod(v.c.d-m.d+L*.5,L)-L*.5;
- const player=all.find(v=>v.c===m),ordered=all.slice().sort((a,b)=>delta(b)-delta(a)||a.c.i-b.c.i);
- const front=ordered[0],row=ordered.filter(v=>abs(delta(v)-delta(front))<5.4),rivals=ordered.filter(v=>v.c!==m);
- const mid=rivals[Math.floor((rivals.length-1)*.5)]||front;
- const partner=all.filter(v=>v!==mid&&abs(delta(v)-delta(mid))<5.5).sort((a,b)=>abs(a.c.x-mid.c.x)-abs(b.c.x-mid.c.x))[0];
- const subjects=beat===3?(tall?[front]:row.slice(0,2)):beat===2?[mid]:[player||front];
- const d=m.d+subjects.reduce((a,v)=>a+delta(v)/subjects.length,0),mx=subjects.reduce((a,v)=>a+v.c.x/subjects.length,0);
- const center=subjects.reduce((a,v)=>({x:a.x+v.p.x/subjects.length,y:a.y+v.p.y/subjects.length,z:a.z+v.p.z/subjects.length}),{x:0,y:0,z:0});
- const road=t.view(d),side=beat===2?(Math.sign(mid.c.x)||1):-1,edge=t.width*.85;
- const target={x:center.x,y:center.y+(beat===3?.66:beat===2?.63:.76),z:center.z};
- function pos(extra=0,lift=0,flip=1){
-  const sign=side*flip;
-  let along=beat===3?7.6-1.3*k+extra:beat===2?5.2-2.25*k+extra:-5.8-1.7*k-extra;
-  let lateral=beat===3?mx+sign*(tall?3.8:4.7)+sign*.65*k:beat===2?mx+sign*(tall?4.0:4.4)+sign*.3*k:mx+sign*(2.7-1.25*k);
-  lateral=limit(lateral,-edge,edge);
-  let depth=d+along;if(t.sprint)depth=limit(depth,2.5,t.L-2.5);
-  const p=t.view(depth,lateral),h=beat===3?1.22+.22*k:beat===2?.92+.24*k:1.36+.52*k;
-  return {x:p.x,y:p.y+h+lift,z:p.z}
- }
- function clear(p){if(all.some(v=>hypot(v.p.x-p.x,v.p.z-p.z)<2.85&&abs(p.y-v.p.y-.65)<1.8))return false;
-  return !s.rigid?.cameraClearance||s.rigid.cameraClearance({...target,y:max(target.y,road.y+.8)},p)>.985
- }
- const p=[[0,0,1],[1.4,.25,1],[2.6,.65,1],[1.4,.6,-1],[3.7,1.25,-1],[4.5,2.6,1]].map(v=>pos(...v)).find(clear)||pos(4.5,3.6);
- let yaw=atan2(target.x-p.x,target.z-p.z),pitch=atan2(target.y-p.y,hypot(target.x-p.x,target.z-p.z));
- const R=[cos(yaw),0,-sin(yaw)],U=[-sin(yaw)*sin(pitch),cos(pitch),-cos(yaw)*sin(pitch)],F=[sin(yaw)*cos(pitch),sin(pitch),cos(yaw)*cos(pitch)];
- const horiz=height*(tall?.60:.665),origin=width*.5;
- let focus=min(width*(tall?1.2:1.15),height*(beat===2?1.55:1.40));
- // Fit the real rectangular vehicle volume, rather than the old oversized
- // spheres. Keep a lower third car composition and upper sky for the numeral.
- for(const v of subjects){
-  const spec=s.rigid?.entries?.find(e=>e.c===v.c)?.vehicle?.spec,heading=v.c.phys?.heading??t.view(v.c.d,v.c.x).h;
-  const sy=sin(heading),cy=cos(heading),w=(spec?.width||2.05)*.5+.10,l=(spec?.length||4.85)*.5+.13,h=(spec?.height||1.48)+.06;
-  for(const x of [-w,w])for(const z of [-l,l])for(const yy of [.03,h]){
-   const q=[v.p.x+x*cy+z*sy-p.x,v.p.y+yy-p.y,v.p.z-x*sy+z*cy-p.z],depth=max(.55,dot(q,F)),rx=dot(q,R),uy=dot(q,U);
-   focus=min(focus,width*.465*depth/max(.05,abs(rx)),uy>0?(horiz-height*.32)*depth/max(.05,uy):(height*.965-horiz)*depth/max(.05,-uy));
-  }
- }
- const shot={p,y:yaw,pitch,focus,origin,horiz,sceneD:d,shotMode:beat===3?'grid-lineup':beat===2?'grid-rivals':'grid-player'};
- if(beat===1){const w=ease(limit((u-.42)/.58,0,1));for(const a of ['x','y','z'])shot.p[a]=mix(shot.p[a],chase.p[a],w);for(const a of ['pitch','focus','horiz','origin'])shot[a]=mix(shot[a],chase[a],w);shot.y+=ang(chase.y-shot.y)*w;shot.sceneD=m.d}
- return shot;
+ const beat=limit(Math.ceil(s.count),1,3),u=limit(beat-s.count,0,1),kind=beat===3?'lineup':beat===2?'tele':'handoff';
+ return broadcastGridShot(s,width,height,kind,u,3-beat,false,chase)
 }
+
 // Stage the three start-line moves in the selected car's road frame. The last
 // one converges on the player's chase lens and position, including the HUD inset.
 function gridCamera(s,chase,width=W,height=H,live=false){
@@ -2179,93 +2263,11 @@ function postFinishCamera(s,width=W,height=H){
 
 
 function loadingGridCamera(s,width=W,height=H){
- const t=s.track,all=countdownGridPoses(s);
- if(!all.length)return chaseCamera(s,false,width,height);
- const L=t.L,m=s.me,tall=width<height,delta=v=>t.sprint?v.c.d-m.d:mod(v.c.d-m.d+L*.5,L)-L*.5;
- const ordered=all.slice().sort((a,b)=>delta(b)-delta(a)||a.c.i-b.c.i),rivals=ordered.filter(v=>v.c!==m);
- const clock=s.steadyStart?0:max(0,s.loadingClock||0),duration=2.65,cut=floor(clock/duration),phase=cut%4,u=clock/duration-cut;
- // Constant-speed trucks with mild ease at a cut, never a full orbit around a single car.
- const k=.76*u+.24*u*u*(3-2*u),edge=t.width*.84;
- const center=items=>({x:items.reduce((q,v)=>q+v.p.x/items.length,0),y:items.reduce((q,v)=>q+v.p.y/items.length,0),z:items.reduce((q,v)=>q+v.p.z/items.length,0)});
- const roadD=items=>m.d+items.reduce((q,v)=>q+delta(v)/items.length,0);
- const meanX=items=>items.reduce((q,v)=>q+v.c.x/items.length,0);
- const heading=v=>v.c.phys?.heading??t.view(v.c.d,v.c.x).h;
- const dims=v=>{
-  const spec=s.rigid?.entries?.find(e=>e.c===v.c)?.vehicle?.spec;
-  return {l:limit(spec?.length||4.75,3.6,5.7),w:limit(spec?.width||2.02,1.65,2.35),h:limit(spec?.height||1.48,.9,1.95)};
- };
- const bound=all.map(v=>({...v,...dims(v),hdir:heading(v)}));
- const hero=phase===1?(rivals[cut>=4?(floor(cut/4)%rivals.length):0]||ordered[0]):phase===2?(rivals[rivals.length-1]||ordered[ordered.length-1]):(rivals[floor(rivals.length*.45+floor(cut/4))%rivals.length]||ordered[0]);
- const partner=all.filter(v=>v!==hero&&abs(delta(v)-delta(hero))<6.2).sort((a,b)=>abs(delta(a)-delta(hero))-abs(delta(b)-delta(hero))||hypot(a.p.x-hero.p.x,a.p.z-hero.p.z)-hypot(b.p.x-hero.p.x,b.p.z-hero.p.z)||a.c.i-b.c.i)[0];
- const subjects=phase===0?all:phase===2&&partner&&!tall?[hero,partner]:[hero];
- const average=center(subjects),d=roadD(subjects),mx=meanX(subjects),span=max(...subjects.map(delta))-min(...subjects.map(delta)),solo=all.length===1;
- // An exterior lane is selected for each close shot. Alternation between distinct
- // rivals comes from actual grid order, not changing car identity or simulation.
- const side=phase===0?(floor(cut/4)%2?1:-1):Math.sign(hero.c.x)||((cut%2)?1:-1);
- const aimOffset=phase===1?.16:phase===2?-.24:phase===3?.10:0;
- const road=t.view(d),target={x:average.x+sin(road.h)*aimOffset,y:average.y+(phase===0?.58:phase===2?.60:phase===3?.57:.63),z:average.z+cos(road.h)*aimOffset};
- // Camera positions remain in actual road coordinates; grade/banking/ramp elevation
- // is sampled locally. The ground/scene cast covers static obstacles such as gantries.
- function requested(v,extra,lift,reverse=1){
-  let along,lateral,h;const sg=side*reverse;
-  if(phase===0){
-   along=span*.5+(solo?5.7:8.3)+(solo?1.2:2.2)*v+extra;
-   lateral=sg*min(edge,solo?abs(mx)+3.2:edge*.91)-sg*.34*v;h=(solo?1.35:min(2.35,1.35+span*(tall?.04:.028)))+.46*v;
-  }else if(phase===1){
-   along=5.8-1.38*v+extra;lateral=mx+sg*(3.45+.55*v);h=.82+.26*v;
-  }else if(phase===2){
-   along=-(span*.5+(tall?4.15:5.35)+1.05*v+extra);lateral=mx+sg*((tall?2.65:3.6)+.48*v);h=.84+.24*v;
-  }else{
-   along=(tall?3.1:2.35)-(tall?2.7:4.48)*v+extra*(.5-v);lateral=mx+sg*((tall?3.5:4.35)+extra*.35);h=.72+.17*v;
-  }
-  lateral=limit(lateral,-edge,edge);
-  // Never place a rear camera in the zero-distance start gantry or beyond a sprint road.
-  let cd=d+along;
-  if(t.sprint)cd=limit(cd,2.8,max(2.8,t.L-2.8));
-  const q=t.view(cd,lateral),surface=rampContact(t,cd,lateral).height||0;
-  return {x:q.x,z:q.z,y:q.y+surface+h+lift,cd};
- }
- function clear(p){
-  // Local road-space capsule excludes camera penetration into any actual car, even
-  // when no rigid runtime is present. Near plane + physical body pad is conservative.
-  for(const v of bound){
-   const dx=p.x-v.p.x,dz=p.z-v.p.z,sy=sin(v.hdir),cy=cos(v.hdir);
-   if(abs(dx*cy-dz*sy)<v.w*.5+.48&&abs(dx*sy+dz*cy)<v.l*.5+.48&&p.y>v.p.y-.4&&p.y<v.p.y+v.h+.42)return false;
-  }
-  if(s.rigid?.cameraClearance&&s.rigid.cameraClearance({...target,y:max(target.y,road.y+.77)},p)<.985)return false;
-  return true;
- }
- // Validate a truck's start/middle/end once so one blocking object cannot flip the
- // angle mid-shot. Only move to a higher/wider alternate if real geometry requires it.
- const key=[cut,tall,subjects.map(v=>v.c.i).join(','),all.length].join(':');
- let plan=s.loadingCinemaPlan;
- if(!plan||plan.key!==key){
-  const options=[[0,0,1],[.9,0,1],[0,.42,1],[1.4,.48,1],[0,0,-1],[1.4,.58,-1],[1.9,1.15,1],[2.5,1.8,1],[3.5,2.7,-1],[5.,4.1,1]];
-  const choice=options.find(a=>[0,.25,.5,.75,1].every(v=>clear(requested(v,...a))));
-  plan={key,choice:choice||[5.,4.1,1]};s.loadingCinemaPlan=plan;
- }
- let p=requested(k,...plan.choice);
- if(!clear(p)){
-  const opts=[[2.5,1.8,1],[3.5,2.7,1],[4.5,3.8,-1],[5.5,5.2,1]];
-  const alt=opts.map(a=>requested(k,...a)).find(clear);
-  if(alt)p=alt;else if(s.loadingCinemaLast&&clear(s.loadingCinemaLast))p=s.loadingCinemaLast;else return {...chaseCamera(s,false,width,height),sceneD:m.d,shotMode:'loading-safe-fallback'};
- }
- // Tight hero views track visible car volume, not a giant isotropic sphere.
- s.loadingCinemaLast=p;const y=atan2(target.x-p.x,target.z-p.z),pitch=atan2(target.y-p.y,hypot(target.x-p.x,target.z-p.z));
- const R=[cos(y),0,-sin(y)],U=[-sin(y)*sin(pitch),cos(pitch),-cos(y)*sin(pitch)],F=[sin(y)*cos(pitch),sin(pitch),cos(y)*cos(pitch)];
- const horiz=height*(tall?.54:.50),origin=width*.5;
- let focus=phase===0?min(width*.97,height*1.16):min(width*(tall?1.28:1.03),height*1.39);
- // Project eight actual-size corners, reserving lower 27% for the real load panel.
- for(const v0 of subjects){
-  const v=bound.find(q=>q.c===v0.c),sy=sin(v.hdir),cy=cos(v.hdir),w=v.w*.5+.11,l=v.l*.5+.13;
-  for(const a of [-w,w])for(const b of [-l,l])for(const z of [.04,v.h+.075]){
-   const q=[v.p.x+a*cy+b*sy-p.x,v.p.y+z-p.y,v.p.z-a*sy+b*cy-p.z],depth=max(.35,dot(q,F)),rx=dot(q,R),uy=dot(q,U);
-   focus=min(focus,width*.454*depth/max(.04,abs(rx)),uy>0?(horiz-height*.065)*depth/max(.04,uy):(height*(tall?.81:width/height>1.95?.675:.73)-horiz)*depth/max(.04,-uy));
-  }
- }
- const mode=['loading-broadcast-grid','loading-rival-nose','loading-rear-pair','loading-wheel-truck'][phase];
- return {p,y,pitch,focus,origin,horiz,sceneD:d,shotMode:mode};
+ const clock=s.steadyStart?0:max(0,s.loadingClock||0),duration=1.85,cut=floor(clock/duration),u=clock/duration-cut;
+ const kind=['establish','lineup','detail','tele'][cut%4];
+ return broadcastGridShot(s,width,height,kind,u,cut,true,null)||chaseCamera(s,false,width,height);
 }
+
 // Camera metadata from exact packed outer surface and licensed PULSE cockpit.
 const cockpitEyes={24:[-.173,-.40,.85]},hoodEyes=[[0,-1.1606,0.9443],[0,-1.1534,1.0219],[0,-1.1705,1.173],[0,-1.1856,1.0748],[0,-1.0594,1.1751],[0,-1.2,1.042],[0,-1.0963,0.9224],[0,-1.1827,1.0371],[0,-1.2,0.8465],[0,-1.1678,1.0327],[0,-1.1467,1.0652],[0,-0.9499,0.9644],[0,-1.0867,0.9776],[0,-1.0899,1.0713],[0,-1.07,1.0691],[0,-1.1008,1.1449],[0,-1.1217,0.9561],[0,-1.1444,1.0096],[0,-1.191,0.9982],[0,-1.1225,0.9241],[0,-1.2,1.0004],[0,-1.2,1.1687],[0,-1.0272,1.2919],[0,-1.1281,0.9104],[0,-1.2,1.3833]];
 const cabinPivot=[-.172989264,-.727010190,.678496957];
@@ -2586,7 +2588,7 @@ const countdownWorld=(()=>{
  // and viewport (not camera-attached, not re-oriented each rendered frame).
  function place(s,id){
   const t=s.track,m=s.me,camList=[.015,.24,.49,.74,.985].map(phase=>cameraView({...s,count:id-phase},undefined,W,H)),ref=camList[2],car=m.phys?.origin||t.view(m.d,m.x);
-  const multi=ref.shotMode?.startsWith('grid-'),wide=ref.shotMode==='grid-lineup';
+  const multi=ref.shotMode?.startsWith('grid-')&&ref.shotMode!=='grid-safe-fallback',wide=ref.shotMode==='grid-lineup';
   const subjects=multi?countdownGridSubjects(s,id):[{c:m,p:car}];
   const poses=camList.map(cam=>{
    if(!multi)return {cam,depth:cam.view(car)[2],roof:cam.project({...car,y:car.y+1.2})?.y??H*.50};
@@ -2596,8 +2598,8 @@ const countdownWorld=(()=>{
   let best=null;const portrait=W<H,close=portrait&&id===1&&!s.steadyStart,anchorD=multi?(ref.sceneD??m.d):m.d;
   for(const d of (wide?[-64,-52,-43,-36,-30,-24,-19,-12,-6,0,6,12,20,30,42,54]:close?[-30,-24,-19,-15,-11,-7,-3,-1,0,1,2,4,6,10,15,20,26,33]:[-30,-24,-19,-15,-11,-7,-3,1,6,10,15,20,26,33]))for(const x of (close?[-.89,-.66,-.42,-.19,-.08,0,.08,.19,.42,.66,.89]:[-.89,-.66,-.42,-.19,0,.19,.42,.66,.89]).map(k=>k*t.width)){
    const ground=t.view(anchorD+d,x),dist=hypot(ref.p.x-ground.x,ref.p.z-ground.z);if(dist<(close?3.2:5))continue;
-   const normal=[(ref.p.x-ground.x)/dist,0,(ref.p.z-ground.z)/dist],side=[-normal[2],0,normal[0]],depth=ref.view(ground)[2];if(depth<(close?3.8:7))continue;
-   for(const scale of wide?[3.6,4.5,5.6,6.8,8.2,10.5,13,16,19,23]:multi&&id===2?[2.8,3.6,4.5,5.6,6.8,8.2,10.5,13,16]:close?[1.55,2.0,2.45,2.8,3.6,4.5,5.6,6.8]:[2.8,3.6,4.5,5.6,6.8,8.2]){
+   const normal=[(ref.p.x-ground.x)/dist,0,(ref.p.z-ground.z)/dist],side=[-normal[2],0,normal[0]],depth=ref.view(ground)[2];if(depth<(close?3.8:wide?5.5:7))continue;
+   for(const scale of wide?[1.65,2.0,2.45,2.8,3.2,3.6,4.5,5.6,6.8,8.2,10.5,13,16,19,23]:multi&&id===2?[2.8,3.6,4.5,5.6,6.8,8.2,10.5,13,16]:close?[1.55,2.0,2.45,2.8,3.6,4.5,5.6,6.8]:[2.8,3.6,4.5,5.6,6.8,8.2]){
     const aim=H*(wide?.22:.245);let lo=ground.y,hi=ground.y+(wide?42:multi?26:16);
     for(let j=0;j<12;j++){const y=(lo+hi)*.5,q=ref.project({...ground,y});if(!q||q.y>aim)lo=y;else hi=y}
     const lift=limit((lo+hi)*.5-ground.y-scale*.5,.35,wide?25:multi?12:7.4),base={x:ground.x,y:ground.y+lift,z:ground.z};
@@ -2613,7 +2615,11 @@ const countdownWorld=(()=>{
      // Prefer the numeral fully clear of the frame edge and the car's roof.
      const bad=max(0,pad-left)/W+max(0,right-W+pad)/W+max(0,H*.04-top)/H+max(0,bottom-min(H*.53,roof-H*.018))/H;
      const depthBad=max(0,carDepth+(multi?-.15:close?-.4:1.25)-near);
-     score+=bad*(multi?100:80)+depthBad*(multi?.12:2)+abs(height-(wide?(portrait?.21:.28):close?.22:.31))*3.6+abs(mid-.5)*.44+abs(center-.255)*1.2+max(0,.16-height)*12+max(0,height-.40)*15;
+     const frontDepth=wide?limit(carDepth*.48,6.2,10.0):0;
+      // Put the extruded 3 in foreground sky, ahead of gantry depth, while
+      // its full projected volume still clears every car roof for the beat.
+      const foreground=wide?abs(near-frontDepth)*.55+max(0,near-11)*.45:0;
+      score+=bad*(multi?100:80)+depthBad*(wide?.025:multi?.12:2)+foreground+abs(height-(wide?(portrait?.21:.28):close?.22:.31))*4.6+abs(mid-.5)*(wide?1.35:.44)+abs(center-.255)*1.2+max(0,.16-height)*12+max(0,height-.40)*15;
      bounds.push([left,top,right,bottom,near])
     }
     if(!valid)continue;
@@ -2644,7 +2650,7 @@ const countdownWorld=(()=>{
    last={id,layout,count:buffers[id].count,generation:glGeneration};return true
   }finally{prog.off('p');prog.off('n');prog.off('mat');gl.depthMask(depth);if(blend)gl.enable(gl.BLEND);if(cull)gl.enable(gl.CULL_FACE);if(!test)gl.disable(gl.DEPTH_TEST)}
  }
- return {active,draw,status:()=>last,geometry,place,warm(s){if(!ready||!prepare())return;s.countdownLayouts=new Map();const snapshot={...s,loadingScene:false};for(const id of [3,2,1]){const key=id+':'+W+':'+H+':'+(s.steadyStart?1:0)+':'+pref.camera;s.countdownLayouts.set(key,place(snapshot,id))}}}
+ return {active,draw,status:()=>last,geometry,place,warm(s){if(!ready||!prepare())return;s.countdownLayouts=new Map();s.broadcastGridPlans??=new Map();const snapshot={...s,loadingScene:false};for(const id of [3,2,1]){const key=id+':'+W+':'+H+':'+(s.steadyStart?1:0)+':'+pref.camera;s.countdownLayouts.set(key,place(snapshot,id))}}}
 })();
 
 // Actual rigid exhaust nozzles in the model's coordinates. Render after all opaque cars,
@@ -2863,3 +2869,4 @@ const lacquer2D=(()=>{
  }
  return {showroom,warm,off,frame,layers}
 })();
+
