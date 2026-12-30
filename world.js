@@ -31,11 +31,41 @@ uniform vec4 mirrorInfo;
 uniform float size,halfRoad,useStreet,hasSky;
 uniform float realism,worldDetail,routeOpen;
 uniform vec4 raceWeather; // enabled, cloud cover, haze, rain
+uniform vec3 railLight; // constant pavement GB, unobstructed solar strength
 uniform vec3 raceSkyLow,raceSkyHigh;
 uniform float raceSkySeed,raceExposure;
 uniform samplerCube streetEnv;
 float hash(vec2 p){vec3 v=fract(vec3(p.xyx)*.1031);v+=dot(v,v.yzx+33.33);return fract((v.x+v.y)*v.z);}
 float band(float d,float r,float aa){return 1.-smoothstep(r,r+aa,abs(d));}
+// Project barrier()'s section onto the receiving pavement. The metric
+// light vector is interpolated along the road, independent of the camera.
+float railShadow(float edge,float dx,float dz,float z,float deck){
+ if(dx<=.04)return 0.;
+ float pen=.056+.0014*depth;
+ float lo=.41*dx-.11,hi=max(.59*dx-.06,.65*dx-.095);
+ float beam=smoothstep(lo-pen,lo+pen,edge)-smoothstep(hi-pen,hi+pen,edge);
+ if(deck>.5){
+  // Solid sloped parapet, then daylight below the steel top rail.
+  float wall=max(.33*dx-.01,.66*dx-.19);
+  lo=.96*dx-.28;hi=1.035*dx-.28;
+  beam=max(1.-smoothstep(wall-pen,wall+pen,edge),
+   smoothstep(lo-pen,lo+pen,edge)-smoothstep(hi-pen,hi+pen,edge));
+ }
+ if(depth<46.){
+  // Back-project to the row of posts. Filter thin shadows before they
+  // become subpixel in the distance, especially at grazing light angles.
+  float spacing=mix(4.,8.,deck),slope=max(dx,.18),inset=mix(.24,.28,deck);
+  float height=(edge+inset)/slope;
+  float offset=mod(z+dz*height+spacing*.5,spacing)-spacing*.5;
+  float width=mix(.08,.06,deck)+min(.13,.05*abs(dz)/slope);
+  float aa=.045+depth*depth*.00034;
+  float post=smoothstep(-width-aa,-width+aa,offset)-smoothstep(width-aa,width+aa,offset);
+  post*=smoothstep(mix(.12,.65,deck)-.045,mix(.12,.65,deck)+.045,height);
+  post*=1.-smoothstep(mix(.69,1.01,deck)-.045,mix(.69,1.01,deck)+.045,height);
+  beam=max(beam,post*(1.-smoothstep(19.,46.,depth)));
+ }
+ return beam*smoothstep(.04,.32,dx);
+}
 vec3 haze(){
  if(raceWeather.x>.5)return raceSkyLow;
  return mix(mix(vec3(.87,.63,.55),vec3(.14,.19,.31),state.x),vec3(.72,.78,.81),state.y);
@@ -220,6 +250,7 @@ void main(){
  float fog=1.-exp(-max(0.,depth-48.)*mix(.0021,.0033,night));
  if(realism>.5)fog=1.-exp(-max(0.,depth-26.)*mix(.0019,.0027,night));
  if(m<.5){
+  if(railLight.x>0.&&color.r>.09)c.gb=railLight.xy;
   float x=info.x,z=info.y,y=abs(x)/halfRoad;
   float aa=clamp(depth*.00072,.012,.29);
   vec4 stone=texture2D(surface,info.xy*.48);
@@ -337,6 +368,13 @@ void main(){
    // AO only at shoulder contact and under parapets; no artificial full-width stripe.
    float edgeAO=exp(-max(0.,halfRoad-abs(x))/.28);
    c*=1.-.18*edgeAO;
+   float edge=halfRoad-abs(x);
+   if(railLight.z>0.&&tunnel<.5&&edge<5.&&depth<94.){
+    float block=railShadow(edge,sign(x)*color.g,color.b,z,step(.06,m));
+    // Block direct sun once. Keep road markings, wet sky and ambient fill.
+    float key=railLight.z*(1.-occ)*(1.-.30*paint)*(1.-.48*wet)*(1.-smoothstep(47.,94.,depth));
+    c*=vec3(1.)-vec3(.41,.345,.27)*block*key;
+   }
   }
   if(tunnel>.5){
    float row=mod(z+10.,20.)-10.,side=abs(x)-halfRoad*.77;
@@ -601,6 +639,8 @@ void main(){
   float joint=band(mod(uv.y,4.)-2.,.024,.034);
   float anchor=band(mod(uv.y,2.)-1.,.041,.042)*band(uv.x-.53,.04,.027);
   c*=.83+.14*texture2D(surface,uv*.95).g-.16*joint-.27*anchor;
+  // Backlit inner folds retain the existing brushed ridges and concrete grain.
+  if(railLight.z>0.&&m<8.999)c*=vec3(1.)-vec3(.34,.275,.21)*railLight.z*(9.-m)*4.;
   if(worldDetail>.5&&depth<95.){
    float streak=texture2D(surface,vec2(uv.y*.61,.37)).r*.5+texture2D(surface,vec2(uv.y*.083,.61)).g*.5;
    float runoff=1.-smoothstep(30.,95.,depth);
@@ -993,6 +1033,29 @@ function buildWorld(t,visual=raceVisualProfile({track:t})){
  function P(s,x,y=0){let a=t.view(s,x,y);return [a.x,a.y,a.z]}
  function span(a,b,x1,x2,y1,y2,clr,m=1){
   face(P(a,x1,y1),P(a,x2,y2),P(b,x2,y2),P(b,x1,y1),clr,m,x2,b,x1,a)
+ }
+ // Lit open-road spans have a constant base colour. Move GB to one uniform
+ // to carry the two projected sun components in the existing 36-byte VBO.
+ const railLight=t.speedTrial||visual.night>.5||visual.rain||visual.haze>.5?[0,0,0]:
+  [(road>>8&255)/255,(road&255)/255,(1-visual.night)*(1-.90*visual.cloud*visual.cloud)];
+ let railFacing=0;
+ function railVector(d){
+  const q=t.view(d),lx=sun[0]*q.c-sun[2]*q.s,lz=sun[0]*q.s+sun[2]*q.c;
+  const slope=max(.21,sun[1]-lz*q.g);
+  return {dx:lx/slope,dz:lz/slope,lx}
+ }
+ function pavement(a,b,tunnel,elevated){
+  const start=ptr;
+  span(a,b,-Wd,Wd,0,0,tunnel?0x161d25:road,elevated?.10:0);
+  if(tunnel||!railLight[2])return;
+  // Sample local endpoints through the same view as the road mesh, including
+  // open finishes. Keep the post phase in global metres across chunk seams.
+  const from=railVector(a),to=railVector(b);
+  railFacing=(from.lx+to.lx)*.5;
+  for(let i=start;i<ptr;i+=9){
+   const v=verts[i+7]===a?from:to;
+   verts[i+4]=v.dx;verts[i+5]=v.dz
+  }
  }
  function block(at,x,y,w,h,len,col,shade,mode=1,top=0){
   let [X,Y,Z]=P(at,x,y),p=t.view(at),a=w*.5,b=len*.5;
@@ -1625,9 +1688,11 @@ function buildWorld(t,visual=raceVisualProfile({track:t})){
  }
  function barrier(d,side,elevated,tunnel){
   const x=Wd*side;
+  // Keep the barrier material in [8.75, 9], encoding its back-facing cosine.
+  const inner=tunnel?9:9-.25*max(0,side*railFacing);
   if(elevated||tunnel){
-   span(d,d+4,x+.33*side,x+.01*side,0,.33,0x8f8880,9);
-   span(d,d+4,x+.01*side,x+.19*side,.33,.66,0xa09b8f,9);
+   span(d,d+4,x+.33*side,x+.01*side,0,.33,0x8f8880,inner);
+   span(d,d+4,x+.01*side,x+.19*side,.33,.66,0xa09b8f,inner);
    span(d,d+4,x+.19*side,x+.51*side,.66,.68,0xb9b4a5);
    span(d,d+4,x+.28*side,x+.28*side,.96,1.035,steel);
    if(ci%2===0)block(d,x+.28*side,.65,.10,.36,.12,steel,steel);
@@ -1638,7 +1703,7 @@ function buildWorld(t,visual=raceVisualProfile({track:t})){
    const folds=[[.41,.11],[.46,.035],[.53,.125],[.59,.06],[.65,.095]];
    for(let k=0;k<4;k++){
     let a=folds[k],b=folds[k+1];
-    span(d,d+4,x+a[1]*side,x+b[1]*side,a[0],b[0],[0x737779,0xa6a49b,0x707579,0xb2afa2][k],9)
+    span(d,d+4,x+a[1]*side,x+b[1]*side,a[0],b[0],[0x737779,0xa6a49b,0x707579,0xb2afa2][k],inner)
    }
    block(d,x+.24*side,.12,.11,.57,.16,0x6c6b64,0x767874)
   }
@@ -1706,7 +1771,7 @@ function buildWorld(t,visual=raceVisualProfile({track:t})){
   }
   if(t.longRoute){
    const sector=t.sector(a+.01),tunnel=isTunnel(t,a+.01),elevated=elevatedRoad(t,a+.01),urban=['city','harbor','village','river'].includes(sector);
-   span(a,b,-Wd,Wd,0,0,tunnel?0x161d25:road,elevated?.10:0);
+   pavement(a,b,tunnel,elevated);
    // Lane-scale paved shoulders and actual physical guard positions.
    if(i%3===0)for(const lane of [-Wd*.5,0,Wd*.5])span(a,b,lane-.065,lane+.065,.014,.014,0xe5e5db);
    if(t.sprint){
@@ -1790,7 +1855,7 @@ function buildWorld(t,visual=raceVisualProfile({track:t})){
   }else{
   const tunnel=isTunnel(t,a+.01),town=n<.174||n>.896||(n>.51&&n<.69);
   const elevated=elevatedRoad(t,a+.01);
-  span(a,b,-Wd,Wd,0,0,tunnel?0x161d25:road,elevated?.10:0);
+  pavement(a,b,tunnel,elevated);
   if(!bridge&&(i===36||i===floor(t.N*.63)))observation(a,i===36?-1:1);
   if(elevated){
    span(a,b,-Wd-.52,Wd+.52,-1.28,-1.28,0x716e70,1.055);
@@ -1898,7 +1963,7 @@ function buildWorld(t,visual=raceVisualProfile({track:t})){
  const tile=scene?.tile||surfaceTexture(),signs=scene?.signs||courseSigns();
  const district=scene?.district||(!t.speedTrial&&t.index<2?districtSigns():null);
  WP.use();WP.unit('coastMirror',6);WP.unit('districtMap',7);
- scene={first,vbo,geoFirst,geoVbo,chunks:sceneChunks(verts,first,t.N),detailChunks:sceneChunks(geo,geoFirst,t.N),track:t,visual,seaLevel,distantEnd,tile,signs,district,sun,sky:horizonTexture,illumination:lighting.finish(),probe:makeStreetProbe()}
+ scene={first,vbo,geoFirst,geoVbo,chunks:sceneChunks(verts,first,t.N),detailChunks:sceneChunks(geo,geoFirst,t.N),track:t,visual,seaLevel,distantEnd,tile,signs,district,sun,railLight,sky:horizonTexture,illumination:lighting.finish(),probe:makeStreetProbe()}
 }
 // Capture only the static course. Complete all six faces at one origin before
 // exposing them to a car. No texture is read while attached for drawing.
@@ -2020,6 +2085,7 @@ function mirrorTarget(scene,width,height){
  m.complete=gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE;
  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.activeTexture(gl.TEXTURE0);return m
 }
+const railMobile=globalThis.matchMedia?.('(pointer:coarse),(max-width:900px)');
 function drawWorld(s,cam,drivers=s.cars){
  const profile=qualityProfile();
  if(scene.probe.res!==profile.streetProbe){
@@ -2039,6 +2105,8 @@ function drawWorld(s,cam,drivers=s.cars){
  gl.activeTexture(gl.TEXTURE0);w.u('useStreet',0);
  w.u('sun',...sun);w.u('sunRoad',(sun[0]*frame.c-sun[2]*frame.s)/sun[1],(sun[0]*frame.s+sun[2]*frame.c)/sun[1]);
  w.u('realism',globalThis.worldRealismCandidate===false?0:1);w.u('worldDetail',pref.quality>=3?1:0);w.u('routeOpen',t.sprint?1:0);
+ const rail=scene.railLight;
+ w.u('railLight',rail[0],rail[1],pref.quality>=3&&!light&&railMobile?.matches===false?rail[2]:0);
  w.u('roadFrame',frame.c,frame.s,ang(t.view(sceneD+40).h-frame.h)/40,t.sprint?limit(sceneD,0,t.L):mod(sceneD,t.L));
  const visual=scene.visual||raceVisualProfile(s);w.u('state',visual.night,+(t.index===2),s.elapsed,s.me.turbo);w.u('hasSky',scene.sky?.available?1:0);
  w.u('raceWeather',visual.legacy?0:1,visual.cloud,visual.haze,visual.rain);w.u('raceSkyLow',...visual.low);w.u('raceSkyHigh',...visual.high);
