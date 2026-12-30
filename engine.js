@@ -259,7 +259,7 @@ void main(){
  }
  function init(){
   if(gpu&&gpu.generation===glGeneration)return gpu;
-  const stage=program(stageVertex,stageFragment),sp=program(shadowV,shadowF),post=program(screenV,screenF);
+  const [stage,sp,post]=warmed&&warmed.generation===glGeneration?warmed.list:[program(stageVertex,stageFragment),program(shadowV,shadowF),program(screenV,screenF)];
   const geometry=architecture(STUDIO_DATA),v=gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER,v);gl.bufferData(gl.ARRAY_BUFFER,geometry.data,gl.STATIC_DRAW);
   gl.activeTexture(gl.TEXTURE0);
@@ -420,7 +420,27 @@ void main(){
    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);return false
   }
  }
- return {draw,get active(){return active},get hdr(){return !!gpu?.hdr}}
+ // Startup warm-up: build the garage programs/targets during loading instead of
+ // inside the first garage frame. Same code path as draw(); failure is left to draw().
+ let warmed=null;
+ // Queue the garage programs into the startup batch without touching framebuffers.
+ function preparePrograms(){
+  if(gpu&&gpu.generation===glGeneration)return;
+  warmed={generation:glGeneration,list:[program(stageVertex,stageFragment),program(shadowV,shadowF),program(screenV,screenF)]};
+  for(const q of warmed.list)if(q?.shaderJob)q.shaderJob.optional=true
+ }
+ function prepare(){
+  if(!gl||gl.isContextLost())return;try{init()}catch(e){console.warn('Garage stage warm-up deferred',e)}
+ }
+ // Startup batch: if a garage program failed, drop the warm-up so draw() rebuilds it
+ // synchronously and applies its existing fallback, as before.
+ function settle(){
+  if(!gpu)return;
+  const qs=[gpu.stage,gpu.sp,gpu.post];
+  if(qs.some(q=>q?.shaderJob?.failed)){gpu=null;warmed=null;return}
+  for(const q of qs)if(q?.shaderJob)q.shaderJob.optional=false
+ }
+ return {draw,prepare,preparePrograms,settle,get active(){return active},get hdr(){return !!gpu?.hdr}}
 })();
 
 const DAMAGE_WORKER_SOURCE="/* Isolated candidate; no production integration. Generated from dent-model and subdivide-contact. */\n(function(global){\n'use strict';\nconst MAX_DENTS=8;\nconst finite=x=>typeof x==='number'&&Number.isFinite(x),clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),dot=(a,b)=>a.reduce((n,x,i)=>n+x*b[i],0),norm=a=>{const len=Math.hypot(...a);return len>1e-8?a.map(x=>x/len):[0,0,1]},add=(a,b)=>a.map((x,i)=>x+b[i]),mul=(a,s)=>a.map(x=>x*s),sub=(a,b)=>a.map((x,i)=>x-b[i]);\nfunction sanitizeDent(e){if(!e||!Array.isArray(e.point)||!Array.isArray(e.normal)||e.point.length!==3||e.normal.length!==3||!e.point.every(finite)||!e.normal.every(finite)||!finite(e.radius)||!finite(e.depth)||Math.hypot(...e.normal)<.01||Math.abs(e.point[0])>5||Math.abs(e.point[1])>5||Math.abs(e.point[2])>5||e.radius<=0||e.depth<=0)return null;const radius=clamp(e.radius,.10,1.30);return {point:e.point.slice(),normal:norm(e.normal),radius,depth:clamp(e.depth,0,radius*.28),energy:finite(e.energy)?e.energy:0,impulse:finite(e.impulse)?e.impulse:0,speed:finite(e.speed)?e.speed:0,age:finite(e.age)?e.age:0}}\nfunction dentUniforms(events){const dents=(Array.isArray(events)?events:[]).map(sanitizeDent).filter(Boolean).slice(0,MAX_DENTS),centerRadius=new Float32Array(MAX_DENTS*4),normalDepth=new Float32Array(MAX_DENTS*4);dents.forEach((d,i)=>{centerRadius.set([...d.point,d.radius],i*4);normalDepth.set([...d.normal,d.depth],i*4)});return {count:dents.length,centerRadius,normalDepth};}\n/** CPU mirror for validation/geometry tests. Original arrays never mutated.\n * Non-chassis group returns exact input values. Actual wheel/caliper transforms\n * remain outside dent math. Each vehicle owns its events list/uniform values. */\nfunction dentVertex(position,normal,group,events){let p=position.slice(),n=normal.slice();if(group!==0)return {position:p,normal:n};for(const e of events.slice(0,MAX_DENTS)){const c=sanitizeDent(e);if(!c)continue;const r=c.radius,nr=Math.max(.12,r*.72),a=c.normal,d=sub(p,c.point),along=dot(d,a),tangent=sub(d,mul(a,along));const radial2=dot(tangent,tangent)/(r*r)+along*along/(nr*nr);if(radial2<1){const t=1-radial2,disp=mul(a,-c.depth),grad=mul(add(mul(tangent,1/(r*r)),mul(a,along/(nr*nr))),-4*t);const denominator=Math.max(.20,1+dot(grad,disp));const nn=sub(n,mul(grad,dot(disp,n)/denominator));if(dot(nn,nn)>1e-5)n=norm(nn);p=add(p,mul(disp,t*t));}}\n const delta=sub(p,position),len=Math.hypot(...delta);if(len>.45)p=add(position,mul(delta,.45/len));return {position:p,normal:n};}\n\n\n// Geometry-only adaptive subdivision. It does NOT move any vertex away from\n// its original triangle surface; the same dent shader produces deformation.\n// Restrict to groups0, homogeneous legacy role. New midpoint normals preserve\n// original smooth shading; plate normals contain encoded UV and are linear.\nfunction subdivideBodyMeshForDamage(input,events,{maxEdge=.25,maxAdded=3000,maxVertices=65535}={}){\n const original=new Uint8Array(input),d=new DataView(original.buffer,original.byteOffset,original.byteLength),n=d.getUint32(0,true),count=d.getUint32(4,true),off=20+n*12,indexBytes=(original.length-off)/count;\n if((indexBytes!==2&&indexBytes!==4)||n>=maxVertices||count%3!==0)return null;\n const dents=events.map(sanitizeDent).filter(Boolean).slice(0,8);if(!dents.length)return null;\n const pos=[],nor=[],roles=[],groups=[],spare=[],indices=[];for(let i=0;i<n;i++){const at=20+i*12;pos.push([d.getInt16(at,true),d.getInt16(at+2,true),d.getInt16(at+4,true)]);nor.push([d.getInt8(at+6),d.getInt8(at+7),d.getInt8(at+8)]);roles.push(d.getUint8(at+9));groups.push(d.getUint8(at+10));spare.push(d.getUint8(at+11));}\n const mids=new Map(),limit=maxEdge*10000,dist=(a,b)=>Math.hypot(...pos[a].map((v,k)=>v-pos[b][k]));\n function midpoint(a,b){let key=a<b?a+':'+b:b+':'+a;if(mids.has(key))return mids.get(key);const i=pos.length;if(i>=maxVertices||i-n>=maxAdded)throw Error('subdivision budget');pos.push(pos[a].map((v,k)=>Math.round((v+pos[b][k])*.5)));const q=nor[a].map((v,k)=>(v+nor[b][k])*.5),l=Math.hypot(...q),uv=roles[a]===28;nor.push(q.map(v=>Math.round(uv?v:l>1e-5?v*127/l:v)));roles.push(roles[a]);groups.push(groups[a]);spare.push(0);mids.set(key,i);return i}\n function eligible(a,b,c){if(groups[a]||groups[b]||groups[c]||roles[a]!==roles[b]||roles[a]!==roles[c])return false;return dents.some(e=>{const r=(e.radius+.18)*10000;return e.point.every((p,k)=>Math.min(pos[a][k],pos[b][k],pos[c][k])<=p*10000+r&&Math.max(pos[a][k],pos[b][k],pos[c][k])>=p*10000-r)})}\n function split(a,b,c,depth=0){if(!eligible(a,b,c)||depth>18){indices.push(a,b,c);return}const lens=[dist(a,b),dist(b,c),dist(c,a)],max=Math.max(...lens);if(max<=limit){indices.push(a,b,c);return}if(lens[0]===max){let m=midpoint(a,b);split(a,m,c,depth+1);split(m,b,c,depth+1)}else if(lens[1]===max){let m=midpoint(b,c);split(a,b,m,depth+1);split(a,m,c,depth+1)}else{let m=midpoint(c,a);split(a,b,m,depth+1);split(m,b,c,depth+1)}}\n const ix=i=>indexBytes===2?d.getUint16(off+i*indexBytes,true):d.getUint32(off+i*indexBytes,true);\n try{for(let i=0;i<count;i+=3)split(ix(i),ix(i+1),ix(i+2));}catch(e){if(e.message==='subdivision budget')return null;throw e}\n if(pos.length===n)return null;const bytes=pos.length>65535?4:indexBytes,out=new Uint8Array(20+12*pos.length+bytes*indices.length),v=new DataView(out.buffer);out.set(original.subarray(0,20+n*12));v.setUint32(0,pos.length,true);v.setUint32(4,indices.length,true);for(let i=n;i<pos.length;i++){let at=20+i*12;for(let k=0;k<3;k++){v.setInt16(at+k*2,pos[i][k],true);v.setInt8(at+6+k,nor[i][k])}v.setUint8(at+9,roles[i]);v.setUint8(at+10,groups[i]);v.setUint8(at+11,spare[i])}const start=20+12*pos.length;indices.forEach((x,i)=>bytes===2?v.setUint16(start+i*2,x,true):v.setUint32(start+i*4,x,true));return {bytes:out,addedVertices:pos.length-n,addedTriangles:(indices.length-count)/3,indexBytes:bytes};\n}\n\nglobal.TianshiDamageMesh=Object.freeze({MAX_DENTS,sanitizeDent,dentUniforms,dentVertex,subdivideBodyMeshForDamage});\n})(globalThis);\n\n\nself.onmessage=({data:m})=>{try{const r=TianshiDamageMesh.subdivideBodyMeshForDamage(m.bytes,m.events,m.options);const bytes=r?.bytes.buffer||null;self.postMessage({id:m.id,bytes},bytes?[bytes]:[])}catch(error){self.postMessage({id:m.id,bytes:null,error:String(error)})}};";
@@ -582,18 +602,76 @@ function resize(){
  if(gl)gl.viewport(0,0,screenEl.width,screenEl.height);
  dirty=true
 }
-function program(v,f){
- const p=gl.createProgram(),att={},un=Object.create(null);
- // A linked program never changes locations. Cache inactive (null) uniforms too.
- const loc=name=>name in un?un[name]:(un[name]=gl.getUniformLocation(p,name));
+/* Cold-start shader scheduling. program() normally compiles, links and then
+ synchronously queries COMPILE_STATUS/LINK_STATUS, which waits for the driver.
+ During startup a batch records every program after compile+link without asking
+ for status; finishShaderBatch() then waits without blocking the main thread:
+ with KHR_parallel_shader_compile it polls COMPLETION_STATUS_KHR across frames,
+ otherwise it yields between programs before the (blocking) status query.
+ Status is checked, and failures thrown, exactly as before, before use. */
+let shaderBatch=null,parallelShaderExt,parallelShaderGL=null;
+function parallelShaderCompile(){
+ if(parallelShaderGL!==gl){parallelShaderGL=gl;try{parallelShaderExt=gl.getExtension('KHR_parallel_shader_compile')}catch{parallelShaderExt=null}}
+ return parallelShaderExt
+}
+function shaderYield(){
+ // Timer task: lets input, painting and the loading UI run. Not rAF, which stops in hidden tabs.
+ return new Promise(resolve=>setTimeout(resolve,0))
+}
+function startProgram(v,f){
+ const p=gl.createProgram(),att={},un=Object.create(null),shaders=[];
  for(let s=0;s<2;s++){
   const a=gl.createShader(s?gl.FRAGMENT_SHADER:gl.VERTEX_SHADER);
   gl.shaderSource(a,s?f:v);gl.compileShader(a);
-  if(!gl.getShaderParameter(a,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(a));
-  gl.attachShader(p,a)
+  shaders.push(a);gl.attachShader(p,a)
  }
- gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
- return {use(){gl.useProgram(p)},unit(name,n){const l=loc(name);if(l!==null)gl.uniform1i(l,n)},off(name){let i=att[name]??(att[name]=gl.getAttribLocation(p,name));if(i>=0){gl.disableVertexAttribArray(i);gl.vertexAttrib2f(i,0,0)}},a(name,count,t,n,stride,offset){let i=att[name]??(att[name]=gl.getAttribLocation(p,name));if(i>=0){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,count,t,n,stride,offset)}},u(name,...val){const l=loc(name);if(l!==null)gl['uniform'+val.length+'f'](l,...val)},v4(name,val){const l=loc(name);if(l!==null)gl.uniform4fv(l,val)}}
+ gl.linkProgram(p);
+ return {p,att,un,shaders,error:null,failed:false}
+}
+function checkProgram(job){
+ if(job.checked)return;
+ job.checked=true;
+ try{
+  for(const a of job.shaders)if(!gl.getShaderParameter(a,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(a));
+  if(!gl.getProgramParameter(job.p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(job.p));
+ }catch(e){job.failed=true;job.error=e}
+}
+function wrapProgram(job){
+ const {p,att,un}=job;
+ // A linked program never changes locations. Cache inactive (null) uniforms too.
+ const loc=name=>name in un?un[name]:(un[name]=gl.getUniformLocation(p,name));
+ const guard=()=>{if(job.failed)throw job.error};
+ const api={use(){guard();gl.useProgram(p)},unit(name,n){guard();const l=loc(name);if(l!==null)gl.uniform1i(l,n)},off(name){let i=att[name]??(att[name]=gl.getAttribLocation(p,name));if(i>=0){gl.disableVertexAttribArray(i);gl.vertexAttrib2f(i,0,0)}},a(name,count,t,n,stride,offset){let i=att[name]??(att[name]=gl.getAttribLocation(p,name));if(i>=0){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,count,t,n,stride,offset)}},u(name,...val){const l=loc(name);if(l!==null)gl['uniform'+val.length+'f'](l,...val)},v4(name,val){const l=loc(name);if(l!==null)gl.uniform4fv(l,val)}}
+ api.shaderJob=job;return api;
+}
+function program(v,f){
+ const job=startProgram(v,f);
+ if(shaderBatch&&shaderBatch.gl===gl&&shaderBatch.generation===glGeneration){shaderBatch.jobs.push(job);return wrapProgram(job)}
+ checkProgram(job);
+ if(job.failed)throw job.error;
+ return wrapProgram(job)
+}
+function beginShaderBatch(){shaderBatch={gl,generation:glGeneration,jobs:[]};return shaderBatch}
+async function finishShaderBatch(batch){
+ if(!batch)return;
+ if(shaderBatch===batch)shaderBatch=null;
+ const stale=()=>batch.gl!==gl||batch.generation!==glGeneration||gl.isContextLost();
+ const ext=parallelShaderCompile(),jobs=batch.jobs;
+ if(ext){
+  // All compiles/links are already queued; wait until the driver reports completion.
+  // Yield once before the first completion query, so the driver can start the
+  // queued compiles and the loading UI gets a chance to paint.
+  await shaderYield();
+  while(!stale()&&!jobs.every(j=>gl.getProgramParameter(j.p,ext.COMPLETION_STATUS_KHR)))await shaderYield();
+  if(stale())return;
+  for(const j of jobs)checkProgram(j);
+ }else{
+  for(const j of jobs){
+   await shaderYield();
+   if(stale())return;
+   checkProgram(j)
+  }
+ }
 }
 /* Opt-in hybrid rays: actual existing far-LOD triangle BVH, bounded stackless
  traversal on WebGL float textures. No extra CPU or GPU work while disabled. */
@@ -1089,7 +1167,22 @@ async function initGL(advance=()=>{}){
    progress(mesh(selected,true).catch(()=>null)),...carlist.map(c=>progress(mesh(c.i,false)))
   ]);
   if(generation!==glGeneration||gl.isContextLost())return;
-  CP=program(v,f);WP=program(envV,envF);rtInit(v,f);tyreContactFX.prepare();
+  // Queue every startup program first (CP, WP, tyre contact, garage stage), then
+  // wait for the driver without blocking; status/errors are settled before use.
+  const shaderJobs=beginShaderBatch();
+  let shaderFailure=null;
+  try{
+   CP=program(v,f);WP=program(envV,envF);rtInit(v,f);tyreContactFX.prepare();
+   garageStage.preparePrograms();
+  }catch(e){shaderFailure=e}
+  await finishShaderBatch(shaderJobs);
+  // Only now build garage targets: framebuffer checks wait for queued GPU work,
+  // which would otherwise include the shader compiles still in flight.
+  if(generation===glGeneration&&!gl.isContextLost()&&!shaderFailure)garageStage.prepare();
+  if(generation!==glGeneration||gl.isContextLost())return;
+  if(shaderFailure)throw shaderFailure;
+  for(const job of shaderJobs.jobs)if(job.failed&&!job.optional)throw job.error;
+  tyreContactFX.settle();garageStage.settle();
   WP.use();
   for(const [name,unit] of [['surface',0],['lightMap',1],['signMap',2],['skyPlate',4],['streetEnv',5]])WP.unit(name,unit);
   plates.clear();CP.use();CP.unit('uStreet',0);CP.unit('uPlate',1);CP.unit('uLocalEnv',3);CP.unit('uGarageSky',4);

@@ -2686,6 +2686,13 @@ const tyreContactFX=(()=>{
    stream=gl.createBuffer();if(!stream)throw Error("tyre buffer unavailable");
    gl.bindBuffer(gl.ARRAY_BUFFER,stream);gl.bufferData(gl.ARRAY_BUFFER,data.byteLength,gl.DYNAMIC_DRAW)
   }catch(error){material=null;console.warn("Tyre effects unavailable",error)}
+  if(material?.shaderJob)material.shaderJob.optional=true
+ }
+ // Startup batch: a failed tyre program disables only tyre effects, as a synchronous failure did.
+ function settle(){
+  const job=material?.shaderJob;if(!job)return;
+  if(job.failed){material=null;console.warn("Tyre effects unavailable",job.error)}
+  else job.optional=false
  }
  function vertex(x,y,z,p,u,v,alpha){
   data[count++]=x;data[count++]=y;data[count++]=z;data[count++]=alpha;
@@ -2742,7 +2749,7 @@ const tyreContactFX=(()=>{
   gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ZERO,gl.ONE);gl.depthMask(false);
   gl.drawArrays(gl.TRIANGLES,0,count/8);gl.depthMask(true);gl.disable(gl.BLEND)
  }
- return {draw,prepare}
+ return {draw,prepare,settle}
 })();
 function drawEffects(s,c,group,dt){
  let m=s.me,t=s.track,now=s.elapsed;
