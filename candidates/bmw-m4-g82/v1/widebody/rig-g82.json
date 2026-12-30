@@ -1,0 +1,102 @@
+{
+  "bounds": [
+    [
+      -1.0646590259340074,
+      -2.441999912261963,
+      0.0
+    ],
+    [
+      1.0646590259340074,
+      2.410850763320923,
+      1.3932507435480754
+    ]
+  ],
+  "axles": [
+    1.537,
+    1.3200000000000003,
+    0.34850000000000003
+  ],
+  "wheels": [
+    {
+      "group": 1,
+      "caliperGroup": 5,
+      "center": [
+        -0.886,
+        -1.537,
+        0.34550000000000003
+      ],
+      "radius": 0.34550000000000003,
+      "width": 0.305,
+      "rimRadius": 0.254,
+      "rotorDiameter": 0.38,
+      "steerable": true,
+      "steerRadians": 0.52,
+      "hub": "Hub suspension FR",
+      "knuckle": "Steer knuckle FR",
+      "spin": "Spin FR",
+      "name": "FR"
+    },
+    {
+      "group": 2,
+      "caliperGroup": 6,
+      "center": [
+        0.886,
+        -1.537,
+        0.34550000000000003
+      ],
+      "radius": 0.34550000000000003,
+      "width": 0.305,
+      "rimRadius": 0.254,
+      "rotorDiameter": 0.38,
+      "steerable": true,
+      "steerRadians": 0.52,
+      "hub": "Hub suspension FL",
+      "knuckle": "Steer knuckle FL",
+      "spin": "Spin FL",
+      "name": "FL"
+    },
+    {
+      "group": 3,
+      "caliperGroup": 7,
+      "center": [
+        -0.895,
+        1.3200000000000003,
+        0.35150000000000003
+      ],
+      "radius": 0.35150000000000003,
+      "width": 0.325,
+      "rimRadius": 0.254,
+      "rotorDiameter": 0.37,
+      "steerable": false,
+      "steerRadians": 0,
+      "hub": "Hub suspension RR",
+      "knuckle": "Steer knuckle RR",
+      "spin": "Spin RR",
+      "name": "RR"
+    },
+    {
+      "group": 4,
+      "caliperGroup": 8,
+      "center": [
+        0.895,
+        1.3200000000000003,
+        0.35150000000000003
+      ],
+      "radius": 0.35150000000000003,
+      "width": 0.325,
+      "rimRadius": 0.254,
+      "rotorDiameter": 0.37,
+      "steerable": false,
+      "steerRadians": 0,
+      "hub": "Hub suspension RL",
+      "knuckle": "Steer knuckle RL",
+      "spin": "Spin RL",
+      "name": "RL"
+    }
+  ],
+  "coordinateSystem": {
+    "positiveX": "driver left",
+    "forward": "-Y",
+    "up": "+Z"
+  }
+}
