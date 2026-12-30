@@ -1,69 +1,91 @@
-# 天駛 Ferrari F40（carlist[16]）外觀精修里程碑一報告
+# 天駛 Ferrari F40（carlist[16]）外觀精修里程碑二報告
 
 - 基準版本：`origin/main`（`6f4e82f95481a1f1e4507478b2afa3917fc6cd7a`）
+- 前一里程碑：`2c1d2e1`（M1）
 - 候選分支：`candidate/f40-grok`
 - 產出檔案：
-  - `candidates/f40/media/car16.bin`（near：**60,675 頂點、82,694 面、uint16**，`1,224,284` bytes，SHA256 `26b89c4cdb419a1a21d83a82d336d5ae56c3e5473c4add072ccb914c353d6f3d`）
-  - `candidates/f40/media/far16.bin`（far：**17,344 頂點、21,456 面、uint16**，`336,884` bytes，SHA256 `d0ee8c53de31fb0d98c43eb3eb2b4ac21f23276705d08d81bce1c5bc2639b6bd`）
-- 重建腳本：`candidates/f40/tools/build_fix.py`（呼叫 `build_f40.py` 與 `build_far_blender.py`，位元組可重現）
+  - `candidates/f40/media/car16.bin`（near：**62,240 頂點、82,696 面、uint16**，`1243076` bytes，SHA256 `7cd37eee4b4bf7cd7c32db15b84bdac3746cf8afc54817d5626994bb89bb358c`）
+  - `candidates/f40/media/far16.bin`（far：**17,797 頂點、21,526 面、uint16**，`342740` bytes，SHA256 `b600628202aa2af78a30ab741a7b7333d09dff9b44ceaf1149f7c31e72ecb566`）
+- 實測外包尺寸：`near` = **`1970.0 × 4358.0 × 1123.1 mm`**（官方 Ferrari Classiche `1970 × 4358 × 1124 mm`，軸距 `2450.0 mm`）；`far` = **`1970.5 × 4357.7 × 1116.7 mm`**。
 
 ---
 
-## 一、里程碑一完成項目（外觀 1–8）
+## 一、里程碑二完成項目（A–E）
 
-1. **車身比例與面型**：總長由 `4493.5 mm` 精準收斂至 Ferrari Classiche 原廠規格 **`4358.0 mm`**（寬 **`1970.0 mm`**、高 **`1124.0 mm`**、軸距 **`2450.0 mm`**）；輪拱開口高度嚴格維持不抬高（程式斷言確認 `dz <= 0`）。重塑前後輪拱隆起肩線、車門中段收腰與前後保險桿輪廓，並補上貫穿車側的黑色水平腰線飾條（`role 5`）。
-2. **彈出式頭燈與下方燈組**：移除原模型突出的頭燈隆起，改為收合狀態平整車漆燈蓋（`role 1` + 細黑縫線 `role 5`）；前鼻斜面上配置內縮方形駕駛／霧燈（`role 8`）與外側琥珀方向燈（`role 13`），外覆斜向平整透明罩（`role 2`），前保桿兩側加上煞車冷卻進氣口。
-3. **真實深度 NACA 進氣口**：車頭蓋 2 處、車側上方 2 處與後輪前方車側下方 2 處，皆建立具真實內凹深度的立體 NACA 進氣槽與深色進氣喉。
-4. **Lexan 後窗百葉**：重製為雙排各 11 片階梯狀 Lexan 百葉槽，透過百葉可見下方雙 Behr 中冷器（`role 7`）、V8 進氣歧管（`role 11`）與紅色汽門室蓋（`role 12`）。
-5. **一體式寬尾翼**：兩端外角圓弧包覆與側面收順，維持與後葉子板一體化寬體比例。
-6. **可見內裝與外露車架**：座艙內新增 2 張 F40 碳纖殼（`role 4`）＋紅布桶椅（`role 12`）、儀表台與指針遮光罩、裸露金屬排檔座、駕駛側（`+X` 左駕）三輻 Momo 方向盤、後方外露管狀鋼管車架（`role 7`）與碳纖門檻（`role 4`）。
-7. **五輻中心鎖加深唇輪圈與原廠胎徑**：完全重建 `group 1–4` 17 吋 Speedline 五輻深唇輪圈（亮銀深唇與 20 顆周邊螺絲 `role 6`、星形五輻 `role 7`、中心鎖六角螺帽與 330 mm 煞車碟盤 `role 11`、輪胎 `role 10`，旋轉件 **0 面 `role 12`**）。前胎校正至 **245/40 ZR17**（直徑 `627.8 mm`、半徑 `0.3139 m`、寬 `245 mm`）；後胎校正至 **335/35 ZR17**（直徑 `666.3 mm`、半徑 `0.33315 m`、寬 `335 mm`），四顆固定卡鉗（`group 5–8`）同步對齊新碟盤中心。
-8. **材質分件與 far 破面修復**：沿用現有全域 role、未新增材質；移除歐規後保桿表面 180 面不正確反光件（保留上方雙圓尾燈內紅圈 `role 12`）。使用 Blender 5.3.1 由精修後的 `near` 重新逐 `(group, role)` 減面並重算法線重建 `far16.bin`（17,344 頂點、21,456 面），徹底消除原 `far` 車門／車頂破面，且維持 `uint16` 與 0 零法線、0 退化面。
+### A. 前輪拱空隙與 header 輪徑對齊（依協調者裁定）
+- **確認 `2c1d2e1` 與 `6f4e82f` 的 bin header**：兩者皆為 `frontAxle = 1.225000 m`、`rearAxle = 1.225000 m`、`wheelRadius = 0.335000 m`（**header 輪徑 = `670.00 mm`**），M2 繼續維持原值不動，不影響任何物理或車高。
+- **前後輪胎網格外徑還原對齊 header**：
+  - M1（`2c1d2e1`）曾將前胎縮至名目 245/40 ZR17（`627.91 mm`，輪心降到 `0.3139 m`）、後胎 `666.40 mm`，造成前輪拱出現明顯空隙。
+  - M2 將 **前後輪胎網格全部對齊 header 輪徑**（`cz = 0.3350 m`，實測外徑 **前輪 `670.09 mm`、後輪 `670.09 mm`**，`z_min = 0.0000 m`），確保實機接地精準無浮空，並維持原廠前 `245 mm`／後 `335 mm` 胎寬與四顆卡鉗原始高度 `z = 0.3350 m`。
+- **輪拱內側黑色防濺內襯**：四輪拱口內側補入 `role 3` 深色弧形內襯與內擋板，徹底消除透光空隙感；程式斷言驗證輪拱開口線 **既未抬高也未壓低（`max |dz| <= 1e-6 m`）**。
+
+### B. 三視藍圖重新對位方法與車頂／前擋／車尾收斂
+- **嚴格 1:1 等比對位方法（不再拉伸裁切框）**：
+  - **側視（US Patent D306,274 Fig. 1）**：以圖面地面線（`row = 1269` → `z = 0`）與前後輪接地點中心（`x = 563.5`、`1537.0 px`，間距 `973.5 px = 2450.0 mm` → **`397.347 px/m`**）建立 1:1 正交座標，將 M2 模型原點 `(y=0, z=0)` 精準投射至 `(1050.25, 1269)`（圖中附綠色地面線與前後軸刻度）。
+  - **正視（Fig. 2）**：以地面線（`row = 937` → `z = 0`）與車身外寬（`cols 521..1483`，`962 px = 1970.0 mm` → **`488.325 px/m`**）採 1:1 等比投射，垂直不壓縮。
+  - **上視（Fig. 6）**：裁切車體並以墨水密度求得精準中線（排除 `FIG. 6` 文字干擾），依 Fig. 1 同軸距尺規下的專利總長 `4298.5 mm`（前懸 `980.3` + 軸距 `2450` + 後懸 `868.3 mm`）建立 1:1 等比座標。
+- **專利圖 vs 官方尺寸差異說明**：依 2450 mm 軸距換算，D306,274 Fig. 1 專利繪圖總長為 `4298.5 mm`（比 Ferrari Classiche 官方 `4358 mm` 短 `59.5 mm`），圖面車頂高約 `1137.5 mm`（比官方 `1124 mm` 高 `13.5 mm`）。依規則 **衝突處以官方 `4358 × 1970 × 1124 mm` 為準**：M2 將後懸收緊至 `860 mm`（`y_max = +2.0850 m`，幾乎貼合 Fig. 1 的 `868.3 mm`），前懸設為 `1048 mm`（`y_min = -2.2730 m`）以維持官方總長 `4358.0 mm`。
+- **車頂與前擋弧線壓低**：原版前擋中下段（`y ∈ [-1.0, -0.25]`）比 Fig. 1 高出約 `36–46 mm`；M2 平滑下壓前擋與 A 柱弧線（最大 `-42 mm`）並將尾翼頂由 `1.118 m` 降至 **`~1.085 m`**（貼齊 Fig. 1 的 `1.0847 m`），側視疊圖輪廓吻合度大幅提升。
+
+### C. 車頭上視收窄改尖、尾翼端板變薄加斜度、消除頭燈蓋與 NACA 鋸齒
+- **車頭上視收窄改尖**：前鼻（`y < -1.55`）兩側平滑內收最高 11.5%，前角略微後掠，呈現 Pininfarina 圓尖楔形車頭（見 `overlay_blueprint_top.png`）。
+- **尾翼端板變薄且向內傾斜**：端板厚度縮減約 30%，外牆頂部向內斜收 `44 mm` 並增加前緣後掠斜度，正／背面看去更貼近真車俐落斜翼。
+- **徹底消除頭燈蓋與 NACA 交界鋸齒**：先刪除頭燈蓋矩形與引擎蓋 NACA 三角開口內重疊的原車漆／黑縫三角面，再以 4×4 曲面貼合網格重建平整頭燈蓋（四周為獨立下沉 7 mm 的立體暗縫壁）與立體 NACA 斜坡／側壁，完全消除共面 z-fighting 鋸齒陰影。
+
+### D. 修正原版玻璃與尾燈繞序反轉 + 車門細節補密度
+- **繞序與法線修復**：檢出 `6f4e82f` 原版 `role 2`（玻璃）在 `X < 0` 側全部 2,077 面繞序朝下反轉（`fn.z > 0` 僅 0%），且尾燈 `role 9/12/13` 在 `X < 0` 側亦有鏡像反轉。M2 翻轉繞序並同步修正法線後，`role 2` 左右兩側 `fn.z > 0` 均為 **`1925 / 1925`（100% 一致）**，正面與背面玻璃左右明暗斷層完全消失。
+- **車門與後葉子板細節補密度**：新增 F40 隱藏式車門把凹槽（`role 5` 凹槽 + `role 4` 拉片）、車門黑腰線上緣高光折線飾脊（`role 1`）與後葉子板 5 格立體散熱鰭片（12 mm 實質深度）。
+
+### E. `far` 重建
+- 以 Blender 5.3.1 由新的 M2 `near` 逐 `(group, role)` 減面重算法線重建 `far16.bin`（**17,797 頂點、21,526 面、uint16**），繼承 M2 全部外觀、輪圈與玻璃法線修正，0 破面、0 零法線。
 
 ---
 
-## 二、里程碑四項檢查結果（`candidates/f40/tools/accept_f40.sh`）
+## 二、Header 輪徑與實際輪胎外徑對照
+
+| 項目 | 基準 `6f4e82f` | M1 `2c1d2e1` | **M2（本版）** |
+|---|---:|---:|---:|
+| Bin header `wheelRadius` / 輪徑 | `0.33500 m` / `670.00 mm` | `0.33500 m` / `670.00 mm` | **`0.33500 m` / `670.00 mm`**（未動） |
+| 前輪網格中心 `cz` / 實際外徑 | `0.3350 m` / `675.90 mm` | `0.3139 m` / `627.91 mm` | **`0.3350 m` / `670.09 mm`**（寬 245 mm） |
+| 後輪網格中心 `cz` / 實際外徑 | `0.3350 m` / `675.90 mm` | `0.3332 m` / `666.40 mm` | **`0.3350 m` / `670.09 mm`**（寬 335 mm） |
+| 接地最低點 `z_min` | `0.0002 m` | `0.0000 m` | **`0.0000 m`** |
+
+---
+
+## 三、里程碑四項檢查結果（`candidates/f40/tools/accept_f40.sh`）
 
 | 檢查項目 | 結果 | 詳細數據 |
 |---|---|---|
-| 1. 檔案可開可匯出／可重現重建 | **PASS** | `build_fix.py` 重建 `car16.bin` 與 `far16.bin` 與版本庫檔案 SHA256 位元組完全一致 |
-| 2. 格式檢查 | **PASS** | `near`（60,675v / 82,694t，`uint16`）與 `far`（17,344v / 21,456t，`uint16`）：`header=True`、`groups=0..8`、`plate=8v/4t`、`zeroN=0`、`degen=0`、`badIdx=0` |
+| 1. 檔案可開可匯出／可重現重建 | **PASS** | `build_fix.py` 重建 `car16.bin` 與 `far16.bin` 與版本庫檔案 SHA256 完全一致 |
+| 2. 格式檢查 | **PASS** | `near`（62,240v / 82,696t，`uint16`）與 `far`（17,797v / 21,526t，`uint16`）：`header=True`、`groups=0..8`、`plate=8v/4t`、`zeroN=0`、`degen=0`、`badIdx=0` |
 | 3. role 12 規則 | **PASS** | 旋轉件 `group 1–4` 皆為 **0 面 `role 12`**；固定件保留卡鉗（`group 5–8` 各 43 面）與車身固定橘紅件（`near group 0` 284 面、`far group 0` 98 面）；未新增全域材質 |
-| 4. 範圍與共用檔保護 | **PASS** | 分支 `candidate/f40-grok`，異動僅在 `candidates/f40/` 內；`Mesh-3.bin`、`Start-16.bin`、`packages.js`、`index.html`、`track.js`、`practice-worker.js`、`coach.vert`、`coach.frag` 與 `6f4e82f` 位元組完全一致；質量維持 `1240 kg` |
-
-> 另已完成共用封裝暫存驗證（`package_fix.py`），詳見 `candidates/f40/INTEGRATION.md`。碰撞、穿模與轉向掃掠依分工交由 Dot 執行，本次未跑掃掠。
+| 4. 範圍與共用檔保護 | **PASS** | 分支 `candidate/f40-grok`，異動僅在 `candidates/f40/`、`REPORT.md`、`PROGRESS.md`；共用封裝與物理檔與 `6f4e82f` 位元組完全一致；質量維持 `1240 kg`；未跑碰撞與掃掠 |
 
 ---
 
-## 三、對照圖與藍圖／實車疊圖
+## 四、三方對照圖與藍圖／實車疊圖（`candidates/f40/renders/`）
 
-所有圖片位於 `candidates/f40/renders/`（以相同鏡頭、相同打光渲染 `6f4e82f` 基準 vs M1 精修）：
-
-- 前後對照（同鏡頭同打光）：
-  - `candidates/f40/renders/compare_front.png`（正面）
-  - `candidates/f40/renders/compare_rear.png`（背面）
-  - `candidates/f40/renders/compare_side.png`（側面）
-  - `candidates/f40/renders/compare_front34.png`（前 3/4）
-  - `candidates/f40/renders/compare_rear34.png`（後 3/4）
-  - `candidates/f40/renders/compare_far.png`（`far` 破面修復前後對照）
-- 原廠藍圖與實車照片對照：
-  - `candidates/f40/renders/overlay_blueprint_side.png`（側面藍圖疊圖）
-  - `candidates/f40/renders/overlay_blueprint_front.png`（正面藍圖疊圖）
-  - `candidates/f40/renders/overlay_blueprint_top.png`（上視藍圖疊圖）
-  - `candidates/f40/renders/overlay_photo_compare.png`（實車前後 3/4 照片並排對照）
-
-**藍圖與照片來源**：
-- 藍圖：**US Design Patent D306,274**（Ferrari S.p.A. / Pininfarina，Leonardo Fioravanti，1990-02-27，Fig. 1 側視、Fig. 2 正視、Fig. 6 上視），取自 Silodrome 公開專利圖檔（`https://silodrome.com/ferrari-f40-patent-drawings/`）。
-- 實車照片：Wikimedia Commons（`Ferrari_F40_front.jpg`、`Ferrari_F40_rear.jpg`）。
+- 同鏡頭同打光三方對照（`6f4e82f` 原版 | `2c1d2e1` M1 | **M2**）：
+  - `candidates/f40/renders/compare_front.png`
+  - `candidates/f40/renders/compare_rear.png`
+  - `candidates/f40/renders/compare_side.png`
+  - `candidates/f40/renders/compare_front34.png`
+  - `candidates/f40/renders/compare_rear34.png`
+  - `candidates/f40/renders/compare_far.png`
+- 嚴格 1:1 等比三視藍圖疊圖（US Patent D306,274）與實車照片對照：
+  - `candidates/f40/renders/overlay_blueprint_side.png`（地面線 `z=0` + 軸距 `2450 mm`）
+  - `candidates/f40/renders/overlay_blueprint_front.png`（地面線 `z=0` + 車寬 `1970 mm`）
+  - `candidates/f40/renders/overlay_blueprint_top.png`（軸距 `2450 mm` 尺規 1:1 等比）
+  - `candidates/f40/renders/overlay_photo_compare.png`（Wikimedia Commons 實車照對照）
 
 ---
 
-## 四、誠實檢討：目前仍不像真車的地方（待下一輪精修）
+## 五、誠實檢討：目前仍不像真車的地方
 
-從三視專利藍圖疊圖與實車照片比對，我們誠實列出以下差距：
+親自檢視全部 10 張渲染與 1:1 藍圖疊圖後，誠實列出以下仍待精進處：
 
-1. **前鼻上視收尖與座艙／尾翼寬度輪廓**：受限於保留原網格拓樸，`overlay_blueprint_top.png` 與 `overlay_blueprint_front.png` 顯示原殼體前角仍比 Pininfarina 專利圖方正、略寬，車頂與前擋弧度略高於 Fig. 1，且尾翼兩側直立端板外緣仍略厚直。
-2. **彈出式頭燈蓋與引擎蓋 NACA 交界**：由於原車頭蓋與葉子板是連續曲面三角網格，未做布林挖孔直接貼合平整燈蓋與 NACA 凹槽，近看在前 3/4 角度仍有少許與原曲面交錯的鋸齒陰影。
-3. **原網格左右半邊玻璃法線／繞序不對稱**：原版 `6f4e82f` 的前擋與後窗有一側三角面繞序反轉，導致正面渲染出現左右明暗分界（M1 尚未重整原玻璃繞序，應於下一階段統一修法線）。
-4. **車門側面曲率與細節**：原車門側面多邊形密度較低，雖已加入輪拱肩線、收腰與立體 NACA 槽，但門把手凹槽、後葉子板五格散熱鰭片立體度與高光折線仍不及狂野飆車／地平線等級的掃描曲面。
-5. **前胎縮小後與單一 `uAxle.z` 的離地互動**：前胎校正為原廠 245/40 ZR17（半徑 `0.3139 m`，較後胎 `0.33315 m` 小 `19.25 mm`）且輪拱嚴格未抬高，實機中需由 Dot 確認單一 `uAxle.z` 下前輪視覺離地高與轉向掃掠餘裕。
+1. **上視前後葉子板寬度與尾部收束**：在 `overlay_blueprint_top.png` 中，保留原網格拓樸仍使前後葉子板與車尾兩側比 D306,274 Fig. 6 略寬厚，尾部端板外側接近垂直收尾，未如真車向尾端略微內縮。
+2. **前懸長度與下巴前唇造型**：為了在 2450 mm 軸距與貼合 Fig. 1 後懸（860 mm）的條件下滿足官方總長 `4358 mm`，前懸為 `1048 mm`（比專利 Fig. 1 的 `980.3 mm` 長約 `68 mm`），且前保桿下唇側面仍略顯厚鈍，未及真車前擾流唇的銳利薄邊。
+3. **引擎蓋 NACA 邊緣低模階梯**：刪除重疊原面後已消除共面 z-fighting，但原引擎蓋周圍三角網格邊界未重鋪拓樸，近看 NACA 開口邊緣仍有少許原低模三角邊階梯。
+4. **下方方形霧燈／方向燈比例與前牌陰影**：在 `overlay_blueprint_front.png` 中，下方斜罩燈組寬度略窄於 Fig. 2 的大型方形燈盒，且前車牌框位於前保桿陰影內顯得偏暗。
+5. **前胎因對齊 header 輪徑而略大於原廠名目**：依物理與接地裁定，前胎外徑為 `670.09 mm`（比真車 245/40 ZR17 名目 `627.8 mm` 大 `42.3 mm`），側面看前胎扁平比視覺上略厚於實車照片。
