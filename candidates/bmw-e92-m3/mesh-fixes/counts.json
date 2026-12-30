@@ -1,0 +1,190 @@
+{
+  "near": {
+    "before": {
+      "vertices": 54992,
+      "unique_vertices": 54992,
+      "triangles": 105424,
+      "degenerate_triangles": 256,
+      "degenerate_by_component": {
+        "seat cushion": 32,
+        "seatback": 32,
+        "seat cushion.001": 32,
+        "seatback.001": 32,
+        "hood extractor": 32,
+        "hood extractor.001": 32,
+        "rear plate": 32,
+        "front plate": 32
+      },
+      "role12_vertices": 0,
+      "role25_vertices": 192,
+      "role25_triangles": 376,
+      "role28_vertices": 0,
+      "role28_triangles": 0,
+      "max_index": 54991,
+      "zero_normals": 0,
+      "bounds_0_1mm": [
+        [
+          -9880,
+          -22410,
+          -18
+        ],
+        [
+          9880,
+          24610,
+          14278
+        ]
+      ],
+      "sha256": "1d5fd84d926964bb3d2d6460d174b2a470f7a9f67443243ab3507fa6a54ede51"
+    },
+    "after_degenerate_cleanup": {
+      "vertices": 54992,
+      "unique_vertices": 54992,
+      "triangles": 105168,
+      "degenerate_triangles": 0,
+      "degenerate_by_component": {},
+      "role12_vertices": 0,
+      "role25_vertices": 192,
+      "role25_triangles": 312,
+      "role28_vertices": 0,
+      "role28_triangles": 0,
+      "max_index": 54991,
+      "zero_normals": 0,
+      "bounds_0_1mm": [
+        [
+          -9880,
+          -22410,
+          -18
+        ],
+        [
+          9880,
+          24610,
+          14278
+        ]
+      ],
+      "sha256": "00833e449857ac303df4185bcbe0c05dfed87e7c50c853a21c9442580d005df9"
+    },
+    "final": {
+      "vertices": 54808,
+      "unique_vertices": 54808,
+      "triangles": 104860,
+      "degenerate_triangles": 0,
+      "degenerate_by_component": {},
+      "role12_vertices": 0,
+      "role25_vertices": 0,
+      "role25_triangles": 0,
+      "role28_vertices": 8,
+      "role28_triangles": 4,
+      "max_index": 54807,
+      "zero_normals": 0,
+      "bounds_0_1mm": [
+        [
+          -9880,
+          -22410,
+          -18
+        ],
+        [
+          9880,
+          24610,
+          14278
+        ]
+      ],
+      "sha256": "a7eac29af52061e954e2766ddfd1278fdaacd1867ac4b1e2bdb0de0e3857f570"
+    },
+    "retained_nonplate_vertices": 54800,
+    "retained_nonplate_data_identical": true
+  },
+  "far": {
+    "before": {
+      "vertices": 31202,
+      "unique_vertices": 31202,
+      "triangles": 60340,
+      "degenerate_triangles": 256,
+      "degenerate_by_component": {
+        "seat cushion": 32,
+        "seatback": 32,
+        "seat cushion.001": 32,
+        "seatback.001": 32,
+        "hood extractor": 32,
+        "hood extractor.001": 32,
+        "rear plate": 32,
+        "front plate": 32
+      },
+      "role12_vertices": 0,
+      "role25_vertices": 192,
+      "role25_triangles": 376,
+      "role28_vertices": 0,
+      "role28_triangles": 0,
+      "max_index": 31201,
+      "zero_normals": 0,
+      "bounds_0_1mm": [
+        [
+          -9880,
+          -22410,
+          0
+        ],
+        [
+          9880,
+          24610,
+          14279
+        ]
+      ],
+      "sha256": "b7ff603cd9eb10c349a58ea80cd657a0ca9cb361d93e2f3548be5760a900d577"
+    },
+    "after_degenerate_cleanup": {
+      "vertices": 31202,
+      "unique_vertices": 31202,
+      "triangles": 60084,
+      "degenerate_triangles": 0,
+      "degenerate_by_component": {},
+      "role12_vertices": 0,
+      "role25_vertices": 192,
+      "role25_triangles": 312,
+      "role28_vertices": 0,
+      "role28_triangles": 0,
+      "max_index": 31201,
+      "zero_normals": 0,
+      "bounds_0_1mm": [
+        [
+          -9880,
+          -22410,
+          0
+        ],
+        [
+          9880,
+          24610,
+          14279
+        ]
+      ],
+      "sha256": "19bc31313c152ba2f19ad7fa10790d605b50f181e864fe2dc59618b48c3149f5"
+    },
+    "final": {
+      "vertices": 31018,
+      "unique_vertices": 31018,
+      "triangles": 59776,
+      "degenerate_triangles": 0,
+      "degenerate_by_component": {},
+      "role12_vertices": 0,
+      "role25_vertices": 0,
+      "role25_triangles": 0,
+      "role28_vertices": 8,
+      "role28_triangles": 4,
+      "max_index": 31017,
+      "zero_normals": 0,
+      "bounds_0_1mm": [
+        [
+          -9880,
+          -22410,
+          0
+        ],
+        [
+          9880,
+          24610,
+          14279
+        ]
+      ],
+      "sha256": "ab61d6f0368d69b47f9fef86a26b89bb70cc0238992744dfdedc8ef2f5bc0bd8"
+    },
+    "retained_nonplate_vertices": 31010,
+    "retained_nonplate_data_identical": true
+  }
+}
