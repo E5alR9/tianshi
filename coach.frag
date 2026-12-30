@@ -16,6 +16,15 @@ uniform float uHasLocal,uPhoto,uStudioHDR,uCinema,uDetailMesh,uPhysical,uGarageE
 float sat(float x){return clamp(x,0.,1.);}
 float sq(float x){return x*x;}
 float fresnel(float v){float a=1.-v;return a*a*a*a*a;}
+// Two dielectric interfaces, IOR ~1.5. Glass reflects more at a grazing angle.
+float paneFresnel(float v){float f=.04+.96*fresnel(v);return f*(2.-f);}
+float glazingAlpha(float m,float v){
+ float a=externalAlpha();
+ // Only validated source blend ranges already render the modeled cabin.
+ // No geometric translucency is enabled on legacy vehicles.
+ if(m==2.&&uExternal>.5&&uExtBlend>.5)a+=(1.-a)*paneFresnel(v);
+ return a;
+}
 vec3 worldRay(vec3 r){
  float z=r.z*uCamera.w-r.y*uCamera.z;
  return vec3(r.x*uCamera.y+z*uCamera.x,r.y*uCamera.w+r.z*uCamera.z,-r.x*uCamera.x+z*uCamera.y);
@@ -227,6 +236,14 @@ vec3 studioFinish(vec3 N,vec3 V,vec3 R,float m,vec3 existing){
  float Fc=coatF.x*coat;
  c=c*(1.-Fc)+env*envSpec(f0,nv,rough)*(1.-Fc)+sharp*Fc;
  if(glass)c+=sharp*(.09+.23*pow(1.-nv,3.));
+ if(m==2.&&uExternal<.5){
+  // Legacy tinted glazing remains an opaque shell until a real cabin is
+  // verified. Retain finite-area lighting; a laminated pane returns a
+  // small second-interface reflection and a low-luminance tinted backing.
+  float pane=paneFresnel(nv);
+  c+=(env*(.105+.21*pane)+sharp*(.058+.105*pane))*vec3(.90,.97,1.);
+  c+=vec3(.014,.024,.036)*(1.-pane)*(.80+.20*macro);
+ }
  for(int i=0;i<4;i++){
   vec3 lp;vec3 rgb;float power,area;
   if(i==0){lp=vec3(-3.,-1.6,5.9);rgb=vec3(.84,.915,1.);power=2.3;area=6.63;}
@@ -359,6 +376,11 @@ void main(){
    linearColor+=vec3(.037,.052,.063)*canopy*(.72+.24*ray.x);
   }
   linearColor+=specSun*pow(alignment,220.)*.39;
+  if(m==2.&&uExternal<.5){
+   float pane=paneFresnel(facing);
+   linearColor+=envLinear*(.080+.20*pane)*vec3(.90,.97,1.);
+   linearColor+=vec3(.009,.017,.027)*(1.-pane)*(.46+.54*hemi)*(onRoad?mix(1.,.22,night):1.);
+  }
  }else if(m==6.||m==7.||m==27.){
   float metal=m==7.?.52:.79;
   float radial=length(local.yz)/uAxle.z;
@@ -419,12 +441,17 @@ void main(){
    // Base layer is attenuated by what the clearcoat already reflected.
    // Calibrate legacy road radiance (garage already has finite area-light intensities).
    linearColor=(diffuse*1.25+reflection*Fenv*sOcc*1.25+specSun*nl*directSpec)*(1.-Fc)+clearEnv*Fc*sOcc*1.10+specSun*nl*directCoat+emission;
+   if(m==2.&&uExternal<.5){
+    float pane=paneFresnel(facing);
+    linearColor+=reflection*(.105+.22*pane)*vec3(.90,.97,1.);
+    linearColor+=vec3(.009,.017,.027)*(1.-pane)*(.45+.55*hemi)*mix(1.,.22,night)*(uRaceVisual.x>.5?uRaceVisual.y:1.);
+   }
    if(m==10.)linearColor*=.88+.12*worn;
   }
  if(!onRoad&&uHasLocal>.5){
   vec3 material=studioFinish(N,V,R,m,linearColor);
   if(uWheel.w<0.)material*=.76;
-  gl_FragColor=vec4(uStudioHDR>.5?material:studioTone(material),externalAlpha());
+  gl_FragColor=vec4(uStudioHDR>.5?material:studioTone(material),glazingAlpha(m,facing));
   return;
  }
   if(uExternal>.5&&(!onRoad||uExtFast>.5)){vec3 b,e;float mt,rr,cc;filmProps(m,b,mt,rr,cc,e);linearColor=b*(1.-mt)*irradiance*ao+envLinear*studioF(mix(vec3(.04),b,mt),facing)*(1.1-.4*rr)+e;}
@@ -448,6 +475,6 @@ void main(){
  }
  c+=vec3(.13,.32,.58)*uWheel.z*(1.-smoothstep(.10,.47,p.z))*.39;
  if(onRoad&&uRaceVisual.x>.5)c=mix(c,uRaceHaze,clamp(uRaceVisual.w,0.,.92));
- if(uWheel.w<0.)gl_FragColor=vec4(c*.75,.23*max(0.,1.-1.8*p.z)*externalAlpha());
- else gl_FragColor=vec4(c,externalAlpha());
+ if(uWheel.w<0.)gl_FragColor=vec4(c*.75,.23*max(0.,1.-1.8*p.z)*glazingAlpha(m,facing));
+ else gl_FragColor=vec4(c,glazingAlpha(m,facing));
 }
