@@ -1,7 +1,7 @@
 {
   "near": {
-    "vertices": 60495,
-    "triangles": 82634,
+    "vertices": 60675,
+    "triangles": 82694,
     "indexBits": 16,
     "bboxMin": [
       -0.985,
@@ -26,12 +26,12 @@
       "7": 43,
       "8": 43
     },
-    "sha256": "ef1c419a1ff2a35debc48917f340f10592008bbdde281bf2d1e67aba556c156c",
-    "bytes": 1221764
+    "sha256": "26b89c4cdb419a1a21d83a82d336d5ae56c3e5473c4add072ccb914c353d6f3d",
+    "bytes": 1224284
   },
   "far": {
-    "vertices": 17348,
-    "triangles": 21445,
+    "vertices": 17344,
+    "triangles": 21456,
     "indexBits": 16,
     "bboxMin": [
       -0.9852,
@@ -55,7 +55,7 @@
       "7": 43,
       "8": 43
     },
-    "sha256": "bd990dd8d49d7c6a1b1c1b9764f4332d7666931e2817efa5d3481588676f3b9d",
-    "bytes": 336866
+    "sha256": "d0ee8c53de31fb0d98c43eb3eb2b4ac21f23276705d08d81bce1c5bc2639b6bd",
+    "bytes": 336884
   }
 }
