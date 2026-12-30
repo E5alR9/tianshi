@@ -97,7 +97,7 @@ const lounge=(()=>{
    `data-model="${n}" data-paint="${swatch.toUpperCase()}"`;
   return `<img alt="" ${attr}><div class="netCar"><strong>${esc(style.plate)}</strong><small><i style="background:${swatch}"></i>${esc(carlist[n].full)}</small></div>`;
  }
- function randomMatch(laps=1){lastCode='';online.connect({kind:'matchAny',mode:0,lapsTarget:[1,2,3,5,10].includes(laps)?laps:1})}
+ function randomMatch(laps=1,x5Queue=0){lastCode='';online.connect({kind:'matchAny',mode:0,lapsTarget:[1,2,3,5,10].includes(laps)?laps:1,x5Queue})}
  function open(code=''){
   $('netEntryLabel').textContent=online.local?'內部連線測試':'多人連線';
   lastCode=clean(code);createEnvironment=randomEnvironmentOptions();lapsTarget=1;
@@ -123,7 +123,8 @@ const lounge=(()=>{
    <div id="netCourses">${tracks.map((t,i)=>`<button data-course="${i}" aria-pressed="${i===track}">${trackIcon(t)}<strong>${esc(t.name)}</strong><small>${(t.L/1000).toFixed(2)} km</small></button>`).join('')}</div>
    <section class="netEnvironment" id="netLapSection" aria-label="比賽圈數"><div class="netEnvRow"><span>圈數</span><div id="netLaps">${[1,2,3,5,10].map(n=>`<button type="button" data-laps="${n}" aria-pressed="${n===selectedLaps()}">${n} 圈</button>`).join('')}</div></div><small>自由巡航及衝刺固定一圈；快速配對依選定圈數。</small></section>
    ${environmentEditor(createEnvironment)}
-   <div class="actions"><button id="netCreate" class="secondary">建立房間</button><button id="netMatch" class="primary">${riders}快速配對</button><button id="netRandomMatch" class="secondary" type="button">隨機匹配</button></div>${switchButton()}`,closePanel,'menu');
+   ${!online.local?(pref.car===25?'<small class="localNote">X5 相容多人：僅與支援此車款版本的玩家配對；一般車款可加入已更新的私人房。</small>':'<label class="localNote"><input id="netX5Queue" type="checkbox"> 參與含 BMW X5 的相容配對</label>'):''}
+   <div class="actions"><button id="netCreate" class="secondary">建立房間</button><button id="netMatch" class="primary">${pref.car===25?'X5 相容配對':riders+'快速配對'}</button><button id="netRandomMatch" class="secondary" type="button">隨機匹配</button></div>${switchButton()}`,closePanel,'menu');
   bindSwitch();
   const field=$('netCode');
   const sync=()=>{
@@ -154,8 +155,8 @@ const lounge=(()=>{
   pick('netLaps','laps',n=>lapsTarget=n);refreshLaps();
   bindEnvironment(createEnvironment,e=>createEnvironment=e);
   $('netCreate').onclick=()=>{lastCode='';online.connect({kind:'create',mode,track,lapsTarget:selectedLaps(),environmentOptions:createEnvironment})};
-  $('netMatch').onclick=()=>{lastCode='';online.connect({kind:'match',mode,track,lapsTarget:selectedLaps()})};
-  $('netRandomMatch').onclick=()=>randomMatch(selectedLaps());
+  $('netMatch').onclick=()=>{lastCode='';online.connect({kind:'match',mode,track,lapsTarget:selectedLaps(),x5Queue:$('netX5Queue')?.checked?1:0})};
+  $('netRandomMatch').onclick=()=>randomMatch(selectedLaps(),$('netX5Queue')?.checked?1:0);
  }
  function busy(message){
   panel(online.local?'內部連線測試':'多人連線',`<div class="netWait" role="status"><i></i>${esc(message)}</div><button class="secondary netWide" id="netCancel">取消連線</button>`);

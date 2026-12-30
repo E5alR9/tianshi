@@ -2084,10 +2084,10 @@ function vehicleLamps(w,s,cam){
  const mesh=buffers[id].near||buffers[id].far;
  w.u('lampMount',led?-led[1]:-front[0]-.16,led?led[2]:front[1]+.32,rear[5]??(rear[2]-.082),rear[1]);
  w.u('bulbSize',led?led[0]:.735,rear[0]);
- w.u('outlets',Math.min(...rear[4]),Math.max(...rear[4]),rear[3],rear[2]);
+ w.u('outlets',...(rear[4].length?[Math.min(...rear[4]),Math.max(...rear[4]),rear[3],rear[2]]:[0,0,0,0]));
  w.u('wheels',mesh.halfWidth,mesh.ax[0],mesh.ax[1]);
  const lamp=car.raceIllumination,night=lamp?max(lamp.headlights,scene?.visual?.night||0) : +(t.index===1||isTunnel(t,car.d));
- w.u('lightPower',lamp?lamp.headlights:night,(car.braking||car.drift>.05?1:.13)*mix(.68,1,night),car.turbo*mix(.72,1,night),1)
+ w.u('lightPower',lamp?lamp.headlights:night,(car.braking||car.drift>.05?1:.13)*mix(.68,1,night),(rear[4].length?car.turbo:0)*mix(.72,1,night),1)
 }
 // Colour and depth are capped at 192 / 320 pixels on the longest side.
 function mirrorTarget(scene,width,height){
@@ -2684,7 +2684,7 @@ const rearAnchors=[
  [.644,.651,2.2623,.227,[-.7038,.7038],2.276],[.749,.688,2.3925,.224,[-.8689,-.6558,.6558,.8689],2.352],
  [.795,.697,1.9932,.278,[-.113,.113],1.922],[.553,.689,2.3155,.354,[-.312,.312],2.229],
  [.61,.722,2.7538,.522,[-.4755,.4755],2.679]
-];
+,[1.082496503555641,0.8104622647732038,2.2143506880677433,0,[],2.2143506880677433]];
 const tagObstacles=new Map();
 function messageBounds(){
  const boxes=[];

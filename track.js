@@ -28,9 +28,11 @@ const carlist=[
  ['BRUTE','GTX','長鼻肌肉轎跑','RWD',359,3.35,78,'#c84537',.374,1.16,.724,'硃砂紅'],
  ['ION','RX4','越野拉力鋼砲','AWD',298,2.42,100,'#f4af21',.341,.77,1.072,'番紅花黃'],
  ['CORSA','DUE','雙峰敞篷跑車','RWD',332,2.66,94,'#6badd3',.348,1.11,1.24,'瓷釉藍'],
- ['PULSE','LT','長尾耐力原型車','RWD',367,2.8,87,'#cddbc0',.36,.88,1.335,'月岩綠']
+ ['PULSE','LT','長尾耐力原型車','RWD',367,2.8,87,'#cddbc0',.36,.88,1.335,'月岩綠'],
+ ['X5','G05','BMW · SUV（工程估算）','AWD',243,5.5,66,'#506c81',.37513594742560485,.82,.64,'原始深藍',true]
 ].map(([name,id,style,drive,speed,acc,grip,color,r,driftBias,pitch,paintName,replica=false],i)=>
  ({name,id,style,drive,speed,acc,grip,color,r,driftBias,pitch,paintName,replica,i,full:id?name+' '+id:name}));
+Object.assign(carlist[25],{externalPBR:2,stockRimsOnly:true,fixedSourcePlate:true,sourceViewScale:.72,assetRevision:"x5-v7-28dcb531-4b34c7a5-f743e5ac",prototype:true});
 const raceTimes=Object.freeze(['dawn','day','sunset','night']),raceWeathers=Object.freeze(['clear','cloudy','rain','fog']);
 function validRaceEnvironment(v){return !!v&&raceTimes.includes(v.time)&&raceWeathers.includes(v.weather)&&Number.isInteger(v.seed)&&v.seed>=0&&v.seed<=0xffffffff}
 function randomRaceEnvironment(){
@@ -213,7 +215,7 @@ function rnd(n){let a=sin(n*133.711+.17)*93325.6;return a-floor(a)}
 // Keep the same four rivals for a whole cup and its start-line captures.
 function raceGrid(car){
  // The original cars' compatibility films already contain their V4 opponents.
- const size=car.i<20?20:carlist.length;
+ const size=car.i<20?20:car.i<25?25:carlist.length;
  return [0,1,2,4,7].map(offset=>mod(car.i+offset,size))
 }
 // Only appearance travels with a driver. Race records and local settings stay local.

@@ -305,7 +305,7 @@ const plateUI=(()=>{
  function preview(){
   const v=cleanPlate(field.value);
   save.disabled=!v;field.setAttribute('aria-invalid',String(!v));
-  $('plateNote').textContent=v?'輸入 1 至 8 碼英數字，可加連字號。':'限英數字，連字號請放在兩個字元之間。';
+  $('plateNote').textContent=v?(carlist[pref.car].fixedSourcePlate?'此車保留來源車牌，只更改遊戲中的玩家名牌。':'輸入 1 至 8 碼英數字，可加連字號。'):'限英數字，連字號請放在兩個字元之間。';
   $('plateNote').classList.toggle('invalid',!v);
   plateDraft=v||pref.plate;
   if(!raf)raf=requestAnimationFrame(render)
@@ -455,6 +455,7 @@ function select(n,save=true){
  }
  let car=carlist[n];
  $('replica').hidden=!car.replica;
+ if(car.fixedSourcePlate){$('replica').title='原模車牌固定，玩家名牌可改；僅原廠輪圈。工程估算，非BMW官方認證。'}else $('replica').removeAttribute('title');
  $('spec').classList.toggle('longModel',car.full.length>9);
  $('seq').innerText=pad(n+1);$('drive').innerText=car.drive;$('type').innerText=car.style;
  $('model').innerHTML=car.name+' <em>'+car.id+'</em>';
@@ -771,7 +772,7 @@ function config(back=closePanel){
  refreshRayStatus();
  $('settingsFullscreen').onclick=toggleFullscreen;syncFullscreenButton();
  $('radioSettings').onclick=()=>radio.show(()=>config(back));
- const credits=document.createElement('button');credits.className='secondary';credits.id='assetCredits';credits.textContent='關於・模型授權';$('done').parentElement.insertBefore(credits,$('done'));credits.onclick=()=>{dialog('模型來源及授權',"<p><b>PULSE LT / LC-LMDH</b><br>原始模型 <a href=\"https://sketchfab.com/3d-models/porsche-963-lmdh-hypercar-d786aa263a804254aa92543dda11dba0\" target=\"_blank\" rel=\"noopener\">Porsche 963 LMDh Hypercar</a>，作者 <a href=\"https://sketchfab.com/kilianhoffmann13\" target=\"_blank\" rel=\"noopener\">kilianhoffmann13</a>。採用 <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0 國際授權</a>。</p><p>LibreCorsa 衍生版本 LC-LMDH：優化、重新塗裝、移除原有塗裝編號與標誌、獨立車輪和轉向組件、移除空氣千斤頂動畫。<a href=\"https://github.com/librecorsa/librecorsa/blob/main/CREDITS.md\" target=\"_blank\" rel=\"noopener\">LibreCorsa 授權來源</a>。</p><p>天馳修改：轉換座標與遊戲網格格式、分級簡化、保留材質 UV、煞車卡鉗與虛構車牌、車輪尺寸對應物理、重新繪製預覽。不代表原作者、Porsche 或 LibreCorsa 贊助或認可本遊戲。</p><div class=\"actions\"><button class=\"primary\" id=\"creditsBack\">返回設定</button></div>",()=>config(back));$('creditsBack').onclick=()=>config(back)};
+ const credits=document.createElement('button');credits.className='secondary';credits.id='assetCredits';credits.textContent='關於・模型授權';$('done').parentElement.insertBefore(credits,$('done'));credits.onclick=()=>{dialog('模型來源及授權',"<p><b>PULSE LT / LC-LMDH</b><br>原始模型 <a href=\"https://sketchfab.com/3d-models/porsche-963-lmdh-hypercar-d786aa263a804254aa92543dda11dba0\" target=\"_blank\" rel=\"noopener\">Porsche 963 LMDh Hypercar</a>，作者 <a href=\"https://sketchfab.com/kilianhoffmann13\" target=\"_blank\" rel=\"noopener\">kilianhoffmann13</a>。採用 <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0 國際授權</a>。</p><p>LibreCorsa 衍生版本 LC-LMDH：優化、重新塗裝、移除原有塗裝編號與標誌、獨立車輪和轉向組件、移除空氣千斤頂動畫。<a href=\"https://github.com/librecorsa/librecorsa/blob/main/CREDITS.md\" target=\"_blank\" rel=\"noopener\">LibreCorsa 授權來源</a>。</p><p>天馳修改：轉換座標與遊戲網格格式、分級簡化、保留材質 UV、煞車卡鉗與虛構車牌、車輪尺寸對應物理、重新繪製預覽。不代表原作者、Porsche 或 LibreCorsa 贊助或認可本遊戲。</p><p><b>BMW X5 G05</b><br>BMW Car IT GmbH / BMW, <a href=\"https://github.com/bmwcarit/digital-car-3d/releases/tag/v1.0.0\" target=\"_blank\" rel=\"noopener\">digital-car-3d v1.0.0</a> · <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>。本遊戲修改模型LOD、輪罩、材質映射及估算碰撞/懸吊；非BMW官方認證。原模車牌固定（玩家名牌仍可修改），僅原廠輪圈。性能為工程估算。</p><div class=\"actions\"><button class=\"primary\" id=\"creditsBack\">返回設定</button></div>",()=>config(back));$('creditsBack').onclick=()=>config(back)};
  if($('againMovie'))$('againMovie').onclick=()=>{closePanel();introFilm.show(true)};
  listen('realPhysics',i=>{pref.rigidTest=!!i;persist();config(back);toast(pref.rigidTest?'下次開始將使用真實物理':'下次開始將回到正式賽事')});
  listen('touchDriveMode',i=>{pref.touchMode=i;touchLane=sim?limit(round(sim.me.x/4.5),-1,1):0;clearKeys();if(i===1)requestTilt();else resetTilt();applyTouchMode();if(sim){controls();resize();viewRace(sim,0)}persist();config(back)});
@@ -978,6 +979,15 @@ async function startRace(netRace=null,trial=false,environmentOverride=null,repla
    if(hashes[0]!=='0190f6215db380dcf599ce96e9143d11bf993662f088c391d589c33cfdef059d'||hashes[1]!=='f2485b9b3ab807654ecae152166b4a00be7806173eb578ac58ab75e41bd77b7a')throw Error('KAIRO_PAIR_MISMATCH');
    prepared.kairoSuspensionRevision=pair;
   }
+  if(real&&ids.includes(25)){
+   if(!window.TianshiRigid||window.TianshiRigid.x5PairRevision!=='x5-v7-28dcb531-4b34c7a5-f743e5ac'||!globalThis.crypto?.subtle)throw Error('X5_PAIR_REQUIRED');
+   const bytes=await bounded(Promise.all([mesh(25,true),mesh(25,false),assets.read('media/cinema25.bin',true).then(b=>b.arrayBuffer())]));
+   if(!live())return null;
+   const hashes=await bounded(Promise.all(bytes.map(async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),v=>v.toString(16).padStart(2,'0')).join(''))));
+   if(!live())return null;
+   if(hashes[0]!=='4b34c7a519f1a8518049892f212444d2a3b028b4396b8fbae6b03fe7cd742bde'||hashes[1]!=='f743e5ac1dc1772fe87e38f947a5ef481120300cec00660905ed27b1c663d9da'||hashes[2]!=='28dcb531948e6f3749a4e0d74c18d717ae4990975d447f116f708facf655f254')throw Error('X5_PAIR_MISMATCH');
+   prepared.x5PairRevision='x5-v7-28dcb531-4b34c7a5-f743e5ac';
+  }
  if(real){try{if(trial===true||pref.mode===3&&!trial?.sprint||trial?.longRoute&&sim.mode===3){sim.mode=3;sim.count=trial===true?0:3}sim.rigid=window.TianshiRigid.mode(sim)}catch(e){throw e}}
 
   finish('物理已準備');controls();
@@ -1011,6 +1021,17 @@ async function startRace(netRace=null,trial=false,environmentOverride=null,repla
    if(live())finish(carlist[id].full+' 已準備')
   }));
   if(!live())return null;
+  if(ids.includes(25)){
+   if(!globalThis.crypto?.subtle)throw Error('X5_PAIR_REQUIRED');
+   const verify=async(key,want)=>{const a=await assets.read(key,true).then(b=>b.arrayBuffer());const h=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',a)),v=>v.toString(16).padStart(2,'0')).join('');if(h!==want)throw Error('X5_PAIR_MISMATCH')};
+   const checks=ready?{"media/car25.bin":"4b34c7a519f1a8518049892f212444d2a3b028b4396b8fbae6b03fe7cd742bde","media/far25.bin":"f743e5ac1dc1772fe87e38f947a5ef481120300cec00660905ed27b1c663d9da"}:{"media/dl25.webp":"5c4b74eb8b3a7507744916d410783dddd6d90f9d08929c4c55d526ad82f3997b","media/tint/dl25.webp":"7d5bfb65e5a8e9683e7255709c75478d6b4dd50c523b7e3dfdaf33a64db700f2","media/tl25.webp":"8676e5612b69d511e1b58faf278daa84a197771a2fe0a642adb3c77ee19fdba7","media/tint/tl25.webp":"5251f172f4c7666580bd6ee05c50f29a7cce5875a439e827eb04cdc16fceb5d0","media/tail25.webp":"007be9956393bad3fded32d6d4cb047b905ba6565a70ee6dbf00672eabd6569f","media/tint/tail25.webp":"d6762ff3dead4fe62211da7bb1dacced6026d54aa441651c803d84c0b8008441","media/tr25.webp":"d4fb22b7211084e9195e5eb6d56d6f250c1ac35cbad5cd67579592f2d10d2b14","media/tint/tr25.webp":"ade4eeb90fa0d54b807f8d49af38f4cf2bfe0e36f20dffc27e7d09b03188e7eb","media/dr25.webp":"f27b5d77eb432bb403a8196be956d8ed335afe6b0f2d719b9492ef1341904b2a","media/tint/dr25.webp":"fe41c635de92627fa430d595bd82c2eb0e87a355625b78456ec78d6d5ce2ddda"};
+   await bounded(Promise.all(Object.entries(checks).map(([k,v])=>verify(k,v))));if(!live())return null;
+   if(ready){const rec=externalRecord(25),entry=buffers[25],selected=prepared.me.model.i===25,base=(selected&&pref.quality>=4?entry.cinema:null)||entry.near||entry.far;
+    const tier=base===entry.cinema?'cinema':base===entry.near?'near':'far';const end=Math.min(loadDeadline,performance.now()+8000);
+    while(live()&&performance.now()<end){externalFor(25,base,entry,!selected,false);if(rec?.tiers[tier]?.colorBuffer&&(!(selected&&pref.quality>=2)||!rec.textureLoading&&rec.v2Plan?.entries.every(e=>e.indices.every(i=>rec.imageTextures?.[i]))))break;await new Promise(r=>setTimeout(r,40))}
+    if(!rec?.tiers[tier]?.colorBuffer||selected&&pref.quality>=2&&(rec.textureLoading||!rec.v2Plan?.entries.every(e=>e.indices.every(i=>rec.imageTextures?.[i]))))throw Error('X5_SOURCE_NOT_READY');
+   }
+  }
   if(!ready){await bounded(Promise.all(ids.flatMap(id=>viewNames.map((name,k)=>assets.image(angles[k][id],'media/'+name+id+'.webp')))));if(!live())return null;warmPlayers(prepared.cars)}else if(prepared.count>0)countdownWorld.warm(prepared);
   finish('起跑畫面已準備');
   prepared.assetsReady=true;prepared.loadingDegraded=degraded;report(degraded?'必要資源已就緒（部分使用相容模型）':holdForRoom?'已載入，等待其他玩家':'載入完成');
