@@ -1,10 +1,10 @@
 {
   "near": {
     "file": "BMW-i8-v6-near.bin",
-    "bytes": 450236,
-    "sha256": "acb634f271ddfbd40e81a85c0510ee5e88e2076a14645f4531889ab5890f5fb3",
-    "vertices": 24117,
-    "triangles": 26802,
+    "bytes": 480140,
+    "sha256": "a545cb1adee37df0f433858f73afea1732eb6535685c1a7d0085d0be0e04cb07",
+    "vertices": 25585,
+    "triangles": 28850,
     "index": "uint16",
     "groups": [
       0,
@@ -55,10 +55,10 @@
   },
   "mid": {
     "file": "BMW-i8-v6-mid.bin",
-    "bytes": 316874,
-    "sha256": "cecd8113189193d37e0ffc3e8a5d576b7e2eedb5b67f6388cfeaf5f81e8c95ed",
-    "vertices": 17548,
-    "triangles": 17713,
+    "bytes": 331184,
+    "sha256": "e346e038f1ad8a232e31886f28c86b7ee10a698ba596938d3f8e9ba64b86a934",
+    "vertices": 18225,
+    "triangles": 18744,
     "index": "uint16",
     "groups": [
       0,
@@ -109,10 +109,10 @@
   },
   "far": {
     "file": "BMW-i8-v6-far.bin",
-    "bytes": 252968,
-    "sha256": "7e1cc1072ed1c14b4a844b2ccd89a835488bb29d51417aa8f0d79dac8e054b6d",
-    "vertices": 14176,
-    "triangles": 13806,
+    "bytes": 264332,
+    "sha256": "eb3c0b3cee33a7cfcd97b1a5f710989b0c952937f984cb1fd286320b6a8319cc",
+    "vertices": 14690,
+    "triangles": 14672,
     "index": "uint16",
     "groups": [
       0,

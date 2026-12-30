@@ -250,7 +250,7 @@ def build_obj_from_grid(name, grid, mat, smooth=True, mirror_x=True, flip=False)
         for p in me.polygons:
             p.use_smooth = True
     bm = bmesh.new(); bm.from_mesh(ob.data)
-    bmesh.ops.remove_doubles(bm, verts=list(bm.verts), dist=1e-4)
+    bmesh.ops.remove_doubles(bm, verts=list(bm.verts), dist=5e-5)
     bad = [f for f in bm.faces if len(f.verts) < 3 or f.calc_area() < 1e-8]
     if bad:
         bmesh.ops.delete(bm, geom=bad, context='FACES')
@@ -291,7 +291,7 @@ def build_closed_tube_strip(name, rings, mat, smooth=True, mirror_x=True, cap_en
         for p in me.polygons:
             p.use_smooth = True
     bm = bmesh.new(); bm.from_mesh(ob.data)
-    bmesh.ops.remove_doubles(bm, verts=list(bm.verts), dist=1e-4)
+    bmesh.ops.remove_doubles(bm, verts=list(bm.verts), dist=5e-5)
     bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
     bm.to_mesh(ob.data); bm.free(); ob.data.update()
     return ob
@@ -312,7 +312,7 @@ def weld_and_smooth_main_shell(name, obs, mat):
 
     bm = bmesh.new()
     bm.from_mesh(ob.data)
-    bmesh.ops.remove_doubles(bm, verts=list(bm.verts), dist=3.0e-3)
+    bmesh.ops.remove_doubles(bm, verts=list(bm.verts), dist=5e-5)
     bad = [f for f in bm.faces if len(f.verts) < 3 or f.calc_area() < 1e-8]
     if bad:
         bmesh.ops.delete(bm, geom=bad, context='FACES')
@@ -735,31 +735,56 @@ def build_side_accents_and_handles(mats, lod_scale=1.0):
 # 4. Floating C-Pillar Buttress Wings & Open Aero Channels
 # ---------------------------------------------------------------------------
 def build_floating_buttress(mats, lod_scale=1.0):
-    nb = max(12, int(round(20 * lod_scale)))
+    """Floating C-pillar wing. The rear third stays a thick blade and continues
+    rearward as a brow above the outer taillight, instead of flattening onto the deck."""
+    nb = max(18, int(round(32 * lod_scale)))
     rings = []
+    y_end = 2.205
     for i in range(nb + 1):
         u = i / nb
-        y = 0.68 + (2.18 - 0.68) * u
-        z_top = roof_z(y) * (1.0 - 0.35 * u) + (belt_z(y) + 0.032) * (0.35 * u)
-        max_x = side_x_profile(y, belt_z(y)) - 0.025
-        x_out = min(0.545 + 0.315 * smoothstep(0.0, 0.72, u) - 0.060 * smoothstep(0.72, 1.0, u), max_x)
-        chord = 0.130 + 0.035 * math.sin(u * math.pi) - 0.040 * u
-        thick = 0.036 - 0.012 * u
+        y = 0.68 + (y_end - 0.68) * u
+        # Front and mid wing: same rise as the earlier outboard path, evaluated by y.
+        u_ref = min(1.0, (y - 0.68) / (2.05 - 0.68))
+        z_top = roof_z(y) * (1.0 - 0.35 * u_ref) + (belt_z(y) + 0.032) * (0.35 * u_ref)
+        max_x = side_x_profile(min(y, 2.05), belt_z(min(y, 2.05))) - 0.025
+        x_out = min(0.545 + 0.315 * smoothstep(0.0, 0.72, u_ref) - 0.020 * smoothstep(0.72, 1.0, u_ref), max_x)
+        chord = 0.130 + 0.035 * math.sin(u_ref * math.pi) - 0.020 * u_ref
+        thick = 0.036 - 0.012 * u_ref
+        brow = smoothstep(1.70, 2.205, y)
+        # Follow the rear shoulder, then sweep inward so the trailing blade
+        # becomes a brow across the top of the outer taillight.
+        x_shoulder = interp1d(y, [1.70, 1.90, 2.05, 2.14, 2.205], [0.850, 0.843, 0.830, 0.808, 0.778])
+        x_out = x_out * (1.0 - brow) + x_shoulder * brow
+        chord_brow = interp1d(y, [1.70, 1.92, 2.08, 2.205], [0.148, 0.188, 0.228, 0.236])
+        chord = chord + brow * (chord_brow - chord)
+        # Drop gently toward the lamp while staying above the deck crown.
+        z_brow = interp1d(y, [1.70, 1.92, 2.08, 2.205], [1.000, 0.984, 0.964, 0.942])
+        z_top = z_top * (1.0 - brow) + z_brow * brow
+        thick = thick * (1.0 - brow) + 0.034 * brow
+        # Thin only the last few centimetres so the end cap is a short lip.
+        # Do not rake the ring: a Y offset twists the trailing edge into a hook.
+        tip = smoothstep(2.05, 2.205, y)
+        chord = chord * (1.0 - 0.86 * tip)
+        thick = thick * (1.0 - 0.82 * tip)
         rings.append([
-            (x_out, y, z_top), (x_out - chord*0.45, y, z_top + 0.008),
-            (x_out - chord, y, z_top - 0.006), (x_out - chord*0.85, y, z_top - thick),
-            (x_out - chord*0.30, y, z_top - thick*0.90), (x_out - 0.006, y, z_top - thick*0.45),
+            (x_out, y, z_top),
+            (x_out - chord * 0.45, y, z_top + 0.006),
+            (x_out - chord, y, z_top - 0.003),
+            (x_out - chord * 0.88, y, z_top - thick),
+            (x_out - chord * 0.32, y, z_top - thick * 0.92),
+            (x_out - 0.006, y, z_top - thick * 0.45),
         ])
     ob_wing = build_closed_tube_strip("V6_BODY_FlyingButtress_Wing", rings, mats['Ionic silver white'], smooth=True, mirror_x=True, cap_ends=True)
 
     ch_g = []
     for i in range(nb + 1):
         u = i / nb
-        y = 0.85 + (2.08 - 0.85) * u
+        y = 0.85 + (2.16 - 0.85) * u
         x_in = cabin_base_half_w(y) - 0.02; x_out = side_x_profile(y, belt_z(y))
         z_out = belt_z(y); z_in = z_out - 0.055 * math.sin(u * math.pi) - 0.018
         ch_g.append([(x_in, y, z_in), (0.5*(x_in+x_out), y, z_in - 0.016), (x_out, y, z_out)])
     ob_ch = build_obj_from_grid("V6_BODY_Buttress_AeroChannel", ch_g, mats['Satin exposed carbon'], smooth=True, mirror_x=True, flip=True)
+
     return [ob_wing, ob_ch]
 
 
@@ -779,7 +804,7 @@ def build_rear_fascia_and_diffuser(mats, lod_scale=1.0):
         xw = min(0.88, side_x_profile(y, belt_z(y)))
         z_c = 0.955 - 0.085 * u; z_e = belt_z(y)
         deck_g.append([(xw*(j/7.0), y, z_c*(1-(j/7.0)**2) + z_e*((j/7.0)**2)) for j in range(8)])
-    obs.append(build_obj_from_grid("V6_BODY_Rear_DeckLid", deck_g, mats['Satin exposed carbon'], smooth=True, mirror_x=True, flip=True))
+    obs.append(build_obj_from_grid("V6_BODY_Rear_DeckLid", deck_g, mats['Ionic silver white'], smooth=True, mirror_x=True, flip=True))
 
     # Full-width Black-Belt Central Rear Fascia WITH 3D recessed taillight cavities!
     rear_black = []
@@ -796,7 +821,7 @@ def build_rear_fascia_and_diffuser(mats, lod_scale=1.0):
             y = rear_wrap_y_sculpted(x, z)
             col.append((x, y, z))
         rear_black.append(col)
-    obs.append(build_obj_from_grid("V6_BODY_RearFascia_BlackCenter", rear_black, mats['Satin exposed carbon'], smooth=True, mirror_x=True, flip=True))
+    obs.append(build_obj_from_grid("V6_BODY_RearFascia_BlackCenter", rear_black, mats['Ionic silver white'], smooth=True, mirror_x=True, flip=True))
 
     # Rear BMW Roundel Badge Seat (X=0, Y=2.33, Z=0.775)
     nr_b = 14; r_b = 0.042
@@ -828,28 +853,54 @@ def build_rear_fascia_and_diffuser(mats, lod_scale=1.0):
     obs.append(build_obj_from_grid("V6_BODY_Taillight_ULedUpper", tl_up, mats['Brake & rear light'], smooth=True, mirror_x=True, flip=True))
     obs.append(build_obj_from_grid("V6_BODY_Taillight_OuterLens", tl_lens, mats['Dark laminated glass'], smooth=True, mirror_x=True, flip=True))
 
-    # Rear Electric Blue C-Brackets (flush on rear_wrap_y_base!)
-    c_xz = [(0.42, 0.325), (0.64, 0.365), (0.74, 0.435), (0.76, 0.545), (0.73, 0.655), (0.64, 0.705), (0.46, 0.710)]
-    c_rings = []
-    for x, z in c_xz:
-        yc = rear_wrap_y_base(x, z) + 0.006
-        c_rings.append([(x-0.016, yc+0.006, z-0.014), (x+0.016, yc+0.006, z-0.014),
-                        (x+0.016, yc-0.008, z+0.014), (x-0.016, yc-0.008, z+0.014)])
-    obs.append(build_closed_tube_strip("V6_BODY_Rear_BlueCBracket", c_rings, mats['Electric blue accent'], smooth=True, mirror_x=True, cap_ends=True))
+    # Rear Electric Blue layered U-trim: upper arm beneath the taillight, rounded outer
+    # corner, lower arm sweeping inward and down toward the diffuser (real i8 layout).
+    def bez(p0, p1, p2, p3, n):
+        out = []
+        for k in range(n + 1):
+            t = k / n
+            x = (1-t)**3*p0[0] + 3*(1-t)**2*t*p1[0] + 3*(1-t)*t*t*p2[0] + t**3*p3[0]
+            z = (1-t)**3*p0[1] + 3*(1-t)**2*t*p1[1] + 3*(1-t)*t*t*p2[1] + t**3*p3[1]
+            out.append((x, z))
+        return out
+    nu_b = max(8, int(round(12 * lod_scale)))
+    upper = bez((0.47, 0.705), (0.62, 0.700), (0.75, 0.690), (0.775, 0.600), nu_b)
+    outer = bez((0.775, 0.600), (0.790, 0.520), (0.775, 0.440), (0.720, 0.385), nu_b)[1:]
+    lower = bez((0.720, 0.385), (0.640, 0.310), (0.520, 0.250), (0.400, 0.205), nu_b)[1:]
+    path = upper + outer + lower
+    for layer, (half_w, proud) in enumerate(((0.015, 0.006), (0.006, 0.010))):
+        rings = []
+        for x, z in path:
+            yc = rear_wrap_y_base(x, z)
+            rings.append([(x - half_w, yc + proud, z - half_w), (x + half_w, yc + proud, z - half_w),
+                          (x + half_w, yc + proud - 0.010, z + half_w), (x - half_w, yc + proud - 0.010, z + half_w)])
+        nm = "V6_BODY_Rear_BlueUTrim" if layer == 0 else "V6_BODY_Rear_BlueUTrim_Inner"
+        obs.append(build_closed_tube_strip(nm, rings, mats['Electric blue accent'], smooth=True, mirror_x=True, cap_ends=True))
 
     # Diffuser & Strakes
     nd = max(6, int(round(10 * lod_scale)))
     diff_g = [[(0.68*(i/nd), 1.82, 0.145), (0.68*(i/nd), 2.08, 0.195), (0.68*(i/nd), rear_wrap_y_base(0.68*(i/nd), 0.285), 0.285)] for i in range(nd + 1)]
     obs.append(build_obj_from_grid("V6_BODY_Rear_Diffuser", diff_g, mats['Recessed intake'], smooth=False, mirror_x=True))
-    for fi, fx in enumerate((0.18, 0.38, 0.56)):
-        y_end = rear_wrap_y_base(fx, 0.26)
-        fin_g = [
-            [(fx - 0.008, 1.88, 0.155), (fx - 0.008, y_end, 0.275)],
-            [(fx + 0.008, 1.88, 0.155), (fx + 0.008, y_end, 0.275)],
-            [(fx + 0.008, 1.88, 0.130), (fx + 0.008, y_end, 0.220)],
-            [(fx - 0.008, 1.88, 0.130), (fx - 0.008, y_end, 0.220)],
-        ]
-        obs.append(build_obj_from_grid(f"V6_BODY_DiffuserFin_{fi}", fin_g, mats['Satin exposed carbon'], smooth=False, mirror_x=True))
+    # Diffuser strakes removed: even recessed, the vertical plates read as
+    # stair-stepped blocks under the bumper from rear 3/4. The diffuser stays a smooth lower band.
+
+    # Body-color lower valance. The diffuser is a downward-facing ramp, so from
+    # the rear it reads as a wide black slab. This skirt continues the silver
+    # bumper down over that ramp and closes the square black wheelhouse corners.
+    nvx = max(12, int(round(20 * lod_scale)))
+    val_g = []
+    for i in range(nvx + 1):
+        u = i / nvx
+        x = 0.875 * u
+        z_top = 0.312 - 0.070 * smoothstep(0.42, 1.0, u)
+        z_bot = 0.172 - 0.018 * smoothstep(0.62, 1.0, u)
+        col = []
+        for tz, proud in ((0.0, -0.006), (0.48, -0.008), (1.0, -0.016)):
+            z = z_top * (1.0 - tz) + z_bot * tz
+            y = min(2.342, rear_wrap_y_base(min(x, 0.92), z) + proud)
+            col.append((x, y, z))
+        val_g.append(col)
+    obs.append(build_obj_from_grid("V6_BODY_Rear_LowerValance", val_g, mats['Ionic silver white'], smooth=True, mirror_x=True, flip=True))
     return obs
 
 
@@ -858,8 +909,8 @@ def build_rear_fascia_and_diffuser(mats, lod_scale=1.0):
 # ---------------------------------------------------------------------------
 def build_undertray_and_mirrors(mats, lod_scale=1.0):
     obs = []
-    u_ys = [-2.25, -1.95, -1.80, -1.00, -0.85, 0.00, 0.85, 1.00, 1.80, 1.95, 2.20]
-    u_xs = [ 0.45,  0.46,  0.46,  0.46,  0.78, 0.78, 0.78, 0.48, 0.48, 0.52, 0.48]
+    u_ys = [-2.25, -1.95, -1.80, -1.00, -0.85, 0.00, 0.85, 1.00, 1.80, 1.90]
+    u_xs = [ 0.45,  0.46,  0.46,  0.46,  0.78, 0.78, 0.78, 0.48, 0.48, 0.50]
     obs.append(build_obj_from_grid("V6_BODY_Undertray", [[(0.0, y, bot_z(y)), (xw, y, bot_z(y))] for y, xw in zip(u_ys, u_xs)], mats['Satin exposed carbon'], smooth=False, mirror_x=True))
 
     # Dual-post aerodynamic mirror stalks (upper & lower carbon struts anchored cleanly on door shoulder!)

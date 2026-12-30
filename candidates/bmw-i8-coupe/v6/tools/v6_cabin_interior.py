@@ -40,6 +40,9 @@ def build_production_cabin(mats, lod_name='near'):
             # Twin subtle aerodynamic domes peaking around v=0.52 (|X|~0.28 m), shallow center valley at v=0
             bubble = 0.007 * env_y * math.exp(-((v - 0.50) / 0.24) ** 2) - 0.004 * env_y * math.exp(-(v / 0.20) ** 2)
             z = min(1.2928, zr - 0.022 * (v * v) + bubble)
+            # Rear glass starts at Y=1.02 and the roof ends at Y=1.05. Drop the
+            # overlapped roof band so the two surfaces are not coplanar (<2 mm).
+            z -= 0.0032 * smoothstep(1.005, 1.030, y)
             col.append((x, y, z))
         roof_g.append(col)
     obs.append(build_obj_from_grid("V6_CABIN_DoubleBubbleRoof", roof_g, mats['Satin exposed carbon'], smooth=True, mirror_x=True, flip=True))
@@ -84,8 +87,45 @@ def build_production_cabin(mats, lod_name='near'):
                (0.76*(j/8.0), -0.96 + 0.05*(j/8.0)**2, 0.908 - 0.015*(j/8.0)**2)] for j in range(9)]
     obs.append(build_obj_from_grid("V6_CABIN_WindshieldCowlTrim", cowl_g, mats['Satin exposed carbon'], smooth=True, mirror_x=True, flip=True))
     if lod_name != 'far':
+        # The old flat strips crossed the curved windshield and sat nearly
+        # parallel to it, which z-fights. Rebuild each blade on the glass and
+        # offset it >= 2.5 mm along the outward normal.
+        from mathutils import Vector
+        from mathutils.bvhtree import BVHTree
+        glass = next(o for o in obs if o.name == 'V6_CABIN_WindshieldGlass')
+        mw = glass.matrix_world
+        gverts = [mw @ v.co for v in glass.data.vertices]
+        glass.data.calc_loop_triangles()
+        gtris = []
+        gidx = []
+        for t in glass.data.loop_triangles:
+            pts = [gverts[i] for i in t.vertices]
+            n = (pts[1] - pts[0]).cross(pts[2] - pts[0])
+            if n.length > 1e-12:
+                n.normalize()
+            if n.y > 0:
+                n = -n
+            gtris.append(n)
+            gidx.append(tuple(t.vertices))
+        gtree = BVHTree.FromPolygons([tuple(v) for v in gverts], gidx, all_triangles=True)
+
+        def lift_off_glass(pt, gap=0.0028):
+            loc, nor, idx, dist = gtree.find_nearest(Vector(pt))
+            q = loc + gtris[idx] * gap
+            return (q.x, q.y, q.z)
+
         for wi, (x0, x1) in enumerate([(0.02, 0.56), (-0.54, -0.02)]):
-            w_g = [[(x0, -0.975, 0.916), (x0, -0.962, 0.922)], [(x1, -0.945, 0.914), (x1, -0.932, 0.920)]]
+            # Subdivide along the blade so the chord cannot sag through the curved glass.
+            nseg = 8
+            w_g = []
+            for k in range(nseg + 1):
+                t = k / nseg
+                x = x0 + (x1 - x0) * t
+                ya = -0.975 + (-0.945 - (-0.975)) * t
+                yb = -0.962 + (-0.932 - (-0.962)) * t
+                za = 0.916 + (0.914 - 0.916) * t
+                zb = 0.922 + (0.920 - 0.922) * t
+                w_g.append([lift_off_glass((x, ya, za)), lift_off_glass((x, yb, zb))])
             obs.append(build_obj_from_grid(f"V6_CABIN_Wiper_{wi}", w_g, mats['Recessed intake'], smooth=False, mirror_x=False, flip=True))
 
     # 4. Separated Side Greenhouse: Front Door Glass + B-Pillar + Hofmeister-Kink Quarter Window + Black Window Trim!
@@ -141,7 +181,7 @@ def build_production_cabin(mats, lod_name='near'):
         y = -0.98 + (1.12 - (-0.98)) * u
         x_u, _, z_u = side_glass_pt(y, 0.98)
         x_u2, _, z_u2 = side_glass_pt(y, 0.92)
-        trim_up.append([(x_u + 0.006, y, z_u + 0.005), (x_u2 + 0.006, y, z_u2)])
+        trim_up.append([(x_u + 0.0085, y, z_u + 0.005), (x_u2 + 0.0085, y, z_u2)])
         x_l, _, z_l = side_glass_pt(y, 0.0)
         x_l2, _, z_l2 = side_glass_pt(y, 0.07)
         trim_lo.append([(x_l + 0.007, y, z_l - 0.004), (x_l2 + 0.007, y, z_l2)])
@@ -158,7 +198,15 @@ def build_production_cabin(mats, lod_name='near'):
     obs.append(build_closed_tube_strip("V6_CABIN_HofmeisterTrim", hk_rings, mats['Satin exposed carbon'], smooth=True, mirror_x=True, cap_ends=True))
 
     # Rear C-pillar inner structural panel behind quarter window (closes greenhouse cleanly to Y=+1.85)
-    c_fill = [[side_glass_pt(0.98 + (1.85 - 0.98)*(i/8.0), j/4.0) for j in range(5)] for i in range(9)]
+    # Same side-glass surface as the quarter window near Y=0.98. Inset the inner
+    # panel so it sits >= 2 mm inboard and cannot z-fight the glass.
+    c_fill = []
+    for i in range(9):
+        col = []
+        for j in range(5):
+            x, y, z = side_glass_pt(0.98 + (1.85 - 0.98)*(i/8.0), j/4.0)
+            col.append((x - 0.0035, y, z))
+        c_fill.append(col)
     obs.append(build_obj_from_grid("V6_CABIN_CPillarInnerPanel", c_fill, mats['Satin exposed carbon'], smooth=True, mirror_x=True))
 
     # 5. Fastback Rear Glass Hatch + Stepped Black-Glass Engine Louvers & Cooling Vents (階梯式黑玻璃百葉與散熱柵!)
@@ -171,26 +219,49 @@ def build_production_cabin(mats, lod_name='near'):
         rg_g.append([(wr*(j/nx), y, zr - 0.018*(j/nx)**2) for j in range(nx + 1)])
     obs.append(build_obj_from_grid("V6_CABIN_RearGlassHatch", rg_g, mats['Dark laminated glass'], smooth=True, mirror_x=True, flip=True))
 
-    # 5 Stepped Black-Glass Engine Louvers stepping down the rear deck (Y in [1.10, 1.92])
+    # Dark liner 6 mm under the rear glass, on every LOD. The compare render
+    # draws glass at alpha 0.55, and without this liner the pale windshield and
+    # world show through, so the thin louvers read as wide pale boards.
+    liner = []
+    for i in range(ny // 2 + 1):
+        u = i / (ny // 2)
+        # Start behind the roof rear edge (y=1.05) and stop before the deck,
+        # and inset the sides so the liner does not cross the C-pillar panel.
+        y = 1.056 + (1.972 - 1.056) * u
+        zr, wr = roof_z(y), roof_half_w(y) * 1.01
+        liner.append([(wr * 0.955 * (j / nx), y, zr - 0.018 * (j / nx) ** 2 - 0.006) for j in range(nx + 1)])
+    obs.append(build_obj_from_grid("V6_CABIN_RearGlassLiner", liner, mats['Satin exposed carbon'], smooth=True, mirror_x=True, flip=True))
+
+    # Stepped black-glass louvers integrated into the rear glass: each slat follows the
+    # glass crown, front lip raised ~9 mm, rear edge flush with the glass, ends tapered
+    # and tucked into the glass beside the buttress channel (no floating parallel boards).
+    def glass_z(y, x):
+        wr = roof_half_w(y) * 1.01
+        v = clamp(abs(x) / max(wr, 1e-4), 0.0, 1.0)
+        return roof_z(y) - 0.018 * v * v
     n_louvers = 5
+    nlx = max(10, int(round(16 * lod_scale)))
     for li in range(n_louvers):
-        y0 = 1.12 + li * 0.16
-        y1 = y0 + 0.135
-        # Stepped horizontal blade spanning across the rear glass/engine cover
-        w0 = roof_half_w(y0) * 0.78
-        w1 = roof_half_w(y1) * 0.78
-        z0 = roof_z(y0) + 0.004  # front edge raised slightly for stepped louver look!
-        z1 = roof_z(y1) - 0.004
-        l_rings = []
-        for j in range(7):
-            v = j / 6.0
-            x0, x1 = w0 * v, w1 * v
-            drop = 0.016 * (v * v)
-            l_rings.append([
-                (x0, y0, z0 - drop), (x1, y1, z1 - drop),
-                (x1, y1, z1 - drop - 0.010), (x0, y0, z0 - drop - 0.010),
-            ])
-        obs.append(build_closed_tube_strip(f"V6_CABIN_RearLouver_{li}", l_rings, mats['Satin exposed carbon'], smooth=True, mirror_x=True, cap_ends=True))
+        y0 = 1.12 + li * 0.158
+        hw = min(roof_half_w(y0), roof_half_w(y0 + 0.012)) * 0.86
+        grid = []
+        for j in range(nlx + 1):
+            s = -1.0 + 2.0 * j / nlx
+            edge = smoothstep(0.62, 1.0, abs(s))
+            x = hw * s
+            # Pinch the strip toward its centreline at the ends so it fades into
+            # the glass. Keep front edge ahead of rear edge (no crossed triangles).
+            depth = 0.011 * (1.0 - 0.82 * edge)
+            ya = y0 + 0.022 * edge * edge
+            yb = ya + max(depth, 0.0016)
+            ym = 0.5 * (ya + yb)
+            lift = 0.0004 * (1.0 - edge)
+            # Keep the louver a thin line, but lift it >= 2 mm off the rear glass.
+            zf = glass_z(ya, x) + 0.0027 + lift
+            zm = glass_z(ym, x) + 0.0026 + 0.4 * lift
+            zr_ = glass_z(yb, x) + 0.0025
+            grid.append([(x, ya, zf), (x, ym, zm), (x, yb, zr_)])
+        obs.append(build_obj_from_grid(f"V6_CABIN_RearLouver_{li}", grid, mats['Painted panel gap'], smooth=True, mirror_x=False, flip=True))
 
     # Side Rear Cooling Vent Grilles flanking the rear glass hatch (散熱柵!)
     for side_idx in range(6):
@@ -200,8 +271,9 @@ def build_production_cabin(mats, lod_name='near'):
         x_out = roof_half_w(y0) * 1.02
         z0 = roof_z(y0) - 0.016
         z1 = roof_z(y1) - 0.016
-        vg = [[(x_in, y0, z0 + 0.003), (x_out, y0, z0 - 0.004)],
-              [(x_in, y1, z1 + 0.003), (x_out, y1, z1 - 0.004)]]
+        # Lift the side grilles so they do not sit coplanar with the rear glass.
+        vg = [[(x_in, y0, z0 + 0.0073), (x_out, y0, z0 + 0.0003)],
+              [(x_in, y1, z1 + 0.0073), (x_out, y1, z1 + 0.0003)]]
         obs.append(build_obj_from_grid(f"V6_CABIN_RearCoolingVent_{side_idx}", vg, mats['Recessed intake'], smooth=False, mirror_x=True, flip=True))
 
     return obs

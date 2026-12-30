@@ -1,0 +1,140 @@
+{
+  "note": "Signed distance is along the glass outward normal, sampled at vertices, edge midpoints and triangle centroids. Negative means inboard of the glass. overlap is BVH triangle intersection count.",
+  "units": "mm",
+  "near": {
+    "rear_glass_vs_liner": {
+      "overlap": 0,
+      "dense_signed_mm": [
+        -7.448,
+        -5.535
+      ]
+    },
+    "rear_glass_vs_louvers_dense_signed_mm": [
+      [
+        2.469,
+        3.115
+      ],
+      [
+        2.439,
+        3.085
+      ],
+      [
+        2.341,
+        3.011
+      ],
+      [
+        2.368,
+        3.03
+      ],
+      [
+        2.457,
+        3.081
+      ]
+    ],
+    "rear_glass_vs_vents_dense_signed_mm": [
+      [
+        2.684,
+        3.978
+      ],
+      [
+        2.47,
+        4.048
+      ],
+      [
+        2.574,
+        4.002
+      ],
+      [
+        2.512,
+        3.969
+      ],
+      [
+        2.545,
+        4.095
+      ],
+      [
+        2.608,
+        4.289
+      ]
+    ],
+    "windshield_vs_wipers_dense_signed_mm": [
+      [
+        2.632,
+        2.8
+      ],
+      [
+        2.647,
+        2.8
+      ]
+    ],
+    "windshield_vs_dashboard_overlap": 0,
+    "liner_overlaps_any_object": false
+  },
+  "mid": {
+    "rear_glass_vs_liner": {
+      "overlap": 0,
+      "dense_signed_mm": [
+        -7.33,
+        -5.318
+      ]
+    },
+    "rear_louver_min_outward_mm": 2.262,
+    "rear_vent_min_outward_mm": 2.408,
+    "liner_overlaps_any_object": false
+  },
+  "far": {
+    "rear_glass_vs_liner": {
+      "overlap": 0,
+      "dense_signed_mm": [
+        -7.349,
+        -5.245
+      ]
+    },
+    "rear_louver_min_outward_mm": 2.25,
+    "rear_vent_min_outward_mm": 2.39,
+    "liner_overlaps_any_object": false,
+    "wipers": "omitted on far"
+  },
+  "remaining_frame_intersections_near": [
+    {
+      "pair": "windshield x A-pillar",
+      "overlap_pairs": 86,
+      "coplanar": 0
+    },
+    {
+      "pair": "windshield x upper window trim",
+      "overlap_pairs": 44,
+      "coplanar": 0
+    },
+    {
+      "pair": "windshield x main shell",
+      "overlap_pairs": 36,
+      "coplanar": 0
+    },
+    {
+      "pair": "side window x A-pillar",
+      "overlap_pairs": 58,
+      "coplanar": 0
+    },
+    {
+      "pair": "side window x roof",
+      "overlap_pairs": 2,
+      "coplanar": 0
+    },
+    {
+      "pair": "quarter window x Hofmeister trim",
+      "overlap_pairs": 52,
+      "coplanar": 0
+    },
+    {
+      "pair": "quarter window x flying buttress",
+      "overlap_pairs": 64,
+      "coplanar": 0
+    }
+  ],
+  "side_window_vs_b_pillar_dense_signed_mm": [
+    -0.279,
+    4.511
+  ],
+  "side_window_vs_b_pillar_overlap": 0
+}

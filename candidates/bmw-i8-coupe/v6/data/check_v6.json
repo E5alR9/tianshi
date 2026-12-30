@@ -1,8 +1,8 @@
 [
   {
     "lod": "near",
-    "vertices": 24117,
-    "triangles": 26802,
+    "vertices": 25585,
+    "triangles": 28850,
     "index": "uint16",
     "header": [
       1.4,
@@ -45,8 +45,8 @@
   },
   {
     "lod": "mid",
-    "vertices": 17548,
-    "triangles": 17713,
+    "vertices": 18225,
+    "triangles": 18744,
     "index": "uint16",
     "header": [
       1.4,
@@ -89,8 +89,8 @@
   },
   {
     "lod": "far",
-    "vertices": 14176,
-    "triangles": 13806,
+    "vertices": 14690,
+    "triangles": 14672,
     "index": "uint16",
     "header": [
       1.4,
