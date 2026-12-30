@@ -7,7 +7,8 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/../../.." && pwd)"
-SRC_GLB="${REPO_ROOT}/candidates/bmw-i8-coupe/measure/source/BMW-i8-original-v1-editable.glb"
+PRIV_DIR="${PRIV_DIR:-/workspace/tianshi/private-handoff/bmw-i8-coupe}"
+SRC_GLB="${PRIV_DIR}/v1-source/BMW-i8-original-v1-editable.glb"
 MEAS_DIR="${REPO_ROOT}/candidates/bmw-i8-coupe/measure"
 BLENDER="${BLENDER:-/home/box/.local/bin/blender}"
 PY="${PY:-/usr/bin/python3}"

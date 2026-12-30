@@ -10,13 +10,13 @@
 
 | 檔案 | Bytes | SHA256 |
 | --- | ---: | --- |
-| `candidates/bmw-i8-coupe/v2/out/BMW-i8-v2-near.glb` | 2245500 | `ca22fc1c3c2e69fdf97a9a7d77e4e6914e5ef880ab7e5064d97d158919c07da7` |
+| `/workspace/tianshi/private-handoff/bmw-i8-coupe/v2/BMW-i8-v2-near.glb` | 2245500 | `ca22fc1c3c2e69fdf97a9a7d77e4e6914e5ef880ab7e5064d97d158919c07da7` |
 | `candidates/bmw-i8-coupe/v2/out/BMW-i8-v2-near.bin` | 1290344 | `49f8b7dfe0fd826695cc506450ae42a9ad115fc47815374a3957d17dbc9a9cfc` |
-| `candidates/bmw-i8-coupe/v2/out/BMW-i8-v2-mid.glb` | 1403100 | `3b0cca26d0b5bb28859831fd64092f3b4bba7afc9d9d224652303708dfdf42d3` |
+| `/workspace/tianshi/private-handoff/bmw-i8-coupe/v2/BMW-i8-v2-mid.glb` | 1403100 | `3b0cca26d0b5bb28859831fd64092f3b4bba7afc9d9d224652303708dfdf42d3` |
 | `candidates/bmw-i8-coupe/v2/out/BMW-i8-v2-mid.bin` | 791828 | `a182caf46d03e3cb27b9a580878fc8c8e9cda176b763ddbc12298241a3db7c09` |
-| `candidates/bmw-i8-coupe/v2/out/BMW-i8-v2-far.glb` | 848208 | `5092f4e602eba570a5babb51f6a211a082aeb6d8f4ad6535eec1280769757e27` |
+| `/workspace/tianshi/private-handoff/bmw-i8-coupe/v2/BMW-i8-v2-far.glb` | 848208 | `5092f4e602eba570a5babb51f6a211a082aeb6d8f4ad6535eec1280769757e27` |
 | `candidates/bmw-i8-coupe/v2/out/BMW-i8-v2-far.bin` | 513824 | `5af33d15a80a27254767d72ca2adb259035873694f5f8ff1a278364189629f90` |
-| `candidates/bmw-i8-coupe/v2/out/BMW-i8-v2.blend` | 2054552 | `9386d8e3dc83baa41e6a30e6798baad36d3210a8822f2e5ce208064c587d723d` |
+| `/workspace/tianshi/private-handoff/bmw-i8-coupe/v2/BMW-i8-v2.blend` | 2054552 | `9386d8e3dc83baa41e6a30e6798baad36d3210a8822f2e5ce208064c587d723d` |
 
 `BMW-i8-v2.blend` 低於 100 MB，由 v2 near GLB 匯入 Blender 5.3.1 後直接壓縮存檔，未渲染。它保留 near GLB 的 28 個合併網格物件；分件前的個別板件名稱保留在 `v2/out/<lod>/parts.json`，原始可編輯分件在原始 `.blend`。車牌 role 28 只加入遊戲 `.bin`，GLB 與由此產生的 `.blend` 沒有這兩片車牌。
 
@@ -24,24 +24,24 @@
 
 | 原始檔案 | 說明 | SHA256 |
 | --- | --- | --- |
-| `candidates/bmw-i8-coupe/measure/source/BMW-i8-original-v1.blend` | 原始可編輯 Blender 檔 | `b93788e8a7f58c78677809a9cf910d144603e5f7c88d9e54887042bb583eab86` |
-| `candidates/bmw-i8-coupe/measure/source/BMW-i8-original-v1-editable.glb` | 原始可編輯 GLB；v2 三個 LOD 均由此建立 | `827a4199e729a4e76617267669323adb3e8ba6d86105013fd63b1167f4540898` |
-| `candidates/bmw-i8-coupe/measure/source/BMW-i8-original-v1.glb` | 原始 near GLB | `c9ed4b47a752472227bae7e7b6c40c97e73030df2ad830343f3563d3a9d9a23b` |
-| `candidates/bmw-i8-coupe/measure/source/BMW-i8-original-v1-LOD.glb` | 原始 mid GLB | `d9c16cd0e55a235636c915c49d617b83db433c8d57f7daf9493cfc3ecd96c172` |
-| `candidates/bmw-i8-coupe/measure/source/BMW-i8-original-v1-LOD2.glb` | 原始 far GLB | `0d617cf79e304943f25af06bb533db408b86d0b6821ce175675aca82b07fa25b` |
+| `/workspace/tianshi/private-handoff/bmw-i8-coupe/v1-source/BMW-i8-original-v1.blend` | 原始可編輯 Blender 檔 | `b93788e8a7f58c78677809a9cf910d144603e5f7c88d9e54887042bb583eab86` |
+| `/workspace/tianshi/private-handoff/bmw-i8-coupe/v1-source/BMW-i8-original-v1-editable.glb` | 原始可編輯 GLB；v2 三個 LOD 均由此建立 | `827a4199e729a4e76617267669323adb3e8ba6d86105013fd63b1167f4540898` |
+| `/workspace/tianshi/private-handoff/bmw-i8-coupe/v1-source/BMW-i8-original-v1.glb` | 原始 near GLB | `c9ed4b47a752472227bae7e7b6c40c97e73030df2ad830343f3563d3a9d9a23b` |
+| `/workspace/tianshi/private-handoff/bmw-i8-coupe/v1-source/BMW-i8-original-v1-LOD.glb` | 原始 mid GLB | `d9c16cd0e55a235636c915c49d617b83db433c8d57f7daf9493cfc3ecd96c172` |
+| `/workspace/tianshi/private-handoff/bmw-i8-coupe/v1-source/BMW-i8-original-v1-LOD2.glb` | 原始 far GLB | `0d617cf79e304943f25af06bb533db408b86d0b6821ce175675aca82b07fa25b` |
 
-原始檔的建模座標依交接 README：X 為縱向（車頭 `−X`），Y 為橫向，Z 朝上，單位公尺；v2 已繞 Z 軸轉 +90°。原始建置腳本為 `candidates/bmw-i8-coupe/measure/source/build_i8.py`；v2 建置與 `.bin` 匯出分別為 `candidates/bmw-i8-coupe/v2/tools/build_v2.py`、`export_bin.py`（同目錄）。
+原始檔的建模座標依交接 README：X 為縱向（車頭 `−X`），Y 為橫向，Z 朝上，單位公尺；v2 已繞 Z 軸轉 +90°。原始建置腳本為 `/workspace/tianshi/private-handoff/bmw-i8-coupe/v1-source/build_i8.py`；v2 建置與 `.bin` 匯出分別為 `candidates/bmw-i8-coupe/v2/tools/build_v2.py`、`export_bin.py`（同目錄）。
 
 ## 2. 原始來源與授權
 
 - 來源：GPT 在 Slack #ai 提供的 `i8-Coupe-original-Grok-handoff.zip`，SHA256 `c87acef857c33eb39e2a218b2338e822fb09c8a2bfc4a41338d14be3f657b60a`。Google Drive 的 `04_Original-BMW-classic-and-i8_5-models.zip`（SHA256 `5830c62e550f73b2b1bbef61697427ee9e1d94e7161e10dadcdbc19bbc553d0d`）用作對照；兩邊上列原始模型檔 SHA256 相同。
-- 說明文件：[measure/source/README.md](../measure/source/README.md)，與交接包內 README.md 內容相同。
+- 說明文件：`/workspace/tianshi/private-handoff/bmw-i8-coupe/v1-source/README-source.md`，與交接包內 README.md 內容相同。
 - 交接檔標示為 **私人原型（Private prototype only）**，標題為 “BMW i8 2014 — original private mesh candidate (revision 2)”。README 稱其為在 Blender 以手工數學方式建立的原創幾何，沒有第三方素材、貼圖或標誌。
 - README 寫明：這是受量產車啟發的近似模型，**不是原廠 CAD，也不是取得授權的製造商資產**；尚未整合進遊戲、未發布，且不主張對 BMW 車輛外觀擁有商業使用權（“No game integration, no publication, no claim of commercial-use rights to BMW vehicle appearance.”）。
 - 同一份 README 稱其為 “a private original geometry base, NOT a finished or deployable vehicle”，並要求 “Do not publish without separate review.”。Drive 04 的 `MANIFEST.json` 標示 “Private backup only; original authored candidate model bases, not published or OEM licensed replicas.”。
 - **授權：未知，需 Dot/E5 確認。** 查閱的交接包與說明文件未附授權條款或授權檔，具體作者／權利人也未具名。
 - 未使用 `09_Licensed-Artec-BMW-i8-Roadster-rigged.zip`（車型為 Roadster）。
-- 上列壓縮包的本機副本位於工作目錄的 `handoff/`，未納入 Git；所需原始模型已保存在 `candidates/bmw-i8-coupe/measure/source/`。
+- 上列壓縮包的本機副本位於工作目錄的 `handoff/`，未納入 Git；所需原始模型已保存在 `/workspace/tianshi/private-handoff/bmw-i8-coupe/v1-source/`。
 
 ## 3. 零件名稱表
 

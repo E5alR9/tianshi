@@ -4,19 +4,19 @@
 - 車隊 ID：待分配。
 - 範圍：只做外觀。穿模、輪組掃掠、碰撞、LOD 效能與正式發布交給 Dot，本版沒有跑這些。
 - 座標系：引擎慣例 +X 駕駛左、−Y 前方、+Z 上。
-- 來源：`candidates/bmw-i8-coupe/measure/source/BMW-i8-original-v1-editable.glb`（私人原檔，公開授權未確認）。v2 已把 .blend／GLB 放在這個候選分支，v3 沿用同樣做法。
+- 來源：`/workspace/tianshi/private-handoff/bmw-i8-coupe/v1-source/BMW-i8-original-v1-editable.glb`（私人原檔，公開授權未確認）。依 ACCEPTANCE.md「私人原檔的交接」規則，.blend 與 GLB 皆存放在 `/workspace/tianshi/private-handoff/bmw-i8-coupe/`，不放公開 repo。
 
 ## 1. 檔案與 SHA256
 
 | 檔案 | SHA256 |
 |---|---|
-| out/BMW-i8-v3-near.glb | d63ba6cb788c78fe5a7df90d0d8508f46e37b6f4bdeb2e7633964908d780a451 |
-| out/BMW-i8-v3-mid.glb | 3e521cbe11ded3c138cfc73e4c2d5e185a7b949337d317868ce295965f55b5b3 |
-| out/BMW-i8-v3-far.glb | f9691ecf7d100269d3ec74e63e11001f6b431b26f97e5fe782ad58159d16328c |
+| /workspace/tianshi/private-handoff/bmw-i8-coupe/v3/BMW-i8-v3-near.glb | d63ba6cb788c78fe5a7df90d0d8508f46e37b6f4bdeb2e7633964908d780a451 |
+| /workspace/tianshi/private-handoff/bmw-i8-coupe/v3/BMW-i8-v3-mid.glb | 3e521cbe11ded3c138cfc73e4c2d5e185a7b949337d317868ce295965f55b5b3 |
+| /workspace/tianshi/private-handoff/bmw-i8-coupe/v3/BMW-i8-v3-far.glb | f9691ecf7d100269d3ec74e63e11001f6b431b26f97e5fe782ad58159d16328c |
 | out/BMW-i8-v3-near.bin | 934dcbeaa089f6162ae9d9a90c7fef7250db365415a8f9c31301b20aab6cbf86 |
 | out/BMW-i8-v3-mid.bin | 19827eab5d8e47750dcd1b44c9c1ceaf2b6d852aa24f6f1668406dce68c60c86 |
 | out/BMW-i8-v3-far.bin | 63a2bed24a0e6a6e5d0f7c95d70f9228f987e989793abb49a9d54935191636d2 |
-| out/BMW-i8-v3.blend | 1281f8eddc8f81521be3e6497fa83d94c4e5be6da3377571755455894414b2ab |
+| /workspace/tianshi/private-handoff/bmw-i8-coupe/v3/BMW-i8-v3.blend | 1281f8eddc8f81521be3e6497fa83d94c4e5be6da3377571755455894414b2ab |
 | out/near/parts.json | 5d83c5189e112064c531d29765a70416f7697aba291d22604cd27c4a0d7824ba |
 | out/mid/parts.json | 252fdf2a8204d967ddee9a0c448f723fb6ee529675c9708f8cf9cea6b1b96fe6 |
 | out/far/parts.json | eb274cd5cc391847f543bb97332030a504fae29e2e5db118100e9e79f83d9d65 |

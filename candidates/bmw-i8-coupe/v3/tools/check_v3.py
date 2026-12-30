@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 
 V3 = Path(sys.argv[1]).resolve()
+GLB_DIR = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else Path('/workspace/tianshi/private-handoff/bmw-i8-coupe/v3')
 ok = True
 def fail(msg):
     global ok
@@ -20,7 +21,7 @@ def glb_json(p):
 
 print('[check_v3] GLB open + PBR')
 for lod in ('near', 'mid', 'far'):
-    j = glb_json(V3 / 'out' / f'BMW-i8-v3-{lod}.glb')
+    j = glb_json(GLB_DIR / f'BMW-i8-v3-{lod}.glb')
     mats = j.get('materials', [])
     pbr = sum(1 for m in mats if 'pbrMetallicRoughness' in m)
     meshes = len(j.get('meshes', []))

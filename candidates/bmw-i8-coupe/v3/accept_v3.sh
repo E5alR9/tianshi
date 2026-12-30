@@ -6,7 +6,8 @@
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/../../.." && pwd)"
-SRC_GLB="${REPO_ROOT}/candidates/bmw-i8-coupe/measure/source/BMW-i8-original-v1-editable.glb"
+PRIV_DIR="${PRIV_DIR:-/workspace/tianshi/private-handoff/bmw-i8-coupe}"
+SRC_GLB="${PRIV_DIR}/v1-source/BMW-i8-original-v1-editable.glb"
 BLENDER="${BLENDER:-/home/box/.local/bin/blender}"
 PY="${PY:-/usr/bin/python3}"
 VERIFY_DIR="${1:-$(mktemp -d /tmp/i8-v3-accept-XXXXXX)}"
@@ -23,7 +24,8 @@ echo "[accept_v3] 2/3 Exporting near/mid/far .bin ..."
 
 echo "[accept_v3] SHA256 parity vs delivered v3/out/ ..."
 for f in BMW-i8-v3-near.glb BMW-i8-v3-mid.glb BMW-i8-v3-far.glb BMW-i8-v3-near.bin BMW-i8-v3-mid.bin BMW-i8-v3-far.bin; do
-  h_del="$(sha256sum "${SCRIPT_DIR}/out/${f}" | awk '{print $1}')"
+  if [[ "${f}" == *.glb ]]; then del_path="${PRIV_DIR}/v3/${f}"; else del_path="${SCRIPT_DIR}/out/${f}"; fi
+  h_del="$(sha256sum "${del_path}" | awk '{print $1}')"
   h_new="$(sha256sum "${VERIFY_DIR}/out/${f}" | awk '{print $1}')"
   if [[ "${h_del}" != "${h_new}" ]]; then
     echo "FAIL: SHA256 mismatch for ${f}: delivered=${h_del} rebuilt=${h_new}" >&2
@@ -33,5 +35,5 @@ for f in BMW-i8-v3-near.glb BMW-i8-v3-mid.glb BMW-i8-v3-far.glb BMW-i8-v3-near.b
 done
 
 echo "[accept_v3] 3/3 Minimal checks on delivered files ..."
-"${PY}" "${SCRIPT_DIR}/tools/check_v3.py" "${SCRIPT_DIR}"
+"${PY}" "${SCRIPT_DIR}/tools/check_v3.py" "${SCRIPT_DIR}" "${PRIV_DIR}/v3"
 echo "[accept_v3] ALL MINIMAL CHECKS PASSED."
