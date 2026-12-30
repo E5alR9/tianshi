@@ -11,14 +11,14 @@ from build_f40 import ROOT, REPO, decode, positions
 
 OUT = ROOT / 'renders'
 OUT.mkdir(exist_ok=True)
-M1_TMP = Path('/tmp/f40m1')
-M1_TMP.mkdir(exist_ok=True)
+M2_TMP = Path('/tmp/f40m2')
+M2_TMP.mkdir(exist_ok=True)
 
 # 取出 2c1d2e1 (M1) 的 car16.bin 與 far16.bin 做同鏡頭三方對照
 for fname in ('car16.bin', 'far16.bin'):
-    dst = M1_TMP / fname
+    dst = M2_TMP / fname
     if not dst.exists():
-        raw = subprocess.check_output(['git', '-C', str(REPO), 'show', f'2c1d2e1:candidates/f40/media/{fname}'])
+        raw = subprocess.check_output(['git', '-C', str(REPO), 'show', f'5e38ddc:candidates/f40/media/{fname}'])
         dst.write_bytes(raw)
 
 ROLE_COLORS = {
@@ -156,11 +156,11 @@ def make_triple(im0, im1, im2, t0, t1, t2, out_path: Path):
 
 # 載入 6f4e82f (orig)、2c1d2e1 (M1)、M2
 bn = load_mesh(ROOT / 'baseline/f40_near.bin')
-m1n = load_mesh(M1_TMP / 'car16.bin')
-m2n = load_mesh(ROOT / 'media/car16.bin')
+m2_prev_n = load_mesh(M2_TMP / 'car16.bin')
+m3n = load_mesh(ROOT / 'media/car16.bin')
 bf = load_mesh(ROOT / 'baseline/f40_far.bin')
-m1f = load_mesh(M1_TMP / 'far16.bin')
-m2f = load_mesh(ROOT / 'media/far16.bin')
+m2_prev_f = load_mesh(M2_TMP / 'far16.bin')
+m3f = load_mesh(ROOT / 'media/far16.bin')
 
 # 1) 同鏡頭同光三方對照圖
 for view, fname in [
@@ -171,21 +171,21 @@ for view, fname in [
     ('rear34',  'compare_rear34.png'),
 ]:
     i0 = rasterize(*bn, view)
-    i1 = rasterize(*m1n, view)
-    i2 = rasterize(*m2n, view)
+    i1 = rasterize(*m2_prev_n, view)
+    i2 = rasterize(*m3n, view)
     make_triple(i0, i1, i2,
                 f'ORIG 6f4e82f ({view})',
-                f'M1 2c1d2e1 ({view})',
-                f'M2 REFINED ({view}) 4358x1970x1123mm',
+                f'M2 5e38ddc ({view})',
+                f'M3 REFINED ({view}) 4358x1970x1123mm',
                 OUT / fname)
 
 i0f = rasterize(*bf, 'front34')
-i1f = rasterize(*m1f, 'front34')
-i2f = rasterize(*m2f, 'front34')
+i1f = rasterize(*m2_prev_f, 'front34')
+i2f = rasterize(*m3f, 'front34')
 make_triple(i0f, i1f, i2f,
             'ORIG 6f4e82f far (broken)',
-            'M1 2c1d2e1 far',
-            'M2 REFINED far (uint16 clean)',
+            'M2 5e38ddc far',
+            'M3 REFINED far (uint16 clean)',
             OUT / 'compare_far.png')
 
 # 2) 嚴格等比藍圖疊圖（地面線 z=0 + 軸距 2450 mm 基準，絕不拉伸變形）
@@ -224,10 +224,10 @@ bp_s_crop = im_s.crop((sx0, sy0, sx1, sy1))
 s_px_m = (1537.0 - 563.5) / 2.450  # 397.3469 px/m
 ou_s = 0.5 * (563.5 + 1537.0) - sx0  # y=0 處的像素 X
 ov_s = 1269.0 - sy0                  # z=0 地面線的像素 Y
-m_s_img = rasterize(*m2n, 'side', size=bp_s_crop.size, bg=(255, 255, 255), exact_ortho=(s_px_m, ou_s, ov_s))
+m_s_img = rasterize(*m3n, 'side', size=bp_s_crop.size, bg=(255, 255, 255), exact_ortho=(s_px_m, ou_s, ov_s))
 compose_metric_overlay(
     bp_s_crop, m_s_img,
-    'SIDE OVERLAY (1:1 Ground z=0 + WB 2450mm): M2 vs US Patent D306,274 Fig.1',
+    'SIDE OVERLAY (1:1 Ground z=0 + WB 2450mm): M3 vs US Patent D306,274 Fig.1',
     OUT / 'overlay_blueprint_side.png',
     guides=[
         ('line', [(0, ov_s), (bp_s_crop.width, ov_s)], (0, 165, 80)),
@@ -243,10 +243,10 @@ bp_f_crop = im_f.crop((fx0, fy0, fx1, fy1))
 f_px_m = 962.0 / 1.970  # 488.3249 px/m
 ou_f = 0.5 * (521.0 + 1483.0) - fx0
 ov_f = 937.0 - fy0
-m_f_img = rasterize(*m2n, 'front', size=bp_f_crop.size, bg=(255, 255, 255), exact_ortho=(f_px_m, ou_f, ov_f))
+m_f_img = rasterize(*m3n, 'front', size=bp_f_crop.size, bg=(255, 255, 255), exact_ortho=(f_px_m, ou_f, ov_f))
 compose_metric_overlay(
     bp_f_crop, m_f_img,
-    'FRONT OVERLAY (1:1 Ground z=0 + Width 1970mm): M2 vs US Patent D306,274 Fig.2',
+    'FRONT OVERLAY (1:1 Ground z=0 + Width 1970mm): M3 vs US Patent D306,274 Fig.2',
     OUT / 'overlay_blueprint_front.png',
     guides=[('line', [(0, ov_f), (bp_f_crop.width, ov_f)], (0, 165, 80))]
 )
@@ -270,10 +270,10 @@ bp_t_crop = bp_t.crop((cx0, cy0, min(bp_t.width, tx1 + pad_t), min(bp_t.height, 
 t_px_m = (tx1 - tx0) / 4.2985
 ou_t = (tx0 - cx0) + 2.2053 * t_px_m
 ov_t = 0.5 * ((ty0 - cy0) + (ty1 - cy0))
-m_t_img = rasterize(*m2n, 'top', size=bp_t_crop.size, bg=(255, 255, 255), exact_ortho=(t_px_m, ou_t, ov_t))
+m_t_img = rasterize(*m3n, 'top', size=bp_t_crop.size, bg=(255, 255, 255), exact_ortho=(t_px_m, ou_t, ov_t))
 compose_metric_overlay(
     bp_t_crop, m_t_img,
-    'TOP OVERLAY (1:1 WB 2450mm Scale, Patent L=4298.5mm vs Official 4358mm): M2 vs US Patent D306,274 Fig.6',
+    'TOP OVERLAY (1:1 WB 2450mm Scale, Patent L=4298.5mm vs Official 4358mm): M3 vs US Patent D306,274 Fig.6',
     OUT / 'overlay_blueprint_top.png',
     guides=[
         ('line', [(ou_t - 1.225*t_px_m, 0), (ou_t - 1.225*t_px_m, bp_t_crop.height)], (0, 165, 80)),
@@ -284,12 +284,12 @@ compose_metric_overlay(
 # 3) 真車照片對照圖（側前 + 車尾）
 ph_side = Image.open('/tmp/f40ref/side.jpg').convert('RGB').resize((720, 440), Image.Resampling.LANCZOS)
 ph_rear = Image.open('/tmp/f40ref/rear2.jpg').convert('RGB').resize((720, 440), Image.Resampling.LANCZOS)
-m_f34 = rasterize(*m2n, 'front34', size=(720, 440))
-m_r34 = rasterize(*m2n, 'rear34', size=(720, 440))
+m_f34 = rasterize(*m3n, 'front34', size=(720, 440))
+m_r34 = rasterize(*m3n, 'rear34', size=(720, 440))
 grid = Image.new('RGB', (720 * 2 + 12, 440 * 2 + 60), (245, 246, 248))
 d = ImageDraw.Draw(grid)
 d.rectangle([(0, 0), (720 * 2 + 12, 36)], fill=(28, 32, 40))
-d.text((14, 10), 'REAL FERRARI F40 PHOTO (Wikimedia Commons)  vs  F40 M2 REFINED MODEL', fill=(240, 244, 250))
+d.text((14, 10), 'REAL FERRARI F40 PHOTO (Wikimedia Commons)  vs  F40 M3 REFINED MODEL', fill=(240, 244, 250))
 grid.paste(ph_side, (0, 38))
 grid.paste(m_f34, (732, 38))
 grid.paste(ph_rear, (0, 488))

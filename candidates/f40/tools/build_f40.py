@@ -279,11 +279,13 @@ def fix_mirrored_winding(v: np.ndarray, idx: np.ndarray):
 
 
 def stage_a_body_proportions_and_sculpt(v: np.ndarray, idx: np.ndarray):
-    """階段 A（M2）：
-    - 總長 4358.0 mm（y ∈ [-2.2730, +2.0850]，後懸收至 860 mm 對齊 D306,274）、寬 1970.0 mm、高 1124.0 mm、軸距 2450.0 mm
-    - 輪拱開口線嚴格不動（abs(dz) <= 1e-6，不抬高亦不壓低）
-    - 車頂與前擋弧線壓低貼齊 D306,274 Fig. 1；尾翼頂壓至 ~1.085 m，端板變薄且向內傾斜
-    - 車頭上視收窄改尖（貼齊 D306,274 Fig. 6）
+    """階段 A（M3）：
+    - 總長維持官方 4358.0 mm：前懸縮短 68 mm 至 980.0 mm（y_min = -2.2050 m 貼齊 D306,274 Fig. 1 的 980.3 mm），
+      差額移至後懸 928.0 mm（y_max = +2.1530 m）；軸距 2450.0 mm 與輪心不動
+    - 前唇做薄（y < -1.80, z < 0.26）
+    - 上視前後葉子板與車尾兩側收窄貼齊 Fig. 6（外輪拱位置 X/Z 嚴格不動，arch_mask 斷言 |dx|<=1e-6 與 |dz|<=1e-6）
+    - 車頂／前擋弧線壓低貼齊 Fig. 1，尾翼頂 ~1.085 m、端板變薄斜傾
+    - 拱內黑色內襯改為 3 階漸深拱縫（role 4 外緣 -> role 3 中段 -> role 16 深內壁）
     - 修正原版玻璃與尾燈 X<0 繞序反轉
     """
     flipped_glass, flipped_tail = fix_mirrored_winding(v, idx)
@@ -293,27 +295,27 @@ def stage_a_body_proportions_and_sculpt(v: np.ndarray, idx: np.ndarray):
     groups = v[:, 10]
     g0 = groups == 0
 
-    # 嚴格記錄輪拱開口頂點原始 z（絕不抬高、絕不壓低）
+    # 嚴格記錄輪拱開口頂點原始 X 與 Z（不抬高、不壓低、不內縮外輪拱位置）
     arch_mask = g0 & (np.abs(p[:, 0]) > 0.72) & (
-        (np.abs(p[:, 1] + 1.225) < 0.40) | (np.abs(p[:, 1] - 1.225) < 0.40)
+        (np.abs(p[:, 1] + 1.225) < 0.34) | (np.abs(p[:, 1] - 1.225) < 0.34)
     ) & (p[:, 2] > 0.20) & (p[:, 2] < 0.78)
     arch_z_orig = p[arch_mask, 2].copy()
 
-    # 1) 總長對齊官方 4358.0 mm：y ∈ [-2.2730, +2.0850]（後懸 860 mm 貼近 D306,274 Fig. 1）
+    # 1) 總長對齊官方 4358.0 mm：前懸 980.0 mm (y_min = -2.2050)、後懸 928.0 mm (y_max = +2.1530)
     fplate = g0 & np.isin(roles, [25, 27, 28]) & (p[:, 1] < 0)
     if np.any(fplate):
-        p[fplate, 1] += 0.014
+        p[fplate, 1] += 0.010
     y_min_now = float(p[g0, 1].min())
-    front_zone = g0 & (p[:, 1] < -1.56)
-    t_f = (-1.56 - p[front_zone, 1]) / (-1.56 - y_min_now)
-    p[front_zone, 1] = -1.56 - t_f * (-1.56 - (-2.2730))
+    front_zone = g0 & (p[:, 1] < -1.565)
+    t_f = (-1.565 - p[front_zone, 1]) / (-1.565 - y_min_now)
+    p[front_zone, 1] = -1.565 - t_f * (-1.565 - (-2.2050))
 
     y_max_now = float(p[g0, 1].max())
-    rear_zone = g0 & (p[:, 1] > 1.56)
-    t_r = (p[rear_zone, 1] - 1.56) / (y_max_now - 1.56)
-    p[rear_zone, 1] = 1.56 + t_r * (2.0850 - 1.56)
+    rear_zone = g0 & (p[:, 1] > 1.565)
+    t_r = (p[rear_zone, 1] - 1.565) / (y_max_now - 1.565)
+    p[rear_zone, 1] = 1.565 + t_r * (2.1530 - 1.565)
 
-    # 2) 車寬對齊官方 1970.0 mm (|x| <= 0.9850 m)
+    # 2) 車寬先對齊官方基準 1970.0 mm (|x| <= 0.9850 m)，並記錄調整後外輪拱 X 基準
     mirror = g0 & (p[:, 1] > -0.82) & (p[:, 1] < -0.38) & (p[:, 2] > 0.68) & (p[:, 2] < 0.96) & (np.abs(p[:, 0]) > 0.86)
     if np.any(mirror):
         sx = np.sign(p[mirror, 0])
@@ -329,97 +331,110 @@ def stage_a_body_proportions_and_sculpt(v: np.ndarray, idx: np.ndarray):
         ax_b = 0.76 + (ax_b - 0.76) * (0.9850 - 0.76) / (wmax - 0.76)
         p[body_wide, 0] = sx * ax_b
 
-    # 3) 車側肌肉感 + 車頭上視收窄改尖（貼齊 D306,274 Fig. 6）
-    side_sculpt = g0 & (~mirror) & (np.abs(p[:, 0]) > 0.70) & (p[:, 2] > 0.14) & (p[:, 2] < 0.95)
+    # 記錄標準化後外輪拱開口的 X 位置，後續所有上視收窄均嚴格保護 arch_mask 不動
+    arch_x_orig = p[arch_mask, 0].copy()
+
+    # 3) 車側肌肉感（僅動拱外車門段，不動輪拱開口）
+    side_sculpt = g0 & (~mirror) & (~arch_mask) & (np.abs(p[:, 0]) > 0.70) & (p[:, 2] > 0.14) & (p[:, 2] < 0.95)
     if np.any(side_sculpt):
         y_s = p[side_sculpt, 1]
         z_s = p[side_sculpt, 2]
         sx = np.sign(p[side_sculpt, 0])
         ax_s = np.abs(p[side_sculpt, 0])
-
-        waist_y = np.exp(-((y_s + 0.10) / 0.55) ** 2)
+        waist_y = np.exp(-((y_s + 0.10) / 0.52) ** 2)
         waist_z = smoothstep(0.18, 0.35, z_s) * (1.0 - smoothstep(0.75, 0.92, z_s))
-        front_haunch = np.exp(-((y_s + 1.225) / 0.34) ** 2) * smoothstep(0.45, 0.68, z_s) * (1.0 - smoothstep(0.78, 0.90, z_s))
-        rear_haunch = np.exp(-((y_s - 1.225) / 0.42) ** 2) * smoothstep(0.45, 0.72, z_s) * (1.0 - smoothstep(0.86, 0.98, z_s))
-        tail_taper = smoothstep(1.75, 2.085, y_s) * 0.55
-
-        dx = (-0.024 * waist_y * waist_z
-              + 0.015 * front_haunch
-              + 0.017 * rear_haunch
-              - 0.014 * tail_taper)
+        dx = -0.024 * waist_y * waist_z
         p[side_sculpt, 0] = sx * np.clip(ax_s + dx, 0.70, 0.9850)
 
-    # 車頭上視收窄與改尖（y < -1.55，避開前輪拱區，平滑收向車頭圓尖輪廓）
-    nose_plan = g0 & (p[:, 1] < -1.55)
-    if np.any(nose_plan):
-        y_n = p[nose_plan, 1]
-        x_n = p[nose_plan, 0]
-        ax_n = np.abs(x_n)
-        t_nose = smoothstep(-1.55, -2.273, y_n)
-        # 越靠前鼻越收窄（最前端兩側約內收 11%），呈現 Pininfarina 俐落圓尖車頭
-        scale_x = 1.0 - 0.115 * (t_nose ** 1.45) * smoothstep(0.25, 0.85, ax_n)
-        p[nose_plan, 0] = x_n * scale_x
-        # 兩側前角略向後收（增加車頭中央微前凸的圓弧尖鼻感），同時維持總長 y_min = -2.2730
-        corner_back = 0.036 * (t_nose ** 1.8) * smoothstep(0.35, 0.88, ax_n)
-        p[nose_plan, 1] = np.minimum(y_n + corner_back, -1.55)
+    # 3b) 上視前後葉子板與車尾兩側收窄貼齊 D306,274 Fig. 6（完全不動外輪拱 arch_mask）
+    # 前葉子板與前鼻（y < -1.565）：依 Fig. 6 實測寬度平滑內收
+    front_plan = g0 & (~arch_mask) & (p[:, 1] < -1.565)
+    if np.any(front_plan):
+        y_f = p[front_plan, 1]
+        x_f = p[front_plan, 0]
+        ax_f = np.abs(x_f)
+        # Fig.6 目標寬度比例（y=-1.565 -> 1.00, y=-1.80 -> 0.905, y=-2.00 -> 0.855, y=-2.205 -> 0.775）
+        sc_f = np.interp(y_f, [-2.205, -2.00, -1.80, -1.565], [0.775, 0.855, 0.905, 1.000])
+        blend_x = smoothstep(0.18, 0.78, ax_f)
+        p[front_plan, 0] = x_f * (1.0 - (1.0 - sc_f) * blend_x)
+        # 前角微圓弧後掠，強化楔形尖鼻感
+        t_nose = smoothstep(-1.565, -2.205, y_f)
+        corner_back = 0.032 * (t_nose ** 1.8) * smoothstep(0.35, 0.82, ax_f)
+        p[front_plan, 1] = np.minimum(y_f + corner_back, -1.565)
 
-    # 4) 車高對齊官方 1124.0 mm，並將前擋與車頂前緣弧線壓低貼齊 D306,274 Fig. 1（僅動 z > 0.78，完全不碰輪拱）
+    # 後葉子板與車尾兩側（y > +1.565）：依 Fig. 6 實測寬度收窄至尾部 ~1600-1650 mm
+    rear_plan = g0 & (~arch_mask) & (p[:, 1] > 1.565)
+    if np.any(rear_plan):
+        y_r = p[rear_plan, 1]
+        x_r = p[rear_plan, 0]
+        ax_r = np.abs(x_r)
+        # Fig.6 目標寬度比例（y=+1.565 -> 1.00, y=+1.75 -> 0.915, y=+1.95 -> 0.855, y=+2.153 -> 0.815）
+        sc_r = np.interp(y_r, [1.565, 1.75, 1.95, 2.153], [1.000, 0.915, 0.855, 0.815])
+        blend_xr = smoothstep(0.22, 0.80, ax_r)
+        p[rear_plan, 0] = x_r * (1.0 - (1.0 - sc_r) * blend_xr)
+
+    # 3c) 前唇做薄（y < -1.78, z < 0.27）：收薄底唇厚度並微微抬起下緣，消除原版厚鈍下巴感
+    lip_zone = g0 & (~arch_mask) & (p[:, 1] < -1.78) & (p[:, 2] < 0.27)
+    if np.any(lip_zone):
+        z_l = p[lip_zone, 2]
+        y_l = p[lip_zone, 1]
+        t_ly = smoothstep(-1.78, -2.14, y_l)
+        # 將 z ∈ [0.105, 0.24] 往上收薄約 24 mm（底緣離地由 105 mm 收到 ~130 mm，前唇呈現俐落薄刃）
+        t_lz = 1.0 - smoothstep(0.11, 0.26, z_l)
+        p[lip_zone, 2] = z_l + 0.026 * t_ly * t_lz
+        # 下緣略微內收，呈現真實 F40 前擾流唇的銳利斜切面
+        p[lip_zone, 1] = np.minimum(y_l + 0.016 * t_ly * (1.0 - smoothstep(0.11, 0.19, z_l)), -1.78)
+
+    # 4) 車高對齊官方 1124.0 mm，並將前擋與車頂前緣弧線壓低貼齊 D306,274 Fig. 1
     high_zone = g0 & (p[:, 2] > 0.84)
     if np.any(high_zone):
         z_h = p[high_zone, 2]
         zmax = max(float(z_h.max()), 1.124)
         p[high_zone, 2] = 0.84 + (z_h - 0.84) * (1.1240 - 0.84) / (zmax - 0.84)
 
-    # 依 D306,274 Fig. 1 實測：y ∈ [-1.02, -0.25] 前擋弧度原高出約 35-45 mm，平滑下壓（避開 arch_mask）
     ws_zone = g0 & (~arch_mask) & (p[:, 1] > -1.08) & (p[:, 1] < 0.45) & (p[:, 2] > 0.78)
     if np.any(ws_zone):
         y_w = p[ws_zone, 1]
         z_w = p[ws_zone, 2]
         zw_blend = smoothstep(0.78, 0.90, z_w)
-        # 在 y = -0.74（前擋中下段）下壓約 42 mm，到 y = -0.20（車頂前緣）平滑收斂至 8 mm，y = +0.20（車頂最高點）歸零維持 1124 mm
         dz_ws = -0.042 * np.exp(-((y_w + 0.74) / 0.34) ** 2) - 0.008 * np.exp(-((y_w + 0.25) / 0.28) ** 2)
         p[ws_zone, 2] = z_w + dz_ws * zw_blend
 
-    # 5) 尾翼高度壓低至 ~1.085 m（對齊 Fig. 1 1.0847 m，低於車頂約 39 mm）、端板變薄且向內傾斜、外角圓弧包覆
-    wing_zone = g0 & (~arch_mask) & (p[:, 1] > 1.45) & (p[:, 2] > 0.76)
+    # 5) 尾翼高度壓低至 ~1.085 m（對齊 Fig. 1）、端板變薄且向內傾斜、外角圓弧包覆
+    wing_zone = g0 & (~arch_mask) & (p[:, 1] > 1.48) & (p[:, 2] > 0.76)
     if np.any(wing_zone):
         y_wg = p[wing_zone, 1]
         z_wg = p[wing_zone, 2]
         ax_wg = np.abs(p[wing_zone, 0])
         sx_wg = np.sign(p[wing_zone, 0])
         zw_u = smoothstep(0.76, 1.08, z_wg)
-        # 尾翼整體高度下壓至 ~1.085 m
         p[wing_zone, 2] = z_wg - 0.036 * zw_u
-        # 端板區（|x| > 0.76）：向內斜傾 + 變薄（外牆向內收、內牆略微向內收但幅度較小，厚度縮減約 30%）
-        ep = ax_wg > 0.76
+        ep = ax_wg > 0.68
         if np.any(ep):
             ax_e = ax_wg[ep]
             z_eu = zw_u[ep]
-            # 外牆（靠近 0.98）頂部向內斜收 44 mm；內牆（靠近 0.85）頂部向內斜收 26 mm -> 端板變薄且明顯向內斜
-            outer_w = smoothstep(0.84, 0.97, ax_e)
-            inward = (0.024 + 0.020 * outer_w) * (z_eu ** 1.15)
-            # 端板前緣增加後掠斜度
-            lead_rake = 0.028 * z_eu * (1.0 - smoothstep(1.62, 1.92, y_wg[ep]))
+            outer_w = smoothstep(0.74, 0.86, ax_e)
+            inward = (0.020 + 0.018 * outer_w) * (z_eu ** 1.15)
+            lead_rake = 0.026 * z_eu * (1.0 - smoothstep(1.66, 1.98, y_wg[ep]))
             ax_new = ax_e - inward
-            # 兩端頂角圓弧包覆
-            u_c = smoothstep(0.80, 0.94, ax_new)
+            u_c = smoothstep(0.72, 0.84, ax_new)
             w_c = smoothstep(0.92, 1.085, p[wing_zone, 2][ep])
             p_wg_x = p[wing_zone, 0].copy()
             p_wg_y = p[wing_zone, 1].copy()
             p_wg_z = p[wing_zone, 2].copy()
             p_wg_x[ep] = sx_wg[ep] * (ax_new - 0.010 * (w_c ** 1.6) * u_c)
-            p_wg_y[ep] = np.minimum(y_wg[ep] + lead_rake, 2.084)
+            p_wg_y[ep] = np.minimum(y_wg[ep] + lead_rake, 2.152)
             p_wg_z[ep] = p_wg_z[ep] - 0.016 * (u_c ** 1.5) * w_c
             p[wing_zone, 0] = p_wg_x
             p[wing_zone, 1] = p_wg_y
             p[wing_zone, 2] = p_wg_z
 
-    # 嚴格驗證輪拱線高度既未抬高、也未壓低
-    dz_arch = p[arch_mask, 2] - arch_z_orig
-    if np.any(np.abs(dz_arch) > 1e-6):
-        raise RuntimeError(f'輪拱開口線高度被改動！max |dz| = {np.abs(dz_arch).max():.6f} m')
+    # 嚴格驗證外輪拱開口線 X 與 Z 均完全未動
+    if np.any(np.abs(p[arch_mask, 2] - arch_z_orig) > 1e-6):
+        raise RuntimeError(f'輪拱開口線高度被改動！max |dz| = {np.abs(p[arch_mask, 2] - arch_z_orig).max():.6f} m')
+    if np.any(np.abs(p[arch_mask, 0] - arch_x_orig) > 1e-6):
+        raise RuntimeError(f'外輪拱位置被改動！max |dx| = {np.abs(p[arch_mask, 0] - arch_x_orig).max():.6f} m')
 
-    # 確保總高精準為 1124.0 mm（若車頂略低則僅鎖定最高點在 1.1240）
     z_top = float(p[g0, 2].max())
     if z_top > 1.1240:
         hi = g0 & (~arch_mask) & (p[:, 2] > 0.90)
@@ -432,20 +447,20 @@ def stage_a_body_proportions_and_sculpt(v: np.ndarray, idx: np.ndarray):
     tri_c = p_now[idx].mean(axis=1)
     tri_g = v[idx[:, 0], 10]
     tri_r = v[idx[:, 0], 9]
-    bad_rear_refl = (tri_g == 0) & np.isin(tri_r, [9, 12]) & (tri_c[:, 1] > 1.85) & (tri_c[:, 2] < 0.42) & (np.abs(tri_c[:, 0]) > 0.55)
+    bad_rear_refl = (tri_g == 0) & np.isin(tri_r, [9, 12]) & (tri_c[:, 1] > 1.85) & (tri_c[:, 2] < 0.42) & (np.abs(tri_c[:, 0]) > 0.50)
     idx = idx[~bad_rear_refl]
 
-    # 7) 黑色水平腰線飾條（role 5）+ 上緣高光折線飾脊（role 1）+ 碳纖側裙底唇（role 4）
+    # 7) 黑色水平腰線飾條（role 5）+ 車門上緣高光折線飾脊（role 1）
     mb = MeshBuilder()
     p_g0 = p_now[groups == 0]
-    for y0, y1, z0, z1 in [(-2.04, -1.60, 0.432, 0.448), (-0.84, 0.84, 0.436, 0.452), (1.60, 2.02, 0.438, 0.454)]:
+    for y0, y1, z0, z1 in [(-1.98, -1.60, 0.432, 0.448), (-0.84, 0.84, 0.436, 0.452), (1.60, 2.06, 0.438, 0.454)]:
         steps = max(6, int((y1 - y0) / 0.09))
         ys = np.linspace(y0, y1, steps + 1)
         xs = []
         for yv in ys:
-            sl = p_g0[(np.abs(p_g0[:, 1] - yv) < 0.06) & (p_g0[:, 2] > z0 - 0.08) & (p_g0[:, 2] < z1 + 0.08) & (p_g0[:, 0] > 0.50)]
+            sl = p_g0[(np.abs(p_g0[:, 1] - yv) < 0.06) & (p_g0[:, 2] > z0 - 0.08) & (p_g0[:, 2] < z1 + 0.08) & (p_g0[:, 0] > 0.45)]
             if not len(sl):
-                sl = p_g0[(np.abs(p_g0[:, 1] - yv) < 0.12) & (p_g0[:, 0] > 0.50)]
+                sl = p_g0[(np.abs(p_g0[:, 1] - yv) < 0.12) & (p_g0[:, 0] > 0.45)]
             xm = min(float(sl[:, 0].max()) + 0.0025, 0.9848)
             xs.append(xm)
         for k in range(steps):
@@ -453,28 +468,35 @@ def stage_a_body_proportions_and_sculpt(v: np.ndarray, idx: np.ndarray):
             mb.add_quad([xa, ya, z0], [xb, yb, z0], [xb, yb, z1], [xa, ya, z1], role=5, group=0, mirror_x=True)
             mb.add_quad([xa - 0.007, ya, z1], [xa, ya, z1], [xb, yb, z1], [xb - 0.007, yb, z1], role=5, group=0, mirror_x=True)
             mb.add_quad([xa, ya, z0], [xa - 0.007, ya, z0], [xb - 0.007, yb, z0], [xb, yb, z0], role=5, group=0, mirror_x=True)
-            # 車門段上方加一條俐落的高光折線斜面（role 1），強化側面立體光影
             if y0 > -1.0 and y1 < 1.0:
                 mb.add_quad([xa - 0.003, ya, z1 + 0.002], [xb - 0.003, yb, z1 + 0.002],
                             [xb + 0.002, yb, z1 + 0.018], [xa + 0.002, ya, z1 + 0.018], role=1, group=0, mirror_x=True)
                 mb.add_quad([xa + 0.002, ya, z1 + 0.018], [xb + 0.002, yb, z1 + 0.018],
                             [xb - 0.005, yb, z1 + 0.036], [xa - 0.005, ya, z1 + 0.036], role=1, group=0, mirror_x=True)
 
-    # 8) 四輪拱內側黑色防濺內襯（role 3，內縮於拱口內側，完全不更動拱口線）
+    # 8) 四輪拱內側 3 階漸深拱縫內襯（不新增全域材質：外緣 role 4 -> 中段 role 3 -> 最內深黑 role 16）
     for cy_w, x_in, x_out in [(-1.225, 0.56, 0.89), (1.225, 0.52, 0.92)]:
-        r_liner = 0.372
-        angs = np.linspace(-0.18, math.pi + 0.18, 19)
+        tiers = [
+            (x_out - 0.035, x_out,          0.370, 4),   # 外圈貼近拱唇：深炭灰 role 4
+            (x_out - 0.120, x_out - 0.035,  0.376, 3),   # 中圈內退 6mm：更深暗灰 role 3
+            (x_in,          x_out - 0.120,  0.382, 16),  # 內圈最深處：近黑陰影 role 16
+        ]
+        angs = np.linspace(-0.18, math.pi + 0.18, 21)
+        for xa_t, xb_t, r_t, role_t in tiers:
+            for k in range(len(angs) - 1):
+                a0, a1 = angs[k], angs[k + 1]
+                y0l, z0l = cy_w + r_t * math.cos(a0), 0.335 + r_t * math.sin(a0)
+                y1l, z1l = cy_w + r_t * math.cos(a1), 0.335 + r_t * math.sin(a1)
+                if z0l < 0.14 and z1l < 0.14:
+                    continue
+                z0l = max(z0l, 0.14); z1l = max(z1l, 0.14)
+                mb.add_quad([xa_t, y0l, z0l], [xb_t, y0l, z0l], [xb_t, y1l, z1l], [xa_t, y1l, z1l], role=role_t, group=0, mirror_x=True)
+        # 最內側深黑封閉擋板（role 16）
         for k in range(len(angs) - 1):
             a0, a1 = angs[k], angs[k + 1]
-            y0l, z0l = cy_w + r_liner * math.cos(a0), 0.335 + r_liner * math.sin(a0)
-            y1l, z1l = cy_w + r_liner * math.cos(a1), 0.335 + r_liner * math.sin(a1)
-            if z0l < 0.14 and z1l < 0.14:
-                continue
-            z0l = max(z0l, 0.14); z1l = max(z1l, 0.14)
-            # 拱頂內襯弧面（朝內面向輪胎）
-            mb.add_quad([x_in, y0l, z0l], [x_out, y0l, z0l], [x_out, y1l, z1l], [x_in, y1l, z1l], role=3, group=0, mirror_x=True)
-            # 內側封閉擋板（避免從側面透空看到車底另一側）
-            mb.add_quad([x_in, cy_w, 0.335], [x_in, y1l, z1l], [x_in, y0l, z0l], [x_in, cy_w, 0.335], role=3, group=0, mirror_x=True)
+            y0l, z0l = cy_w + 0.382 * math.cos(a0), max(0.335 + 0.382 * math.sin(a0), 0.14)
+            y1l, z1l = cy_w + 0.382 * math.cos(a1), max(0.335 + 0.382 * math.sin(a1), 0.14)
+            mb.add_quad([x_in, cy_w, 0.335], [x_in, y1l, z1l], [x_in, y0l, z0l], [x_in, cy_w, 0.335], role=16, group=0, mirror_x=True)
 
     nv, ni = mb.build()
     if len(nv):
@@ -498,14 +520,12 @@ def stage_b_details_and_interior(v: np.ndarray, idx: np.ndarray):
 
     # 移除舊的粗糙後窗百葉（group 0, role 3, y > 0.55）以便換成精細 2x11 Lexan 百葉
     old_louvers = (tri_g == 0) & (tri_r == 3) & (tri_c[:, 1] > 0.55)
-    # 撫平前燈區過度突出的玻璃與反光座（y < -1.86, |x| in [0.46, 0.84], z > 0.42, roles 2/6/7/8/13）
-    old_front_lamps = (tri_g == 0) & np.isin(tri_r, [2, 6, 7, 8, 13]) & (tri_c[:, 1] < -1.84) & (tri_c[:, 2] > 0.42) & (np.abs(tri_c[:, 0]) > 0.46)
-    # 清除頭燈蓋矩形與引擎蓋 NACA 三角開口內重疊的原車漆/黑縫面，徹底消除交界鋸齒與 z-fighting
-    old_popup_patch = (tri_g == 0) & np.isin(tri_r, [1, 5]) & (tri_c[:, 1] > -1.88) & (tri_c[:, 1] < -1.67) & (np.abs(tri_c[:, 0]) > 0.53) & (np.abs(tri_c[:, 0]) < 0.74) & (tri_c[:, 2] > 0.48)
-    # NACA 三角區域（前尖 y=-1.62 寬 0.016，後口 y=-1.39 寬 0.088，中心 |x|=0.34）
-    t_naca = np.clip((tri_c[:, 1] - (-1.62)) / ((-1.39) - (-1.62)), 0.0, 1.0)
-    hw_naca = 0.010 + 0.036 * t_naca
-    old_hood_naca = (tri_g == 0) & np.isin(tri_r, [1, 5]) & (tri_c[:, 1] > -1.625) & (tri_c[:, 1] < -1.385) & (np.abs(np.abs(tri_c[:, 0]) - 0.34) < hw_naca) & (tri_c[:, 2] > 0.56)
+    # 撫平前燈區過度突出的玻璃與反光座（配合縮短後前懸 y_min = -2.205）
+    old_front_lamps = (tri_g == 0) & np.isin(tri_r, [2, 6, 7, 8, 13]) & (tri_c[:, 1] < -1.80) & (tri_c[:, 2] > 0.40) & (np.abs(tri_c[:, 0]) > 0.42)
+    # 清除頭燈蓋矩形重疊面
+    old_popup_patch = (tri_g == 0) & np.isin(tri_r, [1, 5]) & (tri_c[:, 1] > -1.84) & (tri_c[:, 1] < -1.63) & (np.abs(tri_c[:, 0]) > 0.46) & (np.abs(tri_c[:, 0]) < 0.72) & (tri_c[:, 2] > 0.46)
+    # 清除引擎蓋 NACA 局部矩形區原粗網格（稍後以局部加密平滑車漆圍領 + 銳利 NACA 槽無縫回填，徹底消除低模階梯）
+    old_hood_naca = (tri_g == 0) & np.isin(tri_r, [1, 5]) & (tri_c[:, 1] > -1.64) & (tri_c[:, 1] < -1.36) & (np.abs(np.abs(tri_c[:, 0]) - 0.34) < 0.080) & (tri_c[:, 2] > 0.55)
     idx = idx[~(old_louvers | old_front_lamps | old_popup_patch | old_hood_naca)]
 
     mb = MeshBuilder()
@@ -523,22 +543,20 @@ def stage_b_details_and_interior(v: np.ndarray, idx: np.ndarray):
         near_pts = p1_g0[(d2 < 0.008) & (p1_g0[:, 2] > 0.30)]
         return float(near_pts[:, 2].max()) if len(near_pts) else float(fallback)
 
-    # === 2. 彈出式頭燈平整燈蓋（4x4 曲面貼合 + 內凹縫槽，零交錯鋸齒）+ 方形霧燈與方向燈 ===
-    y0, y1 = -1.88, -1.67
-    x0, x1 = 0.53, 0.74
+    # === 2. 彈出式頭燈平整燈蓋（4x4 曲面貼合 + 內凹縫槽）+ 加寬至 Fig. 2 比例的方形霧燈與方向燈 ===
+    y0, y1 = -1.83, -1.63
+    x0, x1 = 0.47, 0.71
     gx = np.linspace(x0, x1, 5)
     gy = np.linspace(y0, y1, 5)
     gz = np.zeros((5, 5), dtype=np.float64)
     for ix, xv in enumerate(gx):
         for iy, yv in enumerate(gy):
             gz[ix, iy] = surf_z(xv, yv, fender_z(yv)) + 0.003
-    # 平整曲面紅蓋（無底層重疊面）
     for ix in range(4):
         for iy in range(4):
             mb.add_quad([gx[ix], gy[iy], gz[ix, iy]], [gx[ix+1], gy[iy], gz[ix+1, iy]],
                         [gx[ix+1], gy[iy+1], gz[ix+1, iy+1]], [gx[ix], gy[iy+1], gz[ix, iy+1]],
                         role=1, group=0, mirror_x=True)
-    # 四周立體細暗縫壁（往下內凹 6mm，不與紅蓋共面）
     drop = 0.007
     for ix in range(4):
         mb.add_quad([gx[ix], y0, gz[ix, 0] - drop], [gx[ix+1], y0, gz[ix+1, 0] - drop],
@@ -551,45 +569,86 @@ def stage_b_details_and_interior(v: np.ndarray, idx: np.ndarray):
         mb.add_quad([x1, gy[iy], gz[4, iy] - drop], [x1, gy[iy+1], gz[4, iy+1] - drop],
                     [x1, gy[iy+1], gz[4, iy+1]], [x1, gy[iy], gz[4, iy]], role=5, group=0, mirror_x=True)
 
-    # (b) 下方方形霧燈與方向燈組（配合收窄後前鼻輪廓，完全內縮無突出）
-    ly0, ly1 = -2.11, -1.91
-    lx0_f, lx1_f = 0.50, 0.695
-    lx0_r, lx1_r = 0.52, 0.735
+    # (b) 下方方形霧燈與方向燈組：依 US Patent D306,274 Fig. 2 加寬至 |x| ∈ [0.45, 0.72]（寬 270 mm）
+    ly0, ly1 = -2.06, -1.85
+    lx0_f, lx1_f = 0.445, 0.695
+    lx0_r, lx1_r = 0.460, 0.725
     lza0 = surf_z(lx0_f, ly0, fender_z(ly0)) - 0.002
     lzb0 = surf_z(lx1_f, ly0, fender_z(ly0)) - 0.004
     lzb1 = surf_z(lx1_r, ly1, fender_z(ly1)) - 0.002
     lza1 = surf_z(lx0_r, ly1, fender_z(ly1)) - 0.001
-    mb.add_quad([lx0_f, ly0, lza0 - 0.016], [lx1_f, ly0, lzb0 - 0.016],
-                [lx1_r, ly1, lzb1 - 0.016], [lx0_r, ly1, lza1 - 0.016], role=5, group=0, mirror_x=True)
-    xm_f = 0.5 * (lx0_f + lx1_f) + 0.018
-    xm_r = 0.5 * (lx0_r + lx1_r) + 0.018
-    lzm0 = 0.5 * (lza0 + lzb0); lzm1 = 0.5 * (lza1 + lzb1)
-    mb.add_quad([lx0_f + 0.012, ly0 + 0.018, lza0 - 0.008], [xm_f - 0.005, ly0 + 0.018, lzm0 - 0.008],
-                [xm_r - 0.005, ly1 - 0.018, lzm1 - 0.008], [lx0_r + 0.012, ly1 - 0.018, lza1 - 0.008], role=8, group=0, mirror_x=True)
-    mb.add_quad([xm_f + 0.005, ly0 + 0.018, lzm0 - 0.008], [lx1_f - 0.010, ly0 + 0.018, lzb0 - 0.008],
-                [lx1_r - 0.010, ly1 - 0.018, lzb1 - 0.008], [xm_r + 0.005, ly1 - 0.018, lzm1 - 0.008], role=13, group=0, mirror_x=True)
+    # 深色燈殼底與內側亮銀反射框
+    mb.add_quad([lx0_f, ly0, lza0 - 0.018], [lx1_f, ly0, lzb0 - 0.018],
+                [lx1_r, ly1, lzb1 - 0.018], [lx0_r, ly1, lza1 - 0.018], role=5, group=0, mirror_x=True)
+    xm_f = lx0_f + 0.60 * (lx1_f - lx0_f)
+    xm_r = lx0_r + 0.60 * (lx1_r - lx0_r)
+    lzm0 = 0.40 * lza0 + 0.60 * lzb0
+    lzm1 = 0.40 * lza1 + 0.60 * lzb1
+    # 內側寬幅方形白光霧燈／駕駛燈（role 8）
+    mb.add_quad([lx0_f + 0.012, ly0 + 0.016, lza0 - 0.008], [xm_f - 0.006, ly0 + 0.016, lzm0 - 0.008],
+                [xm_r - 0.006, ly1 - 0.016, lzm1 - 0.008], [lx0_r + 0.012, ly1 - 0.016, lza1 - 0.008], role=8, group=0, mirror_x=True)
+    # 外側寬幅琥珀方向燈（role 13）
+    mb.add_quad([xm_f + 0.006, ly0 + 0.016, lzm0 - 0.008], [lx1_f - 0.010, ly0 + 0.016, lzb0 - 0.008],
+                [lx1_r - 0.010, ly1 - 0.016, lzb1 - 0.008], [xm_r + 0.006, ly1 - 0.016, lzm1 - 0.008], role=13, group=0, mirror_x=True)
+    # 外層平整斜透明罩（role 2）
     mb.add_quad([lx0_f, ly0, lza0 + 0.003], [lx1_f, ly0, lzb0 + 0.003],
                 [lx1_r, ly1, lzb1 + 0.003], [lx0_r, ly1, lza1 + 0.003], role=2, group=0, mirror_x=True)
 
-    # (c) 前保桿兩側方形進氣/霧燈口（配合收窄後前鼻）
-    mb.add_box([0.50, -2.18, 0.215], [0.68, -2.11, 0.315], role=5, group=0, mirror_x=True)
+    # (c) 前保桿兩側方形煞車冷卻進氣口（配合收窄後前鼻）
+    mb.add_box([0.45, -2.09, 0.215], [0.61, -2.02, 0.305], role=5, group=0, mirror_x=True)
 
-    # === 3. 真實深度 NACA 進氣口（已挖開重疊面，無交界鋸齒）===
-    ny0, ny1 = -1.62, -1.39
+    # === 3. 引擎蓋 NACA 局部加密平滑拓樸（消除原粗三角階梯）===
+    # 建立外圍平滑車漆圍領（y ∈ [-1.66, -1.34], x ∈ [0.24, 0.44]，分 8 段無縫貼合周圍引擎蓋曲面）
+    # 內圈為銳利直線 NACA 梯形開口（y ∈ [-1.61, -1.39]，前寬 0.016，後寬 0.084），斜降 30 mm
     cx_n = 0.34
-    nz0 = surf_z(cx_n, ny0, hood_z(ny0))
-    nz1 = surf_z(cx_n, ny1, hood_z(ny1))
-    # 內凹斜面底（從前尖齊平引擎蓋斜降 30 mm 至後端進氣喉）
-    mb.add_quad([cx_n - 0.008, ny0, nz0 - 0.001], [cx_n + 0.008, ny0, nz0 - 0.001],
-                [cx_n + 0.044, ny1, nz1 - 0.030], [cx_n - 0.044, ny1, nz1 - 0.030], role=5, group=0, mirror_x=True)
-    # 左右立體側壁（從引擎蓋上緣垂直落到斜坡底）
-    mb.add_quad([cx_n - 0.008, ny0, nz0 - 0.001], [cx_n - 0.044, ny1, nz1 - 0.030],
-                [cx_n - 0.044, ny1, nz1], [cx_n - 0.008, ny0, nz0], role=1, group=0, mirror_x=True)
-    mb.add_quad([cx_n + 0.008, ny0, nz0 - 0.001], [cx_n + 0.008, ny0, nz0],
-                [cx_n + 0.044, ny1, nz1], [cx_n + 0.044, ny1, nz1 - 0.030], role=1, group=0, mirror_x=True)
+    ny_a, ny_b = -1.61, -1.39
+    ox_l, ox_r = 0.245, 0.435
+    oy_f, oy_r = -1.66, -1.34
+
+    def hz_smooth(xv, yv):
+        return surf_z(xv, yv, hood_z(yv))
+
+    n_seg = 8
+    ys_in = np.linspace(ny_a, ny_b, n_seg + 1)
+    ys_out = np.linspace(oy_f, oy_r, n_seg + 1)
+    # 左右車漆圍領（從外圍平滑收斂到 NACA 銳利側邊，零階梯）
+    for k in range(n_seg):
+        t0 = k / n_seg; t1 = (k + 1) / n_seg
+        hw0 = 0.008 + 0.035 * t0; hw1 = 0.008 + 0.035 * t1
+        # 左圍領（內側）
+        p00 = [ox_l, ys_out[k], hz_smooth(ox_l, ys_out[k]) + 0.002]
+        p01 = [ox_l, ys_out[k+1], hz_smooth(ox_l, ys_out[k+1]) + 0.002]
+        p11 = [cx_n - hw1, ys_in[k+1], hz_smooth(cx_n - hw1, ys_in[k+1]) + 0.002]
+        p10 = [cx_n - hw0, ys_in[k], hz_smooth(cx_n - hw0, ys_in[k]) + 0.002]
+        mb.add_quad(p00, p10, p11, p01, role=1, group=0, mirror_x=True)
+        # 右圍領（外側）
+        q00 = [cx_n + hw0, ys_in[k], hz_smooth(cx_n + hw0, ys_in[k]) + 0.002]
+        q01 = [cx_n + hw1, ys_in[k+1], hz_smooth(cx_n + hw1, ys_in[k+1]) + 0.002]
+        q11 = [ox_r, ys_out[k+1], hz_smooth(ox_r, ys_out[k+1]) + 0.002]
+        q10 = [ox_r, ys_out[k], hz_smooth(ox_r, ys_out[k]) + 0.002]
+        mb.add_quad(q00, q10, q11, q01, role=1, group=0, mirror_x=True)
+        # NACA 內凹斜坡（分 8 段隨曲面平滑下沉 30 mm）
+        d0 = 0.030 * t0; d1 = 0.030 * t1
+        r00 = [cx_n - hw0, ys_in[k], p10[2] - d0]
+        r10 = [cx_n + hw0, ys_in[k], q00[2] - d0]
+        r11 = [cx_n + hw1, ys_in[k+1], q01[2] - d1]
+        r01 = [cx_n - hw1, ys_in[k+1], p11[2] - d1]
+        mb.add_quad(r00, r10, r11, r01, role=5, group=0, mirror_x=True)
+        # 銳利立體側壁（無鋸齒）
+        mb.add_quad(p10, r00, r01, p11, role=1, group=0, mirror_x=True)
+        mb.add_quad(q00, q01, r11, r10, role=1, group=0, mirror_x=True)
+    # 前後車漆封口圍領（補平 y ∈ [oy_f, ny_a] 與 [ny_b, oy_r]）
+    mb.add_quad([ox_l, oy_f, hz_smooth(ox_l, oy_f) + 0.002], [ox_r, oy_f, hz_smooth(ox_r, oy_f) + 0.002],
+                [cx_n + 0.008, ny_a, hz_smooth(cx_n + 0.008, ny_a) + 0.002], [cx_n - 0.008, ny_a, hz_smooth(cx_n - 0.008, ny_a) + 0.002],
+                role=1, group=0, mirror_x=True)
+    mb.add_quad([cx_n - 0.043, ny_b, hz_smooth(cx_n - 0.043, ny_b) + 0.002], [cx_n + 0.043, ny_b, hz_smooth(cx_n + 0.043, ny_b) + 0.002],
+                [ox_r, oy_r, hz_smooth(ox_r, oy_r) + 0.002], [ox_l, oy_r, hz_smooth(ox_l, oy_r) + 0.002],
+                role=1, group=0, mirror_x=True)
     # 後端深黑進氣喉口
-    mb.add_quad([cx_n - 0.044, ny1, nz1 - 0.030], [cx_n + 0.044, ny1, nz1 - 0.030],
-                [cx_n + 0.044, ny1, nz1], [cx_n - 0.044, ny1, nz1], role=16, group=0, mirror_x=True)
+    zb_l = hz_smooth(cx_n - 0.043, ny_b) + 0.002
+    zb_r = hz_smooth(cx_n + 0.043, ny_b) + 0.002
+    mb.add_quad([cx_n - 0.043, ny_b, zb_l - 0.030], [cx_n + 0.043, ny_b, zb_r - 0.030],
+                [cx_n + 0.043, ny_b, zb_r], [cx_n - 0.043, ny_b, zb_l], role=16, group=0, mirror_x=True)
 
     # === D. 車門細節補密度：F40 隱藏式門把凹槽 + 後葉子板 5 格立體散熱鰭片 ===
     p_g0_b = p[v[:, 10] == 0]
