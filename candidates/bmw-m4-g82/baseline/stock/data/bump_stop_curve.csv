@@ -1,0 +1,11 @@
+axle,compressionMm,normalizedProgress,bumpForcePerStaticWheelLoad
+front,50,0,0
+front,61.25,0.25,0.0312
+front,72.5,0.5,0.25
+front,83.75,0.75,0.8438
+front,95,1,2
+rear,50,0,0
+rear,61.75,0.25,0.0312
+rear,73.5,0.5,0.25
+rear,85.25,0.75,0.8438
+rear,97,1,2

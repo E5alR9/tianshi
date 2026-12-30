@@ -1,0 +1,373 @@
+{
+  "recommendations": {
+    "front": {
+      "geometricLimitMm": 114.0,
+      "hardLimitMm": 104,
+      "bumpStartMm": 50,
+      "droopMm": -70,
+      "marginMm": 10.0,
+      "worst": {
+        "lod": "near",
+        "wheel": "FR",
+        "group": "1",
+        "steerDeg": "-34.8447",
+        "maxCompressionMm": "114.0",
+        "firstContactMm": "115.0",
+        "restClearanceMm": "105.57",
+        "limitingPart": "m1 paint body|g0",
+        "limitingTriangleAngleDeg": "67.8",
+        "contactCentroidXmm": "-973.17",
+        "contactCentroidYmm": "-1398.9",
+        "contactCentroidZmm": "799.73",
+        "droopMm": "-80",
+        "droopLimitingPart": "",
+        "clearance80Mm": "33.72",
+        "clearance116p6Mm": "-2.12",
+        "clearance127p4Mm": "-12.73",
+        "clearance165Mm": "-49.7",
+        "clearance220Mm": "-103.73"
+      }
+    },
+    "rear": {
+      "geometricLimitMm": 121.0,
+      "hardLimitMm": 111,
+      "bumpStartMm": 55,
+      "droopMm": -70,
+      "marginMm": 10.0,
+      "worst": {
+        "lod": "near",
+        "wheel": "RR",
+        "group": "3",
+        "steerDeg": "0.0",
+        "maxCompressionMm": "121.0",
+        "firstContactMm": "122.0",
+        "restClearanceMm": "114.17",
+        "limitingPart": "m1 paint body|g0",
+        "limitingTriangleAngleDeg": "92.8",
+        "contactCentroidXmm": "-990.63",
+        "contactCentroidYmm": "1302.47",
+        "contactCentroidZmm": "826.27",
+        "droopMm": "-80",
+        "droopLimitingPart": "",
+        "clearance80Mm": "41.18",
+        "clearance116p6Mm": "4.6",
+        "clearance127p4Mm": "-6.2",
+        "clearance165Mm": "-43.78",
+        "clearance220Mm": "-98.76"
+      }
+    }
+  },
+  "format": {
+    "near": {
+      "file": "widebody/input/near-g82.bin",
+      "sha256": "b93e9f70eb89fe97da6d8a03ba6bf3be3e93a8974b7bf94edef32c3b4f9509be",
+      "handoffSha256": "b93e9f70eb89fe97da6d8a03ba6bf3be3e93a8974b7bf94edef32c3b4f9509be",
+      "bytes": 1364948,
+      "vertices": 58295,
+      "uniqueVertexBytes": 58295,
+      "triangles": 110898,
+      "indexBytes": 2,
+      "headerAxlesM": [
+        1.5369999408721924,
+        1.3200000524520874,
+        0.34850001335144043
+      ],
+      "groups": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "plateVertices": 4,
+      "plateFaces": 2,
+      "zeroNormals": 2,
+      "degenerate": 0,
+      "badIndices": 0,
+      "role12": 0,
+      "unknownMaterials": [],
+      "mixedFaces": 0,
+      "boundsM": [
+        [
+          -1.0647,
+          -2.442,
+          0.0
+        ],
+        [
+          1.0647,
+          2.4109,
+          1.3933
+        ]
+      ],
+      "bboxChangeFromHandoffMm": 0.0,
+      "tyreRadiusMm": [
+        345.546,
+        345.546,
+        351.54,
+        351.54
+      ]
+    },
+    "far": {
+      "file": "widebody/input/far-g82.bin",
+      "sha256": "13c876baaecfd10325db1ccac865219d17030fd1715d612882f2806cd98dab82",
+      "handoffSha256": "13c876baaecfd10325db1ccac865219d17030fd1715d612882f2806cd98dab82",
+      "bytes": 260738,
+      "vertices": 11420,
+      "uniqueVertexBytes": 11420,
+      "triangles": 20613,
+      "indexBytes": 2,
+      "headerAxlesM": [
+        1.5369999408721924,
+        1.3200000524520874,
+        0.34850001335144043
+      ],
+      "groups": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "plateVertices": 4,
+      "plateFaces": 2,
+      "zeroNormals": 0,
+      "degenerate": 0,
+      "badIndices": 0,
+      "role12": 0,
+      "unknownMaterials": [],
+      "mixedFaces": 0,
+      "boundsM": [
+        [
+          -1.0618,
+          -2.4101,
+          0.0004
+        ],
+        [
+          1.0618,
+          2.4109,
+          1.3913
+        ]
+      ],
+      "bboxChangeFromHandoffMm": 0.0,
+      "tyreRadiusMm": [
+        345.546,
+        345.546,
+        351.524,
+        351.524
+      ]
+    }
+  },
+  "sweeps": [
+    {
+      "lod": "near",
+      "wheel": "FR",
+      "group": 1,
+      "poses": 900,
+      "collisions": 0,
+      "minClearanceMm": 10.22,
+      "minimumLocation": {
+        "steerDeg": -34.8447,
+        "bumpMm": 104.0,
+        "part": "m1 paint body|g0",
+        "triangleCentroidMm": [
+          -968.53,
+          -1385.43,
+          799.47
+        ]
+      }
+    },
+    {
+      "lod": "near",
+      "wheel": "FL",
+      "group": 2,
+      "poses": 900,
+      "collisions": 0,
+      "minClearanceMm": 10.22,
+      "minimumLocation": {
+        "steerDeg": 34.8447,
+        "bumpMm": 104.0,
+        "part": "m1 paint body|g0",
+        "triangleCentroidMm": [
+          968.53,
+          -1385.43,
+          799.47
+        ]
+      }
+    },
+    {
+      "lod": "near",
+      "wheel": "RR",
+      "group": 3,
+      "poses": 38,
+      "collisions": 0,
+      "minClearanceMm": 10.19,
+      "minimumLocation": {
+        "steerDeg": 0.0,
+        "bumpMm": 111.0,
+        "part": "m1 paint body|g0",
+        "triangleCentroidMm": [
+          -993.47,
+          1337.63,
+          824.13
+        ]
+      }
+    },
+    {
+      "lod": "near",
+      "wheel": "RL",
+      "group": 4,
+      "poses": 38,
+      "collisions": 0,
+      "minClearanceMm": 10.19,
+      "minimumLocation": {
+        "steerDeg": 0.0,
+        "bumpMm": 111.0,
+        "part": "m1 paint body|g0",
+        "triangleCentroidMm": [
+          993.47,
+          1328.8,
+          824.43
+        ]
+      }
+    },
+    {
+      "lod": "far",
+      "wheel": "FR",
+      "group": 1,
+      "poses": 900,
+      "collisions": 0,
+      "minClearanceMm": 12.33,
+      "minimumLocation": {
+        "steerDeg": 34.8447,
+        "bumpMm": 104.0,
+        "part": "m3 black trim|g0",
+        "triangleCentroidMm": [
+          -947.03,
+          -1695.5,
+          800.4
+        ]
+      }
+    },
+    {
+      "lod": "far",
+      "wheel": "FL",
+      "group": 2,
+      "poses": 900,
+      "collisions": 0,
+      "minClearanceMm": 12.33,
+      "minimumLocation": {
+        "steerDeg": -34.8447,
+        "bumpMm": 104.0,
+        "part": "m3 black trim|g0",
+        "triangleCentroidMm": [
+          943.8,
+          -1712.47,
+          794.23
+        ]
+      }
+    },
+    {
+      "lod": "far",
+      "wheel": "RR",
+      "group": 3,
+      "poses": 38,
+      "collisions": 0,
+      "minClearanceMm": 15.0,
+      "minimumLocation": {
+        "steerDeg": 0.0,
+        "bumpMm": 111.0,
+        "part": "m1 paint body|g0",
+        "triangleCentroidMm": [
+          -1009.2,
+          1342.1,
+          841.93
+        ]
+      }
+    },
+    {
+      "lod": "far",
+      "wheel": "RL",
+      "group": 4,
+      "poses": 38,
+      "collisions": 0,
+      "minClearanceMm": 15.0,
+      "minimumLocation": {
+        "steerDeg": 0.0,
+        "bumpMm": 111.0,
+        "part": "m1 paint body|g0",
+        "triangleCentroidMm": [
+          1009.57,
+          1367.13,
+          841.37
+        ]
+      }
+    }
+  ],
+  "calipers": [
+    {
+      "lod": "near",
+      "wheel": "FR",
+      "poses": 15,
+      "collidingPoses": 0,
+      "hits": []
+    },
+    {
+      "lod": "near",
+      "wheel": "FL",
+      "poses": 15,
+      "collidingPoses": 0,
+      "hits": []
+    },
+    {
+      "lod": "near",
+      "wheel": "RR",
+      "poses": 3,
+      "collidingPoses": 0,
+      "hits": []
+    },
+    {
+      "lod": "near",
+      "wheel": "RL",
+      "poses": 3,
+      "collidingPoses": 0,
+      "hits": []
+    },
+    {
+      "lod": "far",
+      "wheel": "FR",
+      "poses": 15,
+      "collidingPoses": 0,
+      "hits": []
+    },
+    {
+      "lod": "far",
+      "wheel": "FL",
+      "poses": 15,
+      "collidingPoses": 0,
+      "hits": []
+    },
+    {
+      "lod": "far",
+      "wheel": "RR",
+      "poses": 3,
+      "collidingPoses": 0,
+      "hits": []
+    },
+    {
+      "lod": "far",
+      "wheel": "RL",
+      "poses": 3,
+      "collidingPoses": 0,
+      "hits": []
+    }
+  ],
+  "originalFunctionMaxDifferenceMm": 0.0
+}
