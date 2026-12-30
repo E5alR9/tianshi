@@ -1268,7 +1268,7 @@ function hold(id,act){
 }
 for(let b of document.querySelectorAll('[data-action]')){
  b.innerHTML=svg(b.dataset.action);
- b.onpointerdown=e=>{e.preventDefault();if(state!=='racing'||!sim||!$('modal').hidden||e.button!==0)return;b.setPointerCapture(e.pointerId);hold(e.pointerId,b.dataset.action)};
+ b.onpointerdown=e=>{e.preventDefault();if(state!=='racing'||!sim||!$('modal').hidden||e.button!==0)return;touchActive=true;b.setPointerCapture(e.pointerId);hold(e.pointerId,b.dataset.action)};
  b.onpointerup=b.onlostpointercapture=b.onpointercancel=e=>hold(e.pointerId,null)
 }
 // Three phone schemes share one input state and the authoritative race protocol.
@@ -1310,7 +1310,7 @@ function applyTouchMode(){
   zone.dataset.driveAction=a;zone.querySelector('span').innerHTML=svg(a)+(m===2?(i?'按住右轉':'按住左轉'):(i?'按住氮氣':'按住甩尾'))
  }
  const hint=$('driveHint');
- hint.textContent=m===0?'TouchDrive · 滑動選車道':m===1?(sensorFresh()?'傾斜手機轉向':'重力感應未啟用 · 可用方向鍵'):'按住左右區域轉向' ;
+ hint.textContent=m===0?'TouchDrive · 滑動選車道':m===1?(sensorFresh()?'傾斜手機轉向':'重力感應未啟用 · 可用方向鍵'):'按住左下方向箭頭轉向' ;
 }
 function updateDriveHint(){
  const hint=$('driveHint');if(!hint||!sim)return;
@@ -1577,7 +1577,17 @@ function loop(now){
   }catch{}
   if(state!=='racing'){requestAnimationFrame(loop);return}
   if(sim.online){online.frame(sim,inputs,dt);adaptive(dt);viewRace(sim,min(dt,.1))}
-  else if(sim.rigid){elapsed+=dt;while(elapsed>=1/120&&!sim.over){sim.rigid.step(inputs,1/120);elapsed-=1/120}sim.rigid.flushDamageShell?.();adaptive(dt);viewRace(sim,min(dt,.1))}
+  else if(sim.rigid){
+   elapsed+=dt;
+   // Recovery replaces the physical body and clears the input/camera state.
+   // Do not catch up time accumulated for the *destroyed* vehicle by stepping
+   // the newly spawned car dozens of times in the same slow frame.
+   while(elapsed>=1/120&&!sim.over){sim.rigid.step(inputs,1/120);elapsed-=1/120;if(sim.recoveryNotice){elapsed=0;break}}
+   sim.rigid.flushDamageShell?.();
+   // Resolution pressure must reflect the actual slow render frame, not the
+   // capped physics delta. Keep the user's high-quality tier policy unchanged.
+   adaptive(min(.5,frameTime));viewRace(sim,min(dt,.1))
+  }
   else{
   dt=gridMovie.tick(sim,now,dt);elapsed+=dt;
   while(elapsed>=1/120&&!sim.over){step(sim,inputs,1/120,sfx);elapsed-=1/120}
