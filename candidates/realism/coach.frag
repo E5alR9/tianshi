@@ -1,0 +1,513 @@
+precision highp float;
+varying vec3 eye,nrm,p,local;
+varying float mat;varying vec2 extUV;
+uniform sampler2D uExtTex;uniform vec4 uExtColor,uExtPBR;uniform vec3 uExtEmission;
+uniform float uExternal,uExtSample,uExtPaint,uExtBlend,uExtFast;
+float externalAlpha(){return uExternal>.5&&uExtBlend>.5?uExtColor.a*(uExtSample>.5?texture2D(uExtTex,extUV).a:1.):1.;}
+uniform vec3 uPaint,uMotion,uSun;
+uniform vec3 uRight,uUp,uLook,uAxle;
+uniform vec4 uWheel,uProbe,uCamera;
+uniform vec2 uMood;
+uniform vec4 uRaceVisual; // active, outdoor exposure, auto headlamp, distance fog
+uniform vec3 uRaceHaze;
+uniform sampler2D uStreet,uPlate,uGarageSky;
+uniform samplerCube uLocalEnv;
+uniform float uHasLocal,uPhoto,uStudioHDR,uCinema,uDetailMesh,uPhysical,uGarageEnvHDR;
+float sat(float x){return clamp(x,0.,1.);}
+float sq(float x){return x*x;}
+float fresnel(float v){float a=1.-v;return a*a*a*a*a;}
+// Two dielectric interfaces, IOR ~1.5. Glass reflects more at a grazing angle.
+float paneFresnel(float v){float f=.04+.96*fresnel(v);return f*(2.-f);}
+float glazingAlpha(float m,float v){
+ float a=externalAlpha();
+ // Only validated source blend ranges already render the modeled cabin.
+ // No geometric translucency is enabled on legacy vehicles.
+ if(m==2.&&uExternal>.5&&uExtBlend>.5)a+=(1.-a)*paneFresnel(v);
+ return a;
+}
+vec3 worldRay(vec3 r){
+ float z=r.z*uCamera.w-r.y*uCamera.z;
+ return vec3(r.x*uCamera.y+z*uCamera.x,r.y*uCamera.w+r.z*uCamera.z,-r.x*uCamera.x+z*uCamera.y);
+}
+// The eight original route probes are available while a new local capture fills,
+// and throughout a race on the low quality setting.
+vec3 streetSample(vec3 r,float phase){
+ vec3 a=abs(r);float side;vec2 q;
+ if(a.y>max(a.x,a.z)){
+  side=r.y>0.?4.:5.;q=vec2(r.x,r.z*sign(r.y))/a.y;
+ }else if(a.x>a.z){
+  side=r.x>0.?1.:3.;q=vec2(-r.z*sign(r.x),-r.y)/a.x;
+ }else{
+  side=r.z>0.?0.:2.;q=vec2(r.x*sign(r.z),-r.y)/a.z;
+ }
+ vec2 uv=(vec2(side,0.)+.5+.488*q)*vec2(1./6.,.125);
+ vec3 a0=texture2D(uStreet,uv+vec2(0.,floor(phase)*.125)).rgb;
+ vec3 a1=texture2D(uStreet,uv+vec2(0.,mod(floor(phase)+1.,8.)*.125)).rgb;
+ return mix(a0,a1,smoothstep(.05,.95,fract(phase)));
+}
+vec3 showroom(vec3 r,bool glass){
+ float sky=smoothstep(-.08,.095,r.y),haze=exp(-max(r.y,0.)*2.9);
+ vec3 floorLight=mix(vec3(.11,.13,.16),vec3(.33,.26,.22),smoothstep(-.9,.03,r.y));
+ vec3 blue=mix(vec3(.36,.47,.65),vec3(.76,.58,.49),haze);
+ vec3 env=mix(floorLight,blue,sky);
+ float sill=smoothstep(-.06,.01,r.y)* (1.-smoothstep(.09,.18,r.y));
+ env=mix(env,vec3(.091,.103,.143),sill*(.67+.24*r.x));
+ // Broad canopy panels, ground and sky give each shoulder a continuous reflected edge.
+ float upper=smoothstep(.27,.37,r.y)*(1.-smoothstep(.73,.90,r.y))*smoothstep(-.65,.10,r.x);
+ float side=smoothstep(-.05,.035,r.y)*(1.-smoothstep(.08,.21,r.y))*smoothstep(.12,.90,-r.x);
+ env+=vec3(.29,.31,.35)*upper+vec3(.34,.28,.21)*side;
+ float window=exp(-sq((r.y+.095*r.x-.21)/.065))*(.5+.44*r.x);
+ env+=vec3(.43,.41,.38)*window;
+ if(uPhoto>.5){
+  float angle=atan(r.x,r.z),elevation=atan(r.y,length(r.xz));
+  vec2 uv=vec2(.51+.37*sin(angle+.31),2.*clamp(.471-elevation*.60,.018,.48));
+  if(glass)uv.y=clamp(.86-.64*r.y,.08,.89);
+  vec3 realSky=texture2D(uGarageSky,uv,1.05).rgb;
+  if(glass)realSky=mix(realSky,vec3(dot(realSky,vec3(.25,.58,.17))),.36);
+  env=mix(env,realSky*(.84+.25*upper),(glass?.76:.34)*sky);
+ }
+ return env;
+}
+// The garage retains the broad horizon and overhead strip lights of the V4
+// set. Their reflection directions follow the panel normal as the player orbits.
+float strip(float x,float center,float width){return max(0.,1.-abs(x-center)/width);}
+vec3 studioLacquer(vec3 n,vec3 r,float facing,vec3 pigment,vec3 surroundings){
+ float h=r.y+.115*r.x+.02,sky=smoothstep(-.02,.032,h);
+ float falloff=strip(h,.07,.195),sill=strip(h-.032*sin(r.x*24.),.012,.093);
+ float ceiling=strip(h-.102*r.x,.56,.044);
+ float window=strip(r.x,-.68,.09)*smoothstep(.1,.7,h);
+ vec3 reflected=mix(vec3(.09,.105,.14)+.09*strip(h,-.46,.08),
+  mix(vec3(1.,.63,.43),vec3(.36,.49,.72),smoothstep(.02,.56,h)),sky);
+ reflected+=vec3(.33,.32,.34)*falloff-vec3(.36,.34,.33)*sill;
+ reflected+=vec3(.77,.84,.97)*(ceiling*.46+window*.46+strip(h,.20,.020)*.31);
+ reflected=mix(reflected,surroundings,.26);
+ vec3 light=normalize(vec3(-.55,.71,-.49));
+ float key=.47+.49*dot(n,light),edge=pow(1.-facing,3.);
+ vec3 hue=mix(pigment,pigment*pigment,.64);
+ vec3 lacquer=mix(hue,pigment,key)*(.14+.76*key+.16*smoothstep(-.08,.07,h));
+ lacquer*=1.-.20*strip(h,-.056,.11);
+ lacquer+=pigment*(.14*strip(h,.166,.242)+.29*pow(max(key,0.),4.));
+ lacquer+=reflected*(.18+.43*edge+.041*max(pigment.b,pigment.g));
+ lacquer+=vec3(.80,.87,.98)*(.14*strip(h,.167,.058)+.064*strip(h,-.124,.053));
+ lacquer+=vec3(1.,.96,.84)*(.15*ceiling+.36*pow(max(dot(r,light),0.),116.));
+ return lacquer*(.60+.40*smoothstep(.08,.68,p.z));
+}
+
+// Film stage: finite area lights, directional fill, material-specific roughness,
+// metal response and thin clearcoat. No uniform hemisphere wash over the car.
+float hashStudio(vec3 x){return fract(sin(dot(x,vec3(127.1,311.7,74.7)))*43758.5453);}
+float studioGrain(vec3 x){
+ vec3 a=floor(x),f=fract(x);f=f*f*(3.-2.*f);
+ return mix(mix(mix(hashStudio(a),hashStudio(a+vec3(1,0,0)),f.x),
+   mix(hashStudio(a+vec3(0,1,0)),hashStudio(a+vec3(1,1,0)),f.x),f.y),
+   mix(mix(hashStudio(a+vec3(0,0,1)),hashStudio(a+vec3(1,0,1)),f.x),
+   mix(hashStudio(a+vec3(0,1,1)),hashStudio(a+vec3(1,1,1)),f.x),f.y),f.z);
+}
+vec3 studioWorld(vec3 v){
+ vec3 r=v.x*uRight+v.y*uUp+v.z*uLook;r.z*=uWheel.w;return normalize(r);
+}
+vec3 studioF(vec3 f0,float v){return f0+(1.-f0)*pow(1.-clamp(v,0.,1.),5.);}
+float studioD(float nh,float r){float a=r*r,a2=a*a,d=nh*nh*(a2-1.)+1.;return a2/max(.0001,3.14159*d*d);}
+float studioG(float nv,float nl,float r){float k=(r+1.)*(r+1.)*.125;return nv/(nv*(1.-k)+k)*nl/(nl*(1.-k)+k);}
+// Karis analytic split-sum DFG: roughness-aware Fresnel for prefiltered env.
+vec3 envSpec(vec3 f0,float nv,float r){vec4 q=r*vec4(-1.,-.0275,-.572,.022)+vec4(1.,.0425,1.04,-.04);float x=min(q.x*q.x,exp2(-9.28*nv))*q.x+q.y;vec2 ab=vec2(-1.04,1.04)*x+q.zw;return f0*ab.x+ab.y;}
+float specOcc(float nv,float ao,float r){return clamp(pow(nv+ao,exp2(-16.*r-1.))-1.+ao,0.,1.);}
+// Calibrated material properties from the original VANTA Blender project.
+// Colour overrides remain selectable paint; the material itself stays metallic.
+void filmProps(float m,out vec3 base,out float metal,out float rough,out float coat,out vec3 emission){
+ if(uExternal>.5){
+  vec3 factor=uExtPaint>.5?pow(max(uPaint,vec3(.001)),vec3(2.2)):uExtColor.rgb;
+  base=factor*(uExtSample>.5?pow(max(texture2D(uExtTex,extUV).rgb,vec3(0.)),vec3(2.2)):vec3(1.));
+  metal=clamp(uExtPBR.x,0.,1.);rough=clamp(uExtPBR.y,.045,1.);coat=clamp(uExtPBR.z,0.,1.);emission=uExtEmission;
+  if(uExtPaint>.5&&(uMotion.z<.5||uExtFast<.5)){metal=min(metal,.35);rough=max(rough,.32);coat=max(coat,.9);}
+  if(m==9.)emission*=1.+1.65*uWheel.y;
+  return;
+ }
+ base=vec3(.012,.016,.023);metal=.46;rough=.24;coat=.21;emission=vec3(0.);
+ if(m==1.){base=pow(max(uPaint,vec3(.001)),vec3(2.2));metal=.68;rough=.21;coat=.48;}
+ else if(m==2.){base=vec3(.004,.008,.018);metal=.21;rough=.115;coat=.52;}
+ else if(m==4.){base=vec3(.021,.024,.036);metal=.50;rough=.26;coat=.36;}
+ else if(m==5.){base=vec3(.003,.003,.005);metal=0.;rough=.56;coat=0.;}
+ else if(m==6.){base=vec3(.718,.79,.87);metal=.99;rough=.138;coat=0.;}
+ else if(m==7.){base=vec3(.332,.345,.37);metal=.93;rough=.235;coat=.33;}
+ else if(m==8.){base=vec3(.68,.88,1.);metal=.14;rough=.112;coat=0.;emission=base*3.51*(uMotion.z>.5&&uRaceVisual.x>.5?mix(.17,1.,uRaceVisual.z):1.);}
+ else if(m==9.){base=vec3(1.,.012,.002);metal=.23;rough=.18;coat=.4;emission=base*(.72+1.6*uWheel.y);}
+ else if(m==10.){base=vec3(.014,.015,.018);metal=0.;rough=.517;coat=0.;}
+ else if(m==11.){base=vec3(.194,.197,.205);metal=.78;rough=.39;coat=0.;}
+ else if(m==12.){base=vec3(1.,.056,.005);metal=.4;rough=.19;coat=.54;}
+ else if(m==13.){base=vec3(1.,.18,.014);metal=.15;rough=.26;coat=0.;emission=base*1.5;}
+ else if(m==14.){base=vec3(.01,.015,.02);metal=.43;rough=.113;coat=.32;}
+ else if(m==15.){base=vec3(.033,.08,.15);metal=.67;rough=.09;coat=.53;}
+ else if(m==16.){base=vec3(.002,.003,.005);metal=.18;rough=.58;coat=0.;}
+ else if(m==17.){base=vec3(.236,.237,.24);metal=.14;rough=.46;coat=0.;}
+ else if(m==18.){base=vec3(.007,.007,.009);metal=0.;rough=.58;coat=0.;}
+ else if(m==19.){base=vec3(.023,.024,.027);metal=.12;rough=.56;coat=0.;}
+ else if(m==20.){base=vec3(.88,.87,.86);metal=.12;rough=.32;coat=0.;}
+ else if(m==22.){base=vec3(.037,.053,.086);metal=.7;rough=.125;coat=.48;}
+ else if(m==25.){base=vec3(.008,.01,.014);metal=.28;rough=.44;coat=0.;}
+ else if(m==26.){base=vec3(.84,.86,.875);metal=.08;rough=.35;coat=0.;emission=base*.31;}
+ else if(m==27.){base=vec3(.38,.405,.438);metal=.76;rough=.265;coat=0.;}
+}
+// Local weathering: accumulation depends on the material and its physical
+// position, not a screen-space noise overlay. Clearcoat stays clean above the sills.
+vec2 livedSurface(float m){
+ vec3 q=local;
+ float grain=studioGrain(q*vec3(52.,74.,63.));
+ float broad=studioGrain(q*vec3(7.8,14.,19.));
+ if(m==1.||m==12.){
+  float side=smoothstep(.45,.92,abs(q.x));
+  float below=1.-smoothstep(.16,.48,q.z);
+  float nearAxle=exp(-min(sq((q.y+uAxle.x)/.48),sq((q.y-uAxle.y)/.55)));
+  float sill=side*below;
+  // Wheel spray on lower rocker panels, light discontinuous film near axles;
+  // painted upper panels remain glossy and largely clean.
+  return vec2(sill*(.015+.068*broad+.045*nearAxle*grain),.025*(grain-.5)+.022*broad);
+ }
+ if(m==10.)return vec2(.05+.17*broad,.045*(grain-.5)+.045*broad);
+ if(m==6.||m==7.||m==11.||m==27.){
+  float lathe=.5+.5*sin(length(q.yz)*360.+broad*4.);
+  return vec2(.02+.045*lathe*broad,.035*(grain-.5)+.045*lathe);
+ }
+ if(m==4.||m==16.||m==19.)return vec2(.018+.035*broad,.03*(grain-.5)+.075*broad);
+ if(m==2.||m==15.||m==22.)return vec2(0.,.011*(grain-.5));
+ return vec2(0.);
+}
+void applyLivedSurface(float m,vec2 cond,inout vec3 base,inout float rough,inout float coat){
+ if(m==1.||m==12.){base=mix(base,vec3(.064,.050,.040),cond.x);coat*=1.-.7*cond.x;}
+ else if(m==10.)base*=1.+cond.x*.45;
+ else if(m==6.||m==7.||m==11.||m==27.)base*=1.-cond.x;
+ else if(m==4.||m==16.||m==19.)base*=1.+cond.x;
+ rough=clamp(rough+cond.y,.085,.95);
+}
+// Isolated realism candidate (B): per-role PBR, physical AO/contact darkening,
+// warm-key/cool-fill studio contrast, sharp clearcoat, and GGX+ACES on default quality.
+void candidateRolePBR(float m,vec3 localPos,float macro,float fine,out vec3 base,out float metal,out float rough,out float coat,out vec3 f0){
+ rough=.48;metal=0.;base=vec3(.018,.020,.024);coat=0.;f0=vec3(.04);
+ if(m==1.||m==12.){
+  vec3 pigment=m==12.?vec3(.93,.092,.039):uPaint;
+  base=pow(max(pigment,vec3(.001)),vec3(2.2))*.90+.005;
+  float lower=(1.-smoothstep(.13,.46,localPos.z))*smoothstep(.42,.85,abs(localPos.x));
+  base=mix(base,vec3(.062,.052,.044),lower*(.022+.070*macro));
+  rough=.15+.050*macro+.018*(fine-.5);metal=m==12.?.34:.38;coat=.95;
+  f0=mix(vec3(.04),base,metal);
+ }else if(m==2.||m==15.||m==22.){
+  base=vec3(.004,.007,.011);rough=.055+.020*macro;metal=0.;coat=.85;
+  f0=vec3(.045,.052,.060);
+ }else if(m==3.){
+  float weave=.5+.5*sin((localPos.x+localPos.y)*280.)*sin((localPos.x-localPos.y)*280.);
+  base=vec3(.013,.015,.018)*(.88+.24*weave);rough=.22+.065*weave;metal=.14;coat=.68;
+  f0=mix(vec3(.04),base,metal);
+ }else if(m==4.){
+  base=vec3(.019,.021,.025)*(.90+.18*macro);rough=.42+.08*macro;metal=.10;coat=0.;
+  f0=mix(vec3(.04),base,metal);
+ }else if(m==5.){
+  base=vec3(.008,.009,.011);rough=.74+.08*macro;metal=0.;coat=0.;f0=vec3(.028);
+ }else if(m==6.){
+  base=vec3(.72,.75,.79)*(.92+.12*macro);rough=.12+.05*macro;metal=.96;coat=0.;
+  f0=mix(vec3(.04),base,metal);
+ }else if(m==7.||m==27.){
+  float milling=sin(length(localPos.yz)*540.+localPos.x*110.)*.030;
+  base=vec3(.36,.38,.41)*(.84+.24*macro+milling);
+  if(m==27.)base*=.85;
+  rough=.22+.09*macro;metal=.88;coat=.12;f0=mix(vec3(.04),base,metal);
+ }else if(m==10.){
+  float radial=length(localPos.yz)/max(.05,uAxle.z);
+  float shoulder=smoothstep(.87,.98,radial);
+  float circum=atan(localPos.z,localPos.y);
+  float tread=smoothstep(.20,.55,abs(sin(circum*47.+localPos.x*95.)));
+  base=vec3(.013,.014,.016)*(1.+.18*macro+.07*fine-.18*tread*shoulder);
+  rough=.76+.08*macro;metal=0.;coat=0.;f0=vec3(.022);
+ }else if(m==11.){
+  base=vec3(.16,.17,.19);rough=.34;metal=.76;coat=.22;f0=mix(vec3(.04),base,metal);
+ }else if(m==14.){
+  base=vec3(.005,.006,.008);rough=.52;metal=.06;coat=0.;f0=vec3(.032);
+ }else if(m==16.){
+  base=vec3(.007,.008,.010);rough=.62;metal=.08;coat=0.;f0=vec3(.032);
+ }else if(m==19.){
+  base=vec3(.012,.014,.016);rough=.56+.08*macro;metal=.10;coat=0.;f0=vec3(.035);
+ }else if(m==20.||m==26.){
+  base=vec3(.62,.65,.69);rough=.22;metal=.82;coat=0.;f0=mix(vec3(.04),base,metal);
+ }else{
+  base=vec3(.015,.018,.022)*(.86+.20*macro+.05*fine);
+  rough=.50+.14*macro;metal=.05;coat=0.;f0=vec3(.038);
+ }
+}
+vec3 studioFinish(vec3 N,vec3 V,vec3 R,float m,vec3 existing){
+ vec3 n=studioWorld(N),v=studioWorld(V),r=studioWorld(R);
+ float nv=max(.035,dot(n,v)),fine=studioGrain(p*105.),macro=studioGrain(p*8.);
+ float rough=.32,metal=0.,coat=0.;vec3 base=vec3(.020,.024,.028),f0=vec3(.04),sourceEmission=vec3(0.);
+ bool painted=m==1.||m==12.,glass=m==2.||m==15.||m==22.,rubber=m==10.,metallic=m==6.||m==7.||m==27.;
+ if(m==8.||m==9.||m==13.){
+  vec3 e=m==8.?vec3(.70,.87,1.):m==13.?vec3(1.,.27,.015):vec3(1.,.035,.019);
+  if(uCinema>.5){vec3 eb,ee;float em,er,ec;filmProps(m,eb,em,er,ec,ee);return ee*(.80+.20*nv);}
+  return e*(m==8.?3.2:m==9.?1.25:1.8)*(.62+.38*nv);
+ }
+ if(uExternal>.5){filmProps(m,base,metal,rough,coat,sourceEmission);f0=mix(vec3(.04),base,metal);}
+ else{candidateRolePBR(m,local,macro,fine,base,metal,rough,coat,f0);}
+ if(uCinema>.5&&uExternal<.5){vec3 emission;filmProps(m,base,metal,rough,coat,emission);f0=mix(vec3(.04),base,metal);if(m==1.)rough+=.018*(fine-.5);}
+ applyLivedSurface(m,livedSurface(m),base,rough,coat);
+ if(painted||metallic||m==3.||m==11.||m==20.||m==26.||uCinema>.5||uExternal>.5)f0=mix(vec3(.04),base,metal);
+ // Physical vertical AO + ground-contact darkening on downward-facing surfaces.
+ float ao=.52+.48*smoothstep(.05,.68,p.z);
+ float occ=ao*mix(1.,mix(.20,1.,smoothstep(.02,.42,p.z)),sat(-n.z));
+ float sOcc=specOcc(nv,occ,rough);
+ float coatOcc=specOcc(nv,occ,.06);
+ // Energy-conserving ambient diffuse (metals get zero diffuse).
+ vec3 c=base*(1.-metal)*(.08+.11*max(n.z,0.))*occ*(rubber?.82:1.);
+ vec3 coatF=studioF(vec3(.04),nv);
+ vec4 envTex=textureCube(uLocalEnv,r,rough*5.5);
+ vec4 sharpTex=textureCube(uLocalEnv,r,.08+.35*macro);
+ vec3 env=uGarageEnvHDR>.5?envTex.rgb*envTex.a*8.:pow(envTex.rgb,vec3(2.2))*1.60;
+ vec3 sharp=uGarageEnvHDR>.5?sharpTex.rgb*sharpTex.a*8.:pow(sharpTex.rgb,vec3(2.2))*1.85;
+ if(uGarageEnvHDR<.5){
+  // Restore softbox peak dynamic range clipped by 8-bit LDR garage cubemap without lifting darks.
+  float envHi=smoothstep(.60,.94,dot(envTex.rgb,vec3(.299,.587,.114)));
+  float sharpHi=smoothstep(.58,.92,dot(sharpTex.rgb,vec3(.299,.587,.114)));
+  env*=1.+.65*envHi;
+  sharp*=1.+1.15*sharpHi;
+ }
+ float Fc=coatF.x*coat;
+ c=c*(1.-Fc)+env*envSpec(f0,nv,rough)*sOcc*(1.-Fc)+sharp*Fc*coatOcc;
+ if(glass)c+=sharp*(.07+.22*pow(1.-nv,3.5))*coatOcc;
+ if(m==2.&&uExternal<.5){
+  float pane=paneFresnel(nv);
+  c+=(env*(.085+.19*pane)+sharp*(.055+.12*pane))*vec3(.90,.97,1.)*coatOcc;
+  c+=vec3(.010,.018,.028)*(1.-pane)*(.80+.20*macro)*occ;
+ }
+ // Warm studio key + cool sky fill + restrained rim contrast (preserves shadows).
+ for(int i=0;i<4;i++){
+  vec3 lp;vec3 rgb;float power,area;
+  if(i==0){lp=vec3(-3.,-1.6,5.9);rgb=vec3(1.00,.93,.82);power=2.45;area=5.2;}
+  else if(i==1){lp=vec3(4.4,.2,3.8);rgb=vec3(.66,.82,1.00);power=1.55;area=3.2;}
+  else if(i==2){lp=vec3(.1,-5.9,1.76);rgb=vec3(.74,.87,1.00);power=1.05;area=1.6;}
+  else{lp=vec3(-1.,5.,2.);rgb=vec3(.30,.54,1.00);power=2.20;area=6.5;}
+  vec3 delta=lp-p,l=normalize(delta),h=normalize(v+l);
+  float nl=max(dot(n,l),0.),nh=max(dot(n,h),0.),vh=max(dot(v,h),0.);
+  float att=power*area/(dot(delta,delta)+area);
+  float ar=max(rough,.085+sqrt(area)*.014);
+  float coatR=max(.055,rough*.35);
+  vec3 Fcoat=studioF(vec3(.04),vh)*coat;
+  vec3 spec=studioD(nh,ar)*studioG(nv,nl,ar)*studioF(f0,vh)/max(.08,4.*nv*nl);
+  vec3 clear=studioD(nh,coatR)*studioG(nv,nl,coatR)*Fcoat/max(.08,4.*nv*nl);
+  vec3 diffuse=base*(1.-metal)/3.14159*2.6;
+  float shadowLift=mix(.35,1.,occ);
+  c+=rgb*att*nl*((diffuse+spec)*(1.-Fcoat.x)+clear)*1.25*shadowLift;
+ }
+ if(painted)c*=.99+.024*(fine-.5);
+ if(rubber)c*=.70+.30*smoothstep(.05,.36,p.z);
+ return max(c+sourceEmission,vec3(0.));
+}
+vec3 studioTone(vec3 x){
+ x=max(x,vec3(0.))*.88;
+ vec3 y=clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);
+ return mix(y*12.92,1.055*pow(y,vec3(.416667))-.055,step(vec3(.0031308),y));
+}
+
+void main(){
+ float m=floor(mat+.5);
+ vec3 N=normalize(nrm),V=-normalize(eye);
+ // A pressed door and a laminated pane both have a shallow crown between
+ // perimeter vertices. Bend the optical normal only; seams keep their shape.
+ vec3 vertical=vec3(uRight.z,uUp.z,uLook.z)*uWheel.w;
+ vec3 transverse=vec3(uRight.x,uUp.x,uLook.x);
+ // High-detail geometry determines the reflection normal; retain only a
+ // small correction on the legacy meshes and none on cinematic topology.
+ float opticalCorrection=uDetailMesh>.5?0.:uPhysical>.5?.35:1.;
+ if(m==1.){
+  float side=smoothstep(.64,.94,abs(dot(N,transverse)));
+  float skin=side*(1.-smoothstep(.68,1.51,abs(local.y)))*smoothstep(.16,.32,local.z);
+  float crown=smoothstep(.25,.88,local.z)-.43;
+  float bonnet=smoothstep(.6,.93,abs(dot(N,vertical)))*smoothstep(.46,1.,-local.y);
+  N=normalize(N+opticalCorrection*(vertical*(skin*.51*crown)+transverse*(.085*local.x*bonnet)));
+ }else if(m==2.){
+  N=normalize(N+opticalCorrection*(transverse*(local.x*.12)+vertical*(local.z-1.)*.22));
+ }
+ if(dot(N,V)<0.)N=-N;
+ float facing=max(0.,dot(V,N)),edge=fresnel(facing);
+ if(m==28.){
+  vec3 plate=texture2D(uPlate,local.xz).rgb;
+  vec3 label=plate*(.85+.12*facing)*(1.-.12*uMood.x)+.012;
+  if(uStudioHDR>.5)label=pow(label,vec3(2.2));
+  gl_FragColor=vec4(label,uWheel.w<0.?.145:1.);
+  return;
+ }
+ vec3 R=reflect(-V,N);
+ bool onRoad=uMotion.z>.5;
+ vec3 n=onRoad?worldRay(N):N,ray=onRoad?worldRay(R):R;
+ vec3 sun=onRoad?uSun:normalize(vec3(-.63,.67,-.39));
+ float night=uMood.x,tunnel=clamp(uMotion.z-1.,0.,1.),lit=1.-uMood.y;
+ float rough=(m==10.||m==16.||m==19.)?3.3:(m==3.||m==4.||m==7.)?1.65:.36;
+ // Road cars share the same nonuniform finish, with a cheaper stable field
+ // instead of the studio's per-pixel four-area-light integration.
+ float worn=(.5+.5*sin(p.x*13.7+sin(p.y*8.1))*sin(p.z*21.3-p.y*11.7));
+ float fine=(.5+.5*sin(p.x*92.+p.y*43.)*sin(p.z*58.-p.y*67.));
+ vec2 condition=vec2(0.);
+ if(onRoad){vec3 fb,fe,ff0;float fm,fr,fc;if(uExternal>.5||uCinema>.5)filmProps(m,fb,fm,fr,fc,fe);else candidateRolePBR(m,local,worn,fine,fb,fm,fr,fc,ff0);condition=livedSurface(m);rough=clamp(fr+condition.y,.085,.95)*6.0;}
+  else if(onRoad)rough+=m==1.||m==12.?.14+.70*worn:m==10.?1.2:.28*worn;
+ vec3 env=vec3(.23,.26,.33);
+ if(!onRoad){
+  env=showroom(R,m==2.);
+  if(uHasLocal>.5){
+   vec3 studioRay=normalize(R.x*uRight+R.y*uUp+R.z*uLook);
+   studioRay.z*=uWheel.w;
+   vec3 room=textureCube(uLocalEnv,studioRay,rough+1.1).rgb;
+   env=mix(env,room,.82);
+  }
+ }
+ if(onRoad&&uHasLocal>.5)env=textureCube(uLocalEnv,ray,rough).rgb;
+ else if(onRoad&&uProbe.w>.5){
+  vec3 r=vec3(R.x*uProbe.x+R.z*uProbe.y,R.y,R.z*uProbe.x-R.x*uProbe.y);
+  env=streetSample(r,mix(uProbe.z,3.,tunnel));
+  if(uRaceVisual.x>.5)env=mix(env,uRaceHaze*.78,.63);
+ }
+ float hemi=smoothstep(-.8,.88,n.y),direct=max(dot(n,sun),0.)*lit;
+ float ao=.66+.34*smoothstep(.08,.78,p.z);
+ vec3 warm=mix(vec3(1.,.87,.71),vec3(.68,.77,.99),night);
+ vec3 fill=mix(vec3(.22,.265,.34),vec3(.16,.20,.31),night);
+ vec3 irradiance=fill*(1.00+.73*hemi)+warm*direct*mix(.80,.30,night);
+ if(onRoad){
+  fill=mix(vec3(.135,.17,.225),vec3(.095,.13,.20),night);
+  irradiance=fill*(.66+.94*hemi)+warm*direct*mix(.96,.32,night);
+ }
+ if(onRoad){if(uRaceVisual.x>.5)irradiance*=uRaceVisual.y;irradiance=mix(irradiance,vec3(.145,.185,.23)*(.67+.76*hemi),tunnel);}
+ float alignment=max(0.,dot(ray,sun));
+ vec3 specSun=warm*lit*(1.-tunnel)*mix(1.,.14,night)*(uRaceVisual.x>.5?min(1.,uRaceVisual.y):1.);
+ vec3 envLinear=env*env,linearColor;
+ if(m==1.||m==12.){
+  vec3 pigment=m==12.?vec3(.93,.092,.039):uPaint;
+  vec3 base=pigment*pigment;
+  if(onRoad){
+   float dust=(1.-smoothstep(.10,.46,p.z))*smoothstep(.45,.92,abs(p.x));
+   base=mix(base,vec3(.083,.067,.052),dust*(.025+.075*worn));
+   base*=.96+.056*worn+.010*(fine-.5);
+  }
+  float coat=.085+.80*pow(1.-facing,3.6);
+  vec3 metallic=mix(vec3(.25),pigment,.52);
+  linearColor=base*irradiance*ao*(1.-.50*coat);
+  float luminous=smoothstep(.31,.79,dot(env,vec3(.28,.57,.15)));
+  linearColor+=envLinear*(metallic*(.55+.28*hemi)+coat)*(.92+.49*luminous);
+  // A broad secondary coat lobe softens the transition between the reflected
+  // bright sky and the darker water or road on a compound curved panel.
+  float horizon=exp(-sq((ray.y+.06*ray.x-.19)/.115));
+  vec3 glow=mix(vec3(1.,.77,.55),vec3(.53,.69,.98),night);
+  linearColor+=glow*horizon*(.040+.080*edge)*(.41+.55*lit);
+  linearColor+=base*(.061+.08*hemi)*(1.-.48*night);
+  if(!onRoad){
+   float bounce=.75+.24*hemi+.09*direct;
+   linearColor*=bounce;
+  }
+  linearColor+=specSun*(pow(alignment,44.)*(base*.26+.030)+pow(alignment,340.)*.50);
+  // The lower doors receive warm ground bounce without painting a stripe on the body.
+  linearColor+=base*vec3(.069,.046,.033)*(1.-hemi)*lit*(1.-night);
+ }else if(m==2.||m==15.||m==22.){
+  float glass=onRoad?.24+.68*pow(1.-facing,3.):.14+.48*pow(1.-facing,3.);
+  linearColor=vec3(.0037,.009,.013)*(.55+.64*hemi)+envLinear*glass;
+  if(!onRoad && m==2.){
+   // Finite studio opening: the warm lower pane fades into cool skylight.
+   float height=ray.y+.21*ray.x+.075*local.z;
+   float canopy=smoothstep(.20,.43,height)*(1.-smoothstep(.49,.74,height));
+   linearColor+=vec3(.037,.052,.063)*canopy*(.72+.24*ray.x);
+  }
+  linearColor+=specSun*pow(alignment,220.)*.39;
+  if(m==2.&&uExternal<.5){
+   float pane=paneFresnel(facing);
+   linearColor+=envLinear*(.080+.20*pane)*vec3(.90,.97,1.);
+   linearColor+=vec3(.009,.017,.027)*(1.-pane)*(.46+.54*hemi)*(onRoad?mix(1.,.22,night):1.);
+  }
+ }else if(m==6.||m==7.||m==27.){
+  float metal=m==7.?.52:.79;
+  float radial=length(local.yz)/uAxle.z;
+  float face=smoothstep(.40,.93,abs(dot(N,transverse)));
+  float lathed=face*(1.-smoothstep(.72,.85,radial));
+  float sweep=.5+.5*clamp((p.z/uAxle.z-1.)/max(.16,radial),-1.,1.);
+  linearColor=envLinear*metal+vec3(.063,.069,.078)*irradiance*ao+specSun*pow(alignment,95.)*.44;
+  linearColor+=vec3(.11,.125,.14)*lathed*(.075+.69*sweep*sweep)*(.37+.63*lit)*(1.-.57*night);
+  if(onRoad)linearColor*=.91+.12*worn+.026*sin(length(local.yz)*405.+local.x*69.);
+ }else if(m==10.){
+  float radius=length(local.yz)/uAxle.z;
+  float side=smoothstep(.35,.86,abs(dot(N,transverse)));
+  float shoulder=smoothstep(.88,.97,radius)*(1.-smoothstep(.98,1.015,radius));
+  float bead=1.-smoothstep(.010,.030,abs(radius-.791));
+  float rubber=(.014+.009*side+.010*shoulder+.004*bead)*(.48+.78*hemi)*ao;
+  if(onRoad){float tread=abs(sin(atan(local.z,local.y)*46.+local.x*93.));rubber*=.92+.12*fine+.09*worn-.12*shoulder*tread;}
+  linearColor=vec3(.94,.97,1.)*rubber+envLinear*(.012+.058*edge+.025*shoulder);
+ }else if(m==8.||m==9.||m==13.){
+  vec3 lamp=m==8.?vec3(.84,.94,1.):m==13.?vec3(1.,.40,.045):mix(vec3(.79,.058,.052),vec3(1.,.19,.095),uWheel.y);
+  linearColor=lamp*lamp*(.83+.16*facing+uWheel.y*.15)*(m==8.&&onRoad&&uRaceVisual.x>.5?mix(.36,1.,uRaceVisual.z):1.);
+ }else if(m==20.||m==26.){
+  linearColor=vec3(.73,.76,.78)*(.56+.39*hemi);
+ }else if(m==11.){
+  float offset=local.y+(local.y<0.?uAxle.x:-uAxle.y);
+  vec2 radial=vec2(offset,local.z-uAxle.z)/uAxle.z;
+  float burnish=.5+.5*radial.y/max(.10,length(radial));
+  linearColor=vec3(.105,.108,.112)*irradiance+envLinear*.15;
+  linearColor+=vec3(.088,.087,.084)*burnish*burnish*(.39+.61*lit)*(1.-.58*night);
+ }else{
+  float satin=m==3.||m==4.||m==14.?.16:.061;
+  linearColor=vec3(.016,.020,.024)*irradiance*ao+envLinear*satin*(.53+.55*edge);
+  if(m==4.)linearColor+=envLinear*(.040+.042*abs(dot(N,transverse)))*hemi;
+  if(m==16.)linearColor*=.58;
+ }
+  // Higher tiers use metallic/roughness GGX and separate coating instead of
+  // the low-tier baked colour/specular approximation. The world itself remains
+  // real-time WebGL; this is not a path-traced Cycles renderer.
+  if(onRoad){
+   vec3 base,emission;float metal,perceptual,coat;
+   emission=vec3(0.);if(uExternal>.5||uCinema>.5){filmProps(m,base,metal,perceptual,coat,emission);}else if(m==8.||m==9.||m==13.){filmProps(m,base,metal,perceptual,coat,emission);}else{vec3 ff0;candidateRolePBR(m,local,worn,fine,base,metal,perceptual,coat,ff0);}
+   applyLivedSurface(m,condition,base,perceptual,coat);
+   if(m==1.)perceptual+=.015*worn;
+   vec3 f0=mix(vec3(.04),base,metal);
+   vec3 view=worldRay(V),light=normalize(sun),halfway=normalize(view+light);
+   float nv=max(.035,facing),nl=max(dot(n,light),0.),nh=max(dot(n,halfway),0.),vh=max(dot(view,halfway),0.);
+   // Ground contact: down-facing panels near the road lose sky and bounce.
+   float occ=ao*mix(1.,mix(.28,1.,smoothstep(.02,.42,p.z)),sat(-n.y));
+   float sOcc=specOcc(nv,occ,perceptual);
+   vec3 Fenv=envSpec(f0,nv,perceptual);
+   float coatR=clamp(uExternal>.5?uExtPBR.w:.04,.02,.3);
+   float Fc=(.04+.96*pow(1.-nv,5.))*coat;
+   vec3 diffuse=(1.-Fenv)*base*(1.-metal)*irradiance*occ;
+   vec3 reflection=pow(max(env,vec3(0.)),vec3(2.2));
+   vec3 clearEnv=reflection;
+   if(uHasLocal>.5)clearEnv=pow(max(textureCube(uLocalEnv,ray,.55).rgb,vec3(0.)),vec3(2.2));
+   vec3 directSpec=studioD(nh,perceptual)*studioG(nv,nl,perceptual)*studioF(f0,vh)/max(.12,4.*nv*nl);
+   vec3 directCoat=studioD(nh,max(coatR,.06))*studioG(nv,nl,max(coatR,.06))*studioF(vec3(.04),vh)*coat/max(.12,4.*nv*nl);
+   // Base layer is attenuated by what the clearcoat already reflected.
+   // Calibrate legacy road radiance (garage already has finite area-light intensities).
+   linearColor=(diffuse*1.25+reflection*Fenv*sOcc*1.25+specSun*nl*directSpec)*(1.-Fc)+clearEnv*Fc*sOcc*1.10+specSun*nl*directCoat+emission;
+   if(m==2.&&uExternal<.5){
+    float pane=paneFresnel(facing);
+    linearColor+=reflection*(.105+.22*pane)*vec3(.90,.97,1.);
+    linearColor+=vec3(.009,.017,.027)*(1.-pane)*(.45+.55*hemi)*mix(1.,.22,night)*(uRaceVisual.x>.5?uRaceVisual.y:1.);
+   }
+   if(m==10.)linearColor*=.88+.12*worn;
+  }
+ if(!onRoad&&uHasLocal>.5){
+  vec3 material=studioFinish(N,V,R,m,linearColor);
+  if(uWheel.w<0.)material*=.76;
+  gl_FragColor=vec4(uStudioHDR>.5?material:studioTone(material),glazingAlpha(m,facing));
+  return;
+ }
+  if(uExternal>.5&&(!onRoad||uExtFast>.5)){vec3 b,e;float mt,rr,cc;filmProps(m,b,mt,rr,cc,e);linearColor=b*(1.-mt)*irradiance*ao+envLinear*studioF(mix(vec3(.04),b,mt),facing)*(1.1-.4*rr)+e;}
+ vec3 c=onRoad?studioTone(linearColor):sqrt(max(linearColor,vec3(0.)));
+ if(!onRoad){
+  // Roll off the top of the clearcoat response by luminance while retaining
+  // the selected pigment's channel ratios in bright panels.
+  if(uExternal<.5&&(m==1.||m==12.)){
+   vec3 base=m==12.?vec3(.93,.092,.039):uPaint;
+   c=mix(c,studioLacquer(N,R,facing,base,env),.86);
+  }
+  float peak=max(c.r,max(c.g,c.b));
+  if(peak>.84){
+   float neutral=(m==1.)?min(uPaint.r,min(uPaint.g,uPaint.b)):0.;
+   float headroom=.16-.045*smoothstep(.57,.91,neutral);
+   c*=(.84+headroom*(1.-exp(-((peak-.84)/headroom))))/peak;
+  }
+ }else if(m==1.||m==12.){
+  float peak=max(c.r,max(c.g,c.b));
+  if(peak>.87)c*=(.87+.13*(1.-exp(-(peak-.87)/.13)))/peak;
+ }
+ c+=vec3(.13,.32,.58)*uWheel.z*(1.-smoothstep(.10,.47,p.z))*.39;
+ if(onRoad&&uRaceVisual.x>.5)c=mix(c,uRaceHaze,clamp(uRaceVisual.w,0.,.92));
+ if(uWheel.w<0.)gl_FragColor=vec4(c*.75,.23*max(0.,1.-1.8*p.z)*glazingAlpha(m,facing));
+ else gl_FragColor=vec4(c,glazingAlpha(m,facing));
+}
