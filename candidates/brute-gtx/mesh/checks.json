@@ -1,260 +1,42 @@
 {
-  "milestone": "v3-fix",
+  "milestone": "v4-arch-fix",
   "carId": 21,
   "name": "BRUTE GTX",
-  "sourceBlend": "/workspace/tianshi/private-handoff/brute-gtx/v2-body-seams-lamps/BRUTE-GTX-v2.blend",
-  "fixProof": {
-    "taillightOverlaps": {
-      "BG21_Lamps_Rear vs BG21_Taillamp_Cavities": 0,
-      "BG21_Lamps_Rear vs BG21_Taillamp_Lenses": 0,
-      "BG21_Lamps_Rear vs BG21_Lamp_Details": 0,
-      "BG21_Taillamp_Cavities vs BG21_Taillamp_Lenses": 0,
-      "BG21_Taillamp_Cavities vs BG21_Lamp_Details": 0,
-      "BG21_Taillamp_Lenses vs BG21_Lamp_Details": 0
+  "sourceBlend": "/workspace/tianshi/private-handoff/brute-gtx/v3-fix/BRUTE-GTX-v3.blend",
+  "v4Proof": {
+    "rearGlassInvertedNormals": 0,
+    "rearGlassOverlaps": {
+      "BG21_Body_Main": 0,
+      "BG21_Trunk": 0,
+      "BG21_RearLouvers": 0,
+      "BG21_Interior": 0
     },
-    "taillightTotalOverlaps": 0,
-    "headlampEmittersTested": 1846,
-    "headlampOccludedCount": 0,
-    "watertightParts": {
-      "BG21_Body_Main": {
-        "verts": 17554,
-        "faces": 35040,
-        "boundary": 0,
-        "nonManifold": 0
-      },
-      "BG21_Hood": {
-        "verts": 810,
-        "faces": 1568,
-        "boundary": 0,
-        "nonManifold": 0
-      },
-      "BG21_Door_L": {
-        "verts": 540,
-        "faces": 1068,
-        "boundary": 0,
-        "nonManifold": 0
-      },
-      "BG21_Door_R": {
-        "verts": 44,
-        "faces": 84,
-        "boundary": 0,
-        "nonManifold": 0
-      },
-      "BG21_Trunk": {
-        "verts": 238,
-        "faces": 464,
-        "boundary": 0,
-        "nonManifold": 0
-      },
-      "BG21_FenderFlare_FL": {
-        "verts": 1136,
-        "faces": 2212,
-        "boundary": 0,
-        "nonManifold": 0
-      },
-      "BG21_FenderFlare_FR": {
-        "verts": 1136,
-        "faces": 2212,
-        "boundary": 0,
-        "nonManifold": 0
-      },
-      "BG21_FenderFlare_RL": {
-        "verts": 1136,
-        "faces": 2212,
-        "boundary": 0,
-        "nonManifold": 0
-      },
-      "BG21_FenderFlare_RR": {
-        "verts": 1136,
-        "faces": 2212,
-        "boundary": 0,
-        "nonManifold": 0
-      },
-      "BG21_Headlamp_Lenses": {
-        "verts": 80,
-        "faces": 120,
-        "boundary": 0,
-        "nonManifold": 0
-      },
-      "BG21_Taillamp_Cavities": {
-        "verts": 144,
-        "faces": 216,
-        "boundary": 0,
-        "nonManifold": 0
-      },
-      "BG21_Taillamp_Lenses": {
-        "verts": 48,
-        "faces": 72,
-        "boundary": 0,
-        "nonManifold": 0
-      },
-      "BG21_DoorHandles": {
-        "verts": 112,
-        "faces": 168,
-        "boundary": 0,
-        "nonManifold": 0
-      },
-      "BG21_Wipers": {
-        "verts": 224,
-        "faces": 416,
-        "boundary": 0,
-        "nonManifold": 0
-      }
+    "wheelCaliperMaxOverlaps": {
+      "BG21_Caliper_RF": 0,
+      "BG21_Caliper_LF": 0,
+      "BG21_Caliper_RR": 0,
+      "BG21_Caliper_LR": 0
     }
-  },
-  "boundaryEdgesBefore": {
-    "BG21_ArchLiner_FL": 267,
-    "BG21_ArchLiner_FR": 267,
-    "BG21_ArchLiner_RL": 267,
-    "BG21_ArchLiner_RR": 267,
-    "BG21_Body_Main": 3398,
-    "BG21_Bumper_Front": 591,
-    "BG21_Bumper_Rear": 324,
-    "BG21_Caliper_LF": 124,
-    "BG21_Caliper_LR": 124,
-    "BG21_Caliper_RF": 124,
-    "BG21_Caliper_RR": 124,
-    "BG21_Diffuser_Rear": 328,
-    "BG21_DoorHandles": 0,
-    "BG21_Exhaust": 328,
-    "BG21_Exterior_Trim": 4476,
-    "BG21_FenderFlare_FL": 328,
-    "BG21_FenderFlare_FR": 328,
-    "BG21_FenderFlare_RL": 328,
-    "BG21_FenderFlare_RR": 328,
-    "BG21_FrontAero_Details": 0,
-    "BG21_Glass_Rear": 104,
-    "BG21_Glass_Side_L": 129,
-    "BG21_Glass_Side_R": 129,
-    "BG21_Glass_Windshield": 104,
-    "BG21_Headlamp_Cavities": 544,
-    "BG21_Headlamp_Lenses": 72,
-    "BG21_Hood_Details": 912,
-    "BG21_Interior": 0,
-    "BG21_Lamp_Details": 0,
-    "BG21_Lamps_Front": 1352,
-    "BG21_Lamps_Rear": 624,
-    "BG21_PlateMounts": 576,
-    "BG21_RearExhaust_Details": 0,
-    "BG21_RearLouvers": 196,
-    "BG21_Registration": 8,
-    "BG21_SideMarkers": 40,
-    "BG21_Splitter_Front": 80,
-    "BG21_Spoiler_Rear": 39,
-    "BG21_Taillamp_Cavities": 56,
-    "BG21_Taillamp_Lenses": 68,
-    "BG21_Wheel_LF": 2765,
-    "BG21_Wheel_LR": 2765,
-    "BG21_Wheel_RF": 2765,
-    "BG21_Wheel_RR": 2765,
-    "BG21_Wipers": 0
-  },
-  "boundaryEdgesAfter": {
-    "BG21_ArchLiner_FL": 267,
-    "BG21_ArchLiner_FR": 267,
-    "BG21_ArchLiner_RL": 267,
-    "BG21_ArchLiner_RR": 267,
-    "BG21_Body_Main": 0,
-    "BG21_Bumper_Front": 591,
-    "BG21_Bumper_Rear": 324,
-    "BG21_Caliper_LF": 124,
-    "BG21_Caliper_LR": 124,
-    "BG21_Caliper_RF": 124,
-    "BG21_Caliper_RR": 124,
-    "BG21_Diffuser_Rear": 328,
-    "BG21_DoorHandles": 0,
-    "BG21_Door_L": 0,
-    "BG21_Door_R": 0,
-    "BG21_Exhaust": 328,
-    "BG21_Exterior_Trim": 4476,
-    "BG21_FenderFlare_FL": 0,
-    "BG21_FenderFlare_FR": 0,
-    "BG21_FenderFlare_RL": 0,
-    "BG21_FenderFlare_RR": 0,
-    "BG21_FrontAero_Details": 0,
-    "BG21_Glass_Rear": 104,
-    "BG21_Glass_Side_L": 129,
-    "BG21_Glass_Side_R": 129,
-    "BG21_Glass_Windshield": 104,
-    "BG21_Headlamp_Cavities": 544,
-    "BG21_Headlamp_Lenses": 0,
-    "BG21_Hood": 0,
-    "BG21_Hood_Details": 912,
-    "BG21_Interior": 0,
-    "BG21_Lamp_Details": 0,
-    "BG21_Lamps_Front": 1352,
-    "BG21_Lamps_Rear": 624,
-    "BG21_PlateMounts": 576,
-    "BG21_RearExhaust_Details": 0,
-    "BG21_RearLouvers": 196,
-    "BG21_Registration": 8,
-    "BG21_SideMarkers": 40,
-    "BG21_Splitter_Front": 80,
-    "BG21_Spoiler_Rear": 39,
-    "BG21_Taillamp_Cavities": 0,
-    "BG21_Taillamp_Lenses": 0,
-    "BG21_Trunk": 0,
-    "BG21_Wheel_LF": 2765,
-    "BG21_Wheel_LR": 2765,
-    "BG21_Wheel_RF": 2765,
-    "BG21_Wheel_RR": 2765,
-    "BG21_Wipers": 0
   },
   "near": {
     "file": "near.bin",
-    "sha256": "0a18a88cd3cda8533b3086e3c51fb8cb21bbab1cf6178b93eb9ee345aa516210",
-    "bytes": 1048334,
-    "vertices": 55523,
-    "triangles": 63673,
-    "indexBits": 16,
-    "uint16Headroom": 10012,
+    "sha256": "06714e9cc77a4ecb30b4c538e8633fe0b00c3881a9e360f5769f780f72320ae0",
+    "bytes": 743090,
+    "vertices": 40924,
+    "triangles": 41997,
+    "uint16Headroom": 24611,
     "meets3000DamageHeadroom": true,
     "headerAx": [
       1.4110000133514404,
       1.3890000581741333,
       0.37400001287460327
     ],
-    "groupsPresent": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8
-    ],
-    "rolesPresent": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      12,
-      13,
-      14,
-      15,
-      16,
-      18,
-      19,
-      25,
-      27,
-      28
-    ],
     "zeroNormals": 0,
     "degenerateTriangles": 0,
     "badIndices": 0,
     "mixedGroupTriangles": 0,
     "role12RotatingVertices": 0,
-    "role12CaliperVertices": 680,
-    "plateVertices": 8,
-    "plateTriangles": 4,
+    "role12CaliperVertices": 1488,
     "plateExactBaselineMatch": true,
     "tireMaxRadiusM": {
       "1": 0.37531,
@@ -262,202 +44,42 @@
       "3": 0.37531,
       "4": 0.37531
     },
-    "wheelGroupCenters": {
-      "1": {
-        "name": "BG21_Wheel_RF",
-        "meanX": -1.1323,
-        "meanY": -1.4106,
-        "meanZ": 0.3738
-      },
-      "2": {
-        "name": "BG21_Wheel_LF",
-        "meanX": 1.1138,
-        "meanY": -1.4098,
-        "meanZ": 0.3727
-      },
-      "3": {
-        "name": "BG21_Wheel_RR",
-        "meanX": -1.1553,
-        "meanY": 1.3894,
-        "meanZ": 0.3738
-      },
-      "4": {
-        "name": "BG21_Wheel_LR",
-        "meanX": 1.1368,
-        "meanY": 1.3902,
-        "meanZ": 0.3727
-      }
-    },
-    "caliperGroupCenters": {
-      "5": {
-        "meanX": -1.1286,
-        "meanY": -1.1773,
-        "meanZ": 0.3741,
-        "role12Verts": 170
-      },
-      "6": {
-        "meanX": 1.1286,
-        "meanY": -1.1773,
-        "meanZ": 0.3741,
-        "role12Verts": 170
-      },
-      "7": {
-        "meanX": -1.1516,
-        "meanY": 1.6227,
-        "meanZ": 0.3741,
-        "role12Verts": 170
-      },
-      "8": {
-        "meanX": 1.1516,
-        "meanY": 1.6227,
-        "meanZ": 0.3741,
-        "role12Verts": 170
-      }
-    },
-    "bboxMinM": [
-      -1.274,
-      -2.7778,
-      0.0007
-    ],
-    "bboxMaxM": [
-      1.2743,
-      2.4912,
-      1.1884
-    ],
     "bboxSizeM": [
-      2.5483,
+      2.5475,
       5.269,
       1.1877
     ]
   },
   "far": {
     "file": "far.bin",
-    "sha256": "bcbb76ce15e69ae65a3d5c28f91c4773353eaa29099f83333370fe88a3f14b92",
-    "bytes": 504068,
-    "vertices": 28360,
-    "triangles": 27288,
-    "indexBits": 16,
-    "uint16Headroom": 37175,
+    "sha256": "9b3e6e42514aca0528cf11ad79e5064d266275cd95672a506c5fc8ae1b03ae86",
+    "bytes": 182186,
+    "vertices": 11110,
+    "triangles": 8141,
+    "uint16Headroom": 54425,
     "meets3000DamageHeadroom": true,
     "headerAx": [
       1.4110000133514404,
       1.3890000581741333,
       0.37400001287460327
     ],
-    "groupsPresent": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8
-    ],
-    "rolesPresent": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      12,
-      13,
-      14,
-      15,
-      16,
-      18,
-      19,
-      25,
-      27,
-      28
-    ],
     "zeroNormals": 0,
     "degenerateTriangles": 0,
     "badIndices": 0,
     "mixedGroupTriangles": 0,
     "role12RotatingVertices": 0,
-    "role12CaliperVertices": 352,
-    "plateVertices": 8,
-    "plateTriangles": 4,
+    "role12CaliperVertices": 1488,
     "plateExactBaselineMatch": true,
     "tireMaxRadiusM": {
-      "1": 0.3753,
-      "2": 0.3753,
-      "3": 0.3753,
-      "4": 0.3753
+      "1": 0.37531,
+      "2": 0.37531,
+      "3": 0.37531,
+      "4": 0.37531
     },
-    "wheelGroupCenters": {
-      "1": {
-        "name": "BG21_Wheel_RF",
-        "meanX": -1.1351,
-        "meanY": -1.4102,
-        "meanZ": 0.374
-      },
-      "2": {
-        "name": "BG21_Wheel_LF",
-        "meanX": 1.1198,
-        "meanY": -1.4102,
-        "meanZ": 0.3739
-      },
-      "3": {
-        "name": "BG21_Wheel_RR",
-        "meanX": -1.1582,
-        "meanY": 1.3898,
-        "meanZ": 0.3739
-      },
-      "4": {
-        "name": "BG21_Wheel_LR",
-        "meanX": 1.1428,
-        "meanY": 1.3898,
-        "meanZ": 0.374
-      }
-    },
-    "caliperGroupCenters": {
-      "5": {
-        "meanX": -1.1313,
-        "meanY": -1.1779,
-        "meanZ": 0.3687,
-        "role12Verts": 88
-      },
-      "6": {
-        "meanX": 1.1312,
-        "meanY": -1.1778,
-        "meanZ": 0.3687,
-        "role12Verts": 88
-      },
-      "7": {
-        "meanX": -1.1543,
-        "meanY": 1.6221,
-        "meanZ": 0.3687,
-        "role12Verts": 88
-      },
-      "8": {
-        "meanX": 1.1542,
-        "meanY": 1.6222,
-        "meanZ": 0.3687,
-        "role12Verts": 88
-      }
-    },
-    "bboxMinM": [
-      -1.2738,
-      -2.7778,
-      0.0015
-    ],
-    "bboxMaxM": [
-      1.2744,
-      2.4912,
-      1.1884
-    ],
     "bboxSizeM": [
-      2.5482,
+      2.499,
       5.269,
-      1.1869
+      1.1772
     ]
   }
 }
