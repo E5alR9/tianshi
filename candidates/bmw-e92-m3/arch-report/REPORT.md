@@ -218,6 +218,16 @@ near 後輪靜止徑向間隙為 −95.41 mm，far 為 −95.38 mm。−284～+2
 
 需要含 NumPy 的 Python（預設 /usr/bin/python3，可用 PYTHON 指定）及 C 編譯器。不需要 Blender。驗收結果見 ACCEPTANCE.md。
 
+一次執行測量、示意圖及全部八項驗收：
+
+    bash final_pass.sh /workspace/tianshi/bmw-e92/BMW-E92-original-Grok-handoff.zip
+
+示意圖（另需 Pillow）：
+
+![輪組包絡](renders/wheel_envelopes.png)
+
+![未修改模型的各方向示意圖](renders/model_views.png)
+
 ## 8. 未完成與限制
 
 - 尚未修改後輪底板、卡鉗、+X 側輪圈內桶、左右分組及方向盤。

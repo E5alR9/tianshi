@@ -167,7 +167,7 @@ def main():
   add(6,"隔離遊戲實機","rg -n -i -o 'E92|BMW M3 Coup' game.js engine.js packages.js index.html",False,
    f"實際以正規表示式檢查上述四個遊戲入口，結果行數 {count}，rg 結束碼 {p.returncode}。這兩行分別出現在內嵌圖片資料及校驗碼中，並非車輛定義。交接檔標明沒有正式車輛編號。本輪未整合、未啟動隔離遊戲，也未取得前／後／側截圖；未連線至線上服務，因此不能判定遊戲載入通過。")
   add(7,"外觀對照","bash accept_e92.sh（acceptance.py 第 7 項；核對輸入雜湊）",False,
-   "本輪沒有修改外觀，因此沒有同鏡頭、同光線的修改後對照圖。已人工檢視交接圖 V1-visual-contact.jpg：車身與車頭比例簡化、燈組及水箱護罩近似、輪圈樣式簡化、輪拱內側缺少內襯。未新增截圖。")
+   "本輪沒有修改外觀，因此沒有同鏡頭、同光線的修改後對照圖。已人工檢視交接圖 V1-visual-contact.jpg：車身與車頭比例簡化、燈組及水箱護罩近似、輪圈樣式簡化、輪拱內側缺少內襯。已另產生未修改模型的正交示意圖 renders/model_views.png 與輪組包絡圖 renders/wheel_envelopes.png；這些圖不是修改前後對照，也不是遊戲截圖。")
 
   branch=git("branch","--show-current")
   changed=git("diff","--name-only","7104ab9fa16b1f8a2e1c9ae71b407ffef2698b89","HEAD").splitlines()
