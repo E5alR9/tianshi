@@ -967,3 +967,219 @@ body[data-screen="garage"] #toast{
 html:not([lang="zh-TW"]):not([lang="zh-CN"]) #panel[data-dialog-layout="settings"] #quality{display:flex;flex-wrap:wrap;justify-content:flex-end;max-width:100%;gap:4px}
 html:not([lang="zh-TW"]):not([lang="zh-CN"]) #panel[data-dialog-layout="settings"] #quality button{width:auto;min-width:0;flex:0 0 auto;white-space:nowrap;padding-inline:7px}
 @media(orientation:portrait){html:not([lang="zh-TW"]):not([lang="zh-CN"]) #panel[data-dialog-layout="settings"] #quality{justify-content:flex-start}}
+
+/* NEO preview: actual garage, settings and race controls */
+body.neo-ui{--accent:#c4ff00;--neo-cyan:#38dceb;--neo-rail:35%;--neo-foot:clamp(28px,5vh,48px)}
+body.neo-ui #garage{isolation:isolate;border-top:3px solid var(--accent);border-radius:0}
+body.neo-ui #neoRail{position:absolute;inset:0 auto var(--neo-foot) 0;width:var(--neo-rail);padding:clamp(10px,2.6vh,28px) 4.4% 12px 3%;z-index:8;overflow:auto;scrollbar-width:thin;box-sizing:border-box;isolation:isolate}
+body.neo-ui #neoRail:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,#090e12 0%,#111a21 75%,#182428 100%);clip-path:polygon(0 0,100% 0,94% 100%,0 100%);border-right:1px solid #b6ff0046}
+body.neo-ui #neoRail #brand{position:static;display:flex;align-items:center;margin:0 0 2.4vh;gap:8px}
+body.neo-ui #neoRail #brand>img{width:clamp(30px,6.7vh,60px)}
+body.neo-ui #neoRail #brand h1{font-size:clamp(23px,4.8vh,42px)}
+body.neo-ui #neoRail #brand small{font-size:clamp(8px,1.6vh,13px)}
+body.neo-ui .neoHeadingRow{display:flex;align-items:baseline;gap:10px;margin:0 0 1.2vh;padding-bottom:1vh;border-bottom:1px solid #b5ff0050}
+body.neo-ui .neoHeadingRow h2{margin:0;font-size:clamp(19px,3.7vh,32px);line-height:1.1;letter-spacing:.05em}
+body.neo-ui .neoCode{font:italic 700 clamp(10px,2vh,17px) Dash,sans-serif;color:var(--accent);letter-spacing:.14em}
+body.neo-ui #entry{position:static;display:flex;flex-direction:column;gap:1.2vh;width:100%;min-width:0;max-width:none;transform:none}
+body.neo-ui .neoCurrent{display:flex;flex-direction:column;gap:6px}
+body.neo-ui .neoCurrent>.neoLabel{color:var(--neo-cyan);font:600 clamp(10px,1.8vh,14px) sans-serif;letter-spacing:.08em}
+body.neo-ui #entry #eventGroup{position:static;display:block;width:100%;min-width:0}
+body.neo-ui #entry #eventGroup #event{width:100%;height:clamp(41px,8vh,65px);border-radius:0;background:#18242b;border:1px solid #44535b;box-shadow:none;clip-path:polygon(0 0,97% 0,100% 20%,100% 100%,0 100%);justify-content:flex-start}
+body.neo-ui #entry #plan{width:clamp(26px,6vh,48px);height:80%;display:block}
+body.neo-ui #entry .detail{min-width:0;overflow:hidden}
+body.neo-ui #entry .detail strong,body.neo-ui #entry .detail small{max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:clamp(10px,1.8vh,15px)}
+body.neo-ui #neoLobbyMenu,body.neo-ui #neoGarageMenu{display:flex;flex-direction:column;gap:clamp(4px,.9vh,9px);width:100%}
+body.neo-ui .neoMenuButton,body.neo-ui #neoLobbyMenu #multiPlay{position:relative;box-sizing:border-box;display:flex;align-items:center;justify-content:flex-start;gap:10px;min-height:36px;height:clamp(36px,6.5vh,58px);width:100%;flex:none;white-space:normal;text-align:left;padding:5px 12px;color:#eaf4f6;background:linear-gradient(100deg,#1f2a32,#111a21);border:1px solid #43525a;border-left:3px solid #71898a;border-radius:0;clip-path:polygon(0 0,96% 0,100% 27%,100% 100%,0 100%);font:700 clamp(12px,2.1vh,18px) sans-serif;box-shadow:none;transform:none}
+body.neo-ui .neoMenuButton:hover,body.neo-ui .neoMenuButton:focus-visible,body.neo-ui #neoLobbyMenu #multiPlay:hover,body.neo-ui #neoLobbyMenu #multiPlay:focus-visible{border-color:var(--accent);color:var(--accent);background:#243430}
+body.neo-ui .neoMenuButton.neoPrimary{background:var(--accent);border-color:var(--accent);color:#101810;box-shadow:none}
+body.neo-ui .neoIcon,body.neo-ui .neoMenuButton>svg{flex:0 0 22px;width:22px;height:22px;display:inline-flex}
+body.neo-ui .neoIcon svg{width:100%;height:100%}
+body.neo-ui .neoMenuButton .neoLabel{flex:1;min-width:0}
+body.neo-ui .neoBtnNum{margin-left:auto;font:italic 700 11px Dash,sans-serif;opacity:.7}
+body.neo-ui .neoArrow{font:700 18px Dash,sans-serif;margin-left:auto;opacity:.8}
+body.neo-ui #neoShortcuts{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+body.neo-ui #neoShortcuts button{height:clamp(29px,5vh,40px);min-height:0;min-width:0;width:100%;border-radius:0;font-size:clamp(10px,1.75vh,14px);padding:3px 5px;box-shadow:none}
+body.neo-ui #neoShortcuts #start{grid-column:1/-1;background:#add900;color:#081211}
+body.neo-ui #neoShortcuts button svg{width:17px;height:17px}
+body.neo-ui:not(.neo-garage-page) #neoGarageMenu,body.neo-ui.neo-garage-page #entry{display:none}
+body.neo-ui .neoGarageRow{display:grid;grid-template-columns:minmax(62px,30%) 1fr auto;align-items:center;gap:4px;min-height:clamp(34px,5.8vh,50px);background:#18242b;padding:4px 8px;border-left:2px solid #42cbd3;border-bottom:1px solid #45535b}
+body.neo-ui .neoGarageRow:has(.neoChange){grid-template-columns:minmax(62px,30%) 24px minmax(0,1fr) 24px}
+body.neo-ui .neoGarageRow>.neoLabel{font-size:clamp(11px,1.8vh,15px);color:#b2c9cc}
+body.neo-ui .neoValue,body.neo-ui .neoChange{background:none;border:0;color:white;padding:4px;min-width:0;line-height:1.25;text-align:left;white-space:normal;overflow-wrap:anywhere;font:700 clamp(11px,2vh,16px) sans-serif}
+body.neo-ui .neoValue:disabled{opacity:.45}
+body.neo-ui .neoValue:hover,body.neo-ui .neoChange:hover{color:var(--accent)}
+body.neo-ui .neoChange{color:var(--accent);text-align:center}
+body.neo-ui #neoPaintValue:before{content:"";display:inline-block;width:16px;height:16px;border:1px solid #fff8;background:var(--neo-color);margin-right:6px;vertical-align:middle}
+body.neo-ui #neoGarageMenu #colors{position:static;inset:auto;transform:none;display:flex;align-items:center;min-width:0;width:100%;max-width:none;gap:4px;flex-wrap:wrap;padding:3px 0}
+body.neo-ui #neoGarageMenu #colors button{min-height:28px}
+body.neo-ui #garage .deck{display:none!important}
+body.neo-ui #garage header{position:absolute;top:clamp(7px,1.8vh,18px);left:auto;right:2%;width:auto;display:flex;z-index:9;pointer-events:none}
+body.neo-ui #garage header .tools{pointer-events:auto;gap:6px}
+body.neo-ui #garage header .tools button{border-radius:0;background:#111b23e8;border:1px solid #4c5b62}
+body.neo-ui #app:not(.painting):not(.rimming):not(.plating):not(.customizeLive) #plinth{left:68%;top:54%;width:min(64vw,112vh)}
+body.neo-ui #stageShade{background:linear-gradient(90deg,#071015a0 0%,transparent 60%),linear-gradient(0deg,#070d12e8,transparent 37%),linear-gradient(180deg,#0910159a,transparent 36%)}
+body.neo-ui #garage #spec{position:absolute;left:38%;top:12%;width:60%;transform:none;z-index:3}
+body.neo-ui #garage #spec .tag{gap:8px;font-size:clamp(10px,2vh,16px);letter-spacing:.08em;flex-wrap:wrap}
+body.neo-ui #neoModelNo{padding:3px 10px;background:var(--accent);color:#101814;transform:skewX(-10deg);text-shadow:none;font:italic bold 19px Dash,sans-serif}
+body.neo-ui #neoVehicleBrand{color:#dce9e6;text-transform:uppercase}
+body.neo-ui #garage #model{font-size:clamp(28px,6.8vh,56px);line-height:1.12;white-space:normal;margin:6px 0;color:#f6fff9;text-shadow:0 2px 12px #000}
+body.neo-ui #garage #model em{color:var(--accent)}
+body.neo-ui #neoPlate{position:absolute;right:3%;top:23%;z-index:4;padding:7px 14px;background:#101c24d9;border-left:3px solid var(--neo-cyan);transform:skewX(-9deg);display:flex;align-items:center;gap:8px;color:#f5fff9;font:italic 700 clamp(11px,2.2vh,18px) Dash,sans-serif}
+body.neo-ui #neoPlatePaint{width:18px;height:18px;display:block;border:1px solid #fff8}
+body.neo-ui #neoFavorites{position:absolute;left:38%;right:3%;top:28%;z-index:5}
+body.neo-ui:not(.neo-garage-page) #neoFavorites{display:none}
+body.neo-ui #neoFavorites .selection{width:100%;max-width:none;min-width:0}
+body.neo-ui #neoFavorites .selectionhead{font-size:clamp(10px,1.7vh,14px);margin-bottom:4px}
+body.neo-ui #neoFavorites #fleet{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+body.neo-ui #neoFavorites .car{height:clamp(28px,5.6vh,45px);min-width:0;padding:3px 4px;border-radius:0;background:#141e26da;clip-path:polygon(0 0,94% 0,100% 25%,100% 100%,0 100%);border:1px solid #5d697077}
+body.neo-ui #neoFavorites .car img,body.neo-ui #neoFavorites .car canvas{display:none}
+body.neo-ui #neoFavorites .car span{font-size:clamp(8px,1.5vh,13px);overflow:hidden;max-width:100%;white-space:nowrap;text-overflow:ellipsis}
+body.neo-ui #neoFavorites .car.on{background:#c4ff00;color:#071411;border-color:#c4ff00}
+body.neo-ui #neoStats{position:absolute;left:38%;right:3%;bottom:calc(var(--neo-foot) + 12px);display:grid;grid-template-columns:3fr 1fr;gap:0;z-index:5;background:#101b22e8;clip-path:polygon(1% 0,100% 0,100% 88%,98% 100%,0 100%);border-top:1px solid #718d8d;padding:12px 15px}
+body.neo-ui #garage #bars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:auto;max-width:none;gap:0}
+body.neo-ui #garage #bars:before{display:none}
+body.neo-ui #neoStats .stat{border-right:1px solid #42545a;padding:0 12px;min-width:0;color:white;text-shadow:none;display:flex;flex-direction:column;gap:7px}
+body.neo-ui #neoStats .stat:nth-child(4){border-right:none}
+body.neo-ui #neoStats .stat>div:first-child{display:flex;align-items:flex-start;flex-direction:column;gap:3px;font-size:clamp(10px,1.8vh,15px)}
+body.neo-ui #neoStats .stat b{font:italic 700 clamp(20px,4.4vh,38px) Dash,sans-serif}
+body.neo-ui #neoStats .stat small{font-size:10px;color:#c2d0d4;margin-left:3px}
+body.neo-ui #neoStats .stat>div:nth-child(2){height:3px;background:#314c55}
+body.neo-ui #neoStats .stat>div:nth-child(2)>i{display:block;height:100%;background:var(--neo-cyan)}
+body.neo-ui #neoKeyFooter{position:absolute;left:0;right:0;bottom:0;height:var(--neo-foot);z-index:8;display:flex;align-items:center;gap:clamp(10px,2vw,30px);padding:0 3%;background:#0b131b;border-top:1px solid #4c5a6090;font-size:11px;box-sizing:border-box}
+body.neo-ui .neoKeyPair{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;color:#b8cbd0}
+body.neo-ui .neoKeyPair kbd{border:1px solid #5c6b6f;padding:2px 5px;color:#eaf3e8;font:700 11px sans-serif}
+body.neo-ui #app:is(.painting,.rimming,.plating,.customizeLive) :is(#neoRail,#neoStats,#neoFavorites,#neoPlate,#neoKeyFooter){display:none!important}
+body.neo-ui #modal.neo-event-modal{place-items:start start;background:transparent;backdrop-filter:none;padding:clamp(8px,2.2vh,22px) 2.5%;z-index:30}
+body.neo-ui #modal.neo-event-modal #panel{width:34vw;max-width:none;max-height:calc(100dvh - 2 * clamp(8px,2.2vh,22px));margin:0;border-radius:0;background:#101b24f7;border:1px solid #5e7c78;border-top:3px solid var(--accent)}
+body.neo-ui #modal.neo-event-modal #panel .item{border-radius:0}
+body.neo-ui #neoEventPreview{position:absolute;bottom:calc(var(--neo-foot) + 12px);left:39%;right:3%;display:grid;grid-template-columns:1fr 31%;gap:14px;background:#111c24ef;border-left:3px solid var(--neo-cyan);padding:12px 20px;pointer-events:none;color:#e6f2ee}
+body.neo-ui #neoEventPreview[hidden]{display:none}
+body.neo-ui #neoEventName{font-size:clamp(20px,4vh,34px);color:var(--accent);margin:4px 0}
+body.neo-ui #neoEventDetail,body.neo-ui #neoEventMode{font-size:clamp(11px,2vh,15px)}
+body.neo-ui #neoEventMap svg{width:100%;height:clamp(60px,16vh,130px);fill:none}
+body.neo-ui #neoRaceMeta{left:var(--ui-safe-left);top:var(--top);display:flex;flex-direction:column;gap:4px;background:#101b22e8;border-left:3px solid var(--accent);padding:7px 15px;clip-path:polygon(0 0,93% 0,100% 25%,100% 100%,0 100%)}
+body.neo-ui .neoRaceBrand{font:italic 700 clamp(18px,3vh,30px) Dash,sans-serif;color:var(--accent);letter-spacing:.1em}
+body.neo-ui #neoRaceModel,body.neo-ui #neoRacePlace{font-size:clamp(10px,1.8vh,14px);color:#d4e6e6}
+body.neo-ui #neoMiniMap{left:var(--ui-safe-left);bottom:var(--foot);max-width:22vw;background:#101a23a8;border-left:2px solid var(--neo-cyan);padding:6px}
+body.neo-ui #neoMiniMap #map{display:block;max-width:100%;margin:0}
+body.neo-ui #race .hudLeft{left:auto;right:var(--edge);align-items:flex-end;top:var(--top);background:#0d1821c9;border-right:3px solid var(--accent);padding:7px 12px}
+body.neo-ui #race .hudRight{top:calc(var(--top) + 18vh)}
+body.neo-ui #race :is(#neoRaceMeta,#neoMiniMap){pointer-events:none}
+body.neo-ui #race:is(.gridShots,.assetLoading,.post-finish) :is(#neoRaceMeta,#neoMiniMap),body.neo-ui:is(.gridShots,.assetLoading,.post-finish) :is(#neoRaceMeta,#neoMiniMap){display:none}
+body.neo-ui #race .fuel>div i{background:var(--neo-cyan)}
+@media(orientation:landscape) and (min-width:901px){
+body.neo-ui #race #speedo{right:var(--edge);background:#101c24c0;border-right:3px solid var(--neo-cyan);padding:10px;transform:skewX(-8deg)}
+body.neo-ui.post-finish #modal{place-items:center start;background:transparent;padding-left:3%}
+body.neo-ui.post-finish #modal:before{display:none}
+body.neo-ui.post-finish #panel{width:36vw;max-width:none;background:#111b23f7;border-radius:0;border-top:3px solid var(--accent)}
+}
+@media(orientation:landscape) and (max-height:480px){
+body.neo-ui{--neo-rail:40%;--neo-foot:22px}
+body.neo-ui #neoRail{padding:6px 5% 8px 2%}
+body.neo-ui #neoRail #brand{margin-bottom:5px}
+body.neo-ui .neoHeadingRow{margin-bottom:4px;padding-bottom:4px}
+body.neo-ui .neoMenuButton,body.neo-ui #neoLobbyMenu #multiPlay{min-height:29px;height:30px}
+body.neo-ui #neoGarageMenu{gap:3px}
+body.neo-ui .neoGarageRow{min-height:27px;padding:2px 5px}
+body.neo-ui #garage #spec{left:42%;top:10%;width:56%}
+body.neo-ui #neoPlate{top:22%;padding:3px 8px}
+body.neo-ui #neoFavorites{left:42%;top:31%;right:2%}
+body.neo-ui #neoStats{left:42%;right:2%;bottom:calc(var(--neo-foot) + 5px);padding:6px}
+body.neo-ui #neoStats .stat{padding:0 6px;gap:3px}
+body.neo-ui #neoStats .stat b{font-size:clamp(16px,4.4vh,25px)}
+body.neo-ui #neoStats .stat small{font-size:9px}
+body.neo-ui #neoKeyFooter{padding:0 2%;gap:10px;font-size:9px}
+body.neo-ui .neoKeyPair kbd{font-size:9px}
+body.neo-ui #modal.neo-event-modal #panel{width:40vw}
+body.neo-ui #neoEventPreview{left:45%}
+body.neo-ui #neoMiniMap{top:calc(var(--top) + 15vh);bottom:auto;max-width:19vw}
+body.neo-ui #race .hudRight{top:calc(var(--top) + 20vh)}
+}
+@media(orientation:portrait){
+body.neo-ui{--neo-rail:100%;--neo-foot:0px}
+body.neo-ui #neoRail{inset:53% 0 0;width:100%;padding:10px 5% 20px;background:#111b22}
+body.neo-ui #neoRail:before{clip-path:none}
+body.neo-ui #neoRail #brand>img{width:32px}
+body.neo-ui #neoRail #brand h1{font-size:24px}
+body.neo-ui #neoRail #brand{margin-bottom:8px}
+body.neo-ui #garage #spec{left:4%;top:5%;width:92%}
+body.neo-ui #garage #model{font-size:clamp(25px,6vw,39px)}
+body.neo-ui #app:not(.painting):not(.rimming):not(.plating):not(.customizeLive) #plinth{left:50%;top:29%;width:min(100vw,52vh)}
+body.neo-ui #neoPlate{top:19%;right:4%}
+body.neo-ui #neoStats{left:3%;right:3%;top:42%;bottom:auto;padding:6px}
+body.neo-ui #neoStats .stat{padding:0 4px;gap:3px}
+body.neo-ui #neoStats .stat b{font-size:clamp(17px,5vw,24px)}
+body.neo-ui #neoStats .stat small{font-size:9px}
+body.neo-ui #neoKeyFooter{display:none}
+body.neo-ui.neo-garage-page #neoRail{top:61%}
+body.neo-ui #neoFavorites{left:4%;right:4%;top:51%}
+body.neo-ui #neoFavorites .car{height:28px}
+body.neo-ui #modal.neo-event-modal{place-items:center;background:#060c12b9;backdrop-filter:blur(5px);padding:8px}
+body.neo-ui #modal.neo-event-modal #panel{width:94vw;max-width:94vw}
+body.neo-ui #neoEventPreview{display:none}
+body.neo-ui #neoMiniMap{top:calc(var(--top) + 10vh);bottom:auto;max-width:27vw}
+}
+body.neo-ui #garage #neoShortcuts{display:grid!important;grid-template-columns:1fr 1fr!important;align-items:stretch!important;width:100%!important}
+body.neo-ui #garage #neoShortcuts :is(#careerOpen,#randomPlay,#start){position:static!important;inset:auto!important;transform:none!important;display:flex!important;justify-content:center!important;align-items:center!important;width:100%!important;height:clamp(27px,5vh,44px)!important;min-height:0!important;border-radius:0!important;font-size:clamp(11px,2vh,16px)!important;padding:3px 8px!important;margin:0!important;background:#18272e!important;border:1px solid #576c71!important;color:#e4f1eb!important;box-shadow:none!important}
+body.neo-ui #garage #neoShortcuts #start{grid-column:1/-1!important;background:var(--accent)!important;color:#101810!important;border-color:var(--accent)!important}
+body.neo-ui #garage #neoShortcuts #start #flag svg{width:20px;height:20px}
+body.neo-ui #garage #neoShortcuts #start::before,body.neo-ui #garage #neoShortcuts #start::after{display:none!important}
+body.neo-ui #garage .neoMenuButton .neoLabel{text-align:left}
+body.neo-ui #garage #spec .tag:has(#replica:not([hidden])) #type{display:none}
+body.neo-ui #modal.neo-event-modal #panel{width:35.5vw}
+body.neo-ui #modal.neo-event-modal #panel .item{min-width:0;overflow:visible}
+body.neo-ui #modal.neo-event-modal #panel .item strong,body.neo-ui #modal.neo-event-modal #panel .item small{white-space:normal!important;overflow-wrap:anywhere;line-height:1.15;max-width:100%}
+body.neo-ui #neoEventPreview{background:#101b24fc}
+body.neo-ui.neo-event-open #neoStats{visibility:hidden}
+@media(orientation:landscape) and (max-height:480px){body.neo-ui #modal.neo-event-modal #panel{width:42vw}}
+@media(orientation:portrait){body.neo-ui #modal.neo-event-modal #panel{width:94vw}}
+
+body.neo-ui #garage #neoRail #brand .brandSkydrive{width:clamp(65px,10vw,132px);min-width:48px}
+body.neo-ui #garage #neoRail #brand .brandSkydrive img{width:108%;max-width:none}
+body.neo-ui #modal.neo-event-modal #panel{background:#101b24}
+body.neo-ui.neo-event-open #neoRail{visibility:hidden}
+body.neo-ui #modal.neo-event-modal #panel .dialogFooter #done{background:var(--accent)!important;border-color:var(--accent)!important;color:#101810!important;border-radius:0!important}
+body.neo-ui #modal.neo-event-modal #panel .dialogFooter #done:before,body.neo-ui #modal.neo-event-modal #panel .dialogFooter #done:after{display:none}
+body.neo-ui #garage #neoLobbyMenu .neoMenuButton>.neoLabel{text-align:left;justify-content:flex-start}
+
+body.neo-ui #modal.neo-event-modal #panel .dialogBody{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:5px!important}
+body.neo-ui #modal.neo-event-modal #panel .dialogBody>*{flex-shrink:0;min-width:0}
+body.neo-ui #modal.neo-event-modal #panel .item{min-height:40px!important;padding:5px 9px!important;gap:8px!important;display:flex!important;align-items:center!important;width:100%!important}
+body.neo-ui #modal.neo-event-modal #panel .item .detail{flex:1;min-width:0}
+body.neo-ui #modal.neo-event-modal #panel .item .mono{font-size:11px}
+body.neo-ui #modal.neo-event-modal #panel .item svg{width:42px;height:30px}
+body.neo-ui #modal.neo-event-modal #panel #typePick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+body.neo-ui #modal.neo-event-modal #panel #typePick button{font-size:12px;min-height:30px}
+@media(orientation:landscape) and (max-height:480px){
+body.neo-ui #garage #neoRail{padding-bottom:4px}
+body.neo-ui #neoRail #brand{margin-bottom:3px}
+body.neo-ui #neoRail .neoHeadingRow{padding-bottom:2px;margin-bottom:2px}
+body.neo-ui #neoRail #entry{gap:4px}
+body.neo-ui #neoLobbyMenu{gap:3px}
+body.neo-ui #garage #neoShortcuts :is(#careerOpen,#randomPlay,#start){height:27px!important}
+body.neo-ui #garage #spec{top:15%}
+body.neo-ui #neoFavorites{top:32%}
+body.neo-ui #neoPlate{top:24%}
+}
+
+body.neo-ui #modal.neo-event-modal #panel .dialogFooter #accept,body.neo-ui.post-finish #panel #again{background:var(--accent)!important;border-color:var(--accent)!important;color:#101810!important;border-radius:0!important}
+body.neo-ui #modal.neo-event-modal #panel .dialogFooter #accept:before,body.neo-ui #modal.neo-event-modal #panel .dialogFooter #accept:after,body.neo-ui.post-finish #panel #again:before,body.neo-ui.post-finish #panel #again:after{display:none!important}
+body.neo-ui #race:is(.layout-editing,.layout-garage-preview) :is(#neoRaceMeta,#neoMiniMap){display:none}
+@media(orientation:landscape) and (min-width:901px){
+body.neo-ui #neoMiniMap{bottom:calc(var(--foot) + 52px)}
+body.neo-ui #race .hudRight{top:calc(var(--top) + 23vh)}
+body.neo-ui #race #rProgress{top:calc(var(--top) + 87px);left:var(--ui-safe-left);right:auto;transform:none;width:clamp(150px,18vw,260px);background:#101b22b3;padding:6px 10px;border-left:3px solid var(--neo-cyan)}
+}
+
+@media(orientation:landscape) and (max-height:480px){
+body.neo-ui #modal.neo-event-modal #panel .dialogBody>#typePick{order:-5}
+body.neo-ui #modal.neo-event-modal #panel .dialogBody>p{order:-4}
+body.neo-ui #modal.neo-event-modal #panel .dialogBody>#locations{order:-3}
+body.neo-ui #modal.neo-event-modal #panel .dialogBody>.long-route-list{order:1}
+body.neo-ui #modal.neo-event-modal #panel .dialogBody .item{min-height:34px!important}
+}
+@media(orientation:portrait){
+body.neo-ui #garage #spec{top:9%}
+body.neo-ui #neoPlate{top:20%}
+body.neo-ui #garage #neoRail .neoMenuButton{height:40px;min-height:40px}
+}
