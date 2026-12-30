@@ -1328,13 +1328,17 @@ function externalRequestTextures(rec){rec.textureUsed=performance.now();if(rec.i
 function externalFor(id,base,entry,ai,distant){if(pref.quality<2){for(const rec of externalRecords.values())if(rec.imageTextures||rec.textureLoading)externalDropTextures(rec);}if(!externalAvailable(id)||!base)return null;const selected=sim?.me?.model?.i??pref.car;const rivals=sim?.cars?.filter(c=>c!==sim.me&&externalAvailable(c.model.i)).sort((a,b)=>Math.abs(a.d-sim.me.d)-Math.abs(b.d-sim.me.d));const wantMaps=!ai||id===selected||(!externalMobile()&&!distant&&rivals?.[0]?.model.i===id);
  const rec=externalRecord(id);if(!rec||!rec.desc||rec.failed)return null;if(pref.quality>=2&&wantMaps)externalRequestTextures(rec);const tier=base===entry.cinema?'cinema':base===entry.near?'near':'far',spec=rec.desc.tiers[tier];if(!spec)return null;let slot=rec.tiers[tier];if(slot?.buffer&&slot.base===base)return {rec,slot,spec};if(slot?.buffer&&slot.base!==base){gl.deleteBuffer(slot.buffer);slot=null;}if(slot?.loading||slot?.failed)return null;slot={loading:true,base};rec.tiers[tier]=slot;const raw=base.source?Promise.resolve(base.source):tier==='far'?mesh(id,false):tier==='near'?mesh(id,true):meshData.get('media/cinema'+id+'.bin');if(!raw){slot.failed=true;slot.loading=false;return null;}Promise.all([raw,assets.read(spec.uv,true).then(b=>b.arrayBuffer())]).then(([r,u])=>externalUV(r,u,spec,rec.desc)).then(coords=>{if(!externalValid(rec)||rec.tiers[tier]!==slot)return;slot.buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,slot.buffer);gl.bufferData(gl.ARRAY_BUFFER,coords,gl.STATIC_DRAW);dirty=true;}).catch(e=>{slot.failed=true;console.warn(e.message)}).finally(()=>slot.loading=false);return null;}
 function externalBind(p,ext){p.u('uExtFast',pref.quality<2?1:0);p.u('uExternal',ext?1:0);p.u('uExternalRig',ext?1:0);p.unit('uExtTex',5);if(!ext){p.off('aExtUV');return;}const {rec,slot}=ext;gl.bindBuffer(gl.ARRAY_BUFFER,slot.buffer);p.a('aExtUV',2,gl.FLOAT,false,0,0);for(let i=0;i<4;i++)p.u('uExtHub['+i+']',...rec.desc.hubs[i+1]);}
-function externalDraw(p,ext,buf,d,reflection){const {rec,spec}=ext,desc=rec.desc,wide=buf.indexType===gl.UNSIGNED_INT,w=wide?4:2,opaque=spec.ranges.filter(r=>r.alphaMode!=='BLEND'),alpha=spec.ranges.filter(r=>r.alphaMode==='BLEND').sort((a,b)=>dot(d,b.center)-dot(d,a.center));
+function externalDraw(p,ext,buf,d,reflection,cabinDriver=null){const {rec,spec}=ext,desc=rec.desc,wide=buf.indexType===gl.UNSIGNED_INT,w=wide?4:2,opaque=spec.ranges.filter(r=>r.alphaMode!=='BLEND'),alpha=spec.ranges.filter(r=>r.alphaMode==='BLEND').sort((a,b)=>dot(d,b.center)-dot(d,a.center));
  const blend=gl.isEnabled(gl.BLEND),depth=gl.getParameter(gl.DEPTH_WRITEMASK),cull=gl.isEnabled(gl.CULL_FACE),cf=gl.getParameter(gl.CULL_FACE_MODE),srcRGB=gl.getParameter(gl.BLEND_SRC_RGB),dstRGB=gl.getParameter(gl.BLEND_DST_RGB),srcA=gl.getParameter(gl.BLEND_SRC_ALPHA),dstA=gl.getParameter(gl.BLEND_DST_ALPHA);
- function range(r){const mat=desc.materials[r.sourceMaterial],props=mat.pbrMetallicRoughness||{},coat=mat.extensions?.KHR_materials_clearcoat||{},e=mat.extensions?.KHR_materials_emissive_strength?.emissiveStrength??1,ti=props.baseColorTexture?.index,tex=pref.quality>=2&&ti!==undefined?rec.imageTextures?.[ti]:null,factor=(props.baseColorFactor||[1,1,1,1]).slice();if(ti!==undefined&&!tex){const average=desc.images[desc.textures[ti]?.source]?.averageLinear||[.06,.06,.06];for(let k=0;k<3;k++)factor[k]*=average[k];}p.u('uExtColor',...factor);p.u('uExtPBR',props.metallicFactor??1,props.roughnessFactor??1,coat.clearcoatFactor??0,coat.clearcoatRoughnessFactor??.2);p.u('uExtEmission',...(mat.emissiveFactor||[0,0,0]).map(x=>x*e));p.u('uExtSample',tex?1:0);p.u('uExtPaint',mat.name==='paint_primary'?1:0);p.u('uExtBlend',r.alphaMode==='BLEND'?1:0);if(tex){gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_2D,tex);gl.activeTexture(gl.TEXTURE0);}gl.drawElements(gl.TRIANGLES,r.indexCount,buf.indexType||gl.UNSIGNED_SHORT,r.startIndex*w)}
- try{opaque.forEach(range);if(alpha.length){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.enable(gl.CULL_FACE);gl.cullFace(reflection?gl.FRONT:gl.BACK);alpha.forEach(range);}}finally{if(!blend)gl.disable(gl.BLEND);else gl.enable(gl.BLEND);gl.blendFuncSeparate(srcRGB,dstRGB,srcA,dstA);gl.depthMask(depth);if(!cull)gl.disable(gl.CULL_FACE);else gl.enable(gl.CULL_FACE);gl.cullFace(cf);gl.activeTexture(gl.TEXTURE0);}
+ function range(r){const mat=desc.materials[r.sourceMaterial],props=mat.pbrMetallicRoughness||{},coat=mat.extensions?.KHR_materials_clearcoat||{},e=mat.extensions?.KHR_materials_emissive_strength?.emissiveStrength??1,ti=props.baseColorTexture?.index,tex=pref.quality>=2&&ti!==undefined?rec.imageTextures?.[ti]:null,factor=(props.baseColorFactor||[1,1,1,1]).slice();if(ti!==undefined&&!tex){const average=desc.images[desc.textures[ti]?.source]?.averageLinear||[.06,.06,.06];for(let k=0;k<3;k++)factor[k]*=average[k];}p.u('uExtColor',...factor);p.u('uExtPBR',props.metallicFactor??1,props.roughnessFactor??1,coat.clearcoatFactor??0,coat.clearcoatRoughnessFactor??.2);p.u('uExtEmission',...(mat.emissiveFactor||[0,0,0]).map(x=>x*e));p.u('uExtSample',tex?1:0);p.u('uExtPaint',mat.name==='paint_primary'?1:0);p.u('uExtBlend',r.alphaMode==='BLEND'?1:0);if(tex){gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_2D,tex);gl.activeTexture(gl.TEXTURE0);}
+ if(cabinDriver){const steering=r.name==='STEER';p.u('uCabinSteer',steering?cabinWheelAngle(cabinDriver):0);p.u('uCabinDisplay',steering&&r.sourceMaterial===29?1:0,round(limit(cabinDriver.v*3.6,0,999)),cabinDriver.gear==='R'?8:limit(Number(cabinDriver.gear)||1,1,7),+!!cabinDriver.braking);
+  if(mat.doubleSided)gl.disable(gl.CULL_FACE);else{gl.enable(gl.CULL_FACE);gl.cullFace(reflection?gl.FRONT:gl.BACK)}
+ }
+ gl.drawElements(gl.TRIANGLES,r.indexCount,buf.indexType||gl.UNSIGNED_SHORT,r.startIndex*w)}
+ try{opaque.forEach(range);if(alpha.length){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.enable(gl.CULL_FACE);gl.cullFace(reflection?gl.FRONT:gl.BACK);alpha.forEach(range);}}finally{if(!blend)gl.disable(gl.BLEND);else gl.enable(gl.BLEND);gl.blendFuncSeparate(srcRGB,dstRGB,srcA,dstA);gl.depthMask(depth);if(!cull)gl.disable(gl.CULL_FACE);else gl.enable(gl.CULL_FACE);gl.cullFace(cf);gl.activeTexture(gl.TEXTURE0);if(cabinDriver){p.u('uCabinSteer',0);p.u('uCabinDisplay',0,0,0,0);}}
 }
 
-function renderCar(id,r,u,d,center,lens,wheel=0,brake=0,jet=0,night=0,reflection=false,ai=false,driver=null,heading=0,tunnel=false,dt=0,cameraPitch=0,studioEnv=null,studioHDR=false,studioShadow=null){
+function renderCar(id,r,u,d,center,lens,wheel=0,brake=0,jet=0,night=0,reflection=false,ai=false,driver=null,heading=0,tunnel=false,dt=0,cameraPitch=0,studioEnv=null,studioHDR=false,studioShadow=null,cabin=false){
  const entry=buffers[id],base=vehicleMesh(id,ai);
  const extModel=externalAvailable(id),projected=Math.abs(lens[0])*Math.max(screenEl.width,screenEl.clientWidth||0)*2.6/Math.max(.1,center[2]);
  const distant=ai&&center[2]>(light?15:qualityProfile().lod)&&(!extModel||projected<180);
@@ -1392,7 +1396,8 @@ function renderCar(id,r,u,d,center,lens,wheel=0,brake=0,jet=0,night=0,reflection
  const selfShadow=!!(studioShadow?.texture&&studioEnv&&pref.quality>=3&&!driver&&!ext&&!customRim);
  p.u('uStudioShadow',selfShadow?1:0);p.u('uStudioShadowStep',selfShadow?1/studioShadow.w:0);
  if(selfShadow){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,studioShadow.texture);}
- if(ext)externalDraw(p,ext,buf,d,reflection);else if(customRim)drawActualCustomRim(p,buf,customRim);else gl.drawElements(gl.TRIANGLES,buf.count,buf.indexType||gl.UNSIGNED_SHORT,0);
+ p.u('uCabinSteer',0);p.u('uCabinDisplay',0,0,0,0);
+ if(ext)externalDraw(p,ext,buf,d,reflection,cabin&&id===24?driver:null);else if(customRim)drawActualCustomRim(p,buf,customRim);else gl.drawElements(gl.TRIANGLES,buf.count,buf.indexType||gl.UNSIGNED_SHORT,0);
  // Two earlier samples of the actual rim mesh give the player's fast spokes
  // finite exposure. Fixed calipers, tyres and the rest of the body stay sharp.
  const shutter=driver&&!ai&&!light&&pref.quality!==0?min(dt*.65,1/72)*driver.v/base.ax[2]:0;
@@ -1468,7 +1473,7 @@ function glow(x,y,r,rgb,amp){
 }
 function chaseCamera(s,film=false,width=W,height=H){
  const W=film?896:width,H=film?504:height;
- const t=s.track,m=s.me,narrow=W<H,factor=film||pref.camera===0?1:1.22;
+ const t=s.track,m=s.me,narrow=W<H,factor=film||pref.camera!==1?1:1.22;
  if(s.rigid&&m.phys&&!film){
   const actual=m.phys.heading,far=(narrow?7.5:7.2)*factor,alt=(narrow?3.:2.45)*factor,a=m.phys.origin;
   // Dampen camera rotation only; all chassis and wheel transforms stay physical.
@@ -1811,19 +1816,55 @@ function loadingGridCamera(s,width=W,height=H){
  const mode=['loading-broadcast-grid','loading-rival-nose','loading-rear-pair','loading-wheel-truck'][phase];
  return {p,y,pitch,focus,origin,horiz,sceneD:d,shotMode:mode};
 }
+// Camera metadata from exact packed outer surface and licensed PULSE cockpit.
+const cockpitEyes={24:[-.173,-.40,.85]},hoodEyes=[[0,-1.1606,0.9443],[0,-1.1534,1.0219],[0,-1.1705,1.173],[0,-1.1856,1.0748],[0,-1.0594,1.1751],[0,-1.2,1.042],[0,-1.0963,0.9224],[0,-1.1827,1.0371],[0,-1.2,0.8465],[0,-1.1678,1.0327],[0,-1.1467,1.0652],[0,-0.9499,0.9644],[0,-1.0867,0.9776],[0,-1.0899,1.0713],[0,-1.07,1.0691],[0,-1.1008,1.1449],[0,-1.1217,0.9561],[0,-1.1444,1.0096],[0,-1.191,0.9982],[0,-1.1225,0.9241],[0,-1.2,1.0004],[0,-1.2,1.1687],[0,-1.0272,1.2919],[0,-1.1281,0.9104],[0,-1.2,1.3833]];
+const cabinPivot=[-.172989264,-.727010190,.678496957];
+function firstPersonCamera(s,width,height){
+ const c=s.me,t=s.track,id=c.model.i,entry=buffers[id];if(!entry||!ready)return null;
+ // The verified interior uses the actual external material/UV ranges. Until
+ // these load, use explicit hood view rather than opaque placeholder cabin.
+ const base=vehicleMesh(id,false),rec=externalAvailable(id)&&externalRecord(id);
+ const ext=id===24&&rec?.desc&&externalFor(id,base,entry,false,false);
+ const cabin=!!(ext&&cockpitEyes[id]&&base!==entry.far),eye=cabin?cockpitEyes[id]:hoodEyes[id];
+ if(!eye)return null;
+ let a,axes;
+ if(c.phys){a=c.phys.origin;axes=c.phys.basis;}
+ else{
+  a=t.view(c.d,c.x,c.y+c.ramp+.009);
+  const q=a.h+c.slip,h=sin(q),k=cos(q),pitch=Math.atan(a.g)+wheelPitch(t,c);
+  const base=[[-k,0,h],[-h*cos(pitch),-sin(pitch),-k*cos(pitch)],[-h*sin(pitch),cos(pitch),-k*sin(pitch)]];
+  const mul=v=>[0,1,2].map(i=>base[0][i]*v[0]+base[1][i]*v[1]+base[2][i]*v[2]);
+  // Same rendered classic body pitch/roll/heave transform as coach.vert.
+  const origin=bodyMount(t,c,0,0,0),o=mul(origin);a={x:a.x+o[0],y:a.y+o[1],z:a.z+o[2]};
+  axes=[[1,0,0],[0,1,0],[0,0,1]].map(v=>mul(bodyMount(t,c,...v).map((x,i)=>x-origin[i])));
+ }
+ const position=[0,1,2].map(i=>[a.x,a.y,a.z][i]+axes[0][i]*eye[0]+axes[1][i]*eye[1]+axes[2][i]*eye[2]);
+ const r=axes[0].map(x=>-x),f0=axes[1].map(x=>-x),u0=axes[2],tilt=cabin?-.075:-.055;
+ const f=f0.map((x,i)=>x*cos(tilt)+u0[i]*sin(tilt)),u=u0.map((x,i)=>x*cos(tilt)-f0[i]*sin(tilt));
+ return {p:{x:position[0],y:position[1],z:position[2]},r,u,f,y:atan2(f[0],f[2]),pitch:Math.asin(limit(f[1],-1,1)),focus:width<height?height*.72:min(width*.73,height*.83),origin:width*.5,horiz:height*.5,firstPerson:true,cabin,shotMode:cabin?'cockpit':'hood'};
+}
+function cabinWheelAngle(c){
+ if(!c)return 0;
+ // Actual steering knuckles from physics, not animation based on speed.
+ const wheels=c.phys?.wheels;
+ const a=wheels?(-[0,1].reduce((sum,i)=>sum+2*atan2(wheels[i].knuckle[1],wheels[i].knuckle[3]),0)/2):-(c.rack||0);
+ return limit(a*3.6,-2.2,2.2)
+}
+
 function cameraView(s,time,width=W,height=H){
  const film=Number.isFinite(time),W=film?896:width,H=film?504:height;
  const cinematic=!film&&s.postFinish&&s.me;
  const chase=cinematic?postFinishCamera(s,W,H):chaseCamera(s,film,W,H);
  const grid=!!s.loadingScene||film||ready&&s.count>0&&!s.steadyStart;
- const shot=s.loadingScene?loadingGridCamera(s,W,H):grid&&!cinematic?gridCamera(film?{...s,count:3-time}:s,chase,W,H,!film&&ready&&!s.steadyStart):chase;
+ const first=!film&&!cinematic&&!grid&&s.count<=0&&pref.camera===2?firstPersonCamera(s,W,H):null;
+ const shot=s.loadingScene?loadingGridCamera(s,W,H):grid&&!cinematic?gridCamera(film?{...s,count:3-time}:s,chase,W,H,!film&&ready&&!s.steadyStart):(first||chase);
  const {p,y,pitch,focus,origin,horiz}=shot;
  let sy=sin(y),cy=cos(y),sp=sin(pitch),cp=cos(pitch);
- let r=[cy,0,-sy],u=[-sy*sp,cp,-cy*sp],f=[sy*cp,sp,cy*cp];
+ let r=shot.r||[cy,0,-sy],u=shot.u||[-sy*sp,cp,-cy*sp],f=shot.f||[sy*cp,sp,cy*cp];
  let lens=[2*focus/W,2*focus/H,origin*2/W-1,1-horiz*2/H];
  let view=o=>{let v=[o.x-p.x,o.y-p.y,o.z-p.z];return [dot(v,r),dot(v,u),dot(v,f)]};
  let project=o=>{let [x,y,z]=view(o);if(z<.27)return null;return {x:origin+focus*x/z,y:horiz-focus*y/z,z,k:focus/z}};
- return {p,r,u,f,lens,y,focus,origin,horiz,pitch,view,project,grid,sceneD:shot.sceneD??chase.sceneD,shotMode:shot.shotMode??chase.shotMode};
+ return {p,r,u,f,lens,y,focus,origin,horiz,pitch,view,project,grid,sceneD:shot.sceneD??chase.sceneD,shotMode:shot.shotMode??chase.shotMode,firstPerson:!!shot.firstPerson,cabin:!!shot.cabin};
 }
 function wheelPitch(t,c){
  if(c.air)return (c.pitch||0)*limit(c.y/.55,0,1);
@@ -2197,13 +2238,14 @@ const rigidNitroFX=(()=>{
 
 function viewRace(s,dt){
  let cam=cameraView(s),m=s.me,t=s.track;const visual=raceVisualProfile(s);
+ const label=cam.cabin?'第一人稱座艙':cam.firstPerson?(m.model.i===24?'引擎蓋視角（座艙載入中）':'引擎蓋視角（未有座艙模型）'):pref.camera===1?'寬廣視角':'追蹤視角';const cameraButton=$('camera');if(cameraButton&&cameraButton.title!==label){cameraButton.title=label;cameraButton.setAttribute('aria-label',label);}
  if(ready&&(!scene||scene.track!==t||scene.visual?.key!==visual.key))buildWorld(t,visual);
  updateRaceIllumination(s,visual,dt);
  ctx.clearRect(0,0,W,H);
  let off=limit((cam.pitch*cam.focus/H)*100,-15,8);
  bay.style.backgroundPosition='50% 50%';
  bay.style.transform=ready?'translate3d('+(4*sin(cam.y))+'%,'+(3.8+off*.95)+'%,0) scale(1.26)':'scale(1.24) translateY(-4%)';
- const group=visibleDrivers(s,cam);
+ const group=visibleDrivers(s,cam);if(cam.firstPerson&&!group.includes(m))group.push(m);
  if(ready){
   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   const baseCP=CP,baseWP=WP;const rt=rtScene(s,cam,group);if(rt){CP=rtHybrid.programs.car;WP=rtHybrid.programs.world;}
@@ -2215,21 +2257,21 @@ function viewRace(s,dt){
   const order=cam.fades?group.filter(c=>!cam.fades.has(c)).concat([...cam.fades.keys()]):group;
   for(let c of order){
    let {v,mat,ref}=carPose(t,c,cam);
-   if(!ref||ref.x< -W*.13||ref.x>W*1.13)continue;
+   if(!(cam.firstPerson&&c===m)&&(!ref||ref.x< -W*.13||ref.x>W*1.13))continue;
    const fade=cam.fades?.get(c);
    if(fade){
     gl.enable(gl.BLEND);gl.blendColor(0,0,0,fade);
     gl.blendFunc(gl.CONSTANT_ALPHA,gl.ONE_MINUS_CONSTANT_ALPHA)
    }
    if(rt){CP.use();rtBind(CP,cam,c)}
-   renderCar(c.model.i,mat(cam.r),mat(cam.u),mat(cam.f),v,cam.lens,c.spin,c.drift>0||c.braking,c.turbo,visual.night,false,c!==m,c,cam.y,isTunnel(t,c.d),dt,cam.pitch);
+   renderCar(c.model.i,mat(cam.r),mat(cam.u),mat(cam.f),v,cam.lens,c.spin,c.drift>0||c.braking,c.turbo,visual.night,false,c!==m,c,cam.y,isTunnel(t,c.d),dt,cam.pitch,null,false,null,cam.cabin&&c===m);
    if(fade)gl.disable(gl.BLEND)
   }
-  if(s.rigid)rigidNitroFX.draw(s,cam,group);
+  if(s.rigid)rigidNitroFX.draw(s,cam,cam.firstPerson?group.filter(c=>c!==m):group);
   }finally{CP=baseCP;WP=baseWP;}
  }else fallbackRoad(s,cam,group);
- if(!cam.grid&&!s.rigid)drawEffects(s,cam,group,dt);
- if(s.rigid&&ready)rigidNitroFX.speedLines(s,cam);
+ if(!cam.grid&&!s.rigid&&!cam.firstPerson)drawEffects(s,cam,group,dt);
+ if(s.rigid&&ready&&!cam.firstPerson)rigidNitroFX.speedLines(s,cam);
  raceWeatherOverlay(s,cam,visual)
 }
 screenEl.addEventListener('webglcontextlost',ev=>{ev.preventDefault();clearAllCustomRims(false);clearDamageGeometry();externalClear(false);glGeneration++;ready=false;screenEl.style.display='none';hero.hidden=false;setFallbackView();dirty=true;showColors();if(sim)warmPlayers(sim.cars);else gridMovie.warm()});

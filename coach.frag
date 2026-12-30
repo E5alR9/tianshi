@@ -6,7 +6,7 @@ uniform float uExternal,uExtSample,uExtPaint,uExtBlend,uExtFast;
 float externalAlpha(){return uExternal>.5&&uExtBlend>.5?uExtColor.a*(uExtSample>.5?texture2D(uExtTex,extUV).a:1.):1.;}
 uniform vec3 uPaint,uMotion,uSun;
 uniform vec3 uRight,uUp,uLook,uAxle;
-uniform vec4 uWheel,uProbe,uCamera;
+uniform vec4 uWheel,uProbe,uCamera,uCabinDisplay;
 uniform vec2 uMood;
 uniform vec4 uRaceVisual; // active, outdoor exposure, auto headlamp, distance fog
 uniform vec3 uRaceHaze;
@@ -296,7 +296,28 @@ vec3 studioTone(vec3 x){
  return mix(y*12.92,1.055*pow(y,vec3(.416667))-.055,step(vec3(.0031308),y));
 }
 
+// Live instrument digits on the actual modeled STEER screen, not a HUD PNG.
+float cabinBox(vec2 q,vec2 pos,vec2 size){return 1.-smoothstep(.0,.035,max(abs(q.x-pos.x)-size.x,abs(q.y-pos.y)-size.y));}
+float cabinBit(float bits,float bit){return mod(floor(bits/bit),2.);}
+float cabinDigit(vec2 q,float d){
+ float b=d<.5?63.:d<1.5?6.:d<2.5?91.:d<3.5?79.:d<4.5?102.:d<5.5?109.:d<6.5?125.:d<7.5?7.:d<8.5?127.:111.;
+ return max(max(max(cabinBit(b,1.)*cabinBox(q,vec2(.5,.9),vec2(.31,.05)),cabinBit(b,2.)*cabinBox(q,vec2(.85,.70),vec2(.05,.17))),max(cabinBit(b,4.)*cabinBox(q,vec2(.85,.29),vec2(.05,.17)),cabinBit(b,8.)*cabinBox(q,vec2(.5,.09),vec2(.31,.05)))),max(max(cabinBit(b,16.)*cabinBox(q,vec2(.15,.29),vec2(.05,.17)),cabinBit(b,32.)*cabinBox(q,vec2(.15,.70),vec2(.05,.17))),cabinBit(b,64.)*cabinBox(q,vec2(.5,.50),vec2(.31,.05))));
+}
+vec3 cabinScreen(){
+ vec2 uv=(local.xz-vec2(-.2238,.6699))/vec2(.1016,.066);
+ // Source container x is model-left; driver looks toward negative model Y.
+ uv.x=1.-uv.x;
+ float speed=uCabinDisplay.y,cell=floor(uv.x*4.),digit=cell<.5?floor(speed/100.):cell<1.5?mod(floor(speed/10.),10.):cell<2.5?mod(speed,10.):uCabinDisplay.z;
+ vec2 q=vec2(fract(uv.x*4.),(uv.y-.15)/.76);
+ float glyph=cell>2.5&&uCabinDisplay.z>7.5?max(cabinBox(q,vec2(.15,.29),vec2(.05,.17)),cabinBox(q,vec2(.5,.5),vec2(.31,.05))):cabinDigit(q,digit);
+ float lit=glyph*step(0.,q.y)*step(q.y,1.)*step(0.,uv.x)*step(uv.x,1.);
+ vec3 color=vec3(.013,.024,.030)+lit*mix(vec3(.40,.97,1.),vec3(1.,.75,.30),step(2.5,cell));
+ if(uCabinDisplay.w>.5)color+=vec3(.9,.08,.025)*step(.025,uv.y)*step(uv.y,.115);
+ return min(color,vec3(1.));
+}
+
 void main(){
+ if(uCabinDisplay.x>.5){gl_FragColor=vec4(cabinScreen(),1.);return;}
  float m=floor(mat+.5);
  vec3 N=normalize(nrm),V=-normalize(eye);
  // A pressed door and a laminated pane both have a shallow crown between

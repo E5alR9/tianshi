@@ -8,7 +8,7 @@ uniform vec4 uLens,uWheel;
 varying vec3 eye,nrm,p;
 varying float mat;
 uniform vec4 uDynamics;
-uniform float uPitch,uRigid;
+uniform float uPitch,uRigid,uCabinSteer;
 uniform vec3 uRigidCenter[4],uRigidRest[4];
 uniform vec4 uRigidRotation[4],uRigidKnuckle[4];
 vec3 qrot(vec4 q,vec3 x){return x+2.*cross(q.xyz,cross(q.xyz,x)+q.w*x);}
@@ -53,6 +53,14 @@ void main(){
  if(aMat.x==28.){
    local.xz=aNor.xz*.5+.5;
    n=vec3(0.,sign(aNor.y),0.);
+ }
+ // The verified source separate STEER range rotates rigidly about its
+ // licensed node origin and column axis; UV/local remain in source space.
+ if(abs(uCabinSteer)>.000001){
+  vec3 pivot=vec3(-.172989264,-.727010190,.678496957);
+  vec3 axis=normalize(vec3(.006727,-.999662,.025098));
+  float h=uCabinSteer*.5;vec4 q=vec4(axis*sin(h),cos(h));
+  p=qrot(q,p-pivot)+pivot;n=qrot(q,n);
  }
  // Only body group zero; UVs/local preserve the original plate/paint mapping.
  if(aMat.y<.5&&uDentCount>.5)plasticDent(p,n);

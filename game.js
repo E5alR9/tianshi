@@ -39,7 +39,7 @@ function readPortableSave(raw){
  const file=JSON.parse(raw),save=saveDefaults();
  fields(file,[...Object.keys(save),'plate','paint','fps','bgm','vol']);
  requireValue(Object.hasOwn(file,'car'));
- const ranges={car:lastCar,track:lastTrack,level:2,mode:3,camera:1,quality:4,touchMode:2,tiltSensitivity:2,
+ const ranges={car:lastCar,track:lastTrack,level:2,mode:3,camera:2,quality:4,touchMode:2,tiltSensitivity:2,
   total:1e9,wins:1e9,crowns:1e9,jumps:1e9,top:10000};
  for(const [key,hi] of Object.entries(ranges)){
   if(Object.hasOwn(file,key))save[key]=number(file[key],hi,true)
@@ -762,7 +762,7 @@ function refreshRayStatus(){
 function config(back=closePanel){
  const scroll=$('panel').dataset.dialogLayout==='settings'?$('panel').querySelector('.dialogBody')?.scrollTop||0:0;
  const row=(label,key,opt,n)=>'<div class="row"><span>'+label+'</span>'+switchset(key,opt,n)+'</div>';
- dialog('遊戲設定','<div class="row"><span>全螢幕</span><div class="choices"><button id="settingsFullscreen" type="button">開啟全螢幕</button></div></div>'+(!sim?row('AI 對手','level',['混合隨機','入門測試','挑戰測試','高手測試'],pref.aiMixed?0:pref.level+1):'')+row('畫質','quality',['低','中','高','極高','最高'],pref.quality)+row('全局混合光追（最高畫質）','rayTraceToggle',['關閉','開啟'],+(pref.rayTrace&&pref.quality===4))+row('視角','cam',['追車','廣角'],pref.camera)+row('音效','snd',['關閉','開啟'],+pref.sound)+
+ dialog('遊戲設定','<div class="row"><span>全螢幕</span><div class="choices"><button id="settingsFullscreen" type="button">開啟全螢幕</button></div></div>'+(!sim?row('AI 對手','level',['混合隨機','入門測試','挑戰測試','高手測試'],pref.aiMixed?0:pref.level+1):'')+row('畫質','quality',['低','中','高','極高','最高'],pref.quality)+row('全局混合光追（最高畫質）','rayTraceToggle',['關閉','開啟'],+(pref.rayTrace&&pref.quality===4))+row('視角','cam',['追車','廣角',(sim?.me?.model?.i??pref.car)===24?'第一人稱座艙':'引擎蓋（無座艙）'],pref.camera)+row('音效','snd',['關閉','開啟'],+pref.sound)+
  row('真實物理（測試）','realPhysics',['關閉','開啟'],+!!pref.rigidTest)+row(pref.touchMode===0?'一般油門（非 TouchDrive）':'油門','driveStyle',['手動','自動'],+pref.auto)+row('駕駛輔助／觸控','touchDriveMode',['TouchDrive','重力感應','點擊轉向'],pref.touchMode)+(pref.touchMode===1?row('重力感應靈敏度','tiltSensitivity',['低','中','高'],pref.tiltSensitivity)+'<div class="row"><span>重力感應校正</span><div class="choices"><button id="tiltCalibration">啟用／校正</button></div></div>':'')+row('顯示 FPS','perfToggle',['關閉','開啟'],+!!pref.fps)+'<div class="row"><span>背景音樂</span><div class="choices"><button id="radioSettings">車載音樂</button></div></div><p class="device"><span id="renderDebug" hidden><b id="resolution"></b><br><span id="renderer"></span><br></span><span id="rayStatus"></span></p>'+
  '<p><b>全局混合光追（實驗）</b>　車庫：以原車遠景三角網格運算主燈投影；賽道：鄰近車輛及局部路面光線交點。仍保留一般渲染、平面反射和其他環境光；不是完整硬體光追。不相容或網格不符時自動回退。<br><a href="lab/raytrace/?w=640&amp;mesh=medium&amp;spp=24" target="_blank" rel="noopener" style="color:inherit">獨立 WebGPU 車庫光追展示</a></p><p><b>真實物理</b>　開啟後以實際物理引擎進行全部離線賽事，自由掉頭、倒車與真實碰撞。多人連線仍使用原本伺服器，直至新版驗證完成。<br></p><p><b>操作</b>　左右方向鍵或 A、D 轉向，按住空白鍵配合轉向甩尾，放開後出彎加速。手動油門用 W 或 ↑，Shift 使用氮氣，S 煞車，C 換視角，Esc 暫停。</p><p><b>觸控</b>　TouchDrive：自動加速與車道輔助，左右滑動選車道。重力感應：傾斜手機轉向，左半屏甩尾、右半屏按住氮氣。點擊轉向：左／右半屏轉向，另有甩尾與氮氣控制。未允許感應時仍可使用方向鍵。藍色晶體補充氮氣，藍色加速帶衝刺，橘色斜坡飛躍。</p><div class="actions">'+(!sim?'<button class="secondary" id="againMovie">重播車剪</button>':'')+'<button class="primary" id="done">完成</button></div>',back);
  $('renderDebug').hidden=new URLSearchParams(location.search).get('debug')!=='1';
@@ -1022,7 +1022,7 @@ function paused(){
 }
 function resume(){if(!sim||sim.over)return;closePanel();clearKeys();state='racing';gridMovie.resume();radio.dim();enableSound();fpsStart=0;last=performance.now();elapsed=0}
 $('pause').onclick=paused;
-function changeCamera(){pref.camera=1-pref.camera;persist();toast(pref.camera?'廣角視角':'追車視角')}
+function changeCamera(){pref.camera=((Number.isInteger(pref.camera)?pref.camera:0)+1)%3;persist();const cockpit=(sim?.me?.model?.i??pref.car)===24;toast(pref.camera===0?'追蹤視角':pref.camera===1?'寬廣視角':!ready?'相容模式：暫用追蹤視角':cockpit?'第一人稱座艙':'引擎蓋視角（未有座艙模型）');$('camera').setAttribute('aria-label',pref.camera===2?(cockpit?'第一人稱座艙':'引擎蓋視角（未有座艙模型）'):pref.camera===1?'寬廣視角':'追蹤視角')}
 $('camera').onclick=changeCamera;
 function requestRecovery(){if(state!=='racing'||!sim?.rigid?.requestRecovery||sim.count>0)return;clearRecoveryKeys();sim.rigid.requestRecovery();}
 $('recover').onclick=requestRecovery;
