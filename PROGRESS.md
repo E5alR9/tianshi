@@ -6,3 +6,4 @@
 - 使用 /usr/bin/python3（numpy、PIL），不使用 Blender。
 - 已寫入並驗證 candidates/p1/tools/extract.mjs；far 確認位於 Mesh-3.bin（Mesh-1.bin 只有 far5–far9）。
 - 已寫入 candidates/p1/tools/qa.py 與 geom.c；輪胎圓柱間隙已和 arch-report 原工具交叉比對一致。開始完整低算力量測。
+- 完整量測已完成（約 9 秒）並存於 candidates/p1/data/qa.json；已產生 CPU 預覽。下一步：真車對照、報告、CSV。
