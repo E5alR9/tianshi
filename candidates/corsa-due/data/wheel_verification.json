@@ -1,0 +1,950 @@
+[
+  {
+    "lod": "near",
+    "wheel": "FR",
+    "group": 1,
+    "rack_rad": 0,
+    "angle_deg": 0.0,
+    "compression_mm": 0,
+    "hub_m": [
+      -0.90265,
+      -1.3,
+      0.348
+    ],
+    "tyre_bounds_min_m": [
+      -1.0389,
+      -1.6494,
+      -0.001
+    ],
+    "tyre_bounds_max_m": [
+      -0.7664,
+      -0.9512,
+      0.6974
+    ],
+    "tyre_inner_radius_mm": 255.23,
+    "outer_radius_mm": 349.61,
+    "actual_pairs": 50,
+    "body_roles": {
+      "5": 50
+    },
+    "body_triangles": [
+      64672,
+      64673,
+      64674,
+      64676,
+      64677,
+      64678
+    ],
+    "min_radius_mm": 105.03,
+    "radial_clearance_mm": -244.58,
+    "min_triangle": 64676,
+    "min_point_world_m": [
+      -0.7664,
+      -1.3909,
+      0.2953
+    ],
+    "min_point_local_m": [
+      -0.7664,
+      -1.3909,
+      0.2953
+    ],
+    "min_point_from_inner_tyre_side_mm": 0.0,
+    "min_point_from_outer_tyre_side_mm": 272.5,
+    "actual_intersection_radius_range_mm": [
+      255.21,
+      349.08
+    ],
+    "actual_intersection_abs_x_range_m": [
+      0.7664,
+      1.0224
+    ],
+    "example_pair": {
+      "tyre_triangle": 9806,
+      "body_triangle": 64676,
+      "tyre_vertices": [
+        [
+          -0.775,
+          -1.5274,
+          0.2321
+        ],
+        [
+          -0.775,
+          -1.5359,
+          0.2503
+        ],
+        [
+          -0.7664,
+          -1.5828,
+          0.2568
+        ]
+      ],
+      "body_vertices": [
+        [
+          -1.0636,
+          -1.6436,
+          0.1794
+        ],
+        [
+          -0.7049,
+          -1.6436,
+          0.1794
+        ],
+        [
+          -0.698,
+          -1.3327,
+          0.322
+        ]
+      ]
+    }
+  },
+  {
+    "lod": "near",
+    "wheel": "FL",
+    "group": 2,
+    "rack_rad": 0,
+    "angle_deg": 0.0,
+    "compression_mm": 0,
+    "hub_m": [
+      0.90265,
+      -1.3,
+      0.348
+    ],
+    "tyre_bounds_min_m": [
+      0.7664,
+      -1.6494,
+      -0.001
+    ],
+    "tyre_bounds_max_m": [
+      1.0389,
+      -0.9512,
+      0.6974
+    ],
+    "tyre_inner_radius_mm": 255.23,
+    "outer_radius_mm": 349.61,
+    "actual_pairs": 50,
+    "body_roles": {
+      "5": 50
+    },
+    "body_triangles": [
+      68878,
+      68879,
+      68880,
+      68882,
+      68883,
+      68884
+    ],
+    "min_radius_mm": 105.03,
+    "radial_clearance_mm": -244.58,
+    "min_triangle": 68882,
+    "min_point_world_m": [
+      0.7664,
+      -1.3909,
+      0.2953
+    ],
+    "min_point_local_m": [
+      0.7664,
+      -1.3909,
+      0.2953
+    ],
+    "min_point_from_inner_tyre_side_mm": 0.0,
+    "min_point_from_outer_tyre_side_mm": 272.5,
+    "actual_intersection_radius_range_mm": [
+      255.21,
+      349.08
+    ],
+    "actual_intersection_abs_x_range_m": [
+      0.7664,
+      1.0224
+    ],
+    "example_pair": {
+      "tyre_triangle": 24984,
+      "body_triangle": 68882,
+      "tyre_vertices": [
+        [
+          0.775,
+          -1.5274,
+          0.2321
+        ],
+        [
+          0.775,
+          -1.5359,
+          0.2503
+        ],
+        [
+          0.7664,
+          -1.5828,
+          0.2568
+        ]
+      ],
+      "body_vertices": [
+        [
+          1.0636,
+          -1.6436,
+          0.1794
+        ],
+        [
+          0.7049,
+          -1.6436,
+          0.1794
+        ],
+        [
+          0.698,
+          -1.3327,
+          0.322
+        ]
+      ]
+    }
+  },
+  {
+    "lod": "near",
+    "wheel": "RR",
+    "group": 3,
+    "rack_rad": 0,
+    "angle_deg": 0.0,
+    "compression_mm": 0,
+    "hub_m": [
+      -0.90265,
+      1.29,
+      0.348
+    ],
+    "tyre_bounds_min_m": [
+      -1.0589,
+      0.9406,
+      -0.001
+    ],
+    "tyre_bounds_max_m": [
+      -0.7864,
+      1.6388,
+      0.6974
+    ],
+    "tyre_inner_radius_mm": 255.23,
+    "outer_radius_mm": 349.61,
+    "actual_pairs": 102,
+    "body_roles": {
+      "4": 52,
+      "5": 50
+    },
+    "body_triangles": [
+      14972,
+      14973,
+      14975,
+      14980,
+      14981,
+      14982,
+      14983,
+      14988,
+      14989,
+      14990,
+      14991,
+      14996,
+      14997,
+      73084,
+      73085,
+      73086,
+      73088,
+      73089,
+      73090
+    ],
+    "min_radius_mm": 102.97,
+    "radial_clearance_mm": -246.64,
+    "min_triangle": 73088,
+    "min_point_world_m": [
+      -0.7864,
+      1.201,
+      0.2962
+    ],
+    "min_point_local_m": [
+      -0.7864,
+      1.201,
+      0.2962
+    ],
+    "min_point_from_inner_tyre_side_mm": 0.0,
+    "min_point_from_outer_tyre_side_mm": 272.5,
+    "actual_intersection_radius_range_mm": [
+      255.21,
+      349.24
+    ],
+    "actual_intersection_abs_x_range_m": [
+      0.7864,
+      1.0589
+    ],
+    "example_pair": {
+      "tyre_triangle": 10953,
+      "body_triangle": 73088,
+      "tyre_vertices": [
+        [
+          -0.795,
+          1.0626,
+          0.2321
+        ],
+        [
+          -0.795,
+          1.0541,
+          0.2503
+        ],
+        [
+          -0.7864,
+          1.0072,
+          0.2568
+        ]
+      ],
+      "body_vertices": [
+        [
+          -1.0836,
+          0.9464,
+          0.1794
+        ],
+        [
+          -0.7275,
+          0.9464,
+          0.1794
+        ],
+        [
+          -0.7207,
+          1.2573,
+          0.322
+        ]
+      ]
+    }
+  },
+  {
+    "lod": "near",
+    "wheel": "RL",
+    "group": 4,
+    "rack_rad": 0,
+    "angle_deg": 0.0,
+    "compression_mm": 0,
+    "hub_m": [
+      0.90265,
+      1.29,
+      0.348
+    ],
+    "tyre_bounds_min_m": [
+      0.7864,
+      0.9406,
+      -0.001
+    ],
+    "tyre_bounds_max_m": [
+      1.0589,
+      1.6388,
+      0.6974
+    ],
+    "tyre_inner_radius_mm": 255.23,
+    "outer_radius_mm": 349.61,
+    "actual_pairs": 102,
+    "body_roles": {
+      "4": 52,
+      "5": 50
+    },
+    "body_triangles": [
+      30150,
+      30151,
+      30153,
+      30158,
+      30159,
+      30160,
+      30161,
+      30166,
+      30167,
+      30168,
+      30169,
+      30174,
+      30175,
+      77290,
+      77291,
+      77292,
+      77294,
+      77295,
+      77296
+    ],
+    "min_radius_mm": 102.97,
+    "radial_clearance_mm": -246.64,
+    "min_triangle": 77294,
+    "min_point_world_m": [
+      0.7864,
+      1.201,
+      0.2962
+    ],
+    "min_point_local_m": [
+      0.7864,
+      1.201,
+      0.2962
+    ],
+    "min_point_from_inner_tyre_side_mm": 0.0,
+    "min_point_from_outer_tyre_side_mm": 272.5,
+    "actual_intersection_radius_range_mm": [
+      255.21,
+      349.24
+    ],
+    "actual_intersection_abs_x_range_m": [
+      0.7864,
+      1.0589
+    ],
+    "example_pair": {
+      "tyre_triangle": 26131,
+      "body_triangle": 77294,
+      "tyre_vertices": [
+        [
+          0.795,
+          1.0626,
+          0.2321
+        ],
+        [
+          0.795,
+          1.0541,
+          0.2503
+        ],
+        [
+          0.7864,
+          1.0072,
+          0.2568
+        ]
+      ],
+      "body_vertices": [
+        [
+          1.0836,
+          0.9464,
+          0.1794
+        ],
+        [
+          0.7275,
+          0.9464,
+          0.1794
+        ],
+        [
+          0.7207,
+          1.2573,
+          0.322
+        ]
+      ]
+    }
+  },
+  {
+    "lod": "far",
+    "wheel": "FR",
+    "group": 1,
+    "rack_rad": 0,
+    "angle_deg": 0.0,
+    "compression_mm": 0,
+    "hub_m": [
+      -0.90265,
+      -1.3,
+      0.348
+    ],
+    "tyre_bounds_min_m": [
+      -1.036,
+      -1.6494,
+      -0.001
+    ],
+    "tyre_bounds_max_m": [
+      -0.7664,
+      -0.9516,
+      0.6974
+    ],
+    "tyre_inner_radius_mm": 254.08,
+    "outer_radius_mm": 349.59,
+    "actual_pairs": 26,
+    "body_roles": {
+      "5": 26
+    },
+    "body_triangles": [
+      17540,
+      17541,
+      17542,
+      17543
+    ],
+    "min_radius_mm": 86.33,
+    "radial_clearance_mm": -263.26,
+    "min_triangle": 17543,
+    "min_point_world_m": [
+      -0.7664,
+      -1.3817,
+      0.3201
+    ],
+    "min_point_local_m": [
+      -0.7664,
+      -1.3817,
+      0.3201
+    ],
+    "min_point_from_inner_tyre_side_mm": 0.0,
+    "min_point_from_outer_tyre_side_mm": 269.6,
+    "actual_intersection_radius_range_mm": [
+      253.9,
+      348.47
+    ],
+    "actual_intersection_abs_x_range_m": [
+      0.7677,
+      1.0148
+    ],
+    "example_pair": {
+      "tyre_triangle": 2698,
+      "body_triangle": 17542,
+      "tyre_vertices": [
+        [
+          -0.775,
+          -1.527,
+          0.2323
+        ],
+        [
+          -0.775,
+          -1.548,
+          0.2885
+        ],
+        [
+          -0.7841,
+          -1.6127,
+          0.2473
+        ]
+      ],
+      "body_vertices": [
+        [
+          -1.0633,
+          -1.648,
+          0.1774
+        ],
+        [
+          -0.7049,
+          -1.6436,
+          0.1794
+        ],
+        [
+          -0.6947,
+          -1.3174,
+          0.3546
+        ]
+      ]
+    }
+  },
+  {
+    "lod": "far",
+    "wheel": "FL",
+    "group": 2,
+    "rack_rad": 0,
+    "angle_deg": 0.0,
+    "compression_mm": 0,
+    "hub_m": [
+      0.90265,
+      -1.3,
+      0.348
+    ],
+    "tyre_bounds_min_m": [
+      0.7664,
+      -1.6494,
+      -0.001
+    ],
+    "tyre_bounds_max_m": [
+      1.036,
+      -0.9516,
+      0.6974
+    ],
+    "tyre_inner_radius_mm": 254.08,
+    "outer_radius_mm": 349.59,
+    "actual_pairs": 26,
+    "body_roles": {
+      "5": 26
+    },
+    "body_triangles": [
+      18507,
+      18508,
+      18509,
+      18510
+    ],
+    "min_radius_mm": 86.33,
+    "radial_clearance_mm": -263.26,
+    "min_triangle": 18509,
+    "min_point_world_m": [
+      0.7664,
+      -1.3817,
+      0.3201
+    ],
+    "min_point_local_m": [
+      0.7664,
+      -1.3817,
+      0.3201
+    ],
+    "min_point_from_inner_tyre_side_mm": 0.0,
+    "min_point_from_outer_tyre_side_mm": 269.6,
+    "actual_intersection_radius_range_mm": [
+      253.9,
+      348.47
+    ],
+    "actual_intersection_abs_x_range_m": [
+      0.7677,
+      1.0148
+    ],
+    "example_pair": {
+      "tyre_triangle": 7269,
+      "body_triangle": 18509,
+      "tyre_vertices": [
+        [
+          0.775,
+          -1.527,
+          0.2323
+        ],
+        [
+          0.775,
+          -1.548,
+          0.2885
+        ],
+        [
+          0.7841,
+          -1.6127,
+          0.2473
+        ]
+      ],
+      "body_vertices": [
+        [
+          1.0633,
+          -1.648,
+          0.1774
+        ],
+        [
+          0.7049,
+          -1.6436,
+          0.1794
+        ],
+        [
+          0.6947,
+          -1.3174,
+          0.3546
+        ]
+      ]
+    }
+  },
+  {
+    "lod": "far",
+    "wheel": "RR",
+    "group": 3,
+    "rack_rad": 0,
+    "angle_deg": 0.0,
+    "compression_mm": 0,
+    "hub_m": [
+      -0.90265,
+      1.29,
+      0.348
+    ],
+    "tyre_bounds_min_m": [
+      -1.0551,
+      0.941,
+      -0.0008
+    ],
+    "tyre_bounds_max_m": [
+      -0.7864,
+      1.6388,
+      0.6958
+    ],
+    "tyre_inner_radius_mm": 254.12,
+    "outer_radius_mm": 349.61,
+    "actual_pairs": 49,
+    "body_roles": {
+      "4": 28,
+      "5": 21
+    },
+    "body_triangles": [
+      4535,
+      4536,
+      4538,
+      4541,
+      4542,
+      4543,
+      4544,
+      4547,
+      4548,
+      4549,
+      4553,
+      19341,
+      19342,
+      19344
+    ],
+    "min_radius_mm": 89.91,
+    "radial_clearance_mm": -259.7,
+    "min_triangle": 19341,
+    "min_point_world_m": [
+      -0.7864,
+      1.3751,
+      0.319
+    ],
+    "min_point_local_m": [
+      -0.7864,
+      1.3751,
+      0.319
+    ],
+    "min_point_from_inner_tyre_side_mm": 0.0,
+    "min_point_from_outer_tyre_side_mm": 268.7,
+    "actual_intersection_radius_range_mm": [
+      262.36,
+      349.24
+    ],
+    "actual_intersection_abs_x_range_m": [
+      0.7927,
+      1.0507
+    ],
+    "example_pair": {
+      "tyre_triangle": 3118,
+      "body_triangle": 19344,
+      "tyre_vertices": [
+        [
+          -0.796,
+          1.0214,
+          0.1713
+        ],
+        [
+          -0.7907,
+          1.0306,
+          0.2536
+        ],
+        [
+          -0.8007,
+          0.972,
+          0.2462
+        ]
+      ],
+      "body_vertices": [
+        [
+          -1.0833,
+          0.942,
+          0.1774
+        ],
+        [
+          -0.7224,
+          0.9378,
+          0.1755
+        ],
+        [
+          -0.7174,
+          1.2604,
+          0.3462
+        ]
+      ]
+    }
+  },
+  {
+    "lod": "far",
+    "wheel": "RL",
+    "group": 4,
+    "rack_rad": 0,
+    "angle_deg": 0.0,
+    "compression_mm": 0,
+    "hub_m": [
+      0.90265,
+      1.29,
+      0.348
+    ],
+    "tyre_bounds_min_m": [
+      0.7864,
+      0.941,
+      -0.0008
+    ],
+    "tyre_bounds_max_m": [
+      1.0551,
+      1.6388,
+      0.6958
+    ],
+    "tyre_inner_radius_mm": 254.12,
+    "outer_radius_mm": 349.61,
+    "actual_pairs": 49,
+    "body_roles": {
+      "4": 28,
+      "5": 21
+    },
+    "body_triangles": [
+      9106,
+      9107,
+      9109,
+      9112,
+      9113,
+      9114,
+      9115,
+      9118,
+      9119,
+      9120,
+      9124,
+      20173,
+      20174,
+      20176
+    ],
+    "min_radius_mm": 89.91,
+    "radial_clearance_mm": -259.7,
+    "min_triangle": 20173,
+    "min_point_world_m": [
+      0.7864,
+      1.3751,
+      0.319
+    ],
+    "min_point_local_m": [
+      0.7864,
+      1.3751,
+      0.319
+    ],
+    "min_point_from_inner_tyre_side_mm": 0.0,
+    "min_point_from_outer_tyre_side_mm": 268.7,
+    "actual_intersection_radius_range_mm": [
+      262.36,
+      349.24
+    ],
+    "actual_intersection_abs_x_range_m": [
+      0.7927,
+      1.0507
+    ],
+    "example_pair": {
+      "tyre_triangle": 7689,
+      "body_triangle": 20176,
+      "tyre_vertices": [
+        [
+          0.796,
+          1.0214,
+          0.1713
+        ],
+        [
+          0.7907,
+          1.0306,
+          0.2536
+        ],
+        [
+          0.8007,
+          0.972,
+          0.2462
+        ]
+      ],
+      "body_vertices": [
+        [
+          1.0833,
+          0.942,
+          0.1774
+        ],
+        [
+          0.7224,
+          0.9378,
+          0.1755
+        ],
+        [
+          0.7174,
+          1.2604,
+          0.3462
+        ]
+      ]
+    }
+  },
+  {
+    "lod": "far",
+    "wheel": "FR",
+    "group": 1,
+    "rack_rad": -0.39,
+    "angle_deg": -25.63,
+    "compression_mm": -48,
+    "hub_m": [
+      -0.90265,
+      -1.3,
+      0.348
+    ],
+    "tyre_bounds_min_m": [
+      -1.036,
+      -1.6494,
+      -0.001
+    ],
+    "tyre_bounds_max_m": [
+      -0.7664,
+      -0.9516,
+      0.6974
+    ],
+    "tyre_inner_radius_mm": 254.08,
+    "outer_radius_mm": 349.59,
+    "actual_pairs": 98,
+    "body_roles": {
+      "4": 15,
+      "5": 83
+    },
+    "body_triangles": [
+      9145,
+      9146,
+      9147,
+      17400,
+      17401,
+      17406,
+      17407,
+      17413,
+      17414,
+      17421,
+      17422,
+      17428,
+      17429,
+      17434,
+      17435,
+      17438,
+      17442,
+      17443,
+      17448,
+      17449,
+      17454,
+      17455,
+      17456,
+      17457,
+      17462,
+      17540,
+      17541,
+      17542,
+      17543
+    ],
+    "min_radius_mm": 67.75,
+    "radial_clearance_mm": -281.84,
+    "min_triangle": 17542,
+    "min_point_world_m": [
+      -0.8091,
+      -1.42,
+      0.2996
+    ],
+    "min_point_local_m": [
+      -0.7664,
+      -1.3677,
+      0.3476
+    ],
+    "min_point_from_inner_tyre_side_mm": 0.0,
+    "min_point_from_outer_tyre_side_mm": 269.6,
+    "actual_intersection_radius_range_mm": [
+      252.43,
+      348.81
+    ],
+    "actual_intersection_abs_x_range_m": [
+      0.7675,
+      1.0276
+    ],
+    "example_pair": {
+      "tyre_triangle": 2698,
+      "body_triangle": 17542,
+      "tyre_vertices": [
+        [
+          -0.775,
+          -1.527,
+          0.2323
+        ],
+        [
+          -0.775,
+          -1.548,
+          0.2885
+        ],
+        [
+          -0.7841,
+          -1.6127,
+          0.2473
+        ]
+      ],
+      "body_vertices": [
+        [
+          -1.0633,
+          -1.648,
+          0.1774
+        ],
+        [
+          -0.7049,
+          -1.6436,
+          0.1794
+        ],
+        [
+          -0.6947,
+          -1.3174,
+          0.3546
+        ]
+      ]
+    }
+  }
+]
