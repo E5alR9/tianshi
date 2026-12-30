@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Huracán EVO (car 13): two lightweight fixes, always rebuilt from the untouched baseline.
-1. near + far: role 12 on rotating groups 1-4 (wheel centre caps) -> existing role 4
-   (dark trim, coach.frag m==4), matching the black Lamborghini centre cap.
-   Role 4 is also in the custom-rim replacement set (engine.js: 6, 7, 4, 12), so
-   aftermarket rims still replace the stock cap.
+1. near + far: role 12 on rotating groups 1-4 (wheel centre caps) -> existing role 7
+   (alloy). Role 7 is the main rim material: it forms the spokes, rim barrel and hub,
+   and has the most rim triangles in both near and far after excluding tyre (10, 5)
+   and recorded brake discs (exact role 7 records in engine.js getStockRotorVertexKeys).
+   Role 7 is in the custom-rim replacement set (engine.js: 6, 7, 4, 12), so
+   aftermarket rims replace the stock cap together with the rim.
    Calipers in fixed groups 5-8 keep role 12.
 2. far: body group-0 centre-line vertices whose normal is zero or short (< 0.5)
    get the dominant area-weighted normal axis of their incident triangles.
@@ -20,7 +22,7 @@ import numpy as np
 MESH = Path(__file__).resolve().parent
 BASE = MESH.parent / 'qa' / 'meshes'
 OUT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else MESH
-CAP_ROLE = 4
+CAP_ROLE = 7
 
 def load(b):
     n, c = struct.unpack_from('<II', b, 0)
@@ -68,7 +70,7 @@ def surface_normal(i, p, idx):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     report = {'source': 'candidates/huracan-evo/qa/meshes (unchanged main baseline)',
-              'capRole': {'from': 12, 'to': CAP_ROLE, 'meaning': 'existing dark trim'},
+              'capRole': {'from': 12, 'to': CAP_ROLE, 'meaning': 'existing alloy; main rim material'},
               'meshes': {}}
     for lod, name in (('near', 'car13-near.bin'), ('far', 'far13-far.bin')):
         src = (BASE / name).read_bytes()

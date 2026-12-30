@@ -2,8 +2,8 @@
  "source": "candidates/huracan-evo/qa/meshes (unchanged main baseline)",
  "capRole": {
   "from": 12,
-  "to": 4,
-  "meaning": "existing dark trim"
+  "to": 7,
+  "meaning": "existing alloy; main rim material"
  },
  "meshes": {
   "near": {
@@ -38,7 +38,7 @@
    "badNormalsAfter": 0,
    "normalFixes": [],
    "sourceSha256": "fac9e35ec3c02ce6d4d75185e9ee9d1307983a0f35774ad6d7e679b4793474b4",
-   "sha256": "21d105e21eeba7063e081ac3961db1a1279dee4085a9045946316fc17341a1f6"
+   "sha256": "8ef2bfc6a5b0bd60ba1ef3f9b1824c6ca63ff121163306ccbaa4aa27a24bb46a"
   },
   "far": {
    "file": "far13-far.bin",
@@ -393,7 +393,7 @@
     }
    ],
    "sourceSha256": "e0e468ce2a4bfe8de0d271e4942cbe6a6af8be166c8406a246fd751abbce4b53",
-   "sha256": "7810d5ca7500ef8f2fc97488acd489c7bb2fe62f94d95ad4e830c621722be91e"
+   "sha256": "ae8d94e9fe61b9aa618a25ceaee262e8bbdd75fd99e8f83db29ccb5244dabb9b"
   }
  }
 }
