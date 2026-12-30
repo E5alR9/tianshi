@@ -8,7 +8,9 @@
 | 檔案 | 來源 | sha256 |
 |---|---|---|
 | `car9_m1_near.bin` | v10 近景 `candidates/orbit-z-v10/car9_v10_near.bin`（614631d，sha256 `c5ae6fb5…42592`） | `7015c1e39f0bcea3f0e357a9485fef81dab3238095a489b8f3eeae10403305fd` |
-| `orbit-z_m1_near.glb` | 由上面的 bin 以 `tools/bin2glb.mjs` 匯出 | `c83bc88fab2b0a358a4089bcff31230b55a7a49af64084dca64f9c11321c2ada` |
+> **備註（私人原檔移出）**：m1 的 `.blend` 與 `.glb` 已移至 `/workspace/tianshi/private-handoff/orbit-z/m1/`（標註：私人原檔，未確認公開授權），並以新 commit 自公開分支移除（未改寫歷史）；`accept_m1.sh` 已改為讀取 `PRIV_M1` 私人路徑。
+
+| `orbit-z_m1_near.glb`（已移至私人目錄） | 由上面的 bin 以 `tools/bin2glb.mjs` 匯出 | `c83bc88fab2b0a358a4089bcff31230b55a7a49af64084dca64f9c11321c2ada` |
 | `orbit-z_m1_near.blend` | 由 GLB 匯入 Blender 5.3.1 存檔（`tools/glb2blend.py`） | `bc61609de15768db5e5b23f459d4836f5669634504097a2b4192f02c0e53c231` |
 | `far9_m1_far.bin` | v10b 遠景 `candidates/orbit-z-v10b/far/far9_v10_far.bin`（d0e2a6f，sha256 `7ba1edd2…ef449`） | `00b60c9c746761d97b556f27c7ed11075c8b84b0151f757f138c279b1b0b8201` |
 | `orbit-z_m1_far.glb` | 由上面的 bin 匯出 | `ee9b8b473a7c3b76739ef3faa5a5a5ac2c2be19a86c2109c9d21bb5e1928553e` |

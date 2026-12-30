@@ -9,6 +9,7 @@ NEAR_SHA=c5ae6fb58f1acb161261def9627b4d2b015218496445ac8a666b796535a42592
 FAR_SHA=7ba1edd295f5822ae511866045ed90fa25c8fd3dc1d24b21583bc70f194ef449
 PY="${PY:-/home/box/apps/blender-5.3.1/5.3/python/bin/python3.13}"
 BLENDER="${BLENDER:-/home/box/apps/blender-5.3.1/blender}"
+PRIV_M1="${PRIV_M1:-/workspace/tianshi/private-handoff/orbit-z/m1}"
 W="$(mktemp -d)"; trap 'rm -rf "$W"' EXIT
 git -C "$REPO" show 614631d:candidates/orbit-z-v10/car9_v10_near.bin > "$W/near_src.bin"
 git -C "$REPO" show d0e2a6f:candidates/orbit-z-v10b/far/far9_v10_far.bin > "$W/far_src.bin"
@@ -24,8 +25,13 @@ for lod in near far; do
   sha256sum "$W/rebuilt_$lod.bin" "$HERE/$OUT"
   echo "== 1b. GLB export $lod =="
   node "$HERE/tools/bin2glb.mjs" "$W/rebuilt_$lod.bin" "$W/rebuilt_$lod.glb" >/dev/null
-  if cmp -s "$W/rebuilt_$lod.glb" "$HERE/orbit-z_m1_$lod.glb"; then echo "${lod^^}_GLB_IDENTICAL"; else echo "${lod^^}_GLB_DIFFERS"; fi
-  sha256sum "$W/rebuilt_$lod.glb" "$HERE/orbit-z_m1_$lod.glb"
+  if [ -f "$PRIV_M1/orbit-z_m1_$lod.glb" ]; then
+    if cmp -s "$W/rebuilt_$lod.glb" "$PRIV_M1/orbit-z_m1_$lod.glb"; then echo "${lod^^}_GLB_IDENTICAL"; else echo "${lod^^}_GLB_DIFFERS"; fi
+    sha256sum "$W/rebuilt_$lod.glb" "$PRIV_M1/orbit-z_m1_$lod.glb"
+  else
+    echo "${lod^^}_GLB_REBUILT_OK (private handoff dir not present: $PRIV_M1)"
+    sha256sum "$W/rebuilt_$lod.glb"
+  fi
   echo "== open .blend $lod =="
   cat > "$W/open.py" <<'PYEOF'
 import bpy, sys
@@ -34,7 +40,11 @@ bpy.ops.wm.open_mainfile(filepath=f)
 obs=[o for o in bpy.data.objects if o.type=='MESH']
 print('BLEND_OPEN_OK mesh_objects=%d wheel_m12_objects=%d caliper_m12_objects=%d' % (len(obs), sum(1 for o in obs if o.name.startswith('wheel_') and '__m12' in o.name), sum(1 for o in obs if o.name.startswith('caliper_') and '__m12' in o.name)))
 PYEOF
-  "$BLENDER" -b --python "$W/open.py" -- "$HERE/orbit-z_m1_$lod.blend" 2>/dev/null | grep BLEND_OPEN_OK
+  if [ -f "$PRIV_M1/orbit-z_m1_$lod.blend" ]; then
+    "$BLENDER" -b --python "$W/open.py" -- "$PRIV_M1/orbit-z_m1_$lod.blend" 2>/dev/null | grep BLEND_OPEN_OK
+  else
+    echo "BLEND_OPEN_SKIPPED (moved to private-handoff: $PRIV_M1/orbit-z_m1_$lod.blend)"
+  fi
   echo "== 2. format + role 12 ($lod, vs its source) =="
   node "$HERE/tools/check_m1.mjs" "$SRC" "$HERE/$OUT" > "$W/check_$lod.json"
   node -e "const j=require('$W/check_$lod.json');const v=j.vertices,m=j.meshIntegrity;console.log(JSON.stringify({ax:j.headerAx.equal,groups:j.groups.present.join(','),plate:j.plate28,bboxDeltaPct:j.bbox.sizeDeltaPct,verts:v.stored,tris:v.triangles,index:v.indexWidth,maxIndex:v.maxIndex,zeroNormals:m.zeroNormals,degenerate:m.degenerateTris,badIndices:m.badIndices,diff:j.diffVsV10,role12:j.role12.after_vertices_by_group,role12ok:j.role12.ok,pass:j.pass}))"
