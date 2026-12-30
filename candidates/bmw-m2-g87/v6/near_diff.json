@@ -1,0 +1,596 @@
+{
+ "near": {
+  "v5_parts": 368,
+  "v6_parts": 370,
+  "existing_parts_changed": [],
+  "appended": [
+   {
+    "index": 368,
+    "name": "Steering column",
+    "group": 0,
+    "role": 3,
+    "faces": 80,
+    "vertices": 42
+   },
+   {
+    "index": 369,
+    "name": "Steering column shroud",
+    "group": 0,
+    "role": 3,
+    "faces": 80,
+    "vertices": 42
+   }
+  ]
+ },
+ "far": {
+  "v5_parts": 296,
+  "v6_parts": 298,
+  "existing_parts_changed": [
+   {
+    "index": 0,
+    "name": "Bonnet",
+    "change": "modified",
+    "fields": [
+     "faces",
+     "vertices"
+    ],
+    "faces": [
+     556,
+     316
+    ]
+   },
+   {
+    "index": 1,
+    "name": "R front fender upper",
+    "change": "modified",
+    "fields": [
+     "faces",
+     "vertices"
+    ],
+    "faces": [
+     116,
+     68
+    ]
+   },
+   {
+    "index": 2,
+    "name": "R hood shutline backing",
+    "change": "modified",
+    "fields": [
+     "faces",
+     "vertices"
+    ],
+    "faces": [
+     68,
+     44
+    ]
+   },
+   {
+    "index": 3,
+    "name": "L front fender upper",
+    "change": "modified",
+    "fields": [
+     "faces",
+     "vertices"
+    ],
+    "faces": [
+     116,
+     68
+    ]
+   },
+   {
+    "index": 4,
+    "name": "L hood shutline backing",
+    "change": "modified",
+    "fields": [
+     "faces",
+     "vertices"
+    ],
+    "faces": [
+     68,
+     44
+    ]
+   },
+   {
+    "index": 5,
+    "name": "R front fender closed side skin",
+    "change": "modified",
+    "fields": [
+     "faces",
+     "vertices"
+    ],
+    "faces": [
+     364,
+     272
+    ]
+   },
+   {
+    "index": 6,
+    "name": "R door closed side skin",
+    "change": "modified",
+    "fields": [
+     "faces",
+     "vertices"
+    ],
+    "faces": [
+     108,
+     76
+    ]
+   },
+   {
+    "index": 7,
+    "name": "R rear quarter closed side skin",
+    "change": "modified",
+    "fields": [
+     "faces",
+     "vertices"
+    ],
+    "faces": [
+     348,
+     260
+    ]
+   },
+   {
+    "index": 12,
+    "name": "R wheelhouse inner 0",
+    "change": "modified",
+    "fields": [
+     "faces",
+     "vertices"
+    ],
+    "faces": [
+     92,
+     68
+    ]
+   },
+   {
+    "index": 15,
+    "name": "R wheelhouse inner 1",
+    "change": "modified",
+    "fields": [
+     "faces",
+     "vertices"
+    ],
+    "faces": [
+     92,
+     68
+    ]
+   },
+   {
+    "index": 16,
+    "name": "R M rocker skirt",
+    "change": "modified",
+    "fields": [
+     "faces",
+     "vertices"
+    ],
+    "faces": [
+     140,
+     76
+    ]
+   },
+   {
+    "index": 20,
+    "name": "L front fender closed side skin",
+    "change": "modified",
+    "fields": [
+     "faces",
+     "vertices"
+    ],
+    "faces": [
+     364,
+     272
+    ]
+   },
+   {
+    "index": 21,
+    "name": "L door closed side skin",
+    "change": "modified",
+    "fields": [
+     "faces",
+     "vertices"
+    ],
+    "faces": [
+     108,
+     76
+    ]
+   },
+   {
+    "index": 22,
+    "name": "L rear quarter closed side skin",
+    "change": "modified",
+    "fields": [
+     "faces",
+     "vertices"
+    ],
+    "faces": [
+     348,
+     260
+    ]
+   },
+   {
+    "index": 27,
+    "name": "L wheelhouse inner 0",
+    "change": "modified",
+    "fields": [
+     "faces",
+     "vertices"
+    ],
+    "faces": [
+     92,
+     68
+    ]
+   },
+   {
+    "index": 30,
+    "name": "L wheelhouse inner 1",
+    "change": "modified",
+    "fields": [
+     "faces",
+     "vertices"
+    ],
+    "faces": [
+     92,
+     68
+    ]
+   },
+   {
+    "index": 31,
+    "name": "L M rocker skirt",
+    "change": "modified",
+    "fields": [
+     "faces",
+     "vertices"
+    ],
+    "faces": [
+     140,
+     76
+    ]
+   },
+   {
+    "index": 35,
+    "name": "Front windscreen",
+    "change": "modified",
+    "fields": [
+     "faces",
+     "vertices"
+    ],
+    "faces": [
+     380,
+     236
+    ]
+   },
+   {
+    "index": 36,
+    "name": "Painted outer windshield rail",
+    "change": "modified",
+    "fields": [
+     "faces",
+     "vertices"
+    ],
+    "faces": [
+     44,
+     32
+    ]
+   },
+   {
+    "index": 37,
+    "name": "Painted outer windshield rail",
+    "change": "modified",
+    "fields": [
+     "faces",
+     "vertices"
+    ],
+    "faces": [
+     44,
+     32
+    ]
+   },
+   {
+    "index": 38,
+    "name": "M Carbon roof center",
+    "change": "modified",
+    "fields": [
+     "faces",
+     "vertices"
+    ],
+    "faces": [
+     296,
+     176
+    ]
+   },
+   {
+    "index": 39,
+    "name": "R roof painted rail",
+    "change": "modified",
+    "fields": [
+     "faces",
+     "vertices"
+    ],
+    "faces": [
+     56,
+     44
+    ]
+   },
+   {
+    "index": 40,
+    "name": "L roof painted rail",
+    "change": "modified",
+    "fields": [
+     "faces",
+     "vertices"
+    ],
+    "faces": [
+     56,
+     44
+    ]
+   },
+   {
+    "index": 41,
+    "name": "Rear window",
+    "change": "modified",
+    "fields": [
+     "faces",
+     "vertices"
+    ],
+    "faces": [
+     296,
+     176
+    ]
+   },
+   {
+    "index": 42,
+    "name": "Painted C pillar upper buttress",
+    "change": "modified",
+    "fields": [
+     "faces",
+     "vertices"
+    ],
+    "faces": [
+     56,
+     32
+    ]
+   },
+   {
+    "index": 43,
+    "name": "Painted C pillar upper buttress",
+    "change": "modified",
+    "fields": [
+     "faces",
+     "vertices"
+    ],
+    "faces": [
+     56,
+     32
+    ]
+   },
+   {
+    "index": 44,
+    "name": "Trunk lid",
+    "change": "modified",
+    "fields": [
+     "faces",
+     "vertices"
+    ],
+    "faces": [
+     336,
+     176
+    ]
+   },
+   {
+    "index": 45,
+    "name": "M trunk lip spoiler",
+    "change": "modified",
+    "fields": [
+     "faces",
+     "vertices"
+    ],
+    "faces": [
+     200,
+     104
+    ]
+   },
+   {
+    "index": 47,
+    "name": "R Door glass",
+    "change": "modified",
+    "fields": [
+     "faces",
+     "vertices"
+    ],
+    "faces": [
+     116,
+     68
+    ]
+   },
+   {
+    "index": 49,
+    "name": "R Rear quarter glass",
+    "change": "modified",
+    "fields": [
+     "faces",
+     "vertices"
+    ],
+    "faces": [
+     56,
+     32
+    ]
+   },
+   {
+    "index": 50,
+    "name": "R C pillar sail",
+    "change": "modified",
+    "fields": [
+     "faces",
+     "vertices"
+    ],
+    "faces": [
+     76,
+     44
+    ]
+   },
+   {
+    "index": 51,
+    "name": "R Rear shoulder deck",
+    "change": "modified",
+    "fields": [
+     "faces",
+     "vertices"
+    ],
+    "faces": [
+     76,
+     44
+    ]
+   },
+   {
+    "index": 52,
+    "name": "R shadowline lower trim",
+    "change": "modified",
+    "fields": [
+     "faces",
+     "vertices"
+    ],
+    "faces": [
+     92,
+     80
+    ]
+   },
+   {
+    "index": 53,
+    "name": "R shadowline upper trim",
+    "change": "modified",
+    "fields": [
+     "faces",
+     "vertices"
+    ],
+    "faces": [
+     92,
+     68
+    ]
+   },
+   {
+    "index": 59,
+    "name": "L Door glass",
+    "change": "modified",
+    "fields": [
+     "faces",
+     "vertices"
+    ],
+    "faces": [
+     116,
+     68
+    ]
+   },
+   {
+    "index": 61,
+    "name": "L Rear quarter glass",
+    "change": "modified",
+    "fields": [
+     "faces",
+     "vertices"
+    ],
+    "faces": [
+     56,
+     32
+    ]
+   },
+   {
+    "index": 62,
+    "name": "L C pillar sail",
+    "change": "modified",
+    "fields": [
+     "faces",
+     "vertices"
+    ],
+    "faces": [
+     76,
+     44
+    ]
+   },
+   {
+    "index": 63,
+    "name": "L Rear shoulder deck",
+    "change": "modified",
+    "fields": [
+     "faces",
+     "vertices"
+    ],
+    "faces": [
+     76,
+     44
+    ]
+   },
+   {
+    "index": 64,
+    "name": "L shadowline lower trim",
+    "change": "modified",
+    "fields": [
+     "faces",
+     "vertices"
+    ],
+    "faces": [
+     92,
+     80
+    ]
+   },
+   {
+    "index": 65,
+    "name": "L shadowline upper trim",
+    "change": "modified",
+    "fields": [
+     "faces",
+     "vertices"
+    ],
+    "faces": [
+     92,
+     68
+    ]
+   },
+   {
+    "index": 114,
+    "name": "Black lower front splitter",
+    "change": "modified",
+    "fields": [
+     "faces",
+     "vertices"
+    ],
+    "faces": [
+     200,
+     104
+    ]
+   },
+   {
+    "index": 138,
+    "name": "Rear diffuser base",
+    "change": "modified",
+    "fields": [
+     "faces",
+     "vertices"
+    ],
+    "faces": [
+     316,
+     196
+    ]
+   }
+  ],
+  "appended": [
+   {
+    "index": 296,
+    "name": "Steering column",
+    "group": 0,
+    "role": 3,
+    "faces": 40,
+    "vertices": 22
+   },
+   {
+    "index": 297,
+    "name": "Steering column shroud",
+    "group": 0,
+    "role": 3,
+    "faces": 40,
+    "vertices": 22
+   }
+  ]
+ },
+ "near_only_column_added": true
+}

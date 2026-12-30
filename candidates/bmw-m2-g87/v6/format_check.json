@@ -1,0 +1,221 @@
+{
+ "near": {
+  "bytes": 1193936,
+  "sha256": "d5c1b1aee4ac7fa375873e738960de6e5c79aeacb374ffdab6e8cd7471af644b",
+  "vertices": 61155,
+  "triangles": 76676,
+  "sizeConsistent": true,
+  "header_axles_m": [
+   1.3735,
+   1.3735
+  ],
+  "header_radius_m": 0.338525,
+  "groups": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "roles": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   13,
+   14,
+   15,
+   16,
+   19,
+   27,
+   28
+  ],
+  "role12": false,
+  "registration_vertices": 8,
+  "registration_triangles": 4,
+  "zero_normals": 0,
+  "degenerate_tris": 0,
+  "bad_indices": 0,
+  "index_count_mod3": 0,
+  "bbox_all_m": [
+   [
+    -1.044,
+    -2.2475,
+    0.0
+   ],
+   [
+    1.044,
+    2.3635,
+    1.418
+   ]
+  ],
+  "panel_width_mm": 1882.0,
+  "width_incl_mirrors_mm": 2088.0,
+  "length_mm": 4611.0,
+  "height_mm": 1418.0,
+  "tyres": {
+   "FR tyre": {
+    "radiusMm": 337.55,
+    "widthMm": 275.0
+   },
+   "FL tyre": {
+    "radiusMm": 337.55,
+    "widthMm": 275.0
+   },
+   "RR tyre": {
+    "radiusMm": 339.5,
+    "widthMm": 285.0
+   },
+   "RL tyre": {
+    "radiusMm": 339.5,
+    "widthMm": 285.0
+   }
+  },
+  "bbox_same_as_v5": true,
+  "parts_changed_vs_v5": [],
+  "part_count_same": false
+ },
+ "far": {
+  "bytes": 396620,
+  "sha256": "2e17ef80da83eabd59a26365205c161ec53cc09103f1de0804ec2469f72e194d",
+  "vertices": 22606,
+  "triangles": 20888,
+  "sizeConsistent": true,
+  "header_axles_m": [
+   1.3735,
+   1.3735
+  ],
+  "header_radius_m": 0.338525,
+  "groups": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "roles": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   13,
+   14,
+   15,
+   16,
+   19,
+   27,
+   28
+  ],
+  "role12": false,
+  "registration_vertices": 8,
+  "registration_triangles": 4,
+  "zero_normals": 0,
+  "degenerate_tris": 0,
+  "bad_indices": 0,
+  "index_count_mod3": 0,
+  "bbox_all_m": [
+   [
+    -1.044,
+    -2.2475,
+    0.0
+   ],
+   [
+    1.044,
+    2.3635,
+    1.3986
+   ]
+  ],
+  "panel_width_mm": 1882.0,
+  "width_incl_mirrors_mm": 2088.0,
+  "length_mm": 4611.0,
+  "height_mm": 1398.6,
+  "tyres": {
+   "FR tyre": {
+    "radiusMm": 337.55,
+    "widthMm": 275.0
+   },
+   "FL tyre": {
+    "radiusMm": 337.55,
+    "widthMm": 275.0
+   },
+   "RR tyre": {
+    "radiusMm": 339.5,
+    "widthMm": 285.0
+   },
+   "RL tyre": {
+    "radiusMm": 339.5,
+    "widthMm": 285.0
+   }
+  },
+  "bbox_same_as_v5": true,
+  "parts_changed_vs_v5": [
+   "Bonnet",
+   "R front fender upper",
+   "R hood shutline backing",
+   "L front fender upper",
+   "L hood shutline backing",
+   "R front fender closed side skin",
+   "R door closed side skin",
+   "R rear quarter closed side skin",
+   "R wheelhouse inner 0",
+   "R wheelhouse inner 1",
+   "R M rocker skirt",
+   "L front fender closed side skin",
+   "L door closed side skin",
+   "L rear quarter closed side skin",
+   "L wheelhouse inner 0",
+   "L wheelhouse inner 1",
+   "L M rocker skirt",
+   "Front windscreen",
+   "Painted outer windshield rail",
+   "Painted outer windshield rail",
+   "M Carbon roof center",
+   "R roof painted rail",
+   "L roof painted rail",
+   "Rear window",
+   "Painted C pillar upper buttress",
+   "Painted C pillar upper buttress",
+   "Trunk lid",
+   "M trunk lip spoiler",
+   "R Door glass",
+   "R Rear quarter glass",
+   "R C pillar sail",
+   "R Rear shoulder deck",
+   "R shadowline lower trim",
+   "R shadowline upper trim",
+   "L Door glass",
+   "L Rear quarter glass",
+   "L C pillar sail",
+   "L Rear shoulder deck",
+   "L shadowline lower trim",
+   "L shadowline upper trim",
+   "Black lower front splitter",
+   "Rear diffuser base"
+  ],
+  "part_count_same": false
+ },
+ "near_bin_identical_to_v5": false,
+ "near_parts_identical_to_v5": false,
+ "far_wheel_groups_1_8_identical": true,
+ "far_protected_parts_changed": []
+}

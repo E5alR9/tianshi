@@ -1,0 +1,86 @@
+v5 far parts reproduced before v6 steps
+v5 near parts reproduced before v6 steps
+near axis [-0.0, -0.95395, -0.29996] hub front t 0.04 dash t 0.0734 column t 0.0415 0.0714 faces 160
+far axis [-0.0, -0.95395, -0.29996] hub front t 0.04 dash t 0.0734 column t 0.0415 0.0714 faces 80
+far faces 23216 -> 20888
+== item 1 rebuild
+item1 near IDENTICAL sha256 d5c1b1aee4ac7fa375873e738960de6e5c79aeacb374ffdab6e8cd7471af644b
+item1 far IDENTICAL sha256 2e17ef80da83eabd59a26365205c161ec53cc09103f1de0804ec2469f72e194d
+== near/far differences vs v5
+near v5 parts 368 v6 parts 370 existing changed 0 appended ['Steering column', 'Steering column shroud']
+far v5 parts 296 v6 parts 298 existing changed 42 appended ['Steering column', 'Steering column shroud']
+NEAR DIFF PASS
+== item 2 format
+near verts 61155 tris 76676 role12 False plate 8 4 zeroN 0 degen 0 badIdx 0 groups [0, 1, 2, 3, 4, 5, 6, 7, 8] panelWidth 1882.0 bboxSame True
+far verts 22606 tris 20888 role12 False plate 8 4 zeroN 0 degen 0 badIdx 0 groups [0, 1, 2, 3, 4, 5, 6, 7, 8] panelWidth 1882.0 bboxSame True
+near bin identical False wheels identical True protected changed []
+near verts 61155 tris 76676 format ok bboxSame True
+far verts 22606 tris 20888 format ok bboxSame True
+== role 12 rule (only misuse on rotating wheel parts fails)
+ROLE12 PASS (misuse on rotating parts: 0 )
+== item 7 renders and blend/glb export
+front34: pixels changed 12282/556800 (2.206%), mean abs diff 0.999
+rear34: pixels changed 7410/556800 (1.331%), mean abs diff 0.649
+side: pixels changed 4733/556800 (0.850%), mean abs diff 0.388
+close_arch: pixels changed 15876/556800 (2.851%), mean abs diff 0.992
+REOPEN v6_near: blend meshes 370 faces 76676; glb meshes 370 faces 76676
+REOPEN v6_far: blend meshes 298 faces 20888; glb meshes 298 faces 20888
+REOPEN OK
+== item 8 scope
+branch candidate/bmw-m2-grok
+candidates/bmw-m2-g87/v6/BMW-M2-G87-far.bin
+candidates/bmw-m2-g87/v6/BMW-M2-G87-near.bin
+candidates/bmw-m2-g87/v6/README.md
+candidates/bmw-m2-g87/v6/accept_v6.log
+candidates/bmw-m2-g87/v6/accept_v6.sh
+candidates/bmw-m2-g87/v6/add_column.py
+candidates/bmw-m2-g87/v6/build_base.py
+candidates/bmw-m2-g87/v6/compare_renders.py
+candidates/bmw-m2-g87/v6/far/parts.json
+candidates/bmw-m2-g87/v6/fix_mech.py
+candidates/bmw-m2-g87/v6/fix_mounts.py
+candidates/bmw-m2-g87/v6/format_check.json
+candidates/bmw-m2-g87/v6/format_check.py
+candidates/bmw-m2-g87/v6/mirror_driver.py
+candidates/bmw-m2-g87/v6/near/parts.json
+candidates/bmw-m2-g87/v6/near_diff.json
+candidates/bmw-m2-g87/v6/near_diff.py
+candidates/bmw-m2-g87/v6/parts_list.md
+candidates/bmw-m2-g87/v6/qa_and_export.py
+candidates/bmw-m2-g87/v6/reduce.log
+candidates/bmw-m2-g87/v6/reduce_far.py
+candidates/bmw-m2-g87/v6/render_column.py
+candidates/bmw-m2-g87/v6/render_m2.py
+candidates/bmw-m2-g87/v6/renders/compare_far_close_arch.png
+candidates/bmw-m2-g87/v6/renders/compare_far_front34.png
+candidates/bmw-m2-g87/v6/renders/compare_far_rear34.png
+candidates/bmw-m2-g87/v6/renders/compare_far_side.png
+candidates/bmw-m2-g87/v6/renders/compare_near_column_view.png
+candidates/bmw-m2-g87/v6/renders/diff_far_close_arch.png
+candidates/bmw-m2-g87/v6/renders/diff_far_front34.png
+candidates/bmw-m2-g87/v6/renders/diff_far_rear34.png
+candidates/bmw-m2-g87/v6/renders/diff_far_side.png
+candidates/bmw-m2-g87/v6/renders/v5_far_close_arch.png
+candidates/bmw-m2-g87/v6/renders/v5_far_front34.png
+candidates/bmw-m2-g87/v6/renders/v5_far_rear34.png
+candidates/bmw-m2-g87/v6/renders/v5_far_side.png
+candidates/bmw-m2-g87/v6/renders/v5_near_column_view.png
+candidates/bmw-m2-g87/v6/renders/v6_far.blend
+candidates/bmw-m2-g87/v6/renders/v6_far.glb
+candidates/bmw-m2-g87/v6/renders/v6_far_close_arch.png
+candidates/bmw-m2-g87/v6/renders/v6_far_front34.png
+candidates/bmw-m2-g87/v6/renders/v6_far_rear34.png
+candidates/bmw-m2-g87/v6/renders/v6_far_side.png
+candidates/bmw-m2-g87/v6/renders/v6_near.blend
+candidates/bmw-m2-g87/v6/renders/v6_near.glb
+candidates/bmw-m2-g87/v6/renders/v6_near_column_view.png
+candidates/bmw-m2-g87/v6/renders/v6_near_front34.png
+candidates/bmw-m2-g87/v6/renders/v6_near_interior.png
+candidates/bmw-m2-g87/v6/reopen_check.py
+candidates/bmw-m2-g87/v6/role12_check.py
+candidates/bmw-m2-g87/v6/role12_check.txt
+candidates/bmw-m2-g87/v6/sources/v2/far/parts.json
+candidates/bmw-m2-g87/v6/sources/v2/near/parts.json
+candidates/bmw-m2-g87/v6/sources/v3/far/parts.json
+candidates/bmw-m2-g87/v6/sources/v3/near/parts.json
+ACCEPT_V6_MINIMAL PASS

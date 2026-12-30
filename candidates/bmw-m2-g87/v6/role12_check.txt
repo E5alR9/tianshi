@@ -1,0 +1,24 @@
+near: role12 parts now 0; role12 on rotating groups 1-4 now 0; source v2 role12 distinct 11, of which on groups 1-4: 0
+   source role12: g0 suspension FL control arm
+   source role12: g5 knuckle FL knuckle housing
+   source role12: g0 suspension FR control arm
+   source role12: g6 knuckle FR knuckle housing
+   source role12: g0 engine Front inline six engine
+   source role12: g0 interior Gear selector
+   source role12: g0 suspension RL control arm
+   source role12: g7 knuckle RL knuckle housing
+   source role12: g0 suspension RR control arm
+   source role12: g8 knuckle RR knuckle housing
+   source role12: g0 engine Transmission
+far: role12 parts now 0; role12 on rotating groups 1-4 now 0; source v2 role12 distinct 10, of which on groups 1-4: 0
+   source role12: g0 suspension FL control arm
+   source role12: g5 knuckle FL knuckle housing
+   source role12: g0 suspension FR control arm
+   source role12: g6 knuckle FR knuckle housing
+   source role12: g0 engine Front inline six engine
+   source role12: g0 suspension RL control arm
+   source role12: g7 knuckle RL knuckle housing
+   source role12: g0 suspension RR control arm
+   source role12: g8 knuckle RR knuckle housing
+   source role12: g0 engine Transmission
+ROLE12 PASS (misuse on rotating parts: 0 )
