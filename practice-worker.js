@@ -29,10 +29,12 @@ const carlist=[
  ['ION','RX4','越野拉力鋼砲','AWD',298,2.42,100,'#f4af21',.341,.77,1.072,'番紅花黃'],
  ['CORSA','DUE','雙峰敞篷跑車','RWD',332,2.66,94,'#6badd3',.348,1.11,1.24,'瓷釉藍'],
  ['PULSE','LT','長尾耐力原型車','RWD',367,2.8,87,'#cddbc0',.36,.88,1.335,'月岩綠'],
- ['X5','G05','BMW · SUV（工程估算）','AWD',243,5.5,66,'#506c81',.37513594742560485,.82,.64,'原始深藍',true]
+ ['X5','G05','BMW · SUV（工程估算）','AWD',243,5.5,66,'#506c81',.37513594742560485,.82,.64,'原始深藍',true],
+ ['M3','E30','BMW · E30（工程估算）','RWD',235,6.7,85,'#b91919',.30325,1.1,.87,'原始紅',true]
 ].map(([name,id,style,drive,speed,acc,grip,color,r,driftBias,pitch,paintName,replica=false],i)=>
  ({name,id,style,drive,speed,acc,grip,color,r,driftBias,pitch,paintName,replica,i,full:id?name+' '+id:name}));
 Object.assign(carlist[25],{externalPBR:2,stockRimsOnly:true,fixedSourcePlate:true,sourceViewScale:.72,assetRevision:"x5-v7-28dcb531-4b34c7a5-f743e5ac",prototype:true});
+Object.assign(carlist[26],{externalPBR:2,stockRimsOnly:true,fixedSourcePlate:false,sourceViewScale:.96,assetRevision:"e30-f-6a0d014c-e34c539b-4ebed5b3",prototype:true});
 const raceTimes=Object.freeze(['dawn','day','sunset','night']),raceWeathers=Object.freeze(['clear','cloudy','rain','fog']);
 function validRaceEnvironment(v){return !!v&&raceTimes.includes(v.time)&&raceWeathers.includes(v.weather)&&Number.isInteger(v.seed)&&v.seed>=0&&v.seed<=0xffffffff}
 function randomRaceEnvironment(){
@@ -215,7 +217,7 @@ function rnd(n){let a=sin(n*133.711+.17)*93325.6;return a-floor(a)}
 // Keep the same four rivals for a whole cup and its start-line captures.
 function raceGrid(car){
  // The original cars' compatibility films already contain their V4 opponents.
- const size=car.i<20?20:car.i<25?25:carlist.length;
+ const size=car.i<20?20:car.i<25?25:car.i<26?26:carlist.length;
  return [0,1,2,4,7].map(offset=>mod(car.i+offset,size))
 }
 // Only appearance travels with a driver. Race records and local settings stay local.
@@ -561,7 +563,7 @@ function step(sim,keys,dt,sfx=()=>{}){
 // Shared deterministic race authority. Client controls only; online cars now
 // share a mass-aware planar contact solver. Existing local physics untouched.
 // Existing stock physical hull envelope and mass, not independently measured OEM dimensions.
-const onlineContactSpecs=[[1450,2.376,1.176,1.2597,0.036],[1370,2.382,1.127,1.2511,0.018],[1720,2.4,1.172,1.339,0.012],[1545,2.4,1.226,1.187,0.06],[1335,2.136,1.1316,1.4519,0.072],[1665,2.412,1.157,1.289,0.084],[1270,2.25,1.0404,1.111,0.018],[1225,2.34,1.0302,1.257,0.12],[1045,2.46,1.1347,1.304,0.072],[1595,2.448,1.22,1.241,-0.024],[1740,2.352,1.1264,1.3719,0.036],[1062,1.986,0.9578,1.2398,-0.03],[1435,2.286,1.0829,1.2795,-0.018],[1540,2.25,1.0672,1.1659,0.018],[1541,2.22,1.0263,1.2957,0.012],[1725,2.4,1.1111,1.3973,-0.108],[1240,2.244,1.0335,1.1338,0.084],[1385,2.334,1.105,1.2117,0.054],[1920,2.466,1.1172,1.161,0.018],[1490,2.286,1.0737,1.234,0.042],[1290,2.49,1.225,1.3414,0.03],[1675,2.634,1.2738,1.1893,0.138],[1395,2.082,1.1755,1.6606,0.054],[1325,2.37,1.092,1.0493,-0.018],[1090,2.55,1.014,1.3627,0.138]];
+const onlineContactSpecs=[[1450,2.376,1.176,1.2597,0.036],[1370,2.382,1.127,1.2511,0.018],[1720,2.4,1.172,1.339,0.012],[1545,2.4,1.226,1.187,0.06],[1335,2.136,1.1316,1.4519,0.072],[1665,2.412,1.157,1.289,0.084],[1270,2.25,1.0404,1.111,0.018],[1225,2.34,1.0302,1.257,0.12],[1045,2.46,1.1347,1.304,0.072],[1595,2.448,1.22,1.241,-0.024],[1740,2.352,1.1264,1.3719,0.036],[1062,1.986,0.9578,1.2398,-0.03],[1435,2.286,1.0829,1.2795,-0.018],[1540,2.25,1.0672,1.1659,0.018],[1541,2.22,1.0263,1.2957,0.012],[1725,2.4,1.1111,1.3973,-0.108],[1240,2.244,1.0335,1.1338,0.084],[1385,2.334,1.105,1.2117,0.054],[1920,2.466,1.1172,1.161,0.018],[1490,2.286,1.0737,1.234,0.042],[1290,2.49,1.225,1.3414,0.03],[1675,2.634,1.2738,1.1893,0.138],[1395,2.082,1.1755,1.6606,0.054],[1325,2.37,1.092,1.0493,-0.018],[1090,2.55,1.014,1.3627,0.138],[2060,2.466,1.002,1.745,-0.084],[1200,2.172,0.872072,1.37,0]];
  // Planar constrained classic contact solver. Actual world oriented rectangles,
  // full vertical overlap rejection, equal/opposite normal and friction impulses.
  // The classic course has no reverse DOF; negative longitudinal momentum is
