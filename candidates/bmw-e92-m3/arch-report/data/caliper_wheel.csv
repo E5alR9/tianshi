@@ -1,0 +1,521 @@
+lod,wheel,group,handoff_label,caliper_group,spin_deg,component,intersecting_triangle_pairs
+near,RF,1,LF,5,0,alloy barrel,0
+near,RF,1,LF,5,0,forged split spoke,0
+near,RF,1,LF,5,0,hub,0
+near,RF,1,LF,5,0,lug bolt,0
+near,RF,1,LF,5,0,tread groove,0
+near,RF,1,LF,5,0,tyre carcass G1,47
+near,RF,1,LF,5,0,ventilated brake rotor,81
+near,RF,1,LF,5,9,alloy barrel,0
+near,RF,1,LF,5,9,forged split spoke,0
+near,RF,1,LF,5,9,hub,0
+near,RF,1,LF,5,9,lug bolt,0
+near,RF,1,LF,5,9,tread groove,0
+near,RF,1,LF,5,9,tyre carcass G1,47
+near,RF,1,LF,5,9,ventilated brake rotor,83
+near,RF,1,LF,5,18,alloy barrel,0
+near,RF,1,LF,5,18,forged split spoke,0
+near,RF,1,LF,5,18,hub,0
+near,RF,1,LF,5,18,lug bolt,0
+near,RF,1,LF,5,18,tread groove,0
+near,RF,1,LF,5,18,tyre carcass G1,47
+near,RF,1,LF,5,18,ventilated brake rotor,81
+near,RF,1,LF,5,27,alloy barrel,0
+near,RF,1,LF,5,27,forged split spoke,0
+near,RF,1,LF,5,27,hub,0
+near,RF,1,LF,5,27,lug bolt,0
+near,RF,1,LF,5,27,tread groove,0
+near,RF,1,LF,5,27,tyre carcass G1,47
+near,RF,1,LF,5,27,ventilated brake rotor,81
+near,RF,1,LF,5,36,alloy barrel,0
+near,RF,1,LF,5,36,forged split spoke,0
+near,RF,1,LF,5,36,hub,0
+near,RF,1,LF,5,36,lug bolt,0
+near,RF,1,LF,5,36,tread groove,0
+near,RF,1,LF,5,36,tyre carcass G1,45
+near,RF,1,LF,5,36,ventilated brake rotor,81
+near,RF,1,LF,5,45,alloy barrel,0
+near,RF,1,LF,5,45,forged split spoke,0
+near,RF,1,LF,5,45,hub,0
+near,RF,1,LF,5,45,lug bolt,0
+near,RF,1,LF,5,45,tread groove,0
+near,RF,1,LF,5,45,tyre carcass G1,47
+near,RF,1,LF,5,45,ventilated brake rotor,81
+near,RF,1,LF,5,54,alloy barrel,0
+near,RF,1,LF,5,54,forged split spoke,0
+near,RF,1,LF,5,54,hub,0
+near,RF,1,LF,5,54,lug bolt,0
+near,RF,1,LF,5,54,tread groove,0
+near,RF,1,LF,5,54,tyre carcass G1,47
+near,RF,1,LF,5,54,ventilated brake rotor,83
+near,RF,1,LF,5,63,alloy barrel,0
+near,RF,1,LF,5,63,forged split spoke,0
+near,RF,1,LF,5,63,hub,0
+near,RF,1,LF,5,63,lug bolt,0
+near,RF,1,LF,5,63,tread groove,0
+near,RF,1,LF,5,63,tyre carcass G1,47
+near,RF,1,LF,5,63,ventilated brake rotor,81
+near,RF,1,LF,5,72,alloy barrel,0
+near,RF,1,LF,5,72,forged split spoke,0
+near,RF,1,LF,5,72,hub,0
+near,RF,1,LF,5,72,lug bolt,0
+near,RF,1,LF,5,72,tread groove,0
+near,RF,1,LF,5,72,tyre carcass G1,47
+near,RF,1,LF,5,72,ventilated brake rotor,81
+near,RF,1,LF,5,90,alloy barrel,0
+near,RF,1,LF,5,90,forged split spoke,0
+near,RF,1,LF,5,90,hub,0
+near,RF,1,LF,5,90,lug bolt,0
+near,RF,1,LF,5,90,tread groove,0
+near,RF,1,LF,5,90,tyre carcass G1,47
+near,RF,1,LF,5,90,ventilated brake rotor,81
+near,LF,2,RF,6,0,alloy barrel,110
+near,LF,2,RF,6,0,forged split spoke,0
+near,LF,2,RF,6,0,hub,0
+near,LF,2,RF,6,0,lug bolt,0
+near,LF,2,RF,6,0,tread groove,0
+near,LF,2,RF,6,0,tyre carcass G2,47
+near,LF,2,RF,6,0,ventilated brake rotor,83
+near,LF,2,RF,6,9,alloy barrel,106
+near,LF,2,RF,6,9,forged split spoke,0
+near,LF,2,RF,6,9,hub,0
+near,LF,2,RF,6,9,lug bolt,0
+near,LF,2,RF,6,9,tread groove,0
+near,LF,2,RF,6,9,tyre carcass G2,47
+near,LF,2,RF,6,9,ventilated brake rotor,81
+near,LF,2,RF,6,18,alloy barrel,108
+near,LF,2,RF,6,18,forged split spoke,0
+near,LF,2,RF,6,18,hub,0
+near,LF,2,RF,6,18,lug bolt,0
+near,LF,2,RF,6,18,tread groove,0
+near,LF,2,RF,6,18,tyre carcass G2,47
+near,LF,2,RF,6,18,ventilated brake rotor,83
+near,LF,2,RF,6,27,alloy barrel,106
+near,LF,2,RF,6,27,forged split spoke,0
+near,LF,2,RF,6,27,hub,0
+near,LF,2,RF,6,27,lug bolt,0
+near,LF,2,RF,6,27,tread groove,0
+near,LF,2,RF,6,27,tyre carcass G2,47
+near,LF,2,RF,6,27,ventilated brake rotor,81
+near,LF,2,RF,6,36,alloy barrel,110
+near,LF,2,RF,6,36,forged split spoke,0
+near,LF,2,RF,6,36,hub,0
+near,LF,2,RF,6,36,lug bolt,0
+near,LF,2,RF,6,36,tread groove,0
+near,LF,2,RF,6,36,tyre carcass G2,45
+near,LF,2,RF,6,36,ventilated brake rotor,81
+near,LF,2,RF,6,45,alloy barrel,110
+near,LF,2,RF,6,45,forged split spoke,0
+near,LF,2,RF,6,45,hub,0
+near,LF,2,RF,6,45,lug bolt,0
+near,LF,2,RF,6,45,tread groove,0
+near,LF,2,RF,6,45,tyre carcass G2,47
+near,LF,2,RF,6,45,ventilated brake rotor,83
+near,LF,2,RF,6,54,alloy barrel,106
+near,LF,2,RF,6,54,forged split spoke,0
+near,LF,2,RF,6,54,hub,0
+near,LF,2,RF,6,54,lug bolt,0
+near,LF,2,RF,6,54,tread groove,0
+near,LF,2,RF,6,54,tyre carcass G2,47
+near,LF,2,RF,6,54,ventilated brake rotor,81
+near,LF,2,RF,6,63,alloy barrel,108
+near,LF,2,RF,6,63,forged split spoke,0
+near,LF,2,RF,6,63,hub,0
+near,LF,2,RF,6,63,lug bolt,0
+near,LF,2,RF,6,63,tread groove,0
+near,LF,2,RF,6,63,tyre carcass G2,47
+near,LF,2,RF,6,63,ventilated brake rotor,83
+near,LF,2,RF,6,72,alloy barrel,106
+near,LF,2,RF,6,72,forged split spoke,0
+near,LF,2,RF,6,72,hub,0
+near,LF,2,RF,6,72,lug bolt,0
+near,LF,2,RF,6,72,tread groove,0
+near,LF,2,RF,6,72,tyre carcass G2,47
+near,LF,2,RF,6,72,ventilated brake rotor,81
+near,LF,2,RF,6,90,alloy barrel,110
+near,LF,2,RF,6,90,forged split spoke,0
+near,LF,2,RF,6,90,hub,0
+near,LF,2,RF,6,90,lug bolt,0
+near,LF,2,RF,6,90,tread groove,0
+near,LF,2,RF,6,90,tyre carcass G2,47
+near,LF,2,RF,6,90,ventilated brake rotor,83
+near,RR,3,LR,7,0,alloy barrel,0
+near,RR,3,LR,7,0,forged split spoke,0
+near,RR,3,LR,7,0,hub,0
+near,RR,3,LR,7,0,lug bolt,0
+near,RR,3,LR,7,0,tread groove,0
+near,RR,3,LR,7,0,tyre carcass G3,47
+near,RR,3,LR,7,0,ventilated brake rotor,81
+near,RR,3,LR,7,9,alloy barrel,0
+near,RR,3,LR,7,9,forged split spoke,0
+near,RR,3,LR,7,9,hub,0
+near,RR,3,LR,7,9,lug bolt,0
+near,RR,3,LR,7,9,tread groove,0
+near,RR,3,LR,7,9,tyre carcass G3,47
+near,RR,3,LR,7,9,ventilated brake rotor,83
+near,RR,3,LR,7,18,alloy barrel,0
+near,RR,3,LR,7,18,forged split spoke,0
+near,RR,3,LR,7,18,hub,0
+near,RR,3,LR,7,18,lug bolt,0
+near,RR,3,LR,7,18,tread groove,0
+near,RR,3,LR,7,18,tyre carcass G3,47
+near,RR,3,LR,7,18,ventilated brake rotor,81
+near,RR,3,LR,7,27,alloy barrel,0
+near,RR,3,LR,7,27,forged split spoke,0
+near,RR,3,LR,7,27,hub,0
+near,RR,3,LR,7,27,lug bolt,0
+near,RR,3,LR,7,27,tread groove,0
+near,RR,3,LR,7,27,tyre carcass G3,47
+near,RR,3,LR,7,27,ventilated brake rotor,81
+near,RR,3,LR,7,36,alloy barrel,0
+near,RR,3,LR,7,36,forged split spoke,0
+near,RR,3,LR,7,36,hub,0
+near,RR,3,LR,7,36,lug bolt,0
+near,RR,3,LR,7,36,tread groove,0
+near,RR,3,LR,7,36,tyre carcass G3,45
+near,RR,3,LR,7,36,ventilated brake rotor,81
+near,RR,3,LR,7,45,alloy barrel,0
+near,RR,3,LR,7,45,forged split spoke,0
+near,RR,3,LR,7,45,hub,0
+near,RR,3,LR,7,45,lug bolt,0
+near,RR,3,LR,7,45,tread groove,0
+near,RR,3,LR,7,45,tyre carcass G3,47
+near,RR,3,LR,7,45,ventilated brake rotor,81
+near,RR,3,LR,7,54,alloy barrel,0
+near,RR,3,LR,7,54,forged split spoke,0
+near,RR,3,LR,7,54,hub,0
+near,RR,3,LR,7,54,lug bolt,0
+near,RR,3,LR,7,54,tread groove,0
+near,RR,3,LR,7,54,tyre carcass G3,47
+near,RR,3,LR,7,54,ventilated brake rotor,83
+near,RR,3,LR,7,63,alloy barrel,0
+near,RR,3,LR,7,63,forged split spoke,0
+near,RR,3,LR,7,63,hub,0
+near,RR,3,LR,7,63,lug bolt,0
+near,RR,3,LR,7,63,tread groove,0
+near,RR,3,LR,7,63,tyre carcass G3,47
+near,RR,3,LR,7,63,ventilated brake rotor,81
+near,RR,3,LR,7,72,alloy barrel,0
+near,RR,3,LR,7,72,forged split spoke,0
+near,RR,3,LR,7,72,hub,0
+near,RR,3,LR,7,72,lug bolt,0
+near,RR,3,LR,7,72,tread groove,0
+near,RR,3,LR,7,72,tyre carcass G3,47
+near,RR,3,LR,7,72,ventilated brake rotor,81
+near,RR,3,LR,7,90,alloy barrel,0
+near,RR,3,LR,7,90,forged split spoke,0
+near,RR,3,LR,7,90,hub,0
+near,RR,3,LR,7,90,lug bolt,0
+near,RR,3,LR,7,90,tread groove,0
+near,RR,3,LR,7,90,tyre carcass G3,47
+near,RR,3,LR,7,90,ventilated brake rotor,81
+near,LR,4,RR,8,0,alloy barrel,108
+near,LR,4,RR,8,0,forged split spoke,0
+near,LR,4,RR,8,0,hub,0
+near,LR,4,RR,8,0,lug bolt,0
+near,LR,4,RR,8,0,tread groove,0
+near,LR,4,RR,8,0,tyre carcass G4,47
+near,LR,4,RR,8,0,ventilated brake rotor,83
+near,LR,4,RR,8,9,alloy barrel,106
+near,LR,4,RR,8,9,forged split spoke,0
+near,LR,4,RR,8,9,hub,0
+near,LR,4,RR,8,9,lug bolt,0
+near,LR,4,RR,8,9,tread groove,0
+near,LR,4,RR,8,9,tyre carcass G4,47
+near,LR,4,RR,8,9,ventilated brake rotor,81
+near,LR,4,RR,8,18,alloy barrel,108
+near,LR,4,RR,8,18,forged split spoke,0
+near,LR,4,RR,8,18,hub,0
+near,LR,4,RR,8,18,lug bolt,0
+near,LR,4,RR,8,18,tread groove,0
+near,LR,4,RR,8,18,tyre carcass G4,47
+near,LR,4,RR,8,18,ventilated brake rotor,83
+near,LR,4,RR,8,27,alloy barrel,106
+near,LR,4,RR,8,27,forged split spoke,0
+near,LR,4,RR,8,27,hub,0
+near,LR,4,RR,8,27,lug bolt,0
+near,LR,4,RR,8,27,tread groove,0
+near,LR,4,RR,8,27,tyre carcass G4,47
+near,LR,4,RR,8,27,ventilated brake rotor,81
+near,LR,4,RR,8,36,alloy barrel,110
+near,LR,4,RR,8,36,forged split spoke,0
+near,LR,4,RR,8,36,hub,0
+near,LR,4,RR,8,36,lug bolt,0
+near,LR,4,RR,8,36,tread groove,0
+near,LR,4,RR,8,36,tyre carcass G4,45
+near,LR,4,RR,8,36,ventilated brake rotor,81
+near,LR,4,RR,8,45,alloy barrel,108
+near,LR,4,RR,8,45,forged split spoke,0
+near,LR,4,RR,8,45,hub,0
+near,LR,4,RR,8,45,lug bolt,0
+near,LR,4,RR,8,45,tread groove,0
+near,LR,4,RR,8,45,tyre carcass G4,47
+near,LR,4,RR,8,45,ventilated brake rotor,83
+near,LR,4,RR,8,54,alloy barrel,106
+near,LR,4,RR,8,54,forged split spoke,0
+near,LR,4,RR,8,54,hub,0
+near,LR,4,RR,8,54,lug bolt,0
+near,LR,4,RR,8,54,tread groove,0
+near,LR,4,RR,8,54,tyre carcass G4,47
+near,LR,4,RR,8,54,ventilated brake rotor,81
+near,LR,4,RR,8,63,alloy barrel,108
+near,LR,4,RR,8,63,forged split spoke,0
+near,LR,4,RR,8,63,hub,0
+near,LR,4,RR,8,63,lug bolt,0
+near,LR,4,RR,8,63,tread groove,0
+near,LR,4,RR,8,63,tyre carcass G4,47
+near,LR,4,RR,8,63,ventilated brake rotor,83
+near,LR,4,RR,8,72,alloy barrel,106
+near,LR,4,RR,8,72,forged split spoke,0
+near,LR,4,RR,8,72,hub,0
+near,LR,4,RR,8,72,lug bolt,0
+near,LR,4,RR,8,72,tread groove,0
+near,LR,4,RR,8,72,tyre carcass G4,47
+near,LR,4,RR,8,72,ventilated brake rotor,81
+near,LR,4,RR,8,90,alloy barrel,108
+near,LR,4,RR,8,90,forged split spoke,0
+near,LR,4,RR,8,90,hub,0
+near,LR,4,RR,8,90,lug bolt,0
+near,LR,4,RR,8,90,tread groove,0
+near,LR,4,RR,8,90,tyre carcass G4,47
+near,LR,4,RR,8,90,ventilated brake rotor,83
+far,RF,1,LF,5,0,alloy barrel,0
+far,RF,1,LF,5,0,forged split spoke,0
+far,RF,1,LF,5,0,hub,0
+far,RF,1,LF,5,0,lug bolt,0
+far,RF,1,LF,5,0,tyre carcass G1,39
+far,RF,1,LF,5,0,ventilated brake rotor,55
+far,RF,1,LF,5,9,alloy barrel,0
+far,RF,1,LF,5,9,forged split spoke,0
+far,RF,1,LF,5,9,hub,0
+far,RF,1,LF,5,9,lug bolt,0
+far,RF,1,LF,5,9,tyre carcass G1,39
+far,RF,1,LF,5,9,ventilated brake rotor,55
+far,RF,1,LF,5,18,alloy barrel,0
+far,RF,1,LF,5,18,forged split spoke,0
+far,RF,1,LF,5,18,hub,0
+far,RF,1,LF,5,18,lug bolt,0
+far,RF,1,LF,5,18,tyre carcass G1,39
+far,RF,1,LF,5,18,ventilated brake rotor,55
+far,RF,1,LF,5,27,alloy barrel,0
+far,RF,1,LF,5,27,forged split spoke,0
+far,RF,1,LF,5,27,hub,0
+far,RF,1,LF,5,27,lug bolt,0
+far,RF,1,LF,5,27,tyre carcass G1,39
+far,RF,1,LF,5,27,ventilated brake rotor,55
+far,RF,1,LF,5,36,alloy barrel,0
+far,RF,1,LF,5,36,forged split spoke,0
+far,RF,1,LF,5,36,hub,0
+far,RF,1,LF,5,36,lug bolt,0
+far,RF,1,LF,5,36,tyre carcass G1,39
+far,RF,1,LF,5,36,ventilated brake rotor,55
+far,RF,1,LF,5,45,alloy barrel,0
+far,RF,1,LF,5,45,forged split spoke,0
+far,RF,1,LF,5,45,hub,0
+far,RF,1,LF,5,45,lug bolt,0
+far,RF,1,LF,5,45,tyre carcass G1,39
+far,RF,1,LF,5,45,ventilated brake rotor,55
+far,RF,1,LF,5,54,alloy barrel,0
+far,RF,1,LF,5,54,forged split spoke,0
+far,RF,1,LF,5,54,hub,0
+far,RF,1,LF,5,54,lug bolt,0
+far,RF,1,LF,5,54,tyre carcass G1,39
+far,RF,1,LF,5,54,ventilated brake rotor,55
+far,RF,1,LF,5,63,alloy barrel,0
+far,RF,1,LF,5,63,forged split spoke,0
+far,RF,1,LF,5,63,hub,0
+far,RF,1,LF,5,63,lug bolt,0
+far,RF,1,LF,5,63,tyre carcass G1,39
+far,RF,1,LF,5,63,ventilated brake rotor,55
+far,RF,1,LF,5,72,alloy barrel,0
+far,RF,1,LF,5,72,forged split spoke,0
+far,RF,1,LF,5,72,hub,0
+far,RF,1,LF,5,72,lug bolt,0
+far,RF,1,LF,5,72,tyre carcass G1,39
+far,RF,1,LF,5,72,ventilated brake rotor,55
+far,RF,1,LF,5,90,alloy barrel,0
+far,RF,1,LF,5,90,forged split spoke,0
+far,RF,1,LF,5,90,hub,0
+far,RF,1,LF,5,90,lug bolt,0
+far,RF,1,LF,5,90,tyre carcass G1,39
+far,RF,1,LF,5,90,ventilated brake rotor,55
+far,LF,2,RF,6,0,alloy barrel,85
+far,LF,2,RF,6,0,forged split spoke,0
+far,LF,2,RF,6,0,hub,0
+far,LF,2,RF,6,0,lug bolt,0
+far,LF,2,RF,6,0,tyre carcass G2,39
+far,LF,2,RF,6,0,ventilated brake rotor,53
+far,LF,2,RF,6,9,alloy barrel,85
+far,LF,2,RF,6,9,forged split spoke,0
+far,LF,2,RF,6,9,hub,0
+far,LF,2,RF,6,9,lug bolt,0
+far,LF,2,RF,6,9,tyre carcass G2,39
+far,LF,2,RF,6,9,ventilated brake rotor,53
+far,LF,2,RF,6,18,alloy barrel,85
+far,LF,2,RF,6,18,forged split spoke,0
+far,LF,2,RF,6,18,hub,0
+far,LF,2,RF,6,18,lug bolt,0
+far,LF,2,RF,6,18,tyre carcass G2,39
+far,LF,2,RF,6,18,ventilated brake rotor,53
+far,LF,2,RF,6,27,alloy barrel,85
+far,LF,2,RF,6,27,forged split spoke,0
+far,LF,2,RF,6,27,hub,0
+far,LF,2,RF,6,27,lug bolt,0
+far,LF,2,RF,6,27,tyre carcass G2,39
+far,LF,2,RF,6,27,ventilated brake rotor,53
+far,LF,2,RF,6,36,alloy barrel,85
+far,LF,2,RF,6,36,forged split spoke,0
+far,LF,2,RF,6,36,hub,0
+far,LF,2,RF,6,36,lug bolt,0
+far,LF,2,RF,6,36,tyre carcass G2,39
+far,LF,2,RF,6,36,ventilated brake rotor,53
+far,LF,2,RF,6,45,alloy barrel,85
+far,LF,2,RF,6,45,forged split spoke,0
+far,LF,2,RF,6,45,hub,0
+far,LF,2,RF,6,45,lug bolt,0
+far,LF,2,RF,6,45,tyre carcass G2,39
+far,LF,2,RF,6,45,ventilated brake rotor,53
+far,LF,2,RF,6,54,alloy barrel,85
+far,LF,2,RF,6,54,forged split spoke,0
+far,LF,2,RF,6,54,hub,0
+far,LF,2,RF,6,54,lug bolt,0
+far,LF,2,RF,6,54,tyre carcass G2,39
+far,LF,2,RF,6,54,ventilated brake rotor,53
+far,LF,2,RF,6,63,alloy barrel,85
+far,LF,2,RF,6,63,forged split spoke,0
+far,LF,2,RF,6,63,hub,0
+far,LF,2,RF,6,63,lug bolt,0
+far,LF,2,RF,6,63,tyre carcass G2,39
+far,LF,2,RF,6,63,ventilated brake rotor,53
+far,LF,2,RF,6,72,alloy barrel,85
+far,LF,2,RF,6,72,forged split spoke,0
+far,LF,2,RF,6,72,hub,0
+far,LF,2,RF,6,72,lug bolt,0
+far,LF,2,RF,6,72,tyre carcass G2,39
+far,LF,2,RF,6,72,ventilated brake rotor,53
+far,LF,2,RF,6,90,alloy barrel,85
+far,LF,2,RF,6,90,forged split spoke,0
+far,LF,2,RF,6,90,hub,0
+far,LF,2,RF,6,90,lug bolt,0
+far,LF,2,RF,6,90,tyre carcass G2,39
+far,LF,2,RF,6,90,ventilated brake rotor,53
+far,RR,3,LR,7,0,alloy barrel,0
+far,RR,3,LR,7,0,forged split spoke,0
+far,RR,3,LR,7,0,hub,0
+far,RR,3,LR,7,0,lug bolt,0
+far,RR,3,LR,7,0,tyre carcass G3,39
+far,RR,3,LR,7,0,ventilated brake rotor,55
+far,RR,3,LR,7,9,alloy barrel,0
+far,RR,3,LR,7,9,forged split spoke,0
+far,RR,3,LR,7,9,hub,0
+far,RR,3,LR,7,9,lug bolt,0
+far,RR,3,LR,7,9,tyre carcass G3,39
+far,RR,3,LR,7,9,ventilated brake rotor,55
+far,RR,3,LR,7,18,alloy barrel,0
+far,RR,3,LR,7,18,forged split spoke,0
+far,RR,3,LR,7,18,hub,0
+far,RR,3,LR,7,18,lug bolt,0
+far,RR,3,LR,7,18,tyre carcass G3,39
+far,RR,3,LR,7,18,ventilated brake rotor,55
+far,RR,3,LR,7,27,alloy barrel,0
+far,RR,3,LR,7,27,forged split spoke,0
+far,RR,3,LR,7,27,hub,0
+far,RR,3,LR,7,27,lug bolt,0
+far,RR,3,LR,7,27,tyre carcass G3,39
+far,RR,3,LR,7,27,ventilated brake rotor,55
+far,RR,3,LR,7,36,alloy barrel,0
+far,RR,3,LR,7,36,forged split spoke,0
+far,RR,3,LR,7,36,hub,0
+far,RR,3,LR,7,36,lug bolt,0
+far,RR,3,LR,7,36,tyre carcass G3,39
+far,RR,3,LR,7,36,ventilated brake rotor,55
+far,RR,3,LR,7,45,alloy barrel,0
+far,RR,3,LR,7,45,forged split spoke,0
+far,RR,3,LR,7,45,hub,0
+far,RR,3,LR,7,45,lug bolt,0
+far,RR,3,LR,7,45,tyre carcass G3,39
+far,RR,3,LR,7,45,ventilated brake rotor,55
+far,RR,3,LR,7,54,alloy barrel,0
+far,RR,3,LR,7,54,forged split spoke,0
+far,RR,3,LR,7,54,hub,0
+far,RR,3,LR,7,54,lug bolt,0
+far,RR,3,LR,7,54,tyre carcass G3,39
+far,RR,3,LR,7,54,ventilated brake rotor,55
+far,RR,3,LR,7,63,alloy barrel,0
+far,RR,3,LR,7,63,forged split spoke,0
+far,RR,3,LR,7,63,hub,0
+far,RR,3,LR,7,63,lug bolt,0
+far,RR,3,LR,7,63,tyre carcass G3,39
+far,RR,3,LR,7,63,ventilated brake rotor,55
+far,RR,3,LR,7,72,alloy barrel,0
+far,RR,3,LR,7,72,forged split spoke,0
+far,RR,3,LR,7,72,hub,0
+far,RR,3,LR,7,72,lug bolt,0
+far,RR,3,LR,7,72,tyre carcass G3,39
+far,RR,3,LR,7,72,ventilated brake rotor,55
+far,RR,3,LR,7,90,alloy barrel,0
+far,RR,3,LR,7,90,forged split spoke,0
+far,RR,3,LR,7,90,hub,0
+far,RR,3,LR,7,90,lug bolt,0
+far,RR,3,LR,7,90,tyre carcass G3,39
+far,RR,3,LR,7,90,ventilated brake rotor,55
+far,LR,4,RR,8,0,alloy barrel,85
+far,LR,4,RR,8,0,forged split spoke,0
+far,LR,4,RR,8,0,hub,0
+far,LR,4,RR,8,0,lug bolt,0
+far,LR,4,RR,8,0,tyre carcass G4,37
+far,LR,4,RR,8,0,ventilated brake rotor,53
+far,LR,4,RR,8,9,alloy barrel,85
+far,LR,4,RR,8,9,forged split spoke,0
+far,LR,4,RR,8,9,hub,0
+far,LR,4,RR,8,9,lug bolt,0
+far,LR,4,RR,8,9,tyre carcass G4,37
+far,LR,4,RR,8,9,ventilated brake rotor,53
+far,LR,4,RR,8,18,alloy barrel,85
+far,LR,4,RR,8,18,forged split spoke,0
+far,LR,4,RR,8,18,hub,0
+far,LR,4,RR,8,18,lug bolt,0
+far,LR,4,RR,8,18,tyre carcass G4,37
+far,LR,4,RR,8,18,ventilated brake rotor,53
+far,LR,4,RR,8,27,alloy barrel,85
+far,LR,4,RR,8,27,forged split spoke,0
+far,LR,4,RR,8,27,hub,0
+far,LR,4,RR,8,27,lug bolt,0
+far,LR,4,RR,8,27,tyre carcass G4,37
+far,LR,4,RR,8,27,ventilated brake rotor,53
+far,LR,4,RR,8,36,alloy barrel,85
+far,LR,4,RR,8,36,forged split spoke,0
+far,LR,4,RR,8,36,hub,0
+far,LR,4,RR,8,36,lug bolt,0
+far,LR,4,RR,8,36,tyre carcass G4,37
+far,LR,4,RR,8,36,ventilated brake rotor,53
+far,LR,4,RR,8,45,alloy barrel,85
+far,LR,4,RR,8,45,forged split spoke,0
+far,LR,4,RR,8,45,hub,0
+far,LR,4,RR,8,45,lug bolt,0
+far,LR,4,RR,8,45,tyre carcass G4,37
+far,LR,4,RR,8,45,ventilated brake rotor,53
+far,LR,4,RR,8,54,alloy barrel,85
+far,LR,4,RR,8,54,forged split spoke,0
+far,LR,4,RR,8,54,hub,0
+far,LR,4,RR,8,54,lug bolt,0
+far,LR,4,RR,8,54,tyre carcass G4,37
+far,LR,4,RR,8,54,ventilated brake rotor,53
+far,LR,4,RR,8,63,alloy barrel,85
+far,LR,4,RR,8,63,forged split spoke,0
+far,LR,4,RR,8,63,hub,0
+far,LR,4,RR,8,63,lug bolt,0
+far,LR,4,RR,8,63,tyre carcass G4,37
+far,LR,4,RR,8,63,ventilated brake rotor,53
+far,LR,4,RR,8,72,alloy barrel,85
+far,LR,4,RR,8,72,forged split spoke,0
+far,LR,4,RR,8,72,hub,0
+far,LR,4,RR,8,72,lug bolt,0
+far,LR,4,RR,8,72,tyre carcass G4,37
+far,LR,4,RR,8,72,ventilated brake rotor,53
+far,LR,4,RR,8,90,alloy barrel,85
+far,LR,4,RR,8,90,forged split spoke,0
+far,LR,4,RR,8,90,hub,0
+far,LR,4,RR,8,90,lug bolt,0
+far,LR,4,RR,8,90,tyre carcass G4,37
+far,LR,4,RR,8,90,ventilated brake rotor,53

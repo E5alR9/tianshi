@@ -1,0 +1,305 @@
+lod,wheel,group,handoff_label,profile_angle_deg,band,body_radius_mm,radial_gap_mm,body_x_mm,body_y_mm,body_z_mm,component
+near,RF,1,LF,0,inner,507.15,180.51,-646.74,-873.35,326.6,fixed floor
+near,RF,1,LF,0,outer,420.67,94.03,-781.25,-959.83,326.6,front fender-1
+near,RF,1,LF,10,inner,,,,,,
+near,RF,1,LF,10,outer,392.16,65.52,-822.5,-994.3,394.7,rolled arch lip
+near,RF,1,LF,20,inner,,,,,,
+near,RF,1,LF,20,outer,392.4,65.76,-836.25,-1011.77,460.81,rolled arch lip
+near,RF,1,LF,30,inner,,,,,,
+near,RF,1,LF,30,outer,395.92,69.28,-850.0,-1037.62,524.56,rolled arch lip
+near,RF,1,LF,40,inner,,,,,,
+near,RF,1,LF,40,outer,398.37,71.73,-863.75,-1075.33,582.67,rolled arch lip
+near,RF,1,LF,50,inner,,,,,,
+near,RF,1,LF,50,outer,398.22,71.59,-877.5,-1124.53,631.66,rolled arch lip
+near,RF,1,LF,60,inner,730.13,403.49,-756.75,-1015.44,958.91,hood
+near,RF,1,LF,60,outer,400.22,73.59,-891.25,-1180.39,673.2,rolled arch lip
+near,RF,1,LF,70,inner,661.97,335.34,-756.75,-1154.09,948.65,hood
+near,RF,1,LF,70,outer,400.72,74.09,-891.25,-1243.44,703.16,rolled arch lip
+near,RF,1,LF,80,inner,621.43,294.79,-756.75,-1272.59,938.59,hood
+near,RF,1,LF,80,outer,404.92,78.28,-891.25,-1310.19,725.37,rolled arch lip
+near,RF,1,LF,90,inner,602.17,275.53,-756.75,-1380.5,928.77,hood
+near,RF,1,LF,90,outer,584.95,258.31,-891.25,-1380.5,911.55,hood
+near,RF,1,LF,100,inner,601.86,275.23,-756.75,-1485.01,919.32,hood
+near,RF,1,LF,100,outer,404.88,78.24,-891.25,-1450.81,725.33,rolled arch lip
+near,RF,1,LF,110,inner,620.61,293.97,-756.75,-1592.76,909.78,hood
+near,RF,1,LF,110,outer,400.88,74.24,-891.25,-1517.61,703.3,rolled arch lip
+near,RF,1,LF,120,inner,660.3,333.66,-756.75,-1710.65,898.44,hood
+near,RF,1,LF,120,outer,399.52,72.88,-891.25,-1580.26,672.59,rolled arch lip
+near,RF,1,LF,130,inner,725.62,398.98,-756.75,-1846.92,882.46,hood
+near,RF,1,LF,130,outer,401.87,75.23,-877.5,-1638.82,634.45,rolled arch lip
+near,RF,1,LF,140,inner,,,,,,
+near,RF,1,LF,140,outer,396.61,69.97,-877.5,-1684.32,581.54,rolled arch lip
+near,RF,1,LF,150,inner,,,,,,
+near,RF,1,LF,150,outer,394.7,68.06,-863.75,-1722.32,523.95,rolled arch lip
+near,RF,1,LF,160,inner,,,,,,
+near,RF,1,LF,160,outer,392.18,65.54,-850.0,-1749.02,460.73,rolled arch lip
+near,RF,1,LF,170,inner,733.14,406.5,-646.74,-2102.5,453.91,side brake inlet
+near,RF,1,LF,170,outer,390.53,63.9,-836.25,-1765.1,394.42,rolled arch lip
+near,RF,1,LF,180,inner,705.74,379.1,-756.75,-2086.24,326.6,front fender-1
+near,RF,1,LF,180,outer,409.72,83.08,-808.75,-1790.22,326.6,front fender-1
+near,LF,2,RF,0,inner,507.15,180.51,674.25,-873.35,326.6,fixed floor
+near,LF,2,RF,0,outer,589.49,262.86,781.25,-791.01,326.6,front fender1
+near,LF,2,RF,10,inner,,,,,,
+near,LF,2,RF,10,outer,391.56,64.92,822.5,-994.89,394.59,rolled arch lip.002
+near,LF,2,RF,20,inner,,,,,,
+near,LF,2,RF,20,outer,392.28,65.64,836.25,-1011.88,460.77,rolled arch lip.002
+near,LF,2,RF,30,inner,,,,,,
+near,LF,2,RF,30,outer,395.92,69.28,850.0,-1037.62,524.56,rolled arch lip.002
+near,LF,2,RF,40,inner,,,,,,
+near,LF,2,RF,40,outer,398.36,71.72,863.75,-1075.34,582.66,rolled arch lip.002
+near,LF,2,RF,50,inner,,,,,,
+near,LF,2,RF,50,outer,398.2,71.56,877.5,-1124.54,631.64,rolled arch lip.002
+near,LF,2,RF,60,inner,729.71,403.07,756.75,-1015.64,958.55,hood
+near,LF,2,RF,60,outer,400.22,73.59,891.25,-1180.39,673.2,rolled arch lip.002
+near,LF,2,RF,70,inner,661.76,335.12,756.75,-1154.17,948.45,hood
+near,LF,2,RF,70,outer,400.69,74.06,891.25,-1243.45,703.13,rolled arch lip.002
+near,LF,2,RF,80,inner,621.35,294.71,756.75,-1272.6,938.51,hood
+near,LF,2,RF,80,outer,404.87,78.23,891.25,-1310.2,725.32,rolled arch lip.002
+near,LF,2,RF,90,inner,602.13,275.49,756.75,-1380.5,928.73,hood
+near,LF,2,RF,90,outer,584.84,258.21,891.25,-1380.5,911.44,hood
+near,LF,2,RF,100,inner,601.81,275.18,756.75,-1485.0,919.27,hood
+near,LF,2,RF,100,outer,404.88,78.25,891.25,-1450.81,725.33,rolled arch lip.002
+near,LF,2,RF,110,inner,620.56,293.92,756.75,-1592.74,909.73,hood
+near,LF,2,RF,110,outer,400.89,74.25,891.25,-1517.61,703.31,rolled arch lip.002
+near,LF,2,RF,120,inner,660.28,333.65,756.75,-1710.64,898.42,hood
+near,LF,2,RF,120,outer,399.54,72.9,891.25,-1580.27,672.61,rolled arch lip.002
+near,LF,2,RF,130,inner,725.63,398.99,756.75,-1846.93,882.46,hood
+near,LF,2,RF,130,outer,401.97,75.33,877.5,-1638.88,634.53,rolled arch lip.002
+near,LF,2,RF,140,inner,,,,,,
+near,LF,2,RF,140,outer,396.65,70.02,877.5,-1684.35,581.56,rolled arch lip.002
+near,LF,2,RF,150,inner,,,,,,
+near,LF,2,RF,150,outer,394.71,68.07,863.75,-1722.33,523.95,rolled arch lip.002
+near,LF,2,RF,160,inner,,,,,,
+near,LF,2,RF,160,outer,392.23,65.59,850.0,-1749.08,460.75,rolled arch lip.002
+near,LF,2,RF,170,inner,733.14,406.5,646.74,-2102.5,453.91,side brake inlet.001
+near,LF,2,RF,170,outer,390.58,63.95,836.25,-1765.15,394.42,rolled arch lip.002
+near,LF,2,RF,180,inner,716.26,389.63,674.25,-2096.76,326.6,curved bumper True
+near,LF,2,RF,180,outer,405.8,79.16,808.75,-1786.3,326.6,front fender1
+near,RR,3,LR,0,inner,,,,,,
+near,RR,3,LR,0,outer,427.79,93.15,-797.62,1808.29,334.6,rear quarter-1
+near,RR,3,LR,10,inner,,,,,,
+near,RR,3,LR,10,outer,399.25,64.61,-827.37,1773.69,403.93,rolled arch lip.001
+near,RR,3,LR,20,inner,,,,,,
+near,RR,3,LR,20,outer,399.46,64.82,-842.24,1755.87,471.22,rolled arch lip.001
+near,RR,3,LR,30,inner,,,,,,
+near,RR,3,LR,30,outer,400.58,65.94,-857.12,1727.41,534.89,rolled arch lip.001
+near,RR,3,LR,40,inner,,,,,,
+near,RR,3,LR,40,outer,401.59,66.95,-871.99,1688.13,592.73,rolled arch lip.001
+near,RR,3,LR,50,inner,,,,,,
+near,RR,3,LR,50,outer,405.26,70.62,-886.86,1641.0,645.05,rolled arch lip.001
+near,RR,3,LR,60,inner,756.83,422.19,-756.25,1758.91,990.03,rear deck
+near,RR,3,LR,60,outer,402.65,68.01,-886.86,1581.82,683.3,rolled arch lip.001
+near,RR,3,LR,70,inner,701.74,367.1,-756.25,1620.51,994.02,rear deck
+near,RR,3,LR,70,outer,409.23,74.59,-886.86,1520.47,719.15,rolled arch lip.001
+near,RR,3,LR,80,inner,671.02,336.38,-756.25,1497.02,995.43,rear deck
+near,RR,3,LR,80,outer,405.28,70.64,-901.74,1450.88,733.72,rolled arch lip.001
+near,RR,3,LR,90,inner,656.52,321.88,-711.63,1380.5,991.12,C pillar-1
+near,RR,3,LR,90,outer,405.03,70.39,-901.74,1380.5,739.63,rolled arch lip.001
+near,RR,3,LR,100,inner,666.5,331.86,-756.25,1264.76,990.97,rear deck
+near,RR,3,LR,100,outer,407.13,72.49,-901.74,1309.8,735.55,rolled arch lip.001
+near,RR,3,LR,110,inner,775.05,440.41,-756.25,1115.42,1062.91,quarter glass-1
+near,RR,3,LR,110,outer,405.03,70.39,-886.86,1241.97,715.2,rolled arch lip.001
+near,RR,3,LR,120,inner,,,,,,
+near,RR,3,LR,120,outer,402.25,67.61,-886.86,1179.37,682.96,rolled arch lip.001
+near,RR,3,LR,130,inner,,,,,,
+near,RR,3,LR,130,outer,616.65,282.01,-871.99,984.12,806.98,rear quarter-1
+near,RR,3,LR,140,inner,,,,,,
+near,RR,3,LR,140,outer,402.01,67.37,-871.99,1072.55,593.0,rolled arch lip.001
+near,RR,3,LR,150,inner,,,,,,
+near,RR,3,LR,150,outer,400.62,65.98,-857.12,1033.55,534.91,rolled arch lip.001
+near,RR,3,LR,160,inner,,,,,,
+near,RR,3,LR,160,outer,399.86,65.22,-842.24,1004.75,471.36,rolled arch lip.001
+near,RR,3,LR,170,inner,,,,,,
+near,RR,3,LR,170,outer,401.08,66.44,-827.37,985.51,404.25,rolled arch lip.001
+near,RR,3,LR,180,inner,,,,,,
+near,RR,3,LR,180,outer,416.72,82.08,-782.75,963.78,334.6,rear quarter-1
+near,LR,4,RR,0,inner,,,,,,
+near,LR,4,RR,0,outer,421.7,87.06,797.62,1802.2,334.6,rear quarter1
+near,LR,4,RR,10,inner,,,,,,
+near,LR,4,RR,10,outer,399.11,64.47,827.37,1773.54,403.9,rolled arch lip.003
+near,LR,4,RR,20,inner,,,,,,
+near,LR,4,RR,20,outer,399.44,64.8,842.24,1755.85,471.22,rolled arch lip.003
+near,LR,4,RR,30,inner,,,,,,
+near,LR,4,RR,30,outer,400.53,65.89,857.12,1727.37,534.86,rolled arch lip.003
+near,LR,4,RR,40,inner,,,,,,
+near,LR,4,RR,40,outer,401.59,66.95,871.99,1688.13,592.73,rolled arch lip.003
+near,LR,4,RR,50,inner,,,,,,
+near,LR,4,RR,50,outer,405.22,70.58,886.86,1640.97,645.01,rolled arch lip.003
+near,LR,4,RR,60,inner,756.77,422.13,756.25,1758.88,989.98,rear deck
+near,LR,4,RR,60,outer,402.63,67.99,886.86,1581.81,683.29,rolled arch lip.003
+near,LR,4,RR,70,inner,701.73,367.09,756.25,1620.51,994.01,rear deck
+near,LR,4,RR,70,outer,409.21,74.57,886.86,1520.46,719.13,rolled arch lip.003
+near,LR,4,RR,80,inner,671.01,336.37,756.25,1497.02,995.41,rear deck
+near,LR,4,RR,80,outer,405.29,70.65,901.74,1450.88,733.74,rolled arch lip.003
+near,LR,4,RR,90,inner,657.34,322.7,711.63,1380.5,991.94,roof edge.001
+near,LR,4,RR,90,outer,405.03,70.39,901.74,1380.5,739.63,rolled arch lip.003
+near,LR,4,RR,100,inner,666.49,331.85,756.25,1264.77,990.96,rear deck
+near,LR,4,RR,100,outer,407.13,72.49,901.74,1309.8,735.55,rolled arch lip.003
+near,LR,4,RR,110,inner,781.94,447.3,756.25,1113.06,1069.39,quarter glass1
+near,LR,4,RR,110,outer,405.04,70.4,886.86,1241.97,715.21,rolled arch lip.003
+near,LR,4,RR,120,inner,,,,,,
+near,LR,4,RR,120,outer,402.25,67.61,886.86,1179.37,682.96,rolled arch lip.003
+near,LR,4,RR,130,inner,,,,,,
+near,LR,4,RR,130,outer,711.69,377.05,871.99,923.04,879.78,rear quarter1
+near,LR,4,RR,140,inner,,,,,,
+near,LR,4,RR,140,outer,402.01,67.37,871.99,1072.54,593.01,rolled arch lip.003
+near,LR,4,RR,150,inner,,,,,,
+near,LR,4,RR,150,outer,400.69,66.05,857.12,1033.49,534.95,rolled arch lip.003
+near,LR,4,RR,160,inner,,,,,,
+near,LR,4,RR,160,outer,400.12,65.48,842.24,1004.51,471.45,rolled arch lip.003
+near,LR,4,RR,170,inner,,,,,,
+near,LR,4,RR,170,outer,401.4,66.76,827.37,985.2,404.3,rolled arch lip.003
+near,LR,4,RR,180,inner,,,,,,
+near,LR,4,RR,180,outer,424.92,90.28,797.62,955.58,334.6,rear quarter1
+far,RF,1,LF,0,inner,507.15,180.53,-646.74,-873.35,326.6,fixed floor
+far,RF,1,LF,0,outer,391.77,65.15,-781.25,-988.73,326.6,front fender-1
+far,RF,1,LF,10,inner,,,,,,
+far,RF,1,LF,10,outer,368.03,41.41,-795.0,-1018.06,390.51,front fender-1
+far,RF,1,LF,20,inner,,,,,,
+far,RF,1,LF,20,outer,368.09,41.47,-822.5,-1034.61,452.49,front fender-1
+far,RF,1,LF,30,inner,,,,,,
+far,RF,1,LF,30,outer,385.38,58.75,-850.0,-1046.75,519.29,front fender-1
+far,RF,1,LF,40,inner,,,,,,
+far,RF,1,LF,40,outer,391.67,65.05,-863.75,-1080.46,578.36,front fender-1
+far,RF,1,LF,50,inner,,,,,,
+far,RF,1,LF,50,outer,398.22,71.6,-877.5,-1124.53,631.66,rolled arch lip
+far,RF,1,LF,60,inner,729.4,402.77,-756.75,-1015.8,958.28,hood
+far,RF,1,LF,60,outer,400.22,73.6,-891.25,-1180.39,673.2,rolled arch lip
+far,RF,1,LF,70,inner,661.49,334.87,-756.75,-1154.26,948.2,hood
+far,RF,1,LF,70,outer,400.72,74.1,-891.25,-1243.44,703.16,rolled arch lip
+far,RF,1,LF,80,inner,621.22,294.6,-756.75,-1272.63,938.38,hood
+far,RF,1,LF,80,outer,404.92,78.3,-891.25,-1310.19,725.37,rolled arch lip
+far,RF,1,LF,90,inner,602.12,275.5,-756.75,-1380.5,928.72,hood
+far,RF,1,LF,90,outer,584.66,258.04,-891.25,-1380.5,911.26,hood
+far,RF,1,LF,100,inner,601.77,275.15,-756.75,-1485.0,919.23,hood
+far,RF,1,LF,100,outer,404.88,78.25,-891.25,-1450.81,725.33,rolled arch lip
+far,RF,1,LF,110,inner,620.39,293.76,-756.75,-1592.68,909.57,hood
+far,RF,1,LF,110,outer,400.88,74.25,-891.25,-1517.61,703.3,rolled arch lip
+far,RF,1,LF,120,inner,659.76,333.13,-756.75,-1710.38,897.97,hood
+far,RF,1,LF,120,outer,399.52,72.89,-891.25,-1580.26,672.59,rolled arch lip
+far,RF,1,LF,130,inner,724.3,397.67,-756.75,-1846.07,881.44,hood
+far,RF,1,LF,130,outer,401.87,75.24,-877.5,-1638.82,634.45,rolled arch lip
+far,RF,1,LF,140,inner,,,,,,
+far,RF,1,LF,140,outer,396.61,69.99,-877.5,-1684.32,581.54,rolled arch lip
+far,RF,1,LF,150,inner,,,,,,
+far,RF,1,LF,150,outer,394.7,68.08,-863.75,-1722.32,523.95,rolled arch lip
+far,RF,1,LF,160,inner,,,,,,
+far,RF,1,LF,160,outer,392.18,65.55,-850.0,-1749.02,460.73,rolled arch lip
+far,RF,1,LF,170,inner,733.14,406.52,-646.74,-2102.5,453.91,side brake inlet
+far,RF,1,LF,170,outer,390.53,63.91,-836.25,-1765.1,394.42,rolled arch lip
+far,RF,1,LF,180,inner,685.57,358.94,-756.75,-2066.07,326.6,front fender-1
+far,RF,1,LF,180,outer,447.65,121.02,-795.0,-1828.15,326.6,front fender-1
+far,LF,2,RF,0,inner,507.15,180.53,674.25,-873.35,326.6,fixed floor
+far,LF,2,RF,0,outer,382.59,55.96,781.25,-997.91,326.6,front fender1
+far,LF,2,RF,10,inner,,,,,,
+far,LF,2,RF,10,outer,377.0,50.38,808.75,-1009.22,392.07,front fender1
+far,LF,2,RF,20,inner,,,,,,
+far,LF,2,RF,20,outer,363.3,36.67,822.5,-1039.11,450.85,front fender1
+far,LF,2,RF,30,inner,,,,,,
+far,LF,2,RF,30,outer,378.25,51.63,850.0,-1052.93,515.72,front fender1
+far,LF,2,RF,40,inner,,,,,,
+far,LF,2,RF,40,outer,390.91,64.29,863.75,-1081.04,577.87,front fender1
+far,LF,2,RF,50,inner,,,,,,
+far,LF,2,RF,50,outer,398.2,71.57,877.5,-1124.54,631.64,rolled arch lip.002
+far,LF,2,RF,60,inner,728.29,401.66,756.75,-1016.36,957.31,hood
+far,LF,2,RF,60,outer,400.22,73.6,891.25,-1180.39,673.2,rolled arch lip.002
+far,LF,2,RF,70,inner,660.89,334.26,756.75,-1154.46,947.63,hood
+far,LF,2,RF,70,outer,400.69,74.07,891.25,-1243.45,703.13,rolled arch lip.002
+far,LF,2,RF,80,inner,620.97,294.35,756.75,-1272.67,938.14,hood
+far,LF,2,RF,80,outer,404.87,78.25,891.25,-1310.2,725.32,rolled arch lip.002
+far,LF,2,RF,90,inner,602.0,275.38,756.75,-1380.5,928.6,hood
+far,LF,2,RF,90,outer,584.49,257.86,891.25,-1380.5,911.09,hood
+far,LF,2,RF,100,inner,601.66,275.04,756.75,-1484.98,919.12,hood
+far,LF,2,RF,100,outer,404.88,78.26,891.25,-1450.81,725.33,rolled arch lip.002
+far,LF,2,RF,110,inner,620.26,293.63,756.75,-1592.64,909.45,hood
+far,LF,2,RF,110,outer,400.89,74.27,891.25,-1517.61,703.31,rolled arch lip.002
+far,LF,2,RF,120,inner,659.73,333.11,756.75,-1710.37,897.95,hood
+far,LF,2,RF,120,outer,399.54,72.91,891.25,-1580.27,672.61,rolled arch lip.002
+far,LF,2,RF,130,inner,725.0,398.37,756.75,-1846.52,881.98,hood
+far,LF,2,RF,130,outer,401.97,75.35,877.5,-1638.88,634.53,rolled arch lip.002
+far,LF,2,RF,140,inner,,,,,,
+far,LF,2,RF,140,outer,396.65,70.03,877.5,-1684.35,581.56,rolled arch lip.002
+far,LF,2,RF,150,inner,,,,,,
+far,LF,2,RF,150,outer,394.71,68.09,863.75,-1722.33,523.95,rolled arch lip.002
+far,LF,2,RF,160,inner,,,,,,
+far,LF,2,RF,160,outer,392.23,65.61,850.0,-1749.08,460.75,rolled arch lip.002
+far,LF,2,RF,170,inner,733.14,406.52,646.74,-2102.5,453.91,side brake inlet.001
+far,LF,2,RF,170,outer,390.58,63.96,836.25,-1765.15,394.42,rolled arch lip.002
+far,LF,2,RF,180,inner,693.1,366.48,756.75,-2073.6,326.6,front fender1
+far,LF,2,RF,180,outer,527.53,200.91,795.0,-1908.03,326.6,front fender1
+far,RR,3,LR,0,inner,,,,,,
+far,RR,3,LR,0,outer,565.29,230.67,-782.75,1945.79,334.6,rear quarter-1
+far,RR,3,LR,10,inner,,,,,,
+far,RR,3,LR,10,outer,399.25,64.64,-827.37,1773.69,403.93,rolled arch lip.001
+far,RR,3,LR,20,inner,,,,,,
+far,RR,3,LR,20,outer,399.46,64.84,-842.24,1755.87,471.22,rolled arch lip.001
+far,RR,3,LR,30,inner,,,,,,
+far,RR,3,LR,30,outer,400.58,65.96,-857.12,1727.41,534.89,rolled arch lip.001
+far,RR,3,LR,40,inner,,,,,,
+far,RR,3,LR,40,outer,401.59,66.97,-871.99,1688.13,592.73,rolled arch lip.001
+far,RR,3,LR,50,inner,,,,,,
+far,RR,3,LR,50,outer,405.26,70.64,-886.86,1641.0,645.05,rolled arch lip.001
+far,RR,3,LR,60,inner,756.3,421.68,-756.25,1758.65,989.57,rear deck
+far,RR,3,LR,60,outer,402.65,68.03,-886.86,1581.82,683.3,rolled arch lip.001
+far,RR,3,LR,70,inner,701.45,366.83,-756.25,1620.41,993.75,rear deck
+far,RR,3,LR,70,outer,409.23,74.61,-886.86,1520.47,719.15,rolled arch lip.001
+far,RR,3,LR,80,inner,670.9,336.28,-756.25,1497.0,995.31,rear deck
+far,RR,3,LR,80,outer,405.28,70.66,-901.74,1450.88,733.72,rolled arch lip.001
+far,RR,3,LR,90,inner,656.52,321.9,-711.63,1380.5,991.12,C pillar-1
+far,RR,3,LR,90,outer,405.03,70.42,-901.74,1380.5,739.63,rolled arch lip.001
+far,RR,3,LR,100,inner,666.38,331.76,-756.25,1264.78,990.86,rear deck
+far,RR,3,LR,100,outer,407.13,72.51,-901.74,1309.8,735.55,rolled arch lip.001
+far,RR,3,LR,110,inner,774.8,440.18,-756.25,1115.5,1062.68,quarter glass-1
+far,RR,3,LR,110,outer,405.03,70.41,-886.86,1241.97,715.2,rolled arch lip.001
+far,RR,3,LR,120,inner,,,,,,
+far,RR,3,LR,120,outer,402.25,67.63,-886.86,1179.37,682.96,rolled arch lip.001
+far,RR,3,LR,130,inner,,,,,,
+far,RR,3,LR,130,outer,616.75,282.13,-871.99,984.06,807.06,rear quarter-1
+far,RR,3,LR,140,inner,,,,,,
+far,RR,3,LR,140,outer,402.01,67.39,-871.99,1072.55,593.0,rolled arch lip.001
+far,RR,3,LR,150,inner,,,,,,
+far,RR,3,LR,150,outer,400.62,66.01,-857.12,1033.55,534.91,rolled arch lip.001
+far,RR,3,LR,160,inner,,,,,,
+far,RR,3,LR,160,outer,399.86,65.24,-842.24,1004.75,471.36,rolled arch lip.001
+far,RR,3,LR,170,inner,,,,,,
+far,RR,3,LR,170,outer,401.08,66.46,-827.37,985.51,404.25,rolled arch lip.001
+far,RR,3,LR,180,inner,,,,,,
+far,RR,3,LR,180,outer,453.46,118.85,-782.75,927.04,334.6,rear quarter-1
+far,LR,4,RR,0,inner,,,,,,
+far,LR,4,RR,0,outer,642.07,307.45,782.75,2022.57,334.6,rear quarter1
+far,LR,4,RR,10,inner,,,,,,
+far,LR,4,RR,10,outer,399.11,64.49,827.37,1773.54,403.9,rolled arch lip.003
+far,LR,4,RR,20,inner,,,,,,
+far,LR,4,RR,20,outer,399.44,64.82,842.24,1755.85,471.22,rolled arch lip.003
+far,LR,4,RR,30,inner,,,,,,
+far,LR,4,RR,30,outer,400.53,65.91,857.12,1727.37,534.86,rolled arch lip.003
+far,LR,4,RR,40,inner,,,,,,
+far,LR,4,RR,40,outer,400.09,65.48,871.99,1686.99,591.78,rear quarter1
+far,LR,4,RR,50,inner,,,,,,
+far,LR,4,RR,50,outer,405.22,70.6,886.86,1640.97,645.01,rolled arch lip.003
+far,LR,4,RR,60,inner,756.28,421.66,756.25,1758.64,989.56,rear deck
+far,LR,4,RR,60,outer,402.63,68.01,886.86,1581.81,683.29,rolled arch lip.003
+far,LR,4,RR,70,inner,701.31,366.69,756.25,1620.36,993.62,rear deck
+far,LR,4,RR,70,outer,409.21,74.59,886.86,1520.46,719.13,rolled arch lip.003
+far,LR,4,RR,80,inner,670.85,336.24,756.25,1496.99,995.26,rear deck
+far,LR,4,RR,80,outer,405.29,70.68,901.74,1450.88,733.74,rolled arch lip.003
+far,LR,4,RR,90,inner,658.17,323.56,711.63,1380.5,992.77,roof edge.001
+far,LR,4,RR,90,outer,405.03,70.42,901.74,1380.5,739.63,rolled arch lip.003
+far,LR,4,RR,100,inner,666.37,331.75,756.25,1264.79,990.84,rear deck
+far,LR,4,RR,100,outer,407.13,72.52,901.74,1309.8,735.55,rolled arch lip.003
+far,LR,4,RR,110,inner,782.11,447.49,756.25,1113.0,1069.54,quarter glass1
+far,LR,4,RR,110,outer,405.04,70.42,886.86,1241.97,715.21,rolled arch lip.003
+far,LR,4,RR,120,inner,,,,,,
+far,LR,4,RR,120,outer,402.25,67.64,886.86,1179.37,682.96,rolled arch lip.003
+far,LR,4,RR,130,inner,,,,,,
+far,LR,4,RR,130,outer,710.04,375.42,871.99,924.1,878.52,rear quarter1
+far,LR,4,RR,140,inner,,,,,,
+far,LR,4,RR,140,outer,402.01,67.39,871.99,1072.54,593.01,rolled arch lip.003
+far,LR,4,RR,150,inner,,,,,,
+far,LR,4,RR,150,outer,400.69,66.08,857.12,1033.49,534.95,rolled arch lip.003
+far,LR,4,RR,160,inner,,,,,,
+far,LR,4,RR,160,outer,400.12,65.5,842.24,1004.51,471.45,rolled arch lip.003
+far,LR,4,RR,170,inner,,,,,,
+far,LR,4,RR,170,outer,401.4,66.78,827.37,985.2,404.3,rolled arch lip.003
+far,LR,4,RR,180,inner,,,,,,
+far,LR,4,RR,180,outer,442.71,108.1,782.75,937.79,334.6,rear quarter1

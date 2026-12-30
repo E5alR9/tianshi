@@ -1,0 +1,532 @@
+{
+  "wheels": {
+    "near_RF": {
+      "lod": "near",
+      "wheel": "RF",
+      "group": 1,
+      "handoff_label": "LF",
+      "center_m": [
+        -0.7689999999999999,
+        -1.3805,
+        0.3266
+      ],
+      "tyre_radius_m": 0.32663663297309453,
+      "inner_max_deg": 34.2624,
+      "outer_max_deg": 26.2808,
+      "reference_compression_mm": 155.46,
+      "reference_droop_mm": -284.54,
+      "dynamic_union_reference_travel_mm": {
+        "xmin_mm": -1054.13,
+        "xmax_mm": -483.87,
+        "ymin_mm": -1729.34,
+        "ymax_mm": -1031.66,
+        "zmin_mm": -284.58,
+        "zmax_mm": 808.7
+      },
+      "caliper": {
+        "group": 5,
+        "triangles": 188,
+        "outward_min_mm": -71.5,
+        "outward_max_mm": 1.5,
+        "dy_min_mm": 77.0,
+        "dy_max_mm": 207.0,
+        "dz_min_mm": 45.0,
+        "dz_max_mm": 145.0,
+        "radial_min_mm": 95.21,
+        "radial_max_mm": 246.48,
+        "tyre_inner_radius_mm": 228.54,
+        "radial_excess_beyond_tyre_inner_mm": 17.94,
+        "rotor_axial_half_width_mm": 18.0,
+        "rotor_outer_radius_mm": 180.04
+      },
+      "neutral_triangle_pairs": {
+        "body_tyre": 0,
+        "body_caliper": 0,
+        "tyre_caliper": 47
+      },
+      "historical_neutral_triangle_pairs": {
+        "wheel": 1,
+        "travel": 0,
+        "steer": 0,
+        "spin": 0,
+        "bodyTyrePairs": 0,
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 47
+      }
+    },
+    "near_LF": {
+      "lod": "near",
+      "wheel": "LF",
+      "group": 2,
+      "handoff_label": "RF",
+      "center_m": [
+        0.7689999999999999,
+        -1.3805,
+        0.3266
+      ],
+      "tyre_radius_m": 0.32663663297309453,
+      "inner_max_deg": 34.2624,
+      "outer_max_deg": 26.2808,
+      "reference_compression_mm": 155.46,
+      "reference_droop_mm": -284.54,
+      "dynamic_union_reference_travel_mm": {
+        "xmin_mm": 483.87,
+        "xmax_mm": 1054.13,
+        "ymin_mm": -1729.34,
+        "ymax_mm": -1031.66,
+        "zmin_mm": -284.58,
+        "zmax_mm": 808.7
+      },
+      "caliper": {
+        "group": 6,
+        "triangles": 188,
+        "outward_min_mm": -71.5,
+        "outward_max_mm": 1.5,
+        "dy_min_mm": 77.0,
+        "dy_max_mm": 207.0,
+        "dz_min_mm": 45.0,
+        "dz_max_mm": 145.0,
+        "radial_min_mm": 95.21,
+        "radial_max_mm": 246.48,
+        "tyre_inner_radius_mm": 228.54,
+        "radial_excess_beyond_tyre_inner_mm": 17.94,
+        "rotor_axial_half_width_mm": 18.0,
+        "rotor_outer_radius_mm": 180.04
+      },
+      "neutral_triangle_pairs": {
+        "body_tyre": 0,
+        "body_caliper": 0,
+        "tyre_caliper": 47
+      },
+      "historical_neutral_triangle_pairs": {
+        "wheel": 2,
+        "travel": 0,
+        "steer": 0,
+        "spin": 0,
+        "bodyTyrePairs": 0,
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 47
+      }
+    },
+    "near_RR": {
+      "lod": "near",
+      "wheel": "RR",
+      "group": 3,
+      "handoff_label": "LR",
+      "center_m": [
+        -0.7695000000000001,
+        1.3805,
+        0.3346
+      ],
+      "tyre_radius_m": 0.3346400155390865,
+      "inner_max_deg": 0.0,
+      "outer_max_deg": 0.0,
+      "reference_compression_mm": 163.05,
+      "reference_droop_mm": -276.95,
+      "dynamic_union_reference_travel_mm": {
+        "xmin_mm": -902.0,
+        "xmax_mm": -637.0,
+        "ymin_mm": 1045.86,
+        "ymax_mm": 1715.14,
+        "zmin_mm": -276.99,
+        "zmax_mm": 832.29
+      },
+      "caliper": {
+        "group": 7,
+        "triangles": 188,
+        "outward_min_mm": -71.5,
+        "outward_max_mm": 1.5,
+        "dy_min_mm": 77.0,
+        "dy_max_mm": 207.0,
+        "dz_min_mm": 45.0,
+        "dz_max_mm": 145.0,
+        "radial_min_mm": 95.21,
+        "radial_max_mm": 246.48,
+        "tyre_inner_radius_mm": 228.54,
+        "radial_excess_beyond_tyre_inner_mm": 17.94,
+        "rotor_axial_half_width_mm": 18.0,
+        "rotor_outer_radius_mm": 180.04
+      },
+      "neutral_triangle_pairs": {
+        "body_tyre": 59,
+        "body_caliper": 0,
+        "tyre_caliper": 47
+      },
+      "historical_neutral_triangle_pairs": {
+        "wheel": 3,
+        "travel": 0,
+        "steer": 0,
+        "spin": 0,
+        "bodyTyrePairs": 59,
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 47
+      }
+    },
+    "near_LR": {
+      "lod": "near",
+      "wheel": "LR",
+      "group": 4,
+      "handoff_label": "RR",
+      "center_m": [
+        0.7695000000000001,
+        1.3805,
+        0.3346
+      ],
+      "tyre_radius_m": 0.3346400155390865,
+      "inner_max_deg": 0.0,
+      "outer_max_deg": 0.0,
+      "reference_compression_mm": 163.05,
+      "reference_droop_mm": -276.95,
+      "dynamic_union_reference_travel_mm": {
+        "xmin_mm": 637.0,
+        "xmax_mm": 902.0,
+        "ymin_mm": 1045.86,
+        "ymax_mm": 1715.14,
+        "zmin_mm": -276.99,
+        "zmax_mm": 832.29
+      },
+      "caliper": {
+        "group": 8,
+        "triangles": 188,
+        "outward_min_mm": -71.5,
+        "outward_max_mm": 1.5,
+        "dy_min_mm": 77.0,
+        "dy_max_mm": 207.0,
+        "dz_min_mm": 45.0,
+        "dz_max_mm": 145.0,
+        "radial_min_mm": 95.21,
+        "radial_max_mm": 246.48,
+        "tyre_inner_radius_mm": 228.54,
+        "radial_excess_beyond_tyre_inner_mm": 17.94,
+        "rotor_axial_half_width_mm": 18.0,
+        "rotor_outer_radius_mm": 180.04
+      },
+      "neutral_triangle_pairs": {
+        "body_tyre": 61,
+        "body_caliper": 0,
+        "tyre_caliper": 47
+      },
+      "historical_neutral_triangle_pairs": {
+        "wheel": 4,
+        "travel": 0,
+        "steer": 0,
+        "spin": 0,
+        "bodyTyrePairs": 61,
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 47
+      }
+    },
+    "far_RF": {
+      "lod": "far",
+      "wheel": "RF",
+      "group": 1,
+      "handoff_label": "LF",
+      "center_m": [
+        -0.7689999999999999,
+        -1.3805,
+        0.3266
+      ],
+      "tyre_radius_m": 0.32662205987961074,
+      "inner_max_deg": 34.2624,
+      "outer_max_deg": 26.2808,
+      "reference_compression_mm": 155.46,
+      "reference_droop_mm": -284.54,
+      "dynamic_union_reference_travel_mm": {
+        "xmin_mm": -1054.13,
+        "xmax_mm": -483.87,
+        "ymin_mm": -1729.32,
+        "ymax_mm": -1031.68,
+        "zmin_mm": -284.56,
+        "zmax_mm": 808.68
+      },
+      "caliper": {
+        "group": 5,
+        "triangles": 188,
+        "outward_min_mm": -71.5,
+        "outward_max_mm": 1.5,
+        "dy_min_mm": 77.0,
+        "dy_max_mm": 207.0,
+        "dz_min_mm": 45.0,
+        "dz_max_mm": 145.0,
+        "radial_min_mm": 95.21,
+        "radial_max_mm": 246.48,
+        "tyre_inner_radius_mm": 228.54,
+        "radial_excess_beyond_tyre_inner_mm": 17.94,
+        "rotor_axial_half_width_mm": 18.0,
+        "rotor_outer_radius_mm": 180.03
+      },
+      "neutral_triangle_pairs": {
+        "body_tyre": 0,
+        "body_caliper": 0,
+        "tyre_caliper": 39
+      },
+      "historical_neutral_triangle_pairs": {
+        "wheel": 1,
+        "travel": 0,
+        "steer": 0,
+        "spin": 0,
+        "bodyTyrePairs": 0,
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 39
+      }
+    },
+    "far_LF": {
+      "lod": "far",
+      "wheel": "LF",
+      "group": 2,
+      "handoff_label": "RF",
+      "center_m": [
+        0.7689999999999999,
+        -1.3805,
+        0.3266
+      ],
+      "tyre_radius_m": 0.32662205987961074,
+      "inner_max_deg": 34.2624,
+      "outer_max_deg": 26.2808,
+      "reference_compression_mm": 155.46,
+      "reference_droop_mm": -284.54,
+      "dynamic_union_reference_travel_mm": {
+        "xmin_mm": 483.87,
+        "xmax_mm": 1054.13,
+        "ymin_mm": -1729.32,
+        "ymax_mm": -1031.68,
+        "zmin_mm": -284.56,
+        "zmax_mm": 808.68
+      },
+      "caliper": {
+        "group": 6,
+        "triangles": 188,
+        "outward_min_mm": -71.5,
+        "outward_max_mm": 1.5,
+        "dy_min_mm": 77.0,
+        "dy_max_mm": 207.0,
+        "dz_min_mm": 45.0,
+        "dz_max_mm": 145.0,
+        "radial_min_mm": 95.21,
+        "radial_max_mm": 246.48,
+        "tyre_inner_radius_mm": 228.54,
+        "radial_excess_beyond_tyre_inner_mm": 17.94,
+        "rotor_axial_half_width_mm": 18.0,
+        "rotor_outer_radius_mm": 180.03
+      },
+      "neutral_triangle_pairs": {
+        "body_tyre": 0,
+        "body_caliper": 0,
+        "tyre_caliper": 39
+      },
+      "historical_neutral_triangle_pairs": {
+        "wheel": 2,
+        "travel": 0,
+        "steer": 0,
+        "spin": 0,
+        "bodyTyrePairs": 0,
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 39
+      }
+    },
+    "far_RR": {
+      "lod": "far",
+      "wheel": "RR",
+      "group": 3,
+      "handoff_label": "LR",
+      "center_m": [
+        -0.7695000000000001,
+        1.3805,
+        0.3346
+      ],
+      "tyre_radius_m": 0.3346182601114292,
+      "inner_max_deg": 0.0,
+      "outer_max_deg": 0.0,
+      "reference_compression_mm": 163.05,
+      "reference_droop_mm": -276.95,
+      "dynamic_union_reference_travel_mm": {
+        "xmin_mm": -902.0,
+        "xmax_mm": -637.0,
+        "ymin_mm": 1045.88,
+        "ymax_mm": 1715.12,
+        "zmin_mm": -276.97,
+        "zmax_mm": 832.26
+      },
+      "caliper": {
+        "group": 7,
+        "triangles": 188,
+        "outward_min_mm": -71.5,
+        "outward_max_mm": 1.5,
+        "dy_min_mm": 77.0,
+        "dy_max_mm": 207.0,
+        "dz_min_mm": 45.0,
+        "dz_max_mm": 145.0,
+        "radial_min_mm": 95.21,
+        "radial_max_mm": 246.48,
+        "tyre_inner_radius_mm": 228.54,
+        "radial_excess_beyond_tyre_inner_mm": 17.94,
+        "rotor_axial_half_width_mm": 18.0,
+        "rotor_outer_radius_mm": 180.03
+      },
+      "neutral_triangle_pairs": {
+        "body_tyre": 49,
+        "body_caliper": 0,
+        "tyre_caliper": 39
+      },
+      "historical_neutral_triangle_pairs": {
+        "wheel": 3,
+        "travel": 0,
+        "steer": 0,
+        "spin": 0,
+        "bodyTyrePairs": 49,
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 39
+      }
+    },
+    "far_LR": {
+      "lod": "far",
+      "wheel": "LR",
+      "group": 4,
+      "handoff_label": "RR",
+      "center_m": [
+        0.7695000000000001,
+        1.3805,
+        0.3346
+      ],
+      "tyre_radius_m": 0.3346182601114292,
+      "inner_max_deg": 0.0,
+      "outer_max_deg": 0.0,
+      "reference_compression_mm": 163.05,
+      "reference_droop_mm": -276.95,
+      "dynamic_union_reference_travel_mm": {
+        "xmin_mm": 637.0,
+        "xmax_mm": 902.0,
+        "ymin_mm": 1045.88,
+        "ymax_mm": 1715.12,
+        "zmin_mm": -276.97,
+        "zmax_mm": 832.26
+      },
+      "caliper": {
+        "group": 8,
+        "triangles": 188,
+        "outward_min_mm": -71.5,
+        "outward_max_mm": 1.5,
+        "dy_min_mm": 77.0,
+        "dy_max_mm": 207.0,
+        "dz_min_mm": 45.0,
+        "dz_max_mm": 145.0,
+        "radial_min_mm": 95.21,
+        "radial_max_mm": 246.48,
+        "tyre_inner_radius_mm": 228.54,
+        "radial_excess_beyond_tyre_inner_mm": 17.94,
+        "rotor_axial_half_width_mm": 18.0,
+        "rotor_outer_radius_mm": 180.03
+      },
+      "neutral_triangle_pairs": {
+        "body_tyre": 51,
+        "body_caliper": 0,
+        "tyre_caliper": 37
+      },
+      "historical_neutral_triangle_pairs": {
+        "wheel": 4,
+        "travel": 0,
+        "steer": 0,
+        "spin": 0,
+        "bodyTyrePairs": 51,
+        "bodyCaliperPairs": 0,
+        "tyreCaliperPairs": 37
+      }
+    }
+  },
+  "inventory": {
+    "near": {
+      "vertices": 54992,
+      "triangles": 105424,
+      "roles": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        14,
+        15,
+        16,
+        19,
+        22,
+        25
+      ],
+      "role12_vertices": 0,
+      "groups": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "bounds_mm": {
+        "xmin_mm": -988.0,
+        "xmax_mm": 988.0,
+        "ymin_mm": -2241.0,
+        "ymax_mm": 2461.0,
+        "zmin_mm": -1.8,
+        "zmax_mm": 1427.8
+      },
+      "steering_wheel_x_mm": -367.44,
+      "components": 512
+    },
+    "far": {
+      "vertices": 31202,
+      "triangles": 60340,
+      "roles": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        14,
+        15,
+        16,
+        19,
+        22,
+        25
+      ],
+      "role12_vertices": 0,
+      "groups": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "bounds_mm": {
+        "xmin_mm": -988.0,
+        "xmax_mm": 988.0,
+        "ymin_mm": -2241.0,
+        "ymax_mm": 2461.0,
+        "zmin_mm": 0.0,
+        "zmax_mm": 1427.9
+      },
+      "steering_wheel_x_mm": -367.44,
+      "components": 224
+    }
+  },
+  "reference_crosscheck": {
+    "count": 32,
+    "max_difference_mm": 0.0
+  }
+}

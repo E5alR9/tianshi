@@ -259,7 +259,7 @@ def run(P, D):
                 up = .22-9.81/(4*stiff); down = -.22-9.81/(4*stiff)
 
                 # Conservative bounding-box selection; do not filter by triangle centre.
-                reach = math.hypot(q["R"]+.01, q["halfw"]+.01)+.005
+                reach = math.hypot(q["R"]+.01, q["halfw"]+.01)+.255  # retain nearby surfaces for positive clearance
                 lo, hi = bodyT.min(1), bodyT.max(1)
                 sel = ((hi[:,0] >= q["hx"]-reach) & (lo[:,0] <= q["hx"]+reach) &
                        (hi[:,1] >= hy-reach) & (lo[:,1] <= hy+reach) &
@@ -315,7 +315,7 @@ def run(P, D):
                     crosscheck_angles = [0.] if not front else [0.,angles[0],angles[-1]]
                     if angle in crosscheck_angles:
                         for btest in (0.,.06):
-                            ref = clearance(T,N,q["hx"],hy,hr+btest,yaw,q["halfw"],q["R"])[0]
+                            ref = clearance(bodyT,bodyN,q["hx"],hy,hr+btest,yaw,q["halfw"],q["R"])[0]
                             got = float(sw(T,q,yaw,[btest])[0][0])
                             delta = abs(ref-got)
                             if delta > 1e-7:
@@ -351,8 +351,8 @@ def run(P, D):
                         ct = T[mask]
                         if not len(ct): continue
                         cc, _ = sw(ct,q,yaw,np.array([down/1,0.,.06,.12,up]))
-                        if np.min(cc) <= 0:
-                            full,_=sw(ct,q,yaw,bm)
+                        full,_=sw(ct,q,yaw,bm)
+                        if np.min(full) <= 0 or np.min(cc) <= 0:
                             bad=full<=0
                             components.append(dict(**common,steer_deg=round(angle,3),component=name,
                                 reference_droop_clearance_mm=mm(cc[0]),neutral_clearance_mm=mm(cc[1]),
@@ -456,8 +456,7 @@ def run(P, D):
                 flush(D,static,profiles,dynamic,components,calipers,calbody,summary)
     checks=summary.pop("checks")
     summary["reference_crosscheck"]=dict(count=len(checks),max_difference_mm=round(max(checks)*1000,8))
-    (D/"summary.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"
-")
+    (D/"summary.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2)+chr(10))
 
 def flush(D,*args):
     names=["static_envelope.csv","static_profile.csv","dynamic_envelope.csv",
@@ -465,8 +464,7 @@ def flush(D,*args):
     for n,rows in zip(names,args[:-1]):
         if rows: writecsv(D/n,rows)
     p=D/"summary.json"
-    p.write_text(json.dumps(args[-1],ensure_ascii=False,indent=2)+"
-")
+    p.write_text(json.dumps(args[-1],ensure_ascii=False,indent=2)+chr(10))
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
