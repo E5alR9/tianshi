@@ -1,0 +1,61 @@
+{
+  "orig": {
+    "verts": 63640,
+    "tris": 89875,
+    "wide": false,
+    "bytes": 1302950
+  },
+  "cand": {
+    "verts": 65256,
+    "tris": 91777,
+    "wide": false,
+    "bytes": 1333754
+  },
+  "headerAxEqual": true,
+  "bboxOrig": {
+    "lo": [
+      -1.22,
+      -2.433,
+      -0.001
+    ],
+    "hi": [
+      1.22,
+      2.468,
+      1.2396
+    ],
+    "size": [
+      2.44,
+      4.901,
+      1.2406
+    ]
+  },
+  "bboxCand": {
+    "lo": [
+      -1.22,
+      -2.433,
+      -0.001
+    ],
+    "hi": [
+      1.22,
+      2.468,
+      1.2396
+    ],
+    "size": [
+      2.44,
+      4.901,
+      1.2406
+    ]
+  },
+  "bboxSizeDeltaPct": [
+    0,
+    0,
+    0
+  ],
+  "wheelsIdentical": true,
+  "plate28Identical": true,
+  "unknownMats": [],
+  "zeroNormals": 0,
+  "degenTris": 0,
+  "badIdx": 0,
+  "pass": true
+}

@@ -1,0 +1,40 @@
+g 1
+    {'steer': 0, 'restClearMm': -49.38, 'maxCompressionMm': np.float64(-1.0), 'limiting': ('m1', [-1.041, -1.769, 0.443])}
+    {'steer': 5, 'restClearMm': -60.86, 'maxCompressionMm': np.float64(-1.0), 'limiting': ('m1', [-1.031, -1.772, 0.375])}
+    {'steer': -5, 'restClearMm': -43.7, 'maxCompressionMm': np.float64(-1.0), 'limiting': ('m1', [-0.77, -1.331, 0.681])}
+    {'steer': 10, 'restClearMm': -67.57, 'maxCompressionMm': np.float64(-1.0), 'limiting': ('m1', [-1.018, -1.773, 0.29])}
+    {'steer': -10, 'restClearMm': -57.53, 'maxCompressionMm': np.float64(-1.0), 'limiting': ('m19', [-0.248, -0.54, 0.156])}
+    {'steer': 15, 'restClearMm': -101.36, 'maxCompressionMm': np.float64(-1.0), 'limiting': ('m19', [-0.248, -0.54, 0.156])}
+    {'steer': -15, 'restClearMm': -101.36, 'maxCompressionMm': np.float64(-1.0), 'limiting': ('m19', [-0.745, 0.548, 0.134])}
+    {'steer': 20, 'restClearMm': -117.93, 'maxCompressionMm': np.float64(-1.0), 'limiting': ('m19', [-0.745, 0.548, 0.134])}
+    {'steer': -20, 'restClearMm': -117.93, 'maxCompressionMm': np.float64(-1.0), 'limiting': ('m19', [-0.248, -0.54, 0.156])}
+    {'steer': 25, 'restClearMm': -125.33, 'maxCompressionMm': np.float64(-1.0), 'limiting': ('m19', [-0.248, -0.54, 0.156])}
+    {'steer': -25, 'restClearMm': -125.33, 'maxCompressionMm': np.float64(-1.0), 'limiting': ('m19', [-0.248, -0.54, 0.156])}
+    {'steer': 30, 'restClearMm': -128.73, 'maxCompressionMm': np.float64(-1.0), 'limiting': ('m19', [-0.248, -0.54, 0.156])}
+    {'steer': -30, 'restClearMm': -128.73, 'maxCompressionMm': np.float64(-1.0), 'limiting': ('m19', [-0.248, -0.54, 0.156])}
+    {'steer': 35.07, 'restClearMm': -130.04, 'maxCompressionMm': np.float64(-1.0), 'limiting': ('m19', [-0.745, 0.548, 0.134])}
+    {'steer': -35.07, 'restClearMm': -130.04, 'maxCompressionMm': np.float64(-1.0), 'limiting': ('m19', [-0.248, -0.54, 0.156])}
+    {'steer': 38.0, 'restClearMm': -130.16, 'maxCompressionMm': np.float64(-1.0), 'limiting': ('m19', [-0.745, 0.548, 0.134])}
+    {'steer': -38.0, 'restClearMm': -130.16, 'maxCompressionMm': np.float64(-1.0), 'limiting': ('m19', [-0.248, -0.54, 0.156])}
+g 2
+    {'steer': 0, 'restClearMm': -49.58, 'maxCompressionMm': np.float64(-1.0), 'limiting': ('m1', [1.031, -1.771, 0.394])}
+    {'steer': 5, 'restClearMm': -43.7, 'maxCompressionMm': np.float64(-1.0), 'limiting': ('m1', [0.77, -1.331, 0.681])}
+    {'steer': -5, 'restClearMm': -61.02, 'maxCompressionMm': np.float64(-1.0), 'limiting': ('m1', [1.043, -1.772, 0.335])}
+    {'steer': 10, 'restClearMm': -57.53, 'maxCompressionMm': np.float64(-1.0), 'limiting': ('m19', [0.248, 0.549, 0.156])}
+    {'steer': -10, 'restClearMm': -67.95, 'maxCompressionMm': np.float64(-1.0), 'limiting': ('m1', [1.018, -1.773, 0.302])}
+    {'steer': 15, 'restClearMm': -101.36, 'maxCompressionMm': np.float64(-1.0), 'limiting': ('m19', [0.745, -0.54, 0.134])}
+    {'steer': -15, 'restClearMm': -101.36, 'maxCompressionMm': np.float64(-1.0), 'limiting': ('m19', [0.248, 0.549, 0.156])}
+    {'steer': 20, 'restClearMm': -117.93, 'maxCompressionMm': np.float64(-1.0), 'limiting': ('m19', [0.248, 0.549, 0.156])}
+    {'steer': -20, 'restClearMm': -117.93, 'maxCompressionMm': np.float64(-1.0), 'limiting': ('m19', [0.248, 0.549, 0.156])}
+    {'steer': 25, 'restClearMm': -125.33, 'maxCompressionMm': np.float64(-1.0), 'limiting': ('m19', [0.745, -0.54, 0.134])}
+    {'steer': -25, 'restClearMm': -125.33, 'maxCompressionMm': np.float64(-1.0), 'limiting': ('m19', [0.248, 0.549, 0.156])}
+    {'steer': 30, 'restClearMm': -128.73, 'maxCompressionMm': np.float64(-1.0), 'limiting': ('m19', [0.248, 0.549, 0.156])}
+    {'steer': -30, 'restClearMm': -128.73, 'maxCompressionMm': np.float64(-1.0), 'limiting': ('m19', [0.745, -0.54, 0.134])}
+    {'steer': 35.07, 'restClearMm': -130.04, 'maxCompressionMm': np.float64(-1.0), 'limiting': ('m19', [0.248, 0.549, 0.156])}
+    {'steer': -35.07, 'restClearMm': -130.04, 'maxCompressionMm': np.float64(-1.0), 'limiting': ('m19', [0.745, -0.54, 0.134])}
+    {'steer': 38.0, 'restClearMm': -130.16, 'maxCompressionMm': np.float64(-1.0), 'limiting': ('m19', [0.248, 0.549, 0.156])}
+    {'steer': -38.0, 'restClearMm': -130.16, 'maxCompressionMm': np.float64(-1.0), 'limiting': ('m19', [0.745, -0.54, 0.134])}
+g 3
+    {'steer': 0.0, 'restClearMm': -5.99, 'maxCompressionMm': np.float64(-1.0), 'limiting': ('m4', [-0.939, 1.811, 0.322])}
+g 4
+    {'steer': 0.0, 'restClearMm': -5.99, 'maxCompressionMm': np.float64(-1.0), 'limiting': ('m4', [0.939, 1.811, 0.322])}

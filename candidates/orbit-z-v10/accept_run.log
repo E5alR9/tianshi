@@ -1,0 +1,78 @@
+removed 12 box tris; outline pts 136 new verts 816 new tris 540 total verts 64456
+moved 999
+level 0 penetrating 135 split tris 182 added verts 279 total verts 64735
+moved 182
+level 0 penetrating 256 split tris 415 added verts 521 total verts 65256
+moved 328
+moved 882 max move mm 33.4
+g 1 region 1269 need 484
+g 2 region 1271 need 486
+moved 1205 max mm 104.9
+nudge 4
+removed degenerate 16
+REBUILD_IDENTICAL
+== rest sweep v9 near ==
+/workspace/tianshi/orbit-z/v9/car9_v9_near.bin g 1 bump 0mm worst clearance -130.16 mm (np.float64(-37.0), 'm19', [-0.745, 0.548, 0.134])
+/workspace/tianshi/orbit-z/v9/car9_v9_near.bin g 2 bump 0mm worst clearance -130.16 mm (np.float64(-37.0), 'm19', [0.745, -0.54, 0.134])
+/workspace/tianshi/orbit-z/v9/car9_v9_near.bin g 3 bump 0mm worst clearance -5.59 mm (0.0, 'm1', [-1.049, 1.804, 0.373])
+/workspace/tianshi/orbit-z/v9/car9_v9_near.bin g 4 bump 0mm worst clearance -5.59 mm (0.0, 'm1', [1.05, 1.804, 0.373])
+== rest sweep v10 near ==
+/workspace/tianshi/orbit-z/wt-v10/candidates/orbit-z-v10/car9_v10_near.bin g 1 bump 0mm worst clearance 0.24 mm (np.float64(-29.0), 'm4', [-0.963, -1.832, 0.265])
+/workspace/tianshi/orbit-z/wt-v10/candidates/orbit-z-v10/car9_v10_near.bin g 2 bump 0mm worst clearance 0.29 mm (np.float64(-25.0), 'm4', [0.917, -1.845, 0.326])
+/workspace/tianshi/orbit-z/wt-v10/candidates/orbit-z-v10/car9_v10_near.bin g 3 bump 0mm worst clearance 0.00 mm (0.0, 'm1', [-1.046, 1.811, 0.364])
+/workspace/tianshi/orbit-z/wt-v10/candidates/orbit-z-v10/car9_v10_near.bin g 4 bump 0mm worst clearance 0.00 mm (0.0, 'm1', [1.046, 1.811, 0.364])
+== compression vs steer, v10 near ==
+g 1
+    {'steer': 0, 'restClearMm': 3.01, 'maxCompressionMm': np.float64(5.0), 'limiting': ('m1', [-1.074, -1.738, 0.61])}
+    {'steer': 5, 'restClearMm': 0.92, 'maxCompressionMm': np.float64(3.0), 'limiting': ('m1', [-1.058, -1.719, 0.64])}
+    {'steer': -5, 'restClearMm': 3.18, 'maxCompressionMm': np.float64(14.0), 'limiting': ('m4', [-0.777, -1.764, 0.593])}
+    {'steer': 10, 'restClearMm': 0.96, 'maxCompressionMm': np.float64(3.0), 'limiting': ('m1', [-1.027, -1.713, 0.658])}
+    {'steer': -10, 'restClearMm': 2.02, 'maxCompressionMm': np.float64(8.0), 'limiting': ('m4', [-0.777, -1.764, 0.593])}
+    {'steer': 15, 'restClearMm': 0.24, 'maxCompressionMm': np.float64(2.0), 'limiting': ('m4', [-0.97, -1.758, 0.623])}
+    {'steer': -15, 'restClearMm': 1.7, 'maxCompressionMm': np.float64(5.0), 'limiting': ('m4', [-0.778, -1.732, 0.638])}
+    {'steer': 20, 'restClearMm': 1.15, 'maxCompressionMm': np.float64(1.0), 'limiting': ('m4', [-0.996, -1.692, 0.683])}
+    {'steer': -20, 'restClearMm': 1.17, 'maxCompressionMm': np.float64(3.0), 'limiting': ('m4', [-0.898, -1.751, 0.634])}
+    {'steer': 25, 'restClearMm': 1.06, 'maxCompressionMm': np.float64(1.0), 'limiting': ('m4', [-0.996, -1.692, 0.683])}
+    {'steer': -25, 'restClearMm': 1.24, 'maxCompressionMm': np.float64(2.0), 'limiting': ('m4', [-0.92, -1.726, 0.662])}
+    {'steer': 30, 'restClearMm': 1.44, 'maxCompressionMm': np.float64(1.0), 'limiting': ('m16', [-0.969, -1.676, 0.7])}
+    {'steer': -30, 'restClearMm': 0.29, 'maxCompressionMm': np.float64(1.0), 'limiting': ('m4', [-0.895, -1.698, 0.684])}
+    {'steer': 35.07, 'restClearMm': 1.49, 'maxCompressionMm': np.float64(1.0), 'limiting': ('m16', [-0.963, -1.641, 0.723])}
+    {'steer': -35.07, 'restClearMm': 0.37, 'maxCompressionMm': np.float64(1.0), 'limiting': ('m4', [-0.9, -1.67, 0.705])}
+    {'steer': 38.0, 'restClearMm': 1.44, 'maxCompressionMm': np.float64(1.0), 'limiting': ('m16', [-0.963, -1.641, 0.723])}
+    {'steer': -38.0, 'restClearMm': 0.33, 'maxCompressionMm': np.float64(1.0), 'limiting': ('m4', [-0.926, -1.638, 0.725])}
+g 2
+    {'steer': 0, 'restClearMm': 3.01, 'maxCompressionMm': np.float64(5.0), 'limiting': ('m1', [1.074, -1.738, 0.61])}
+    {'steer': 5, 'restClearMm': 3.45, 'maxCompressionMm': np.float64(13.0), 'limiting': ('m4', [0.777, -1.784, 0.556])}
+    {'steer': -5, 'restClearMm': 0.92, 'maxCompressionMm': np.float64(3.0), 'limiting': ('m1', [1.053, -1.716, 0.646])}
+    {'steer': 10, 'restClearMm': 2.0, 'maxCompressionMm': np.float64(7.0), 'limiting': ('m4', [0.777, -1.804, 0.507])}
+    {'steer': -10, 'restClearMm': 0.96, 'maxCompressionMm': np.float64(3.0), 'limiting': ('m1', [1.027, -1.713, 0.658])}
+    {'steer': 15, 'restClearMm': 1.05, 'maxCompressionMm': np.float64(5.0), 'limiting': ('m4', [0.778, -1.759, 0.601])}
+    {'steer': -15, 'restClearMm': 0.73, 'maxCompressionMm': np.float64(2.0), 'limiting': ('m4', [0.97, -1.759, 0.622])}
+    {'steer': 20, 'restClearMm': 0.75, 'maxCompressionMm': np.float64(3.0), 'limiting': ('m4', [0.894, -1.726, 0.66])}
+    {'steer': -20, 'restClearMm': 1.05, 'maxCompressionMm': np.float64(1.0), 'limiting': ('m4', [0.995, -1.725, 0.654])}
+    {'steer': 25, 'restClearMm': 1.35, 'maxCompressionMm': np.float64(2.0), 'limiting': ('m4', [0.898, -1.742, 0.644])}
+    {'steer': -25, 'restClearMm': 0.29, 'maxCompressionMm': np.float64(1.0), 'limiting': ('m16', [0.928, -1.69, 0.695])}
+    {'steer': 30, 'restClearMm': 0.96, 'maxCompressionMm': np.float64(1.0), 'limiting': ('m4', [0.897, -1.676, 0.701])}
+    {'steer': -30, 'restClearMm': 1.44, 'maxCompressionMm': np.float64(1.0), 'limiting': ('m16', [0.969, -1.676, 0.7])}
+    {'steer': 35.07, 'restClearMm': 0.37, 'maxCompressionMm': np.float64(1.0), 'limiting': ('m4', [0.9, -1.668, 0.706])}
+    {'steer': -35.07, 'restClearMm': 1.49, 'maxCompressionMm': np.float64(1.0), 'limiting': ('m16', [0.963, -1.641, 0.723])}
+    {'steer': 38.0, 'restClearMm': 0.33, 'maxCompressionMm': np.float64(1.0), 'limiting': ('m4', [0.951, -1.647, 0.72])}
+    {'steer': -38.0, 'restClearMm': 1.41, 'maxCompressionMm': np.float64(1.0), 'limiting': ('m16', [0.963, -1.641, 0.723])}
+g 3
+    {'steer': 0.0, 'restClearMm': 0.0, 'maxCompressionMm': np.float64(9.0), 'limiting': ('m1', [-1.025, 1.79, 0.501])}
+g 4
+    {'steer': 0.0, 'restClearMm': 0.0, 'maxCompressionMm': np.float64(9.0), 'limiting': ('m1', [1.025, 1.79, 0.501])}
+== far v9 unchanged ==
+/workspace/tianshi/orbit-z/wt-v10/candidates/orbit-z-v10/far9_v10_far.bin g 1 bump 0mm worst clearance -130.16 mm (np.float64(-37.0), 'm19', [-0.248, -0.54, 0.156])
+/workspace/tianshi/orbit-z/wt-v10/candidates/orbit-z-v10/far9_v10_far.bin g 2 bump 0mm worst clearance -130.16 mm (np.float64(-37.0), 'm19', [0.248, 0.549, 0.156])
+/workspace/tianshi/orbit-z/wt-v10/candidates/orbit-z-v10/far9_v10_far.bin g 3 bump 0mm worst clearance -5.99 mm (0.0, 'm4', [-0.939, 1.811, 0.322])
+/workspace/tianshi/orbit-z/wt-v10/candidates/orbit-z-v10/far9_v10_far.bin g 4 bump 0mm worst clearance -5.99 mm (0.0, 'm4', [0.939, 1.811, 0.322])
+== validation vs v9 near ==
+{"orig":{"verts":63640,"tris":89875,"wide":false,"bytes":1302950},"cand":{"verts":65256,"tris":91777,"wide":false,"bytes":1333754},"headerAxEqual":true,"bboxOrig":{"lo":[-1.22,-2.433,-0.001],"hi":[1.22,2.468,1.2396],"size":[2.44,4.901,1.2406]},"bboxCand":{"lo":[-1.22,-2.433,-0.001],"hi":[1.22,2.468,1.2396],"size":[2.44,4.901,1.2406]},"bboxSizeDeltaPct":[0,0,0],"wheelsIdentical":true,"plate28Identical":true,"unknownMats":[],"zeroNormals":0,"degenTris":0,"badIdx":0,"pass":true}
+== silhouette ==
+side_maxAbsX max change mm 1008.25 cells changed >0.5mm 2614 of 267698
+front_minY max change mm 4169.13 cells changed >0.5mm 9398 of 329511
+rear_maxY max change mm 3516.25 cells changed >0.5mm 4257 of 329511
+top_maxZ max change mm 514.37 cells changed >0.5mm 2405 of 725515
+crown FL v9 clearance/z mm (np.float64(14.9), np.float64(748.0)) v10 (np.float64(27.4), np.float64(753.5))
+crown RL v9 clearance/z mm (np.float64(28.2), np.float64(754.2)) v10 (np.float64(28.2), np.float64(754.2))
