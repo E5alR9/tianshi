@@ -22,3 +22,4 @@
 - 2026-12-30 14:20（台北時間）：依 ACCEPTANCE.md 第 8 項，以新 commit 還原共用打包檔 Mesh-3.bin，並一併還原 packages.js、index.html；連同 Start-16.bin 均與 6f4e82f 逐位元相同。
 - far 修正改為**待封裝**，修正檔保留在 candidates/f40/media/far16.bin。交接說明為 candidates/f40/INTEGRATION.md；package_fix.py 只會輸出到 repo 以外的暫存目錄。accept_f40.sh 最低限度檢查通過。
 - 分工調整：F40 之後只負責美觀建模；碰撞、穿模和輪組掃掠由 Dot 負責。本次未跑掃掠或壓測。仍等待建模名額。
+- 2026-12-30 15:44（台北時間）：外觀精修里程碑 1 checkpoint 1（near 完成）：build_f40.py 已從基準 6f4e82f 精修車身比例至官方 4358×1970×1124 mm（軸距 2450 mm、輪拱高度未上移），完成側面肌肉雕塑與黑腰線、平整彈出頭燈蓋＋方形霧燈方向燈、車頭與車側深凹 NACA 進氣口、2×11 Lexan 後窗百葉與引擎細節、尾翼圓弧包覆、雙桶椅／儀表／+X 方向盤／外露管架內裝、17 吋五輻中心鎖深唇輪圈與前 627.8／後 666.3 mm 校正胎徑，並移除歐規後保桿正面不應有的反光片。near 維持 uint16（≤65,535 頂點）。下一步：由精修 near 透過 Blender 重建零破面 far，更新 build_fix.py／accept_f40.sh／INTEGRATION.md，跑四項檢查與出圖。
