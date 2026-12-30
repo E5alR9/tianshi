@@ -321,118 +321,115 @@ def build_body_shell(lod):
     make_grid("rear deck", [[top_pt(y, u) for u in seq(-1.0, 1.0, T * 2)] for y in seq(1.66, 2.41, N // 2)], role=1, thick=0.005)
     make_tube("trunk lip spoiler", [tuple(Vector(top_pt(2.35, u)) + Vector((0, 0.015, 0.014))) for u in seq(-0.84, 0.84, 24)], 0.015, role=1, sides=8)
 
-    # 3. Sculpted M3 Front Bumper (curved wrap, three large intakes, integrated fogs, NO boxy blocks)
-    # Upper bumper bridge & curved wrap
-    w_f, sh_f, _d_f, sl_f = prof(-2.185)
+    # 3. Sculpted M3 Front Bumper (watertight wrap matching fender edge, recessed 3 intakes, NO boxy blocks)
+    def front_y(u, q=0.5):
+        return -2.202 + 0.062 * (u * u) * (1.0 - 0.12 * q)
+
     b_rows = []
-    for q, z, y_off in (
-        (0.00, 0.175, -0.010),  # Low M3 chin lip
-        (0.20, 0.230, -0.018),
-        (0.45, 0.390, -0.022),  # Mid bumper bar
-        (0.75, 0.530, -0.015),  # Below kidneys / headlights
-        (1.00, sh_f,   0.000),
+    for q, z, y_bulge in (
+        (0.00, 0.178,  0.006),
+        (0.18, 0.235, -0.006),
+        (0.42, 0.395, -0.012),
+        (0.74, 0.535, -0.008),
+        (1.00, prof(-2.14)[1], 0.000),
     ):
         row = []
         for u in seq(-1.0, 1.0, T * 2):
-            x = (sl_f + (w_f - sl_f) * q) * u
-            # Smooth BMW E92 nose plan-view curve (sweeps back toward outer corners)
-            y = -2.185 + y_off + 0.165 * (u * u) * (1.0 - 0.15 * q)
+            y = front_y(u, q) + y_bulge * (1.0 - 0.65 * u * u)
+            w_edge = abs(side_pt(-2.14, max(0.255, z), 1)[0])
+            x = w_edge * u
             row.append((x, y, z))
         b_rows.append(row)
     make_grid("front bumper", b_rows, role=1, thick=0.006)
-    # Lower front chin splitter accent (dark trim)
-    make_tube("front chin splitter", [((sl_f * 0.96) * u, -2.198 + 0.160 * u * u, 0.172) for u in seq(-0.96, 0.96, 24)], 0.010, role=3, sides=8)
+    make_tube("front chin splitter", [(0.70 * u, front_y(u, 0.0) - 0.004, 0.174) for u in seq(-0.96, 0.96, 24)], 0.010, role=3, sides=8)
 
-    # Three large recessed M3 bumper intakes
-    # Center wide trapezoidal intake (|X| <= 0.355, Z = 0.205..0.375)
-    make_box("front center intake cavity", (0.0, -2.172, 0.290), (0.710, 0.075, 0.170), role=16, bevel=0.014)
-    for z in (0.245, 0.290, 0.335):
-        make_tube("front center intake bar", [(-0.345, -2.206, z), (0.345, -2.206, z)], 0.005, role=3, sides=6)
+    # Three large E92 M3 lower bumper intakes (contoured flush to bumper surface, zero protruding boxes!)
+    c_in_rows = []
+    for z in seq(0.205, 0.365, 4):
+        half_u = 0.44 + 0.04 * (z - 0.205) / 0.16
+        c_in_rows.append([(0.72 * u, front_y(u, 0.25) - 0.015, z) for u in seq(-half_u, half_u, 10)])
+    make_grid("front center intake cavity", c_in_rows, role=16, thick=0.008, smooth=False)
+    for z in (0.245, 0.285, 0.325):
+        make_tube("front center intake bar", [(0.72 * u, front_y(u, 0.25) - 0.018, z) for u in seq(-0.44, 0.44, 10)], 0.0045, role=3, sides=6)
 
     for s in (-1, 1):
         side_name = "L" if s > 0 else "R"
-        # Vertical sculpted splitter pillar separating center & outer intakes
-        make_box(f"{side_name} bumper intake pillar", (s * 0.395, -2.175, 0.290), (0.075, 0.065, 0.185), role=1, bevel=0.016, rot_z=s * 0.12)
-        # Outer large brake / oil-cooler intake (swept with bumper corner)
-        make_box(f"{side_name} front outer intake", (s * 0.595, -2.115, 0.290), (0.305, 0.085, 0.160), role=16, bevel=0.014, rot_z=-s * 0.28)
+        o_rows = []
+        for z in seq(0.212, 0.358, 4):
+            o_rows.append([(s * 0.73 * u, front_y(u, 0.25) - 0.013, z) for u in seq(0.55, 0.89, 8)])
+        make_grid(f"{side_name} front outer intake", o_rows, role=16, thick=0.008, smooth=False)
         make_tube(
             f"{side_name} outer intake vane",
-            [(s * 0.455, -2.155, 0.285), (s * 0.725, -2.070, 0.285)],
+            [(s * 0.73 * u, front_y(u, 0.25) - 0.017, 0.285) for u in seq(0.56, 0.88, 8)],
             0.006, role=3, sides=6
         )
         if INCLUDE_BUMPER_FOGS:
-            # Sleek flush-integrated fog light projector tucked in outer intake corner
-            make_ell(f"{side_name} bumper fog bezel", (s * 0.680, -2.088, 0.315), (0.036, 0.022, 0.028), role=14, segs=14, rings=8)
-            make_ell(f"{side_name} bumper fog lens",  (s * 0.682, -2.096, 0.315), (0.026, 0.012, 0.020), role=8,  segs=14, rings=8)
+            fu = 0.80
+            fx, fy = s * 0.73 * fu, front_y(fu, 0.25) - 0.018
+            make_ell(f"{side_name} bumper fog bezel", (fx, fy, 0.305), (0.032, 0.014, 0.025), role=14, segs=14, rings=8)
+            make_ell(f"{side_name} bumper fog lens",  (fx, fy - 0.006, 0.305), (0.022, 0.008, 0.018), role=8, segs=14, rings=8)
 
-    # 4. BMW E92 Twin Kidney Grille (horizontal rounded-trapezoid, chrome surround, vertical slats)
+    # 4. BMW E92 Twin Kidney Grille (horizontal rounded-trapezoid, chrome surround, 10 slim vertical slats)
     for s in (-1, 1):
         side_name = "L" if s > 0 else "R"
-        cx = s * 0.172
-        cz = 0.595
-        rx, rz = 0.138, 0.074
+        cx, cz = s * 0.168, 0.560
+        rx, rz = 0.136, 0.068
         k_pts = []
         for a in seq(0.0, 2 * pi, 36 if lod == "near" else 20):
-            # Rounded-trapezoid BMW kidney profile (wider top, angled inner bottom)
             ca, sa = cos(a), sin(a)
-            squircle = (abs(ca) ** 2.6 + abs(sa) ** 2.6) ** (-1.0 / 2.6)
-            lx = rx * ca * squircle * (1.0 + 0.08 * sa)
-            lz = rz * sa * squircle
-            px = cx + lx
-            py = -2.198 + 0.155 * (px / 0.76) ** 2
-            k_pts.append((px, py, cz + lz))
+            sq = (abs(ca) ** 2.6 + abs(sa) ** 2.6) ** (-1.0 / 2.6)
+            px = cx + rx * ca * sq * (1.0 + 0.08 * sa)
+            u = px / 0.74
+            py = front_y(u, 0.8) - 0.018
+            k_pts.append((px, py, cz + rz * sa * sq))
         make_tube(f"{side_name} kidney surround", k_pts, 0.0085, role=6, sides=8 if lod == "near" else 6, caps=False)
-        # Recessed dark kidney cavity
-        make_ell(f"{side_name} kidney cavity", (cx, -2.182 + 0.155 * (cx / 0.76) ** 2, cz), (rx * 0.96, 0.022, rz * 0.94), role=16, segs=18, rings=10)
-        # 10 slim vertical kidney slats
+        make_ell(f"{side_name} kidney cavity", (cx, front_y(cx / 0.74, 0.8) - 0.010, cz), (rx * 0.96, 0.014, rz * 0.92), role=16, segs=18, rings=10)
         for i in range(-4, 5):
             dx = i * 0.026
             frac = min(0.95, abs(dx) / rx)
-            h = rz * 0.88 * sqrt(max(0.0, 1.0 - frac ** 2.6))
+            h = rz * 0.86 * sqrt(max(0.0, 1.0 - frac ** 2.6))
             px = cx + dx
-            py = -2.197 + 0.155 * (px / 0.76) ** 2
+            py = front_y(px / 0.74, 0.8) - 0.017
             make_tube(f"{side_name} kidney slat", [(px, py, cz - h), (px, py, cz + h)], 0.0032, role=3, sides=6)
 
-    # 5. Swept-Back E92 Angel-Eye Twin Halo-Ring Headlights
+    # 5. Swept-Back E92 Angel-Eye Twin Halo-Ring Headlights (mounted proud of bumper & sweeping onto front fender!)
     for s in (-1, 1):
         side_name = "L" if s > 0 else "R"
-        # Dark sculpted optic housing following nose-to-fender sweep
-        h_verts = [
-            (s * 0.355, -2.142, 0.565),
-            (s * 0.545, -2.092, 0.558),
-            (s * 0.725, -2.005, 0.578),
-            (s * 0.800, -1.895, 0.655),
-            (s * 0.735, -1.945, 0.685),
-            (s * 0.545, -2.055, 0.668),
-            (s * 0.365, -2.125, 0.652),
-        ]
-        make_mesh(f"{side_name} headlamp housing", h_verts, [(0, 1, 2, 3, 4, 5, 6)], role=14, smooth=False)
-        # Clear tinted outer headlamp glass slightly proud of housing
-        g_verts = [(x + s * 0.004, y - 0.012, z) for (x, y, z) in h_verts]
-        make_mesh(f"{side_name} headlamp lens", g_verts, [(0, 1, 2, 3, 4, 5, 6)], role=2, smooth=False)
-        # Twin Angel-Eye Halo Rings + Projectors
+        hl_cols = []
+        for u, y_s, z_bot, z_top in (
+            (0.46, -2.202, 0.525, 0.625),
+            (0.68, -2.186, 0.518, 0.635),
+            (0.88, -2.150, 0.535, 0.652),
+            (1.02, -2.060, 0.575, 0.678),
+            (1.06, -1.930, 0.628, 0.695),
+        ):
+            x = s * (0.76 * min(1.0, u))
+            if u > 0.95:
+                x = side_pt(y_s, 0.64, s)[0] + s * 0.010
+            hl_cols.append([(x, y_s, z_bot), (x, y_s, z_top)])
+        make_grid(f"{side_name} headlamp housing", hl_cols, role=14, thick=0.010, smooth=False)
+        gl_cols = [[(x + s * 0.004, y - 0.012, z) for (x, y, z) in col] for col in hl_cols]
+        make_grid(f"{side_name} headlamp lens", gl_cols, role=2, thick=0.004, smooth=False)
+
         for idx, (ax, ay, az, ar) in enumerate((
-            (0.455, -2.122, 0.612, 0.039),
-            (0.595, -2.068, 0.618, 0.043),
+            (0.445, -2.206, 0.578, 0.041),
+            (0.590, -2.182, 0.585, 0.045),
         )):
-            # Projector optic inside halo
-            make_ell(f"{side_name} projector {idx+1}", (s * ax, ay + 0.006, az), (ar * 0.75, 0.016, ar * 0.75), role=15, segs=14, rings=8)
-            # Crisp Angel-Eye halo ring (tilted to follow bumper sweep)
+            make_ell(f"{side_name} projector {idx+1}", (s * ax, ay + 0.004, az), (ar * 0.72, 0.012, ar * 0.72), role=15, segs=14, rings=8)
             ring_pts = []
             for a in seq(0.0, 2 * pi, 28 if lod == "near" else 16):
                 lx = ar * cos(a)
                 lz = ar * sin(a)
                 px = s * ax + lx
-                py = ay + (0.34 * s * lx)
+                py = ay - 0.004 + (0.24 * s * lx)
                 ring_pts.append((px, py, az + lz))
-            make_tube(f"{side_name} angel eye {idx+1}", ring_pts, 0.0042, role=8, sides=6, caps=False)
-        # Upper LED eyebrow + amber outer corner marker
+            make_tube(f"{side_name} angel eye {idx+1}", ring_pts, 0.0048, role=8, sides=6, caps=False)
         make_tube(
             f"{side_name} headlamp brow",
-            [(s * 0.375, -2.132, 0.652), (s * 0.560, -2.068, 0.668), (s * 0.750, -1.948, 0.678)],
-            0.0045, role=8, sides=6
+            [(s * 0.365, -2.208, 0.625), (s * 0.555, -2.188, 0.640), (s * 0.745, -2.130, 0.662), (side_pt(-1.95, 0.68, s)[0] + s * 0.012, -1.95, 0.688)],
+            0.0055, role=8, sides=6
         )
-        make_ell(f"{side_name} headlamp amber corner", (s * 0.745, -1.965, 0.630), (0.025, 0.042, 0.024), role=13, segs=10, rings=6)
+        make_ell(f"{side_name} headlamp amber corner", (side_pt(-2.03, 0.63, s)[0] + s * 0.008, -2.03, 0.630), (0.018, 0.048, 0.024), role=13, segs=10, rings=6)
 
     # 6. Rear Bumper, L-Shaped Tail Lights & Inboard Quad Exhaust
     w_r, sh_r, _d_r, sl_r = prof(2.429)
@@ -546,16 +543,15 @@ def build_body_shell(lod):
             role=3, thick=0.008
         )
         c_rows = []
-        for t in seq(0.0, 1.0, 8):
+        for t in seq(0.0, 1.0, 10):
             kink_y = 1.18 + 0.13 * sin(min(1.0, t / 0.42) * pi * 0.5) - 0.25 * (max(0.0, t - 0.35) / 0.65) ** 1.35
-            rear_y = 1.68 - 0.70 * t  # aligns with raked rear screen edge (1.68 at bottom -> 0.98 at top)
-            row = []
-            for u in seq(0.0, 1.0, 6):
-                y = kink_y + (rear_y - kink_y) * u
-                A, B = Vector(lower(y)), Vector(upper(y))
-                row.append(tuple(A.lerp(B, t)))
+            rear_y = 1.68 - 0.70 * t
+            A_k, B_k = Vector(lower(kink_y)), Vector(upper(kink_y))
+            P_front = A_k.lerp(B_k, t)
+            P_rear = Vector(cap_pt(rear_y, s)) if t > 0.0 else Vector(lower(rear_y))
+            row = [tuple(P_front.lerp(P_rear, u)) for u in seq(0.0, 1.0, 6)]
             c_rows.append(row)
-        make_grid(f"{side_name} C pillar", c_rows, role=1, thick=0.010)
+        make_grid(f"{side_name} C pillar", c_rows, role=1, thick=0.012)
 
         # Continuous Chrome Window Surround (role 6) tracing beltline -> A-pillar -> roof -> Hofmeister kink!
         chrome_loop = []
