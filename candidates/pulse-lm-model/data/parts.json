@@ -1,0 +1,738 @@
+{
+  "model": "PULSE LM",
+  "sourceCommit": "838c86229172f190d3126ad916d078ece1d4f618",
+  "blendFile": "pulse_lm_near.blend",
+  "glbFile": "pulse_lm_near.glb",
+  "near": {
+    "file": "car8.bin",
+    "vertices": 48072,
+    "triangles": 71964,
+    "indexType": "uint16",
+    "parts": [
+      {
+        "name": "body_aero_diffuser_endplates_m4",
+        "role": 4,
+        "group": 0,
+        "triangles": 108
+      },
+      {
+        "name": "body_canopy_glass_m2",
+        "role": 2,
+        "group": 0,
+        "triangles": 2404
+      },
+      {
+        "name": "body_canopy_window_frame_m4",
+        "role": 4,
+        "group": 0,
+        "triangles": 364
+      },
+      {
+        "name": "body_carbon_aero_m4",
+        "role": 4,
+        "group": 0,
+        "triangles": 14426
+      },
+      {
+        "name": "body_exhaust_bore_m16",
+        "role": 16,
+        "group": 0,
+        "triangles": 24
+      },
+      {
+        "name": "body_exhaust_tips_m6",
+        "role": 6,
+        "group": 0,
+        "triangles": 240
+      },
+      {
+        "name": "body_front_grille_metal_m7",
+        "role": 7,
+        "group": 0,
+        "triangles": 20
+      },
+      {
+        "name": "body_headlights_m8",
+        "role": 8,
+        "group": 0,
+        "triangles": 1188
+      },
+      {
+        "name": "body_license_plate_m28",
+        "role": 28,
+        "group": 0,
+        "triangles": 4,
+        "preservedFromBaseline": true
+      },
+      {
+        "name": "body_livery_white_m26",
+        "role": 26,
+        "group": 0,
+        "triangles": 1436
+      },
+      {
+        "name": "body_metal_trim_m6",
+        "role": 6,
+        "group": 0,
+        "triangles": 820
+      },
+      {
+        "name": "body_panel_shutlines_m5",
+        "role": 5,
+        "group": 0,
+        "triangles": 80
+      },
+      {
+        "name": "body_plate_bezel_m27",
+        "role": 27,
+        "group": 0,
+        "triangles": 210
+      },
+      {
+        "name": "body_plate_frame_m25",
+        "role": 25,
+        "group": 0,
+        "triangles": 260
+      },
+      {
+        "name": "body_rear_diffuser_trim_m19",
+        "role": 19,
+        "group": 0,
+        "triangles": 344
+      },
+      {
+        "name": "body_rubber_trim_m5",
+        "role": 5,
+        "group": 0,
+        "triangles": 2392
+      },
+      {
+        "name": "body_shell_paint_m1",
+        "role": 1,
+        "group": 0,
+        "triangles": 29024
+      },
+      {
+        "name": "body_taillights_m9",
+        "role": 9,
+        "group": 0,
+        "triangles": 1032
+      },
+      {
+        "name": "body_wheelwell_liner_m16",
+        "role": 16,
+        "group": 0,
+        "triangles": 1220
+      },
+      {
+        "name": "caliper_FL_hardware_m6",
+        "role": 6,
+        "group": 6,
+        "triangles": 36
+      },
+      {
+        "name": "caliper_FL_monoblock_m12",
+        "role": 12,
+        "group": 6,
+        "triangles": 240
+      },
+      {
+        "name": "caliper_FR_hardware_m6",
+        "role": 6,
+        "group": 5,
+        "triangles": 36
+      },
+      {
+        "name": "caliper_FR_monoblock_m12",
+        "role": 12,
+        "group": 5,
+        "triangles": 240
+      },
+      {
+        "name": "caliper_RL_hardware_m6",
+        "role": 6,
+        "group": 8,
+        "triangles": 36
+      },
+      {
+        "name": "caliper_RL_monoblock_m12",
+        "role": 12,
+        "group": 8,
+        "triangles": 240
+      },
+      {
+        "name": "caliper_RR_hardware_m6",
+        "role": 6,
+        "group": 7,
+        "triangles": 36
+      },
+      {
+        "name": "caliper_RR_monoblock_m12",
+        "role": 12,
+        "group": 7,
+        "triangles": 240
+      },
+      {
+        "name": "interior_bucket_seat_m5",
+        "role": 5,
+        "group": 0,
+        "triangles": 108
+      },
+      {
+        "name": "interior_dashboard_console_m4",
+        "role": 4,
+        "group": 0,
+        "triangles": 48
+      },
+      {
+        "name": "interior_monocoque_tub_m16",
+        "role": 16,
+        "group": 0,
+        "triangles": 48
+      },
+      {
+        "name": "interior_rollcage_m7",
+        "role": 7,
+        "group": 0,
+        "triangles": 252
+      },
+      {
+        "name": "interior_steering_wheel_m3",
+        "role": 3,
+        "group": 0,
+        "triangles": 64
+      },
+      {
+        "name": "lights_fia_rain_light_m9",
+        "role": 9,
+        "group": 0,
+        "triangles": 12
+      },
+      {
+        "name": "wheel_FL_barrel_hub_m3",
+        "role": 3,
+        "group": 2,
+        "triangles": 880
+      },
+      {
+        "name": "wheel_FL_brake_disc_m11",
+        "role": 11,
+        "group": 2,
+        "triangles": 288
+      },
+      {
+        "name": "wheel_FL_forged_spokes_m7",
+        "role": 7,
+        "group": 2,
+        "triangles": 432
+      },
+      {
+        "name": "wheel_FL_lip_hardware_m6",
+        "role": 6,
+        "group": 2,
+        "triangles": 632
+      },
+      {
+        "name": "wheel_FL_rotor_hat_m3",
+        "role": 3,
+        "group": 2,
+        "triangles": 192
+      },
+      {
+        "name": "wheel_FL_tire_sidewall_m5",
+        "role": 5,
+        "group": 2,
+        "triangles": 432
+      },
+      {
+        "name": "wheel_FL_tire_tread_m10",
+        "role": 10,
+        "group": 2,
+        "triangles": 827
+      },
+      {
+        "name": "wheel_FR_barrel_hub_m3",
+        "role": 3,
+        "group": 1,
+        "triangles": 880
+      },
+      {
+        "name": "wheel_FR_brake_disc_m11",
+        "role": 11,
+        "group": 1,
+        "triangles": 288
+      },
+      {
+        "name": "wheel_FR_forged_spokes_m7",
+        "role": 7,
+        "group": 1,
+        "triangles": 432
+      },
+      {
+        "name": "wheel_FR_lip_hardware_m6",
+        "role": 6,
+        "group": 1,
+        "triangles": 632
+      },
+      {
+        "name": "wheel_FR_rotor_hat_m3",
+        "role": 3,
+        "group": 1,
+        "triangles": 192
+      },
+      {
+        "name": "wheel_FR_tire_sidewall_m5",
+        "role": 5,
+        "group": 1,
+        "triangles": 432
+      },
+      {
+        "name": "wheel_FR_tire_tread_m10",
+        "role": 10,
+        "group": 1,
+        "triangles": 827
+      },
+      {
+        "name": "wheel_RL_barrel_hub_m3",
+        "role": 3,
+        "group": 4,
+        "triangles": 880
+      },
+      {
+        "name": "wheel_RL_brake_disc_m11",
+        "role": 11,
+        "group": 4,
+        "triangles": 288
+      },
+      {
+        "name": "wheel_RL_forged_spokes_m7",
+        "role": 7,
+        "group": 4,
+        "triangles": 432
+      },
+      {
+        "name": "wheel_RL_lip_hardware_m6",
+        "role": 6,
+        "group": 4,
+        "triangles": 632
+      },
+      {
+        "name": "wheel_RL_rotor_hat_m3",
+        "role": 3,
+        "group": 4,
+        "triangles": 192
+      },
+      {
+        "name": "wheel_RL_tire_sidewall_m5",
+        "role": 5,
+        "group": 4,
+        "triangles": 432
+      },
+      {
+        "name": "wheel_RL_tire_tread_m10",
+        "role": 10,
+        "group": 4,
+        "triangles": 827
+      },
+      {
+        "name": "wheel_RR_barrel_hub_m3",
+        "role": 3,
+        "group": 3,
+        "triangles": 880
+      },
+      {
+        "name": "wheel_RR_brake_disc_m11",
+        "role": 11,
+        "group": 3,
+        "triangles": 288
+      },
+      {
+        "name": "wheel_RR_forged_spokes_m7",
+        "role": 7,
+        "group": 3,
+        "triangles": 432
+      },
+      {
+        "name": "wheel_RR_lip_hardware_m6",
+        "role": 6,
+        "group": 3,
+        "triangles": 632
+      },
+      {
+        "name": "wheel_RR_rotor_hat_m3",
+        "role": 3,
+        "group": 3,
+        "triangles": 192
+      },
+      {
+        "name": "wheel_RR_tire_sidewall_m5",
+        "role": 5,
+        "group": 3,
+        "triangles": 432
+      },
+      {
+        "name": "wheel_RR_tire_tread_m10",
+        "role": 10,
+        "group": 3,
+        "triangles": 827
+      }
+    ]
+  },
+  "far": {
+    "file": "far8.bin",
+    "vertices": 16741,
+    "triangles": 25555,
+    "indexType": "uint16",
+    "parts": [
+      {
+        "name": "body_aero_diffuser_endplates_m4",
+        "role": 4,
+        "group": 0,
+        "triangles": 108
+      },
+      {
+        "name": "body_canopy_glass_m2",
+        "role": 2,
+        "group": 0,
+        "triangles": 1146
+      },
+      {
+        "name": "body_canopy_window_frame_m4",
+        "role": 4,
+        "group": 0,
+        "triangles": 260
+      },
+      {
+        "name": "body_carbon_aero_m4",
+        "role": 4,
+        "group": 0,
+        "triangles": 4724
+      },
+      {
+        "name": "body_exhaust_bore_m16",
+        "role": 16,
+        "group": 0,
+        "triangles": 24
+      },
+      {
+        "name": "body_exhaust_tips_m6",
+        "role": 6,
+        "group": 0,
+        "triangles": 144
+      },
+      {
+        "name": "body_headlights_m8",
+        "role": 8,
+        "group": 0,
+        "triangles": 158
+      },
+      {
+        "name": "body_license_plate_m28",
+        "role": 28,
+        "group": 0,
+        "triangles": 4,
+        "preservedFromBaseline": true
+      },
+      {
+        "name": "body_livery_white_m26",
+        "role": 26,
+        "group": 0,
+        "triangles": 74
+      },
+      {
+        "name": "body_metal_trim_m6",
+        "role": 6,
+        "group": 0,
+        "triangles": 135
+      },
+      {
+        "name": "body_plate_bezel_m27",
+        "role": 27,
+        "group": 0,
+        "triangles": 12
+      },
+      {
+        "name": "body_plate_frame_m25",
+        "role": 25,
+        "group": 0,
+        "triangles": 71
+      },
+      {
+        "name": "body_rear_diffuser_trim_m19",
+        "role": 19,
+        "group": 0,
+        "triangles": 170
+      },
+      {
+        "name": "body_rubber_trim_m5",
+        "role": 5,
+        "group": 0,
+        "triangles": 817
+      },
+      {
+        "name": "body_shell_paint_m1",
+        "role": 1,
+        "group": 0,
+        "triangles": 9689
+      },
+      {
+        "name": "body_taillights_m9",
+        "role": 9,
+        "group": 0,
+        "triangles": 139
+      },
+      {
+        "name": "body_wheelwell_liner_m16",
+        "role": 16,
+        "group": 0,
+        "triangles": 550
+      },
+      {
+        "name": "caliper_FL_hardware_m6",
+        "role": 6,
+        "group": 6,
+        "triangles": 36
+      },
+      {
+        "name": "caliper_FL_monoblock_m12",
+        "role": 12,
+        "group": 6,
+        "triangles": 108
+      },
+      {
+        "name": "caliper_FR_hardware_m6",
+        "role": 6,
+        "group": 5,
+        "triangles": 36
+      },
+      {
+        "name": "caliper_FR_monoblock_m12",
+        "role": 12,
+        "group": 5,
+        "triangles": 108
+      },
+      {
+        "name": "caliper_RL_hardware_m6",
+        "role": 6,
+        "group": 8,
+        "triangles": 36
+      },
+      {
+        "name": "caliper_RL_monoblock_m12",
+        "role": 12,
+        "group": 8,
+        "triangles": 108
+      },
+      {
+        "name": "caliper_RR_hardware_m6",
+        "role": 6,
+        "group": 7,
+        "triangles": 36
+      },
+      {
+        "name": "caliper_RR_monoblock_m12",
+        "role": 12,
+        "group": 7,
+        "triangles": 108
+      },
+      {
+        "name": "interior_bucket_seat_m5",
+        "role": 5,
+        "group": 0,
+        "triangles": 108
+      },
+      {
+        "name": "interior_dashboard_console_m4",
+        "role": 4,
+        "group": 0,
+        "triangles": 48
+      },
+      {
+        "name": "interior_monocoque_tub_m16",
+        "role": 16,
+        "group": 0,
+        "triangles": 48
+      },
+      {
+        "name": "interior_steering_wheel_m3",
+        "role": 3,
+        "group": 0,
+        "triangles": 64
+      },
+      {
+        "name": "lights_fia_rain_light_m9",
+        "role": 9,
+        "group": 0,
+        "triangles": 12
+      },
+      {
+        "name": "wheel_FL_barrel_hub_m3",
+        "role": 3,
+        "group": 2,
+        "triangles": 464
+      },
+      {
+        "name": "wheel_FL_brake_disc_m11",
+        "role": 11,
+        "group": 2,
+        "triangles": 144
+      },
+      {
+        "name": "wheel_FL_forged_spokes_m7",
+        "role": 7,
+        "group": 2,
+        "triangles": 216
+      },
+      {
+        "name": "wheel_FL_lip_hardware_m6",
+        "role": 6,
+        "group": 2,
+        "triangles": 328
+      },
+      {
+        "name": "wheel_FL_rotor_hat_m3",
+        "role": 3,
+        "group": 2,
+        "triangles": 96
+      },
+      {
+        "name": "wheel_FL_tire_sidewall_m5",
+        "role": 5,
+        "group": 2,
+        "triangles": 70
+      },
+      {
+        "name": "wheel_FL_tire_tread_m10",
+        "role": 10,
+        "group": 2,
+        "triangles": 296
+      },
+      {
+        "name": "wheel_FR_barrel_hub_m3",
+        "role": 3,
+        "group": 1,
+        "triangles": 464
+      },
+      {
+        "name": "wheel_FR_brake_disc_m11",
+        "role": 11,
+        "group": 1,
+        "triangles": 144
+      },
+      {
+        "name": "wheel_FR_forged_spokes_m7",
+        "role": 7,
+        "group": 1,
+        "triangles": 216
+      },
+      {
+        "name": "wheel_FR_lip_hardware_m6",
+        "role": 6,
+        "group": 1,
+        "triangles": 328
+      },
+      {
+        "name": "wheel_FR_rotor_hat_m3",
+        "role": 3,
+        "group": 1,
+        "triangles": 96
+      },
+      {
+        "name": "wheel_FR_tire_sidewall_m5",
+        "role": 5,
+        "group": 1,
+        "triangles": 70
+      },
+      {
+        "name": "wheel_FR_tire_tread_m10",
+        "role": 10,
+        "group": 1,
+        "triangles": 296
+      },
+      {
+        "name": "wheel_RL_barrel_hub_m3",
+        "role": 3,
+        "group": 4,
+        "triangles": 464
+      },
+      {
+        "name": "wheel_RL_brake_disc_m11",
+        "role": 11,
+        "group": 4,
+        "triangles": 144
+      },
+      {
+        "name": "wheel_RL_forged_spokes_m7",
+        "role": 7,
+        "group": 4,
+        "triangles": 216
+      },
+      {
+        "name": "wheel_RL_lip_hardware_m6",
+        "role": 6,
+        "group": 4,
+        "triangles": 328
+      },
+      {
+        "name": "wheel_RL_rotor_hat_m3",
+        "role": 3,
+        "group": 4,
+        "triangles": 96
+      },
+      {
+        "name": "wheel_RL_tire_sidewall_m5",
+        "role": 5,
+        "group": 4,
+        "triangles": 76
+      },
+      {
+        "name": "wheel_RL_tire_tread_m10",
+        "role": 10,
+        "group": 4,
+        "triangles": 299
+      },
+      {
+        "name": "wheel_RR_barrel_hub_m3",
+        "role": 3,
+        "group": 3,
+        "triangles": 464
+      },
+      {
+        "name": "wheel_RR_brake_disc_m11",
+        "role": 11,
+        "group": 3,
+        "triangles": 144
+      },
+      {
+        "name": "wheel_RR_forged_spokes_m7",
+        "role": 7,
+        "group": 3,
+        "triangles": 216
+      },
+      {
+        "name": "wheel_RR_lip_hardware_m6",
+        "role": 6,
+        "group": 3,
+        "triangles": 328
+      },
+      {
+        "name": "wheel_RR_rotor_hat_m3",
+        "role": 3,
+        "group": 3,
+        "triangles": 96
+      },
+      {
+        "name": "wheel_RR_tire_sidewall_m5",
+        "role": 5,
+        "group": 3,
+        "triangles": 76
+      },
+      {
+        "name": "wheel_RR_tire_tread_m10",
+        "role": 10,
+        "group": 3,
+        "triangles": 299
+      }
+    ]
+  }
+}
