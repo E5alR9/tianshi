@@ -23,13 +23,13 @@
 | 1. 可重跑 | 通過 | `bash candidates/p1/accept_p1.sh --min-check` 重建結果與交付檔逐位元相同。near SHA256 `05521ca72079174785a912558968016c0991796b99fb66f76ef4bd3250ea3312`；far SHA256 `6b278c63f23b3dc545f4f80f470f5837cf88bbeedf8b7314e3c4f61414492e03`。 |
 | 2. 格式 | 通過 | near：57,570 頂點、64,937 面、uint16；far：13,678 頂點、17,164 面、uint16。兩者 header `ax=(1.335,1.335,0.35)`、groups 0..8、車牌 role 28（8 頂點／4 面）、零法線 0、退化面 0、壞索引 0、車高未變、輪胎外徑對齊 header 350.0 mm。 |
 | role 12 規則 | 通過 | role 12 僅存在於固定卡鉗 groups 5–8（near 各 208/208/196/196 面；far 各 92 面）；旋轉輪組 groups 1–4 為 0 面（輪心維持 role 7）。 |
-| 7. 外觀對照與藍圖疊圖 | 通過 | `candidates/p1/renders/v1_before_after.png`（同鏡頭同光前後對照）與 `candidates/p1/renders/v1_blueprint_overlay.png`（側／前／後／頂四視圖，以地面線 Z=0 與軸距 2,670 mm 對位）。 |
+| 7. 外觀對照與藍圖疊圖 | 通過 | `candidates/p1/renders/v1_before_after.png`（同鏡頭同光前後對照）與 `/workspace/tianshi/private-handoff/p1/v1-appearance/v1_blueprint_overlay.png`（側／前／後／頂四視圖，以地面線 Z=0 與軸距 2,670 mm 對位）。 |
 | 8. 範圍 | 通過 | 僅修改 `candidates/p1/` 與 `PROGRESS.md`，僅推送 `candidate/p1-grok`；未動 main、gh-pages、共用物理或共用打包檔；`.blend`/`.glb` 未進公開 repo。 |
 | 3–6. 物理掃掠／實機 | 未驗收（依分工交由 Dot） | 完整轉向×懸吊掃掠、機械件動態干涉、輪拱間隙工程驗證、隔離車庫載入與截圖未於本階段重跑。 |
 
 ![前後對照](renders/v1_before_after.png)
 
-![四視圖藍圖疊圖](renders/v1_blueprint_overlay.png)
+![四視圖藍圖疊圖](/workspace/tianshi/private-handoff/p1/v1-appearance/v1_blueprint_overlay.png)
 
 **仍不像真車的地方（誠實列出）：**
 - 依硬性限制保留原車高（1,233 mm）與等徑輪胎（前後皆 350 mm），與真車手冊車高 1,188 mm 及前 19 吋／後 20 吋輪徑差仍有差距；四視圖藍圖疊圖中可見車頂略高、前輪略大、側裙略低，且模型為升起尾翼狀態（藍圖為收合狀態）。
@@ -419,3 +419,5 @@ bash candidates/p1/accept_p1.sh
 - 動態包絡以車輪相對車身垂直移動近似，未完整套用俯仰、側滾的位移、剛體外傾角、輪胎變形或車身凹陷。
 - 未測試自訂輪圈、多人模式或賽道實際行駛。
 - 真車輪拱間隙只有單張照片估算。
+
+> 授權更正（16:30）：藍圖疊圖含 the-blueprints.com 原圖，授權未確認，已從候選分支移除，改放私人交接目錄 `/workspace/tianshi/private-handoff/p1/v1-appearance/v1_blueprint_overlay.png`。先前 commit 13ac4c7 的歷史仍含此圖，是否清除歷史需另行決定（需 force-push，目前未做）。

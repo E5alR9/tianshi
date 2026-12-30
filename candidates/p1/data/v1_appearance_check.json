@@ -132,6 +132,6 @@
   },
   "renders": {
     "beforeAfter": "/workspace/tianshi/p1/candidates/p1/renders/v1_before_after.png",
-    "blueprintOverlay": "/workspace/tianshi/p1/candidates/p1/renders/v1_blueprint_overlay.png"
+    "blueprintOverlay": "/workspace/tianshi/private-handoff/p1/v1-appearance/v1_blueprint_overlay.png"
   }
 }
