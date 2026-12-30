@@ -55,7 +55,7 @@ const online=(()=>{
   lounge.open()
  }
  function practice(){
-  const worker=new SharedWorker('practice-worker.js?v=8bce64f8ce4848ca','tianshi-v5-8bce64f8ce4848ca'),port=worker.port;
+  const worker=new SharedWorker('practice-worker.js?v=868353b529b0da00','tianshi-v5-868353b529b0da00'),port=worker.port;
   const sock={worker,readyState:0,send:s=>port.postMessage(s),close(){port.close();this.readyState=3}};
   worker.onerror=()=>sock.onclose?.({code:4100});
   port.onmessage=({data})=>typeof data==='string'?sock.onmessage({data}):sock.onclose(data);
@@ -203,6 +203,9 @@ const online=(()=>{
  function beginOnlinePost(d,me){
   const s=sim;if(!s?.online||s.onlinePostFinish||me.finish==null)return;
   s.me.finish=me.finish;s.over=true;s.rank=me.rank;s.onlinePostFinish=true;s.postFinish=true;s.postElapsed=0;s.finishCamera=null;
+  // Anchor continuation at the live predicted position, not a newly wrapped
+  // snapshot. On a fresh reconnect there is no existing pose to preserve.
+  s.me.netDistance=s.aligned?s.laps*s.track.L+s.me.d:null;s.me.netPost=true;accum=0;
   if(!local){
    const stamp='tianshi.post-result.'+identity.code+'.'+d.round+'.'+identity.id;let recorded=false;
    try{recorded=sessionStorage.getItem(stamp)==='1';if(!recorded)sessionStorage.setItem(stamp,'1')}catch{}
@@ -248,7 +251,7 @@ const online=(()=>{
  function other(s,c,a,b,k,lead,dt,visibility,stamp,expiry){
   a=a||b;b=b||a;if(!b)return;
   const post=Array.isArray(b[33])&&b[33].length===33&&b[2]!=null;
-  if(post){a=Array.isArray(a[33])&&a[33].length===33?a[33]:b[33];b=b[33]}
+  if(post){a=Array.isArray(a[33])&&a[33].length===33?a[33]:a;b=b[33]}
   if(c.netStamp!=null&&stamp-c.netStamp>expiry){c.netDistance=null;c.netAlpha=0}
   c.netStamp=stamp;
   if(!visibility){c.netAlpha=0;c.netDistance=null;return}
@@ -258,7 +261,7 @@ const online=(()=>{
    const speed=mix(a[7],b[7],k),next=c.netDistance+speed*dt;
    dist=next+limit((dist-next)*(1-exp(-dt*18)),-max(.5,speed*.8)*dt,max(12,speed*.8)*dt)
   }
-  c.netDistance=dist=s.mode===3||post?dist:min(L,dist);
+  c.netDistance=dist=s.mode===3||post||s.onlinePostFinish?dist:min(L,dist);
   c.netAlpha=c.netAlpha===undefined?visibility:min(visibility,c.netAlpha+dt*6);
   if(s.mode===3||post||s.onlinePostFinish)dist=s.me.d+mod(dist-s.me.d+L/2,L)-L/2;
   c.d=dist;
@@ -271,18 +274,24 @@ const online=(()=>{
  const horizon=()=>limit(2*framePeriod+(latency||0)*.6+100,300,850);
  function sync(s,m,dt,at){
   const c=s.me,L=s.track.L;
+  // Modern official finish is handed off by the room status, never snapped
+  // onto a frozen legacy row or forced to zero velocity while it arrives.
+  if(room.postFinishVersion===1&&m[2]!=null)return;
   const window=horizon();
   if(s.aligned&&m[2]==null&&at-goal.ts>window)return;
   const age=limit((at-room.startAt)*.001-goal.elapsed,0,window*.001);
   const previous=buffer.at(-2),older=previous?.byId.get(identity.id);
   const gap=older?goal.elapsed-previous.elapsed:0;
   const accel=gap>.02&&gap<.65?limit((m[7]-older[7])/gap,-35,30):0;
-  const speed=max(0,m[7]+age*accel);
+  const contact=goal.contactVersion===1&&Array.isArray(goal.contacts)?goal.contacts.find(q=>q[0]===identity.id):null;
+  const recentContact=contact&&Number.isSafeInteger(contact[1])&&Number.isFinite(contact[2])&&Number.isFinite(contact[3])&&goal.elapsed-contact[3]>=-.02&&goal.elapsed-contact[3]<.65;
+  const freshContact=recentContact&&contact[1]!==c.netContactRevision;
+  const speed=max(0,m[7]+age*(recentContact?0:accel));
   const target=m[4]*L+m[5]+(m[2]!=null?0:age*(m[7]+speed)*.5);
   const error=target-(s.laps*L+c.d),hard=!s.aligned||m[2]!=null;
   const weight=hard?1:1-exp(-dt*9);
   const correction=hard?error:limit(weight*error,-max(.8,c.v*.60)*dt,max(8,c.v*.75)*dt);
-  const distance=limit(s.laps*L+c.d+correction,0,s.mode===3?Infinity:L);
+  const distance=limit(s.laps*L+c.d+correction,0,s.mode===3||room.postFinishVersion===1?Infinity:L);
   s.laps=s.mode===3?floor(distance/L):0;c.d=distance-s.laps*L;
   if(s.mode===3)s.km=distance/1000;
   if(hard){
@@ -290,7 +299,16 @@ const online=(()=>{
    c.gear=m[20];c.braking=!!m[17];interpolateChassis(c,m,m,1,0,0);
    s.followX=c.x;s.followH=c.y*.78+c.ramp*.70;s.aligned=true
   }else{
-   c.v=mix(c.v,speed,1-exp(-dt*5));
+   c.v=mix(c.v,speed,1-exp(-dt*(recentContact?18:5)));
+   if(recentContact){
+    // Authoritative collision velocity/angle only; position still reconciles
+    // through the existing bounded prediction correction (never teleport).
+    c.contactYawRate=contact[2];
+    if(freshContact){
+     c.netContactRevision=contact[1];c.v=m[7];c.lateral=m[22];c.slip=m[9];c.hit=max(c.hit||0,m[27]);
+     if(!c.netContactCue||at-c.netContactCue>280){sfx('tap');s.shake=max(s.shake||0,.09);c.netContactCue=at}
+    }else{const q=1-exp(-dt*14);c.lateral=mix(c.lateral,m[22],q);c.slip+=ang(m[9]-c.slip)*q;}
+   }
    const edge=s.track.width-1.25;
    const lateral=limit(m[6]+m[22]*age,-edge,edge);
    c.x+=limit((lateral-c.x)*weight,-16*dt,16*dt);
@@ -371,6 +389,7 @@ const online=(()=>{
  function frame(s,keys,delta){
   if(s.rigidRemote){rigidFrame(s,keys,delta);return}
   if(!room||!identity)return;
+  s.onlineContact=room.contactVersion===1;
   const at=now(),dt=min(.12,delta);
   const oldCount=s.count;
   s.count=limit((room.startAt-at)/1000,0,oldCount);
@@ -393,8 +412,14 @@ const online=(()=>{
    const predicted=!m||until||at-goal.ts>1350?{brake:true}:input;
    const cars=s.cars,rank=s.rank;s.cars=[s.me];s.rank=1;
    accum+=min(dt,max(0,(at-room.startAt)/1000));
-   while(accum>=1/120&&!s.over){step(s,predicted,1/120,name=>{if(name!=='win')sfx(name)});accum-=1/120}
-   // Hold the finish line while waiting for the official crossing.
+   while(accum>=1/120&&!s.over){
+    step(s,predicted,1/120,name=>{if(name!=='win')sfx(name)});
+    if(s.me.contactYawRate){s.me.contactYawRate*=exp(-3.5/120);if(abs(s.me.contactYawRate)<.001)s.me.contactYawRate=0;s.me.slip=limit(s.me.slip+s.me.contactYawRate/120,-1.15,1.15);}
+    accum-=1/120;
+    // Crossing predicted locally is visual only. Keep motion continuous until
+    // the server's immutable finish time arrives. No local result awarded.
+    if(s.over&&room.postFinishVersion===1){s.over=false;s.me.finish=null}
+   }
    if(s.over){s.over=false;s.me.finish=null;s.me.d=s.track.L;accum=0}
    s.cars=cars;s.rank=rank
   }
@@ -411,11 +436,20 @@ const online=(()=>{
   const weight=b.ts>a.ts?limit((renderAt-a.ts)/(b.ts-a.ts),0,1):1;
   const visibility=limit((expiry-(at-goal.ts))/160,0,1);
   const lead=limit((renderAt-b.ts)*.001,0,expiry*.001);
-  if(s.onlinePostFinish&&Array.isArray(m[33])){
-   const self=s.me;
-   if(!self.netPost){self.netDistance=null;self.netPost=true;self.d=mod(m[33][5],s.track.L)}
-   other(s,self,a.byId.get(self.pid),b.byId.get(self.pid),weight,lead,dt,1,goal.ts,expiry);
-   self.d=mod(self.d,s.track.L);s.followX=self.x;s.followH=self.y*.78+self.ramp*.70;
+  if(s.onlinePostFinish){
+   const self=s.me,finish=self.finish;
+   if(Array.isArray(m[33])&&m[33].length===33){
+    // The local car continues from its most recent prediction and follows
+    // the newest authoritative continuation, not rivals' delayed view time.
+    const prev=buffer.at(-2)?.byId.get(self.pid)||m;
+    other(s,self,prev,m,1,limit((at-goal.ts)*.001,0,.24),dt,1,goal.ts,expiry);
+   }else if(at-goal.ts<expiry){
+    // Old server / status-before-frame: coast visibly across the short gap.
+    const distance=max(0,self.v)*dt;self.d+=distance;
+    if(Number.isFinite(self.netDistance))self.netDistance+=distance;
+    self.spin+=distance/self.model.r;
+   }
+   self.finish=finish;s.followX=self.x;s.followH=self.y*.78+self.ramp*.70;
   }
   for(const c of s.cars)if(c.i)other(s,c,a.byId.get(c.pid),b.byId.get(c.pid),weight,lead,dt,visibility,goal.ts,expiry);
   if(!until)note(at-goal.ts>1700?'等待連線恢復…':s.over?'已完賽 · 等待其他車手 '+max(0,Math.ceil((room.endAt-at)/1000))+' 秒':'')

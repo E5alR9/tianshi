@@ -1828,11 +1828,14 @@ function visibleDrivers(s,cam){
  const m=s.me;
  if(cam.grid&&cam.shotMode?.startsWith('grid-')){
   const visible=countdownGridPoses(s).filter(v=>cam.view(v.p)[2]>-.5&&cam.view(v.p)[2]<210).sort((a,b)=>cam.view(b.p)[2]-cam.view(a.p)[2]);
-  if(s.online&&!s.rigid)return visible.filter(v=>{const c=v.c;if(c===m)return true;const lateral=(abs(c.x-m.x)-1.69)/.5,height=abs((c.y||0)+(c.ramp||0)-(m.y||0)-(m.ramp||0));const a=limit(max(lateral,(abs(c.d-m.d)-4.12)/1.05,(height-1.12)/.58),0,1)*(c.netAlpha??1);if(a<=0)return false;if(a<1)(cam.fades??=new Map()).set(c,a);return true}).map(v=>v.c);
+  if(s.online&&!s.rigid&&!s.onlineContact)return visible.filter(v=>{const c=v.c;if(c===m)return true;const lateral=(abs(c.x-m.x)-1.69)/.5,height=abs((c.y||0)+(c.ramp||0)-(m.y||0)-(m.ramp||0));const a=limit(max(lateral,(abs(c.d-m.d)-4.12)/1.05,(height-1.12)/.58),0,1)*(c.netAlpha??1);if(a<=0)return false;if(a<1)(cam.fades??=new Map()).set(c,a);return true}).map(v=>v.c);
   return visible.map(v=>v.c)
  }
  if(s.loadingScene)return s.cars.filter(c=>!c.dnf).sort((a,b)=>cam.view(b.phys?.origin||s.track.view(b.d,b.x))[2]-cam.view(a.phys?.origin||s.track.view(a.d,a.x))[2]);
  if(s.rigid)return s.cars.filter(c=>c===m||c.phys&&cam.view(c.phys.origin)[2]>-.5&&cam.view(c.phys.origin)[2]<210).sort((a,b)=>cam.view(b.phys.origin)[2]-cam.view(a.phys.origin)[2]);
+ // Contact-enabled authority uses physical occlusion, not the legacy
+ // proximity ghost fade. Only actual stale network samples may fade out.
+ if(s.online&&s.onlineContact)return s.cars.filter(c=>{if(c===m)return true;if(c.dnf)return false;const p=s.track.view(c.d,c.x,c.y+c.ramp+.009),z=cam.view(p)[2];if(z<=-.5||z>=230)return false;const alpha=c.netAlpha??1;if(alpha<=0)return false;if(alpha<1)(cam.fades??=new Map()).set(c,alpha);return true}).sort((a,b)=>cam.view(s.track.view(b.d,b.x,b.y+b.ramp))[2]-cam.view(s.track.view(a.d,a.x,a.y+a.ramp))[2]);
  if(s.onlinePostFinish||!s.online&&Number.isFinite(cam.sceneD))return s.cars.filter(c=>{const o=s.track.view(c.d,c.x,c.y+c.ramp+.009),z=cam.view(o)[2];return z>-.5&&z<230}).sort((a,b)=>cam.view(s.track.view(b.d,b.x))[2]-cam.view(s.track.view(a.d,a.x))[2]);
  if(!s.online)return s.cars.filter(c=>c===m||(c.d>m.d-(ready?3:1.15)&&c.d<m.d+198)).sort((a,b)=>b.d-a.d);
  const group=[m],near=cam.grid?cam.view(s.track.view(m.d,m.x))[2]:0;

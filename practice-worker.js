@@ -509,8 +509,99 @@ function step(sim,keys,dt,sfx=()=>{}){
  if(!sim.rundown&&me.finish!==null){sim.over=true;sfx('win')}
 }
 
-// Shared, deterministic race authority. Clients send controls, never telemetry
-// or elapsed times. Each driver has a separate simulation (non-contact racing).
+// Shared deterministic race authority. Client controls only; online cars now
+// share a mass-aware planar contact solver. Existing local physics untouched.
+// Existing stock physical hull envelope and mass, not independently measured OEM dimensions.
+const onlineContactSpecs=[[1450,2.376,1.176,1.2597,0.036],[1370,2.382,1.127,1.2511,0.018],[1720,2.4,1.172,1.339,0.012],[1545,2.4,1.226,1.187,0.06],[1335,2.136,1.1316,1.4519,0.072],[1665,2.412,1.157,1.289,0.084],[1270,2.25,1.0404,1.111,0.018],[1225,2.34,1.0302,1.257,0.12],[1045,2.46,1.1347,1.304,0.072],[1595,2.448,1.22,1.241,-0.024],[1740,2.352,1.1264,1.3719,0.036],[1062,1.986,0.9578,1.2398,-0.03],[1435,2.286,1.0829,1.2795,-0.018],[1540,2.25,1.0672,1.1659,0.018],[1541,2.22,1.0263,1.2957,0.012],[1725,2.4,1.1111,1.3973,-0.108],[1240,2.244,1.0335,1.1338,0.084],[1385,2.334,1.105,1.2117,0.054],[1920,2.466,1.1172,1.161,0.018],[1490,2.286,1.0737,1.234,0.042],[1290,2.49,1.225,1.3414,0.03],[1675,2.634,1.2738,1.1893,0.138],[1395,2.082,1.1755,1.6606,0.054],[1325,2.37,1.092,1.0493,-0.018],[1090,2.55,1.014,1.3627,0.138]];
+ // Planar constrained classic contact solver. Actual world oriented rectangles,
+ // full vertical overlap rejection, equal/opposite normal and friction impulses.
+ // The classic course has no reverse DOF; negative longitudinal momentum is
+ // absorbed by that existing constraint. Full unrestricted contacts need Rapier.
+ function onlineContactBody(p,r){
+  const s=p.s,c=p.finish!=null?p.post?.car:s?.me;if(!c||p.dnf||!s)return null;
+  const spec=onlineContactSpecs[c.model.i];if(!spec)return null;
+  const [mass,hl,hw,height,center]=spec,t=s.track,a=t.view(c.d,c.x,(c.y||0)+(c.ramp||0));
+  const yaw=a.h+c.slip,fx=Math.sin(yaw),fz=Math.cos(yaw),rx=fz,rz=-fx;
+  const rfx=Math.sin(a.h),rfz=Math.cos(a.h),rrx=rfz,rrz=-rfx;
+  const longitudinal=Math.sqrt(Math.max(0,c.v*c.v-c.lateral*c.lateral));
+  return {p,s,c,t,a,hl,hw,height,center,m:mass,im:1/mass,ii:3/(mass*(hl*hl+hw*hw)),x:a.x+fx*center,z:a.z+fz*center,y:a.y,fx,fz,rx,rz,rfx,rfz,rrx,rrz,
+   vx:rfx*longitudinal+rrx*c.lateral,vz:rfz*longitudinal+rrz*c.lateral,w:c.contactYawRate||0,dx:0,dz:0,changed:false};
+ }
+ const onlineDot=(ax,az,bx,bz)=>ax*bx+az*bz;
+ function onlineContactGeometry(a,b){
+  if(a.y>b.y+b.height||b.y>a.y+a.height)return null;
+  const ax=a.x+a.dx,az=a.z+a.dz,bx=b.x+b.dx,bz=b.z+b.dz,dx=bx-ax,dz=bz-az;
+  if(dx*dx+dz*dz>(Math.hypot(a.hl,a.hw)+Math.hypot(b.hl,b.hw))**2)return null;
+  let pen=Infinity,nx=0,nz=0;
+  for(const [x,z] of [[a.fx,a.fz],[a.rx,a.rz],[b.fx,b.fz],[b.rx,b.rz]]){
+   const ra=a.hl*Math.abs(onlineDot(x,z,a.fx,a.fz))+a.hw*Math.abs(onlineDot(x,z,a.rx,a.rz));
+   const rb=b.hl*Math.abs(onlineDot(x,z,b.fx,b.fz))+b.hw*Math.abs(onlineDot(x,z,b.rx,b.rz));
+   const dist=onlineDot(dx,dz,x,z),over=ra+rb-Math.abs(dist);if(over<=0)return null;
+   if(over<pen){pen=over;nx=x*(dist<0?-1:1);nz=z*(dist<0?-1:1)}
+  }
+  // Clip A against B's four support planes. Centroid of overlap is a bounded
+  // contact location, unlike applying a scripted yaw at the center of the car.
+  let polygon=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>[ax+u*a.hl*a.fx+v*a.hw*a.rx,az+u*a.hl*a.fz+v*a.hw*a.rz]);
+  for(const [px,pz,extent] of [[b.fx,b.fz,b.hl],[-b.fx,-b.fz,b.hl],[b.rx,b.rz,b.hw],[-b.rx,-b.rz,b.hw]]){
+   const next=[];for(let i=0;i<polygon.length;i++){
+    const q=polygon[i],r=polygon[(i+1)%polygon.length],u=onlineDot(q[0]-bx,q[1]-bz,px,pz)-extent,v=onlineDot(r[0]-bx,r[1]-bz,px,pz)-extent;
+    if(u<=0)next.push(q);if((u<0&&v>0)||(u>0&&v<0)){const f=u/(u-v);next.push([q[0]+(r[0]-q[0])*f,q[1]+(r[1]-q[1])*f]);}
+   }polygon=next;if(!polygon.length)return null
+  }
+  const cx=polygon.reduce((sum,v)=>sum+v[0],0)/polygon.length,cz=polygon.reduce((sum,v)=>sum+v[1],0)/polygon.length;
+  return {nx,nz,pen,cx,cz};
+ }
+ function onlineImpulse(a,b,contact){
+  const {nx,nz,cx,cz,pen}=contact,ax=cx-a.x-a.dx,az=cz-a.z-a.dz,bx=cx-b.x-b.dx,bz=cz-b.z-b.dz;
+  const relative=()=>[b.vx+b.w*bz-a.vx-a.w*az,b.vz-b.w*bx-a.vz+a.w*ax];
+  const apply=(x,z,j)=>{a.vx-=x*j*a.im;a.vz-=z*j*a.im;a.w-=j*(az*x-ax*z)*a.ii;b.vx+=x*j*b.im;b.vz+=z*j*b.im;b.w+=j*(bz*x-bx*z)*b.ii};
+  const effective=(x,z)=>a.im+b.im+(az*x-ax*z)**2*a.ii+(bz*x-bx*z)**2*b.ii;
+  const v=relative(),vn=onlineDot(v[0],v[1],nx,nz);let j=0;
+  if(vn<0){j=-(1+(vn< -1.2?.12:0))*vn/effective(nx,nz);apply(nx,nz,j);
+   const tx=nz,tz=-nx,t=relative(),jt=Math.max(-j*.27,Math.min(j*.27,-onlineDot(t[0],t[1],tx,tz)/effective(tx,tz)));apply(tx,tz,jt);
+  }
+  // Small mass-weighted separation of pre-existing overlap. Per tick bounded
+  // to 12cm per vehicle total even when several neighbors touch.
+  const correction=Math.min(.12,Math.max(0,pen-.012)*.48),sum=a.im+b.im;
+  const move=(q,x,z)=>{q.dx+=x;q.dz+=z;const len=Math.hypot(q.dx,q.dz);if(len>.12){q.dx*=.12/len;q.dz*=.12/len}};
+  move(a,-nx*correction*a.im/sum,-nz*correction*a.im/sum);move(b,nx*correction*b.im/sum,nz*correction*b.im/sum);
+  a.changed=b.changed=true;
+  if(j>0){a.impulse=(a.impulse||0)+j;b.impulse=(b.impulse||0)+j}
+  return j;
+ }
+ function onlineContactStep(r,dt){
+  // Body yaw changes only from angular integration following actual contact
+  // torque. Existing classic tyre steering supplies natural damping.
+  for(const p of r.players){const c=p.finish!=null?p.post?.car:p.s?.me;if(!c||!c.contactYawRate)continue;
+   c.contactYawRate*=Math.exp(-dt*3.5);if(Math.abs(c.contactYawRate)<.001)c.contactYawRate=0;
+   c.slip=Math.max(-1.15,Math.min(1.15,c.slip+c.contactYawRate*dt));
+  }
+  const bodies=r.players.map(p=>onlineContactBody(p,r)).filter(Boolean);
+  // Sequential impulses allow contact chains (e.g. eight cars merging).
+  // Recompute contact geometry from the bounded positional corrections.
+  for(let iteration=0;iteration<6;iteration++){
+   let touched=false;
+   for(let i=0;i<bodies.length;i++)for(let j=i+1;j<bodies.length;j++){
+    const a=bodies[i],b=bodies[j],hit=onlineContactGeometry(a,b);if(hit){onlineImpulse(a,b,hit);touched=true}
+   }
+   if(!touched)break;
+  }
+  for(const b of bodies)if(b.changed){
+   const {c,t,s,p}=b;
+   const forward=Math.max(0,onlineDot(b.vx,b.vz,b.rfx,b.rfz)),lateral=onlineDot(b.vx,b.vz,b.rrx,b.rrz);
+   c.v=Math.hypot(forward,lateral);c.lateral=lateral;c.contactYawRate=Math.max(-6,Math.min(6,b.w));
+   // Projection onto actual local road basis, not remote car placement. Never
+   // jump to another road segment or award distance/nitro from correction.
+   const dx=onlineDot(b.dx,b.dz,b.rrx,b.rrz),dd=onlineDot(b.dx,b.dz,b.rfx,b.rfz)/Math.max(.8,Math.min(1.2,1-c.x*b.a.k));
+   c.x=Math.max(-t.width+1.25,Math.min(t.width-1.25,c.x+dx));
+   if(p.finish!=null&&p.post||s.mode===3)c.d=((c.d+dd)%t.L+t.L)%t.L;
+   else c.d=Math.max(0,c.d+dd);
+   if((b.impulse||0)/b.m>1.0){
+    c.hit=Math.max(c.hit||0,.36);c.contactRevision=(c.contactRevision||0)+1;c.contactStamp=p.finish!=null?p.post?.elapsed??s.elapsed:s.elapsed;
+   }
+  }
+ }
+
 function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
  const rooms=new Map(),peers=new Map(),records=tracks.map(()=>[]);
  const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -540,7 +631,7 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
  const tell=(r,data)=>{const raw=JSON.stringify(data);for(const p of r.players)if(p.w)try{p.w.send(raw)}catch{}};
  function status(r){
   return {t:'room',ts:now(),code:r.code,mode:r.mode,track:r.track,quick:r.quick,host:r.host,phase:r.phase,
-   queueAt:r.queueAt,startAt:r.startAt,round:r.round,endAt:r.endAt,environmentVersion:1,environmentCompatible:compatible(r),environmentOptions:r.quick?randomOptions():(environmentOptions(r.environmentOptions)||randomOptions()),raceEnvironment:r.raceEnvironment??null,loadingVersion:1,loadingCompatible:loadCompatible(r),postFinishVersion:1,loadingDeadline:r.loadingDeadline||0,loadingError:r.loadingError||null,leaders:r.phase==='results'&&!r.mode?records[r.track]:[],
+   queueAt:r.queueAt,startAt:r.startAt,round:r.round,endAt:r.endAt,environmentVersion:1,environmentCompatible:compatible(r),environmentOptions:r.quick?randomOptions():(environmentOptions(r.environmentOptions)||randomOptions()),raceEnvironment:r.raceEnvironment??null,loadingVersion:1,loadingCompatible:loadCompatible(r),postFinishVersion:1,contactVersion:1,loadingDeadline:r.loadingDeadline||0,loadingError:r.loadingError||null,leaders:r.phase==='results'&&!r.mode?records[r.track]:[],
    players:r.players.map(p=>({id:p.id,livery:p.look,online:!!p.w,manual:p.manual,ready:p.ready,loaded:!!p.loaded,slot:p.slot,dnf:p.dnf,finish:p.finish,rank:p.rank,pingMs:p.w&&Number.isInteger(p.pingMs)?p.pingMs:null,pingAt:p.w&&p.pingAt||0}))}
  }
  function announce(r){tell(r,status(r))}
@@ -672,11 +763,13 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
   if(a.t==='leave'){detach(w,true);try{w.close(1000,'LEFT')}catch{};return}
   if(a.t==='ping'&&Number.isFinite(a.at)){
    send(w,{t:'pong',at:a.at,ts:at});
-   if(!storage?.manualFrames&&c.pingProtocol&&(!c.probeAt||at-c.probeAt>=5000)){c.probeAt=at;c.probe=crypto.randomUUID();send(w,{t:'pingProbe',nonce:c.probe});}
    return
   }
   if(a.t==='pingEcho'){
-   if(!storage?.manualFrames&&c.probe&&a.nonce===c.probe){c.probe=null;const ms=at-c.probeAt;if(ms>=0&&ms<=10000){p.pingMs=Math.round(ms);p.pingAt=at;announce(r)}}
+   if(!storage?.manualFrames&&c.pingProtocol&&c.probes&&c.probes.has(a.nonce)){
+    const sent=c.probes.get(a.nonce);c.probes.delete(a.nonce);const ms=at-sent;
+    if(ms>=0&&ms<=10000&&sent>(c.pingAccepted??-Infinity)){c.pingAccepted=sent;p.pingMs=Math.round(ms);p.pingAt=at;announce(r)}
+   }
    return
   }
   if(a.t==='drive'){
@@ -717,15 +810,24 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
  // The finished race state remains frozen forever. Post-cruise is separate,
  // follows the same classic step() with real dt and driver-independent lane assist.
  // A legacy frame preserves all original 33 columns; modern clients read index33.
+ function seedPost(p){
+  if(!p.s||p.finish==null||p.dnf||p.post)return;
+  const frozen=p.s,L=frozen.track.L,car={...frozen.me,finish:null};
+  // The exact crossing pose, velocity, steering, wheel spin and boost tail
+  // are carried to the separate continuation. Frozen race row stays intact.
+  car.d=mod(car.d,L);
+  p.post={car,laps:Math.max(1,floor(frozen.me.d/L)),elapsed:0,entrySteer:car.steering,entryThrottle:!frozen.manual||!!p.keys?.throttle||!!p.keys?.nitro};
+ }
  function stepPost(p){
   if(!p.s||p.finish==null||p.dnf)return;
-  const frozen=p.s,L=frozen.track.L;
-  if(!p.post){const car={...frozen.me,finish:null,burst:0,turbo:0,firing:false,drift:0,sliding:0};car.d=mod(car.d,L);p.post={car,laps:Math.max(1,floor(frozen.me.d/L)),elapsed:0};}
-  const q=p.post,c=q.car;c.model=frozen.me.model;
+  seedPost(p);
+  const frozen=p.s,q=p.post,c=q.car;c.model=frozen.me.model;
   const live={...frozen,me:c,cars:[c],mode:3,over:false,manual:true,count:0,rundown:false,elapsed:q.elapsed,laps:q.laps,points:0,combo:0,streak:0,nitro:0};
-  const lane=limit(c.x*.29+c.lateral*.055,-1,1);
+  const lane=limit(c.x*.29+c.lateral*.055,-1,1),blend=limit(q.elapsed/.65,0,1);
   const cruiseSpeed=min(28,c.model.speed/3.6*.48);
-  step(live,{axis:-lane,throttle:c.v<cruiseSpeed,brake:c.v>cruiseSpeed+8},dt);
+  // Ease into lane following and coast with the ordinary drivetrain, not
+  // an instantaneous full-brake command when crossing at racing speed.
+  step(live,{axis:mix(q.entrySteer??c.steering,-lane,blend),throttle:q.elapsed<.35&&q.entryThrottle||c.v<cruiseSpeed,brake:false},dt);
   q.elapsed=live.elapsed;q.laps=live.laps;c.finish=null;
  }
  function row(p,s,c,lap=s.laps){
@@ -733,7 +835,7 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
  }
  function frame(r){
   const post=postEnabled(r);
-  return {t:'frame',ts:now(),round:r.round,elapsed:r.steps*dt,endAt:r.endAt,cars:r.players.map(p=>{
+  return {t:'frame',ts:now(),round:r.round,elapsed:r.steps*dt,endAt:r.endAt,contactVersion:1,contacts:r.players.flatMap(p=>{const c=p.finish!=null?p.post?.car:p.s?.me;return c?.contactRevision?[[p.id,c.contactRevision,round3(c.contactYawRate||0),round3(c.contactStamp)]]:[]}),cars:r.players.map(p=>{
    const s=p.s,c=s.me,base=row(p,s,c);
    if(post&&p.post)base.push(row(p,s,p.post.car,p.post.laps));
    return base
@@ -747,16 +849,27 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
  function run(r,t){
   let changed=false;
   const until=min(r.steps+60,max(0,floor((t-r.startAt)/1000/dt)));
-  for(let i=r.steps;i<until;i++)for(const p of r.players){
+  for(let i=r.steps;i<until;i++){
+   for(const p of r.players){
    if(p.dnf)continue;
    if(p.finish!=null){if(postEnabled(r))stepPost(p);continue;}
    const idle=!p.w||t-p.lastInput>1350;
    step(p.s,idle?{brake:true}:p.keys,dt);
-   if(p.s.me.finish!==null){
-    p.finish=round3(p.s.me.finish);changed=true;
+   }
+   onlineContactStep(r,dt);
+   for(const p of r.players){
+    if(p.dnf||p.finish!=null)continue;
+    const s=p.s,c=s.me;
+    // Collision correction can move a just-crossed body back before the line.
+    // Record only after actual per-tick positions have been resolved.
+    if(c.finish!=null&&c.d<s.track.L){c.finish=null;s.over=false}
+    if(c.finish==null&&s.mode!==3&&c.d>=s.track.L){c.finish=s.elapsed;s.over=true}
+    if(c.finish!==null){
+    p.finish=round3(c.finish);changed=true;if(postEnabled(r))seedPost(p);
     const board=records[r.track];
     board.push({plate:p.look.plate,time:p.finish,model:p.look.model});board.sort((a,b)=>a.time-b.time);if(board.length>10)board.pop();
     r.endAt=min(r.endAt,t+30000)
+    }
    }
   }
   r.steps=until;
@@ -770,6 +883,13 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
  function tick(){
   const t=now();
   for(const [w,c] of peers)if(t-c.last>(c.p?16000:6500)){detach(w);try{w.close(4002,'IDLE')}catch{}}
+  if(!storage?.manualFrames)for(const [w,c] of peers){
+   if(!c.p||!c.pingProtocol||t<(c.nextProbe??0))continue;
+   c.nextProbe=t+1000;const probes=c.probes??=new Map();
+   for(const [nonce,sent] of probes)if(t-sent>10000)probes.delete(nonce);
+   while(probes.size>=12)probes.delete(probes.keys().next().value);
+   const nonce=crypto.randomUUID();probes.set(nonce,t);send(w,{t:'pingProbe',nonce});
+  }
   for(const r of rooms.values()){
    if(t-r.born>3600000||r.phase==='results'&&t-r.done>180000){
     rooms.delete(r.code);for(const p of r.players)if(p.w){peers.delete(p.w);try{p.w.close(4004,'EXPIRED')}catch{}}
@@ -785,7 +905,7 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
    }
    if(r.queueAt&&r.queueAt<=t&&r.phase==='lobby')begin(r);
    if(r.phase==='race')run(r,t);
-   else if(postRunning(r)){const from=r.postAt??r.done??t,n=Math.min(60,Math.max(0,floor((t-from)/1000/dt)));for(let i=0;i<n;i++)for(const p of r.players)if(p.finish!=null&&!p.dnf)stepPost(p);r.postAt=from+n*dt*1000;if(t-r.postAt>500)r.postAt=t;if(n&&!storage?.manualFrames)tell(r,frame(r));}
+   else if(postRunning(r)){const from=r.postAt??r.done??t,n=Math.min(60,Math.max(0,floor((t-from)/1000/dt)));for(let i=0;i<n;i++){for(const p of r.players)if(p.finish!=null&&!p.dnf)stepPost(p);onlineContactStep(r,dt);}r.postAt=from+n*dt*1000;if(t-r.postAt>500)r.postAt=t;if(n&&!storage?.manualFrames)tell(r,frame(r));}
   }
  }
  // Optional access for the D1 adapter to persist one authoritative room.
