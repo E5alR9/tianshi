@@ -58,3 +58,5 @@ bash accept_baseline.sh
 ~~~bash
 /usr/bin/python3 tools/inventory_repo.py
 ~~~
+
+備註：本輪進行期間，遠端 main 已由其他工作者更新至 6f4e82f（新增 BMW M3 E30）。本基線仍以 7104ab9 為準，未合併；整合前應重新核對現有車隊 ID 與打包位置。
