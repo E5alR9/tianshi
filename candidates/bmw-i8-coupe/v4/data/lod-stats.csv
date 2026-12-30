@@ -1,0 +1,4 @@
+lod,vertices,triangles,index_type,bytes,zero_normals,degenerate_tris,bad_indices,role12_caliper_tris,role12_rot_tris,reg_verts,reg_tris,sha256
+near,51741,75154,uint16,1071836,0,0,0,560,0,8,4,a57a0cb99c2641d6080da408d85d5e268f1768a5fa88800162a28816fe7f4d50
+mid,38074,49866,uint16,756104,0,0,0,432,0,8,4,4ba5bf7131593397bdb6ed6ad641f694c8383ffeff77347b605e83e1b0940531
+far,27124,36246,uint16,542984,0,0,0,304,0,8,4,d2f5d9d0fa578059a83e06ac453f8e5571da1deb5b756b2abf21441e4bd2a419
