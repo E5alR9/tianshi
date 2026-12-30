@@ -2,7 +2,22 @@
 
 - 工作目錄：`/workspace/tianshi/bmw-m4/git-wt`
 - 分支：`candidate/bmw-m4-grok`（只改動 `candidates/bmw-m4-g82/`，不動 `main`／`gh-pages`／共用檔）
-- 最新完成里程碑：**v7**（內裝與細節大段，原廠版與寬體版皆已完成建置、精簡驗收、6 視角前後對照圖目視複核與私人原檔交接包）
+- 最新完成里程碑：**v8**（減面與輪圈、內裝修正；原廠版與寬體版皆已建置、精簡驗收、對照圖逐張目視複核，私人原檔交接包已備妥）
+
+## v8 完成重點（對照基準 v7 fac097d）
+1. **減面**：只減看不到的幾何（輪拱內襯與內側、底盤護板、輪胎內側環向與胎紋、煞車碟、卡鉗、內裝地板／隔板／內襯／門板／柱內側）。near 叢集格距維持 0.024 m，未拆檔，索引維持 uint16。原廠版 near 61,517 → 54,440（餘量 11,095）；寬體版 near 64,766 → 57,412（餘量 8,123），皆 ≤ 62,535。逐物件表見各版 REPORT.md。
+2. **原廠輪圈 826M**：原廠版改為 5 組 Y、共 10 根粗輻，亮銀倒角邊（role 6）加黑色輻面（role 3）；寬體版輪圈未改。
+3. **坐墊與靠墊**：同光源色票比較後選最黑的 role 3 亮黑飾條（俯視亮度 0.5631，v7 的 role 5 為 0.7638）。
+4. **排檔桿**：縮小為短桿比例，桿頂約在中控台上方 59 mm。
+5. **儀表板後方漏漆**：兩端與擋風玻璃底部補黑色封板；駕駛座視角的車漆色像素原廠版 2,766 → 4。
+- 碳纖斜紋、按鍵字樣、頭燈外罩本段不做。arch(y) 未變。旋轉件 group 1..4 無 role 12/9/13。
+- 報告、驗收腳本、數據與對照圖（左 v7、右 v8）在 v8/stock/、v8/widebody/。
+- 私人原檔在 /workspace/tianshi/private-handoff/bmw-m4-g82/v8/，待 Grok Bot 上傳轉交 Dot。
+
+## v8 未完成處
+- 第 3–6 項：改由 Dot 負責、未驗收。
+- 頭燈外罩、碳纖斜紋、按鍵字樣依指示留待後續。
+- 坐墊 role 3 的判定來自 Blender 預覽；遊戲著色器內 role 5／16 基礎色較暗，需 Dot 在遊戲內確認。
 
 ## v7 完成重點（對照基準 v6 `3152f72`）
 1. **座艙內側零車身漆外露**：完整補齊左右門板內飾（扶手、碳纖飾條、金屬門把、防刮門檻）、A/B/C 柱內飾板、車頂內襯、地毯與前後隔板；駕駛座與副駕兩側對照圖皆確認零車身漆外露。
@@ -24,6 +39,6 @@
 ## 續跑方式
 ```bash
 cd /workspace/tianshi/bmw-m4/git-wt
-OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 nice -n 19 /home/box/.local/bin/blender -b -t 2 --python-exit-code 1 --python candidates/bmw-m4-g82/v7/tools/build_m4_v7.py -- stock
-OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 nice -n 19 /home/box/.local/bin/blender -b -t 2 --python-exit-code 1 --python candidates/bmw-m4-g82/v7/tools/build_m4_v7.py -- widebody
+OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 nice -n 19 /home/box/.local/bin/blender -b -t 2 --python-exit-code 1 --python candidates/bmw-m4-g82/v8/tools/build_m4_v8.py -- stock
+OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 nice -n 19 /home/box/.local/bin/blender -b -t 2 --python-exit-code 1 --python candidates/bmw-m4-g82/v8/tools/build_m4_v8.py -- widebody
 ```

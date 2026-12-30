@@ -124,7 +124,7 @@ import ast, re
 def func_ast(path,name):
     tree=ast.parse(path.read_text())
     return ast.dump(next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name==name),include_attributes=False)
-arch_same=func_ast(TOOLS/'build_m4_v8.py','arch')==func_ast(before_dir/'tools/build_m4_v6.py','arch')
+arch_same=func_ast(TOOLS/'build_m4_v8.py','arch')==func_ast(before_dir/'tools/build_m4_v7.py','arch')
 
 extra_checks={'archFunctionUnchanged':arch_same}
 for lod,q in [('near',qa_near),('far',qa_far)]:

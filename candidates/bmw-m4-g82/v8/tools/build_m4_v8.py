@@ -634,9 +634,9 @@ for sg in [-1, 1]:
             pts.append((sg * (x + .0015), y, z))
         B.tube(pts, .0055, 1, 8)
         B.grid(lambda u, v: (sg * (abs(side(y := yc + ry * cos(pi * u), 0, sg)[0]) - .054 * v),
-                             y, r + rz * sin(pi * u) + .018 * v), 72, 6, 3, (0, 0, -1))
+                             y, r + rz * sin(pi * u) + .018 * v), 40, 3, 3, (0, 0, -1))
         B.grid(lambda u, v: (sg * inside, y := yc + (2 * u - 1) * .51,
-                             .152 + (min(.88, topline(y, inside) - .046) - .152) * v), 36, 24, 3, (sg, 0, 0))
+                             .152 + (min(.88, topline(y, inside) - .046) - .152) * v), 20, 10, 3, (sg, 0, 0))
         if WIDE:
             def over(u, v):
                 y = yc + ry * cos(pi * u) + .018 * cos(pi * u) * v
@@ -771,11 +771,11 @@ I = Builder()
 
 # 3A. Full Interior Cabin Liner (eliminates ALL exposed body paint on doors, sills, A/B/C pillars, roof & floor)
 # Floor carpet + front footwell firewall + rear trunk bulkhead
-I.grid(lambda u, v: ((2 * u - 1) * .72, -.62 + 2.02 * v, .218), 12, 16, 19, (0, 0, 1), False)
-I.grid(lambda u, v: ((2 * u - 1) * .70, -.615, .218 + .56 * v), 10, 8, 19, (0, 1, 0), False)
-I.grid(lambda u, v: ((2 * u - 1) * .66, 1.42, .218 + .72 * v), 10, 8, 19, (0, -1, 0), False)
+I.grid(lambda u, v: ((2 * u - 1) * .72, -.62 + 2.02 * v, .218), 6, 8, 19, (0, 0, 1), False)
+I.grid(lambda u, v: ((2 * u - 1) * .70, -.615, .218 + .56 * v), 5, 4, 19, (0, 1, 0), False)
+I.grid(lambda u, v: ((2 * u - 1) * .66, 1.42, .218 + .72 * v), 5, 4, 19, (0, -1, 0), False)
 # Roof anthracite headliner (offset 14 mm below carbon roof)
-I.grid(lambda u, v: (upperX(y := -.03 + .80 * u) * (s_ := (2 * v - 1) * .97), y, roofZ(y, s_) - .015), 18, 16, 5, (0, 0, -1), True)
+I.grid(lambda u, v: (upperX(y := -.03 + .80 * u) * (s_ := (2 * v - 1) * .97), y, roofZ(y, s_) - .015), 10, 8, 5, (0, 0, -1), True)
 
 for sg in [-1, 1]:
     # Inner door cards & rear quarter interior panels covering y = -0.64..1.44, z = 0.21..beltZ(y)
@@ -789,13 +789,13 @@ for sg in [-1, 1]:
         inset = .030 + .018 * sin(pi * v)
         x = lowerX(y) - inset
         return (sg * x, y, z)
-    I.grid(door_inner, 28, 10, 5, (-sg, 0, 0), True)
+    I.grid(door_inner, 18, 7, 5, (-sg, 0, 0), True)
     # Top windowsill cap sealing the gap between inner door card and outer window glass (hides painted belt ledge!)
     I.grid(lambda u, v: (
         sg * (lowerX(y := -.64 + 2.08 * u) - .032 + .046 * v),
         y,
         beltZ(y) - .002 + .006 * v
-    ), 26, 3, 3, (0, 0, 1), False)
+    ), 16, 2, 3, (0, 0, 1), False)
     # Sculpted inner door armrest + carbon fiber door trim inlay + metallic door handle + speaker grille
     I.prism([(sg * (lowerX(-.36) - .085), -.36, .635), (sg * (lowerX(-.36) - .030), -.36, .635),
              (sg * (lowerX(.52) - .030), .52, .650), (sg * (lowerX(.52) - .085), .52, .650)], (0, 0, 1), .048, 5)
@@ -812,8 +812,8 @@ for sg in [-1, 1]:
         cx_, cy_, cz_ = cabin(y, t)
         return (cx_ - sg * .018, cy_, cz_ - .008)
     for y0, y1 in [(-.68, -.470), (.300, .365)]:
-        I.grid(lambda u, v, a=y0, b=y1: cabin_in(a + (b - a) * u, v), 8, 12, 5, (-sg, 0, 0), True)
-    I.grid(lambda u, v: cabin_in(y_kink(v) + (1.52 - y_kink(v)) * u, v), 10, 12, 5, (-sg, 0, 0), True)
+        I.grid(lambda u, v, a=y0, b=y1: cabin_in(a + (b - a) * u, v), 5, 7, 5, (-sg, 0, 0), True)
+    I.grid(lambda u, v: cabin_in(y_kink(v) + (1.52 - y_kink(v)) * u, v), 6, 7, 5, (-sg, 0, 0), True)
     # Windshield inner A-pillar header bar
     I.tube([cabin_in(-.62 + .60 * u, .97) for u in np.linspace(0, 1, 14)], .014, 5, 6)
 
@@ -876,27 +876,27 @@ I.prism([(.432, -.525, .295), (.478, -.525, .295), (.478, -.495, .390), (.432, -
 I.prism([(.308, -.515, .312), (.388, -.515, .312), (.388, -.492, .362), (.308, -.492, .362)], (0, 1, 0), .012, 6)
 I.prism([(.236, -.525, .288), (.274, -.525, .288), (.274, -.495, .382), (.236, -.495, .382)], (0, 1, 0), .012, 6)
 
-# 3E. M Carbon Bucket Seats: unmistakable glossy carbon outer shell & central carbon thigh pad (role 4) + matte black cushions (role 5)
+# 3E. M Carbon Bucket Seats: unmistakable glossy carbon outer shell & central carbon thigh pad (role 4) + matte black cushions (role 3)
 for x in [-.355, .355]:
-    # Black leather lower seat cushion (role 5, replacing brown role 22)
-    I.ellipse((x, .105, .548), (.195, .270, .072), 5, 20, 10)
+    # Black leather lower seat cushion (role 3, replacing brown role 22)
+    I.ellipse((x, .105, .548), (.195, .270, .072), 3, 20, 10)
     # Iconic central carbon fiber thigh bolster / crotch pad (role 4) + bright silver base trim ring (role 6)
     I.ellipse((x, -.045, .592), (.054, .088, .046), 4, 16, 10)
-    I.tube([(x + .052 * cos(th), -.045 + .085 * sin(th), .568) for th in np.linspace(0, 2 * pi, 20, endpoint=False)], .0035, 6, 5, True)
+    I.tube([(x + .052 * cos(th), -.045 + .085 * sin(th), .568) for th in np.linspace(0, 2 * pi, 20, endpoint=False)], .0035, 6, 3, True)
     for k in [-1, 1]:
-        # High thigh bolster: matte black leather inner (role 5) + exposed carbon fiber outer wing (role 4)
-        I.ellipse((x + .172 * k, .075, .605), (.050, .222, .075), 5, 16, 8)
+        # High thigh bolster: matte black leather inner (role 3) + exposed carbon fiber outer wing (role 4)
+        I.ellipse((x + .172 * k, .075, .605), (.050, .222, .075), 3, 16, 8)
         I.ellipse((x + .202 * k, .082, .595), (.030, .215, .072), 4, 16, 8)
     # Exposed M Carbon fiber structural backrest shell (role 4) — clean sculpted monocoque shell
     I.ellipse((x, .358, .832), (.214, .078, .292), 4, 22, 12)
-    # Matte black leather backrest center cushion (role 5)
-    I.ellipse((x, .306, .820), (.154, .066, .258), 5, 20, 10)
-    # High lateral torso & shoulder bolsters: matte black inner (role 5) + exposed glossy carbon outer shell (role 4)
+    # Matte black leather backrest center cushion (role 3)
+    I.ellipse((x, .306, .820), (.154, .066, .258), 3, 20, 10)
+    # High lateral torso & shoulder bolsters: matte black inner (role 3) + exposed glossy carbon outer shell (role 4)
     for k in [-1, 1]:
-        I.ellipse((x + .172 * k, .265, .790), (.060, .116, .222), 5, 18, 10)
+        I.ellipse((x + .172 * k, .265, .790), (.060, .116, .222), 3, 18, 10)
         I.ellipse((x + .208 * k, .298, .805), (.038, .108, .240), 4, 18, 10)
-    # Integrated racing headrest: matte black front (role 5) + exposed carbon rear shell (role 4)
-    I.ellipse((x, .328, 1.078), (.115, .066, .092), 5, 18, 8)
+    # Integrated racing headrest: matte black front (role 3) + exposed carbon rear shell (role 4)
+    I.ellipse((x, .328, 1.078), (.115, .066, .092), 3, 18, 8)
     I.ellipse((x, .360, 1.080), (.114, .048, .092), 4, 16, 8)
     for k in [-1, 1]:
         I.prism([(x + k * .068 - .022, .285, .962), (x + k * .068 + .022, .285, .962),
@@ -906,37 +906,56 @@ for x in [-.355, .355]:
     # Headrest M4 metallic emblem badge + tricolor M micro-accent
     I.prism([(x - .026, .270, 1.045), (x + .026, .270, 1.045),
              (x + .026, .270, 1.063), (x - .026, .270, 1.063)], (0, -1, 0), .006, 6)
-    # Rear sport seats in matching matte black leather (role 5)
-    I.ellipse((x, .99, .585), (.205, .21, .084), 5, 16, 8)
-    I.ellipse((x, 1.10, .785), (.214, .072, .185), 5, 16, 8)
+    # Rear sport seats in matching black (role 3)
+    I.ellipse((x, .99, .585), (.205, .21, .084), 3, 16, 8)
+    I.ellipse((x, 1.10, .785), (.214, .072, .185), 3, 16, 8)
 
 # 3F. Center Console (carbon inlay) + OEM G82 Square-Headed M Steptronic Gear Selector (P button + side unlock button, NO round knob!)
 I.ellipse((0, -.04, .642), (.116, .374, .079), 3, 20, 8)
 I.prism([(-.082, -.29, .712), (.082, -.29, .712), (.082, .16, .712), (-.082, .16, .712)], (0, 0, 1), .010, 4)
-# Metallic shift gate frame & pleated black leather boot around shifter base
-I.prism([(-.036, -.126, .722), (.036, -.126, .722), (.036, -.046, .722), (-.036, -.046, .722)], (0, 0, 1), .005, 6)
-I.prism([(-.028, -.118, .726), (.028, -.118, .726), (.028, -.054, .726), (-.028, -.054, .726)], (0, 0, 1), .018, 5)
-# Short angled metallic-collared shaft
-I.prism([(-.011, -.094, .742), (.011, -.094, .742), (.011, -.074, .742), (-.011, -.074, .742)], (0, -.25, 1), .030, 6)
-# OEM G82 M Steptronic short square-headed trapezoidal pistol grip (leaning slightly forward, flat top & crisp edges)
-# Main matte black leather body (role 5)
-I.prism([(-.023, -.114, .768), (.023, -.114, .768), (.025, -.068, .768), (-.025, -.068, .768)], (0, -.18, 1), .048, 5)
-# Gloss black angled top shift-pattern faceplate (role 3)
-I.prism([(-.018, -.118, .815), (.018, -.118, .815), (.020, -.074, .815), (-.020, -.074, .815)], (0, 0, 1), .006, 3)
-# Left & right satin silver metallic trim cheek bezels framing the square shifter head (role 6)
+# v8: OEM G82 M Steptronic selector scaled down to factory proportions.
+# Real G82 selector: short lever, grip approx. 45 mm wide x 60 mm long, top about 55-60 mm above the console surface.
+# Console top surface z ~= .717. Lever top z ~= .776 (about 59 mm above console).
+# Metallic shift gate frame & short leather boot around shifter base
+I.prism([(-.030, -.124, .719), (.030, -.124, .719), (.030, -.050, .719), (-.030, -.050, .719)], (0, 0, 1), .004, 6)
+I.prism([(-.022, -.116, .722), (.022, -.116, .722), (.022, -.058, .722), (-.022, -.058, .722)], (0, 0, 1), .012, 5)
+# Short metallic-collared shaft
+I.prism([(-.008, -.094, .732), (.008, -.094, .732), (.008, -.078, .732), (-.008, -.078, .732)], (0, -.2, 1), .016, 6)
+# Short square-headed grip, slightly tapered, leaning forward (matte black, role 5)
+I.prism([(-.019, -.116, .744), (.019, -.116, .744), (.021, -.062, .744), (-.021, -.062, .744)], (0, -.12, 1), .028, 5)
+# Gloss black top faceplate (role 3)
+I.prism([(-.016, -.118, .771), (.016, -.118, .771), (.018, -.066, .771), (-.018, -.066, .771)], (0, 0, 1), .004, 3)
+# Left & right satin silver side cheek strips (role 6)
 for sgn in [-1, 1]:
-    I.prism([(sgn * .023, -.114, .774), (sgn * .023, -.070, .774),
-             (sgn * .023, -.075, .814), (sgn * .023, -.119, .814)], (sgn, 0, 0), .0045, 6)
-# Distinct square metallic "P" (Park) button on upper-front-left face of the shifter head (role 6)
-I.prism([(.002, -.112, .818), (.017, -.112, .818), (.017, -.096, .818), (.002, -.096, .818)], (0, 0, 1), .006, 6)
-# Drivelogic rocker switch bar on top-rear of shifter head (role 6)
-I.prism([(-.014, -.090, .818), (-.002, -.090, .818), (-.002, -.078, .818), (-.014, -.078, .818)], (0, 0, 1), .005, 6)
-# Side unlock trigger button on +X driver-facing left flank of the shifter head (dark bezel + bright trigger role 6)
-I.prism([(.025, -.110, .778), (.025, -.080, .778), (.025, -.084, .808), (.025, -.114, .808)], (1, 0, 0), .0035, 3)
-I.prism([(.028, -.106, .782), (.028, -.084, .782), (.028, -.087, .804), (.028, -.109, .804)], (1, 0, 0), .0065, 6)
+    I.prism([(sgn * .0205, -.114, .748), (sgn * .0205, -.064, .748),
+             (sgn * .0205, -.067, .770), (sgn * .0205, -.117, .770)], (sgn, 0, 0), .0025, 6)
+# Square "P" button on top front (role 6)
+I.prism([(.002, -.114, .775), (.013, -.114, .775), (.013, -.102, .775), (.002, -.102, .775)], (0, 0, 1), .003, 6)
+# Drivelogic rocker on top rear (role 6)
+I.prism([(-.012, -.082, .775), (-.002, -.082, .775), (-.002, -.072, .775), (-.012, -.072, .775)], (0, 0, 1), .0025, 6)
+# Side unlock button on +X driver-facing flank (dark bezel + bright trigger)
+I.prism([(.0215, -.108, .750), (.0215, -.088, .750), (.0215, -.090, .766), (.0215, -.110, .766)], (1, 0, 0), .002, 3)
+I.prism([(.0235, -.105, .752), (.0235, -.091, .752), (.0235, -.093, .764), (.0235, -.107, .764)], (1, 0, 0), .003, 6)
 # Red M Start/Stop button on center console (role 12) + iDrive rotary controller (role 6)
 I.ellipse((.048, -.155, .726), (.011, .011, .005), 12, 12, 6)
 I.ellipse((-.032, .015, .726), (.026, .026, .008), 6, 16, 6)
+# v8: close the painted body visible behind the dashboard ends (driver view: left-rear of the dash).
+# Dark trim panel (role 3) bridging dashboard side -> door card / A-pillar base, both sides, plus
+# a dark scuttle panel behind the dashboard front edge under the windshield base.
+for sg in [-1, 1]:
+    I.grid(lambda u, v: (
+        sg * (.60 + (lowerX(y := -.70 + .34 * u) - .026 - .60) * v),
+        y,
+        .735 + (beltZ(y) + .010 - .735) * (0.35 + 0.65 * u) * 0 + (beltZ(y) + .010 - .735) * v
+    ), 8, 4, 3, (-sg, 0, 0), False)
+    # vertical dark panel at the front corner between dash side and A-pillar base
+    I.grid(lambda u, v: (
+        sg * (.585 + .125 * u),
+        -.665 + .075 * u,
+        .62 + (beltZ(-.665 + .075 * u) + .012 - .62) * v
+    ), 4, 5, 3, (0, 1, 0), False)
+# scuttle / cowl top inner cover behind the dashboard, across the full width
+I.grid(lambda u, v: ((2 * u - 1) * .70, -.66 + .08 * v, .845 + .075 * v), 8, 3, 3, (0, 1, 0), False)
 addobj(I, 'M Carbon bucket seats / Dark cabin liner / Curved Display / M wheel M1-M2 / Square M Steptronic')
 
 # --- 4. Front Fascia: Beveled Kidney Grille, Layered Dual-L Laser Headlamps, Air-Curtain Recesses, BMW Roundel ---
@@ -1323,7 +1342,7 @@ U.grid(lambda u, v: ((2 * v - 1) * interp(y := FRONT + .08 + (REAR - FRONT - .16
                                           [(FRONT, .62), (YF - .55, .60), (YF - .42, .42 if not WIDE else .46),
                                            (YF + .42, .42 if not WIDE else .46), (YF + .55, .60),
                                            (YR - .50, .53 if not WIDE else .57), (YR + .50, .53 if not WIDE else .57), (REAR, .61)]),
-                     y, .150 + .008 * sin(pi * u)), 90, 22, 19, (0, 0, -1))
+                     y, .150 + .008 * sin(pi * u)), 40, 9, 19, (0, 0, -1))
 addobj(U, 'Undertray genuine swept-tire notches')
 
 # --- 9. Wheel Assemblies (+X = left => g1=FR, g2=FL, g3=RR, g4=RL; fixed calipers g5..g8) ---
@@ -1359,8 +1378,8 @@ for i, (sg, y, r, ww, track, dr, rimR) in enumerate([
             (-ww * .29, r), (-ww * .17, r), (-ww * .145, r - .005), (-ww * .095, r - .005), (-ww * .07, r),
             (ww * .07, r), (ww * .095, r - .005), (ww * .145, r - .005), (ww * .17, r), (ww * .29, r),
             (ww * .44, r * .980), (ww * .50, r * .93), (ww * .50, r * .82), (ww * .49, rimR - .003)]
-    ring(A, prof, 10)
-    for j in range(44):
+    ring(A, prof, 10, 64)
+    for j in range(22):
         a = 2 * pi * j / 44
         for s in [-1, 1]:
             A.tube([(cx + sg * s * ww * (.4 - .19 * t), y + (r - .001) * cos(a + .06 * t * s), zc + (r - .001) * sin(a + .06 * t * s))
@@ -1387,7 +1406,63 @@ for i, (sg, y, r, ww, track, dr, rimR) in enumerate([
         Rim.prism(pts_cnc, (sg, 0, 0), .0028, 6, False)
 
     n_pairs = 7 if WIDE else 5
-    for k in range(n_pairs):
+    if not WIDE:
+        # v8 stock: OEM BMW M double-spoke 826M (Doppelspeiche 826M, bi-color).
+        # 5 spoke groups; each group is one Y: a short stem from the hub boss splits into two thick arms
+        # that diverge toward the rim -> 10 thick arms. Bright machined face (role 6) with dark
+        # gloss-black flanks / chamfer (role 3). No secondary interlaced layer.
+        def pol(rad, ang, off):
+            return (cx + sg * off, y + rad * cos(ang), zc + rad * sin(ang))
+        def offset_poly(poly, d):
+            # offset a closed polygon (radial, tangential) outward by d (negative = inward)
+            n = len(poly)
+            area = sum(poly[i][0] * poly[(i + 1) % n][1] - poly[(i + 1) % n][0] * poly[i][1] for i in range(n))
+            sgn = 1.0 if area > 0 else -1.0
+            out = []
+            for i in range(n):
+                p0 = poly[i - 1]; p1 = poly[i]; p2 = poly[(i + 1) % n]
+                def nrm(a_, b_):
+                    dx, dy = b_[0] - a_[0], b_[1] - a_[1]
+                    L = max(1e-9, (dx * dx + dy * dy) ** .5)
+                    return (sgn * dy / L, -sgn * dx / L)
+                n1 = nrm(p0, p1); n2 = nrm(p1, p2)
+                nx, ny = n1[0] + n2[0], n1[1] + n2[1]
+                L = max(1e-9, (nx * nx + ny * ny) ** .5)
+                nx, ny = nx / L, ny / L
+                k = 1.0 / max(.35, nx * n1[0] + ny * n1[1])
+                out.append((p1[0] + nx * d * k, p1[1] + ny * d * k))
+            return out
+        def y_outline(side_s):
+            # Outline of one Y group in (radius, tangential metres), counter-clockwise for side_s=+1.
+            # Stem from hub boss (r=.050) to fork (r=.112); two arms diverge to rim (r=rimR-.010).
+            R = rimR - .010
+            pts = [
+                (.050, -.020), (.104, -.024), (.150, -.040), (.205, -.066), (R, -.098),
+                (R, -.066), (.215, -.040), (.166, -.014), (.140, .000),
+                (.166, .014), (.215, .040), (R, .066),
+                (R, .098), (.205, .066), (.150, .040), (.104, .024), (.050, .020),
+            ]
+            return [(r_, side_s * t_) for r_, t_ in pts] if side_s > 0 else [(r_, side_s * t_) for r_, t_ in reversed(pts)]
+        for k in range(5):
+            a = 2 * pi * k / 5 + pi / 2
+            base = y_outline(1)
+            outer = offset_poly(base, .0035)   # dark flank body slightly wider
+            face = offset_poly(base, -.0045)   # bright machined face inset, leaving dark chamfer border
+            def to3(poly, off):
+                return [pol(r_, a + t_ / max(r_, .02), off) for r_, t_ in poly]
+            back_off = ww * .392
+            face_off = ww * .440
+            body = to3(outer, back_off)
+            top = to3(outer, face_off - .004)
+            Rim.prism(body, (sg, 0, 0), (face_off - .004) - back_off, 3, False)
+            m_p = len(outer)
+            bev_a = to3(outer, face_off - .004)
+            bev_b = to3(face, face_off)
+            # v8 bi-color as in OEM 826M photos: jet-black spoke face (role 3) framed by a bright machined chamfer border (role 6)
+            Rim.add(bev_a + bev_b, [(q, (q + 1) % m_p, m_p + (q + 1) % m_p, m_p + q) for q in range(m_p)], 6, False, (sg, 0, 0))
+            Rim.prism(to3(face, face_off), (sg, 0, 0), .0026, 3, False)
+    else:
+      for k in range(n_pairs):
         a = 2 * pi * k / n_pairs
         for s_dir in [-1, 1]:
             def pt(rad, ang, off): return (cx + sg * off, y + rad * cos(a + ang), zc + rad * sin(a + ang))
@@ -1409,26 +1484,8 @@ for i, (sg, y, r, ww, track, dr, rimR) in enumerate([
                     pt(.128, s_dir * .148 + .031, ww * .334), pt(.068, s_dir * .072 + .044, ww * .244),
                 ]
                 add_chamfered_spoke(p_back, p_bev, p_cnc, 3, 7, .026)
-            else:
-                # Stock Style 826M primary outer Y-spoke layer with crisp 45-deg CNC chamfers
-                p_back = [
-                    pt(.062, s_dir * .075 - .088, ww * .424), pt(.122, s_dir * .142 - .056, ww * .418),
-                    pt(rimR - .014, s_dir * .224 - .036, ww * .446), pt(rimR - .014, s_dir * .224 + .042, ww * .446),
-                    pt(.122, s_dir * .142 + .058, ww * .418), pt(.062, s_dir * .075 + .088, ww * .424),
-                ]
-                p_bev = [
-                    pt(.064, s_dir * .075 - .062, ww * .429), pt(.122, s_dir * .142 - .038, ww * .423),
-                    pt(rimR - .013, s_dir * .224 - .024, ww * .451), pt(rimR - .013, s_dir * .224 + .028, ww * .451),
-                    pt(.122, s_dir * .142 + .040, ww * .423), pt(.064, s_dir * .075 + .062, ww * .429),
-                ]
-                p_cnc = [
-                    pt(.066, s_dir * .075 - .048, ww * .430), pt(.122, s_dir * .142 - .030, ww * .424),
-                    pt(rimR - .013, s_dir * .224 - .019, ww * .452), pt(rimR - .013, s_dir * .224 + .023, ww * .452),
-                    pt(.122, s_dir * .142 + .032, ww * .424), pt(.066, s_dir * .075 + .048, ww * .430),
-                ]
-                add_chamfered_spoke(p_back, p_bev, p_cnc, 3, 7, .024)
 
-        # Dual-layer recessed interlaced secondary Y-spoke layer (sits 12-16 mm deeper behind primary spokes!)
+        # Dual-layer recessed interlaced secondary Y-spoke layer (widebody only in v8)
         a_mid = a + pi / n_pairs
         for s_dir in [-1, 1]:
             def pt_d(rad, ang, off): return (cx + sg * off, y + rad * cos(a_mid + ang), zc + rad * sin(a_mid + ang))
@@ -1440,14 +1497,6 @@ for i, (sg, y, r, ww, track, dr, rimR) in enumerate([
                     pt_d(.138, s_dir * .110 + .024, ww * .295), pt_d(.072, s_dir * .035 + .036, ww * .215),
                 ]
                 Rim.prism(p_sec, (-sg, 0, 0), .016, 7, False)
-            else:
-                # Signature 826M secondary recessed dark-gunmetal interlaced Y-mesh spoke layer
-                p_sec = [
-                    pt_d(.068, s_dir * .055 - .044, ww * .370), pt_d(.134, s_dir * .128 - .030, ww * .372),
-                    pt_d(rimR - .016, s_dir * .185 - .020, ww * .404), pt_d(rimR - .016, s_dir * .185 + .020, ww * .404),
-                    pt_d(.134, s_dir * .128 + .030, ww * .372), pt_d(.068, s_dir * .055 + .044, ww * .370),
-                ]
-                Rim.prism(p_sec, (-sg, 0, 0), .018, 7, False)
 
     # Recessed center hub bowl with chamfered lip + 5 deep countersunk lug-bolt pockets!
     hub_base = ww * (.265 if WIDE else .425)
@@ -1471,9 +1520,9 @@ for i, (sg, y, r, ww, track, dr, rimR) in enumerate([
     addobj(Rim, ('Bi-color CNC chamfered concave rim ' if WIDE else 'Bi-color CNC 826M dual-layer rim ') + tag, i + 1, spin, centre)
 
     Rotor = Builder(); disk = dr * .5
-    ring(Rotor, [(ww * .065, .071), (ww * .065, disk), (ww * .18, disk), (ww * .18, .071)], 6, 106)
-    for j in range(34):
-        a = 2 * pi * j / 34
+    ring(Rotor, [(ww * .065, .071), (ww * .065, disk), (ww * .18, disk), (ww * .18, .071)], 6, 60)
+    for j in range(17):
+        a = 2 * pi * j / 17
         for rr in [disk * .74, disk * .88]:
             Rotor.ellipse((cx + sg * (ww * .18 + .0005), y + rr * cos(a), zc + rr * sin(a)), (.0015, .0033, .0033), 3, 8, 5)
     addobj(Rotor, 'Compound ventilated rotor ' + tag, i + 1, spin, centre)
@@ -1485,7 +1534,7 @@ for i, (sg, y, r, ww, track, dr, rimR) in enumerate([
             dr2 = rad + rr * cos(th) * sin(ph); dt = tan + tt * sin(th) * sin(ph)
             return cx + sg * (ax + rx * cos(ph)), y + dr2 * cos(a) - dt * sin(a), zc + dr2 * sin(a) + dt * cos(a)
         center = Vector((cx + sg * ax, y + rad * cos(a) - tan * sin(a), zc + rad * sin(a) + tan * cos(a)))
-        Cali.grid(fn, 30, 16, mat, lambda p: p - center)
+        Cali.grid(fn, 18, 9, mat, lambda p: p - center)
     inner = ww * .065 - .011; outer = ww * .18 + .011; arc = .050 if i < 2 else .034
     oval(inner, disk * .86, 0, .0085, .028, arc)
     oval(outer, disk * .86, 0, .0085, .028, arc)

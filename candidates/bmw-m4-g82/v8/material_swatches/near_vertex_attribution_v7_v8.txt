@@ -1,0 +1,162 @@
+== stock v7
+GRID 0.002 near 181908
+GRID 0.003 near 172423
+GRID 0.004 near 165264
+GRID 0.005 near 157236
+GRID 0.006 near 150765
+GRID 0.008 near 138848
+GRID 0.01 near 124277
+GRID 0.012 near 111271
+GRID 0.014 near 99958
+GRID 0.016 near 89697
+GRID 0.018 near 82424
+GRID 0.02 near 74909
+GRID 0.024 near 61517
+    23412 G82 panel shell / creased bonnet / door / flared haunch
+    8578 Carbon roof / Hofmeister kink glazing / M twin-stalk mirrors
+    6819 M Carbon bucket seats / Dark cabin liner / Curved Display / M wheel M1-M2 / Square M Steptronic
+    4755 G82 beveled kidney / layered headlamps / air-curtain apron
+    4625 G82 sculpted rear fascia / L tails / diffuser / quad exhaust
+    2086 Undertray genuine swept-tire notches
+    1507 Tyre FR
+    1507 Tyre FL
+    1444 Tyre RL
+    1441 Tyre RR
+    847 Bi-color CNC 826M dual-layer rim RL
+    846 Bi-color CNC 826M dual-layer rim RR
+    758 Bi-color CNC 826M dual-layer rim FR
+    757 Bi-color CNC 826M dual-layer rim FL
+    572 Front recessed air-curtain duct FL
+    565 Front recessed air-curtain duct FR
+    187 Compound ventilated rotor RL
+    187 Compound ventilated rotor RR
+    164 Compound ventilated rotor FL
+    164 Compound ventilated rotor FR
+    96 BMW front and rear roundels / M4 rear emblem
+    56 Nonspinning caliper FL
+    56 Nonspinning caliper FR
+    40 Nonspinning caliper RL
+    40 Nonspinning caliper RR
+    8 Registration
+== stock v8
+GRID 0.002 near 159865
+GRID 0.003 near 154198
+GRID 0.004 near 148889
+GRID 0.005 near 142166
+GRID 0.006 near 136938
+GRID 0.008 near 126732
+GRID 0.01 near 113064
+GRID 0.012 near 101320
+GRID 0.014 near 90381
+GRID 0.016 near 80650
+GRID 0.018 near 73559
+GRID 0.02 near 66840
+GRID 0.024 near 54440
+    20333 G82 panel shell / creased bonnet / door / flared haunch
+    8587 Carbon roof / Hofmeister kink glazing / M twin-stalk mirrors
+    5977 M Carbon bucket seats / Dark cabin liner / Curved Display / M wheel M1-M2 / Square M Steptronic
+    4755 G82 beveled kidney / layered headlamps / air-curtain apron
+    4627 G82 sculpted rear fascia / L tails / diffuser / quad exhaust
+    1076 Tyre FR
+    1075 Tyre FL
+    1046 Tyre RL
+    1032 Tyre RR
+    934 Bi-color CNC 826M dual-layer rim RL
+    933 Bi-color CNC 826M dual-layer rim RR
+    807 Bi-color CNC 826M dual-layer rim FL
+    806 Bi-color CNC 826M dual-layer rim FR
+    572 Front recessed air-curtain duct FL
+    569 Front recessed air-curtain duct FR
+    409 Undertray genuine swept-tire notches
+    153 Compound ventilated rotor RL
+    153 Compound ventilated rotor RR
+    148 Compound ventilated rotor FL
+    148 Compound ventilated rotor FR
+    96 BMW front and rear roundels / M4 rear emblem
+    55 Nonspinning caliper FL
+    55 Nonspinning caliper FR
+    43 Nonspinning caliper RL
+    43 Nonspinning caliper RR
+    8 Registration
+== widebody v7
+GRID 0.002 near 192793
+GRID 0.003 near 181355
+GRID 0.004 near 174451
+GRID 0.005 near 165547
+GRID 0.006 near 158768
+GRID 0.008 near 145696
+GRID 0.01 near 131129
+GRID 0.012 near 118333
+GRID 0.014 near 104806
+GRID 0.016 near 95356
+GRID 0.018 near 86262
+GRID 0.02 near 78690
+GRID 0.024 near 64766
+    23748 G82 panel shell / creased bonnet / door / flared haunch
+    8612 Carbon roof / Hofmeister kink glazing / M twin-stalk mirrors
+    6806 M Carbon bucket seats / Dark cabin liner / Curved Display / M wheel M1-M2 / Square M Steptronic
+    5342 G82 beveled kidney / layered headlamps / air-curtain apron
+    4898 G82 sculpted rear fascia / L tails / diffuser / quad exhaust
+    2088 Undertray genuine swept-tire notches
+    1630 Original widebody panel kit / fasteners / carbon sill
+    1551 Tyre RR
+    1545 Tyre RL
+    1407 Tyre FR
+    1400 Tyre FL
+    908 Bi-color CNC chamfered concave rim RR
+    908 Bi-color CNC chamfered concave rim RL
+    894 Bi-color CNC chamfered concave rim FR
+    894 Bi-color CNC chamfered concave rim FL
+    548 Front recessed air-curtain duct FL
+    540 Front recessed air-curtain duct FR
+    183 Compound ventilated rotor FL
+    183 Compound ventilated rotor FR
+    175 Compound ventilated rotor RL
+    175 Compound ventilated rotor RR
+    93 BMW front and rear roundels / M4 rear emblem
+    68 Nonspinning caliper FR
+    68 Nonspinning caliper FL
+    47 Nonspinning caliper RL
+    47 Nonspinning caliper RR
+    8 Registration
+== widebody v8
+GRID 0.002 near 170559
+GRID 0.003 near 163381
+GRID 0.004 near 157793
+GRID 0.005 near 150643
+GRID 0.006 near 144861
+GRID 0.008 near 133088
+GRID 0.01 near 119372
+GRID 0.012 near 107170
+GRID 0.014 near 94647
+GRID 0.016 near 85473
+GRID 0.018 near 76722
+GRID 0.02 near 69963
+GRID 0.024 near 57412
+    20625 G82 panel shell / creased bonnet / door / flared haunch
+    8619 Carbon roof / Hofmeister kink glazing / M twin-stalk mirrors
+    5974 M Carbon bucket seats / Dark cabin liner / Curved Display / M wheel M1-M2 / Square M Steptronic
+    5342 G82 beveled kidney / layered headlamps / air-curtain apron
+    4899 G82 sculpted rear fascia / L tails / diffuser / quad exhaust
+    1630 Original widebody panel kit / fasteners / carbon sill
+    1095 Tyre RR
+    1091 Tyre RL
+    1035 Tyre FR
+    1031 Tyre FL
+    908 Bi-color CNC chamfered concave rim RL
+    908 Bi-color CNC chamfered concave rim RR
+    894 Bi-color CNC chamfered concave rim FL
+    894 Bi-color CNC chamfered concave rim FR
+    554 Front recessed air-curtain duct FL
+    548 Front recessed air-curtain duct FR
+    408 Undertray genuine swept-tire notches
+    162 Compound ventilated rotor RL
+    162 Compound ventilated rotor RR
+    158 Compound ventilated rotor FL
+    158 Compound ventilated rotor FR
+    93 BMW front and rear roundels / M4 rear emblem
+    65 Nonspinning caliper FR
+    65 Nonspinning caliper FL
+    43 Nonspinning caliper RL
+    43 Nonspinning caliper RR
+    8 Registration

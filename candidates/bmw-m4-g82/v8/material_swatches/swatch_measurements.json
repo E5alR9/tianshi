@@ -1,0 +1,45 @@
+{
+ "note": "display-encoded luminance (median of 18x18 px at cushion centre); lower = darker",
+ "roles": {
+  "2": "Tinted glass",
+  "3": "High-gloss black trim",
+  "4": "Carbon fiber (roof, aero, bucket shell)",
+  "5": "Matte black leather / rubber / liner",
+  "10": "Tire",
+  "14": "Lamp housing",
+  "16": "Inlet mesh",
+  "19": "Black diffuser"
+ },
+ "views": {
+  "swatches_top.png": {
+   "2": 0.6308,
+   "3": 0.5631,
+   "4": 0.6965,
+   "5": 0.7638,
+   "10": 0.7901,
+   "14": 0.6824,
+   "16": 0.6295,
+   "19": 0.6465
+  },
+  "swatches_driver.png": {
+   "2": 0.7685,
+   "3": 0.5194,
+   "4": 0.7894,
+   "5": 0.7461,
+   "10": 0.7894,
+   "14": NaN,
+   "16": NaN,
+   "19": NaN
+  },
+  "swatches_passenger.png": {
+   "2": NaN,
+   "3": NaN,
+   "4": NaN,
+   "5": 0.7709,
+   "10": 0.7848,
+   "14": 0.7692,
+   "16": 0.6907,
+   "19": 0.7799
+  }
+ }
+}
