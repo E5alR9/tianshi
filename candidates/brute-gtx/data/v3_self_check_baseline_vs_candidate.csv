@@ -1,0 +1,17 @@
+version,lod,wheel,group,caliperGroup,staticBodyHits,staticBodyMinGapMM,real80BodyWorstHits,real80BodyMinGapMM,real80WorstPose,univ220BodyWorstHits,univ220BodyMinGapMM,univ220WorstPose,real80WheelCaliperHits,real80WheelCaliperMinGapMM,univ220WheelCaliperHits,wheelRole12,caliperRole12,lrAndCaliperMatch
+baseline,near,RF,1,5,0,6.4,359,0.0,"bump=+80mm,yaw=+0.44rad,spin=90deg",1314,0.0,"bump=+220mm,yaw=+0.00rad,spin=90deg",265,0.0,265,0,98,True
+baseline,near,LF,2,6,0,6.4,359,0.0,"bump=+80mm,yaw=-0.44rad,spin=90deg",1262,0.0,"bump=+220mm,yaw=+0.00rad,spin=45deg",223,0.0,223,0,98,True
+baseline,near,RR,3,7,0,6.4,314,0.0,"bump=+80mm,yaw=+0.00rad,spin=45deg",1442,0.0,"bump=+220mm,yaw=+0.00rad,spin=90deg",265,0.0,265,0,98,True
+baseline,near,LR,4,8,0,6.4,314,0.0,"bump=+80mm,yaw=+0.00rad,spin=45deg",1353,0.0,"bump=+220mm,yaw=+0.00rad,spin=45deg",223,0.0,223,0,98,True
+baseline,far,RF,1,5,0,9.33,179,0.0,"bump=+80mm,yaw=+0.44rad,spin=0deg",564,0.0,"bump=+220mm,yaw=+0.00rad,spin=90deg",71,0.0,71,0,17,True
+baseline,far,LF,2,6,0,9.33,179,0.0,"bump=+80mm,yaw=-0.44rad,spin=0deg",489,0.0,"bump=+220mm,yaw=+0.00rad,spin=90deg",43,0.0,43,0,17,True
+baseline,far,RR,3,7,0,5.61,194,0.0,"bump=+80mm,yaw=+0.00rad,spin=90deg",674,0.0,"bump=+220mm,yaw=+0.00rad,spin=90deg",83,0.0,83,0,21,True
+baseline,far,LR,4,8,0,5.61,194,0.0,"bump=+80mm,yaw=+0.00rad,spin=90deg",633,0.0,"bump=+220mm,yaw=+0.00rad,spin=0deg",71,0.0,71,0,21,True
+v3_candidate,near,RF,1,5,0,9.71,455,0.0,"bump=+80mm,yaw=+0.44rad,spin=0deg",2075,0.0,"bump=+220mm,yaw=+0.00rad,spin=90deg",239,0.0,239,0,170,True
+v3_candidate,near,LF,2,6,0,9.71,476,0.0,"bump=+80mm,yaw=-0.44rad,spin=0deg",1924,0.0,"bump=+220mm,yaw=+0.00rad,spin=45deg",199,0.0,199,0,170,True
+v3_candidate,near,RR,3,7,0,9.71,357,0.0,"bump=+80mm,yaw=+0.00rad,spin=45deg",2063,0.0,"bump=+220mm,yaw=+0.00rad,spin=90deg",239,0.0,239,0,170,True
+v3_candidate,near,LR,4,8,0,9.71,378,0.0,"bump=+80mm,yaw=+0.00rad,spin=45deg",2001,0.0,"bump=+220mm,yaw=+0.00rad,spin=45deg",199,0.0,199,0,170,True
+v3_candidate,far,RF,1,5,0,9.74,289,0.0,"bump=+80mm,yaw=+0.44rad,spin=0deg",1358,0.0,"bump=+220mm,yaw=+0.00rad,spin=90deg",145,0.0,145,0,88,True
+v3_candidate,far,LF,2,6,0,9.74,281,0.0,"bump=+80mm,yaw=-0.44rad,spin=0deg",1287,0.0,"bump=+220mm,yaw=+0.00rad,spin=45deg",128,0.0,128,0,88,True
+v3_candidate,far,RR,3,7,0,9.73,210,0.0,"bump=+80mm,yaw=+0.00rad,spin=45deg",1389,0.0,"bump=+220mm,yaw=+0.00rad,spin=90deg",145,0.0,145,0,88,True
+v3_candidate,far,LR,4,8,0,9.73,223,0.0,"bump=+80mm,yaw=+0.00rad,spin=45deg",1283,0.0,"bump=+220mm,yaw=+0.00rad,spin=90deg",128,0.0,128,0,88,True

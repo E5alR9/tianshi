@@ -60,7 +60,14 @@
     "vertexMergeThresholdM": 0,
     "note": "No vertex cluster quantization or merging on export; coordinates quantized directly to int16 (0.1 mm). Role 28 Registration copied verbatim from baseline."
   },
-  "milestone": "v2-body-seams-lamps",
-  "builderScript": "candidates/brute-gtx/tools/build_v2.py",
-  "normalExport": "evaluated corner_normals (preserves WeightedNormal and sharp creases)"
+  "milestone": "v3-fix",
+  "builderScript": "candidates/brute-gtx/tools/build_v3.py",
+  "normalExport": "evaluated corner_normals (preserves WeightedNormal and sharp creases)",
+  "selfCheckScript": "candidates/brute-gtx/tools/self_check_v3.py",
+  "detachablePanels": [
+    "BG21_Hood",
+    "BG21_Door_L",
+    "BG21_Door_R",
+    "BG21_Trunk"
+  ]
 }
