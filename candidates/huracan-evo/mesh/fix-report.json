@@ -1,0 +1,399 @@
+{
+ "source": "candidates/huracan-evo/qa/meshes (unchanged main baseline)",
+ "capRole": {
+  "from": 12,
+  "to": 4,
+  "meaning": "existing dark trim"
+ },
+ "meshes": {
+  "near": {
+   "file": "car13-near.bin",
+   "vertices": 48223,
+   "triangles": 57717,
+   "indicesUnchanged": true,
+   "capVerticesChanged": 168,
+   "capTrianglesChanged": 320,
+   "perGroup": {
+    "g1": {
+     "vertices": 42,
+     "triangles": 80
+    },
+    "g2": {
+     "vertices": 42,
+     "triangles": 80
+    },
+    "g3": {
+     "vertices": 42,
+     "triangles": 80
+    },
+    "g4": {
+     "vertices": 42,
+     "triangles": 80
+    }
+   },
+   "role12RotatingAfter": 0,
+   "role12CaliperVerticesBefore": 96,
+   "role12CaliperVerticesAfter": 96,
+   "badNormalsBefore": 0,
+   "badNormalsAfter": 0,
+   "normalFixes": [],
+   "sourceSha256": "fac9e35ec3c02ce6d4d75185e9ee9d1307983a0f35774ad6d7e679b4793474b4",
+   "sha256": "21d105e21eeba7063e081ac3961db1a1279dee4085a9045946316fc17341a1f6"
+  },
+  "far": {
+   "file": "far13-far.bin",
+   "vertices": 8925,
+   "triangles": 15681,
+   "indicesUnchanged": true,
+   "capVerticesChanged": 32,
+   "capTrianglesChanged": 48,
+   "perGroup": {
+    "g1": {
+     "vertices": 8,
+     "triangles": 12
+    },
+    "g2": {
+     "vertices": 8,
+     "triangles": 12
+    },
+    "g3": {
+     "vertices": 8,
+     "triangles": 12
+    },
+    "g4": {
+     "vertices": 8,
+     "triangles": 12
+    }
+   },
+   "role12RotatingAfter": 0,
+   "role12CaliperVerticesBefore": 24,
+   "role12CaliperVerticesAfter": 24,
+   "badNormalsBefore": 16,
+   "badNormalsAfter": 0,
+   "normalFixes": [
+    {
+     "vertex": 4373,
+     "role": 4,
+     "position": [
+      0.0,
+      -2.2538,
+      0.078
+     ],
+     "before": [
+      0,
+      0,
+      0
+     ],
+     "after": [
+      0,
+      4,
+      -127
+     ],
+     "triangles": 6
+    },
+    {
+     "vertex": 4374,
+     "role": 4,
+     "position": [
+      0.0,
+      -2.2514,
+      0.1155
+     ],
+     "before": [
+      0,
+      0,
+      0
+     ],
+     "after": [
+      0,
+      -124,
+      29
+     ],
+     "triangles": 6
+    },
+    {
+     "vertex": 4384,
+     "role": 16,
+     "position": [
+      0.0,
+      -2.2181,
+      0.124
+     ],
+     "before": [
+      0,
+      0,
+      0
+     ],
+     "after": [
+      0,
+      -127,
+      -11
+     ],
+     "triangles": 4
+    },
+    {
+     "vertex": 4391,
+     "role": 4,
+     "position": [
+      0.0,
+      -2.1161,
+      0.081
+     ],
+     "before": [
+      2,
+      0,
+      0
+     ],
+     "after": [
+      0,
+      3,
+      -127
+     ],
+     "triangles": 2
+    },
+    {
+     "vertex": 4486,
+     "role": 4,
+     "position": [
+      0.0,
+      1.365,
+      0.726
+     ],
+     "before": [
+      0,
+      0,
+      0
+     ],
+     "after": [
+      0,
+      53,
+      -115
+     ],
+     "triangles": 2
+    },
+    {
+     "vertex": 4492,
+     "role": 4,
+     "position": [
+      0.0,
+      1.475,
+      0.777
+     ],
+     "before": [
+      -51,
+      0,
+      0
+     ],
+     "after": [
+      0,
+      53,
+      -115
+     ],
+     "triangles": 4
+    },
+    {
+     "vertex": 4511,
+     "role": 4,
+     "position": [
+      0.0,
+      2.0097,
+      0.081
+     ],
+     "before": [
+      4,
+      0,
+      0
+     ],
+     "after": [
+      0,
+      -1,
+      -127
+     ],
+     "triangles": 2
+    },
+    {
+     "vertex": 4515,
+     "role": 4,
+     "position": [
+      0.0,
+      2.1378,
+      0.122
+     ],
+     "before": [
+      0,
+      0,
+      0
+     ],
+     "after": [
+      0,
+      85,
+      95
+     ],
+     "triangles": 6
+    },
+    {
+     "vertex": 4516,
+     "role": 19,
+     "position": [
+      0.0,
+      2.1113,
+      0.108
+     ],
+     "before": [
+      0,
+      0,
+      0
+     ],
+     "after": [
+      0,
+      124,
+      -28
+     ],
+     "triangles": 4
+    },
+    {
+     "vertex": 4517,
+     "role": 4,
+     "position": [
+      0.0,
+      2.1121,
+      0.185
+     ],
+     "before": [
+      0,
+      0,
+      0
+     ],
+     "after": [
+      0,
+      123,
+      31
+     ],
+     "triangles": 4
+    },
+    {
+     "vertex": 4520,
+     "role": 4,
+     "position": [
+      0.0,
+      2.1606,
+      0.109
+     ],
+     "before": [
+      0,
+      0,
+      0
+     ],
+     "after": [
+      0,
+      60,
+      -112
+     ],
+     "triangles": 6
+    },
+    {
+     "vertex": 4522,
+     "role": 16,
+     "position": [
+      0.0,
+      2.1734,
+      0.433
+     ],
+     "before": [
+      0,
+      0,
+      0
+     ],
+     "after": [
+      0,
+      127,
+      -6
+     ],
+     "triangles": 6
+    },
+    {
+     "vertex": 4523,
+     "role": 19,
+     "position": [
+      0.0,
+      2.1732,
+      0.379
+     ],
+     "before": [
+      0,
+      0,
+      0
+     ],
+     "after": [
+      0,
+      124,
+      -28
+     ],
+     "triangles": 4
+    },
+    {
+     "vertex": 4524,
+     "role": 16,
+     "position": [
+      0.0,
+      2.1797,
+      0.599
+     ],
+     "before": [
+      0,
+      0,
+      0
+     ],
+     "after": [
+      0,
+      127,
+      -5
+     ],
+     "triangles": 4
+    },
+    {
+     "vertex": 4526,
+     "role": 5,
+     "position": [
+      0.0,
+      2.1796,
+      0.652
+     ],
+     "before": [
+      0,
+      0,
+      0
+     ],
+     "after": [
+      0,
+      126,
+      11
+     ],
+     "triangles": 4
+    },
+    {
+     "vertex": 4528,
+     "role": 5,
+     "position": [
+      0.0,
+      2.1728,
+      0.732
+     ],
+     "before": [
+      0,
+      0,
+      0
+     ],
+     "after": [
+      0,
+      127,
+      11
+     ],
+     "triangles": 6
+    }
+   ],
+   "sourceSha256": "e0e468ce2a4bfe8de0d271e4942cbe6a6af8be166c8406a246fd751abbce4b53",
+   "sha256": "7810d5ca7500ef8f2fc97488acd489c7bb2fe62f94d95ad4e830c621722be91e"
+  }
+ }
+}
