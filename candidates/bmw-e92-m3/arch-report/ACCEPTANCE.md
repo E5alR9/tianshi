@@ -42,10 +42,10 @@ near RF：旋轉件／車身 0/336；旋轉件／卡鉗三角形對 0°:128、45
 
 執行：bash accept_e92.sh（acceptance.py 第 7 項；核對輸入雜湊）
 
-本輪沒有修改外觀，因此沒有同鏡頭、同光線的修改後對照圖。已人工檢視交接圖 V1-visual-contact.jpg：車身與車頭比例簡化、燈組及水箱護罩近似、輪圈樣式簡化、輪拱內側缺少內襯。未新增截圖。
+本輪沒有修改外觀，因此沒有同鏡頭、同光線的修改後對照圖。已人工檢視交接圖 V1-visual-contact.jpg：車身與車頭比例簡化、燈組及水箱護罩近似、輪圈樣式簡化、輪拱內側缺少內襯。已另產生未修改模型的正交示意圖 renders/model_views.png 與輪組包絡圖 renders/wheel_envelopes.png；這些圖不是修改前後對照，也不是遊戲截圖。
 
 ## 8. 修改範圍：通過
 
 執行：git branch --show-current; git diff --name-only 7104ab9 HEAD; git status --porcelain; git ls-remote https://github.com/E5alR9/tianshi.git
 
-分支 candidate/bmw-e92-grok；變更檔案 21 個；超出 candidates/bmw-e92-m3/ 的檔案 0 個：[]。遠端 main=6f4e82f95481a1f1e4507478b2afa3917fc6cd7a；遠端 gh-pages=不存在。
+分支 candidate/bmw-e92-grok；變更檔案 25 個；超出 candidates/bmw-e92-m3/ 的檔案 0 個：[]。遠端 main=6f4e82f95481a1f1e4507478b2afa3917fc6cd7a；遠端 gh-pages=不存在。
