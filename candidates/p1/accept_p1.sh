@@ -12,7 +12,7 @@ if [[ "$#" -eq 1 && "$1" == "--build-only" ]]; then
   exit 0
 elif [[ "$#" -eq 1 && "$1" == "--min-check" ]]; then
   nice -n 10 "$BLENDER" --background --python "$ROOT/tools/build_appearance.py" -- --check
-  nice -n 10 "$PY" "$ROOT/tools/verify_v1_appearance.py"
+  nice -n 10 "$PY" "$ROOT/tools/verify_v2_shell.py"
   exit 0
 elif [[ "$#" -ne 0 ]]; then
   echo "Usage: $0 [--build-only | --min-check]" >&2

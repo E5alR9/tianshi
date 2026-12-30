@@ -17,3 +17,5 @@
 - 2026-12-30：依更正將 near、far 輪心由發光的 role 9 改為各輪圈最多的 role 7；卡鉗保留。軸距維持 2,670 mm。未跑完整驗收、未出圖。
 
 - 2026-12-30 16:22（台北時間）：完成 v1-appearance 外觀精修大段建模。已 merge origin/main b28a609（Start-19.bin / Mesh-3.bin 不變）。透過 candidates/p1/tools/build_appearance.py（Blender 5.3.1）產出 near（57,570v / 64,937t）與 far（13,678v / 17,164t），輪胎外徑對齊 header 350.0 mm、車高與輪心與輪拱線不變、輪心維持 role 7、卡鉗改為立體內縮 3D（role 12, groups 5–8）、補建左駕座艙內裝／V8 引擎室／鈦排氣／後擴散器鰭片／頭燈環與平滑車漆法線。.blend 與 .glb 放於 /workspace/tianshi/private-handoff/p1/v1-appearance/（附 SHA256SUMS 與 README.md）。已跑最低限度檢查（檔案開檔、可重跑、第 2 項格式、role 12 規則、第 8 項範圍）與出圖（v1_before_after.png、v1_blueprint_overlay.png）。續作步驟：交由 Dot 執行第 3–6 項工程驗收與封包整合。
+
+- 2026-12-30 16:33（台北時間）：**v2 已中止、只是半成品、不替換正式版**。已依停工指示取消 v2-shell，現有半成品原檔（`.blend`、`.glb`、`SHA256SUMS` 與私人藍圖疊圖）移存至 `/workspace/tianshi/private-handoff/p1/v2-wip/`。中止前做到：已以 merge 同步 origin/main `5b5d6af`、寫妥 `build_appearance.py`（車頂平滑降 45 mm 至 1,188 mm、前保桿／葉子板／側門進氣口局部細分與 Taubin 光順、P1 10 輻鍛造輪圈 role 7 與煞車碟 role 11、匯出設定審核無叢集量化）與 `verify_v2_shell.py`，未更新 `REPORT.md` 與 `integration.json`，不替換正式版。

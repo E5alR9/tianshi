@@ -1,0 +1,130 @@
+{
+  "milestone": "v2-shell",
+  "handoff": {
+    "blend": {
+      "path": "/workspace/tianshi/private-handoff/p1/v2-shell/McLaren-P1-v2-shell.blend",
+      "bytes": 1387984,
+      "sha256": "4e529bb11e249b75f2cfbd36f97bcbbbf5b6bcbc06af7e4065cccca0c78c8f0f",
+      "objects": 44,
+      "collections": [
+        "P1_Aero_Details",
+        "P1_Body_Shell",
+        "P1_Cabin_Interior",
+        "P1_Lights",
+        "P1_Wheels_Brakes"
+      ]
+    },
+    "glb": {
+      "path": "/workspace/tianshi/private-handoff/p1/v2-shell/McLaren-P1-v2-shell.glb",
+      "bytes": 2326892,
+      "sha256": "cc9b11955c907b59f568e2a1944cef2aecee486c72fd0f57a852ca6101cb2abb",
+      "gltfVersion": 2
+    }
+  },
+  "format": {
+    "near": {
+      "vertices": 59615,
+      "triangles": 71575,
+      "uint16Ok": true,
+      "bytes": 1144850,
+      "sha256": "4b3ca0187960d960b9bb3d9b7659571ac195cab10b39e25a230a8b24fe86ddc8",
+      "ax": [
+        1.335,
+        1.335,
+        0.35
+      ],
+      "groups": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "zMaxMm": 1188.0,
+      "origZMaxMm": 1233.0,
+      "roofDropMm": 45.0,
+      "archMaxLiftMm": 0.0,
+      "tyreOuterRadiusMm": {
+        "1": 350.034,
+        "2": 350.034,
+        "3": 350.001,
+        "4": 350.001
+      },
+      "zeroNormals": 0,
+      "degenerateTriangles": 0,
+      "badIndices": 0,
+      "plateVerts": 8,
+      "plateTris": 4,
+      "role12Groups": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "role12InWheelGroups": 0,
+      "passed": true
+    },
+    "far": {
+      "vertices": 16008,
+      "triangles": 18764,
+      "uint16Ok": true,
+      "bytes": 304700,
+      "sha256": "b3226f7496d2edf20398c1a6adce13d5055cf4f552332ca52fee47d5eb32fe8c",
+      "ax": [
+        1.335,
+        1.335,
+        0.35
+      ],
+      "groups": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "zMaxMm": 1187.8,
+      "origZMaxMm": 1232.8,
+      "roofDropMm": 45.0,
+      "archMaxLiftMm": 0.0,
+      "tyreOuterRadiusMm": {
+        "1": 350.008,
+        "2": 350.008,
+        "3": 350.0,
+        "4": 350.0
+      },
+      "zeroNormals": 0,
+      "degenerateTriangles": 0,
+      "badIndices": 0,
+      "plateVerts": 8,
+      "plateTris": 4,
+      "role12Groups": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "role12InWheelGroups": 0,
+      "passed": true
+    }
+  },
+  "scope": {
+    "branch": "candidate/p1-grok",
+    "branchOk": true,
+    "outsideFiles": [],
+    "forbiddenFiles": [],
+    "scopeOk": true
+  },
+  "renders": {
+    "beforeAfter": "/workspace/tianshi/p1/candidates/p1/renders/v2_before_after.png",
+    "blueprintOverlayPrivate": "/workspace/tianshi/private-handoff/p1/v2-shell/v2_blueprint_overlay.png"
+  },
+  "allMinimumChecksPassed": true
+}
