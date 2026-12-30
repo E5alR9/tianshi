@@ -541,7 +541,7 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
  function status(r){
   return {t:'room',ts:now(),code:r.code,mode:r.mode,track:r.track,quick:r.quick,host:r.host,phase:r.phase,
    queueAt:r.queueAt,startAt:r.startAt,round:r.round,endAt:r.endAt,environmentVersion:1,environmentCompatible:compatible(r),environmentOptions:r.quick?randomOptions():(environmentOptions(r.environmentOptions)||randomOptions()),raceEnvironment:r.raceEnvironment??null,loadingVersion:1,loadingCompatible:loadCompatible(r),postFinishVersion:1,loadingDeadline:r.loadingDeadline||0,loadingError:r.loadingError||null,leaders:r.phase==='results'&&!r.mode?records[r.track]:[],
-   players:r.players.map(p=>({id:p.id,livery:p.look,online:!!p.w,manual:p.manual,ready:p.ready,loaded:!!p.loaded,slot:p.slot,dnf:p.dnf,finish:p.finish,rank:p.rank}))}
+   players:r.players.map(p=>({id:p.id,livery:p.look,online:!!p.w,manual:p.manual,ready:p.ready,loaded:!!p.loaded,slot:p.slot,dnf:p.dnf,finish:p.finish,rank:p.rank,pingMs:p.w&&Number.isInteger(p.pingMs)?p.pingMs:null,pingAt:p.w&&p.pingAt||0}))}
  }
  function announce(r){tell(r,status(r))}
  function fail(w,error,fatal=false){
@@ -610,9 +610,9 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
   }else{
    if(!Number.isInteger(look?.model)||!carlist[look.model]||!cleanPlate(look.plate)||typeof look.paint!=='string'||!/^#[0-9a-fA-F]{6}$/.test(look.paint))return fail(w,'LOOK',true);
    if(kind!=='join'){
-    if(any){const random=crypto.getRandomValues(new Uint32Array(2));track=random[0]%Math.min(3,tracks.length);mode=random[1]%2?3:0;}
+    if(any){const random=crypto.getRandomValues(new Uint32Array(1));track=random[0]%Math.min(3,tracks.length);mode=0;}
     if(!Number.isInteger(track)||!tracks[track]||![0,3].includes(mode))return fail(w,'PROTOCOL',true);
-    r=quick&&Array.from(rooms.values()).find(q=>q.phase==='lobby'&&q.quick&&(q.environmentProtocol||0)===protocol&&(q.loadingProtocol||0)===loadingProtocol&&(any?q.track>=0&&q.track<Math.min(3,tracks.length)&&[0,3].includes(q.mode):q.track===track&&q.mode===mode)&&q.players.length>0&&q.players.length<cap&&q.players.every(x=>x.w)&&(!any||!q.queueAt||q.queueAt>now()));
+    r=quick&&Array.from(rooms.values()).find(q=>q.phase==='lobby'&&q.quick&&(q.environmentProtocol||0)===protocol&&(q.loadingProtocol||0)===loadingProtocol&&(any?q.track>=0&&q.track<Math.min(3,tracks.length)&&q.mode===0:q.track===track&&q.mode===mode)&&q.players.length>0&&q.players.length<cap&&q.players.every(x=>x.w)&&(!any||!q.queueAt||q.queueAt>now()));
     const options=quick?randomOptions():environmentOptions(a.environmentOptions);
     if(!options)return fail(w,'ENV',true);
     if(!r)r=fresh(mode,track,quick,options,protocol,loadingProtocol)
@@ -625,7 +625,7 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
    p={id,token:crypto.randomUUID(),ready:r.quick||id===r.host,look:livery(carlist[look.model],look.paint,look.plate),keys:{},manual:!!a.manual,environmentProtocol:protocol,loadingProtocol,postProtocol:a.postFinishProtocol===1?1:0,loaded:false,quit:false,dnf:false,finish:null,rank:0};
    r.players.push(p)
   }
-  p.w=w;c.r=r;c.p=p;p.lost=0;
+  p.w=w;c.r=r;c.p=p;p.lost=0;p.pingMs=null;p.pingAt=0;c.pingProtocol=a.pingProtocol===1;
   send(w,{t:'welcome',id:p.id,token:p.token,code:r.code,ts:now()});
   govern(r);if((r.phase==='race'||postRunning(r))&&!storage?.manualFrames)send(w,frame(r))
  }
@@ -670,7 +670,15 @@ function createHub({now=Date.now,makeCode,capacity=96,storage}={}){
   if(!c.p)return a.t==='hello'?greet(w,c,a):fail(w,'PROTOCOL',true);
   const {r,p}=c;
   if(a.t==='leave'){detach(w,true);try{w.close(1000,'LEFT')}catch{};return}
-  if(a.t==='ping'&&Number.isFinite(a.at))return send(w,{t:'pong',at:a.at,ts:at});
+  if(a.t==='ping'&&Number.isFinite(a.at)){
+   send(w,{t:'pong',at:a.at,ts:at});
+   if(!storage?.manualFrames&&c.pingProtocol&&(!c.probeAt||at-c.probeAt>=5000)){c.probeAt=at;c.probe=crypto.randomUUID();send(w,{t:'pingProbe',nonce:c.probe});}
+   return
+  }
+  if(a.t==='pingEcho'){
+   if(!storage?.manualFrames&&c.probe&&a.nonce===c.probe){c.probe=null;const ms=at-c.probeAt;if(ms>=0&&ms<=10000){p.pingMs=Math.round(ms);p.pingAt=at;announce(r)}}
+   return
+  }
   if(a.t==='drive'){
    if(r.phase!=='race'||p.finish||p.dnf||a.round!==r.round||!Number.isSafeInteger(a.seq)||a.seq<=p.seq)return;
    p.seq=a.seq;p.lastInput=at;

@@ -55,7 +55,7 @@ const online=(()=>{
   lounge.open()
  }
  function practice(){
-  const worker=new SharedWorker('practice-worker.js?v=3ac192b776ef2dc8','tianshi-v5-3ac192b776ef2dc8'),port=worker.port;
+  const worker=new SharedWorker('practice-worker.js?v=8bce64f8ce4848ca','tianshi-v5-8bce64f8ce4848ca'),port=worker.port;
   const sock={worker,readyState:0,send:s=>port.postMessage(s),close(){port.close();this.readyState=3}};
   worker.onerror=()=>sock.onclose?.({code:4100});
   port.onmessage=({data})=>typeof data==='string'?sock.onmessage({data}):sock.onclose(data);
@@ -66,7 +66,7 @@ const online=(()=>{
   const u=new URL(endpoint,location.href);
   if(u.protocol==='https:')u.protocol='wss:';
   if(u.protocol==='http:')u.protocol='ws:';
-  const keys=data.kind==='join'||data.kind==='resume'?['kind','code']:['kind','mode','track'];
+  const keys=data.kind==='matchAny'?['kind']:data.kind==='join'||data.kind==='resume'?['kind','code']:['kind','mode','track'];
   for(const k of keys)if(data[k]!==undefined)u.searchParams.set(k,data[k]);
   return new WebSocket(u)
  }
@@ -93,7 +93,7 @@ const online=(()=>{
   handTimer=setTimeout(()=>{if(wire===w)lost(0)},until?min(7000,max(1,until-Date.now())):7000);
   w.onopen=()=>{
    if(w!==wire)return;
-   send({...hello,t:'hello',environmentProtocol:1,loadingProtocol:1,postFinishProtocol:1,...(rigidTransport()?{compact:1}:{})});alive=Date.now();send({t:'ping',at:alive,ts:alive});
+   send({...hello,t:'hello',environmentProtocol:1,loadingProtocol:1,postFinishProtocol:1,pingProtocol:1,...(rigidTransport()?{compact:1}:{})});alive=Date.now();send({t:'ping',at:alive,ts:alive});
    timer=setInterval(()=>{
     if(Date.now()-alive>9500)return lost(0);
     const stamp=Date.now();send({t:'ping',at:stamp,ts:stamp});remember()
@@ -110,7 +110,7 @@ const online=(()=>{
   if(state!=='garage')return;
   if(!local&&!endpoint)return lounge.error('多人伺服器暫未設定。');
   enableSound();until=attempt=0;identity=room=null;timings=[];latency=null;
-  handshake={...options,livery:livery(carlist[pref.car],paint[pref.car],pref.plate),manual:!pref.auto};
+  handshake={...(options.kind==='matchAny'?{kind:'matchAny',mode:0}:options),livery:livery(carlist[pref.car],paint[pref.car],pref.plate),manual:!pref.auto};
   lounge.busy(options.kind==='join'?'加入房間中…':options.kind==='matchAny'?'搜尋公開房間…':options.kind==='match'?'尋找車手…':'建立房間中…');
   dial()
  }
@@ -140,6 +140,7 @@ const online=(()=>{
    identity={id:d.id,code:d.code,token:d.token};remember();until=attempt=0;note('');
    offset=d.ts-Date.now();timings=[];lastSent='';return
   }
+  if(d.t==='pingProbe'){if(typeof d.nonce==='string'&&d.nonce.length<=64)send({t:'pingEcho',nonce:d.nonce});return}
   if(d.t==='pong'){
    const sent=d.at??d.ts,serverStamp=d.serverTs??d.ts;const rtt=Date.now()-sent;
    if(!Number.isFinite(rtt)||rtt<0||rtt>3000||!Number.isFinite(serverStamp))return;
@@ -149,6 +150,7 @@ const online=(()=>{
   }
   if(!identity)return;
   if(d.t==='room'){
+   if(handshake?.kind==='matchAny'&&d.mode!==0)return fail(messages.PROTOCOL);
    const id=identity.id,me=d.players.find(p=>p.id===id);
    if(!me)return fail(messages.EXPIRED);
    room=d;
@@ -449,7 +451,7 @@ const online=(()=>{
    const rank=p.dnf?null:(v?(s.rigidRemote?v.rank:v[1]):p.rank);
    const finish=p.finish!=null?p.finish:v?(s.rigidRemote?v.finish:v[2]):null;
    return {slot:p.slot,model:p.livery?.model,plate:p.livery?.plate,self:p.id===identity.id,
-    rank,finish,dnf:p.dnf||!!(v&&(s.rigidRemote?v.dnf:v[3])),online:!!p.online&&!(p.id===identity.id&&until)};
+    pingMs:p.online&&!(p.id===identity.id&&until)&&!local&&Number.isInteger(p.pingMs)&&p.pingMs>=0&&p.pingMs<=10000&&Number.isFinite(p.pingAt)&&p.pingAt>0&&Date.now()+offset-p.pingAt<=12000&&Date.now()+offset-p.pingAt>=-1500?p.pingMs:null,rank,finish,dnf:p.dnf||!!(v&&(s.rigidRemote?v.dnf:v[3])),online:!!p.online&&!(p.id===identity.id&&until)};
   })
  }
  return {playerList,get local(){return local},canSwitch:testAccess&&!!endpoint,switchMode,connect,leave,invite,frame,pause,ready:ready=>send({t:'ready',ready}),environment:environmentOptions=>send({t:'environment',environmentOptions}),start:()=>send({t:'start'}),rematch:()=>send({t:'rematch'})}

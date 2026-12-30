@@ -4,7 +4,7 @@ const lounge=(()=>{
  const entry=document.createElement('div');
  entry.id='playRow';
  $('start').before(entry);
- entry.innerHTML=`<button id="multiPlay">${riders}<span id="netEntryLabel">${online.local?'內部連線測試':'多人連線'}</span></button><button id="randomPlay" type="button" aria-label="隨機匹配" title="跨賽道、模式尋找公開房間">隨機匹配</button>`;
+ entry.innerHTML=`<button id="multiPlay">${riders}<span id="netEntryLabel">${online.local?'內部連線測試':'多人連線'}</span></button><button id="randomPlay" type="button" aria-label="隨機匹配" title="跨賽道尋找公開競速房間（不含自由巡航）">隨機匹配</button>`;
  entry.append($('start'));
  $('multiPlay').onclick=()=>open();
  $('randomPlay').onclick=()=>randomMatch();
@@ -96,7 +96,7 @@ const lounge=(()=>{
    `data-model="${n}" data-paint="${swatch.toUpperCase()}"`;
   return `<img alt="" ${attr}><div class="netCar"><strong>${esc(style.plate)}</strong><small><i style="background:${swatch}"></i>${esc(carlist[n].full)}</small></div>`;
  }
- function randomMatch(){lastCode='';online.connect({kind:'matchAny'})}
+ function randomMatch(){lastCode='';online.connect({kind:'matchAny',mode:0})}
  function open(code=''){
   $('netEntryLabel').textContent=online.local?'內部連線測試':'多人連線';
   lastCode=clean(code);createEnvironment=randomEnvironmentOptions();
@@ -251,7 +251,7 @@ const lounge=(()=>{
 const racePlayerList=(()=>{
  const panel=document.createElement('section');
  panel.id='racePlayerList';panel.hidden=true;panel.setAttribute('aria-label','\u73a9\u5bb6\u5217\u8868');
- panel.innerHTML='<header><strong>\u73a9\u5bb6\u5217\u8868</strong><small></small></header><table aria-label="\u53c3\u8cfd\u8eca\u624b"><thead><tr><th>\u540d\u6b21</th><th>\u8eca\u724c</th><th>\u8eca\u578b</th><th>\u72c0\u614b</th><th>\u5b8c\u8cfd\u6642\u9593</th></tr></thead><tbody></tbody></table><footer><kbd>Tab</kbd> \u653e\u958b\u95dc\u9589</footer>';
+ panel.innerHTML='<header><strong>\u73a9\u5bb6\u5217\u8868</strong><small></small></header><table aria-label="\u53c3\u8cfd\u8eca\u624b"><thead><tr><th>\u540d\u6b21</th><th>\u8eca\u724c</th><th>\u8eca\u578b</th><th>\u72c0\u614b</th><th>\u5b8c\u8cfd\u6642\u9593</th><th>Ping</th></tr></thead><tbody></tbody></table><footer><kbd>Tab</kbd> \u653e\u958b\u95dc\u9589</footer>';
  const race=$('race');race.append(panel);
  const body=panel.querySelector('tbody'),header=panel.querySelector('small'),footer=panel.querySelector('footer');
  // Same live roster for keyboard hold and the phone's explicit toggle. No new roster data.
@@ -294,7 +294,7 @@ const racePlayerList=(()=>{
    const name=String(p.plate||'\u2014');
    const model=Number.isInteger(p.model)?carlist[p.model]?.full:null;
    const status=p.dnf?'DNF':finish?'\u5df2\u5b8c\u8cfd':!p.online?'\u96e2\u7dda':sim.count>0?'\u6e96\u5099\u4e2d':cruise?'\u884c\u99db\u4e2d':'\u7af6\u901f\u4e2d';
-   return {self:p.self,ai:p.ai,rank,name,model:model||'\u2014',status,time:finish&&!p.dnf?fmt(p.finish):'\u2014'};
+   return {self:p.self,ai:p.ai,rank,name,model:model||'\u2014',status,time:finish&&!p.dnf?fmt(p.finish):'\u2014',ping:Number.isInteger(p.pingMs)?p.pingMs+' ms':'\u2014'};
   });
   const next=JSON.stringify(text);
   if(next!==signature){
@@ -302,8 +302,8 @@ const racePlayerList=(()=>{
    const frag=document.createDocumentFragment();
    for(const p of text){
     const tr=document.createElement('tr');if(p.self)tr.className='raceListSelf';
-    for(const [key,value] of Object.entries({rank:p.rank,name:p.name,model:p.model,status:p.status,time:p.time})){
-     const td=document.createElement('td');td.textContent=value;
+    for(const [key,value] of Object.entries({rank:p.rank,name:p.name,model:p.model,status:p.status,time:p.time,ping:p.ping})){
+     const td=document.createElement('td');td.textContent=value;if(key==='ping')td.title=value;
      if(key==='name'&&(p.self||p.ai)){const tag=document.createElement('span');tag.className='raceListTag';tag.textContent=p.self?'\u4f60':'AI';td.append(tag)}
      tr.append(td)
     }frag.append(tr)

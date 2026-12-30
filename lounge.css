@@ -741,3 +741,12 @@
  #panel[data-dialog-layout="net-menu"] .netDialogFooter .actions button{font-size:clamp(11px,3.65vw,14px)}
  #panel[data-dialog-layout="net-menu"] #netMatch svg{display:none}
 }
+
+/* Server measured per-seat RTT, separate from the finish time column. */
+#race #racePlayerList th:nth-child(2){width:18%}
+#race #racePlayerList th:nth-child(3){width:23%}
+#race #racePlayerList th:nth-child(4){width:14%}
+#race #racePlayerList th:nth-child(5){width:18%}
+#race #racePlayerList th:last-child,#race #racePlayerList td:last-child{width:65px;text-align:right}
+@media(max-width:900px){#race #racePlayerList th:last-child,#race #racePlayerList td:last-child{width:50px;padding-inline:3px}}
+@media(max-width:420px){#race #racePlayerList th:nth-child(2){width:18%}#race #racePlayerList th:nth-child(3){width:20%}#race #racePlayerList th:nth-child(4){width:13%}#race #racePlayerList th:nth-child(5){width:17%}#race #racePlayerList th:last-child,#race #racePlayerList td:last-child{width:46px;padding-inline:2px;font-size:10px}}
