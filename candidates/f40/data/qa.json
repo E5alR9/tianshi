@@ -1,0 +1,4429 @@
+{
+  "extract": {
+    "car": 16,
+    "definition": [
+      "F40",
+      "",
+      "FERRARI",
+      "RWD",
+      337,
+      3.4,
+      83,
+      "#f20f14",
+      0.335,
+      1.22,
+      1.172,
+      "躍馬紅",
+      true
+    ],
+    "meshes": {
+      "near": {
+        "key": "media/car16.bin",
+        "package": "Start-16.bin",
+        "offset": 0,
+        "packedBytes": 1343288,
+        "decodedBytes": 1343288,
+        "packed": false,
+        "sha256": "c19f11ccfbc2c2091338caf124b4c1ebd69a683446b6ea2a3524dca906c254ab"
+      },
+      "far": {
+        "key": "media/far16.bin",
+        "package": "Mesh-3.bin",
+        "offset": 143299,
+        "packedBytes": 144204,
+        "decodedBytes": 260168,
+        "packed": true,
+        "sha256": "6a4485ef4f61d709f2cce1cb4386653e15abe7a4e541412768f12e8fa2f263f2"
+      }
+    }
+  },
+  "textures": [
+    {
+      "key": "media/aft16.webp",
+      "package": "Garage-4.bin",
+      "bytes": 73394,
+      "width": 1280,
+      "height": 704
+    },
+    {
+      "key": "media/dl16.webp",
+      "package": "Garage-4.bin",
+      "bytes": 24416,
+      "width": 564,
+      "height": 314
+    },
+    {
+      "key": "media/dr16.webp",
+      "package": "Garage-4.bin",
+      "bytes": 23662,
+      "width": 564,
+      "height": 314
+    },
+    {
+      "key": "media/finish/16.webp",
+      "package": "Start-06.bin",
+      "bytes": 146590,
+      "width": 3168,
+      "height": 1980
+    },
+    {
+      "key": "media/show16.webp",
+      "package": "Garage-4.bin",
+      "bytes": 79616,
+      "width": 1280,
+      "height": 704
+    },
+    {
+      "key": "media/tail16.webp",
+      "package": "Garage-4.bin",
+      "bytes": 25216,
+      "width": 640,
+      "height": 488
+    },
+    {
+      "key": "media/tint/aft16.webp",
+      "package": "Garage-4.bin",
+      "bytes": 22612,
+      "width": 1280,
+      "height": 704
+    },
+    {
+      "key": "media/tint/dl16.webp",
+      "package": "Garage-4.bin",
+      "bytes": 8280,
+      "width": 564,
+      "height": 314
+    },
+    {
+      "key": "media/tint/dr16.webp",
+      "package": "Garage-4.bin",
+      "bytes": 8354,
+      "width": 564,
+      "height": 314
+    },
+    {
+      "key": "media/tint/show16.webp",
+      "package": "Garage-4.bin",
+      "bytes": 27236,
+      "width": 1280,
+      "height": 704
+    },
+    {
+      "key": "media/tint/tail16.webp",
+      "package": "Garage-4.bin",
+      "bytes": 7146,
+      "width": 640,
+      "height": 488
+    },
+    {
+      "key": "media/tint/tl16.webp",
+      "package": "Garage-4.bin",
+      "bytes": 5480,
+      "width": 520,
+      "height": 318
+    },
+    {
+      "key": "media/tint/tr16.webp",
+      "package": "Garage-4.bin",
+      "bytes": 5750,
+      "width": 520,
+      "height": 318
+    },
+    {
+      "key": "media/tl16.webp",
+      "package": "Garage-4.bin",
+      "bytes": 17650,
+      "width": 520,
+      "height": 318
+    },
+    {
+      "key": "media/tr16.webp",
+      "package": "Garage-4.bin",
+      "bytes": 17784,
+      "width": 520,
+      "height": 318
+    },
+    {
+      "key": "card16.webp",
+      "package": "card16.webp",
+      "bytes": 12752,
+      "width": 384,
+      "height": 150
+    }
+  ],
+  "lods": {
+    "near": {
+      "stats": {
+        "vertices": 64665,
+        "triangles": 94548,
+        "indexBytes": 2,
+        "bytes": 1343288,
+        "sha256": "c19f11ccfbc2c2091338caf124b4c1ebd69a683446b6ea2a3524dca906c254ab",
+        "roundtripExact": true,
+        "axle": [
+          1.225000023841858,
+          1.225000023841858,
+          0.33500000834465027
+        ],
+        "min": [
+          -1.0335,
+          -2.3369,
+          0.0002
+        ],
+        "max": [
+          1.0335,
+          2.1565,
+          1.134
+        ],
+        "size": [
+          2.067,
+          4.493399999999999,
+          1.1338
+        ],
+        "engineHalfTrack": 0.797,
+        "bodyMinZ": 0.1,
+        "degenerateTriangles": 0,
+        "mixedGroupTriangles": 0,
+        "mixedRoleTriangles": 0,
+        "unknownGroups": [],
+        "roles": {
+          "1": {
+            "0": 38336
+          },
+          "2": {
+            "0": 4168
+          },
+          "3": {
+            "0": 2592,
+            "1": 612,
+            "2": 612,
+            "3": 612,
+            "4": 612,
+            "5": 25,
+            "6": 25,
+            "7": 25,
+            "8": 25
+          },
+          "4": {
+            "0": 6688
+          },
+          "5": {
+            "0": 15274,
+            "1": 562,
+            "2": 562,
+            "3": 562,
+            "4": 562
+          },
+          "6": {
+            "0": 1624,
+            "1": 672,
+            "2": 672,
+            "3": 672,
+            "4": 672
+          },
+          "7": {
+            "0": 2148,
+            "1": 572,
+            "2": 572,
+            "3": 572,
+            "4": 572
+          },
+          "8": {
+            "0": 164
+          },
+          "9": {
+            "0": 864
+          },
+          "10": {
+            "1": 1316,
+            "2": 1316,
+            "3": 1316,
+            "4": 1316
+          },
+          "11": {
+            "0": 528,
+            "1": 384,
+            "2": 384,
+            "3": 384,
+            "4": 384
+          },
+          "12": {
+            "0": 328,
+            "5": 43,
+            "6": 43,
+            "7": 43,
+            "8": 43
+          },
+          "13": {
+            "0": 996
+          },
+          "14": {
+            "0": 920
+          },
+          "16": {
+            "0": 2700
+          },
+          "25": {
+            "0": 260
+          },
+          "27": {
+            "0": 210
+          },
+          "28": {
+            "0": 4
+          }
+        },
+        "groups": {
+          "0": 77804,
+          "1": 4118,
+          "2": 4118,
+          "3": 4118,
+          "4": 4118,
+          "5": 68,
+          "6": 68,
+          "7": 68,
+          "8": 68
+        },
+        "role12Vertices": 564
+      },
+      "wheels": {
+        "1": {
+          "geometry": {
+            "g": 1,
+            "label": "右前",
+            "sign": -1,
+            "cx": -0.797,
+            "pivot": -0.797,
+            "hy": -1.225000023841858,
+            "hz": 0.33500000834465027,
+            "xlo": -0.92,
+            "xhi": -0.674,
+            "halfw": 0.123,
+            "R": 0.3350529668658134,
+            "zmin": 0.0002,
+            "zmax": 0.6698
+          },
+          "limits": {
+            "compressionMm": 210.52,
+            "reboundMm": -158.78,
+            "at": {
+              "heave": -0.105,
+              "pitch": -0.045,
+              "roll": 0.064
+            }
+          },
+          "profile": [
+            {
+              "angle": 0,
+              "inner": {
+                "gapMm": 34.42,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 34.4,
+                "role": 5
+              },
+              "centerPaint": null,
+              "outer": {
+                "gapMm": 34.38,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 142.17,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 34.95,
+                "role": 1,
+                "outwardMm": 2.4
+              }
+            },
+            {
+              "angle": 15,
+              "inner": {
+                "gapMm": 31.78,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 31.69,
+                "role": 5
+              },
+              "centerPaint": null,
+              "outer": {
+                "gapMm": 31.61,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 148.99,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 32.95,
+                "role": 1,
+                "outwardMm": 3.37
+              }
+            },
+            {
+              "angle": 30,
+              "inner": {
+                "gapMm": 29.33,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 29.14,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 453.3,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 28.96,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 137.42,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 28.95,
+                "role": 5,
+                "outwardMm": -20.26
+              }
+            },
+            {
+              "angle": 45,
+              "inner": {
+                "gapMm": 27.23,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 26.99,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 267.92,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 26.74,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 28.82,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 26.95,
+                "role": 5,
+                "outwardMm": -106.72
+              }
+            },
+            {
+              "angle": 60,
+              "inner": {
+                "gapMm": 25.78,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 25.48,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 177.75,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 25.18,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 113.04,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 28.95,
+                "role": 1,
+                "outwardMm": 4.02
+              }
+            },
+            {
+              "angle": 75,
+              "inner": {
+                "gapMm": 24.54,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 24.21,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 120.25,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 23.89,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 62.06,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 26.95,
+                "role": 1,
+                "outwardMm": 7.92
+              }
+            },
+            {
+              "angle": 90,
+              "inner": {
+                "gapMm": 24.71,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 24.37,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 98.7,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 24.04,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 42.93,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 20.95,
+                "role": 1,
+                "outwardMm": 2.0
+              }
+            },
+            {
+              "angle": 105,
+              "inner": {
+                "gapMm": 24.54,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 24.21,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 102.55,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 23.89,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 46.27,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 24.95,
+                "role": 1,
+                "outwardMm": 1.67
+              }
+            },
+            {
+              "angle": 120,
+              "inner": {
+                "gapMm": 25.79,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 25.49,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 129.47,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 25.19,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 70.24,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 28.95,
+                "role": 1,
+                "outwardMm": 6.9
+              }
+            },
+            {
+              "angle": 135,
+              "inner": {
+                "gapMm": 27.24,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 27.0,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 187.94,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 26.76,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 121.95,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 26.95,
+                "role": 5,
+                "outwardMm": -101.68
+              }
+            },
+            {
+              "angle": 150,
+              "inner": {
+                "gapMm": 29.34,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 29.15,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 291.62,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 28.97,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 219.33,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 28.95,
+                "role": 5,
+                "outwardMm": -14.07
+              }
+            },
+            {
+              "angle": 165,
+              "inner": {
+                "gapMm": 31.78,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 31.7,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 423.37,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 31.61,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 339.88,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 32.95,
+                "role": 1,
+                "outwardMm": 4.08
+              }
+            },
+            {
+              "angle": 180,
+              "inner": {
+                "gapMm": 34.42,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 34.4,
+                "role": 5
+              },
+              "centerPaint": null,
+              "outer": {
+                "gapMm": 34.38,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 412.09,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 34.95,
+                "role": 1,
+                "outwardMm": 5.1
+              }
+            }
+          ],
+          "continuous": [
+            {
+              "rackRad": -0.52,
+              "yawDeg": -35.131,
+              "firstCompressionMm": 0.0,
+              "compressionContact": {
+                "triangle": 1,
+                "role": 4,
+                "center": [
+                  -0.2272,
+                  0.586,
+                  0.106
+                ]
+              },
+              "firstReboundMm": 0.0,
+              "reboundContact": {
+                "triangle": 1,
+                "role": 4,
+                "center": [
+                  -0.2272,
+                  0.586,
+                  0.106
+                ]
+              }
+            },
+            {
+              "rackRad": -0.39,
+              "yawDeg": -25.385,
+              "firstCompressionMm": 0.0,
+              "compressionContact": {
+                "triangle": 1,
+                "role": 4,
+                "center": [
+                  -0.2272,
+                  0.586,
+                  0.106
+                ]
+              },
+              "firstReboundMm": 0.0,
+              "reboundContact": {
+                "triangle": 1,
+                "role": 4,
+                "center": [
+                  -0.2272,
+                  0.586,
+                  0.106
+                ]
+              }
+            },
+            {
+              "rackRad": -0.26,
+              "yawDeg": -16.237,
+              "firstCompressionMm": 0.0,
+              "compressionContact": {
+                "triangle": 1,
+                "role": 4,
+                "center": [
+                  -0.2272,
+                  0.586,
+                  0.106
+                ]
+              },
+              "firstReboundMm": 0.0,
+              "reboundContact": {
+                "triangle": 1,
+                "role": 4,
+                "center": [
+                  -0.2272,
+                  0.586,
+                  0.106
+                ]
+              }
+            },
+            {
+              "rackRad": -0.13,
+              "yawDeg": -7.775,
+              "firstCompressionMm": 0.0,
+              "compressionContact": {
+                "triangle": 1,
+                "role": 4,
+                "center": [
+                  -0.2272,
+                  0.586,
+                  0.106
+                ]
+              },
+              "firstReboundMm": 0.0,
+              "reboundContact": {
+                "triangle": 1,
+                "role": 4,
+                "center": [
+                  -0.2272,
+                  0.586,
+                  0.106
+                ]
+              }
+            },
+            {
+              "rackRad": 0.0,
+              "yawDeg": 0.0,
+              "firstCompressionMm": 0.0,
+              "compressionContact": {
+                "triangle": 1,
+                "role": 4,
+                "center": [
+                  -0.2272,
+                  0.586,
+                  0.106
+                ]
+              },
+              "firstReboundMm": 0.0,
+              "reboundContact": {
+                "triangle": 1,
+                "role": 4,
+                "center": [
+                  -0.2272,
+                  0.586,
+                  0.106
+                ]
+              }
+            },
+            {
+              "rackRad": 0.13,
+              "yawDeg": 7.148,
+              "firstCompressionMm": 0.0,
+              "compressionContact": {
+                "triangle": 1,
+                "role": 4,
+                "center": [
+                  -0.2272,
+                  0.586,
+                  0.106
+                ]
+              },
+              "firstReboundMm": 0.0,
+              "reboundContact": {
+                "triangle": 1,
+                "role": 4,
+                "center": [
+                  -0.2272,
+                  0.586,
+                  0.106
+                ]
+              }
+            },
+            {
+              "rackRad": 0.26,
+              "yawDeg": 13.757,
+              "firstCompressionMm": 0.0,
+              "compressionContact": {
+                "triangle": 1,
+                "role": 4,
+                "center": [
+                  -0.2272,
+                  0.586,
+                  0.106
+                ]
+              },
+              "firstReboundMm": 0.0,
+              "reboundContact": {
+                "triangle": 1,
+                "role": 4,
+                "center": [
+                  -0.2272,
+                  0.586,
+                  0.106
+                ]
+              }
+            },
+            {
+              "rackRad": 0.39,
+              "yawDeg": 19.929,
+              "firstCompressionMm": 0.0,
+              "compressionContact": {
+                "triangle": 1,
+                "role": 4,
+                "center": [
+                  -0.2272,
+                  0.586,
+                  0.106
+                ]
+              },
+              "firstReboundMm": 0.0,
+              "reboundContact": {
+                "triangle": 1,
+                "role": 4,
+                "center": [
+                  -0.2272,
+                  0.586,
+                  0.106
+                ]
+              }
+            },
+            {
+              "rackRad": 0.52,
+              "yawDeg": 25.765,
+              "firstCompressionMm": 0.0,
+              "compressionContact": {
+                "triangle": 1,
+                "role": 4,
+                "center": [
+                  -0.2272,
+                  0.586,
+                  0.106
+                ]
+              },
+              "firstReboundMm": 0.0,
+              "reboundContact": {
+                "triangle": 1,
+                "role": 4,
+                "center": [
+                  -0.2272,
+                  0.586,
+                  0.106
+                ]
+              }
+            }
+          ]
+        },
+        "2": {
+          "geometry": {
+            "g": 2,
+            "label": "左前",
+            "sign": 1,
+            "cx": 0.797,
+            "pivot": 0.797,
+            "hy": -1.225000023841858,
+            "hz": 0.33500000834465027,
+            "xlo": 0.674,
+            "xhi": 0.92,
+            "halfw": 0.123,
+            "R": 0.3350529668658134,
+            "zmin": 0.0002,
+            "zmax": 0.6698
+          },
+          "limits": {
+            "compressionMm": 210.52,
+            "reboundMm": -158.78,
+            "at": {
+              "heave": -0.105,
+              "pitch": -0.045,
+              "roll": -0.064
+            }
+          },
+          "profile": [
+            {
+              "angle": 0,
+              "inner": {
+                "gapMm": 34.42,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 34.4,
+                "role": 5
+              },
+              "centerPaint": null,
+              "outer": {
+                "gapMm": 34.38,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 142.17,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 34.95,
+                "role": 1,
+                "outwardMm": 2.4
+              }
+            },
+            {
+              "angle": 15,
+              "inner": {
+                "gapMm": 31.78,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 31.69,
+                "role": 5
+              },
+              "centerPaint": null,
+              "outer": {
+                "gapMm": 31.61,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 148.99,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 32.95,
+                "role": 1,
+                "outwardMm": 3.37
+              }
+            },
+            {
+              "angle": 30,
+              "inner": {
+                "gapMm": 29.33,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 29.14,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 453.3,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 28.96,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 137.42,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 28.95,
+                "role": 5,
+                "outwardMm": -20.26
+              }
+            },
+            {
+              "angle": 45,
+              "inner": {
+                "gapMm": 27.23,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 26.99,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 267.92,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 26.74,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 28.82,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 26.95,
+                "role": 5,
+                "outwardMm": -106.72
+              }
+            },
+            {
+              "angle": 60,
+              "inner": {
+                "gapMm": 25.78,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 25.48,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 177.75,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 25.18,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 113.04,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 28.95,
+                "role": 1,
+                "outwardMm": 4.02
+              }
+            },
+            {
+              "angle": 75,
+              "inner": {
+                "gapMm": 24.54,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 24.21,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 120.25,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 23.89,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 62.06,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 26.95,
+                "role": 1,
+                "outwardMm": 7.92
+              }
+            },
+            {
+              "angle": 90,
+              "inner": {
+                "gapMm": 24.71,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 24.37,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 98.7,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 24.04,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 42.93,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 20.95,
+                "role": 1,
+                "outwardMm": 2.0
+              }
+            },
+            {
+              "angle": 105,
+              "inner": {
+                "gapMm": 24.54,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 24.21,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 102.55,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 23.89,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 46.27,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 24.95,
+                "role": 1,
+                "outwardMm": 1.67
+              }
+            },
+            {
+              "angle": 120,
+              "inner": {
+                "gapMm": 25.79,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 25.49,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 129.47,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 25.19,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 70.24,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 28.95,
+                "role": 1,
+                "outwardMm": 6.9
+              }
+            },
+            {
+              "angle": 135,
+              "inner": {
+                "gapMm": 27.24,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 27.0,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 187.94,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 26.76,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 121.95,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 26.95,
+                "role": 5,
+                "outwardMm": -101.68
+              }
+            },
+            {
+              "angle": 150,
+              "inner": {
+                "gapMm": 29.34,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 29.15,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 291.62,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 28.97,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 219.33,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 28.95,
+                "role": 5,
+                "outwardMm": -14.07
+              }
+            },
+            {
+              "angle": 165,
+              "inner": {
+                "gapMm": 31.78,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 31.7,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 423.37,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 31.61,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 339.88,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 32.95,
+                "role": 1,
+                "outwardMm": 4.08
+              }
+            },
+            {
+              "angle": 180,
+              "inner": {
+                "gapMm": 34.42,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 34.4,
+                "role": 5
+              },
+              "centerPaint": null,
+              "outer": {
+                "gapMm": 34.38,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 412.09,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 34.95,
+                "role": 1,
+                "outwardMm": 5.1
+              }
+            }
+          ],
+          "continuous": [
+            {
+              "rackRad": -0.52,
+              "yawDeg": -25.765,
+              "firstCompressionMm": 0.0,
+              "compressionContact": {
+                "triangle": 0,
+                "role": 4,
+                "center": [
+                  0.2272,
+                  -0.586,
+                  0.106
+                ]
+              },
+              "firstReboundMm": 0.0,
+              "reboundContact": {
+                "triangle": 0,
+                "role": 4,
+                "center": [
+                  0.2272,
+                  -0.586,
+                  0.106
+                ]
+              }
+            },
+            {
+              "rackRad": -0.39,
+              "yawDeg": -19.929,
+              "firstCompressionMm": 0.0,
+              "compressionContact": {
+                "triangle": 0,
+                "role": 4,
+                "center": [
+                  0.2272,
+                  -0.586,
+                  0.106
+                ]
+              },
+              "firstReboundMm": 0.0,
+              "reboundContact": {
+                "triangle": 0,
+                "role": 4,
+                "center": [
+                  0.2272,
+                  -0.586,
+                  0.106
+                ]
+              }
+            },
+            {
+              "rackRad": -0.26,
+              "yawDeg": -13.757,
+              "firstCompressionMm": 0.0,
+              "compressionContact": {
+                "triangle": 0,
+                "role": 4,
+                "center": [
+                  0.2272,
+                  -0.586,
+                  0.106
+                ]
+              },
+              "firstReboundMm": 0.0,
+              "reboundContact": {
+                "triangle": 0,
+                "role": 4,
+                "center": [
+                  0.2272,
+                  -0.586,
+                  0.106
+                ]
+              }
+            },
+            {
+              "rackRad": -0.13,
+              "yawDeg": -7.148,
+              "firstCompressionMm": 0.0,
+              "compressionContact": {
+                "triangle": 0,
+                "role": 4,
+                "center": [
+                  0.2272,
+                  -0.586,
+                  0.106
+                ]
+              },
+              "firstReboundMm": 0.0,
+              "reboundContact": {
+                "triangle": 0,
+                "role": 4,
+                "center": [
+                  0.2272,
+                  -0.586,
+                  0.106
+                ]
+              }
+            },
+            {
+              "rackRad": 0.0,
+              "yawDeg": 0.0,
+              "firstCompressionMm": 0.0,
+              "compressionContact": {
+                "triangle": 0,
+                "role": 4,
+                "center": [
+                  0.2272,
+                  -0.586,
+                  0.106
+                ]
+              },
+              "firstReboundMm": 0.0,
+              "reboundContact": {
+                "triangle": 0,
+                "role": 4,
+                "center": [
+                  0.2272,
+                  -0.586,
+                  0.106
+                ]
+              }
+            },
+            {
+              "rackRad": 0.13,
+              "yawDeg": 7.775,
+              "firstCompressionMm": 0.0,
+              "compressionContact": {
+                "triangle": 0,
+                "role": 4,
+                "center": [
+                  0.2272,
+                  -0.586,
+                  0.106
+                ]
+              },
+              "firstReboundMm": 0.0,
+              "reboundContact": {
+                "triangle": 0,
+                "role": 4,
+                "center": [
+                  0.2272,
+                  -0.586,
+                  0.106
+                ]
+              }
+            },
+            {
+              "rackRad": 0.26,
+              "yawDeg": 16.237,
+              "firstCompressionMm": 0.0,
+              "compressionContact": {
+                "triangle": 0,
+                "role": 4,
+                "center": [
+                  0.2272,
+                  -0.586,
+                  0.106
+                ]
+              },
+              "firstReboundMm": 0.0,
+              "reboundContact": {
+                "triangle": 0,
+                "role": 4,
+                "center": [
+                  0.2272,
+                  -0.586,
+                  0.106
+                ]
+              }
+            },
+            {
+              "rackRad": 0.39,
+              "yawDeg": 25.385,
+              "firstCompressionMm": 0.0,
+              "compressionContact": {
+                "triangle": 0,
+                "role": 4,
+                "center": [
+                  0.2272,
+                  -0.586,
+                  0.106
+                ]
+              },
+              "firstReboundMm": 0.0,
+              "reboundContact": {
+                "triangle": 0,
+                "role": 4,
+                "center": [
+                  0.2272,
+                  -0.586,
+                  0.106
+                ]
+              }
+            },
+            {
+              "rackRad": 0.52,
+              "yawDeg": 35.131,
+              "firstCompressionMm": 0.0,
+              "compressionContact": {
+                "triangle": 0,
+                "role": 4,
+                "center": [
+                  0.2272,
+                  -0.586,
+                  0.106
+                ]
+              },
+              "firstReboundMm": 0.0,
+              "reboundContact": {
+                "triangle": 0,
+                "role": 4,
+                "center": [
+                  0.2272,
+                  -0.586,
+                  0.106
+                ]
+              }
+            }
+          ]
+        },
+        "3": {
+          "geometry": {
+            "g": 3,
+            "label": "右後",
+            "sign": -1,
+            "cx": -0.8029999999999999,
+            "pivot": -0.8029999999999999,
+            "hy": 1.225000023841858,
+            "hz": 0.33500000834465027,
+            "xlo": -0.969,
+            "xhi": -0.637,
+            "halfw": 0.16599999999999998,
+            "R": 0.33505298099788605,
+            "zmin": 0.0002,
+            "zmax": 0.6698
+          },
+          "limits": {
+            "compressionMm": 191.45,
+            "reboundMm": -178.79,
+            "at": {
+              "heave": -0.105,
+              "pitch": 0.029,
+              "roll": 0.064
+            }
+          },
+          "profile": [
+            {
+              "angle": 0,
+              "inner": {
+                "gapMm": 34.42,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 34.4,
+                "role": 5
+              },
+              "centerPaint": null,
+              "outer": {
+                "gapMm": 34.39,
+                "role": 5
+              },
+              "outerPaint": null,
+              "side": {
+                "gapMm": 34.95,
+                "role": 1,
+                "outwardMm": 23.0
+              }
+            },
+            {
+              "angle": 15,
+              "inner": {
+                "gapMm": 31.82,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 31.72,
+                "role": 5
+              },
+              "centerPaint": null,
+              "outer": {
+                "gapMm": 31.62,
+                "role": 5
+              },
+              "outerPaint": null,
+              "side": {
+                "gapMm": 32.95,
+                "role": 1,
+                "outwardMm": 24.19
+              }
+            },
+            {
+              "angle": 30,
+              "inner": {
+                "gapMm": 29.41,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 29.2,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 541.14,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 29.0,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 451.1,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 28.95,
+                "role": 5,
+                "outwardMm": 1.97
+              }
+            },
+            {
+              "angle": 45,
+              "inner": {
+                "gapMm": 27.33,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 27.06,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 313.21,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 26.8,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 253.76,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 26.95,
+                "role": 5,
+                "outwardMm": -106.57
+              }
+            },
+            {
+              "angle": 60,
+              "inner": {
+                "gapMm": 25.9,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 25.57,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 213.73,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 25.23,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 165.4,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 28.95,
+                "role": 1,
+                "outwardMm": 23.57
+              }
+            },
+            {
+              "angle": 75,
+              "inner": {
+                "gapMm": 24.65,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 24.3,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 163.24,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 23.94,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 126.79,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 26.95,
+                "role": 1,
+                "outwardMm": 23.71
+              }
+            },
+            {
+              "angle": 90,
+              "inner": {
+                "gapMm": 24.83,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 24.46,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 146.92,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 24.09,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 116.02,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 26.95,
+                "role": 1,
+                "outwardMm": 23.7
+              }
+            },
+            {
+              "angle": 105,
+              "inner": {
+                "gapMm": 24.65,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 24.29,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 165.03,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 23.94,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 130.02,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 26.95,
+                "role": 1,
+                "outwardMm": 22.46
+              }
+            },
+            {
+              "angle": 120,
+              "inner": {
+                "gapMm": 25.89,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 25.56,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 228.17,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 25.22,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 176.75,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 28.95,
+                "role": 1,
+                "outwardMm": 18.92
+              }
+            },
+            {
+              "angle": 135,
+              "inner": {
+                "gapMm": 27.32,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 27.05,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 333.27,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 26.79,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 269.82,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 26.95,
+                "role": 5,
+                "outwardMm": -112.96
+              }
+            },
+            {
+              "angle": 150,
+              "inner": {
+                "gapMm": 29.4,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 29.19,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 545.62,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 28.98,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 292.94,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 28.95,
+                "role": 5,
+                "outwardMm": -9.73
+              }
+            },
+            {
+              "angle": 165,
+              "inner": {
+                "gapMm": 31.81,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 31.72,
+                "role": 5
+              },
+              "centerPaint": null,
+              "outer": {
+                "gapMm": 31.62,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 216.15,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 32.95,
+                "role": 1,
+                "outwardMm": 13.75
+              }
+            },
+            {
+              "angle": 180,
+              "inner": {
+                "gapMm": 34.42,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 34.4,
+                "role": 5
+              },
+              "centerPaint": null,
+              "outer": {
+                "gapMm": 34.38,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 245.52,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 34.95,
+                "role": 1,
+                "outwardMm": 12.2
+              }
+            }
+          ],
+          "continuous": [
+            {
+              "rackRad": 0.0,
+              "yawDeg": 0.0,
+              "firstCompressionMm": 0.0,
+              "compressionContact": {
+                "triangle": 1,
+                "role": 4,
+                "center": [
+                  -0.2272,
+                  0.586,
+                  0.106
+                ]
+              },
+              "firstReboundMm": 0.0,
+              "reboundContact": {
+                "triangle": 1,
+                "role": 4,
+                "center": [
+                  -0.2272,
+                  0.586,
+                  0.106
+                ]
+              }
+            }
+          ]
+        },
+        "4": {
+          "geometry": {
+            "g": 4,
+            "label": "左後",
+            "sign": 1,
+            "cx": 0.8029999999999999,
+            "pivot": 0.8029999999999999,
+            "hy": 1.225000023841858,
+            "hz": 0.33500000834465027,
+            "xlo": 0.637,
+            "xhi": 0.969,
+            "halfw": 0.16599999999999998,
+            "R": 0.33505298099788605,
+            "zmin": 0.0002,
+            "zmax": 0.6698
+          },
+          "limits": {
+            "compressionMm": 191.45,
+            "reboundMm": -178.79,
+            "at": {
+              "heave": -0.105,
+              "pitch": 0.029,
+              "roll": -0.064
+            }
+          },
+          "profile": [
+            {
+              "angle": 0,
+              "inner": {
+                "gapMm": 34.42,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 34.4,
+                "role": 5
+              },
+              "centerPaint": null,
+              "outer": {
+                "gapMm": 34.39,
+                "role": 5
+              },
+              "outerPaint": null,
+              "side": {
+                "gapMm": 34.95,
+                "role": 1,
+                "outwardMm": 23.0
+              }
+            },
+            {
+              "angle": 15,
+              "inner": {
+                "gapMm": 31.82,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 31.72,
+                "role": 5
+              },
+              "centerPaint": null,
+              "outer": {
+                "gapMm": 31.62,
+                "role": 5
+              },
+              "outerPaint": null,
+              "side": {
+                "gapMm": 32.95,
+                "role": 1,
+                "outwardMm": 24.19
+              }
+            },
+            {
+              "angle": 30,
+              "inner": {
+                "gapMm": 29.41,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 29.2,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 541.14,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 29.0,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 451.1,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 28.95,
+                "role": 5,
+                "outwardMm": 1.97
+              }
+            },
+            {
+              "angle": 45,
+              "inner": {
+                "gapMm": 27.33,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 27.06,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 313.21,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 26.8,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 253.76,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 26.95,
+                "role": 5,
+                "outwardMm": -106.57
+              }
+            },
+            {
+              "angle": 60,
+              "inner": {
+                "gapMm": 25.9,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 25.57,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 213.73,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 25.23,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 165.4,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 28.95,
+                "role": 1,
+                "outwardMm": 23.57
+              }
+            },
+            {
+              "angle": 75,
+              "inner": {
+                "gapMm": 24.65,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 24.3,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 163.24,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 23.94,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 126.79,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 26.95,
+                "role": 1,
+                "outwardMm": 23.71
+              }
+            },
+            {
+              "angle": 90,
+              "inner": {
+                "gapMm": 24.83,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 24.46,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 146.92,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 24.09,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 116.02,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 26.95,
+                "role": 1,
+                "outwardMm": 23.7
+              }
+            },
+            {
+              "angle": 105,
+              "inner": {
+                "gapMm": 24.65,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 24.29,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 165.03,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 23.94,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 130.02,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 26.95,
+                "role": 1,
+                "outwardMm": 22.46
+              }
+            },
+            {
+              "angle": 120,
+              "inner": {
+                "gapMm": 25.89,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 25.56,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 228.14,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 25.22,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 176.75,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 28.95,
+                "role": 1,
+                "outwardMm": 18.92
+              }
+            },
+            {
+              "angle": 135,
+              "inner": {
+                "gapMm": 27.32,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 27.05,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 333.27,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 26.79,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 269.82,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 26.95,
+                "role": 5,
+                "outwardMm": -112.96
+              }
+            },
+            {
+              "angle": 150,
+              "inner": {
+                "gapMm": 29.4,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 29.19,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 545.62,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 28.98,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 292.94,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 28.95,
+                "role": 5,
+                "outwardMm": -9.73
+              }
+            },
+            {
+              "angle": 165,
+              "inner": {
+                "gapMm": 31.81,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 31.72,
+                "role": 5
+              },
+              "centerPaint": null,
+              "outer": {
+                "gapMm": 31.62,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 216.15,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 32.95,
+                "role": 1,
+                "outwardMm": 13.75
+              }
+            },
+            {
+              "angle": 180,
+              "inner": {
+                "gapMm": 34.42,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 34.4,
+                "role": 5
+              },
+              "centerPaint": null,
+              "outer": {
+                "gapMm": 34.38,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 245.52,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 34.95,
+                "role": 1,
+                "outwardMm": 12.2
+              }
+            }
+          ],
+          "continuous": [
+            {
+              "rackRad": 0.0,
+              "yawDeg": 0.0,
+              "firstCompressionMm": 0.0,
+              "compressionContact": {
+                "triangle": 0,
+                "role": 4,
+                "center": [
+                  0.2272,
+                  -0.586,
+                  0.106
+                ]
+              },
+              "firstReboundMm": 0.0,
+              "reboundContact": {
+                "triangle": 0,
+                "role": 4,
+                "center": [
+                  0.2272,
+                  -0.586,
+                  0.106
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "far": {
+      "stats": {
+        "vertices": 11508,
+        "triangles": 20342,
+        "indexBytes": 2,
+        "bytes": 260168,
+        "sha256": "6a4485ef4f61d709f2cce1cb4386653e15abe7a4e541412768f12e8fa2f263f2",
+        "roundtripExact": true,
+        "axle": [
+          1.225000023841858,
+          1.225000023841858,
+          0.33500000834465027
+        ],
+        "min": [
+          -1.0251,
+          -2.3359,
+          0.0002
+        ],
+        "max": [
+          1.0266,
+          2.1565,
+          1.134
+        ],
+        "size": [
+          2.0517,
+          4.4924,
+          1.1338
+        ],
+        "engineHalfTrack": 0.797,
+        "bodyMinZ": 0.1,
+        "degenerateTriangles": 0,
+        "mixedGroupTriangles": 0,
+        "mixedRoleTriangles": 0,
+        "unknownGroups": [],
+        "roles": {
+          "1": {
+            "0": 10302
+          },
+          "2": {
+            "0": 1968
+          },
+          "3": {
+            "0": 132,
+            "1": 112,
+            "2": 112,
+            "3": 167,
+            "4": 167,
+            "5": 3,
+            "6": 3,
+            "7": 5,
+            "8": 5
+          },
+          "4": {
+            "0": 752
+          },
+          "5": {
+            "0": 2561,
+            "3": 70,
+            "4": 68
+          },
+          "6": {
+            "0": 158,
+            "1": 25,
+            "2": 25,
+            "3": 64,
+            "4": 64
+          },
+          "7": {
+            "0": 84,
+            "1": 44,
+            "2": 44,
+            "3": 95,
+            "4": 95
+          },
+          "8": {
+            "0": 18
+          },
+          "9": {
+            "0": 28
+          },
+          "10": {
+            "1": 432,
+            "2": 432,
+            "3": 632,
+            "4": 632
+          },
+          "11": {
+            "0": 29,
+            "1": 33,
+            "2": 33,
+            "3": 116,
+            "4": 116
+          },
+          "12": {
+            "0": 18,
+            "5": 8,
+            "6": 8,
+            "7": 5,
+            "8": 5
+          },
+          "13": {
+            "0": 28
+          },
+          "16": {
+            "0": 558
+          },
+          "25": {
+            "0": 74
+          },
+          "27": {
+            "0": 8
+          },
+          "28": {
+            "0": 4
+          }
+        },
+        "groups": {
+          "0": 16722,
+          "1": 646,
+          "2": 646,
+          "3": 1144,
+          "4": 1142,
+          "5": 11,
+          "6": 11,
+          "7": 10,
+          "8": 10
+        },
+        "role12Vertices": 50
+      },
+      "wheels": {
+        "1": {
+          "geometry": {
+            "g": 1,
+            "label": "右前",
+            "sign": -1,
+            "cx": -0.797,
+            "pivot": -0.797,
+            "hy": -1.225000023841858,
+            "hz": 0.33500000834465027,
+            "xlo": -0.92,
+            "xhi": -0.674,
+            "halfw": 0.123,
+            "R": 0.3350495988439533,
+            "zmin": 0.0002,
+            "zmax": 0.6698
+          },
+          "limits": {
+            "compressionMm": 210.52,
+            "reboundMm": -158.78,
+            "at": {
+              "heave": -0.105,
+              "pitch": -0.045,
+              "roll": 0.064
+            }
+          },
+          "profile": [
+            {
+              "angle": 0,
+              "inner": {
+                "gapMm": 35.39,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 36.38,
+                "role": 5
+              },
+              "centerPaint": null,
+              "outer": {
+                "gapMm": 37.5,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 137.62,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 34.95,
+                "role": 5,
+                "outwardMm": -264.97
+              }
+            },
+            {
+              "angle": 15,
+              "inner": {
+                "gapMm": 31.29,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 31.88,
+                "role": 5
+              },
+              "centerPaint": null,
+              "outer": {
+                "gapMm": 32.62,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 143.31,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 30.95,
+                "role": 5,
+                "outwardMm": -293.37
+              }
+            },
+            {
+              "angle": 30,
+              "inner": {
+                "gapMm": 30.85,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 31.46,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 468.05,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 32.15,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 140.87,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 30.95,
+                "role": 5,
+                "outwardMm": -200.26
+              }
+            },
+            {
+              "angle": 45,
+              "inner": {
+                "gapMm": 28.43,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 28.8,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 269.33,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 29.16,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 198.1,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 28.95,
+                "role": 5,
+                "outwardMm": -81.38
+              }
+            },
+            {
+              "angle": 60,
+              "inner": {
+                "gapMm": 26.06,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 25.63,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 177.28,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 26.41,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 101.04,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 26.95,
+                "role": 5,
+                "outwardMm": -186.73
+              }
+            },
+            {
+              "angle": 75,
+              "inner": {
+                "gapMm": 27.44,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 28.06,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 119.98,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 28.69,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 55.29,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 26.95,
+                "role": 5,
+                "outwardMm": -281.36
+              }
+            },
+            {
+              "angle": 90,
+              "inner": {
+                "gapMm": 26.28,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 27.11,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 98.45,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 27.94,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 45.1,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 26.95,
+                "role": 5,
+                "outwardMm": -141.46
+              }
+            },
+            {
+              "angle": 105,
+              "inner": {
+                "gapMm": 26.14,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 27.13,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 101.75,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 28.12,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 48.28,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 26.95,
+                "role": 5,
+                "outwardMm": -140.94
+              }
+            },
+            {
+              "angle": 120,
+              "inner": {
+                "gapMm": 27.47,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 27.74,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 129.2,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 28.0,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 65.55,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 38.95,
+                "role": 1,
+                "outwardMm": 0.62
+              }
+            },
+            {
+              "angle": 135,
+              "inner": {
+                "gapMm": 29.25,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 28.69,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 187.76,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 27.76,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 111.96,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 28.95,
+                "role": 5,
+                "outwardMm": -150.8
+              }
+            },
+            {
+              "angle": 150,
+              "inner": {
+                "gapMm": 29.96,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 30.18,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 290.46,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 30.37,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 208.01,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 40.95,
+                "role": 1,
+                "outwardMm": -2.79
+              }
+            },
+            {
+              "angle": 165,
+              "inner": {
+                "gapMm": 31.79,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 32.59,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 422.84,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 33.08,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 329.98,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 32.95,
+                "role": 5,
+                "outwardMm": -50.34
+              }
+            },
+            {
+              "angle": 180,
+              "inner": {
+                "gapMm": 39.86,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 47.33,
+                "role": 5
+              },
+              "centerPaint": null,
+              "outer": {
+                "gapMm": 54.79,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 407.15,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 34.95,
+                "role": 5,
+                "outwardMm": -286.19
+              }
+            }
+          ],
+          "continuous": [
+            {
+              "rackRad": -0.52,
+              "yawDeg": -35.131,
+              "firstCompressionMm": 0.0,
+              "compressionContact": {
+                "triangle": 1,
+                "role": 4,
+                "center": [
+                  -0.2272,
+                  0.586,
+                  0.106
+                ]
+              },
+              "firstReboundMm": 0.0,
+              "reboundContact": {
+                "triangle": 1,
+                "role": 4,
+                "center": [
+                  -0.2272,
+                  0.586,
+                  0.106
+                ]
+              }
+            },
+            {
+              "rackRad": -0.39,
+              "yawDeg": -25.385,
+              "firstCompressionMm": 0.0,
+              "compressionContact": {
+                "triangle": 1,
+                "role": 4,
+                "center": [
+                  -0.2272,
+                  0.586,
+                  0.106
+                ]
+              },
+              "firstReboundMm": 0.0,
+              "reboundContact": {
+                "triangle": 1,
+                "role": 4,
+                "center": [
+                  -0.2272,
+                  0.586,
+                  0.106
+                ]
+              }
+            },
+            {
+              "rackRad": -0.26,
+              "yawDeg": -16.237,
+              "firstCompressionMm": 0.0,
+              "compressionContact": {
+                "triangle": 1,
+                "role": 4,
+                "center": [
+                  -0.2272,
+                  0.586,
+                  0.106
+                ]
+              },
+              "firstReboundMm": 0.0,
+              "reboundContact": {
+                "triangle": 1,
+                "role": 4,
+                "center": [
+                  -0.2272,
+                  0.586,
+                  0.106
+                ]
+              }
+            },
+            {
+              "rackRad": -0.13,
+              "yawDeg": -7.775,
+              "firstCompressionMm": 0.0,
+              "compressionContact": {
+                "triangle": 1,
+                "role": 4,
+                "center": [
+                  -0.2272,
+                  0.586,
+                  0.106
+                ]
+              },
+              "firstReboundMm": 0.0,
+              "reboundContact": {
+                "triangle": 1,
+                "role": 4,
+                "center": [
+                  -0.2272,
+                  0.586,
+                  0.106
+                ]
+              }
+            },
+            {
+              "rackRad": 0.0,
+              "yawDeg": 0.0,
+              "firstCompressionMm": 0.0,
+              "compressionContact": {
+                "triangle": 1,
+                "role": 4,
+                "center": [
+                  -0.2272,
+                  0.586,
+                  0.106
+                ]
+              },
+              "firstReboundMm": 0.0,
+              "reboundContact": {
+                "triangle": 1,
+                "role": 4,
+                "center": [
+                  -0.2272,
+                  0.586,
+                  0.106
+                ]
+              }
+            },
+            {
+              "rackRad": 0.13,
+              "yawDeg": 7.148,
+              "firstCompressionMm": 0.0,
+              "compressionContact": {
+                "triangle": 1,
+                "role": 4,
+                "center": [
+                  -0.2272,
+                  0.586,
+                  0.106
+                ]
+              },
+              "firstReboundMm": 0.0,
+              "reboundContact": {
+                "triangle": 1,
+                "role": 4,
+                "center": [
+                  -0.2272,
+                  0.586,
+                  0.106
+                ]
+              }
+            },
+            {
+              "rackRad": 0.26,
+              "yawDeg": 13.757,
+              "firstCompressionMm": 0.0,
+              "compressionContact": {
+                "triangle": 1,
+                "role": 4,
+                "center": [
+                  -0.2272,
+                  0.586,
+                  0.106
+                ]
+              },
+              "firstReboundMm": 0.0,
+              "reboundContact": {
+                "triangle": 1,
+                "role": 4,
+                "center": [
+                  -0.2272,
+                  0.586,
+                  0.106
+                ]
+              }
+            },
+            {
+              "rackRad": 0.39,
+              "yawDeg": 19.929,
+              "firstCompressionMm": 0.0,
+              "compressionContact": {
+                "triangle": 1,
+                "role": 4,
+                "center": [
+                  -0.2272,
+                  0.586,
+                  0.106
+                ]
+              },
+              "firstReboundMm": 0.0,
+              "reboundContact": {
+                "triangle": 1,
+                "role": 4,
+                "center": [
+                  -0.2272,
+                  0.586,
+                  0.106
+                ]
+              }
+            },
+            {
+              "rackRad": 0.52,
+              "yawDeg": 25.765,
+              "firstCompressionMm": 0.0,
+              "compressionContact": {
+                "triangle": 1,
+                "role": 4,
+                "center": [
+                  -0.2272,
+                  0.586,
+                  0.106
+                ]
+              },
+              "firstReboundMm": 0.0,
+              "reboundContact": {
+                "triangle": 1,
+                "role": 4,
+                "center": [
+                  -0.2272,
+                  0.586,
+                  0.106
+                ]
+              }
+            }
+          ]
+        },
+        "2": {
+          "geometry": {
+            "g": 2,
+            "label": "左前",
+            "sign": 1,
+            "cx": 0.797,
+            "pivot": 0.797,
+            "hy": -1.225000023841858,
+            "hz": 0.33500000834465027,
+            "xlo": 0.674,
+            "xhi": 0.92,
+            "halfw": 0.123,
+            "R": 0.3350495988439533,
+            "zmin": 0.0002,
+            "zmax": 0.6698
+          },
+          "limits": {
+            "compressionMm": 210.52,
+            "reboundMm": -158.78,
+            "at": {
+              "heave": -0.105,
+              "pitch": -0.045,
+              "roll": -0.064
+            }
+          },
+          "profile": [
+            {
+              "angle": 0,
+              "inner": {
+                "gapMm": 35.39,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 36.38,
+                "role": 5
+              },
+              "centerPaint": null,
+              "outer": {
+                "gapMm": 37.5,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 137.62,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 34.95,
+                "role": 5,
+                "outwardMm": -264.97
+              }
+            },
+            {
+              "angle": 15,
+              "inner": {
+                "gapMm": 31.29,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 31.88,
+                "role": 5
+              },
+              "centerPaint": null,
+              "outer": {
+                "gapMm": 32.62,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 143.31,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 30.95,
+                "role": 5,
+                "outwardMm": -293.37
+              }
+            },
+            {
+              "angle": 30,
+              "inner": {
+                "gapMm": 30.85,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 31.46,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 467.89,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 32.15,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 140.87,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 30.95,
+                "role": 5,
+                "outwardMm": -200.26
+              }
+            },
+            {
+              "angle": 45,
+              "inner": {
+                "gapMm": 28.43,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 28.8,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 269.33,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 29.16,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 198.1,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 28.95,
+                "role": 5,
+                "outwardMm": -81.38
+              }
+            },
+            {
+              "angle": 60,
+              "inner": {
+                "gapMm": 26.06,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 25.63,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 177.28,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 26.41,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 101.04,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 26.95,
+                "role": 5,
+                "outwardMm": -186.73
+              }
+            },
+            {
+              "angle": 75,
+              "inner": {
+                "gapMm": 27.44,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 28.06,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 119.98,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 28.69,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 55.29,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 26.95,
+                "role": 5,
+                "outwardMm": -281.36
+              }
+            },
+            {
+              "angle": 90,
+              "inner": {
+                "gapMm": 26.28,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 27.11,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 98.45,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 27.94,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 45.1,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 26.95,
+                "role": 5,
+                "outwardMm": -141.46
+              }
+            },
+            {
+              "angle": 105,
+              "inner": {
+                "gapMm": 26.14,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 27.13,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 101.75,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 28.12,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 48.28,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 26.95,
+                "role": 5,
+                "outwardMm": -140.94
+              }
+            },
+            {
+              "angle": 120,
+              "inner": {
+                "gapMm": 27.47,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 27.74,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 129.2,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 28.0,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 65.55,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 38.95,
+                "role": 1,
+                "outwardMm": 0.62
+              }
+            },
+            {
+              "angle": 135,
+              "inner": {
+                "gapMm": 29.25,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 28.69,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 187.76,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 27.76,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 111.96,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 28.95,
+                "role": 5,
+                "outwardMm": -150.8
+              }
+            },
+            {
+              "angle": 150,
+              "inner": {
+                "gapMm": 29.96,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 30.18,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 290.46,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 30.37,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 208.01,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 40.95,
+                "role": 1,
+                "outwardMm": -2.79
+              }
+            },
+            {
+              "angle": 165,
+              "inner": {
+                "gapMm": 31.79,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 32.59,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 422.84,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 33.08,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 329.98,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 32.95,
+                "role": 5,
+                "outwardMm": -50.34
+              }
+            },
+            {
+              "angle": 180,
+              "inner": {
+                "gapMm": 39.86,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 47.33,
+                "role": 5
+              },
+              "centerPaint": null,
+              "outer": {
+                "gapMm": 54.79,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 407.15,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 34.95,
+                "role": 5,
+                "outwardMm": -286.19
+              }
+            }
+          ],
+          "continuous": [
+            {
+              "rackRad": -0.52,
+              "yawDeg": -25.765,
+              "firstCompressionMm": 0.0,
+              "compressionContact": {
+                "triangle": 0,
+                "role": 4,
+                "center": [
+                  0.2272,
+                  -0.586,
+                  0.106
+                ]
+              },
+              "firstReboundMm": 0.0,
+              "reboundContact": {
+                "triangle": 0,
+                "role": 4,
+                "center": [
+                  0.2272,
+                  -0.586,
+                  0.106
+                ]
+              }
+            },
+            {
+              "rackRad": -0.39,
+              "yawDeg": -19.929,
+              "firstCompressionMm": 0.0,
+              "compressionContact": {
+                "triangle": 0,
+                "role": 4,
+                "center": [
+                  0.2272,
+                  -0.586,
+                  0.106
+                ]
+              },
+              "firstReboundMm": 0.0,
+              "reboundContact": {
+                "triangle": 0,
+                "role": 4,
+                "center": [
+                  0.2272,
+                  -0.586,
+                  0.106
+                ]
+              }
+            },
+            {
+              "rackRad": -0.26,
+              "yawDeg": -13.757,
+              "firstCompressionMm": 0.0,
+              "compressionContact": {
+                "triangle": 0,
+                "role": 4,
+                "center": [
+                  0.2272,
+                  -0.586,
+                  0.106
+                ]
+              },
+              "firstReboundMm": 0.0,
+              "reboundContact": {
+                "triangle": 0,
+                "role": 4,
+                "center": [
+                  0.2272,
+                  -0.586,
+                  0.106
+                ]
+              }
+            },
+            {
+              "rackRad": -0.13,
+              "yawDeg": -7.148,
+              "firstCompressionMm": 0.0,
+              "compressionContact": {
+                "triangle": 0,
+                "role": 4,
+                "center": [
+                  0.2272,
+                  -0.586,
+                  0.106
+                ]
+              },
+              "firstReboundMm": 0.0,
+              "reboundContact": {
+                "triangle": 0,
+                "role": 4,
+                "center": [
+                  0.2272,
+                  -0.586,
+                  0.106
+                ]
+              }
+            },
+            {
+              "rackRad": 0.0,
+              "yawDeg": 0.0,
+              "firstCompressionMm": 0.0,
+              "compressionContact": {
+                "triangle": 0,
+                "role": 4,
+                "center": [
+                  0.2272,
+                  -0.586,
+                  0.106
+                ]
+              },
+              "firstReboundMm": 0.0,
+              "reboundContact": {
+                "triangle": 0,
+                "role": 4,
+                "center": [
+                  0.2272,
+                  -0.586,
+                  0.106
+                ]
+              }
+            },
+            {
+              "rackRad": 0.13,
+              "yawDeg": 7.775,
+              "firstCompressionMm": 0.0,
+              "compressionContact": {
+                "triangle": 0,
+                "role": 4,
+                "center": [
+                  0.2272,
+                  -0.586,
+                  0.106
+                ]
+              },
+              "firstReboundMm": 0.0,
+              "reboundContact": {
+                "triangle": 0,
+                "role": 4,
+                "center": [
+                  0.2272,
+                  -0.586,
+                  0.106
+                ]
+              }
+            },
+            {
+              "rackRad": 0.26,
+              "yawDeg": 16.237,
+              "firstCompressionMm": 0.0,
+              "compressionContact": {
+                "triangle": 0,
+                "role": 4,
+                "center": [
+                  0.2272,
+                  -0.586,
+                  0.106
+                ]
+              },
+              "firstReboundMm": 0.0,
+              "reboundContact": {
+                "triangle": 0,
+                "role": 4,
+                "center": [
+                  0.2272,
+                  -0.586,
+                  0.106
+                ]
+              }
+            },
+            {
+              "rackRad": 0.39,
+              "yawDeg": 25.385,
+              "firstCompressionMm": 0.0,
+              "compressionContact": {
+                "triangle": 0,
+                "role": 4,
+                "center": [
+                  0.2272,
+                  -0.586,
+                  0.106
+                ]
+              },
+              "firstReboundMm": 0.0,
+              "reboundContact": {
+                "triangle": 0,
+                "role": 4,
+                "center": [
+                  0.2272,
+                  -0.586,
+                  0.106
+                ]
+              }
+            },
+            {
+              "rackRad": 0.52,
+              "yawDeg": 35.131,
+              "firstCompressionMm": 0.0,
+              "compressionContact": {
+                "triangle": 0,
+                "role": 4,
+                "center": [
+                  0.2272,
+                  -0.586,
+                  0.106
+                ]
+              },
+              "firstReboundMm": 0.0,
+              "reboundContact": {
+                "triangle": 0,
+                "role": 4,
+                "center": [
+                  0.2272,
+                  -0.586,
+                  0.106
+                ]
+              }
+            }
+          ]
+        },
+        "3": {
+          "geometry": {
+            "g": 3,
+            "label": "右後",
+            "sign": -1,
+            "cx": -0.8029999999999999,
+            "pivot": -0.8029999999999999,
+            "hy": 1.225000023841858,
+            "hz": 0.33500000834465027,
+            "xlo": -0.969,
+            "xhi": -0.637,
+            "halfw": 0.16599999999999998,
+            "R": 0.33505298099788605,
+            "zmin": 0.0009,
+            "zmax": 0.6691
+          },
+          "limits": {
+            "compressionMm": 191.45,
+            "reboundMm": -178.79,
+            "at": {
+              "heave": -0.105,
+              "pitch": 0.029,
+              "roll": 0.064
+            }
+          },
+          "profile": [
+            {
+              "angle": 0,
+              "inner": {
+                "gapMm": 34.82,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 34.89,
+                "role": 5
+              },
+              "centerPaint": null,
+              "outer": {
+                "gapMm": 34.96,
+                "role": 5
+              },
+              "outerPaint": null,
+              "side": {
+                "gapMm": 34.95,
+                "role": 5,
+                "outwardMm": 8.02
+              }
+            },
+            {
+              "angle": 15,
+              "inner": {
+                "gapMm": 35.81,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 47.31,
+                "role": 5
+              },
+              "centerPaint": null,
+              "outer": {
+                "gapMm": 58.8,
+                "role": 5
+              },
+              "outerPaint": null,
+              "side": {
+                "gapMm": 32.95,
+                "role": 5,
+                "outwardMm": -331.88
+              }
+            },
+            {
+              "angle": 30,
+              "inner": {
+                "gapMm": 29.72,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 29.95,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 540.09,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 30.24,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 444.4,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 38.95,
+                "role": 1,
+                "outwardMm": 16.1
+              }
+            },
+            {
+              "angle": 45,
+              "inner": {
+                "gapMm": 28.27,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 27.6,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 342.91,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 27.45,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 242.87,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 28.95,
+                "role": 5,
+                "outwardMm": -155.01
+              }
+            },
+            {
+              "angle": 60,
+              "inner": {
+                "gapMm": 26.94,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 27.26,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 214.27,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 27.76,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 150.07,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 26.95,
+                "role": 5,
+                "outwardMm": -295.08
+              }
+            },
+            {
+              "angle": 75,
+              "inner": {
+                "gapMm": 26.72,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 28.0,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 156.87,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 29.28,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 126.26,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 26.95,
+                "role": 5,
+                "outwardMm": -274.99
+              }
+            },
+            {
+              "angle": 90,
+              "inner": {
+                "gapMm": 26.12,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 27.04,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 144.67,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 27.96,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 116.01,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 26.95,
+                "role": 5,
+                "outwardMm": -179.12
+              }
+            },
+            {
+              "angle": 105,
+              "inner": {
+                "gapMm": 26.98,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 27.97,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 161.41,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 28.9,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 130.03,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 26.95,
+                "role": 5,
+                "outwardMm": -303.03
+              }
+            },
+            {
+              "angle": 120,
+              "inner": {
+                "gapMm": 27.11,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 28.16,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 225.81,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 27.85,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 172.21,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 26.95,
+                "role": 5,
+                "outwardMm": -320.03
+              }
+            },
+            {
+              "angle": 135,
+              "inner": {
+                "gapMm": 27.68,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 27.99,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 329.5,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 28.44,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 266.83,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 28.95,
+                "role": 5,
+                "outwardMm": -290.03
+              }
+            },
+            {
+              "angle": 150,
+              "inner": {
+                "gapMm": 29.14,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 29.5,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 544.95,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 29.75,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 280.91,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 34.95,
+                "role": 1,
+                "outwardMm": 3.01
+              }
+            },
+            {
+              "angle": 165,
+              "inner": {
+                "gapMm": 31.19,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 32.3,
+                "role": 5
+              },
+              "centerPaint": null,
+              "outer": {
+                "gapMm": 35.18,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 217.84,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 32.95,
+                "role": 5,
+                "outwardMm": -136.11
+              }
+            },
+            {
+              "angle": 180,
+              "inner": {
+                "gapMm": 35.24,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 35.36,
+                "role": 5
+              },
+              "centerPaint": null,
+              "outer": {
+                "gapMm": 35.48,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 231.7,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 36.95,
+                "role": 1,
+                "outwardMm": 3.05
+              }
+            }
+          ],
+          "continuous": [
+            {
+              "rackRad": 0.0,
+              "yawDeg": 0.0,
+              "firstCompressionMm": 0.0,
+              "compressionContact": {
+                "triangle": 1,
+                "role": 4,
+                "center": [
+                  -0.2272,
+                  0.586,
+                  0.106
+                ]
+              },
+              "firstReboundMm": 0.0,
+              "reboundContact": {
+                "triangle": 1,
+                "role": 4,
+                "center": [
+                  -0.2272,
+                  0.586,
+                  0.106
+                ]
+              }
+            }
+          ]
+        },
+        "4": {
+          "geometry": {
+            "g": 4,
+            "label": "左後",
+            "sign": 1,
+            "cx": 0.8029999999999999,
+            "pivot": 0.8029999999999999,
+            "hy": 1.225000023841858,
+            "hz": 0.33500000834465027,
+            "xlo": 0.637,
+            "xhi": 0.969,
+            "halfw": 0.16599999999999998,
+            "R": 0.33505298099788605,
+            "zmin": 0.0009,
+            "zmax": 0.6691
+          },
+          "limits": {
+            "compressionMm": 191.45,
+            "reboundMm": -178.79,
+            "at": {
+              "heave": -0.105,
+              "pitch": 0.029,
+              "roll": -0.064
+            }
+          },
+          "profile": [
+            {
+              "angle": 0,
+              "inner": {
+                "gapMm": 34.82,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 34.89,
+                "role": 5
+              },
+              "centerPaint": null,
+              "outer": {
+                "gapMm": 34.96,
+                "role": 5
+              },
+              "outerPaint": null,
+              "side": {
+                "gapMm": 34.95,
+                "role": 5,
+                "outwardMm": 8.02
+              }
+            },
+            {
+              "angle": 15,
+              "inner": {
+                "gapMm": 35.81,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 47.31,
+                "role": 5
+              },
+              "centerPaint": null,
+              "outer": {
+                "gapMm": 58.8,
+                "role": 5
+              },
+              "outerPaint": null,
+              "side": {
+                "gapMm": 32.95,
+                "role": 5,
+                "outwardMm": -331.88
+              }
+            },
+            {
+              "angle": 30,
+              "inner": {
+                "gapMm": 29.72,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 29.95,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 540.09,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 30.24,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 444.4,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 38.95,
+                "role": 1,
+                "outwardMm": 16.1
+              }
+            },
+            {
+              "angle": 45,
+              "inner": {
+                "gapMm": 28.27,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 27.6,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 342.91,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 27.45,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 242.87,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 28.95,
+                "role": 5,
+                "outwardMm": -155.01
+              }
+            },
+            {
+              "angle": 60,
+              "inner": {
+                "gapMm": 26.94,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 27.26,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 214.27,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 27.76,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 150.07,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 26.95,
+                "role": 5,
+                "outwardMm": -295.08
+              }
+            },
+            {
+              "angle": 75,
+              "inner": {
+                "gapMm": 26.72,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 28.0,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 156.87,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 29.28,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 126.26,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 26.95,
+                "role": 5,
+                "outwardMm": -274.99
+              }
+            },
+            {
+              "angle": 90,
+              "inner": {
+                "gapMm": 26.12,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 27.04,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 144.67,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 27.96,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 116.01,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 26.95,
+                "role": 5,
+                "outwardMm": -179.12
+              }
+            },
+            {
+              "angle": 105,
+              "inner": {
+                "gapMm": 26.98,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 27.97,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 161.41,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 28.9,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 130.03,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 26.95,
+                "role": 5,
+                "outwardMm": -303.03
+              }
+            },
+            {
+              "angle": 120,
+              "inner": {
+                "gapMm": 27.11,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 28.16,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 225.81,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 27.85,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 172.21,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 26.95,
+                "role": 5,
+                "outwardMm": -320.03
+              }
+            },
+            {
+              "angle": 135,
+              "inner": {
+                "gapMm": 27.68,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 27.99,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 329.5,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 28.44,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 266.83,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 28.95,
+                "role": 5,
+                "outwardMm": -290.03
+              }
+            },
+            {
+              "angle": 150,
+              "inner": {
+                "gapMm": 29.14,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 29.5,
+                "role": 5
+              },
+              "centerPaint": {
+                "gapMm": 544.95,
+                "role": 1
+              },
+              "outer": {
+                "gapMm": 29.75,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 280.91,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 34.95,
+                "role": 1,
+                "outwardMm": 3.01
+              }
+            },
+            {
+              "angle": 165,
+              "inner": {
+                "gapMm": 31.19,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 32.3,
+                "role": 5
+              },
+              "centerPaint": null,
+              "outer": {
+                "gapMm": 35.18,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 217.84,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 32.95,
+                "role": 5,
+                "outwardMm": -136.11
+              }
+            },
+            {
+              "angle": 180,
+              "inner": {
+                "gapMm": 35.24,
+                "role": 5
+              },
+              "center": {
+                "gapMm": 35.36,
+                "role": 5
+              },
+              "centerPaint": null,
+              "outer": {
+                "gapMm": 35.48,
+                "role": 5
+              },
+              "outerPaint": {
+                "gapMm": 231.7,
+                "role": 1
+              },
+              "side": {
+                "gapMm": 36.95,
+                "role": 1,
+                "outwardMm": 3.05
+              }
+            }
+          ],
+          "continuous": [
+            {
+              "rackRad": 0.0,
+              "yawDeg": 0.0,
+              "firstCompressionMm": 0.0,
+              "compressionContact": {
+                "triangle": 0,
+                "role": 4,
+                "center": [
+                  0.2272,
+                  -0.586,
+                  0.106
+                ]
+              },
+              "firstReboundMm": 0.0,
+              "reboundContact": {
+                "triangle": 0,
+                "role": 4,
+                "center": [
+                  0.2272,
+                  -0.586,
+                  0.106
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,3 @@
+lod,frontAxleMm,rearAxleMm,radiusMm,groups,vertices,uniqueVertexRecords,uniquePositions,triangles,indexBits,plateVertices,plateTriangles,zeroNormals,degenerateTriangles,badIndices,role12Vertices,role12Triangles,bboxDeltaMm,passed
+near,-1225.0,1225.0,335.0,"[0, 1, 2, 3, 4, 5, 6, 7, 8]",64665,64665,54493,94548,16,8,4,0,0,0,564,500,0.0,False
+far,-1225.0,1225.0,335.0,"[0, 1, 2, 3, 4, 5, 6, 7, 8]",11508,11508,11475,20342,16,8,4,10,0,0,50,44,0.0,False

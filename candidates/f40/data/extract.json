@@ -1,0 +1,38 @@
+{
+  "car": 16,
+  "definition": [
+    "F40",
+    "",
+    "FERRARI",
+    "RWD",
+    337,
+    3.4,
+    83,
+    "#f20f14",
+    0.335,
+    1.22,
+    1.172,
+    "躍馬紅",
+    true
+  ],
+  "meshes": {
+    "near": {
+      "key": "media/car16.bin",
+      "package": "Start-16.bin",
+      "offset": 0,
+      "packedBytes": 1343288,
+      "decodedBytes": 1343288,
+      "packed": false,
+      "sha256": "c19f11ccfbc2c2091338caf124b4c1ebd69a683446b6ea2a3524dca906c254ab"
+    },
+    "far": {
+      "key": "media/far16.bin",
+      "package": "Mesh-3.bin",
+      "offset": 143299,
+      "packedBytes": 144204,
+      "decodedBytes": 260168,
+      "packed": true,
+      "sha256": "6a4485ef4f61d709f2cce1cb4386653e15abe7a4e541412768f12e8fa2f263f2"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+category,item,value,unit,source
+official,長,4358,mm,https://www.ferrari.com/en-EN/auto/f40
+official,寬,1970,mm,https://www.ferrari.com/en-EN/auto/f40
+official,高,1124,mm,https://www.ferrari.com/en-EN/auto/f40
+official,軸距,2450,mm,https://www.ferrari.com/en-EN/auto/f40
+official,前輪距,1594,mm,https://www.ferrari.com/en-EN/auto/f40
+official,後輪距,1606,mm,https://www.ferrari.com/en-EN/auto/f40
+official,前胎寬,245,mm,https://www.ferrari.com/en-EN/auto/f40
+official,後胎寬,335,mm,https://www.ferrari.com/en-EN/auto/f40
+official,乾重,1100,kg,http://www.ferrari.com/English/GT_Sport%20Cars/Classiche/All_Models/Pages/F40.aspx
+official,前懸吊,不等長雙A臂、同軸螺旋彈簧與筒式避震器、防傾桿,—,https://www.ferrari.com/en-EN/auto/f40
+official,後懸吊,不等長雙A臂、同軸螺旋彈簧與筒式避震器、防傾桿,—,https://www.ferrari.com/en-EN/auto/f40
+measured-model,整體包圍盒長（含車牌等）,4493.4,mm,near
+measured-model,整體包圍盒寬（含後照鏡）,2067,mm,near
+measured-model,整體包圍盒高,1133.8,mm,near
+measured-model,軸距,2450,mm,near
+measured-model,前輪距,1594,mm,near
+measured-model,後輪距,1606,mm,near
+measured-model,前胎寬,246,mm,near
+measured-model,後胎寬,332,mm,near
+measured-model,前胎半徑,335.05,mm,near
+measured-model,後胎半徑,335.05,mm,near
+measured-model,整體包圍盒長（含車牌等）,4492.4,mm,far
+measured-model,整體包圍盒寬（含後照鏡）,2051.7,mm,far
+measured-model,整體包圍盒高,1133.8,mm,far
+measured-model,軸距,2450,mm,far
+measured-model,前輪距,1594,mm,far
+measured-model,後輪距,1606,mm,far
+measured-model,前胎寬,246,mm,far
+measured-model,後胎寬,332,mm,far
+measured-model,前胎半徑,335.05,mm,far
+measured-model,後胎半徑,335.05,mm,far
+game,網格碰撞質量,1240,kg,practice-worker.js:566 onlineContactSpecs[16]
+game,前胎輪心旋轉半徑,335,mm,track.js:23; practice-worker.js:23
+estimated-calculated,前胎名目直徑,628,mm,17×25.4 + 2×245×0.40，計算值 627.8
+estimated-calculated,後胎名目直徑,666,mm,17×25.4 + 2×335×0.35，計算值 666.3
+estimated-reference,真車靜態拱頂間隙,未定量為官方值；約數十 mm,mm,參考照片目視估計；非官方規格，照片有透視誤差
+estimated-model,車寬（排除後照鏡高度帶）,2014,mm,near/far；以 z<0.70 或 z>1.00 的車身面估算，精確約 2014.4
