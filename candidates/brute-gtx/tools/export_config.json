@@ -53,10 +53,14 @@
     "wheelRatio": 0.38,
     "caliperRatio": 0.55,
     "interiorRatio": 0.25,
-    "preserveRegistration": true
+    "preserveRegistration": true,
+    "detailRatio": 0.45
   },
   "exportRules": {
     "vertexMergeThresholdM": 0,
     "note": "No vertex cluster quantization or merging on export; coordinates quantized directly to int16 (0.1 mm). Role 28 Registration copied verbatim from baseline."
-  }
+  },
+  "milestone": "v2-body-seams-lamps",
+  "builderScript": "candidates/brute-gtx/tools/build_v2.py",
+  "normalExport": "evaluated corner_normals (preserves WeightedNormal and sharp creases)"
 }

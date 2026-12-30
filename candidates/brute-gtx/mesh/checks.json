@@ -1,23 +1,23 @@
 {
-  "car": 21,
+  "milestone": "v2-body-seams-lamps",
+  "carId": 21,
   "name": "BRUTE GTX",
-  "milestone": "v1-appearance",
-  "baselineCommit": "6f4e82f95481a1f1e4507478b2afa3917fc6cd7a",
+  "sourceBlend": "/workspace/tianshi/private-handoff/brute-gtx/v1-appearance/BRUTE-GTX-v1.blend",
   "near": {
-    "name": "near",
-    "sha256": "1bf391c1ff57a553c33da574a098bf7a579432cfd0e64ce894ae07a1069fff6e",
-    "bytes": 917888,
-    "vertices": 47985,
-    "triangles": 57008,
+    "file": "near.bin",
+    "sha256": "32c94fd22b7bd7683f8d8fbcc4b956ddbdcaa42b9eee318ef9079d8d6b927cd6",
+    "bytes": 1036184,
+    "vertices": 54889,
+    "triangles": 62916,
     "indexBits": 16,
-    "damageHeadroomBelow65535": 17550,
+    "uint16Headroom": 10646,
     "meets3000DamageHeadroom": true,
     "headerAx": [
-      1.411,
-      1.389,
-      0.374
+      1.4110000133514404,
+      1.3890000581741333,
+      0.37400001287460327
     ],
-    "groups": [
+    "groupsPresent": [
       0,
       1,
       2,
@@ -28,52 +28,74 @@
       7,
       8
     ],
-    "plateVertices": 8,
-    "plateTriangles": 4,
-    "plateExactMatchBaseline": true,
+    "rolesPresent": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15,
+      16,
+      18,
+      19,
+      25,
+      27,
+      28
+    ],
     "zeroNormals": 0,
     "degenerateTriangles": 0,
     "badIndices": 0,
     "mixedGroupTriangles": 0,
     "role12RotatingVertices": 0,
     "role12CaliperVertices": 680,
+    "plateVertices": 8,
+    "plateTriangles": 4,
+    "plateExactBaselineMatch": true,
     "tireMaxRadiusM": {
-      "g1_FL": 0.37529,
-      "g2_FR": 0.37529,
-      "g3_RL": 0.37529,
-      "g4_RR": 0.37529
+      "1": 0.37529,
+      "2": 0.37529,
+      "3": 0.37529,
+      "4": 0.37529
     },
-    "bboxMin": [
+    "bboxMinM": [
       -1.2738,
       -2.7778,
       -0.0006
     ],
-    "bboxMax": [
+    "bboxMaxM": [
       1.2738,
       2.4912,
       1.1883
     ],
-    "bboxSize": [
+    "bboxSizeM": [
       2.5476,
       5.269,
       1.1889
     ]
   },
   "far": {
-    "name": "far",
-    "sha256": "365945b6e4359b342b25df26f0730f9850b6121e54f84931474cb96d31d7efb7",
-    "bytes": 363536,
-    "vertices": 20905,
-    "triangles": 18776,
+    "file": "far.bin",
+    "sha256": "57031000d4b23488543eefc32547df2d65f1beb10b3ee25a9396d62b567933bf",
+    "bytes": 400562,
+    "vertices": 23063,
+    "triangles": 20631,
     "indexBits": 16,
-    "damageHeadroomBelow65535": 44630,
+    "uint16Headroom": 42472,
     "meets3000DamageHeadroom": true,
     "headerAx": [
-      1.411,
-      1.389,
-      0.374
+      1.4110000133514404,
+      1.3890000581741333,
+      0.37400001287460327
     ],
-    "groups": [
+    "groupsPresent": [
       0,
       1,
       2,
@@ -84,473 +106,57 @@
       7,
       8
     ],
-    "plateVertices": 8,
-    "plateTriangles": 4,
-    "plateExactMatchBaseline": true,
+    "rolesPresent": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15,
+      16,
+      18,
+      19,
+      25,
+      27,
+      28
+    ],
     "zeroNormals": 0,
     "degenerateTriangles": 0,
     "badIndices": 0,
     "mixedGroupTriangles": 0,
     "role12RotatingVertices": 0,
     "role12CaliperVertices": 352,
+    "plateVertices": 8,
+    "plateTriangles": 4,
+    "plateExactBaselineMatch": true,
     "tireMaxRadiusM": {
-      "g1_FL": 0.37529,
-      "g2_FR": 0.37529,
-      "g3_RL": 0.37529,
-      "g4_RR": 0.37529
+      "1": 0.37529,
+      "2": 0.37529,
+      "3": 0.37529,
+      "4": 0.37529
     },
-    "bboxMin": [
+    "bboxMinM": [
       -1.2738,
       -2.7778,
       0.0015
     ],
-    "bboxMax": [
+    "bboxMaxM": [
       1.2738,
       2.4912,
       1.1886
     ],
-    "bboxSize": [
+    "bboxSizeM": [
       2.5476,
       5.269,
       1.1871
     ]
-  },
-  "parts": [
-    {
-      "name": "BG21_ArchLiner_FL",
-      "group": 0,
-      "glbOriginalName": "BRUTE GTX · Body",
-      "vertices": 405,
-      "triangles": 537,
-      "materials": [
-        "Seals"
-      ]
-    },
-    {
-      "name": "BG21_ArchLiner_FR",
-      "group": 0,
-      "glbOriginalName": "BRUTE GTX · Body",
-      "vertices": 405,
-      "triangles": 537,
-      "materials": [
-        "Seals"
-      ]
-    },
-    {
-      "name": "BG21_ArchLiner_RL",
-      "group": 0,
-      "glbOriginalName": "BRUTE GTX · Body",
-      "vertices": 405,
-      "triangles": 537,
-      "materials": [
-        "Seals"
-      ]
-    },
-    {
-      "name": "BG21_ArchLiner_RR",
-      "group": 0,
-      "glbOriginalName": "BRUTE GTX · Body",
-      "vertices": 405,
-      "triangles": 537,
-      "materials": [
-        "Seals"
-      ]
-    },
-    {
-      "name": "BG21_Body_Main",
-      "group": 0,
-      "glbOriginalName": "BRUTE GTX · Body",
-      "vertices": 7782,
-      "triangles": 12276,
-      "materials": [
-        "BRUTE GTX · pearl"
-      ]
-    },
-    {
-      "name": "BG21_Bumper_Front",
-      "group": 0,
-      "glbOriginalName": "BRUTE GTX · Body",
-      "vertices": 2225,
-      "triangles": 3815,
-      "materials": [
-        "Carbon",
-        "Inlet"
-      ]
-    },
-    {
-      "name": "BG21_Bumper_Rear",
-      "group": 0,
-      "glbOriginalName": "BRUTE GTX · Body",
-      "vertices": 1501,
-      "triangles": 2652,
-      "materials": [
-        "Carbon",
-        "Inlet"
-      ]
-    },
-    {
-      "name": "BG21_Diffuser_Rear",
-      "group": 0,
-      "glbOriginalName": "BRUTE GTX · Body",
-      "vertices": 668,
-      "triangles": 918,
-      "materials": [
-        "Diffuser"
-      ]
-    },
-    {
-      "name": "BG21_Exhaust",
-      "group": 0,
-      "glbOriginalName": "BRUTE GTX · Body",
-      "vertices": 604,
-      "triangles": 864,
-      "materials": [
-        "Forged alloy",
-        "Inlet"
-      ]
-    },
-    {
-      "name": "BG21_Exterior_Trim",
-      "group": 0,
-      "glbOriginalName": "BRUTE GTX · Body",
-      "vertices": 4653,
-      "triangles": 4220,
-      "materials": [
-        "Carbon",
-        "Seals",
-        "Chrome",
-        "Forged alloy",
-        "Inlet"
-      ]
-    },
-    {
-      "name": "BG21_FenderFlare_FL",
-      "group": 0,
-      "glbOriginalName": "BRUTE GTX · Body",
-      "vertices": 568,
-      "triangles": 778,
-      "materials": [
-        "BRUTE GTX · pearl",
-        "Forged alloy"
-      ]
-    },
-    {
-      "name": "BG21_FenderFlare_FR",
-      "group": 0,
-      "glbOriginalName": "BRUTE GTX · Body",
-      "vertices": 568,
-      "triangles": 778,
-      "materials": [
-        "BRUTE GTX · pearl",
-        "Forged alloy"
-      ]
-    },
-    {
-      "name": "BG21_FenderFlare_RL",
-      "group": 0,
-      "glbOriginalName": "BRUTE GTX · Body",
-      "vertices": 568,
-      "triangles": 778,
-      "materials": [
-        "BRUTE GTX · pearl",
-        "Forged alloy"
-      ]
-    },
-    {
-      "name": "BG21_FenderFlare_RR",
-      "group": 0,
-      "glbOriginalName": "BRUTE GTX · Body",
-      "vertices": 568,
-      "triangles": 778,
-      "materials": [
-        "BRUTE GTX · pearl",
-        "Forged alloy"
-      ]
-    },
-    {
-      "name": "BG21_FrontAero_Details",
-      "group": 0,
-      "glbOriginalName": "BRUTE GTX · FrontAero (new)",
-      "vertices": 96,
-      "triangles": 168,
-      "materials": [
-        "Carbon",
-        "Chrome",
-        "Forged alloy",
-        "Inlet"
-      ]
-    },
-    {
-      "name": "BG21_Glass_Rear",
-      "group": 0,
-      "glbOriginalName": "BRUTE GTX · Body",
-      "vertices": 374,
-      "triangles": 640,
-      "materials": [
-        "Tinted glass"
-      ]
-    },
-    {
-      "name": "BG21_Glass_Side_L",
-      "group": 0,
-      "glbOriginalName": "BRUTE GTX · Body",
-      "vertices": 220,
-      "triangles": 309,
-      "materials": [
-        "Tinted glass"
-      ]
-    },
-    {
-      "name": "BG21_Glass_Side_R",
-      "group": 0,
-      "glbOriginalName": "BRUTE GTX · Body",
-      "vertices": 220,
-      "triangles": 309,
-      "materials": [
-        "Tinted glass"
-      ]
-    },
-    {
-      "name": "BG21_Glass_Windshield",
-      "group": 0,
-      "glbOriginalName": "BRUTE GTX · Body",
-      "vertices": 374,
-      "triangles": 640,
-      "materials": [
-        "Tinted glass"
-      ]
-    },
-    {
-      "name": "BG21_Hood_Details",
-      "group": 0,
-      "glbOriginalName": "BRUTE GTX · Body",
-      "vertices": 970,
-      "triangles": 676,
-      "materials": [
-        "BRUTE GTX · pearl",
-        "Carbon",
-        "Inlet"
-      ]
-    },
-    {
-      "name": "BG21_Interior",
-      "group": 0,
-      "glbOriginalName": "BRUTE GTX · Interior (new)",
-      "vertices": 616,
-      "triangles": 1060,
-      "materials": [
-        "Interior matte",
-        "Satin black",
-        "Carbon",
-        "Forged alloy",
-        "Chrome",
-        "Seals"
-      ]
-    },
-    {
-      "name": "BG21_Lamp_Details",
-      "group": 0,
-      "glbOriginalName": "BRUTE GTX · LampDetails (new)",
-      "vertices": 336,
-      "triangles": 664,
-      "materials": [
-        "Chrome",
-        "Housing",
-        "LED",
-        "Tail LED"
-      ]
-    },
-    {
-      "name": "BG21_Lamps_Front",
-      "group": 0,
-      "glbOriginalName": "BRUTE GTX · Body",
-      "vertices": 1872,
-      "triangles": 2244,
-      "materials": [
-        "LED",
-        "Housing",
-        "Projector"
-      ]
-    },
-    {
-      "name": "BG21_Lamps_Rear",
-      "group": 0,
-      "glbOriginalName": "BRUTE GTX · Body",
-      "vertices": 792,
-      "triangles": 866,
-      "materials": [
-        "Tail LED"
-      ]
-    },
-    {
-      "name": "BG21_PlateMounts",
-      "group": 0,
-      "glbOriginalName": "BRUTE GTX · Body",
-      "vertices": 535,
-      "triangles": 470,
-      "materials": [
-        "Plate",
-        "Plate frame"
-      ]
-    },
-    {
-      "name": "BG21_RearExhaust_Details",
-      "group": 0,
-      "glbOriginalName": "BRUTE GTX · RearExhaust (new)",
-      "vertices": 360,
-      "triangles": 700,
-      "materials": [
-        "Carbon",
-        "Chrome",
-        "Forged alloy",
-        "Inlet"
-      ]
-    },
-    {
-      "name": "BG21_RearLouvers",
-      "group": 0,
-      "glbOriginalName": "BRUTE GTX · Body",
-      "vertices": 196,
-      "triangles": 168,
-      "materials": [
-        "Satin black"
-      ]
-    },
-    {
-      "name": "BG21_Registration",
-      "group": 0,
-      "glbOriginalName": "BRUTE GTX · Registration",
-      "vertices": 8,
-      "triangles": 4,
-      "materials": [
-        "BRUTE GTX · Registration"
-      ]
-    },
-    {
-      "name": "BG21_SideMarkers",
-      "group": 0,
-      "glbOriginalName": "BRUTE GTX · Body",
-      "vertices": 40,
-      "triangles": 36,
-      "materials": [
-        "Signal"
-      ]
-    },
-    {
-      "name": "BG21_Splitter_Front",
-      "group": 0,
-      "glbOriginalName": "BRUTE GTX · Body",
-      "vertices": 170,
-      "triangles": 256,
-      "materials": [
-        "Carbon"
-      ]
-    },
-    {
-      "name": "BG21_Spoiler_Rear",
-      "group": 0,
-      "glbOriginalName": "BRUTE GTX · Body",
-      "vertices": 69,
-      "triangles": 89,
-      "materials": [
-        "BRUTE GTX · pearl"
-      ]
-    },
-    {
-      "name": "BG21_Wheel_RF",
-      "group": 1,
-      "glbOriginalName": "BRUTE GTX · Wheel FL",
-      "vertices": 3659,
-      "triangles": 3987,
-      "materials": [
-        "Satin black",
-        "Chrome",
-        "Forged alloy",
-        "Tyre"
-      ]
-    },
-    {
-      "name": "BG21_Wheel_LF",
-      "group": 2,
-      "glbOriginalName": "BRUTE GTX · Wheel FR",
-      "vertices": 3659,
-      "triangles": 3987,
-      "materials": [
-        "Satin black",
-        "Chrome",
-        "Forged alloy",
-        "Tyre"
-      ]
-    },
-    {
-      "name": "BG21_Wheel_RR",
-      "group": 3,
-      "glbOriginalName": "BRUTE GTX · Wheel RL",
-      "vertices": 3659,
-      "triangles": 3987,
-      "materials": [
-        "Satin black",
-        "Chrome",
-        "Forged alloy",
-        "Tyre"
-      ]
-    },
-    {
-      "name": "BG21_Wheel_LR",
-      "group": 4,
-      "glbOriginalName": "BRUTE GTX · Wheel RR",
-      "vertices": 3659,
-      "triangles": 3987,
-      "materials": [
-        "Satin black",
-        "Chrome",
-        "Forged alloy",
-        "Tyre"
-      ]
-    },
-    {
-      "name": "BG21_Caliper_RF",
-      "group": 5,
-      "glbOriginalName": "BRUTE GTX · Caliper FL",
-      "vertices": 298,
-      "triangles": 440,
-      "materials": [
-        "Chrome",
-        "Stripes"
-      ]
-    },
-    {
-      "name": "BG21_Caliper_LF",
-      "group": 6,
-      "glbOriginalName": "BRUTE GTX · Caliper FR",
-      "vertices": 298,
-      "triangles": 440,
-      "materials": [
-        "Chrome",
-        "Stripes"
-      ]
-    },
-    {
-      "name": "BG21_Caliper_RR",
-      "group": 7,
-      "glbOriginalName": "BRUTE GTX · Caliper RL",
-      "vertices": 298,
-      "triangles": 440,
-      "materials": [
-        "Chrome",
-        "Stripes"
-      ]
-    },
-    {
-      "name": "BG21_Caliper_LR",
-      "group": 8,
-      "glbOriginalName": "BRUTE GTX · Caliper RR",
-      "vertices": 298,
-      "triangles": 440,
-      "materials": [
-        "Chrome",
-        "Stripes"
-      ]
-    }
-  ]
+  }
 }
