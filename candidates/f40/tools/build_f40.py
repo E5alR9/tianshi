@@ -355,13 +355,15 @@ def stage_a_body_proportions_and_sculpt(v: np.ndarray, idx: np.ndarray):
     # 7) 黑色水平腰線飾條（role 5，從前鼻經車門貫穿到車尾）
     mb = MeshBuilder()
     p_g0 = p_now[groups == 0]
-    for y0, y1, z0, z1 in [(-2.22, -1.59, 0.432, 0.450), (-0.85, 0.85, 0.436, 0.454), (1.59, 2.085, 0.438, 0.456)]:
-        steps = max(4, int((y1 - y0) / 0.14))
+    for y0, y1, z0, z1 in [(-2.06, -1.60, 0.432, 0.448), (-0.84, 0.84, 0.436, 0.452), (1.60, 2.04, 0.438, 0.454)]:
+        steps = max(5, int((y1 - y0) / 0.10))
         ys = np.linspace(y0, y1, steps + 1)
         xs = []
         for yv in ys:
-            sl = p_g0[(np.abs(p_g0[:, 1] - yv) < 0.08) & (p_g0[:, 2] > z0 - 0.06) & (p_g0[:, 2] < z1 + 0.06) & (p_g0[:, 0] > 0.70)]
-            xm = min(float(sl[:, 0].max()) + 0.003, 0.9848) if len(sl) else 0.940
+            sl = p_g0[(np.abs(p_g0[:, 1] - yv) < 0.06) & (p_g0[:, 2] > z0 - 0.08) & (p_g0[:, 2] < z1 + 0.08) & (p_g0[:, 0] > 0.55)]
+            if not len(sl):
+                sl = p_g0[(np.abs(p_g0[:, 1] - yv) < 0.12) & (p_g0[:, 0] > 0.55)]
+            xm = min(float(sl[:, 0].max()) + 0.0025, 0.9848)
             xs.append(xm)
         for k in range(steps):
             xa, xb, ya, yb = xs[k], xs[k + 1], ys[k], ys[k + 1]
@@ -404,56 +406,64 @@ def stage_b_details_and_interior(v: np.ndarray, idx: np.ndarray):
     def fender_z(y):
         return np.interp(y, [-2.18, -2.00, -1.85, -1.70, -1.55], [0.448, 0.538, 0.616, 0.692, 0.742])
 
+    p1_g0 = p[(v[:, 10] == 0) & (v[:, 9] == 1)]
+    def surf_z(x_val, y_val, fallback):
+        d2 = (p1_g0[:, 0] - x_val) ** 2 + (p1_g0[:, 1] - y_val) ** 2
+        near_pts = p1_g0[(d2 < 0.008) & (p1_g0[:, 2] > 0.30)]
+        return float(near_pts[:, 2].max()) if len(near_pts) else float(fallback)
+
     # === 2. 彈出式頭燈平整燈蓋 + 方形霧燈與方向燈 ===
-    # (a) 收合狀態平整車漆燈蓋（role 1 + 細緻深色縫線 role 5）位於葉子板上方 y ∈ [-1.91, -1.66], |x| ∈ [0.54, 0.81]
-    y0, y1 = -1.91, -1.66
-    x0, x1 = 0.545, 0.805
-    z0, z1 = float(fender_z(y0)) + 0.004, float(fender_z(y1)) + 0.004
-    # 細黑框（縫線）
-    pad = 0.008
-    mb.add_quad([x0 - pad, y0 - pad, z0 - 0.002], [x1 + pad, y0 - pad, z0 - 0.002],
-                [x1 + pad, y1 + pad, z1 - 0.002], [x0 - pad, y1 + pad, z1 - 0.002], role=5, group=0, mirror_x=True)
-    # 平整紅色燈蓋面板
-    mb.add_quad([x0, y0, z0 + 0.001], [x1, y0, z0 + 0.001],
-                [x1, y1, z1 + 0.001], [x0, y1, z1 + 0.001], role=1, group=0, mirror_x=True)
+    # (a) 收合狀態平整車漆燈蓋（貼合葉子板曲面，四條細緻深色縫線框 role 5 + 平整紅蓋 role 1）
+    y0, y1 = -1.89, -1.66
+    x0, x1 = 0.56, 0.78
+    za0 = surf_z(x0, y0, fender_z(y0)) + 0.004
+    zb0 = surf_z(x1, y0, fender_z(y0)) + 0.004
+    zb1 = surf_z(x1, y1, fender_z(y1)) + 0.004
+    za1 = surf_z(x0, y1, fender_z(y1)) + 0.004
+    # 細黑框（略低 1mm 包覆四周，不與曲面互穿）
+    pad = 0.007
+    mb.add_quad([x0 - pad, y0 - pad, za0 - 0.001], [x1 + pad, y0 - pad, zb0 - 0.001],
+                [x1 + pad, y1 + pad, zb1 - 0.001], [x0 - pad, y1 + pad, za1 - 0.001], role=5, group=0, mirror_x=True)
+    mb.add_quad([x0, y0, za0 + 0.002], [x1, y0, zb0 + 0.002],
+                [x1, y1, zb1 + 0.002], [x0, y1, za1 + 0.002], role=1, group=0, mirror_x=True)
 
-    # (b) 下方方形霧燈與方向燈組（位於 y ∈ [-2.16, -1.93], |x| ∈ [0.53, 0.81]，平滑貼合前鼻斜面）
-    ly0, ly1 = -2.155, -1.935
-    lx0, lx1 = 0.535, 0.805
-    lz0, lz1 = float(fender_z(ly0)) - 0.008, float(fender_z(ly1)) - 0.006
-    # 深色凹槽燈殼底（內縮 22 mm）
-    mb.add_quad([lx0, ly0, lz0 - 0.020], [lx1, ly0, lz0 - 0.020],
-                [lx1, ly1, lz1 - 0.020], [lx0, ly1, lz1 - 0.020], role=5, group=0, mirror_x=True)
-    # 內側方形駕駛/霧燈發光燈組（role 8 白光 + role 6 銀框）
-    mb.add_quad([lx0 + 0.015, ly0 + 0.02, lz0 - 0.010], [lx0 + 0.145, ly0 + 0.02, lz0 - 0.010],
-                [lx0 + 0.145, ly1 - 0.02, lz1 - 0.010], [lx0 + 0.015, ly1 - 0.02, lz1 - 0.010], role=8, group=0, mirror_x=True)
-    # 外側方形方向燈（role 13 琥珀色）
-    mb.add_quad([lx0 + 0.155, ly0 + 0.02, lz0 - 0.010], [lx1 - 0.012, ly0 + 0.02, lz0 - 0.010],
-                [lx1 - 0.012, ly1 - 0.02, lz1 - 0.010], [lx0 + 0.155, ly1 - 0.02, lz1 - 0.010], role=13, group=0, mirror_x=True)
-    # 最外層平整透明/燻黑斜燈罩（role 2，與葉子板斜面齊平）
-    mb.add_quad([lx0, ly0, lz0 + 0.003], [lx1, ly0, lz0 + 0.003],
-                [lx1, ly1, lz1 + 0.003], [lx0, ly1, lz1 + 0.003], role=2, group=0, mirror_x=True)
+    # (b) 下方方形霧燈與方向燈組（外緣隨前鼻收窄，完全內縮於葉子板輪廓內）
+    ly0, ly1 = -2.13, -1.92
+    lx0_f, lx1_f = 0.54, 0.745
+    lx0_r, lx1_r = 0.55, 0.785
+    lza0 = surf_z(lx0_f, ly0, fender_z(ly0)) - 0.002
+    lzb0 = surf_z(lx1_f, ly0, fender_z(ly0)) - 0.004
+    lzb1 = surf_z(lx1_r, ly1, fender_z(ly1)) - 0.002
+    lza1 = surf_z(lx0_r, ly1, fender_z(ly1)) - 0.001
+    # 深色燈殼底
+    mb.add_quad([lx0_f, ly0, lza0 - 0.016], [lx1_f, ly0, lzb0 - 0.016],
+                [lx1_r, ly1, lzb1 - 0.016], [lx0_r, ly1, lza1 - 0.016], role=5, group=0, mirror_x=True)
+    # 內側白光方形駕駛/霧燈（role 8）
+    xm_f = 0.5 * (lx0_f + lx1_f) + 0.02
+    xm_r = 0.5 * (lx0_r + lx1_r) + 0.02
+    lzm0 = 0.5 * (lza0 + lzb0); lzm1 = 0.5 * (lza1 + lzb1)
+    mb.add_quad([lx0_f + 0.015, ly0 + 0.02, lza0 - 0.008], [xm_f - 0.006, ly0 + 0.02, lzm0 - 0.008],
+                [xm_r - 0.006, ly1 - 0.02, lzm1 - 0.008], [lx0_r + 0.015, ly1 - 0.02, lza1 - 0.008], role=8, group=0, mirror_x=True)
+    # 外側琥珀方向燈（role 13）
+    mb.add_quad([xm_f + 0.006, ly0 + 0.02, lzm0 - 0.008], [lx1_f - 0.012, ly0 + 0.02, lzb0 - 0.008],
+                [lx1_r - 0.012, ly1 - 0.02, lzb1 - 0.008], [xm_r + 0.006, ly1 - 0.02, lzm1 - 0.008], role=13, group=0, mirror_x=True)
+    # 最外層平整透明/燻黑斜燈罩（role 2，與前鼻斜面齊平）
+    mb.add_quad([lx0_f, ly0, lza0 + 0.004], [lx1_f, ly0, lzb0 + 0.004],
+                [lx1_r, ly1, lzb1 + 0.004], [lx0_r, ly1, lza1 + 0.004], role=2, group=0, mirror_x=True)
 
-    # (c) 前保桿兩側方形進氣/霧燈口（位於 y ≈ -2.23, z ∈ [0.21, 0.33], |x| ∈ [0.56, 0.78]）
-    mb.add_box([0.56, -2.245, 0.215], [0.77, -2.18, 0.325], role=5, group=0, mirror_x=True)
-    mb.add_quad([0.58, -2.246, 0.235], [0.75, -2.246, 0.235], [0.75, -2.246, 0.305], [0.58, -2.246, 0.305], role=16, group=0, mirror_x=True)
+    # (c) 前保桿兩側方形進氣/霧燈口（內縮貼合前保桿 y ≈ -2.20, z ∈ [0.21, 0.32], |x| ∈ [0.54, 0.72]）
+    mb.add_box([0.54, -2.21, 0.215], [0.72, -2.14, 0.315], role=5, group=0, mirror_x=True)
 
     # === 3. 真實深度 NACA 進氣口（車頭蓋 x2 + 車側上 x2 + 車側下 x2）===
-    # (a) 車頭蓋 2 個三角形深凹 NACA 進氣口（y ∈ [-1.62, -1.38], |x| 中心 0.34）
-    ny0, ny1 = -1.62, -1.38
-    nz0, nz1 = float(hood_z(ny0)) + 0.003, float(hood_z(ny1)) + 0.003
+    # (a) 車頭蓋 2 個三角形深凹 NACA 進氣口（貼合引擎蓋實際 z(x,y)）
+    ny0, ny1 = -1.62, -1.39
     cx_n = 0.34
-    # 梯形斜面凹槽：前尖寬 0.016，後口寬 0.095，後端下沉 32 mm 進入深色進氣喉
+    nz0 = surf_z(cx_n, ny0, hood_z(ny0)) + 0.004
+    nz1 = surf_z(cx_n, ny1, hood_z(ny1)) + 0.004
     mb.add_quad([cx_n - 0.008, ny0, nz0], [cx_n + 0.008, ny0, nz0],
-                [cx_n + 0.048, ny1, nz1 - 0.032], [cx_n - 0.048, ny1, nz1 - 0.032], role=5, group=0, mirror_x=True)
-    # 左右立壁（呈現真實深度陰影）
-    mb.add_quad([cx_n - 0.008, ny0, nz0], [cx_n - 0.048, ny1, nz1 - 0.032],
-                [cx_n - 0.048, ny1, nz1 + 0.002], [cx_n - 0.008, ny0, nz0 + 0.002], role=1, group=0, mirror_x=True)
-    mb.add_quad([cx_n + 0.008, ny0, nz0], [cx_n + 0.008, ny0, nz0 + 0.002],
-                [cx_n + 0.048, ny1, nz1 + 0.002], [cx_n + 0.048, ny1, nz1 - 0.032], role=1, group=0, mirror_x=True)
-    # 後端深黑進氣喉口
-    mb.add_quad([cx_n - 0.048, ny1, nz1 - 0.032], [cx_n + 0.048, ny1, nz1 - 0.032],
-                [cx_n + 0.048, ny1, nz1 + 0.002], [cx_n - 0.048, ny1, nz1 + 0.002], role=16, group=0, mirror_x=True)
+                [cx_n + 0.044, ny1, nz1 - 0.028], [cx_n - 0.044, ny1, nz1 - 0.028], role=5, group=0, mirror_x=True)
+    mb.add_quad([cx_n - 0.044, ny1, nz1 - 0.028], [cx_n + 0.044, ny1, nz1 - 0.028],
+                [cx_n + 0.044, ny1, nz1 + 0.002], [cx_n - 0.044, ny1, nz1 + 0.002], role=16, group=0, mirror_x=True)
 
     # (b) 車側上方 NACA 進氣口（門後 y ∈ [0.22, 0.68], z ∈ [0.64, 0.76]，向內凹入 45 mm）
     ux_out, ux_in = 0.915, 0.865
