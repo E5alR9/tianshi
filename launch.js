@@ -4,8 +4,8 @@ const introFilm=(()=>{
  const mute=find('filmMute');
  const variants=['vanta-r9-low.mp4?v=21c748f6ef43182d','vanta-r9-medium.mp4?v=4ba79832c2980a72','vanta-r9-av.mp4?v=ac6e388b5ce05d52'];
  const skipButton=document.createElement('button'),retryButton=document.createElement('button');
- skipButton.id='filmSkip';skipButton.type='button';skipButton.textContent='\u7565\u904e\u5f71\u7247';skipButton.hidden=true;
- retryButton.id='filmRetry';retryButton.type='button';retryButton.textContent='\u91cd\u65b0\u8f09\u5165';retryButton.hidden=true;
+ skipButton.id='filmSkip';skipButton.type='button';I18N.assign(skipButton,"textContent",'\u7565\u904e\u5f71\u7247');skipButton.hidden=true;
+ retryButton.id='filmRetry';retryButton.type='button';I18N.assign(retryButton,"textContent",'\u91cd\u65b0\u8f09\u5165');retryButton.hidden=true;
  enter.parentElement.append(skipButton,retryButton);
  // Match the game effects' .26 master gain. The source film peaks near 0 dBFS.
  const level=.26,ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -109,15 +109,15 @@ const introFilm=(()=>{
  function sound(off){
   levelAudio(off);video.muted=off;
   mute.setAttribute('aria-pressed',String(off));
-  mute.setAttribute('aria-label',off?'開啟片頭原聲':'片頭靜音')
+  I18N.attr(mute,'aria-label',off?'開啟片頭原聲':'片頭靜音')
  }
  function status(){
   const percent=Math.min(99,Math.floor(frac*100));
-  if(bootFailed){tip.textContent='\u904a\u6232\u8f09\u5165\u5931\u6557\uff0c\u8acb\u91cd\u65b0\u8f09\u5165';retryButton.hidden=false;return}
-  if(loaded){tip.textContent='\u8eca\u5eab\u5df2\u6e96\u5099\u5b8c\u6210';return}
+  if(bootFailed){I18N.assign(tip,"textContent",'\u904a\u6232\u8f09\u5165\u5931\u6557\uff0c\u8acb\u91cd\u65b0\u8f09\u5165');retryButton.hidden=false;return}
+  if(loaded){I18N.assign(tip,"textContent",'\u8eca\u5eab\u5df2\u6e96\u5099\u5b8c\u6210');return}
   const slow=performance.now()-bootStarted>45000;
   retryButton.hidden=!slow;
-  tip.textContent=(slow?'\u8f09\u5165\u8f03\u6162\uff0c\u53ef\u7e7c\u7e8c\u7b49\u5f85\u6216\u91cd\u65b0\u8f09\u5165':skip?'\u5df2\u7565\u904e\u5f71\u7247\uff0c\u6e96\u5099\u8eca\u5eab':'\u8f09\u5165\u8eca\u5eab')+'  '+percent+'%';
+  I18N.assign(tip,"textContent",(slow?'\u8f09\u5165\u8f03\u6162\uff0c\u53ef\u7e7c\u7e8c\u7b49\u5f85\u6216\u91cd\u65b0\u8f09\u5165':skip?'\u5df2\u7565\u904e\u5f71\u7247\uff0c\u6e96\u5099\u8eca\u5eab':'\u8f09\u5165\u8eca\u5eab')+'  '+percent+'%');
  }
  function stopMovie(){
   seq++;returning=false;stopBackdrop();video.pause();video.removeAttribute('src');video.load();video.hidden=true;

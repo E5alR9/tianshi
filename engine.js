@@ -1399,8 +1399,8 @@ async function initGL(advance=()=>{}){
   if(near){if(canUploadMesh(near))buffers[selected].near=upload(near);else buffers[selected].nearUnsupported=true}
   preparePaint();horizonTexture=courseSky();
   gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.clearColor(0,0,0,0);
-  ready=true;dirty=true;resize();$('turnArea').classList.remove('fixed');$('turnArea').setAttribute('aria-label','拖曳旋轉車身');
-  if(!sim){$('shadow').style.transform='';showColors();$('turn').innerHTML=svg('turn')+'拖曳旋轉'}
+  ready=true;dirty=true;resize();$('turnArea').classList.remove('fixed');I18N.attr($('turnArea'),'aria-label','拖曳旋轉車身');
+  if(!sim){$('shadow').style.transform='';showColors();I18N.assign($('turn'),"innerHTML",svg('turn')+'拖曳旋轉')}
   else{warmRaceModels(sim.cars);buildWorld(sim.track,raceVisualProfile(sim));if(state!=='racing')viewRace(sim,0)}
  }catch(e){
   if(generation!==glGeneration)return;
@@ -2690,7 +2690,7 @@ const rigidNitroFX=(()=>{
 
 function viewRace(s,dt){
  let cam=cameraView(s),m=s.me,t=s.track;const visual=raceVisualProfile(s);
- const label=cam.cabin?'第一人稱座艙':cam.firstPerson?(m.model.i===24?'引擎蓋視角（座艙載入中）':'引擎蓋視角（未有座艙模型）'):pref.camera===1?'寬廣視角':'追蹤視角';const cameraButton=$('camera');if(cameraButton&&cameraButton.title!==label){cameraButton.title=label;cameraButton.setAttribute('aria-label',label);}
+ const label=cam.cabin?'第一人稱座艙':cam.firstPerson?(m.model.i===24?'引擎蓋視角（座艙載入中）':'引擎蓋視角（未有座艙模型）'):pref.camera===1?'寬廣視角':'追蹤視角';const cameraButton=$('camera');if(cameraButton&&cameraButton.title!==label){I18N.assign(cameraButton,"title",label);I18N.attr(cameraButton,'aria-label',label);}
  if(ready&&(!scene||scene.track!==t||scene.visual?.key!==visual.key))buildWorld(t,visual);
  updateRaceIllumination(s,visual,dt);
  ctx.clearRect(0,0,W,H);

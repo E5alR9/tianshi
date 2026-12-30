@@ -469,7 +469,7 @@ html,body,#app,#race,#race *{-webkit-touch-callout:none;-webkit-user-drag:none}
 .post-finish #race .hudLeft,.post-finish #race .hudRight,.post-finish #rProgress,.post-finish #speedo,.post-finish #centerMsg,.post-finish #feat,.post-finish #keyTips,.post-finish #driveHint,.post-finish .touch-zones,.post-finish .tap-actions,.post-finish .pads{visibility:hidden!important}
 .post-finish #modal{backdrop-filter:none;background:linear-gradient(90deg,#070b1410 0%,#070b140b 43%,#070b14b0 100%);place-items:center end;padding:clamp(10px,3vw,48px)}
 .post-finish #panel{width:min(440px,43vw);max-height:94dvh;background:linear-gradient(135deg,#20293be6,#0c121fe9);backdrop-filter:blur(5px);padding:clamp(14px,2.2vw,28px)}
-.post-finish #modal:before{content:'賽後實時運鏡';position:absolute;top:clamp(15px,4vh,36px);left:clamp(16px,4vw,52px);font:700 12px system-ui,sans-serif;letter-spacing:.12em;color:#f3f6ff;text-shadow:0 2px 8px #000;pointer-events:none}
+.post-finish #modal:before{content:var(--l10n-m_82d7798f2979,'賽後實時運鏡');position:absolute;top:clamp(15px,4vh,36px);left:clamp(16px,4vw,52px);font:700 12px system-ui,sans-serif;letter-spacing:.12em;color:#f3f6ff;text-shadow:0 2px 8px #000;pointer-events:none}
 @media(orientation:portrait){.post-finish #modal{place-items:end center;background:linear-gradient(180deg,#070b1400 0%,#070b1414 40%,#070b14c0 100%);padding:10px 10px max(10px,env(safe-area-inset-bottom))}.post-finish #panel{width:min(94vw,480px);max-height:53dvh;padding:15px 20px}}
 @media(max-height:480px) and (orientation:landscape){
  .post-finish #modal{padding:8px max(12px,env(safe-area-inset-right)) 8px 12px}
@@ -554,7 +554,7 @@ html,body,#app,#race,#race *{-webkit-touch-callout:none;-webkit-user-drag:none}
 #panel[data-dialog-layout="routes"] .dialogBody>#locations{grid-column:1;grid-row:3}
 #panel[data-dialog-layout="routes"] .dialogBody>.long-route-list:not(.sprint-route-list){grid-column:2;grid-row:3}
 #panel[data-dialog-layout="routes"] .dialogBody>.sprint-route-list{grid-column:1/-1;grid-row:4}
-#panel[data-dialog-layout="routes"] #locations:before{content:'經典賽道';display:block;color:#b2bfce;font-weight:800;font-size:13px;margin:9px 0}
+#panel[data-dialog-layout="routes"] #locations:before{content:var(--l10n-m_5faaf1bc7809,'經典賽道');display:block;color:#b2bfce;font-weight:800;font-size:13px;margin:9px 0}
 #panel[data-dialog-layout="routes"] .long-route-list h3{margin:9px 0;font-size:13px}
 #panel[data-dialog-layout="routes"] .item{min-width:0;min-height:58px;margin:5px 0;padding:9px 11px;gap:10px}
 #panel[data-dialog-layout="routes"] .item .detail{min-width:0;flex:1}
@@ -936,8 +936,8 @@ body:-webkit-full-screen{position:fixed;inset:0;width:100%;height:100%;max-width
 /* A compatibility preview is committed as a single car image and matching plate. */
 #plinth.fallbackGarage{transform:translate(-50%,-50%) scale(var(--garage-zoom,1));transform-origin:50% 80%}
 #plinth.preview-loading #shadow,#plinth.preview-error #shadow{visibility:hidden}
-#plinth.preview-loading::after,#plinth.preview-error::after{position:absolute;inset:45% 0 auto;text-align:center;color:#e2e8f0;font-size:clamp(13px,2vw,20px);text-shadow:0 2px 5px #000;content:'載入車輛…'}
-#plinth.preview-error::after{content:'車輛圖片暫時無法載入'}
+#plinth.preview-loading::after,#plinth.preview-error::after{position:absolute;inset:45% 0 auto;text-align:center;color:#e2e8f0;font-size:clamp(13px,2vw,20px);text-shadow:0 2px 5px #000;content:var(--l10n-m_9e180a6e68d2,'載入車輛…')}
+#plinth.preview-error::after{content:var(--l10n-m_9cb58e1b5318,'車輛圖片暫時無法載入')}
 #quickCurrentNote{font-size:clamp(10px,1.15vw,13px);font-weight:600;color:#e3d391;white-space:nowrap}
 #quickCurrentNote[hidden]{display:none!important}
 @media(max-width:390px){#quickCurrentNote{font-size:10px}}
@@ -953,3 +953,23 @@ body:-webkit-full-screen{position:fixed;inset:0;width:100%;height:100%;max-width
  #race[data-touch-mode="0"] #speedo{bottom:calc(var(--drive-bottom) + var(--drive-button) + 15px)}
  #race[data-touch-mode="0"] #driveHint{bottom:calc(var(--drive-bottom) + var(--drive-button) + 10px - var(--touch-hint-line));max-width:75vw}
 }
+
+/* Locale selector shares the launch controls, opens upward without moving the branding. */
+#film .introLang{position:relative;flex:none;align-self:center;order:2}
+#film .introLang button{font-family:inherit;letter-spacing:0;font-size:clamp(12px,1.1vw,16px);font-weight:700;border:1px solid #aeb9c96b;border-radius:6px;background:#101925ed;color:#f4f8ff;box-shadow:0 4px 20px #0006;min-width:0;padding:0 .75em;gap:.5em;justify-content:center;height:clamp(36px,5.2vh,58px)}
+#introLanguageOptions{position:absolute;bottom:calc(100% + 8px);left:0;display:grid;gap:3px;min-width:155px;padding:5px;border:1px solid #aeb9c96b;border-radius:8px;background:#101925f5;box-shadow:0 10px 26px #0008;z-index:6}
+#introLanguageOptions[hidden]{display:none!important}
+#film #introLanguageOptions button{display:flex;justify-content:flex-start;width:100%;height:35px;box-shadow:none;border-color:transparent}
+#film #introLanguageOptions button.on{background:#ffd536;color:#10131a}
+#film .introLang button:focus-visible{outline:2px solid #ffd536;outline-offset:2px}
+#gameLanguage{flex-wrap:wrap}
+#gameLanguage button{white-space:nowrap;flex:0 1 auto}
+@media(orientation:portrait),(max-width:520px){
+ #film .introLang{align-self:center}
+ #introLanguageOptions{left:50%;transform:translateX(-50%);min-width:148px}
+ #film .introLang button{height:36px;padding:0 .65em}
+}
+
+/* Longer translated words must wrap or grow rather than be clipped by compact choices. */
+#panel[data-dialog-layout="settings"] .choices:not(#gameLanguage) button{flex:0 0 auto;width:auto;min-width:0;max-width:100%;overflow:visible}
+#panel[data-dialog-layout="settings"] #quality button{min-width:0;flex:0 0 auto;padding-inline:7px}

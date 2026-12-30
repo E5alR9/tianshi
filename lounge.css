@@ -396,7 +396,7 @@
 #garage #fleetPages::-webkit-scrollbar{display:none}
 #garage #fleetPages button{flex:0 0 auto;touch-action:pan-x}
 #brandCatalog .brandCatalogCover{position:relative;isolation:isolate}
-#brandCatalog .brandCatalogCover::before{content:'車輛預覽';position:absolute;font-size:10px;color:#8195ab;text-align:center;z-index:-1}
+#brandCatalog .brandCatalogCover::before{content:var(--l10n-m_89d77cfa011b,'車輛預覽');position:absolute;font-size:10px;color:#8195ab;text-align:center;z-index:-1}
 #brandCatalog .brandCatalogCover.loaded::before{content:none}
 #brandCatalog .brandCatalogImage:not([src]){visibility:hidden}
 @media(max-width:350px) and (orientation:portrait){
@@ -632,11 +632,11 @@
 #garage .tools{gap:clamp(5px,.7vw,12px)}
 #garage .tools button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;aspect-ratio:auto;width:clamp(52px,4.15vw,80px);height:clamp(46px,6.7vh,66px);min-height:44px;font-size:clamp(16px,1.6vw,24px);touch-action:manipulation}
 #garage .tools button:after{display:block;white-space:nowrap;font:800 clamp(11px,.88vw,15px)/1.1 Race,"PingFang TC","Microsoft JhengHei",sans-serif;color:#e6edf8;pointer-events:none}
-#garage #trophy:after{content:"紀錄"}
-#garage #radio:after{content:"音樂"}
-#garage #music:after{content:"音效"}
-#garage #settings:after{content:"設定"}
-#garage #full:after{content:"全螢幕"}
+#garage #trophy:after{content:var(--l10n-m_1e672bcb8178,"紀錄")}
+#garage #radio:after{content:var(--l10n-m_78998a594b50,"音樂")}
+#garage #music:after{content:var(--l10n-m_5e9d80d0e3c3,"音效")}
+#garage #settings:after{content:var(--l10n-m_0d8619aae051,"設定")}
+#garage #full:after{content:var(--l10n-m_038d17665fc5,"全螢幕")}
 #garage .tools button svg{width:1.15em;height:1.15em;pointer-events:none}
 #garage #customizeCarOpen{min-height:44px;touch-action:manipulation}
 #garage #brandGarageOpen{min-height:36px;touch-action:manipulation}
@@ -725,7 +725,7 @@
 }
 
 /* Optional/unavailable catalogue thumbnail is explicit and never shown as an endless load. */
-#brandCatalog .brandCatalogCover.unavailable::before{content:"暫無車圖";color:#cad6e7;font-size:clamp(11px,1.6vmin,14px);z-index:0}
+#brandCatalog .brandCatalogCover.unavailable::before{content:var(--l10n-m_2ed96aef7b1b,"暫無車圖");color:#cad6e7;font-size:clamp(11px,1.6vmin,14px);z-index:0}
 
 /* Random public matchmaking is a separate one-click entry; mapped quick match unchanged. */
 #playRow{grid-template-columns:29fr 29fr 42fr}
@@ -822,7 +822,7 @@ body[data-screen="garage"] #toast{
 /* Loaded/unavailable are already maintained by attachCover; lazy cards can
    truthfully show a waiting state before IntersectionObserver fetches them. */
 #brandCatalog .brandCatalogCover:not(.loaded):not(.unavailable)::before{
- content:"載入車圖…";display:grid;place-items:center;position:absolute;
+ content:var(--l10n-m_666abe94b83d,"載入車圖…");display:grid;place-items:center;position:absolute;
  inset:0;z-index:1;color:#b6c5d7;font-size:clamp(10px,1.5vmin,13px);
  pointer-events:none;background:#101b2d63;
 }
@@ -834,12 +834,12 @@ body[data-screen="garage"] #toast{
 @keyframes geminiThumbnailSpin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#brandCatalog .brandCatalogCover:not(.loaded):not(.unavailable)::after{animation:none}}
 #brandCatalog .brandCatalogCover.unavailable::before{
- content:"暫無車圖";z-index:1;color:#a8b5c5;pointer-events:none;
+ content:var(--l10n-m_2ed96aef7b1b,"暫無車圖");z-index:1;color:#a8b5c5;pointer-events:none;
 }
 #brandCatalog .brandCatalogCover.unavailable::after,#brandCatalog .brandCatalogCover.loaded::after{content:none}
 #brandCatalog .brandCatalogCover.unavailable .brandCatalogImage{visibility:hidden}
 #garage #fleet .quickSlot:not(.quickEmpty):has(img:not([src]))::after{
- content:"載入車圖…";position:absolute;z-index:2;inset:25% 4px auto;
+ content:var(--l10n-m_666abe94b83d,"載入車圖…");position:absolute;z-index:2;inset:25% 4px auto;
  font-size:clamp(9px,1.4vmin,12px);color:#b6c5d7;text-align:center;
  pointer-events:none;
 }
@@ -869,7 +869,7 @@ body[data-screen="garage"] #toast{
  overflow-wrap:anywhere;
 }
 #nitroUpgradePage .customizeCarModel::before{
- content:"預覽容量";display:block;font-size:11px;font-weight:600;
+ content:var(--l10n-m_a79907f7380f,"預覽容量");display:block;font-size:11px;font-weight:600;
  color:#a9bdd2;letter-spacing:.08em;margin-bottom:3px;
 }
 #panel #nitroUpgradePage .customizeCarHint{
@@ -963,3 +963,7 @@ body[data-screen="garage"] #toast{
  #nitroUpgradePage .customizeCategoryArrow{width:18px;height:18px}
 }
 @media(prefers-reduced-motion:reduce){#nitroUpgradePage .customizeCategory{transition:none}}
+/* Avoid clipping longer localized quality labels in the original equal-width grid. */
+html:not([lang="zh-TW"]):not([lang="zh-CN"]) #panel[data-dialog-layout="settings"] #quality{display:flex;flex-wrap:wrap;justify-content:flex-end;max-width:100%;gap:4px}
+html:not([lang="zh-TW"]):not([lang="zh-CN"]) #panel[data-dialog-layout="settings"] #quality button{width:auto;min-width:0;flex:0 0 auto;white-space:nowrap;padding-inline:7px}
+@media(orientation:portrait){html:not([lang="zh-TW"]):not([lang="zh-CN"]) #panel[data-dialog-layout="settings"] #quality{justify-content:flex-start}}

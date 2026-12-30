@@ -2958,7 +2958,7 @@ function drawDriverTags(s,cam,group){
   if(car===s.me||car.dnf||(s.lapsTarget>1&&!s.track.sprint?mod(car.d-s.me.d+s.track.L/2,s.track.L)-s.track.L/2:car.d-s.me.d)>78||cam.fades?.has(car))continue;
   const p=cam.project(s.track.view(car.d,car.x,car.y+car.ramp+1.8));
   if(!p||p.x<0||p.x>W||p.y>H*.74)continue;
-  const text=car.livery.plate+(car.offline?'  離線':'');
+  const text=car.livery.plate+(car.offline?'  '+I18N.translate('離線'):'');
   const w=Math.ceil(ctx.measureText(text).width)+17;
   const x=limit(round(p.x-w/2),5,W-w-5);
   let y=round(p.y)-h-4;

@@ -4,7 +4,7 @@ const lounge=(()=>{
  const entry=document.createElement('div');
  entry.id='playRow';
  $('start').before(entry);
- entry.innerHTML=`<button id="multiPlay">${riders}<span id="netEntryLabel">${online.local?'內部連線測試':'多人連線'}</span></button><button id="randomPlay" type="button" aria-label="隨機匹配" title="跨賽道尋找公開競速房間（不含自由巡航）">隨機匹配</button>`;
+ I18N.assign(entry,"innerHTML",`<button id="multiPlay">${riders}<span id="netEntryLabel">${online.local?'內部連線測試':'多人連線'}</span></button><button id="randomPlay" type="button" aria-label="隨機匹配" title="跨賽道尋找公開競速房間（不含自由巡航）">隨機匹配</button>`);
  entry.append($('start'));
  $('multiPlay').onclick=()=>open();
  $('randomPlay').onclick=()=>randomMatch();
@@ -14,7 +14,7 @@ const lounge=(()=>{
  banner.setAttribute('role','status');
  $('app').append(banner);
  function connection(message){
-  banner.textContent=message||'';
+  I18N.assign(banner,"textContent",message||'');
   banner.hidden=!message;
  }
  connection('');
@@ -107,7 +107,7 @@ const lounge=(()=>{
  }
  function randomMatch(laps=1,x5Queue=0,e30Queue=0){lastCode='';online.connect({kind:'matchAny',mode:0,lapsTarget:[1,2,3,5,10].includes(laps)?laps:1,x5Queue,e30Queue})}
  function open(code=''){
-  $('netEntryLabel').textContent=online.local?'內部連線測試':'多人連線';
+  I18N.assign($('netEntryLabel'),"textContent",online.local?'內部連線測試':'多人連線');
   lastCode=clean(code);createEnvironment=randomEnvironmentOptions();lapsTarget=1;
   mode=pref.mode===3?3:0;
   track=tracks[pref.track]?pref.track:0;
@@ -207,7 +207,7 @@ const lounge=(()=>{
   const q=document.getElementById('netQueueClock');if(!q||q.closest('[hidden]'))return;
   const left=Math.max(0,Math.ceil((Number(q.dataset.until)-online.serverNow())/1000));
   const text=left?'還有 '+left+' 秒配對時間':q.dataset.ready==='1'?'全員準備，等待伺服器開始':'等待全員準備';
-  if(q.textContent!==text)q.textContent=text
+  if(I18N.canonical(q,"textContent")!==text)I18N.assign(q,"textContent",text)
  }
  setInterval(refreshQueueClock,250);
  function renderRoom(r,id,ended){
@@ -259,11 +259,11 @@ const lounge=(()=>{
   const scroll=oldList?.dataset.code===r.code?oldList.scrollTop:0;
   const bodyScroll=oldList?.dataset.code===r.code?oldList.closest('.netScrollBody')?.scrollTop||0:0;
   panel(ended?(cruise?'巡航結束':'比賽成績'):r.quick?'快速配對':online.local?'練習房間':'好友房間',`
-    <div class="netLocation">${trackIcon(trackInfo)}<strong>${esc(trackInfo.name)}</strong><small>${modeLabel(r.mode)}${r.mode===0?' ・ '+(r.lapsTarget||1)+' 圈':''}</small><span>${ended?players.length+' 人':players.length+' / '+capacity+' 席'}<small id="netScrollNote" hidden>滑動名單</small></span></div>
+    <div class="netLocation">${trackIcon(trackInfo)}<strong>${esc(trackInfo.name)}</strong><small>${modeLabel(r.mode)}${r.mode===0?'<span> ・ '+(r.lapsTarget||1)+' 圈</span>':''}</small><span>${ended?players.length+' 人':players.length+' / '+capacity+' 席'}<small id="netScrollNote" hidden>滑動名單</small></span></div>
     ${invite}
     ${envBlock}
     <div class="netList${players.length>4?' netFullGrid':''}" data-code="${clean(r.code)}" role="list" aria-label="車手名單">${players.map(row).join('')}</div>
-    ${ended?(pending?'<div class="netHint">其他車手仍在比賽，實際通過終點才更新成績。</div>':record):`<div class="netHint" role="status">${esc(hint)}${gathering?'<span id="netQueueClock" data-until="'+r.queueAt+'" data-ready="'+(allReady?'1':'0')+'"></span>':''}</div>`}
+    ${ended?(pending?'<div class="netHint">其他車手仍在比賽，實際通過終點才更新成績。</div>':record):`<div class="netHint" role="status">${esc(hint)}${gathering?' <span id="netQueueClock" data-until="'+r.queueAt+'" data-ready="'+(allReady?'1':'0')+'"></span>':''}</div>`}
     <div class="actions"><button class="secondary" id="netLeave">${!ended&&r.quick?'取消配對':'離開房間'}</button>${actionButton}</div>`,null,ended?'':'room');
   $('panel').querySelector('.netList').scrollTop=scroll;
   const body=$('panel').querySelector('.netScrollBody');if(body)body.scrollTop=bodyScroll;
@@ -283,15 +283,15 @@ const lounge=(()=>{
 // Hold Tab to inspect the actual participants without taking keyboard focus.
 const racePlayerList=(()=>{
  const panel=document.createElement('section');
- panel.id='racePlayerList';panel.hidden=true;panel.setAttribute('aria-label','\u73a9\u5bb6\u5217\u8868');
- panel.innerHTML='<header><strong>\u73a9\u5bb6\u5217\u8868</strong><small></small></header><table aria-label="\u53c3\u8cfd\u8eca\u624b"><thead><tr><th>\u540d\u6b21</th><th>\u8eca\u724c</th><th>\u8eca\u578b</th><th>\u72c0\u614b</th><th>\u5b8c\u8cfd\u6642\u9593</th><th>Ping</th></tr></thead><tbody></tbody></table><footer><kbd>Tab</kbd> \u653e\u958b\u95dc\u9589</footer>';
+ panel.id='racePlayerList';panel.hidden=true;I18N.attr(panel,'aria-label','\u73a9\u5bb6\u5217\u8868');
+ I18N.assign(panel,"innerHTML",'<header><strong>\u73a9\u5bb6\u5217\u8868</strong><small></small></header><table aria-label="\u53c3\u8cfd\u8eca\u624b"><thead><tr><th>\u540d\u6b21</th><th>\u8eca\u724c</th><th>\u8eca\u578b</th><th>\u72c0\u614b</th><th>\u5b8c\u8cfd\u6642\u9593</th><th>Ping</th></tr></thead><tbody></tbody></table><footer><kbd>Tab</kbd> \u653e\u958b\u95dc\u9589</footer>');
  const race=$('race');race.append(panel);
  const body=panel.querySelector('tbody'),header=panel.querySelector('small'),footer=panel.querySelector('footer');
  // Same live roster for keyboard hold and the phone's explicit toggle. No new roster data.
  const toggle=document.createElement('button');toggle.type='button';toggle.id='raceRosterToggle';
  toggle.setAttribute('aria-controls',panel.id);toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-pressed','false');
- toggle.setAttribute('aria-label','開啟車手列表');toggle.title='車手列表';
- toggle.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="5" r="1"/><circle cx="5" cy="12" r="1"/><circle cx="5" cy="19" r="1"/><path d="M10 5h11M10 12h11M10 19h11"/></svg><span>車手</span>';
+ I18N.attr(toggle,'aria-label','開啟車手列表');I18N.assign(toggle,"title",'車手列表');
+ I18N.assign(toggle,"innerHTML",'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="5" r="1"/><circle cx="5" cy="12" r="1"/><circle cx="5" cy="19" r="1"/><path d="M10 5h11M10 12h11M10 19h11"/></svg><span>車手</span>');
  race.querySelector('.hudRight').append(toggle);
  const touch=matchMedia('(pointer:coarse),(any-pointer:coarse),(max-width:900px)');
  let held=false,touchOpen=false,timer=0,signature='';
@@ -299,8 +299,8 @@ const racePlayerList=(()=>{
  const active=()=>state==='racing'&&!!sim&&!sim.over&&!race.hidden&&!document.hidden&&$('modal').hidden&&$('film').hidden;
  function sync(){
   toggle.setAttribute('aria-expanded',String(showing()));toggle.setAttribute('aria-pressed',String(touchOpen));
-  toggle.setAttribute('aria-label',touchOpen?'關閉車手列表':'開啟車手列表');
-  footer.innerHTML=touchOpen?'再點車手關閉':'<kbd>Tab</kbd> 放開關閉'
+  I18N.attr(toggle,'aria-label',touchOpen?'關閉車手列表':'開啟車手列表');
+  I18N.assign(footer,"innerHTML",touchOpen?'再點車手關閉':'<kbd>Tab</kbd> 放開關閉')
  }
  const stop=()=>{held=false;touchOpen=false;panel.hidden=true;clearTimeout(timer);timer=0;signature='';sync()};
  function refresh(){sync();if(!showing()||!active())return stop();if(!timer)paint()}
@@ -331,13 +331,13 @@ const racePlayerList=(()=>{
   });
   const next=JSON.stringify(text);
   if(next!==signature){
-   signature=next;panel.querySelector('th').textContent=cruise?'\u8eca\u4f4d':'\u540d\u6b21';header.textContent=(sim.online?'\u591a\u4eba\u9023\u7dda':'\u55ae\u4eba\u6a21\u5f0f')+'  /  '+text.length+' \u8eca';
+   signature=next;I18N.assign(panel.querySelector('th'),"textContent",cruise?'\u8eca\u4f4d':'\u540d\u6b21');I18N.assign(header,"textContent",(sim.online?'\u591a\u4eba\u9023\u7dda':'\u55ae\u4eba\u6a21\u5f0f')+'  /  '+text.length+' \u8eca');
    const frag=document.createDocumentFragment();
    for(const p of text){
     const tr=document.createElement('tr');if(p.self)tr.className='raceListSelf';
     for(const [key,value] of Object.entries({rank:p.rank,name:p.name,model:p.model,status:p.status,time:p.time,ping:p.ping})){
-     const td=document.createElement('td');td.textContent=value;if(key==='ping')td.title=value;
-     if(key==='name'&&(p.self||p.ai)){const tag=document.createElement('span');tag.className='raceListTag';tag.textContent=p.self?'\u4f60':'AI';td.append(tag)}
+     const td=document.createElement('td');I18N.assign(td,"textContent",value);if(key==='ping')I18N.assign(td,"title",value);
+     if(key==='name'&&(p.self||p.ai)){const tag=document.createElement('span');tag.className='raceListTag';I18N.assign(tag,"textContent",p.self?'\u4f60':'AI');td.append(tag)}
      tr.append(td)
     }frag.append(tr)
    }body.replaceChildren(frag)

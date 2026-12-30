@@ -21,7 +21,7 @@ const icons={
  left:'<path d="M18 4 8 12l10 8" stroke-width="3.4"/>',right:'<path d="m6 4 10 8-10 8" stroke-width="3.4"/>'
 };
 function svg(key){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">'+icons[key]+'</svg>'}
-for(let [id,n] of Object.entries({trophy:'cup',settings:'option',full:'full',music:'sound',deckicon:'car',flag:'flag',change:'edit',camera:'camera',recover:'recover',pause:'pause',boostIcon:'nitro'}))$(id).innerHTML=svg(n);
+for(let [id,n] of Object.entries({trophy:'cup',settings:'option',full:'full',music:'sound',deckicon:'car',flag:'flag',change:'edit',camera:'camera',recover:'recover',pause:'pause',boostIcon:'nitro'}))I18N.assign($(id),"innerHTML",svg(n));
 const saveKey='tianshi.v1',backupKey='tianshi.v1.backup',saveFileLimit=64*1024;
 const CUSTOM_RIM_IDS=new Set([1,2,3,4,5,6,7,8,9,10,13,16,17,19,20,21,22,23]);
 function customRimSupported(id){return CUSTOM_RIM_IDS.has(id)}
@@ -180,7 +180,7 @@ let touchLane=0,tiltBase=null,tiltRaw=null,tiltAxis=0,tiltTarget=0,tiltDelta=0,t
 const touchGestures=new Map();
 let sim=null,state='garage',keys={},pressed={},cup=null,passId=0,audioCtx,master,motor,filter,revs,buzz,whine,rush,airVol,toastId=0,last=0,elapsed=0;
 function persist(){try{if($('paintBooth').hidden)pref.paint=paint.slice();localStorage.setItem(saveKey,JSON.stringify(pref))}catch{}}
-function toast(s){$('toast').textContent=s;$('toast').className='show';clearTimeout(toastId);toastId=setTimeout(()=>$('toast').className='',2100)}
+function toast(s){I18N.assign($('toast'),"textContent",s);$('toast').className='show';clearTimeout(toastId);toastId=setTimeout(()=>$('toast').className='',2100)}
 function enableSound(){
  if(!pref.sound)return;
  try{
@@ -215,7 +215,7 @@ function soundFrame(){
  whine.frequency.setTargetAtTime(c.drift?2130:475+v*4+c.turbo*1430,t,.02);whine.Q.value=c.drift?4.6:.82;airVol.gain.setTargetAtTime(.002+v*.00176+c.turbo*.32+(c.drift?.5:0),t,.035);
 }
 function setSound(){
- $('music').innerHTML=svg(pref.sound?'sound':'quiet');
+ I18N.assign($('music'),"innerHTML",svg(pref.sound?'sound':'quiet'));
  $('music').setAttribute('aria-pressed',String(pref.sound));
  if(!pref.sound&&master)master.gain.value=0;
 }
@@ -232,9 +232,9 @@ function fullscreenHelp(){
 function syncFullscreenButton(){
  const active=!!currentFullscreen();fullscreenButton.hidden=false;
  fullscreenButton.setAttribute('aria-pressed',String(active));
- fullscreenButton.setAttribute('aria-label',active?'結束全螢幕':'全螢幕');
- fullscreenButton.title=active?'結束全螢幕':'全螢幕（由瀏覽器支援）';
- const settingsButton=$('settingsFullscreen');if(settingsButton){settingsButton.textContent=active?'結束全螢幕':'開啟全螢幕';settingsButton.setAttribute('aria-pressed',String(active));settingsButton.classList.toggle('on',active);settingsButton.title=fullscreenButton.title}
+ I18N.attr(fullscreenButton,'aria-label',active?'結束全螢幕':'全螢幕');
+ I18N.assign(fullscreenButton,"title",active?'結束全螢幕':'全螢幕（由瀏覽器支援）');
+ const settingsButton=$('settingsFullscreen');if(settingsButton){I18N.assign(settingsButton,"textContent",active?'結束全螢幕':'開啟全螢幕');settingsButton.setAttribute('aria-pressed',String(active));settingsButton.classList.toggle('on',active);I18N.assign(settingsButton,"title",I18N.canonical(fullscreenButton,"title"))}
 
 }
 function toggleFullscreen(){
@@ -258,7 +258,7 @@ function showColors(){
  const color=paint[pref.car];
  $('colors').hidden=false;
  $('openPaint').style.setProperty('--swatch',color);
- $('paintCode').textContent=color;rimUI?.update()
+ I18N.assign($('paintCode'),"textContent",color);rimUI?.update()
 }
 // s and v are normalised. Keep the hue when a grey swatch has no hue.
 function fromHex(hex,lastHue=0){
@@ -278,9 +278,9 @@ const paintUI=(()=>{
  const box=$('paintBooth'),field=$('paintField'),hue=$('hueBar'),input=$('paintHex'),save=$('paintSave');
  let hsv,last,pending=0,activePointer=null;
  const finishNames=['原廠','消光','金屬','珠光'];
- const finishRow=document.createElement('div');finishRow.id='paintFinishes';finishRow.setAttribute('role','group');finishRow.setAttribute('aria-label','烤漆表面');
- const finishNote=document.createElement('small');finishNote.className='paintFinishNote';finishNote.textContent='本機即時 3D 有效；相片/影片、2D 或其他玩家畫面使用原本材質。';
- const finishButtons=finishNames.map((name,id)=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=()=>{if(!ready)return;paintFinishPreview={id:pref.car,value:id};refreshFinish();dirty=true;};return b});
+ const finishRow=document.createElement('div');finishRow.id='paintFinishes';finishRow.setAttribute('role','group');I18N.attr(finishRow,'aria-label','烤漆表面');
+ const finishNote=document.createElement('small');finishNote.className='paintFinishNote';I18N.assign(finishNote,"textContent",'本機即時 3D 有效；相片/影片、2D 或其他玩家畫面使用原本材質。');
+ const finishButtons=finishNames.map((name,id)=>{const b=document.createElement('button');b.type='button';I18N.assign(b,"textContent",name);b.onclick=()=>{if(!ready)return;paintFinishPreview={id:pref.car,value:id};refreshFinish();dirty=true;};return b});
  finishRow.append(...finishButtons,finishNote);save.closest('.paintFoot').before(finishRow);
  function refreshFinish(){const value=paintFinishPreview?.id===pref.car?paintFinishPreview.value:pref.paintFinishes[pref.car];for(const [i,b] of finishButtons.entries()){b.classList.toggle('on',i===value);b.setAttribute('aria-pressed',String(i===value));b.disabled=!ready}}
  // Suggested game colours per vehicle, not claims of OEM factory paint codes.
@@ -293,12 +293,12 @@ const paintUI=(()=>{
   ['#146C73','#BD9250'],['#723033','#344A63'],['#D97145','#566B85'],['#214E7D','#BDA05C'],
   ['#547571','#B5A475'],['#384B65','#8B6D52'],['#A32B38','#49637A']
  ];
- const presetRow=document.createElement('div');presetRow.id='paintPresets';presetRow.setAttribute('role','group');presetRow.setAttribute('aria-label','車型推薦色（遊戲配色）');field.before(presetRow);
+ const presetRow=document.createElement('div');presetRow.id='paintPresets';presetRow.setAttribute('role','group');I18N.attr(presetRow,'aria-label','車型推薦色（遊戲配色）');field.before(presetRow);
  function buildPresets(car){
   const base=car.color.toUpperCase(),extra=suggestions[car.i]||['#446B8A','#AE6542'];
   const colors=[{color:base,label:car.paintName||'原始色'},...extra.map((color,i)=>({color,label:'車型推薦色 '+(i+1)})),{color:'#18212B',label:'深石墨'},{color:'#E8EDF1',label:'冰白'}];
   const seen=new Set();presetRow.replaceChildren(...colors.filter(x=>!seen.has(x.color)&&(seen.add(x.color),true)).map(({color,label})=>{
-   const el=document.createElement('button');el.type='button';el.className='paintPreset';el.dataset.color=color;el.title=label+' '+color;el.setAttribute('aria-label',el.title);
+   const el=document.createElement('button');el.type='button';el.className='paintPreset';el.dataset.color=color;I18N.assign(el,"title",label+' '+color);I18N.attr(el,'aria-label',el.title);
    const chip=document.createElement('i');chip.setAttribute('aria-hidden','true');chip.style.backgroundColor=color;el.append(chip);
    el.onclick=()=>{hsv=fromHex(color,hsv.h);preview()};return el;
   }));
@@ -316,7 +316,7 @@ const paintUI=(()=>{
   box.style.setProperty('--swatch',color);
   dotPosition($('paintDot'),hsv.s,1-hsv.v);dotPosition($('hueDot'),hsv.h/360);markPresets(color);
   hue.setAttribute('aria-valuenow',round(hsv.h));
-  field.setAttribute('aria-label','飽和度 '+round(hsv.s*100)+'%，明度 '+round(hsv.v*100)+'%。左右調整飽和度，上下調整明度');
+  I18N.attr(field,'aria-label','飽和度 '+round(hsv.s*100)+'%，明度 '+round(hsv.v*100)+'%。左右調整飽和度，上下調整明度');
   if(!typing)input.value=color;
   save.disabled=false;input.setAttribute('aria-invalid','false');
   paint[pref.car]=color;
@@ -326,7 +326,7 @@ const paintUI=(()=>{
   if(!box.hidden||state!=='garage')return;
   last=paint[pref.car];hsv=fromHex(last);paintFinishPreview={id:pref.car,value:pref.paintFinishes[pref.car]};refreshFinish();
   const car=carlist[pref.car];
-  $('paintModel').textContent=car.full+(car.replica?' · 非官方重製':'');
+  I18N.assign($('paintModel'),"textContent",car.full+(car.replica?' · 非官方重製':''));
   box.hidden=false;$('app').classList.add('painting');buildPresets(car);preview();
   field.focus({preventScroll:true})
  }
@@ -385,8 +385,8 @@ const plateUI=(()=>{
  const box=$('plateBooth'),field=$('plateText'),save=$('plateSave'),trigger=$('openPlate');
  let prior,raf=0;
  const frame=$('plateFrame'),caption=frame.querySelector('span'),plateCanvas=document.createElement('canvas');
- box.querySelector('.paintHead b').textContent='依車款儲存';
- plateCanvas.id='plateRendererPreview';plateCanvas.width=512;plateCanvas.height=128;plateCanvas.setAttribute('aria-label','實際遊戲車牌預覽');field.before(plateCanvas);
+ I18N.assign(box.querySelector('.paintHead b'),"textContent",'依車款儲存');
+ plateCanvas.id='plateRendererPreview';plateCanvas.width=512;plateCanvas.height=128;I18N.attr(plateCanvas,'aria-label','實際遊戲車牌預覽');field.before(plateCanvas);
 
  function render(){
   raf=0;dirty=true;
@@ -395,10 +395,10 @@ const plateUI=(()=>{
  function preview(){
   const v=cleanPlate(field.value);
   save.disabled=!v;field.setAttribute('aria-invalid',String(!v));
-  $('plateNote').textContent=v?(carlist[pref.car].fixedSourcePlate?'此車保留來源車牌，只更改遊戲中的玩家名牌。':'輸入 1 至 8 碼英數字，可加連字號。'):'限英數字，連字號請放在兩個字元之間。';
+  I18N.assign($('plateNote'),"textContent",v?(carlist[pref.car].fixedSourcePlate?'此車保留來源車牌，只更改遊戲中的玩家名牌。':'輸入 1 至 8 碼英數字，可加連字號。'):'限英數字，連字號請放在兩個字元之間。');
   $('plateNote').classList.toggle('invalid',!v);
   plateDraft=v||pref.plate;
-  const fixed=carlist[pref.car].fixedSourcePlate===true;plateCanvas.hidden=fixed;caption.textContent=fixed?'來源車牌固定 · 玩家名牌仍可修改':'實際遊戲牌面 · 目前座駕';
+  const fixed=carlist[pref.car].fixedSourcePlate===true;plateCanvas.hidden=fixed;I18N.assign(caption,"textContent",fixed?'來源車牌固定 · 玩家名牌仍可修改':'實際遊戲牌面 · 目前座駕');
   if(!fixed)plates.preview(plateCanvas,plateDraft);
   if(!raf)raf=requestAnimationFrame(render)
  }
@@ -412,7 +412,7 @@ const plateUI=(()=>{
  function close(commit){
   const value=cleanPlate(field.value);
   if(box.hidden||commit&&!value)return;
-  if(commit){pref.carPlates[pref.car]=value;pref.plate=value;$('plateLabel').textContent=value;persist()}
+  if(commit){pref.carPlates[pref.car]=value;pref.plate=value;I18N.assign($('plateLabel'),"textContent",value);persist()}
   plateDraft=null;box.hidden=true;$('app').classList.remove('plating','painting');
   field.blur();gyro=0;rearView=prior.rearView;yaw=prior.yaw;
   if(raf)cancelAnimationFrame(raf);
@@ -439,7 +439,7 @@ const plateUI=(()=>{
  $('plateRoll').onclick=()=>{field.value=rollPlate();preview()};
  $('plateCancel').onclick=()=>close(false);
  save.onclick=()=>close(true);
- trigger.onclick=open;$('plateLabel').textContent=pref.plate;
+ trigger.onclick=open;I18N.assign($('plateLabel'),"textContent",pref.plate);
  return {cancel:()=>close(false)}
 })();
 rimUI=(()=>{
@@ -455,16 +455,16 @@ rimUI=(()=>{
   }else{inner='<circle cx="32" cy="32" r="21"/>';for(let i=0;i<10;i++)inner+='<path transform="rotate('+(i*36)+' 32 32)" d="M31 10L37 12L35 21L32 20Z" fill="#182232"/>';inner+='<circle cx="32" cy="32" r="7"/>'}
   return '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#111723"/><circle cx="32" cy="32" r="24" fill="none" stroke-width="3"/>'+inner+'</svg>'
  }
- choices.innerHTML=CUSTOM_RIM_NAMES.map((n,i)=>'<button type="button" data-rim="'+i+'" aria-pressed="false">'+icon(i)+'<span>'+n+'</span></button>').join('');
+ I18N.assign(choices,"innerHTML",CUSTOM_RIM_NAMES.map((n,i)=>'<button type="button" data-rim="'+i+'" aria-pressed="false">'+icon(i)+'<span>'+n+'</span></button>').join(''));
  function update(){
   const id=pref.car,n=pref.rims?.[id]||0,supported=customRimSupported(id)&&!externalAvailable(id);
-  button.disabled=!supported||!ready;button.title=!supported?'此車型輪圈尚未通過相容性驗證':!ready?'2D 相容模式使用原廠輪圈':'更換實際輪圈模型';
-  $('rimLabel').textContent=!supported?'未支援':!ready?'僅原廠':CUSTOM_RIM_NAMES[n];
+  button.disabled=!supported||!ready;I18N.assign(button,"title",!supported?'此車型輪圈尚未通過相容性驗證':!ready?'2D 相容模式使用原廠輪圈':'更換實際輪圈模型');
+  I18N.assign($('rimLabel'),"textContent",!supported?'未支援':!ready?'僅原廠':CUSTOM_RIM_NAMES[n]);
   for(const b of choices.children){const active=+b.dataset.rim===n;b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active))}
  }
  function open(){
   if(button.disabled||opened!==-1)return;opened=pref.car;before=pref.rims[opened]||0;
-  $('rimModel').textContent=carlist[opened].full;note.textContent='更換實際輪圈模型；保留原廠輪胎、煞車。僅本機 3D 外觀，多人對手與 2D 相容模式維持原廠。';
+  I18N.assign($('rimModel'),"textContent",carlist[opened].full);I18N.assign(note,"textContent",'更換實際輪圈模型；保留原廠輪胎、煞車。僅本機 3D 外觀，多人對手與 2D 相容模式維持原廠。');
   box.hidden=false;$('app').classList.add('painting','rimming');update();dirty=true;choices.querySelector('.on')?.focus()
  }
  function close(commit){
@@ -481,18 +481,19 @@ function markSelected(button,selected){
  button.classList.toggle('on',selected);button.setAttribute('aria-pressed',String(selected))
 }
 const fleet=$('fleet'),quickMenu=$('fleetPages');
-$('totalCars').textContent=pad(carlist.length);
+I18N.assign($('totalCars'),"textContent",pad(carlist.length));
 const rosterMeta=document.querySelector('meta[name="description"]');
-if(rosterMeta)rosterMeta.content='從 '+carlist.length+' 款車輛中選一輛，挑戰海灣巡迴賽。支援多人線上競速，也能邀好友一起自由巡航。';
+if(rosterMeta)I18N.assign(rosterMeta,"content",'從 '+carlist.length+' 款車輛中選一輛，挑戰海灣巡迴賽。支援多人線上競速，也能邀好友一起自由巡航。');
 // New model thumbnails may be absent or still decoding; never let an optional image
 // prevent the entire garage from opening. Placeholder is labelled, not another real car.
-const fleetCardPlaceholder='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 144"><rect width="256" height="144" rx="8" fill="#101d2d"/><path d="M60 79l10-22 26-8h51l24 16 23 8v17H60zM84 79a10 10 0 1 0 0 .1m87-.1a10 10 0 1 0 0 .1" fill="none" stroke="#7d91ab" stroke-width="4" stroke-linejoin="round"/><text x="128" y="110" fill="#c5d2e3" font-size="15" font-family="sans-serif" text-anchor="middle">暫無車圖</text></svg>');
+const fleetCardPlaceholder=()=> 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 144"><rect width="256" height="144" rx="8" fill="#101d2d"/><path d="M60 79l10-22 26-8h51l24 16 23 8v17H60zM84 79a10 10 0 1 0 0 .1m87-.1a10 10 0 1 0 0 .1" fill="none" stroke="#7d91ab" stroke-width="4" stroke-linejoin="round"/><text x="128" y="110" fill="#c5d2e3" font-size="15" font-family="sans-serif" text-anchor="middle">暫無車圖</text></svg>'.replace('暫無車圖',I18N.translate('暫無車圖')));
+document.addEventListener('skydrive-languagechange',()=>document.querySelectorAll('img[data-cover-missing]').forEach(img=>{img.src=fleetCardPlaceholder()}));
 function buildFleetCard(c){
  const b=document.createElement('button'),img=document.createElement('img'),label=document.createElement('span');
  b.type='button';b.className='car'+(c.full.length>9?' longName':'');b.dataset.car=String(c.i);
- img.alt='';img.draggable=false;label.textContent=c.full;b.append(img,label);
+ I18N.assign(img,"alt",'');img.draggable=false;I18N.assign(label,"textContent",c.full);b.append(img,label);
  const key='media/card'+c.i+'.webp';
- const unavailable=()=>{if(img.dataset.coverMissing)return;img.dataset.coverMissing='true';img.alt='暫無車圖';img.src=fleetCardPlaceholder};
+ const unavailable=()=>{if(img.dataset.coverMissing)return;img.dataset.coverMissing='true';I18N.assign(img,"alt",'暫無車圖');img.src=fleetCardPlaceholder()};
  img.addEventListener('error',unavailable,{once:true});
  try{
   if(typeof packed!=='undefined'&&packed.has(key))packed.image(img,key,true).catch(unavailable);
@@ -502,13 +503,13 @@ function buildFleetCard(c){
 }
 // The compact deck contains just five explicit favorites. Full roster stays in
 // Brand Garage; changing the current vehicle never silently overwrites a slot.
-fleet.setAttribute('aria-label','常用車位 1 至 5');
+I18N.attr(fleet,'aria-label','常用車位 1 至 5');
 fleet.classList.add('quickFleet');
-quickMenu.setAttribute('aria-label','常用車位管理');
+I18N.attr(quickMenu,'aria-label','常用車位管理');
 quickMenu.classList.add('quickFleetMenu');
 const quickManage=document.createElement('button');
-quickManage.type='button';quickManage.id='quickCarsManage';quickManage.textContent='設定常用';
-quickManage.setAttribute('aria-haspopup','dialog');quickManage.setAttribute('aria-label','設定常用車位');
+quickManage.type='button';quickManage.id='quickCarsManage';I18N.assign(quickManage,"textContent",'設定常用');
+quickManage.setAttribute('aria-haspopup','dialog');I18N.attr(quickManage,'aria-label','設定常用車位');
 const quickCurrentNote=document.createElement('span');quickCurrentNote.id='quickCurrentNote';quickCurrentNote.setAttribute('role','status');quickMenu.replaceChildren(quickCurrentNote,quickManage);
 quickManage.onclick=()=>openQuickSettings();
 function renderQuickCars(){
@@ -518,14 +519,14 @@ function renderQuickCars(){
    const car=id===null?null:carlist[id];
    const b=car?buildFleetCard(car):document.createElement('button');
    b.type='button';b.classList.add('car','quickSlot');b.dataset.quickSlot=String(i);
-   b.setAttribute('aria-label',car?'常用車位 '+(i+1)+'：'+car.full:'常用車位 '+(i+1)+'：空位，設定車輛');
+   I18N.attr(b,'aria-label',car?'常用車位 '+(i+1)+'：'+car.full:'常用車位 '+(i+1)+'：空位，設定車輛');
    if(!car){
     b.classList.add('quickEmpty');
     const plus=document.createElement('strong'),label=document.createElement('span');
-    plus.className='quickPlus';plus.textContent='+';plus.setAttribute('aria-hidden','true');
-    label.textContent='空位';b.append(plus,label)
+    plus.className='quickPlus';I18N.assign(plus,"textContent",'+');plus.setAttribute('aria-hidden','true');
+    I18N.assign(label,"textContent",'空位');b.append(plus,label)
    }
-   const badge=document.createElement('small');badge.className='quickBadge';badge.textContent=String(i+1);badge.setAttribute('aria-hidden','true');b.prepend(badge);
+   const badge=document.createElement('small');badge.className='quickBadge';I18N.assign(badge,"textContent",String(i+1));badge.setAttribute('aria-hidden','true');b.prepend(badge);
    b.onclick=()=>useQuickSlot(i);
    return b
   });
@@ -536,7 +537,7 @@ function renderQuickCars(){
   if(id!==null)markSelected(b,id===pref.car);
   else{b.classList.remove('on');b.removeAttribute('aria-pressed')}
  }
- quickManage.title='已收藏 '+pref.quickCars.filter(id=>id!==null).length+' / '+QUICK_CAR_SLOTS;quickCurrentNote.hidden=pref.quickCars.includes(pref.car);quickCurrentNote.textContent='目前座駕未收藏';quickCurrentNote.title=carlist[pref.car].full
+ I18N.assign(quickManage,"title",'已收藏 '+pref.quickCars.filter(id=>id!==null).length+' / '+QUICK_CAR_SLOTS);quickCurrentNote.hidden=pref.quickCars.includes(pref.car);I18N.assign(quickCurrentNote,"textContent",'目前座駕未收藏');I18N.assign(quickCurrentNote,"title",carlist[pref.car].full)
 }
 function useQuickSlot(i){
  if(state!=='garage'||!$('modal').hidden||!$('paintBooth').hidden||!$('plateBooth').hidden||rimUI?.open)return;
@@ -562,39 +563,39 @@ function openQuickSettings(initialSlot=-1){
  // Keep selected car fixed throughout this manager; the Brand Garage handles
  // finding another model, and every slot replacement is an explicit action.
  dialog('常用車位','<div id="quickSettings"><p id="quickCurrent"></p><p class="quickHelp">將目前座駕放入任一車位。已收藏的車會移動或交換；其他車款可從品牌車庫選擇。</p><div id="quickSettingsRows"></div><p class="quickHelp" id="quickStatus" role="status"></p><div class="actions"><button class="primary" id="quickDone">完成</button></div></div>',()=>{closePanel();quickManage.focus({preventScroll:true})});
- $('quickCurrent').textContent='目前座駕：'+carlist[pref.car].full;
+ I18N.assign($('quickCurrent'),"textContent",'目前座駕：'+carlist[pref.car].full);
  const root=$('quickSettingsRows'),rows=[];
  for(let i=0;i<QUICK_CAR_SLOTS;i++){
   const row=document.createElement('div'),description=document.createElement('div'),key=document.createElement('b'),name=document.createElement('strong');
-  row.className='quickSettingRow';description.className='quickSettingDesc';key.className='quickSettingNumber';key.textContent=String(i+1);description.append(key,name);
+  row.className='quickSettingRow';description.className='quickSettingDesc';key.className='quickSettingNumber';I18N.assign(key,"textContent",String(i+1));description.append(key,name);
   const put=document.createElement('button'),remove=document.createElement('button');
   put.type=remove.type='button';put.className='quickPut';remove.className='quickRemove';put.id='quickPut'+i;remove.id='quickRemove'+i;
-  put.onclick=()=>{setQuickSlot(i,pref.car);refresh();$('quickStatus').textContent='已將目前座駕設為車位 '+(i+1);remove.focus({preventScroll:true})};
-  remove.onclick=()=>{setQuickSlot(i,null);refresh();$('quickStatus').textContent='已清除車位 '+(i+1);put.focus({preventScroll:true})};
+  put.onclick=()=>{setQuickSlot(i,pref.car);refresh();I18N.assign($('quickStatus'),"textContent",'已將目前座駕設為車位 '+(i+1));remove.focus({preventScroll:true})};
+  remove.onclick=()=>{setQuickSlot(i,null);refresh();I18N.assign($('quickStatus'),"textContent",'已清除車位 '+(i+1));put.focus({preventScroll:true})};
   rows.push({name,put,remove});row.append(description,put,remove);root.append(row)
  }
  function refresh(){
   rows.forEach(({name,put,remove},i)=>{
    const id=pref.quickCars[i],occupied=id!==null,current=id===pref.car,already=pref.quickCars.includes(pref.car);
-   name.textContent=occupied?carlist[id].full:'空位';
-   put.textContent=current?'目前已設':occupied?(already?'交換':'取代'):(already?'移至此位':'放入');
-   put.disabled=current;put.setAttribute('aria-label','車位 '+(i+1)+'：'+put.textContent+'目前座駕');
-   remove.textContent='清除';remove.disabled=!occupied;remove.setAttribute('aria-label','清除常用車位 '+(i+1))
+   I18N.assign(name,"textContent",occupied?carlist[id].full:'空位');
+   I18N.assign(put,"textContent",current?'目前已設':occupied?(already?'交換':'取代'):(already?'移至此位':'放入'));
+   put.disabled=current;I18N.attr(put,'aria-label','車位 '+(i+1)+'：'+put.textContent+'目前座駕');
+   I18N.assign(remove,"textContent",'清除');remove.disabled=!occupied;I18N.attr(remove,'aria-label','清除常用車位 '+(i+1))
   })
  }
  refresh();$('quickDone').onclick=()=>{closePanel();quickManage.focus({preventScroll:true})};
  if(initialSlot>=0)rows[initialSlot]?.put.focus({preventScroll:true})
 }
 function select(n,save=true){
- n=mod(n,carlist.length);pref.car=n;pref.plate=pref.carPlates[n];$('plateLabel').textContent=pref.plate;wantNear(n);
+ n=mod(n,carlist.length);pref.car=n;pref.plate=pref.carPlates[n];I18N.assign($('plateLabel'),"textContent",pref.plate);wantNear(n);
  renderQuickCars();
  let car=carlist[n];
  $('replica').hidden=!car.replica;
- if(car.fixedSourcePlate){$('replica').title='原模車牌固定，玩家名牌可改；僅原廠輪圈。工程估算，非BMW官方認證。'}else $('replica').removeAttribute('title');
+ if(car.fixedSourcePlate){I18N.assign($('replica'),"title",'原模車牌固定，玩家名牌可改；僅原廠輪圈。工程估算，非BMW官方認證。')}else $('replica').removeAttribute('title');
  $('spec').classList.toggle('longModel',car.full.length>9);
- $('seq').innerText=pad(n+1);$('drive').innerText=car.drive;$('type').innerText=car.style;
- $('model').innerHTML=car.name+' <em>'+car.id+'</em>';
- $('bars').innerHTML=[['極速',car.speed,'km/h',car.speed/3.85],['0–100',car.acc.toFixed(1),'秒',101-(car.acc-2.42)*45],['操控',car.grip,'/ 100',car.grip]].map(([t,val,unit,num])=>'<div class="stat"><div><span>'+t+'</span><b>'+val+'<small>'+unit+'</small></b></div><div><i style="width:'+num+'%"></i></div></div>').join('');
+ I18N.assign($('seq'),"innerText",pad(n+1));I18N.assign($('drive'),"innerText",car.drive);I18N.assign($('type'),"innerText",car.style);
+ I18N.assign($('model'),"innerHTML",car.name+' <em>'+car.id+'</em>');
+ I18N.assign($('bars'),"innerHTML",[['極速',car.speed,'km/h',car.speed/3.85],['0–100',car.acc.toFixed(1),'秒',101-(car.acc-2.42)*45],['操控',car.grip,'/ 100',car.grip]].map(([t,val,unit,num])=>'<div class="stat"><div><span>'+t+'</span><b>'+val+'<small>'+unit+'</small></b></div><div><i style="width:'+num+'%"></i></div></div>').join(''));
  // At initial selection the intro covers the garage. Request its 2D layers
  // once the renderer is known, including when a live context has been lost.
  rearView=false;if(!ready&&glGeneration)setFallbackView();yaw=.785;gyro=0;dirty=true;showColors();if(save)persist();eventLabel();if(ready&&state==='garage'&&buffers[n]?.far)garageRender()
@@ -728,18 +729,18 @@ function eventLabel(){
  const t=tracks[pref.mode===2?0:legacyTrackIndex(pref.track)];
  const laps=validLapCount(pref.lapsTarget),lapKm=(t.L/1000).toFixed(2),totalKm=(t.L*laps/1000).toFixed(2);
  const shortModes=['單場','計時','巡迴','巡航'];
- $('mode').textContent=shortModes[pref.mode]+' · '+(pref.mode===3?'不限圈數':pref.mode===2?'三站 · '+validLapCount(pref.savedCup?.lapsTarget??pref.lapsTarget)+'圈/站':pref.mode===0?laps+'圈 · '+totalKm+'km':lapKm+'km');
- $('event').title=pref.mode===0?modes[0]+' · '+laps+' 圈 · 單圈 '+lapKm+' km · 全程 '+totalKm+' km':modes[pref.mode]+' · '+$('mode').textContent;
- $('route').textContent=pref.mode===2?'天駛巡迴盃':t.name;
- $('plan').innerHTML=trackIcon(t);$('startText').textContent=pref.mode===3?'出發巡航':pref.mode===2&&pref.savedCup?'繼續巡迴賽':'開始競速'
+ I18N.assign($('mode'),"textContent",shortModes[pref.mode]+' · '+(pref.mode===3?'不限圈數':pref.mode===2?'三站 · '+validLapCount(pref.savedCup?.lapsTarget??pref.lapsTarget)+'圈/站':pref.mode===0?laps+'圈 · '+totalKm+'km':lapKm+'km'));
+ I18N.assign($('event'),"title",pref.mode===0?modes[0]+' · '+laps+' 圈 · 單圈 '+lapKm+' km · 全程 '+totalKm+' km':modes[pref.mode]+' · '+I18N.canonical($('mode'),'textContent'));
+ I18N.assign($('route'),"textContent",pref.mode===2?'天駛巡迴盃':t.name);
+ I18N.assign($('plan'),"innerHTML",trackIcon(t));I18N.assign($('startText'),"textContent",pref.mode===3?'出發巡航':pref.mode===2&&pref.savedCup?'繼續巡迴賽':'開始競速')
 }
 let rearView=false;
 function setFallbackView(){
  plinth.style.setProperty('--garage-zoom',garageZoom);
   $('turnArea').classList.add('fixed');
- $('turn').innerHTML=svg('turn')+(rearView?'檢視車頭':'檢視車尾');
+ I18N.assign($('turn'),"innerHTML",svg('turn')+(rearView?'檢視車頭':'檢視車尾'));
  $('shadow').style.cssText=rearView?'transform:rotate(7deg)':'';
- $('turnArea').setAttribute('aria-label',rearView?'檢視車頭':'檢視車尾');
+ I18N.attr($('turnArea'),'aria-label',rearView?'檢視車頭':'檢視車尾');
  return lacquer2D.showroom(pref.car,rearView?'aft':'show')
 }
 const turn=$('turnArea');
@@ -813,7 +814,7 @@ function findModalFocus(panel,key){
 }
 function closePanel(){
  const modal=$('modal'),p=$('panel'),wasOpen=!modal.hidden,opener=modalOpener,epoch=++modalFocusEpoch;
- modalOpener=null;modal.hidden=true;delete p.dataset.dialogLayout;p.removeAttribute('aria-labelledby');p.innerHTML='';$('garage').inert=false;$('race').inert=false;
+ modalOpener=null;modal.hidden=true;delete p.dataset.dialogLayout;p.removeAttribute('aria-labelledby');I18N.assign(p,"innerHTML",'');$('garage').inert=false;$('race').inert=false;
  // A custom catalogue/hub may focus its own trigger immediately. Respect that.
  if(wasOpen&&opener)requestAnimationFrame(()=>{
   if(epoch!==modalFocusEpoch||!modal.hidden||!modalFocusable(opener))return;
@@ -824,7 +825,7 @@ function dialog(name,html,back=closePanel){
  const modal=$('modal'),p=$('panel'),active=document.activeElement,wasOpen=!modal.hidden,prior=wasOpen?modalFocusKey(active,p):null,epoch=++modalFocusEpoch;
  if(!wasOpen)modalOpener=active!==document.body&&modalFocusable(active)?active:null;
  clearKeys();modal.hidden=false;$('garage').inert=true;$('race').inert=true;delete p.dataset.dialogLayout;
- p.innerHTML='<div class="head"><h2 id="gameDialogTitle">'+name+'</h2>'+(back?'<button aria-label="關閉" class="close">'+svg('close')+'</button>':'')+'</div>'+html;
+ I18N.assign(p,"innerHTML",'<div class="head"><h2 id="gameDialogTitle">'+name+'</h2>'+(back?'<button aria-label="關閉" class="close">'+svg('close')+'</button>':'')+'</div>'+html);
  p.setAttribute('aria-labelledby','gameDialogTitle');
  if(back)p.querySelector('.close').onclick=back;
  p.scrollTop=0;
@@ -858,7 +859,7 @@ function fixedDialog(layout,footer,scroll=0){
  p.dataset.dialogLayout=layout;footer.classList.add('dialogFooter');p.insertBefore(body,footer);body.scrollTop=scroll;
 }
 function switchset(tag,opts,num,cls='choices'){
- return '<div class="'+cls+'" id="'+tag+'">'+opts.map((v,i)=>'<button data-opt="'+i+'" class="'+(num===i?'on':'')+'">'+v+'</button>').join('')+'</div>'
+ return '<div class="'+cls+'" id="'+tag+'"'+(tag==='gameLanguage'?' data-i18n-ignore':'')+'>'+opts.map((v,i)=>'<button data-opt="'+i+'"'+(v==='關閉'?' data-i18n-key="ui.toggle.off"':v==='開啟'?' data-i18n-key="ui.toggle.on"':'')+' class="'+(num===i?'on':'')+'">'+v+'</button>').join('')+'</div>'
 }
 function listen(id,fn){[...$(id).children].forEach((v,i)=>v.onclick=()=>fn(i))}
 // Route selection is a transaction: tabs and choices edit only this draft.
@@ -883,13 +884,13 @@ function openTracks(){
   if(mode!==2)listen('locations',i=>{draft.track=i;draft.special=null;render()});
   $('accept').onclick=commit;$('routeCancel').onclick=cancel;
   if(mode!==2){
-   const trialButton=document.createElement('button');trialButton.className='secondary'+(draft.special===true?' on':'');trialButton.id='speedTrial';trialButton.textContent='極速試驗場・4 km 直線';$('locations').after(trialButton);trialButton.onclick=()=>{draft.special=true;render()};
+   const trialButton=document.createElement('button');trialButton.className='secondary'+(draft.special===true?' on':'');trialButton.id='speedTrial';I18N.assign(trialButton,"textContent",'極速試驗場・4 km 直線');$('locations').after(trialButton);trialButton.onclick=()=>{draft.special=true;render()};
    const longList=document.createElement('div');longList.className='long-route-list';
-   longList.innerHTML='<h3>長程公路 · 本機賽事</h3>'+longRoutes.map(t=>'<button type="button" class="item '+(draft.special===t?'on':'')+'">'+trackIcon(t)+'<span class="detail"><strong>'+t.name+'</strong><small>'+t.weather+' · '+(t.L/1000).toFixed(2)+' km</small></span><span>▶</span></button>').join('');
+   I18N.assign(longList,"innerHTML",'<h3>長程公路 · 本機賽事</h3>'+longRoutes.map(t=>'<button type="button" class="item '+(draft.special===t?'on':'')+'">'+trackIcon(t)+'<span class="detail"><strong>'+t.name+'</strong><small>'+t.weather+' · '+(t.L/1000).toFixed(2)+' km</small></span><span>▶</span></button>').join(''));
    trialButton.after(longList);[...longList.querySelectorAll('button')].forEach((b,i)=>b.onclick=()=>{draft.special=longRoutes[i];render()});
    // Sprint routes are competitive or time-trial only, never cruise.
    if(mode!==3){
-    const sprintList=document.createElement('div');sprintList.className='long-route-list sprint-route-list';sprintList.innerHTML='<h3>單程地圖・本機競賽</h3>'+sprintRoutes.map(t=>'<button type="button" class="item '+(draft.special===t?'on':'')+'">'+trackIcon(t)+'<span class="detail"><strong>'+t.name+'</strong><small>起終點不同・'+(t.finishDistance/1000).toFixed(2)+' km</small></span><span>→</span></button>').join('');longList.after(sprintList);[...sprintList.querySelectorAll('button')].forEach((b,i)=>b.onclick=()=>{draft.special=sprintRoutes[i];render()});
+    const sprintList=document.createElement('div');sprintList.className='long-route-list sprint-route-list';I18N.assign(sprintList,"innerHTML",'<h3>單程地圖・本機競賽</h3>'+sprintRoutes.map(t=>'<button type="button" class="item '+(draft.special===t?'on':'')+'">'+trackIcon(t)+'<span class="detail"><strong>'+t.name+'</strong><small>起終點不同・'+(t.finishDistance/1000).toFixed(2)+' km</small></span><span>→</span></button>').join(''));longList.after(sprintList);[...sprintList.querySelectorAll('button')].forEach((b,i)=>b.onclick=()=>{draft.special=sprintRoutes[i];render()});
    }
   }
   if($('newcup'))$('newcup').onclick=()=>{
@@ -905,9 +906,9 @@ let fpsStart=0,fpsFrames=0,fpsRead=0;
 function drawStats(now){
  const box=$('perf');box.hidden=!pref.fps;
  if(!pref.fps)return;
- if(!fpsStart){fpsStart=now;fpsFrames=0;box.textContent='… FPS'}
+ if(!fpsStart){fpsStart=now;fpsFrames=0;I18N.assign(box,"textContent",'… FPS')}
  else if(++fpsFrames&&now-fpsStart>=600){fpsRead=round(1000*fpsFrames/(now-fpsStart));fpsStart=now;fpsFrames=0;
-  box.textContent=fpsRead+' FPS   ·   '+(ready?'WebGL':'2D')+'   '+renderSize()}
+  I18N.assign(box,"textContent",fpsRead+' FPS   ·   '+(ready?'WebGL':'2D')+'   '+renderSize())}
 }
 function renderSize(){let el=ready?screenEl:layer;return el.width+' × '+el.height}
 function gpuInfo(){
@@ -920,26 +921,28 @@ function refreshRayStatus(){
  const el=$('rayStatus');if(!el)return;
  const r=typeof rtStatus==='function'?rtStatus():null;
  const label='光追　'+(!pref.rayTrace?'已關閉':pref.quality!==4?'需要最高畫質':r?.active?(r.scene==='garage'?'車庫：三角網格主燈陰影':'賽道：運算中（'+r.cars+' 台車）'):r?.state==='unsupported'?'裝置不支援，使用一般渲染':r?.state==='error'?'載入失敗，使用一般渲染':r?.state==='geometry'?'目前車輛網格不符，使用一般渲染':r?.state==='loading'?'正在載入加速資料':'準備中');
- if(el.textContent!==label)el.textContent=label;
+ if(I18N.canonical(el,"textContent")!==label)I18N.assign(el,"textContent",label);
 }
 function config(back=closePanel){
  const scroll=$('panel').dataset.dialogLayout==='settings'?$('panel').querySelector('.dialogBody')?.scrollTop||0:0;
  const row=(label,key,opt,n)=>'<div class="row"><span>'+label+'</span>'+switchset(key,opt,n)+'</div>';
- dialog('遊戲設定','<div class="row"><span>全螢幕</span><div class="choices"><button id="settingsFullscreen" type="button">開啟全螢幕</button></div></div>'+row('畫質','quality',['低','中','高','極高','最高'],pref.quality)+row('混合光線追蹤（最高畫質）','rayTraceToggle',['關閉','開啟'],+(pref.rayTrace&&pref.quality===4))+row('視角','cam',['追車','廣角',(sim?.me?.model?.i??pref.car)===24?'第一人稱座艙':'引擎蓋'],pref.camera)+row('音效','snd',['關閉','開啟'],+pref.sound)+
+ dialog('遊戲設定',row('遊戲語言','gameLanguage',I18N.names,I18N.index())+'<div class="row"><span>全螢幕</span><div class="choices"><button id="settingsFullscreen" type="button">開啟全螢幕</button></div></div>'+row('畫質','quality',['低','中','高','極高','最高'],pref.quality)+row('混合光線追蹤（最高畫質）','rayTraceToggle',['關閉','開啟'],+(pref.rayTrace&&pref.quality===4))+row('視角','cam',['追車','廣角',(sim?.me?.model?.i??pref.car)===24?'第一人稱座艙':'引擎蓋'],pref.camera)+row('音效','snd',['關閉','開啟'],+pref.sound)+
  row('真實物理（實驗）','realPhysics',['關閉','開啟'],+!!pref.rigidTest)+row(pref.touchMode===0?'一般油門（非 TouchDrive）':'油門','driveStyle',['手動','自動'],+pref.auto)+row('觸控駕駛模式','touchDriveMode',['TouchDrive','重力感應','點擊轉向'],pref.touchMode)+'<div class="row"><span>觸控按鍵配置</span><div class="choices"><button id="touchLayoutSettings">自訂大小與位置</button></div></div>'+(pref.touchMode===1?row('重力感應靈敏度','tiltSensitivity',['低','中','高'],pref.tiltSensitivity)+'<div class="row"><span>重力感應校正</span><div class="choices"><button id="tiltCalibration">啟用／校正</button></div></div>':'')+row('顯示 FPS','perfToggle',['關閉','開啟'],+!!pref.fps)+'<div class="row"><span>背景音樂</span><div class="choices"><button id="radioSettings">車載音樂</button></div></div><p class="device"><span id="renderDebug" hidden><b id="resolution"></b><br><span id="renderer"></span><br></span><span id="rayStatus"></span></p>'+
  '<p><b>混合光線追蹤（實驗）</b>　加強車庫主燈陰影、賽道附近車輛與路面的光線效果。使用一般渲染搭配局部光線追蹤，並非完整硬體光追；不相容時會回退。<br><a href="lab/raytrace/?w=640&amp;mesh=medium&amp;spp=24" target="_blank" rel="noopener" style="color:inherit">獨立 WebGPU 車庫光追展示</a></p><p><b>真實物理</b>　開啟後以實際物理引擎進行全部離線賽事，自由掉頭、倒車與真實碰撞。多人連線仍使用原本伺服器，直至新版驗證完成。<br></p><p><b>操作</b>　左右方向鍵或 A、D 轉向，按住空白鍵配合轉向甩尾，放開後出彎加速。手動油門用 W 或 ↑，Shift 使用氮氣，S 或 ↓ 煞車，C 換視角，Esc 暫停。</p><p><b>觸控</b>　TouchDrive：自動加速與車道輔助，左右滑動選車道。重力感應：傾斜手機轉向，左半螢幕甩尾、右半螢幕按住氮氣。點擊轉向：左半螢幕／右半螢幕轉向，另有甩尾與氮氣控制。未允許感應時仍可使用方向鍵。藍色晶體補充氮氣，藍色加速帶衝刺，橘色斜坡飛躍。</p><div class="actions">'+(!sim?'<button class="secondary" id="againMovie">重播開場影片</button>':'')+'<button class="primary" id="done">完成</button></div>',back);
  $('renderDebug').hidden=new URLSearchParams(location.search).get('debug')!=='1';
- $('renderer').textContent=gpuInfo()+' · '+qualityProfile().label+(pref.quality===4?' · '+ '高階硬體目標':'');$('resolution').textContent='渲染解析度　'+renderSize();
+ const languageGroup=$('gameLanguage');languageGroup.dataset.i18nIgnore='';languageGroup.setAttribute('role','group');I18N.attr(languageGroup,'aria-label','選擇介面語言');
+ [...languageGroup.children].forEach((button,i)=>{button.setAttribute('lang',I18N.locales[i]);button.setAttribute('aria-pressed',String(i===I18N.index()));button.onclick=()=>{I18N.choose(I18N.locales[i]);[...languageGroup.children].forEach((child,j)=>{child.classList.toggle('on',i===j);child.setAttribute('aria-pressed',String(i===j))})}});
+ I18N.assign($('renderer'),"textContent",gpuInfo()+' · '+qualityProfile().label+(pref.quality===4?' · '+ '高階硬體目標':''));I18N.assign($('resolution'),"textContent",'渲染解析度　'+renderSize());
  refreshRayStatus();
  $('settingsFullscreen').onclick=toggleFullscreen;syncFullscreenButton();
  $('radioSettings').onclick=()=>radio.show(()=>config(back));$('touchLayoutSettings').onclick=()=>openTouchLayoutEditor(()=>config(back));
- const credits=document.createElement('button');credits.className='secondary';credits.id='assetCredits';credits.textContent='關於・模型授權';$('done').parentElement.insertBefore(credits,$('done'));credits.onclick=()=>{dialog('模型來源及授權',"<p><b>PULSE LT / LC-LMDH</b><br>原始模型 <a href=\"https://sketchfab.com/3d-models/porsche-963-lmdh-hypercar-d786aa263a804254aa92543dda11dba0\" target=\"_blank\" rel=\"noopener\">Porsche 963 LMDh Hypercar</a>，作者 <a href=\"https://sketchfab.com/kilianhoffmann13\" target=\"_blank\" rel=\"noopener\">kilianhoffmann13</a>。採用 <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0 國際授權</a>。</p><p>LibreCorsa 衍生版本 LC-LMDH：優化、重新塗裝、移除原有塗裝編號與標誌、獨立車輪和轉向組件、移除空氣千斤頂動畫。<a href=\"https://github.com/librecorsa/librecorsa/blob/main/CREDITS.md\" target=\"_blank\" rel=\"noopener\">LibreCorsa 授權來源</a>。</p><p>天馳修改：轉換座標與遊戲網格格式、分級簡化、保留材質 UV、煞車卡鉗與虛構車牌、車輪尺寸對應物理、重新繪製預覽。不代表原作者、Porsche 或 LibreCorsa 贊助或認可本遊戲。</p><p><b>BMW X5 G05</b><br>BMW Car IT GmbH / BMW, <a href=\"https://github.com/bmwcarit/digital-car-3d/releases/tag/v1.0.0\" target=\"_blank\" rel=\"noopener\">digital-car-3d v1.0.0</a> · <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>。本遊戲修改模型LOD、輪罩、材質映射及估算碰撞/懸吊；非BMW官方認證。原模車牌固定（玩家名牌仍可修改），僅原廠輪圈。性能為工程估算。</p><p><b>BMW M3 E30</b><br>Martin Trafas (Bexxie/TinoD2), <a href=\"https://sketchfab.com/3d-models/free-bmw-m3-e30-ac3c7013434e403e8faff87948caf422\" target=\"_blank\" rel=\"noopener\">[FREE] BMW M3 E30</a> · <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>。由 auto-atlas 衍生來源重新編組車輪、修正內輪罩及卡鉗、LOD、材質和遊戲物理。工程估算，非 BMW 官方認證；原廠輪圈、後車牌。原外殼相連，未實裝可拆車身板件。</p><div class=\"actions\"><button class=\"primary\" id=\"creditsBack\">返回設定</button></div>",()=>config(back));$('creditsBack').onclick=()=>config(back)};
+ const credits=document.createElement('button');credits.className='secondary';credits.id='assetCredits';I18N.assign(credits,"textContent",'關於・模型授權');$('done').parentElement.insertBefore(credits,$('done'));credits.onclick=()=>{dialog('模型來源及授權',"<p><b>PULSE LT / LC-LMDH</b><br>原始模型 <a href=\"https://sketchfab.com/3d-models/porsche-963-lmdh-hypercar-d786aa263a804254aa92543dda11dba0\" target=\"_blank\" rel=\"noopener\">Porsche 963 LMDh Hypercar</a>，作者 <a href=\"https://sketchfab.com/kilianhoffmann13\" target=\"_blank\" rel=\"noopener\">kilianhoffmann13</a>。採用 <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0 國際授權</a>。</p><p>LibreCorsa 衍生版本 LC-LMDH：優化、重新塗裝、移除原有塗裝編號與標誌、獨立車輪和轉向組件、移除空氣千斤頂動畫。<a href=\"https://github.com/librecorsa/librecorsa/blob/main/CREDITS.md\" target=\"_blank\" rel=\"noopener\">LibreCorsa 授權來源</a>。</p><p>天馳修改：轉換座標與遊戲網格格式、分級簡化、保留材質 UV、煞車卡鉗與虛構車牌、車輪尺寸對應物理、重新繪製預覽。不代表原作者、Porsche 或 LibreCorsa 贊助或認可本遊戲。</p><p><b>BMW X5 G05</b><br>BMW Car IT GmbH / BMW, <a href=\"https://github.com/bmwcarit/digital-car-3d/releases/tag/v1.0.0\" target=\"_blank\" rel=\"noopener\">digital-car-3d v1.0.0</a> · <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>。本遊戲修改模型LOD、輪罩、材質映射及估算碰撞/懸吊；非BMW官方認證。原模車牌固定（玩家名牌仍可修改），僅原廠輪圈。性能為工程估算。</p><p><b>BMW M3 E30</b><br>Martin Trafas (Bexxie/TinoD2), <a href=\"https://sketchfab.com/3d-models/free-bmw-m3-e30-ac3c7013434e403e8faff87948caf422\" target=\"_blank\" rel=\"noopener\">[FREE] BMW M3 E30</a> · <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>。由 auto-atlas 衍生來源重新編組車輪、修正內輪罩及卡鉗、LOD、材質和遊戲物理。工程估算，非 BMW 官方認證；原廠輪圈、後車牌。原外殼相連，未實裝可拆車身板件。</p><div class=\"actions\"><button class=\"primary\" id=\"creditsBack\">返回設定</button></div>",()=>config(back));$('creditsBack').onclick=()=>config(back)};
  if($('againMovie'))$('againMovie').onclick=()=>{closePanel();introFilm.show(true)};
  listen('realPhysics',i=>{pref.rigidTest=!!i;persist();config(back);toast(pref.rigidTest?'下次開始將使用真實物理':'下次開始將使用經典物理')});
  listen('touchDriveMode',i=>{pref.touchMode=i;touchLane=sim?limit(round(sim.me.x/4.5),-1,1):0;clearKeys();if(i===1)requestTilt();else resetTilt();applyTouchMode();if(sim){controls();resize();viewRace(sim,0)}persist();config(back)});
  if($('tiltCalibration'))$('tiltCalibration').onclick=()=>requestTilt();
  if($('tiltSensitivity')){
-  const group=$('tiltSensitivity');group.setAttribute('role','group');group.setAttribute('aria-label','重力感應靈敏度');
+  const group=$('tiltSensitivity');group.setAttribute('role','group');I18N.attr(group,'aria-label','重力感應靈敏度');
   [...group.children].forEach((button,i)=>button.setAttribute('aria-pressed',String(i===pref.tiltSensitivity)));
   listen('tiltSensitivity',i=>{setTiltSensitivity(i);persist();config(back)});
  }
@@ -957,14 +960,14 @@ function showRecords(message=''){
   '<div class="saveFiles"><div class="choices"><button id="saveExport">匯出存檔</button><button id="saveImport">匯入存檔</button><button id="saveRestore" hidden>復原備份</button></div><input id="saveFile" type="file" accept=".json,application/json" hidden><p id="saveNote" role="status"></p></div>');
  for(const [label,value] of [['完賽場次',pref.total],['單場勝利',pref.wins],['巡迴賽冠軍',pref.crowns],['最速紀錄',pref.top+' km/h'],['飛躍次數',pref.jumps]]){
   const row=document.createElement('div'),name=document.createElement('span'),stat=document.createElement('b');
-  row.className='row';name.textContent=label;stat.className='mono';stat.textContent=value;
+  row.className='row';I18N.assign(name,"textContent",label);stat.className='mono';I18N.assign(stat,"textContent",value);
   row.append(name,stat);$('panel').querySelector('.driverStats').append(row)
  }
  if(!pref.total&&!pref.wins&&!pref.crowns&&!pref.top&&!pref.jumps&&!Object.values(pref.bests||{}).some(Boolean)){
-  const guide=document.createElement('p');guide.id='recordsGuide';guide.textContent='還沒有比賽紀錄。回到車庫選擇賽事，跑完第一場比賽就會留下紀錄。';$('panel').querySelector('.driverResults').before(guide)
+  const guide=document.createElement('p');guide.id='recordsGuide';I18N.assign(guide,"textContent",'還沒有比賽紀錄。回到車庫選擇賽事，跑完第一場比賽就會留下紀錄。');$('panel').querySelector('.driverResults').before(guide)
  }
  const note=$('saveNote'),input=$('saveFile');
- note.textContent=message||'可用 JSON 檔在裝置間搬移紀錄與設定。自訂音檔留在原裝置。';
+ I18N.assign(note,"textContent",message||'可用 JSON 檔在裝置間搬移紀錄與設定。自訂音檔留在原裝置。');
  try{$('saveRestore').hidden=localStorage.getItem(backupKey)===null}catch{}
  $('saveExport').onclick=()=>{
   try{
@@ -972,28 +975,28 @@ function showRecords(message=''){
    const url=URL.createObjectURL(new Blob([JSON.stringify(save,null,2)],{type:'application/json'}));
    link.href=url;link.download='天駛-'+save.plate+'.json';
    document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
-   note.textContent='已建立存檔，請將 JSON 檔保存在安全的位置。'
-  }catch{note.textContent='無法匯出目前的存檔。'}
+   I18N.assign(note,"textContent",'已建立存檔，請將 JSON 檔保存在安全的位置。')
+  }catch{I18N.assign(note,"textContent",'無法匯出目前的存檔。')}
  };
  $('saveImport').onclick=()=>input.click();
  input.onchange=async()=>{
   const file=input.files[0];input.value='';if(!file)return;
-  if(!file.size||file.size>saveFileLimit){note.textContent='請選擇大小在 64 KB 以內的非空白 JSON 存檔。';return}
+  if(!file.size||file.size>saveFileLimit){I18N.assign(note,"textContent",'請選擇大小在 64 KB 以內的非空白 JSON 存檔。');return}
   try{
    const save=readPortableSave(await file.text());
    if(input.isConnected)previewSave(save)
-  }catch{note.textContent='無法讀取這份存檔。請確認檔案是《天駛》的 JSON 存檔。'}
+  }catch{I18N.assign(note,"textContent",'無法讀取這份存檔。請確認檔案是《天駛》的 JSON 存檔。')}
  };
  $('saveRestore').onclick=()=>{
   try{
    const backup=localStorage.getItem(backupKey);
    previewSave(readPortableSave(backup),backup)
-  }catch{note.textContent='無法讀取本機備份。'}
+  }catch{I18N.assign(note,"textContent",'無法讀取本機備份。')}
  }
 }
 function previewSave(save,backup=null){
  let original;
- try{original=localStorage.getItem(saveKey)}catch{$('saveNote').textContent='瀏覽器無法讀取本機存檔。';return}
+ try{original=localStorage.getItem(saveKey)}catch{I18N.assign($('saveNote'),"textContent",'瀏覽器無法讀取本機存檔。');return}
  const restoring=backup!==null,action=restoring?'復原':'匯入';
  const cancel=()=>{showRecords();$(restoring?'saveRestore':'saveImport').focus()};
  dialog(restoring?'復原備份':'匯入存檔','<dl id="saveSummary"></dl><p id="replaceNote" role="status"></p><div class="actions"><button class="secondary" id="saveCancel">取消</button><button class="primary" id="saveConfirm">確認'+action+'</button></div>',cancel);
@@ -1005,10 +1008,10 @@ function previewSave(save,backup=null){
   ['背景音樂',save.bgm?'開啟 · '+Math.round(save.vol*100)+'%':'關閉']
  ]){
   const term=document.createElement('dt'),detail=document.createElement('dd');
-  term.textContent=name;detail.textContent=value;$('saveSummary').append(term,detail)
+  I18N.assign(term,"textContent",name);I18N.assign(detail,"textContent",value);$('saveSummary').append(term,detail)
  }
  const note=$('replaceNote');
- note.textContent=restoring?'確認後，這份備份會取代目前紀錄與設定。':'確認後將取代目前紀錄與設定。本機保留最近一次匯入前的紀錄，可選「復原備份」還原。';
+ I18N.assign(note,"textContent",restoring?'確認後，這份備份會取代目前紀錄與設定。':'確認後將取代目前紀錄與設定。本機保留最近一次匯入前的紀錄，可選「復原備份」還原。');
  $('saveCancel').onclick=cancel;$('saveCancel').focus({preventScroll:true});
  $('saveConfirm').onclick=()=>{
   try{
@@ -1021,8 +1024,8 @@ function previewSave(save,backup=null){
     readPortableSave(current);
     replacePortableSave(localStorage,current,JSON.stringify(save))
    }
-  }catch{note.textContent='儲存失敗，目前紀錄仍保留。請確認瀏覽器允許儲存且有足夠空間。';return}
-  pref=save;paint=save.paint.slice();$('plateLabel').textContent=pref.plate;
+  }catch{I18N.assign(note,"textContent",'儲存失敗，目前紀錄仍保留。請確認瀏覽器允許儲存且有足夠空間。');return}
+  pref=save;paint=save.paint.slice();I18N.assign($('plateLabel'),"textContent",pref.plate);
   select(pref.car,false);setSound();resize();radio.use('lobby');gridMovie.warm();
   showRecords(restoring?'已復原本機備份。':'已匯入存檔。選「復原備份」可還原這次匯入前的紀錄。');
   $('saveRestore').focus({preventScroll:true})
@@ -1038,7 +1041,7 @@ function controls(){
  $('race').classList.toggle('cruise',sim.mode===3);applyTouchMode();
  bindings.KeyW=bindings.ArrowUp='throttle';
  const tip=(keys,label)=>'<span class="keyTipGroup">'+keys.map(k=>'<kbd>'+k+'</kbd>').join('')+'<span>'+label+'</span></span>';
- $('keyTips').innerHTML=tip(['A','D'],'轉向')+(sim.manual?tip(['W'],'油門'):'')+tip(['S'],'煞車')+tip(['空白鍵'],'甩尾')+tip(['Shift'],'氮氣')+tip(['C'],'鏡頭')+(sim.rigid?tip(['B'],'倒車')+tip(['R','T'],'重置'):'')
+ I18N.assign($('keyTips'),"innerHTML",tip(['A','D'],'轉向')+(sim.manual?tip(['W'],'油門'):'')+tip(['S'],'煞車')+tip(['空白鍵'],'甩尾')+tip(['Shift'],'氮氣')+tip(['C'],'鏡頭')+(sim.rigid?tip(['B'],'倒車')+tip(['R','T'],'重置'):''))
 }
 let rigidLoading=null;
 function loadRigidRuntime(){
@@ -1070,11 +1073,11 @@ $('start').onclick=begin;
 let raceLoadSerial=0;
 const raceLoadingUI=document.createElement('section');
 raceLoadingUI.id='raceLoading';raceLoadingUI.hidden=true;raceLoadingUI.setAttribute('role','status');
-raceLoadingUI.innerHTML='<div class="loadTitle"><strong>正在準備比賽</strong><span id="raceLoadValue">0%</span></div><div class="loadRail"><i></i></div><div class="loadFooter"><span id="raceLoadDetail">準備起跑車陣</span><button id="raceLoadCancel" type="button">取消</button></div>';
+I18N.assign(raceLoadingUI,"innerHTML",'<div class="loadTitle"><strong>正在準備比賽</strong><span id="raceLoadValue">0%</span></div><div class="loadRail"><i></i></div><div class="loadFooter"><span id="raceLoadDetail">準備起跑車陣</span><button id="raceLoadCancel" type="button">取消</button></div>');
 $('race').append(raceLoadingUI);
 function showRaceLoading(detail='準備起跑車陣',fraction=0){
  raceLoadingUI.hidden=false;$('race').classList.add('assetLoading');
- $('raceLoadDetail').textContent=detail;$('raceLoadValue').textContent=Math.round(fraction*100)+'%';raceLoadingUI.querySelector('i').style.width=Math.round(fraction*100)+'%';
+ I18N.assign($('raceLoadDetail'),"textContent",detail);I18N.assign($('raceLoadValue'),"textContent",Math.round(fraction*100)+'%');raceLoadingUI.querySelector('i').style.width=Math.round(fraction*100)+'%';
 }
 function clearRaceLoading(){raceLoadingUI.hidden=true;$('race').classList.remove('assetLoading')}
 $('raceLoadCancel').onclick=()=>{if(sim?.online)online.leave();else garage()};
@@ -1126,9 +1129,9 @@ async function startRace(netRace=null,trial=false,environmentOverride=null,repla
 
  $('garage').hidden=true;$('race').hidden=false;rasterBay();document.body.dataset.screen=state;
  bay.style.filter=['none','brightness(.44) hue-rotate(248deg) saturate(1.65)','hue-rotate(-22deg) brightness(1.08)'][t.index];
- $('stage').title=raceEnvironmentLabel(sim);$('stage').innerText=cup?'第 '+(cup.round+1)+' 站':t.name;
+ I18N.assign($('stage'),"title",raceEnvironmentLabel(sim));I18N.assign($('stage'),"innerText",cup?'第 '+(cup.round+1)+' 站':t.name);
  $('keyTips').style.opacity=1;
- $('record').innerText=fallback2D?'2D 經典物理（WebGL 不可用）':real?'剛體物理 · 離線測試':pref.mode===3?'自由巡航':pref.bests[t.index]?'PB  '+fmt(pref.bests[t.index]):'';
+ I18N.assign($('record'),"innerText",fallback2D?'2D 經典物理（WebGL 不可用）':real?'剛體物理 · 離線測試':pref.mode===3?'自由巡航':pref.bests[t.index]?'PB  '+fmt(pref.bests[t.index]):'');
  elapsed=0;resize();
 
  const prepared=sim;prepared.loadingScene=true;prepared.loadingReal=real;prepared.loadStarted=performance.now();prepared.assetsReady=false;prepared.loadRenderable=false;
@@ -1137,7 +1140,7 @@ async function startRace(netRace=null,trial=false,environmentOverride=null,repla
  const report=text=>{if(live())showRaceLoading(text,done/total)};
  const finish=text=>{done++;report(text)};
  const bounded=(promise,ms=30000)=>{let timer;return Promise.race([promise,new Promise((_,reject)=>timer=setTimeout(()=>reject(Error('LOAD_TIMEOUT')),Math.max(1,Math.min(ms,loadDeadline-performance.now()))))]).finally(()=>clearTimeout(timer))};
- raceLoadingUI.querySelector('strong').textContent=prepared.mode===3?'正在準備巡航':'正在準備比賽';showRaceLoading('載入物理與賽道',0);document.body.dataset.screen=state;radio.dim();
+ I18N.assign(raceLoadingUI.querySelector('strong'),"textContent",prepared.mode===3?'正在準備巡航':'正在準備比賽');showRaceLoading('載入物理與賽道',0);document.body.dataset.screen=state;radio.dim();
  try{
   if(real&&!window.TianshiRigid)await bounded(loadRigidRuntime());
   if(!live())return null;
@@ -1252,7 +1255,7 @@ function paused(){
 }
 function resume(){if(!sim||sim.over)return;closePanel();clearKeys();state='racing';gridMovie.resume();radio.dim();enableSound();fpsStart=0;last=performance.now();elapsed=0}
 $('pause').onclick=paused;
-function changeCamera(){pref.camera=((Number.isInteger(pref.camera)?pref.camera:0)+1)%3;persist();const cockpit=(sim?.me?.model?.i??pref.car)===24;toast(pref.camera===0?'追蹤視角':pref.camera===1?'寬廣視角':!ready?'相容模式：暫用追蹤視角':cockpit?'第一人稱座艙':'引擎蓋視角（未有座艙模型）');$('camera').setAttribute('aria-label',pref.camera===2?(cockpit?'第一人稱座艙':'引擎蓋視角（未有座艙模型）'):pref.camera===1?'寬廣視角':'追蹤視角')}
+function changeCamera(){pref.camera=((Number.isInteger(pref.camera)?pref.camera:0)+1)%3;persist();const cockpit=(sim?.me?.model?.i??pref.car)===24;toast(pref.camera===0?'追蹤視角':pref.camera===1?'寬廣視角':!ready?'相容模式：暫用追蹤視角':cockpit?'第一人稱座艙':'引擎蓋視角（未有座艙模型）');I18N.attr($('camera'),'aria-label',pref.camera===2?(cockpit?'第一人稱座艙':'引擎蓋視角（未有座艙模型）'):pref.camera===1?'寬廣視角':'追蹤視角')}
 $('camera').onclick=changeCamera;
 function requestRecovery(){if(state!=='racing'||!sim?.rigid?.requestRecovery||sim.count>0)return;clearRecoveryKeys();sim.rigid.requestRecovery();}
 $('recover').onclick=requestRecovery;
@@ -1347,11 +1350,11 @@ function hud(s){
   if(s.lastShot!==shot){
    s.lastShot=shot;
    $('centerMsg').classList.remove('pedalHint');
-   $('centerMsg').innerHTML='<b>'+shot+'</b><small>'+s.track.name+'　'+(s.track.L/1000).toFixed(2)+' km</small>'
+   I18N.assign($('centerMsg'),"innerHTML",'<b>'+shot+'</b><small>'+s.track.name+'　'+(s.track.L/1000).toFixed(2)+' km</small>')
   }
   return
  }
- $('gear').textContent=m.gear;
+ I18N.assign($('gear'),"textContent",m.gear);
  $('tach').firstElementChild.style.transform='scaleX('+m.rpm+')';
  $('speedo').classList.toggle('upshift',m.rpm>.902);
  let info=s.mode===3?'第 '+(s.laps+1)+' 圈':(pref.bests[s.track.index]?'PB '+fmt(pref.bests[s.track.index]):'');
@@ -1360,17 +1363,17 @@ function hud(s){
  if(s.track.speedTrial)info='MAX '+round(s.top*3.6)+' km/h';
  if(s.online)info=(s.mode===3?'第 '+(s.laps+1)+' 圈 · ':'')+(s.local?'同機練習':(s.ping??'–')+' ms');
  else if(s.points>0||s.combo>0)info+='  '+round(s.points+s.combo)+' PT';
- if(s.mode!==3&&!s.track.speedTrial){const count=validLapCount(s.lapsTarget),done=Number.isInteger(m.lap)?m.lap:s.laps||0;info='第 '+min(count,done+1)+' / '+count+' 圈 · '+info}
+ if(s.mode!==3&&!s.track.speedTrial){const count=validLapCount(s.lapsTarget),done=Number.isInteger(m.lap)?m.lap:s.laps||0;info='第 '+min(count,done+1)+' / '+count+' 圈'+(info?' · '+info:'')}
  if(validRaceEnvironment(s.raceEnvironment))info+=' · '+raceEnvironmentLabel(s);
  if(s.compat2D)info='2D 經典物理 · '+info;
- if($('record').textContent!==info)$('record').textContent=info;
- let rank=s.mode===3?'<b>'+s.km.toFixed(s.km<10?2:s.km<100?1:0)+'</b> KM':s.mode===1?'<b>1</b> / 1':'<b>'+s.rank+'</b> / '+s.cars.length;if($('placing').innerHTML!==rank)$('placing').innerHTML=rank;
- $('speed').textContent=round(m.v*3.6);$('timer').textContent=fmt(m.finish??s.elapsed);
- const tier=m.firing?nitroVisual(m):1;$('race').dataset.nitroTier=String(tier);$('tank').style.width=s.nitro*100+'%';const tankTotal=s.nitroCapacity??nitroCapacityUnits(m.model.i,m.livery?.nitroUpgrade);$('boostIcon').title='氮氣 '+round(s.nitro*tankTotal)+' / '+tankTotal+' U';let progress=limit((s.mode===3?m.d:Number.isFinite(m.raceDistance)?m.raceDistance:s.rigid?s.realProgress:m.d)/((s.track.sprint?s.track.finishDistance:s.track.L)*(s.mode===3?1:validLapCount(s.lapsTarget)))*100,0,100);
- $('metres').style.width=progress+'%';$('progress').textContent=floor(progress)+'%';
+ if(I18N.canonical($('record'),"textContent")!==info)I18N.assign($('record'),"textContent",info);
+ let rank=s.mode===3?'<b>'+s.km.toFixed(s.km<10?2:s.km<100?1:0)+'</b> KM':s.mode===1?'<b>1</b> / 1':'<b>'+s.rank+'</b> / '+s.cars.length;if(I18N.canonical($('placing'),"innerHTML")!==rank)I18N.assign($('placing'),"innerHTML",rank);
+ I18N.assign($('speed'),"textContent",round(m.v*3.6));I18N.assign($('timer'),"textContent",fmt(m.finish??s.elapsed));
+ const tier=m.firing?nitroVisual(m):1;$('race').dataset.nitroTier=String(tier);$('tank').style.width=s.nitro*100+'%';const tankTotal=s.nitroCapacity??nitroCapacityUnits(m.model.i,m.livery?.nitroUpgrade);I18N.assign($('boostIcon'),"title",'氮氣 '+round(s.nitro*tankTotal)+' / '+tankTotal+' U');let progress=limit((s.mode===3?m.d:Number.isFinite(m.raceDistance)?m.raceDistance:s.rigid?s.realProgress:m.d)/((s.track.sprint?s.track.finishDistance:s.track.L)*(s.mode===3?1:validLapCount(s.lapsTarget)))*100,0,100);
+ $('metres').style.width=progress+'%';I18N.assign($('progress'),"textContent",floor(progress)+'%');
  let center=!s.over&&s.manual&&m.v<.4&&s.count<=0?(matchMedia('(pointer:coarse),(max-width:900px)').matches?'按住油門':'按 W 起步'):s.over?'FINISH':s.count>0?min(3,Math.ceil(s.count))+'<small>'+s.track.name+'　'+((s.track.sprint?s.track.finishDistance:s.track.L)*(s.mode===3?1:validLapCount(s.lapsTarget))/1000).toFixed(2)+' km</small>':s.elapsed<.64?'GO':'';
- if($('centerMsg').innerHTML!==center)$('centerMsg').innerHTML=center;$('centerMsg').classList.toggle('pedalHint',s.manual&&m.v<.4&&s.count<=0);
- $('feat').textContent=s.over?'':s.timer>0?s.msg:m.drift>.11?(s.rigid?'甩尾 + 氮氣':'甩尾  '+round(s.combo)+' PT'):m.firing?['','氮氣加速','二階氮氣','三階氮氣'][tier]:m.draft>.33?'尾流蓄氣':'';
+ if(I18N.canonical($('centerMsg'),"innerHTML")!==center)I18N.assign($('centerMsg'),"innerHTML",center);$('centerMsg').classList.toggle('pedalHint',s.manual&&m.v<.4&&s.count<=0);
+ I18N.assign($('feat'),"textContent",s.over?'':s.timer>0?s.msg:m.drift>.11?(s.rigid?'甩尾 + 氮氣':'甩尾  '+round(s.combo)+' PT'):m.firing?['','氮氣加速','二階氮氣','三階氮氣'][tier]:m.draft>.33?'尾流蓄氣':'');
  $('keyTips').style.opacity=s.elapsed>14?0:1;
  drawMap(s)
 }
@@ -1414,14 +1417,14 @@ function openTouchLayoutEditor(back){
  race.classList.add('layout-editing');race.classList.toggle('layout-garage-preview',!hadRace);
  applyTouchMode();applyTouchLayout();
  const bar=document.createElement('div');bar.id='liveTouchEditor';bar.className='liveTouchEditor';
- bar.setAttribute('role','group');bar.setAttribute('aria-label','實際遊戲按鍵配置');
- bar.innerHTML='<div class="layoutHudTitle"><b>拖曳畫面上的按鍵</b><small>'+ (sim?.online?'連線賽事不會暫停':'目前方向 · 實際按鍵位置') +'</small></div><div class="layoutHudSize"><button type="button" data-layout="smaller" aria-label="縮小">−</button><strong id="liveLayoutSize"></strong><button type="button" data-layout="larger" aria-label="放大">＋</button></div><div class="layoutHudActions"><button type="button" data-layout="reset">恢復預設</button><button type="button" data-layout="cancel">取消</button><button type="button" data-layout="save" class="on">儲存</button></div>';
+ bar.setAttribute('role','group');I18N.attr(bar,'aria-label','實際遊戲按鍵配置');
+ I18N.assign(bar,"innerHTML",'<div class="layoutHudTitle"><b>拖曳畫面上的按鍵</b><small>'+ (sim?.online?'連線賽事不會暫停':'目前方向 · 實際按鍵位置') +'</small></div><div class="layoutHudSize"><button type="button" data-layout="smaller" aria-label="縮小">−</button><strong id="liveLayoutSize"></strong><button type="button" data-layout="larger" aria-label="放大">＋</button></div><div class="layoutHudActions"><button type="button" data-layout="reset">恢復預設</button><button type="button" data-layout="cancel">取消</button><button type="button" data-layout="save" class="on">儲存</button></div>');
  race.append(bar);
  const button=a=>race.querySelector('[data-action="'+a+'"]'),box=()=>race.getBoundingClientRect();
  function configFor(){const r=box(),o=touchLayoutOrientation(r.width,r.height);draft[pref.touchMode]??={};return draft[pref.touchMode][o]??={}}
  function actual(a){const b=button(a),r=box(),q=b.getBoundingClientRect();return {x:(q.left+q.width/2-r.left)/r.width,y:(q.top+q.height/2-r.top)/r.height,size:limit(q.width/min(r.width,r.height),.085,.27)}}
  function visible(){return [...race.querySelectorAll('[data-action]')].filter(b=>b.getBoundingClientRect().width>0&&getComputedStyle(b).visibility==='visible')}
- function refresh(){const items=visible();if(!items.some(b=>b.dataset.action===editor.selected))editor.selected=items[0]?.dataset.action||'nitro';for(const b of items)b.classList.toggle('layout-selected',b.dataset.action===editor.selected);const v=actual(editor.selected);$('liveLayoutSize').textContent=labels[editor.selected]+' '+round(v.size*100)+'%'}
+ function refresh(){const items=visible();if(!items.some(b=>b.dataset.action===editor.selected))editor.selected=items[0]?.dataset.action||'nitro';for(const b of items)b.classList.toggle('layout-selected',b.dataset.action===editor.selected);const v=actual(editor.selected);I18N.assign($('liveLayoutSize'),"textContent",labels[editor.selected]+' '+round(v.size*100)+'%')}
  function bind(e){const b=e.target.closest('[data-action]');if(!b||!race.contains(b))return;
   e.preventDefault();e.stopImmediatePropagation();
   if(e.type==='pointerdown'){if(e.button!==0||editor.drag)return;editor.selected=b.dataset.action;const r=b.getBoundingClientRect();editor.drag={id:e.pointerId,a:editor.selected,dx:e.clientX-r.left-r.width/2,dy:e.clientY-r.top-r.height/2};b.setPointerCapture(e.pointerId);refresh()}
@@ -1454,18 +1457,18 @@ function openTouchLayoutPreview(back){
  const stage=$('layoutPreview'),modes=$('layoutModes'),orients=$('layoutOrients');let drag=null;
  function configFor(){draft[mode]??={};return draft[mode][orientation]??={}}
  function values(){const box=gameViewportBox(),short=min(box.width,box.height),long=max(box.width,box.height),w=orientation==='landscape'?long:short,h=orientation==='landscape'?short:long;return {...touchLayoutDefaults(mode,w,h),...configFor()}}
- function updateSize(){const v=values()[selected];$('layoutSizeLabel').textContent=labels[selected]+' · '+Math.round(v.size*100)+'% 短邊'}
+ function updateSize(){const v=values()[selected];I18N.assign($('layoutSizeLabel'),"textContent",labels[selected]+' · '+Math.round(v.size*100)+'% 短邊')}
  function menu(){
-  modes.innerHTML=['TouchDrive','重力感應','點擊轉向'].map((name,i)=>'<button type="button" data-layout-mode="'+i+'" class="'+(i===mode?'on':'')+'">'+name+'</button>').join('');
-  orients.innerHTML=['landscape','portrait'].map((v,i)=>'<button type="button" data-layout-orientation="'+v+'" class="'+(v===orientation?'on':'')+'">'+(i?'直向':'橫向')+'</button>').join('');
+  I18N.assign(modes,"innerHTML",['TouchDrive','重力感應','點擊轉向'].map((name,i)=>'<button type="button" data-layout-mode="'+i+'" class="'+(i===mode?'on':'')+'">'+name+'</button>').join(''));
+  I18N.assign(orients,"innerHTML",['landscape','portrait'].map((v,i)=>'<button type="button" data-layout-orientation="'+v+'" class="'+(v===orientation?'on':'')+'">'+(i?'直向':'橫向')+'</button>').join(''));
   modes.querySelectorAll('button').forEach(b=>b.onclick=()=>{mode=+b.dataset.layoutMode;selected='nitro';menu();render()});
   orients.querySelectorAll('button').forEach(b=>b.onclick=()=>{orientation=b.dataset.layoutOrientation;menu();render()})
  }
  function updateButtons(){const r=stage.getBoundingClientRect(),v=values();for(const b of stage.querySelectorAll('button')){const val=v[b.dataset.layoutAction],size=limit(val.size*min(r.width,r.height),26,min(r.width,r.height)*.28);b.style.left=limit(val.x*r.width,size/2,r.width-size/2)+'px';b.style.top=limit(val.y*r.height,size/2,r.height-size/2)+'px';b.style.width=b.style.height=size+'px';b.classList.toggle('on',b.dataset.layoutAction===selected);b.setAttribute('aria-pressed',String(b.dataset.layoutAction===selected))}updateSize()}
  function render(){
-  stage.dataset.orientation=orientation;stage.innerHTML='';
+  stage.dataset.orientation=orientation;I18N.assign(stage,"innerHTML",'');
   for(const a of actionList()){
-   const b=document.createElement('button');b.className='layoutPreviewButton';b.dataset.layoutAction=a;b.type='button';b.title=labels[a];b.setAttribute('aria-label',labels[a]);b.innerHTML=svg(a);stage.append(b);
+   const b=document.createElement('button');b.className='layoutPreviewButton';b.dataset.layoutAction=a;b.type='button';I18N.assign(b,"title",labels[a]);I18N.attr(b,'aria-label',labels[a]);I18N.assign(b,"innerHTML",svg(a));stage.append(b);
    b.onpointerdown=e=>{e.preventDefault();selected=a;const v=values()[a],r=stage.getBoundingClientRect();drag={id:e.pointerId,a,dx:e.clientX-r.left-v.x*r.width,dy:e.clientY-r.top-v.y*r.height};b.setPointerCapture(e.pointerId);updateButtons()};
    b.onpointermove=e=>{if(drag?.id!==e.pointerId||drag.a!==a)return;const r=stage.getBoundingClientRect(),v=values()[a],half=v.size*min(r.width,r.height)/2;configFor()[a]={...v,x:limit((e.clientX-r.left-drag.dx)/r.width,half/r.width,1-half/r.width),y:limit((e.clientY-r.top-drag.dy)/r.height,half/r.height,1-half/r.height)};updateButtons()};
    b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>{drag=null};b.onclick=()=>{selected=a;updateButtons()}
@@ -1490,7 +1493,7 @@ function slideButtonAction(origin,x,y){
  return null
 }
 for(let b of document.querySelectorAll('[data-action]')){
- b.innerHTML=svg(b.dataset.action);
+ I18N.assign(b,"innerHTML",svg(b.dataset.action));
  b.onpointerdown=e=>{e.preventDefault();if(state!=='racing'||!sim||!$('modal').hidden||e.button!==0)return;touchActive=true;b.setPointerCapture(e.pointerId);hold(e.pointerId,b.dataset.action)};
  b.onpointermove=e=>{
   if(!b.hasPointerCapture(e.pointerId)||state!=='racing'||!sim)return;
@@ -1537,17 +1540,17 @@ function applyTouchMode(){
  const zones=[...race.querySelectorAll('[data-touch-action]')];
  for(let i=0;i<zones.length;i++){
   const zone=zones[i],a=m===2?(i?'right':'left'):(i?'nitro':'drift');
-  zone.dataset.driveAction=a;zone.querySelector('span').innerHTML=svg(a)+(m===2?(i?'按住右轉':'按住左轉'):(i?'按住氮氣':'按住甩尾'))
+  zone.dataset.driveAction=a;I18N.assign(zone.querySelector('span'),"innerHTML",svg(a)+(m===2?(i?'按住右轉':'按住左轉'):(i?'按住氮氣':'按住甩尾')))
  }
  applyTouchLayout();const hint=$('driveHint');
- hint.textContent=m===0?'TouchDrive · 滑動選車道':m===1?(sensorFresh()?'傾斜手機轉向':'重力感應未啟用 · 可用方向鍵'):'按住左下方向箭頭轉向' ;
+ I18N.assign(hint,"textContent",m===0?'TouchDrive · 滑動選車道':m===1?(sensorFresh()?'傾斜手機轉向':'重力感應未啟用 · 可用方向鍵'):'按住左下方向箭頭轉向') ;
 }
 function updateDriveHint(){
  const hint=$('driveHint');if(!hint||!sim)return;
- if(pref.touchMode===0){const label='TouchDrive · '+['左車道','中央車道','右車道'][touchLane+1]+' · 滑動選道';if(hint.textContent!==label)hint.textContent=label}
+ if(pref.touchMode===0){const label='TouchDrive · '+['左車道','中央車道','右車道'][touchLane+1]+' · 滑動選道';if(I18N.canonical(hint,"textContent")!==label)I18N.assign(hint,"textContent",label)}
  else if(pref.touchMode===1){
   const active=sensorFresh();$('race').classList.toggle('tilt-ready',active);
-  const label=active?'傾斜手機轉向':'重力感應未啟用 · 可用方向鍵';if(hint.textContent!==label)hint.textContent=label
+  const label=active?'傾斜手機轉向':'重力感應未啟用 · 可用方向鍵';if(I18N.canonical(hint,"textContent")!==label)I18N.assign(hint,"textContent",label)
  }
 }
 async function requestTilt(){
@@ -1888,7 +1891,7 @@ select(pref.car);setSound();resize();introFilm.bind(async advance=>{
   function node(tag,klass,text){
     const e=document.createElement(tag);
     if(klass)e.className=klass;
-    if(text!==undefined)e.textContent=text;
+    if(text!==undefined)I18N.assign(e,"textContent",text);
     return e;
   }
   function button(klass,title,fn){
@@ -1923,7 +1926,7 @@ select(pref.car);setSound();resize();introFilm.bind(async advance=>{
     if(node){
       // Reparent an already decoded image from the old, detached catalogue.
       // Its complete pixels and loaded class appear in this same DOM update.
-      node.className=img.className;node.alt=img.alt;node.draggable=false;node.loading='eager';node.hidden=false;
+      node.className=img.className;I18N.assign(node,"alt",img.alt);node.draggable=false;node.loading='eager';node.hidden=false;
       img.replaceWith(node);cover.classList.remove('unavailable');cover.classList.add('loaded');return
     }
     // A brand overview may contain the same real thumbnail simultaneously.
@@ -2001,12 +2004,12 @@ select(pref.car);setSound();resize();introFilm.bind(async advance=>{
       const representative=g.cars.find(c=>c.i===pref.car)||g.cars[0];
       if(representative){
         const cover=node('div','brandCatalogCover brandCatalogGroupCover');
-        const img=node('img','brandCatalogImage');img.alt='';img.decoding='async';img.draggable=false;img.loading='lazy';
+        const img=node('img','brandCatalogImage');I18N.assign(img,"alt",'');img.decoding='async';img.draggable=false;img.loading='lazy';
         cover.append(img);card.dataset.representativeCar=String(representative.i);attachCover(img,representative);
         card.append(cover);
       }
       card.append(main,info,arrow);
-      card.setAttribute('aria-label',g.label+'，'+g.cars.length+' 輛車');
+      I18N.attr(card,'aria-label',g.label+'，'+g.cars.length+' 輛車');
       return card;
     }
     quick.append(groupCard({key:'all',label:'所有車款',cars:data.list},'brandCatalogAll'));
@@ -2039,7 +2042,7 @@ select(pref.car);setSound();resize();introFilm.bind(async advance=>{
     dialog('品牌車庫','<div id="brandCatalog" class="brandCatalog"></div>',()=>openRoot(key,rootScroll));
     const root=document.getElementById('brandCatalog');
     const close=document.querySelector('#panel>.head>.close');
-    if(close)close.setAttribute('aria-label','返回品牌分類');
+    if(close)I18N.attr(close,'aria-label','返回品牌分類');
     const top=node('div','brandCatalogHeader');
     const back=button('brandCatalogBack','‹ 返回品牌',()=>openRoot(key,rootScroll));
     const title=node('h3','brandCatalogTitle',label+' · '+cars.length+' 輛');
@@ -2057,7 +2060,7 @@ select(pref.car);setSound();resize();introFilm.bind(async advance=>{
       card.dataset.catalogCar=String(c.i);card.setAttribute('aria-pressed',String(pref.car===c.i));
       if(pref.car===c.i)card.classList.add('on');
       const cover=node('div','brandCatalogCover');
-      const img=node('img','brandCatalogImage');img.alt='';img.decoding='async';img.draggable=false;img.loading='lazy';cover.append(img);attachCover(img,c);
+      const img=node('img','brandCatalogImage');I18N.assign(img,"alt",'');img.decoding='async';img.draggable=false;img.loading='lazy';cover.append(img);attachCover(img,c);
       const text=node('div','brandCatalogCarText');
       text.append(node('strong','brandCatalogModel',c.full||[c.name,c.id].filter(Boolean).join(' ')));
       const stats=node('span','brandCatalogMeta',[c.drive,c.style,c.speed&&c.speed+' km/h'].filter(Boolean).join(' · '));
@@ -2073,8 +2076,8 @@ select(pref.car);setSound();resize();introFilm.bind(async advance=>{
     const title=document.querySelector('#garage .selectionhead .sectiontitle');
     if(!title||launch())return;
     const b=button('brandGarageOpen','品牌車庫',()=>{if(state==='garage'&&document.getElementById('modal').hidden)openRoot()});
-    b.id=buttonId;b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-label','開啟品牌車庫');
-    const label=[...title.childNodes].find(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.includes('選擇車輛'));
+    b.id=buttonId;b.setAttribute('aria-haspopup','dialog');I18N.attr(b,'aria-label','開啟品牌車庫');
+    const label=[...title.childNodes].find(n=>n.nodeType===Node.TEXT_NODE&&I18N.originalText(n).includes('選擇車輛'));
     if(label)label.replaceWith(b);else title.insertBefore(b,title.querySelector('.count'));
 
   }
@@ -2093,7 +2096,7 @@ select(pref.car);setSound();resize();introFilm.bind(async advance=>{
     {key:'plate',trigger:'openPlate',booth:'plateBooth',cancel:'plateCancel',title:'自訂車牌',detail:'目前座駕的獨立車牌號碼'}
   ];
   const q=id=>document.getElementById(id);
-  const node=(t,k,s)=>{let e=document.createElement(t);if(k)e.className=k;if(s!==undefined)e.textContent=s;return e};
+  const node=(t,k,s)=>{let e=document.createElement(t);if(k)e.className=k;if(s!==undefined)I18N.assign(e,"textContent",s);return e};
   function btn(k,s,f){const b=node('button',k,s);b.type='button';b.addEventListener('click',f);return b}
   function focusHub(){q(hubId)?.focus({preventScroll:true})}
   function syncLiveHub(){
@@ -2135,17 +2138,17 @@ select(pref.car);setSound();resize();introFilm.bind(async advance=>{
       }else if(def.key==='rim'){
         value=q('rimLabel')?.textContent||'';
         if(original.querySelector('svg'))icon.append(original.querySelector('svg').cloneNode(true));
-        else icon.textContent='◉';
+        else I18N.assign(icon,"textContent",'◉');
       }else{
         value=pref.plate||q('plateLabel')?.textContent||'';
-        icon.classList.add('customizePlateIcon');icon.textContent='REG';
+        icon.classList.add('customizePlateIcon');I18N.assign(icon,"textContent",'REG');
       }
       const middle=node('div','customizeCategoryText');
       middle.append(node('strong','customizeCategoryTitle',def.title),node('small','customizeCategoryDetail',disabled?(original.title||'目前車型不支援此功能'):def.detail));
       const tail=node('span','customizeCategoryValue',value||'');
       const arrow=node('span','customizeCategoryArrow',disabled?'—':'›');arrow.setAttribute('aria-hidden','true');
       card.append(icon,middle,tail,arrow);
-      if(disabled)card.setAttribute('aria-label',def.title+'，'+(original.title||'目前不支援'));
+      if(disabled)I18N.attr(card,'aria-label',def.title+'，'+(original.title||'目前不支援'));
       list.append(card);
     }
     const capacityCard=btn('customizeCategory',undefined,()=>{closePanel();openNitro()});
@@ -2166,7 +2169,7 @@ select(pref.car);setSound();resize();introFilm.bind(async advance=>{
     summary.append(node('small','customizeCarEyebrow',car.full+' · 原廠容量 '+nitroCapacityUnits(carId)+' U'),stat);
     page.append(summary,node('p','customizeCarHint','升級增加儲備量，不改變氮氣階段推力。賽中依實際消耗補充；三階仍比一階消耗快。多人容量依伺服器版本支援。'));
     const choices=node('div','customizeCarList');const buttons=[];
-    function refresh(){stat.textContent=nitroCapacityUnits(carId,selected)+' U · '+(selected===0?'標準':('Lv. '+selected));buttons.forEach((b,i)=>{b.classList.toggle('on',i===selected);b.setAttribute('aria-pressed',String(i===selected));b.style.borderColor=i===selected?'var(--accent)':'';})}
+    function refresh(){I18N.assign(stat,"textContent",nitroCapacityUnits(carId,selected)+' U · '+(selected===0?'標準':('Lv. '+selected)));buttons.forEach((b,i)=>{b.classList.toggle('on',i===selected);b.setAttribute('aria-pressed',String(i===selected));b.style.borderColor=i===selected?'var(--accent)':'';})}
     NITRO_CAPACITY_UPGRADE.forEach((mul,i)=>{const b=btn('customizeCategory',undefined,()=>{selected=i;refresh()});b.dataset.nitroUpgrade=String(i);b.append(node('span','customizeCategoryIcon',i===0?'0':String(i)));const middle=node('div','customizeCategoryText');middle.append(node('strong','customizeCategoryTitle',i===0?'標準容量':'升級 Lv. '+i),node('small','customizeCategoryDetail',i===0?'車型原始配置':'容量 +'+Math.round((mul-1)*100)+'%'));b.append(middle,node('span','customizeCategoryValue',nitroCapacityUnits(carId,i)+' U'),node('span','customizeCategoryArrow','›'));buttons.push(b);choices.append(b)});
     page.append(choices);const actions=node('div','actions');actions.style.display='flex';actions.style.gap='10px';
     actions.append(btn('secondary','取消',back),btn('primary','套用容量',()=>{pref.nitroUpgrades[carId]=selected;persist();back()}));page.append(actions);refresh()
@@ -2177,7 +2180,7 @@ select(pref.car);setSound();resize();introFilm.bind(async advance=>{
     const triggers=ids.filter(d=>q(d.trigger)&&q(d.booth)&&q(d.cancel));
     if(!triggers.length)return;
     const open=btn('customizeCarOpen','自訂車輛',()=>openHub());
-    open.id=hubId;open.setAttribute('aria-haspopup','dialog');open.setAttribute('aria-label','開啟自訂車輛分類');
+    open.id=hubId;open.setAttribute('aria-haspopup','dialog');I18N.attr(open,'aria-label','開啟自訂車輛分類');
     const icon=node('span','customizeOpenIcon','＋');icon.setAttribute('aria-hidden','true');open.prepend(icon);
     const arrow=node('span','customizeOpenArrow','›');arrow.setAttribute('aria-hidden','true');open.append(arrow);
     colors.prepend(open);
@@ -2191,8 +2194,8 @@ select(pref.car);setSound();resize();introFilm.bind(async advance=>{
           q(d.cancel).click();
           if(booth.hidden)openHub(d.key);
         });
-        back.title='取消未儲存的變更並返回自訂分類';
-        back.setAttribute('aria-label','取消未儲存的變更並返回自訂分類');
+        I18N.assign(back,"title",'取消未儲存的變更並返回自訂分類');
+        I18N.attr(back,'aria-label','取消未儲存的變更並返回自訂分類');
         header.append(back);
       }
     }
@@ -2220,7 +2223,7 @@ select(pref.car);setSound();resize();introFilm.bind(async advance=>{
 (function(){
  const entry=$('entry'),event=$('event');if(!entry||!event||$('careerOpen'))return;
  const group=document.createElement('div');group.id='eventGroup';entry.insertBefore(group,event);group.append(event);
- const btn=document.createElement('button');btn.id='careerOpen';btn.type='button';btn.setAttribute('aria-label','生涯・巡迴賽');btn.title='生涯・巡迴賽';btn.innerHTML=svg('cup')+'<span>生涯</span>';group.append(btn);
+ const btn=document.createElement('button');btn.id='careerOpen';btn.type='button';I18N.attr(btn,'aria-label','生涯・巡迴賽');I18N.assign(btn,"title",'生涯・巡迴賽');I18N.assign(btn,"innerHTML",svg('cup')+'<span>生涯</span>');group.append(btn);
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const back=()=>{closePanel();requestAnimationFrame(()=>btn.focus({preventScroll:true}))};
  function career(){

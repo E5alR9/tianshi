@@ -50,23 +50,24 @@ const radio=(()=>{
  const timestamp=t=>Number.isFinite(t)?Math.floor(Math.round(t)/60)+':'+String(Math.round(t)%60).padStart(2,'0'):'–:––';
  function showTime(){
   const b=$('audioTime'),deck=playing;if(!b)return;
-  b.textContent=deck?timestamp(deck.loading?0:deck.audio.currentTime||0)+' / '+timestamp(deck.loading?deck.item.seconds:deck.audio.duration):'';
+  I18N.assign(b,"textContent",deck?timestamp(deck.loading?0:deck.audio.currentTime||0)+' / '+timestamp(deck.loading?deck.item.seconds:deck.audio.duration):'');
   $('tuneProgress').value=deck&&!deck.loading&&deck.audio.duration?(deck.audio.currentTime||0)/deck.audio.duration:0
  }
  const ui=()=>{
   const activeTrack=playing?.item;
   $('radio').classList.toggle('playing',!!playing&&!playing.loading&&!blocked&&!userPaused&&!playing.audio.paused);
-  $('radio').title=activeTrack?'車載音樂 · '+activeTrack.title:'車載音樂';
+  I18N.assign($('radio'),"title",activeTrack?'車載音樂 · '+activeTrack.title:'車載音樂');
   if(!$('nowSong'))return;
   showTime();
-  $('nowSong').textContent=(!pref.bgm?'音樂已關閉':userPaused?'已暫停'+(activeTrack?' · '+activeTrack.title:''):blocked?'點一下繼續播放':playing?playing.item.title+(playing.loading?' · …':''):labels[active]+'暫無音樂');
-  $('nowWhere').textContent=labels[active]+(active===sceneMusic?'　隨機播放':'　試聽')+((playing?.item?.src||playing?.item?.packed)?'　/　Gemini':'');
+  $('nowSong').toggleAttribute('data-i18n-ignore',!!(pref.bgm&&!userPaused&&!blocked&&playing?.item?.key));
+  I18N.assign($('nowSong'),"textContent",!pref.bgm?'音樂已關閉':userPaused?'已暫停'+(activeTrack?' · '+activeTrack.title:''):blocked?'點一下繼續播放':playing?playing.item.title+(playing.loading?' · …':''):labels[active]+'暫無音樂');
+  I18N.assign($('nowWhere'),"textContent",labels[active]+(active===sceneMusic?'　隨機播放':'　試聽')+((playing?.item?.src||playing?.item?.packed)?'　/　Gemini':''));
   $('nextSong').disabled=!pref.bgm||!available().length;
-  $('bgSwitch').textContent=pref.bgm?'音樂：開啟':'音樂：關閉';$('bgSwitch').classList.toggle('on',pref.bgm);$('bgSwitch').setAttribute('aria-pressed',String(pref.bgm));
+  I18N.assign($('bgSwitch'),"textContent",pref.bgm?'音樂：開啟':'音樂：關閉');$('bgSwitch').classList.toggle('on',pref.bgm);$('bgSwitch').setAttribute('aria-pressed',String(pref.bgm));
   const prev=$('prevSong'),toggle=$('playSong'),clear=$('clearSongs');
   prev.disabled=!pref.bgm||!history[active].some(t=>available().includes(t)&&t!==activeTrack)&&!playing;
   const paused=!pref.bgm||userPaused||blocked||!playing||(!playing.loading&&playing.audio.paused);
-  toggle.textContent=paused?'播放':'暫停';toggle.setAttribute('aria-label',paused?'播放音樂':'暫停音樂');toggle.disabled=!playing&&!available().length;
+  I18N.assign(toggle,"textContent",paused?'播放':'暫停');I18N.attr(toggle,'aria-label',paused?'播放音樂':'暫停音樂');toggle.disabled=!playing&&!available().length;
   clear.disabled=!shelf[pane].some(t=>t.key);
   document.querySelectorAll('#songList .song').forEach(b=>b.classList.toggle('now',b.track===playing?.item))
  };
@@ -256,28 +257,28 @@ const radio=(()=>{
  function list(){
   let ul=$('songList');if(!ul)return;ul.replaceChildren();
   let all=shelf[pane];
-  if(!all.length)ul.textContent='加入音檔，建立你的'+labels[pane]+'歌單。';
+  if(!all.length)I18N.assign(ul,"textContent",'加入音檔，建立你的'+labels[pane]+'歌單。');
   all.forEach((t,i)=>{
    const row=document.createElement('div');row.className='song';row.track=t;
    const name=document.createElement('button');name.className='songPick';
-   name.textContent=pad(i+1)+'　'+t.title+(t.failed?' · 重試':'');
-   name.setAttribute('aria-label','播放 '+t.title);
+   if(t.key){const rawTitle=document.createElement('span');rawTitle.dataset.i18nIgnore='';rawTitle.textContent=pad(i+1)+'　'+t.title;name.append(rawTitle);if(t.failed){const retry=document.createElement('span');I18N.assign(retry,'textContent',' · 重試');name.append(retry)}}else I18N.assign(name,"textContent",pad(i+1)+'　'+t.title+(t.failed?' · 重試':''));
+   I18N.attr(name,'aria-label','播放 '+t.title);
    name.onclick=()=>{
     if(playing?.item===t&&!blocked&&!userPaused&&!playing.audio.paused)return;
     userPaused=false;pref.bgm=true;persist();t.failed=false;active=pane;next(t);list()
    };
    row.append(name);
-   if(t.src||t.packed){const len=document.createElement('small');len.textContent=timestamp(t.seconds);row.append(len)}
+   if(t.src||t.packed){const len=document.createElement('small');I18N.assign(len,"textContent",timestamp(t.seconds));row.append(len)}
    if(t.key){
-    const x=document.createElement('button');x.innerHTML=svg('close');x.setAttribute('aria-label','移除 '+t.title);x.onclick=async()=>{
-     if(!confirm('從'+labels[pane]+'歌單移除「'+t.title+'」？'))return;
+    const x=document.createElement('button');I18N.assign(x,"innerHTML",svg('close'));I18N.attr(x,'aria-label','移除 '+t.title);x.onclick=async()=>{
+     if(!confirm(I18N.translate('從'+labels[pane]+'歌單移除「'+t.title+'」？')))return;
      if(!t.temp)try{await write('delete',t.key)}catch{toast('無法移除音檔');return}
      all.splice(all.indexOf(t),1);if(playing?.item===t)next();list()
     };row.append(x)
    }
    ul.append(row)
   });
-  $('fileNote').textContent=(memoryOnly?'這次加入的曲目只保留到關閉網頁。':'加入的音樂只存在這台裝置的瀏覽器。')+'點歌名試聽。大廳和比賽分開洗牌，每輪播完再重排。';
+  I18N.assign($('fileNote'),"textContent",(memoryOnly?'這次加入的曲目只保留到關閉網頁。':'加入的音樂只存在這台裝置的瀏覽器。')+'點歌名試聽。大廳和比賽分開洗牌，每輪播完再重排。');
   ui()
  }
  async function addFiles(input){
@@ -309,7 +310,7 @@ const radio=(()=>{
  }
  async function clearUploads(){
   const kind=pane,items=shelf[kind].filter(t=>t.key);
-  if(!items.length||!confirm('清除'+labels[kind]+'的 '+items.length+' 首自訂音樂？原有 Gemini 曲目會保留。'))return;
+  if(!items.length||!confirm(I18N.translate('清除'+labels[kind]+'的 '+items.length+' 首自訂音樂？原有 Gemini 曲目會保留。')))return;
   const stored=items.filter(t=>!t.temp);
   if(stored.length)try{
    await new Promise((resolve,reject)=>{if(!db)return reject();const tx=db.transaction('songs','readwrite');tx.oncomplete=resolve;tx.onabort=tx.onerror=reject;for(const t of stored)tx.objectStore('songs').delete(t.key)})
@@ -331,6 +332,6 @@ const radio=(()=>{
   $('bgSwitch').onclick=()=>{pref.bgm=!pref.bgm;userPaused=false;persist();next()};list()
  }
  icons.note='<path d="M9 17V5l12-3v14M9 9l12-3"/><ellipse cx="5.5" cy="18.5" rx="3.5" ry="2.5"/><ellipse cx="17.5" cy="17" rx="3.5" ry="2.5"/>';
- $('radio').innerHTML=svg('note');$('radio').onclick=()=>show();
+ I18N.assign($('radio'),"innerHTML",svg('note'));$('radio').onclick=()=>show();
  return {use,dim,show}
 })();
