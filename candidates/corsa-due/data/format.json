@@ -1,0 +1,81 @@
+{
+  "near": {
+    "groups": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "header_ax_m": [
+      1.3,
+      1.29,
+      0.348
+    ],
+    "header_z_equals_configured_radius": true,
+    "plate_vertices": 8,
+    "plate_triangles": 4,
+    "unique_positions": 44846,
+    "unique_records": 56832,
+    "degenerate_by_part": {
+      "g0/r5": 96,
+      "g0/r6": 4
+    },
+    "zero_normals_by_role": {
+      "5": 4
+    },
+    "bad_indices": 0,
+    "bbox_change_from_near_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "role12_used": true
+  },
+  "far": {
+    "groups": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "header_ax_m": [
+      1.3,
+      1.29,
+      0.348
+    ],
+    "header_z_equals_configured_radius": true,
+    "plate_vertices": 8,
+    "plate_triangles": 4,
+    "unique_positions": 11550,
+    "unique_records": 11602,
+    "degenerate_by_part": {},
+    "zero_normals_by_role": {
+      "1": 46,
+      "4": 52,
+      "5": 2
+    },
+    "bad_indices": 0,
+    "bbox_change_from_near_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -6.0
+    ],
+    "role12_used": true
+  }
+}
