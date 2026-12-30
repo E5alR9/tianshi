@@ -25,6 +25,7 @@ varying vec3 localPoint;
 uniform vec4 lightPower,lampMount;
 // Nearest rival headlights and rear glow, in world metres and real chassis heading.
 uniform vec4 rivalLamp[4],rivalForward[4],rivalRear[4];
+uniform vec3 rivalUp[4];
 uniform float rivalLampCount;
 uniform vec4 outlets;
 uniform vec3 wheels;
@@ -252,9 +253,9 @@ vec3 rivalVehicleLight(){
   vec3 f=rivalForward[i].xyz;
   float z=dot(delta,f);
   if(z>0.&&z<48.&&rivalLamp[i].w>.001){
-   vec3 right=normalize(cross(vec3(0.,1.,0.),f));
+   vec3 right=normalize(cross(rivalUp[i],f));
    float x=abs(dot(delta,right)),inv=1./max(1.1,z),pan=(x-rivalForward[i].w)*inv;
-   float slope=delta.y*inv;
+   float slope=dot(delta,rivalUp[i])*inv;
    float beam=(.38*(1.-smoothstep(.22,.55,abs(pan-.075)))+.62*(1.-smoothstep(.06,.25,abs(pan-.035))))*smoothstep(-.59,-.15,slope)*(1.-smoothstep(-.021,.006,slope))/(1.+.00155*z*z);
    glow+=vec3(.305,.336,.355)*rivalLamp[i].w*beam;
   }
@@ -2091,11 +2092,15 @@ function raceCompatibilitySky(s,cam,horizon,visual){
  }
 }
 
+// Source mesh area-weighted luminous front surfaces (role8; projector role15 for PULSE / X5).
+// Symmetric averages; source optical axes/photometry not measured.
+const raceHeadlamps=[[0.774,-2.0953,0.6599],[0.7326,-2.0546,0.5389],[0.661,-2.3534,0.6167],[0.6638,-2.3258,0.4131],[0.6268,-2.0432,0.5455],[0.7043,-2.3569,0.5042],[0.719,-1.9388,0.6415],[0.6323,-2.3411,0.5312],[0.8362,-2.2352,0.637],[0.5539,-2.3163,0.3903],[0.6849,-2.0961,0.6357],[0.5956,-1.7346,0.6331],[0.6379,-1.9525,0.5971],[0.6543,-1.8552,0.636],[0.5746,-2.1149,0.5316],[0.6031,-2.1961,0.6597],[0.6483,-2.0675,0.5332],[0.7326,-1.9162,0.6262],[0.6967,-2.3399,0.3931],[0.6722,-1.9214,0.6512],[0.7688,-2.1472,0.5255],[0.7059,-2.5926,0.5929],[0.5193,-1.936,0.6959],[0.7432,-1.9681,0.6355],[0.6555,-2.4021,0.3995],[0.7634,-2.0742,0.8501],[0.575,-2.0622,0.4123]];
+function lampBodyMount(t,c,x,y,z){return c.phys?[x,y,z]:bodyMount(t,c,x,y,z)}
 function vehicleLamps(w,s,cam){
  const car=s.me,t=s.track,pose=carPose(t,car,cam);
  const axes=[[1,0,0],[0,1,0],[0,0,1]].map(axis=>pose.mat(axis));
  const transform=(x,y,z)=>{
-  const mounted=bodyMount(t,car,x,y,z);
+  const mounted=lampBodyMount(t,car,x,y,z);
   return axes.map(axis=>dot(mounted,axis))
  };
  const base=transform(0,0,0),center=[pose.a.x+base[0],pose.a.y+base[1],pose.a.z+base[2]];
@@ -2103,10 +2108,10 @@ function vehicleLamps(w,s,cam){
   const axis=transform(...point).map((v,i)=>v-base[i]);
   w.u(name,...axis,-dot(axis,center))
  }
- const id=car.model.i,rear=rearAnchors[id],front=plateMounts[id],led=fleetHeadlamps[id-20];
+ const id=car.model.i,rear=rearAnchors[id],led=raceHeadlamps[id];
  const mesh=buffers[id].near||buffers[id].far;
- w.u('lampMount',led?-led[1]:-front[0]-.16,led?led[2]:front[1]+.32,rear[5]??(rear[2]-.082),rear[1]);
- w.u('bulbSize',led?led[0]:.735,rear[0]);
+ w.u('lampMount',-led[1],led[2],rear[5]??(rear[2]-.082),rear[1]);
+ w.u('bulbSize',led[0],rear[0]);
  w.u('outlets',...(rear[4].length?[Math.min(...rear[4]),Math.max(...rear[4]),rear[3],rear[2]]:[0,0,0,0]));
  w.u('wheels',mesh.halfWidth,mesh.ax[0],mesh.ax[1]);
  const lamp=car.raceIllumination,night=lamp?max(lamp.headlights,scene?.visual?.night||0) : +(t.index===1||isTunnel(t,car.d));
@@ -2120,12 +2125,14 @@ function rivalVehicleLamps(w,s,cam,drivers){
  w.u('rivalLampCount',list.length);
  list.forEach(({c,p},i)=>{
   const axes=[[1,0,0],[0,1,0],[0,0,1]].map(o=>p.mat(o));
-  const world=(x,y,z)=>{const a=bodyMount(t,c,x,y,z);return [p.a.x+dot(a,axes[0]),p.a.y+dot(a,axes[1]),p.a.z+dot(a,axes[2])]};
-  const id=c.model.i,led=fleetHeadlamps[id-20],front=plateMounts[id],rear=rearAnchors[id];
-  const head=world(0,led?led[1]:front[0]+.16,led?led[2]:front[1]+.32),tail=world(0,rear[5]??rear[2]-.082,rear[1]);
+  const world=(x,y,z)=>{const a=lampBodyMount(t,c,x,y,z);return [p.a.x+dot(a,axes[0]),p.a.y+dot(a,axes[1]),p.a.z+dot(a,axes[2])]};
+  const id=c.model.i,led=raceHeadlamps[id],rear=rearAnchors[id];
+  const head=world(0,led[1],led[2]),tail=world(0,rear[5]??rear[2]-.082,rear[1]);
   const center=world(0,0,0),ahead=world(0,-1,0),dir=ahead.map((v,j)=>v-center[j]),len=Math.hypot(...dir)||1;
   w.u('rivalLamp['+i+']',...head,c.raceIllumination?.headlights??0);
-  w.u('rivalForward['+i+']',...dir.map(v=>v/len),led?led[0]:.735);
+  w.u('rivalForward['+i+']',...dir.map(v=>v/len),led[0]);
+  const up=world(0,0,1).map((v,j)=>v-center[j]),upLen=Math.hypot(...up)||1;
+  w.u('rivalUp['+i+']',...up.map(v=>v/upLen));
   w.u('rivalRear['+i+']',...tail,c.braking?1:.13);
  });
 }
