@@ -1,11 +1,29 @@
 'use strict';
 const introFilm=(()=>{
  const find=id=>document.getElementById(id),film=find('film'),video=find('opening'),enter=find('enter'),app=find('app'),progress=find('lengthBar'),tip=find('loadTip');
- const mute=find('filmMute'),src='vanta-r9-av.mp4?v=ac6e388b5ce05d52';
+ const mute=find('filmMute');
+ const variants=['vanta-r9-low.mp4?v=21c748f6ef43182d','vanta-r9-medium.mp4?v=4ba79832c2980a72','vanta-r9-av.mp4?v=ac6e388b5ce05d52'];
+ const skipButton=document.createElement('button'),retryButton=document.createElement('button');
+ skipButton.id='filmSkip';skipButton.type='button';skipButton.textContent='\u7565\u904e\u5f71\u7247';skipButton.hidden=true;
+ retryButton.id='filmRetry';retryButton.type='button';retryButton.textContent='\u91cd\u65b0\u8f09\u5165';retryButton.hidden=true;
+ enter.parentElement.append(skipButton,retryButton);
  // Match the game effects' .26 master gain. The source film peaks near 0 dBFS.
  const level=.26,ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  let filmCtx,filmGain,filmSource;
  let boot,loaded=false,active=false,skip=false,returning=false,seq=0;
+ let tier=1,watch=null,mediaLast=0,lastTime=0,seekTo=0,bootStarted=0,frac=0,bootFailed=false;
+ function quality(){
+  const c=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+  const type=String(c?.effectiveType||'').toLowerCase(),down=Number(c?.downlink),rtt=Number(c?.rtt);
+  // Safari lacks Network Information: use uncached same-origin resource throughput.
+  // No test download, no high-quality preload; only the chosen movie is requested.
+  const rates=performance.getEntriesByType('resource').filter(e=>e.transferSize>=32768&&e.duration>0&&e.name.startsWith(location.origin+'/')).map(e=>e.transferSize*8/e.duration/1000).sort((a,b)=>a-b);
+  const measured=rates.length?rates[Math.floor(rates.length/2)]:NaN;
+  const speed=Number.isFinite(down)&&down>0?down:measured;
+  if(c?.saveData||/^(slow-2g|2g|3g)$/.test(type)||(Number.isFinite(rtt)&&rtt>=500)||(Number.isFinite(speed)&&speed<1.6))return 0;
+  if(Number.isFinite(speed)&&speed>=7&&(!Number.isFinite(rtt)||rtt<300))return 2;
+  return 1;
+ }
  // Use the same decoder and the exact newly presented video frame. The
  // background is deliberately soft/small; keep expensive blur off the full viewport.
  const landscape=matchMedia('(orientation:landscape)'),nativeFrames=typeof video.requestVideoFrameCallback==='function';
@@ -66,60 +84,94 @@ const introFilm=(()=>{
   mute.setAttribute('aria-pressed',String(off));
   mute.setAttribute('aria-label',off?'開啟片頭原聲':'片頭靜音')
  }
- function close(){
-  if(!active)return;
-  skip=true;
-  if(!loaded){tip.textContent='正在載入車庫';return}
-  active=false;returning=false;seq++;stopBackdrop();film.hidden=true;app.inert=false;
-  video.pause();video.removeAttribute('src');video.load();filmCtx?.suspend().catch(()=>{});
+ function status(){
+  const percent=Math.min(99,Math.floor(frac*100));
+  if(bootFailed){tip.textContent='\u904a\u6232\u8f09\u5165\u5931\u6557\uff0c\u8acb\u91cd\u65b0\u8f09\u5165';retryButton.hidden=false;return}
+  if(loaded){tip.textContent='\u8eca\u5eab\u5df2\u6e96\u5099\u5b8c\u6210';return}
+  const slow=performance.now()-bootStarted>45000;
+  retryButton.hidden=!slow;
+  tip.textContent=(slow?'\u8f09\u5165\u8f03\u6162\uff0c\u53ef\u7e7c\u7e8c\u7b49\u5f85\u6216\u91cd\u65b0\u8f09\u5165':skip?'\u5df2\u7565\u904e\u5f71\u7247\uff0c\u6e96\u5099\u8eca\u5eab':'\u8f09\u5165\u8eca\u5eab')+'  '+percent+'%';
+ }
+ function stopMovie(){
+  seq++;returning=false;stopBackdrop();video.pause();video.removeAttribute('src');video.load();video.hidden=true;
+  filmCtx?.suspend().catch(()=>{});mute.hidden=true;skipButton.hidden=true;film.classList.add('skipMovie');
+ }
+ function finish(){
+  if(!active||!loaded)return;
+  active=false;clearInterval(watch);watch=null;if(!skip)stopMovie();skip=true;film.hidden=true;app.inert=false;
   document.dispatchEvent(new Event('intro-end'))
  }
- function advance(frac){
-  progress.style.transform='scaleX('+frac+')';
-  if(!skip)tip.textContent='載入車庫　'+Math.round(100*frac)+'%'
+ function close(){
+  if(!active)return;
+  if(!skip){skip=true;stopMovie()}
+  if(loaded)finish();else status()
  }
- function done(){
-  loaded=true;advance(1);tip.textContent='點一下略過';
-  if(skip)close()
+ function advance(value){
+  frac=Math.max(frac,Math.min(1,Number(value)||0));
+  progress.style.transform='scaleX('+(loaded?1:Math.min(.99,frac))+')';status()
+ }
+ function done(){loaded=true;advance(1);retryButton.hidden=true;if(skip)finish()}
+ function failed(error){console.warn('Garage load failed',error);bootFailed=true;close();status()}
+ function lowerOrSkip(){
+  if(!active||skip)return;
+  if(tier>0){seekTo=Math.max(0,Number(video.currentTime)||0);tier--;startVariant()}
+  else close()
  }
  function play(){
   const id=++seq;
   if(!video.muted&&filmCtx)filmCtx.resume().catch(()=>{});
-  video.play().catch(()=>{
-   if(id!==seq||!active)return;
+  const p=video.play();if(p&&typeof p.catch==='function')p.catch(()=>{
+   if(id!==seq||!active||skip)return;
    if(document.hidden)returning=true;
-   else close()
+   else lowerOrSkip()
   })
+ }
+ function startVariant(){
+  stopBackdrop();seq++;video.pause();lastTime=seekTo;mediaLast=performance.now();
+  video.src=variants[tier];video.dataset.quality=['low','medium','high'][tier];video.hidden=false;
+  // Resume the same timestamp when a connection slows, not the intro from scratch.
+  const restore=seekTo;video.onloadedmetadata=()=>{if(!active||skip)return;if(restore>0)try{video.currentTime=Math.min(restore,Math.max(0,video.duration-.15))}catch{}};
+  play();startBackdrop()
+ }
+ function tick(){
+  if(!active)return;
+  if(!loaded)status();
+  if(skip||document.hidden)return;
+  const now=performance.now(),time=Number(video.currentTime)||0;
+  if(Math.abs(time-lastTime)>.015){mediaLast=now;lastTime=time}
+  // Browser buffering can hang without any error event or resolved play() promise.
+  if(now-mediaLast>5000)lowerOrSkip()
  }
  function show(replay=false){
   if(active||!boot)return;
   film.hidden=false;app.inert=true;active=true;skip=false;returning=false;
-  enter.hidden=true;tip.hidden=false;mute.hidden=false;film.classList.add('running');
+  bootFailed=false;frac=loaded?1:0;bootStarted=performance.now();tier=quality();seekTo=0;
+  enter.hidden=true;tip.hidden=false;mute.hidden=false;skipButton.hidden=false;retryButton.hidden=true;film.classList.remove('skipMovie');film.classList.add('running');
   document.dispatchEvent(new Event('intro-start'));
-  if(!video.getAttribute('src'))video.src=src;
-  video.playsInline=true;video.defaultMuted=!pref.sound;sound(!pref.sound);
-  // Respect game sound preference on entry/replay; the film's mute button
-  // overrides only this playback, not the saved game preference.
-  video.currentTime=0;play();startBackdrop();
+  video.playsInline=true;video.defaultMuted=!pref.sound;sound(!pref.sound);startVariant();
+  clearInterval(watch);watch=setInterval(tick,250);
   if(replay||loaded)done();
-  else{advance(.01);boot(advance).finally(done)}
+  else{advance(.01);Promise.resolve().then(()=>boot(advance)).then(done,failed)}
  }
+ skipButton.addEventListener('click',e=>{e.stopPropagation();close()});
+ retryButton.addEventListener('click',e=>{e.stopPropagation();location.reload()});
  enter.addEventListener('click',e=>{e.stopPropagation();show()});
  film.addEventListener('click',e=>{
   if(!active)return;
   if(e.target.closest('#filmMute')){sound(!video.muted);return}
   close()
  });
- video.onended=close;video.onerror=()=>{if(active)close()};
+ video.onended=close;video.onerror=()=>{if(active&&!skip)lowerOrSkip()};
  document.addEventListener('visibilitychange',()=>{
-  if(!active)return;
+  if(!active||skip)return;
   if(document.hidden){
-   stopBackdrop();returning=!video.paused;
+   stopBackdrop();returning=true;
    if(returning){seq++;video.pause()}
-  }else{startBackdrop();if(returning){returning=false;play()}}
+  }else{mediaLast=performance.now();lastTime=Number(video.currentTime)||0;startBackdrop();if(returning){returning=false;play()}}
  });
  window.addEventListener('keydown',e=>{
   if(film.hidden||!['Enter','Space','Escape'].includes(e.code))return;
+  if(e.target===retryButton&&e.code!=='Escape')return;
   e.preventDefault();e.stopImmediatePropagation();if(e.repeat)return;
   if(!active){if(e.code!=='Escape')show();return}
   if(e.target===mute&&e.code!=='Escape')sound(!video.muted);

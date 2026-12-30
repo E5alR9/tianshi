@@ -647,3 +647,9 @@ html,body,#app,#race,#race *{-webkit-touch-callout:none;-webkit-user-drag:none}
 
 /* TouchDrive explicit drift label: immediate hit target; surrounding half screen still swipes. */
 #race[data-touch-mode="0"] .touch-zones [data-touch-action=drift] span{pointer-events:auto;min-height:44px;padding:5px 10px;touch-action:none;cursor:pointer}
+
+/* Keep a responsive explicit skip on every network; static poster during game boot. */
+#film.skipMovie #opening,#film .filmActions button[hidden],#film #loadTip[hidden]{display:none!important}
+#film .filmActions{flex-wrap:wrap;max-width:calc(100% - 2*var(--intro-inset,4vw))}
+#film #filmSkip,#film #filmRetry{border:1px solid #a8b8d5a0;background:#091322ed;color:#fff;box-shadow:0 4px 12px #0007;font-size:clamp(13px,1.05vw,16px);font-weight:700;min-height:44px;padding:0 16px;white-space:nowrap;border-radius:8px}
+@media(orientation:portrait){#film .filmActions{max-width:92vw}}

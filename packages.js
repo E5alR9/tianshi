@@ -42,6 +42,49 @@ const packed=(()=>{
  if((hash>>>0)!==checksum)invalid();
  return out
 }
+ // Keep packed geometry byte-identical and checked by the original decoder,
+ // but isolate the serial decompression loop from UI/animation during boot.
+ let meshWorker=null,meshWorkerFailed=false,meshWorkerSeq=0,meshWorkerIdle=0;
+ const meshPending=new Map();
+ function stopMeshWorker(fallback){
+  clearTimeout(meshWorkerIdle);meshWorkerIdle=0;
+  meshWorker?.terminate();meshWorker=null;
+  for(const job of meshPending.values()){clearTimeout(job.timer);job.reject(fallback)}
+  meshPending.clear()
+ }
+ function workerIdle(){
+  clearTimeout(meshWorkerIdle);
+  if(!meshPending.size)meshWorkerIdle=setTimeout(()=>stopMeshWorker(Error('Mesh worker idle')),12000)
+ }
+ function getMeshWorker(){
+  if(meshWorker)return meshWorker;
+  if(meshWorkerFailed||typeof Worker==='undefined')return null;
+  let url;
+  try{
+   const source=unpackMesh.toString()+";self.onmessage=({data:m})=>{try{const out=unpackMesh(new Uint8Array(m.bytes),m.size,m.checksum);self.postMessage({id:m.id,bytes:out.buffer},[out.buffer])}catch(e){self.postMessage({id:m.id,error:String(e.message||e)})}}";
+   url=URL.createObjectURL(new Blob([source],{type:'application/javascript'}));const worker=new Worker(url);
+   worker.onmessage=({data:m})=>{const job=meshPending.get(m.id);if(!job)return;meshPending.delete(m.id);clearTimeout(job.timer);if(m.error)job.reject(Object.assign(Error(m.error),{meshInvalid:true}));else if(m.bytes instanceof ArrayBuffer&&m.bytes.byteLength===job.size)job.resolve(new Uint8Array(m.bytes));else job.reject(Error('Mesh worker response'));workerIdle()};
+   worker.onerror=()=>{meshWorkerFailed=true;stopMeshWorker(Error('Mesh worker unavailable'))};
+   meshWorker=worker;return worker
+  }catch{meshWorkerFailed=true;return null}
+  finally{if(url)URL.revokeObjectURL(url)}
+ }
+ async function decodePackedMesh(blob,size,checksum){
+  const worker=getMeshWorker();
+  if(worker){
+   const bytes=await blob.arrayBuffer();
+   if(worker===meshWorker)try{
+    return await new Promise((resolve,reject)=>{
+     const id=++meshWorkerSeq;clearTimeout(meshWorkerIdle);
+     const timer=setTimeout(()=>{meshWorkerFailed=true;stopMeshWorker(Error('Mesh worker timeout'))},12000);
+     meshPending.set(id,{resolve,reject,timer,size});
+     try{worker.postMessage({id,bytes,size,checksum},[bytes])}catch(e){meshPending.delete(id);clearTimeout(timer);reject(e);workerIdle()}
+    })
+   }catch(e){if(e.meshInvalid)throw e}
+  }
+  // Web Worker restricted/unavailable: keep existing checked compatibility path.
+  return unpackMesh(new Uint8Array(await blob.arrayBuffer()),size,checksum)
+ }
  const opened=new Map(),pending=new WeakMap();
  function url(path){
   const name=path.slice(path.lastIndexOf('/')+1);
@@ -96,7 +139,7 @@ const packed=(()=>{
    data=file.slice(offset,offset+n)
   }
   if(meshRecords[key]){
-   const raw=unpackMesh(new Uint8Array(await data.arrayBuffer()),...meshRecords[key]);
+   const raw=await decodePackedMesh(data,...meshRecords[key]);
    return new Blob([raw],{type:'application/octet-stream'})
   }
   const type=key.endsWith('.webp')?'image/webp':key.endsWith('.mp4')?'video/mp4':'application/octet-stream';
