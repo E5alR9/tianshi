@@ -1,0 +1,4158 @@
+{
+  "near_1": {
+    "wheel": "右前",
+    "tyre": {
+      "static": {
+        "poses": 1,
+        "hitPoses": 0,
+        "pairs": 0,
+        "maxPairs": 0,
+        "envelopePoses": 0,
+        "envelopeOnlyPoses": 0,
+        "minClearanceMm": 6.4,
+        "minAt": {
+          "yawDeg": "0.0",
+          "bumpMm": "0.0",
+          "spinDeg": "0",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[-1143.13,-1416.77,755.9]"
+        },
+        "roles": {},
+        "envelopeRoles": {},
+        "example": null
+      },
+      "zeroHeight": {
+        "poses": 18,
+        "hitPoses": 0,
+        "pairs": 0,
+        "maxPairs": 0,
+        "envelopePoses": 6,
+        "envelopeOnlyPoses": 6,
+        "minClearanceMm": 0.88,
+        "minAt": {
+          "yawDeg": "-29.794",
+          "bumpMm": "0.0",
+          "spinDeg": "60",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[-1143.13,-1313.9,747.4]"
+        },
+        "roles": {},
+        "envelopeRoles": {
+          "5": 64
+        },
+        "example": null
+      },
+      "rigid": {
+        "poses": 144,
+        "hitPoses": 90,
+        "pairs": 29652,
+        "maxPairs": 426,
+        "envelopePoses": 96,
+        "envelopeOnlyPoses": 6,
+        "minClearanceMm": 0.0,
+        "minAt": {
+          "yawDeg": "-29.794",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[-1059.47,-1605.33,720.3]"
+        },
+        "roles": {
+          "1": 15310,
+          "5": 14210,
+          "7": 132
+        },
+        "envelopeRoles": {
+          "5": 10228,
+          "1": 49836,
+          "7": 1086
+        },
+        "example": {
+          "yawDeg": "-29.794",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "tyreBodyPairs": "253",
+          "tyreBodyRoles": "{\"1\":100,\"5\":153}",
+          "intersectionBodyCenterMm": "[-1059.47,-1605.33,720.3]"
+        }
+      },
+      "moderate": {
+        "poses": 36,
+        "hitPoses": 18,
+        "pairs": 4604,
+        "maxPairs": 275,
+        "envelopePoses": 24,
+        "envelopeOnlyPoses": 6,
+        "minClearanceMm": 0.0,
+        "minAt": {
+          "yawDeg": "-29.794",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[-1059.47,-1605.33,720.3]"
+        },
+        "roles": {
+          "1": 1901,
+          "5": 2703
+        },
+        "envelopeRoles": {
+          "5": 1504,
+          "1": 3658
+        },
+        "example": {
+          "yawDeg": "-29.794",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "tyreBodyPairs": "253",
+          "tyreBodyRoles": "{\"1\":100,\"5\":153}",
+          "intersectionBodyCenterMm": "[-1059.47,-1605.33,720.3]"
+        }
+      },
+      "all": {
+        "poses": 198,
+        "hitPoses": 126,
+        "pairs": 41259,
+        "maxPairs": 426,
+        "envelopePoses": 132,
+        "envelopeOnlyPoses": 6,
+        "minClearanceMm": 0.0,
+        "minAt": {
+          "yawDeg": "-29.794",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[-1059.47,-1605.33,720.3]"
+        },
+        "roles": {
+          "1": 23105,
+          "5": 17956,
+          "7": 198
+        },
+        "envelopeRoles": {
+          "5": 14872,
+          "1": 81224,
+          "7": 2066
+        },
+        "example": {
+          "yawDeg": "-29.794",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "tyreBodyPairs": "253",
+          "tyreBodyRoles": "{\"1\":100,\"5\":153}",
+          "intersectionBodyCenterMm": "[-1059.47,-1605.33,720.3]"
+        }
+      },
+      "plus220": {
+        "poses": 18,
+        "hitPoses": 18,
+        "pairs": 5452,
+        "maxPairs": 370,
+        "envelopePoses": 18,
+        "envelopeOnlyPoses": 0,
+        "minClearanceMm": 0.0,
+        "minAt": {
+          "yawDeg": "-29.794",
+          "bumpMm": "220.0",
+          "spinDeg": "0",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[-1059.47,-1716.5,644.63]"
+        },
+        "roles": {
+          "1": 3696,
+          "5": 1730,
+          "7": 26
+        },
+        "envelopeRoles": {
+          "1": 16232,
+          "5": 2314,
+          "7": 490
+        },
+        "example": {
+          "yawDeg": "-29.794",
+          "bumpMm": "220.0",
+          "spinDeg": "0",
+          "tyreBodyPairs": "265",
+          "tyreBodyRoles": "{\"1\":175,\"5\":90}",
+          "intersectionBodyCenterMm": "[-1059.47,-1716.5,644.63]"
+        }
+      }
+    },
+    "mechanical": {
+      "static": {
+        "poses": 1,
+        "rotatingBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 90.2,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "positionMm": "[-1059.47,-1405.23,755.9]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 149.4,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "positionMm": "[-1141.27,-982.43,374.4]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 1,
+          "pairs": 265,
+          "maxPairs": 265,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "6": 25,
+            "12": 240
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "spinDeg": "0",
+            "positionMm": "[-1105.47,-1167.5,477.1]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "positionMm": "[-1105.47,-1167.5,477.1]"
+          }
+        },
+        "caliperTyrePairs": 0
+      },
+      "zeroHeight": {
+        "poses": 18,
+        "rotatingBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 81.15,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "-29.794",
+            "bumpMm": "0.0",
+            "positionMm": "[-1143.13,-1248.1,731.33]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 141.49,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "-14.897",
+            "bumpMm": "0.0",
+            "positionMm": "[-1057.6,-981.97,363.2]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 18,
+          "pairs": 4464,
+          "maxPairs": 265,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "6": 450,
+            "12": 4014
+          },
+          "example": {
+            "yawDeg": "-29.794",
+            "bumpMm": "0.0",
+            "spinDeg": "0",
+            "positionMm": "[-1105.47,-1167.5,477.1]"
+          },
+          "minAt": {
+            "yawDeg": "-29.794",
+            "bumpMm": "0.0",
+            "positionMm": "[-1105.47,-1167.5,477.1]"
+          }
+        },
+        "caliperTyrePairs": 0
+      },
+      "rigid": {
+        "poses": 144,
+        "rotatingBody": {
+          "hitPoses": 54,
+          "pairs": 17193,
+          "maxPairs": 567,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "1": 8895,
+            "5": 8298
+          },
+          "example": {
+            "yawDeg": "-29.794",
+            "bumpMm": "105.0",
+            "spinDeg": "0",
+            "positionMm": "[-1059.47,-1405.23,755.9]"
+          },
+          "minAt": {
+            "yawDeg": "-29.794",
+            "bumpMm": "105.0",
+            "positionMm": "[-1059.47,-1405.23,755.9]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 37.94,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "-22.345",
+            "bumpMm": "155.461",
+            "positionMm": "[-1059.47,-1148.6,681.73]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 144,
+          "pairs": 35712,
+          "maxPairs": 265,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "6": 3600,
+            "12": 32112
+          },
+          "example": {
+            "yawDeg": "-29.794",
+            "bumpMm": "-64.539",
+            "spinDeg": "0",
+            "positionMm": "[-1105.47,-1167.5,477.1]"
+          },
+          "minAt": {
+            "yawDeg": "-29.794",
+            "bumpMm": "-64.539",
+            "positionMm": "[-1105.47,-1167.5,477.1]"
+          }
+        },
+        "caliperTyrePairs": 0
+      },
+      "moderate": {
+        "poses": 36,
+        "rotatingBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 47.46,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "-29.794",
+            "bumpMm": "35.0",
+            "positionMm": "[-1059.47,-1269.63,737.6]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 123.1,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "-22.345",
+            "bumpMm": "35.0",
+            "positionMm": "[-1143.13,-1061.07,593.3]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 36,
+          "pairs": 8928,
+          "maxPairs": 265,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "6": 900,
+            "12": 8028
+          },
+          "example": {
+            "yawDeg": "-29.794",
+            "bumpMm": "0.0",
+            "spinDeg": "0",
+            "positionMm": "[-1105.47,-1167.5,477.1]"
+          },
+          "minAt": {
+            "yawDeg": "-29.794",
+            "bumpMm": "0.0",
+            "positionMm": "[-1105.47,-1167.5,477.1]"
+          }
+        },
+        "caliperTyrePairs": 0
+      },
+      "all": {
+        "poses": 198,
+        "rotatingBody": {
+          "hitPoses": 90,
+          "pairs": 46004,
+          "maxPairs": 1013,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "1": 27700,
+            "5": 18304
+          },
+          "example": {
+            "yawDeg": "-29.794",
+            "bumpMm": "105.0",
+            "spinDeg": "0",
+            "positionMm": "[-1059.47,-1405.23,755.9]"
+          },
+          "minAt": {
+            "yawDeg": "-29.794",
+            "bumpMm": "105.0",
+            "positionMm": "[-1059.47,-1405.23,755.9]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 14,
+          "pairs": 208,
+          "maxPairs": 19,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "5": 208
+          },
+          "example": {
+            "yawDeg": "-29.794",
+            "bumpMm": "220.0",
+            "spinDeg": "0",
+            "positionMm": "[-1059.47,-1148.6,681.73]"
+          },
+          "minAt": {
+            "yawDeg": "-29.794",
+            "bumpMm": "220.0",
+            "positionMm": "[-1059.47,-1148.6,681.73]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 198,
+          "pairs": 49104,
+          "maxPairs": 265,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "6": 4950,
+            "12": 44154
+          },
+          "example": {
+            "yawDeg": "-29.794",
+            "bumpMm": "-105.0",
+            "spinDeg": "0",
+            "positionMm": "[-1105.47,-1167.5,477.1]"
+          },
+          "minAt": {
+            "yawDeg": "-29.794",
+            "bumpMm": "-105.0",
+            "positionMm": "[-1105.47,-1167.5,477.1]"
+          }
+        },
+        "caliperTyrePairs": 0
+      },
+      "plus220": {
+        "poses": 18,
+        "rotatingBody": {
+          "hitPoses": 18,
+          "pairs": 15206,
+          "maxPairs": 1013,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "1": 10015,
+            "5": 5191
+          },
+          "example": {
+            "yawDeg": "-29.794",
+            "bumpMm": "220.0",
+            "spinDeg": "0",
+            "positionMm": "[-987.27,-1400.9,859.07]"
+          },
+          "minAt": {
+            "yawDeg": "-29.794",
+            "bumpMm": "220.0",
+            "positionMm": "[-987.27,-1400.9,859.07]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 14,
+          "pairs": 208,
+          "maxPairs": 19,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "5": 208
+          },
+          "example": {
+            "yawDeg": "-29.794",
+            "bumpMm": "220.0",
+            "spinDeg": "0",
+            "positionMm": "[-1059.47,-1148.6,681.73]"
+          },
+          "minAt": {
+            "yawDeg": "-29.794",
+            "bumpMm": "220.0",
+            "positionMm": "[-1059.47,-1148.6,681.73]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 18,
+          "pairs": 4464,
+          "maxPairs": 265,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "6": 450,
+            "12": 4014
+          },
+          "example": {
+            "yawDeg": "-29.794",
+            "bumpMm": "220.0",
+            "spinDeg": "0",
+            "positionMm": "[-1105.47,-1167.5,477.1]"
+          },
+          "minAt": {
+            "yawDeg": "-29.794",
+            "bumpMm": "220.0",
+            "positionMm": "[-1105.47,-1167.5,477.1]"
+          }
+        },
+        "caliperTyrePairs": 0
+      }
+    }
+  },
+  "near_2": {
+    "wheel": "左前",
+    "tyre": {
+      "static": {
+        "poses": 1,
+        "hitPoses": 0,
+        "pairs": 0,
+        "maxPairs": 0,
+        "envelopePoses": 0,
+        "envelopeOnlyPoses": 0,
+        "minClearanceMm": 6.4,
+        "minAt": {
+          "yawDeg": "0.0",
+          "bumpMm": "0.0",
+          "spinDeg": "0",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[1143.13,-1416.77,755.9]"
+        },
+        "roles": {},
+        "envelopeRoles": {},
+        "example": null
+      },
+      "zeroHeight": {
+        "poses": 18,
+        "hitPoses": 0,
+        "pairs": 0,
+        "maxPairs": 0,
+        "envelopePoses": 6,
+        "envelopeOnlyPoses": 6,
+        "minClearanceMm": 0.88,
+        "minAt": {
+          "yawDeg": "29.794",
+          "bumpMm": "0.0",
+          "spinDeg": "60",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[1143.13,-1313.9,747.4]"
+        },
+        "roles": {},
+        "envelopeRoles": {
+          "5": 64
+        },
+        "example": null
+      },
+      "rigid": {
+        "poses": 144,
+        "hitPoses": 90,
+        "pairs": 29658,
+        "maxPairs": 426,
+        "envelopePoses": 96,
+        "envelopeOnlyPoses": 6,
+        "minClearanceMm": 0.0,
+        "minAt": {
+          "yawDeg": "-21.872",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[863.43,-1313.77,747.93]"
+        },
+        "roles": {
+          "1": 15310,
+          "5": 14210,
+          "7": 138
+        },
+        "envelopeRoles": {
+          "5": 10228,
+          "1": 49836,
+          "7": 1078
+        },
+        "example": {
+          "yawDeg": "-21.872",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "tyreBodyPairs": "273",
+          "tyreBodyRoles": "{\"1\":113,\"5\":160}",
+          "intersectionBodyCenterMm": "[863.43,-1313.77,747.93]"
+        }
+      },
+      "moderate": {
+        "poses": 36,
+        "hitPoses": 18,
+        "pairs": 4604,
+        "maxPairs": 275,
+        "envelopePoses": 24,
+        "envelopeOnlyPoses": 6,
+        "minClearanceMm": 0.0,
+        "minAt": {
+          "yawDeg": "-21.872",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[863.43,-1313.77,747.93]"
+        },
+        "roles": {
+          "1": 1901,
+          "5": 2703
+        },
+        "envelopeRoles": {
+          "5": 1504,
+          "1": 3658
+        },
+        "example": {
+          "yawDeg": "-21.872",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "tyreBodyPairs": "273",
+          "tyreBodyRoles": "{\"1\":113,\"5\":160}",
+          "intersectionBodyCenterMm": "[863.43,-1313.77,747.93]"
+        }
+      },
+      "all": {
+        "poses": 198,
+        "hitPoses": 126,
+        "pairs": 41263,
+        "maxPairs": 426,
+        "envelopePoses": 132,
+        "envelopeOnlyPoses": 6,
+        "minClearanceMm": 0.0,
+        "minAt": {
+          "yawDeg": "-21.872",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[863.43,-1313.77,747.93]"
+        },
+        "roles": {
+          "1": 23105,
+          "5": 17956,
+          "7": 202
+        },
+        "envelopeRoles": {
+          "5": 14872,
+          "1": 81224,
+          "7": 2058
+        },
+        "example": {
+          "yawDeg": "-21.872",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "tyreBodyPairs": "273",
+          "tyreBodyRoles": "{\"1\":113,\"5\":160}",
+          "intersectionBodyCenterMm": "[863.43,-1313.77,747.93]"
+        }
+      },
+      "plus220": {
+        "poses": 18,
+        "hitPoses": 18,
+        "pairs": 5450,
+        "maxPairs": 369,
+        "envelopePoses": 18,
+        "envelopeOnlyPoses": 0,
+        "minClearanceMm": 0.0,
+        "minAt": {
+          "yawDeg": "-21.872",
+          "bumpMm": "220.0",
+          "spinDeg": "0",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[863.43,-1584.8,728.33]"
+        },
+        "roles": {
+          "1": 3696,
+          "5": 1730,
+          "7": 24
+        },
+        "envelopeRoles": {
+          "1": 16232,
+          "5": 2314,
+          "7": 490
+        },
+        "example": {
+          "yawDeg": "-21.872",
+          "bumpMm": "220.0",
+          "spinDeg": "0",
+          "tyreBodyPairs": "289",
+          "tyreBodyRoles": "{\"1\":196,\"5\":93}",
+          "intersectionBodyCenterMm": "[863.43,-1584.8,728.33]"
+        }
+      }
+    },
+    "mechanical": {
+      "static": {
+        "poses": 1,
+        "rotatingBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 90.2,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "positionMm": "[1059.47,-1405.23,755.9]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 149.4,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "positionMm": "[1141.27,-982.43,374.4]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 1,
+          "pairs": 223,
+          "maxPairs": 223,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "6": 18,
+            "12": 205
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "spinDeg": "0",
+            "positionMm": "[1087.13,-1173.73,483.7]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "positionMm": "[1087.13,-1173.73,483.7]"
+          }
+        },
+        "caliperTyrePairs": 0
+      },
+      "zeroHeight": {
+        "poses": 18,
+        "rotatingBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 81.15,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "29.794",
+            "bumpMm": "0.0",
+            "positionMm": "[1143.13,-1248.1,731.33]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 141.49,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "14.897",
+            "bumpMm": "0.0",
+            "positionMm": "[1057.6,-981.97,363.2]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 18,
+          "pairs": 4005,
+          "maxPairs": 223,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "6": 324,
+            "12": 3681
+          },
+          "example": {
+            "yawDeg": "-21.872",
+            "bumpMm": "0.0",
+            "spinDeg": "0",
+            "positionMm": "[1087.13,-1173.73,483.7]"
+          },
+          "minAt": {
+            "yawDeg": "-21.872",
+            "bumpMm": "0.0",
+            "positionMm": "[1087.13,-1173.73,483.7]"
+          }
+        },
+        "caliperTyrePairs": 0
+      },
+      "rigid": {
+        "poses": 144,
+        "rotatingBody": {
+          "hitPoses": 54,
+          "pairs": 17179,
+          "maxPairs": 563,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "1": 8895,
+            "5": 8284
+          },
+          "example": {
+            "yawDeg": "-21.872",
+            "bumpMm": "105.0",
+            "spinDeg": "0",
+            "positionMm": "[1059.47,-1370.7,754.5]"
+          },
+          "minAt": {
+            "yawDeg": "-21.872",
+            "bumpMm": "105.0",
+            "positionMm": "[1059.47,-1370.7,754.5]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 37.94,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "22.345",
+            "bumpMm": "155.461",
+            "positionMm": "[1059.47,-1148.6,681.73]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 144,
+          "pairs": 32040,
+          "maxPairs": 223,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "6": 2592,
+            "12": 29448
+          },
+          "example": {
+            "yawDeg": "-21.872",
+            "bumpMm": "-64.539",
+            "spinDeg": "0",
+            "positionMm": "[1087.13,-1173.73,483.7]"
+          },
+          "minAt": {
+            "yawDeg": "-21.872",
+            "bumpMm": "-64.539",
+            "positionMm": "[1087.13,-1173.73,483.7]"
+          }
+        },
+        "caliperTyrePairs": 0
+      },
+      "moderate": {
+        "poses": 36,
+        "rotatingBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 47.46,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "29.794",
+            "bumpMm": "35.0",
+            "positionMm": "[1059.47,-1269.63,737.6]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 123.1,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "22.345",
+            "bumpMm": "35.0",
+            "positionMm": "[1143.13,-1061.07,593.3]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 36,
+          "pairs": 8010,
+          "maxPairs": 223,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "6": 648,
+            "12": 7362
+          },
+          "example": {
+            "yawDeg": "-21.872",
+            "bumpMm": "0.0",
+            "spinDeg": "0",
+            "positionMm": "[1087.13,-1173.73,483.7]"
+          },
+          "minAt": {
+            "yawDeg": "-21.872",
+            "bumpMm": "0.0",
+            "positionMm": "[1087.13,-1173.73,483.7]"
+          }
+        },
+        "caliperTyrePairs": 0
+      },
+      "all": {
+        "poses": 198,
+        "rotatingBody": {
+          "hitPoses": 90,
+          "pairs": 44866,
+          "maxPairs": 934,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "1": 27345,
+            "5": 17521
+          },
+          "example": {
+            "yawDeg": "-21.872",
+            "bumpMm": "105.0",
+            "spinDeg": "0",
+            "positionMm": "[1059.47,-1370.7,754.5]"
+          },
+          "minAt": {
+            "yawDeg": "-21.872",
+            "bumpMm": "105.0",
+            "positionMm": "[1059.47,-1370.7,754.5]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 14,
+          "pairs": 208,
+          "maxPairs": 19,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "5": 208
+          },
+          "example": {
+            "yawDeg": "-12.519",
+            "bumpMm": "220.0",
+            "spinDeg": "0",
+            "positionMm": "[1143.13,-1186.47,706.47]"
+          },
+          "minAt": {
+            "yawDeg": "-12.519",
+            "bumpMm": "220.0",
+            "positionMm": "[1143.13,-1186.47,706.47]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 198,
+          "pairs": 44055,
+          "maxPairs": 223,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "6": 3564,
+            "12": 40491
+          },
+          "example": {
+            "yawDeg": "-21.872",
+            "bumpMm": "-105.0",
+            "spinDeg": "0",
+            "positionMm": "[1087.13,-1173.73,483.7]"
+          },
+          "minAt": {
+            "yawDeg": "-21.872",
+            "bumpMm": "-105.0",
+            "positionMm": "[1087.13,-1173.73,483.7]"
+          }
+        },
+        "caliperTyrePairs": 0
+      },
+      "plus220": {
+        "poses": 18,
+        "rotatingBody": {
+          "hitPoses": 18,
+          "pairs": 14450,
+          "maxPairs": 934,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "1": 9680,
+            "5": 4770
+          },
+          "example": {
+            "yawDeg": "-21.872",
+            "bumpMm": "220.0",
+            "spinDeg": "0",
+            "positionMm": "[1036.77,-1339.97,851.33]"
+          },
+          "minAt": {
+            "yawDeg": "-21.872",
+            "bumpMm": "220.0",
+            "positionMm": "[1036.77,-1339.97,851.33]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 14,
+          "pairs": 208,
+          "maxPairs": 19,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "5": 208
+          },
+          "example": {
+            "yawDeg": "-12.519",
+            "bumpMm": "220.0",
+            "spinDeg": "0",
+            "positionMm": "[1143.13,-1186.47,706.47]"
+          },
+          "minAt": {
+            "yawDeg": "-12.519",
+            "bumpMm": "220.0",
+            "positionMm": "[1143.13,-1186.47,706.47]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 18,
+          "pairs": 4005,
+          "maxPairs": 223,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "6": 324,
+            "12": 3681
+          },
+          "example": {
+            "yawDeg": "-21.872",
+            "bumpMm": "220.0",
+            "spinDeg": "0",
+            "positionMm": "[1087.13,-1173.73,483.7]"
+          },
+          "minAt": {
+            "yawDeg": "-21.872",
+            "bumpMm": "220.0",
+            "positionMm": "[1087.13,-1173.73,483.7]"
+          }
+        },
+        "caliperTyrePairs": 0
+      }
+    }
+  },
+  "near_3": {
+    "wheel": "右後",
+    "tyre": {
+      "static": {
+        "poses": 1,
+        "hitPoses": 0,
+        "pairs": 0,
+        "maxPairs": 0,
+        "envelopePoses": 0,
+        "envelopeOnlyPoses": 0,
+        "minClearanceMm": 6.4,
+        "minAt": {
+          "yawDeg": "0.0",
+          "bumpMm": "0.0",
+          "spinDeg": "0",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[-1166.13,1383.23,755.9]"
+        },
+        "roles": {},
+        "envelopeRoles": {},
+        "example": null
+      },
+      "zeroHeight": {
+        "poses": 2,
+        "hitPoses": 0,
+        "pairs": 0,
+        "maxPairs": 0,
+        "envelopePoses": 0,
+        "envelopeOnlyPoses": 0,
+        "minClearanceMm": 6.4,
+        "minAt": {
+          "yawDeg": "0.0",
+          "bumpMm": "0.0",
+          "spinDeg": "0",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[-1166.13,1383.23,755.9]"
+        },
+        "roles": {},
+        "envelopeRoles": {},
+        "example": null
+      },
+      "rigid": {
+        "poses": 16,
+        "hitPoses": 10,
+        "pairs": 3840,
+        "maxPairs": 496,
+        "envelopePoses": 10,
+        "envelopeOnlyPoses": 0,
+        "minClearanceMm": 0.0,
+        "minAt": {
+          "yawDeg": "0.0",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[-888.67,1215.2,728.33]"
+        },
+        "roles": {
+          "1": 1883,
+          "5": 1814,
+          "2": 143
+        },
+        "envelopeRoles": {
+          "1": 5506,
+          "5": 1828,
+          "2": 328
+        },
+        "example": {
+          "yawDeg": "0.0",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "tyreBodyPairs": "228",
+          "tyreBodyRoles": "{\"1\":109,\"5\":119}",
+          "intersectionBodyCenterMm": "[-888.67,1215.2,728.33]"
+        }
+      },
+      "moderate": {
+        "poses": 4,
+        "hitPoses": 2,
+        "pairs": 451,
+        "maxPairs": 228,
+        "envelopePoses": 2,
+        "envelopeOnlyPoses": 0,
+        "minClearanceMm": 0.0,
+        "minAt": {
+          "yawDeg": "0.0",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[-888.67,1215.2,728.33]"
+        },
+        "roles": {
+          "1": 213,
+          "5": 238
+        },
+        "envelopeRoles": {
+          "1": 362,
+          "5": 120
+        },
+        "example": {
+          "yawDeg": "0.0",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "tyreBodyPairs": "228",
+          "tyreBodyRoles": "{\"1\":109,\"5\":119}",
+          "intersectionBodyCenterMm": "[-888.67,1215.2,728.33]"
+        }
+      },
+      "all": {
+        "poses": 22,
+        "hitPoses": 14,
+        "pairs": 5811,
+        "maxPairs": 505,
+        "envelopePoses": 14,
+        "envelopeOnlyPoses": 0,
+        "minClearanceMm": 0.0,
+        "minAt": {
+          "yawDeg": "0.0",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[-888.67,1215.2,728.33]"
+        },
+        "roles": {
+          "1": 3123,
+          "5": 2426,
+          "2": 262
+        },
+        "envelopeRoles": {
+          "1": 9416,
+          "5": 3080,
+          "2": 636
+        },
+        "example": {
+          "yawDeg": "0.0",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "tyreBodyPairs": "228",
+          "tyreBodyRoles": "{\"1\":109,\"5\":119}",
+          "intersectionBodyCenterMm": "[-888.67,1215.2,728.33]"
+        }
+      },
+      "plus220": {
+        "poses": 2,
+        "hitPoses": 2,
+        "pairs": 964,
+        "maxPairs": 486,
+        "envelopePoses": 2,
+        "envelopeOnlyPoses": 0,
+        "minClearanceMm": 0.0,
+        "minAt": {
+          "yawDeg": "0.0",
+          "bumpMm": "220.0",
+          "spinDeg": "0",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[-888.67,1099.63,660.63]"
+        },
+        "roles": {
+          "1": 636,
+          "2": 53,
+          "5": 275
+        },
+        "envelopeRoles": {
+          "1": 2078,
+          "2": 160,
+          "5": 654
+        },
+        "example": {
+          "yawDeg": "0.0",
+          "bumpMm": "220.0",
+          "spinDeg": "0",
+          "tyreBodyPairs": "486",
+          "tyreBodyRoles": "{\"1\":318,\"2\":28,\"5\":140}",
+          "intersectionBodyCenterMm": "[-888.67,1099.63,660.63]"
+        }
+      }
+    },
+    "mechanical": {
+      "static": {
+        "poses": 1,
+        "rotatingBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 90.2,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "positionMm": "[-1082.47,1394.77,755.9]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 149.4,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "positionMm": "[-1164.27,1817.57,374.4]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 1,
+          "pairs": 265,
+          "maxPairs": 265,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "6": 25,
+            "12": 240
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "spinDeg": "0",
+            "positionMm": "[-1128.47,1632.5,477.1]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "positionMm": "[-1128.47,1632.5,477.1]"
+          }
+        },
+        "caliperTyrePairs": 0
+      },
+      "zeroHeight": {
+        "poses": 2,
+        "rotatingBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 90.19,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "positionMm": "[-1082.47,1394.77,755.9]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 149.4,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "positionMm": "[-1164.27,1817.57,374.4]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 2,
+          "pairs": 496,
+          "maxPairs": 265,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "6": 50,
+            "12": 446
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "spinDeg": "0",
+            "positionMm": "[-1128.47,1632.5,477.1]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "positionMm": "[-1128.47,1632.5,477.1]"
+          }
+        },
+        "caliperTyrePairs": 0
+      },
+      "rigid": {
+        "poses": 16,
+        "rotatingBody": {
+          "hitPoses": 6,
+          "pairs": 1853,
+          "maxPairs": 528,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "1": 1036,
+            "5": 817
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "105.0",
+            "spinDeg": "0",
+            "positionMm": "[-1082.47,1429.3,754.5]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "105.0",
+            "positionMm": "[-1082.47,1429.3,754.5]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 37.97,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "160.918",
+            "positionMm": "[-1082.47,1651.4,681.73]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 16,
+          "pairs": 3968,
+          "maxPairs": 265,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "6": 400,
+            "12": 3568
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "-59.082",
+            "spinDeg": "0",
+            "positionMm": "[-1128.47,1632.5,477.1]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "-59.082",
+            "positionMm": "[-1128.47,1632.5,477.1]"
+          }
+        },
+        "caliperTyrePairs": 0
+      },
+      "moderate": {
+        "poses": 4,
+        "rotatingBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 55.19,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "35.0",
+            "positionMm": "[-1082.47,1394.77,755.9]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 130.17,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "35.0",
+            "positionMm": "[-1082.47,1725.1,611.17]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 4,
+          "pairs": 992,
+          "maxPairs": 265,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "6": 100,
+            "12": 892
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "spinDeg": "0",
+            "positionMm": "[-1128.47,1632.5,477.1]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "positionMm": "[-1128.47,1632.5,477.1]"
+          }
+        },
+        "caliperTyrePairs": 0
+      },
+      "all": {
+        "poses": 22,
+        "rotatingBody": {
+          "hitPoses": 10,
+          "pairs": 4928,
+          "maxPairs": 897,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "1": 3026,
+            "5": 1902
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "105.0",
+            "spinDeg": "0",
+            "positionMm": "[-1082.47,1429.3,754.5]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "105.0",
+            "positionMm": "[-1082.47,1429.3,754.5]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 2,
+          "pairs": 28,
+          "maxPairs": 14,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "5": 28
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "220.0",
+            "spinDeg": "0",
+            "positionMm": "[-1082.47,1623.27,700.83]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "220.0",
+            "positionMm": "[-1082.47,1623.27,700.83]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 22,
+          "pairs": 5456,
+          "maxPairs": 265,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "6": 550,
+            "12": 4906
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "-105.0",
+            "spinDeg": "0",
+            "positionMm": "[-1128.47,1632.5,477.1]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "-105.0",
+            "positionMm": "[-1128.47,1632.5,477.1]"
+          }
+        },
+        "caliperTyrePairs": 0
+      },
+      "plus220": {
+        "poses": 2,
+        "rotatingBody": {
+          "hitPoses": 2,
+          "pairs": 1722,
+          "maxPairs": 897,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "1": 1132,
+            "5": 590
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "220.0",
+            "spinDeg": "0",
+            "positionMm": "[-1022.2,1434.73,872.27]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "220.0",
+            "positionMm": "[-1022.2,1434.73,872.27]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 2,
+          "pairs": 28,
+          "maxPairs": 14,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "5": 28
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "220.0",
+            "spinDeg": "0",
+            "positionMm": "[-1082.47,1623.27,700.83]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "220.0",
+            "positionMm": "[-1082.47,1623.27,700.83]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 2,
+          "pairs": 496,
+          "maxPairs": 265,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "6": 50,
+            "12": 446
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "220.0",
+            "spinDeg": "0",
+            "positionMm": "[-1128.47,1632.5,477.1]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "220.0",
+            "positionMm": "[-1128.47,1632.5,477.1]"
+          }
+        },
+        "caliperTyrePairs": 0
+      }
+    }
+  },
+  "near_4": {
+    "wheel": "左後",
+    "tyre": {
+      "static": {
+        "poses": 1,
+        "hitPoses": 0,
+        "pairs": 0,
+        "maxPairs": 0,
+        "envelopePoses": 0,
+        "envelopeOnlyPoses": 0,
+        "minClearanceMm": 6.4,
+        "minAt": {
+          "yawDeg": "0.0",
+          "bumpMm": "0.0",
+          "spinDeg": "0",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[1166.13,1383.23,755.9]"
+        },
+        "roles": {},
+        "envelopeRoles": {},
+        "example": null
+      },
+      "zeroHeight": {
+        "poses": 2,
+        "hitPoses": 0,
+        "pairs": 0,
+        "maxPairs": 0,
+        "envelopePoses": 0,
+        "envelopeOnlyPoses": 0,
+        "minClearanceMm": 6.4,
+        "minAt": {
+          "yawDeg": "0.0",
+          "bumpMm": "0.0",
+          "spinDeg": "0",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[1166.13,1383.23,755.9]"
+        },
+        "roles": {},
+        "envelopeRoles": {},
+        "example": null
+      },
+      "rigid": {
+        "poses": 16,
+        "hitPoses": 10,
+        "pairs": 3837,
+        "maxPairs": 493,
+        "envelopePoses": 10,
+        "envelopeOnlyPoses": 0,
+        "minClearanceMm": 0.0,
+        "minAt": {
+          "yawDeg": "0.0",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[888.67,1215.2,728.33]"
+        },
+        "roles": {
+          "1": 1883,
+          "5": 1811,
+          "2": 143
+        },
+        "envelopeRoles": {
+          "1": 5506,
+          "5": 1832,
+          "2": 328
+        },
+        "example": {
+          "yawDeg": "0.0",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "tyreBodyPairs": "228",
+          "tyreBodyRoles": "{\"1\":109,\"5\":119}",
+          "intersectionBodyCenterMm": "[888.67,1215.2,728.33]"
+        }
+      },
+      "moderate": {
+        "poses": 4,
+        "hitPoses": 2,
+        "pairs": 451,
+        "maxPairs": 228,
+        "envelopePoses": 2,
+        "envelopeOnlyPoses": 0,
+        "minClearanceMm": 0.0,
+        "minAt": {
+          "yawDeg": "0.0",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[888.67,1215.2,728.33]"
+        },
+        "roles": {
+          "1": 213,
+          "5": 238
+        },
+        "envelopeRoles": {
+          "1": 362,
+          "5": 120
+        },
+        "example": {
+          "yawDeg": "0.0",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "tyreBodyPairs": "228",
+          "tyreBodyRoles": "{\"1\":109,\"5\":119}",
+          "intersectionBodyCenterMm": "[888.67,1215.2,728.33]"
+        }
+      },
+      "all": {
+        "poses": 22,
+        "hitPoses": 14,
+        "pairs": 5820,
+        "maxPairs": 509,
+        "envelopePoses": 14,
+        "envelopeOnlyPoses": 0,
+        "minClearanceMm": 0.0,
+        "minAt": {
+          "yawDeg": "0.0",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[888.67,1215.2,728.33]"
+        },
+        "roles": {
+          "1": 3123,
+          "5": 2435,
+          "2": 262
+        },
+        "envelopeRoles": {
+          "1": 9416,
+          "5": 3084,
+          "2": 636
+        },
+        "example": {
+          "yawDeg": "0.0",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "tyreBodyPairs": "228",
+          "tyreBodyRoles": "{\"1\":109,\"5\":119}",
+          "intersectionBodyCenterMm": "[888.67,1215.2,728.33]"
+        }
+      },
+      "plus220": {
+        "poses": 2,
+        "hitPoses": 2,
+        "pairs": 968,
+        "maxPairs": 488,
+        "envelopePoses": 2,
+        "envelopeOnlyPoses": 0,
+        "minClearanceMm": 0.0,
+        "minAt": {
+          "yawDeg": "0.0",
+          "bumpMm": "220.0",
+          "spinDeg": "0",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[888.67,1099.63,660.63]"
+        },
+        "roles": {
+          "1": 636,
+          "2": 53,
+          "5": 279
+        },
+        "envelopeRoles": {
+          "1": 2078,
+          "2": 160,
+          "5": 654
+        },
+        "example": {
+          "yawDeg": "0.0",
+          "bumpMm": "220.0",
+          "spinDeg": "0",
+          "tyreBodyPairs": "488",
+          "tyreBodyRoles": "{\"1\":318,\"2\":28,\"5\":142}",
+          "intersectionBodyCenterMm": "[888.67,1099.63,660.63]"
+        }
+      }
+    },
+    "mechanical": {
+      "static": {
+        "poses": 1,
+        "rotatingBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 90.2,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "positionMm": "[1082.47,1394.77,755.9]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 149.4,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "positionMm": "[1164.27,1817.57,374.4]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 1,
+          "pairs": 223,
+          "maxPairs": 223,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "6": 18,
+            "12": 205
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "spinDeg": "0",
+            "positionMm": "[1110.13,1626.27,483.7]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "positionMm": "[1110.13,1626.27,483.7]"
+          }
+        },
+        "caliperTyrePairs": 0
+      },
+      "zeroHeight": {
+        "poses": 2,
+        "rotatingBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 90.19,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "positionMm": "[1082.47,1394.77,755.9]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 149.4,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "positionMm": "[1164.27,1817.57,374.4]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 2,
+          "pairs": 445,
+          "maxPairs": 223,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "6": 36,
+            "12": 409
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "spinDeg": "0",
+            "positionMm": "[1110.13,1626.27,483.7]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "positionMm": "[1110.13,1626.27,483.7]"
+          }
+        },
+        "caliperTyrePairs": 0
+      },
+      "rigid": {
+        "poses": 16,
+        "rotatingBody": {
+          "hitPoses": 6,
+          "pairs": 1856,
+          "maxPairs": 533,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "1": 1035,
+            "5": 821
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "105.0",
+            "spinDeg": "0",
+            "positionMm": "[1082.47,1429.3,754.5]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "105.0",
+            "positionMm": "[1082.47,1429.3,754.5]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 37.97,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "160.918",
+            "positionMm": "[1082.47,1651.4,681.73]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 16,
+          "pairs": 3560,
+          "maxPairs": 223,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "6": 288,
+            "12": 3272
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "-59.082",
+            "spinDeg": "0",
+            "positionMm": "[1110.13,1626.27,483.7]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "-59.082",
+            "positionMm": "[1110.13,1626.27,483.7]"
+          }
+        },
+        "caliperTyrePairs": 0
+      },
+      "moderate": {
+        "poses": 4,
+        "rotatingBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 55.19,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "35.0",
+            "positionMm": "[1082.47,1394.77,755.9]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 130.17,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "35.0",
+            "positionMm": "[1082.47,1725.1,611.17]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 4,
+          "pairs": 890,
+          "maxPairs": 223,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "6": 72,
+            "12": 818
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "spinDeg": "0",
+            "positionMm": "[1110.13,1626.27,483.7]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "positionMm": "[1110.13,1626.27,483.7]"
+          }
+        },
+        "caliperTyrePairs": 0
+      },
+      "all": {
+        "poses": 22,
+        "rotatingBody": {
+          "hitPoses": 10,
+          "pairs": 4820,
+          "maxPairs": 826,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "1": 3005,
+            "5": 1815
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "105.0",
+            "spinDeg": "0",
+            "positionMm": "[1082.47,1429.3,754.5]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "105.0",
+            "positionMm": "[1082.47,1429.3,754.5]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 2,
+          "pairs": 28,
+          "maxPairs": 14,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "5": 28
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "220.0",
+            "spinDeg": "0",
+            "positionMm": "[1166.13,1613.53,706.47]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "220.0",
+            "positionMm": "[1166.13,1613.53,706.47]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 22,
+          "pairs": 4895,
+          "maxPairs": 223,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "6": 396,
+            "12": 4499
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "-105.0",
+            "spinDeg": "0",
+            "positionMm": "[1110.13,1626.27,483.7]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "-105.0",
+            "positionMm": "[1110.13,1626.27,483.7]"
+          }
+        },
+        "caliperTyrePairs": 0
+      },
+      "plus220": {
+        "poses": 2,
+        "rotatingBody": {
+          "hitPoses": 2,
+          "pairs": 1648,
+          "maxPairs": 826,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "1": 1108,
+            "5": 540
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "220.0",
+            "spinDeg": "0",
+            "positionMm": "[1022.2,1434.73,872.27]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "220.0",
+            "positionMm": "[1022.2,1434.73,872.27]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 2,
+          "pairs": 28,
+          "maxPairs": 14,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "5": 28
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "220.0",
+            "spinDeg": "0",
+            "positionMm": "[1166.13,1613.53,706.47]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "220.0",
+            "positionMm": "[1166.13,1613.53,706.47]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 2,
+          "pairs": 445,
+          "maxPairs": 223,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "6": 36,
+            "12": 409
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "220.0",
+            "spinDeg": "0",
+            "positionMm": "[1110.13,1626.27,483.7]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "220.0",
+            "positionMm": "[1110.13,1626.27,483.7]"
+          }
+        },
+        "caliperTyrePairs": 0
+      }
+    }
+  },
+  "far_1": {
+    "wheel": "右前",
+    "tyre": {
+      "static": {
+        "poses": 1,
+        "hitPoses": 0,
+        "pairs": 0,
+        "maxPairs": 0,
+        "envelopePoses": 0,
+        "envelopeOnlyPoses": 0,
+        "minClearanceMm": 9.33,
+        "minAt": {
+          "yawDeg": "0.0",
+          "bumpMm": "0.0",
+          "spinDeg": "0",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[-863.43,-1422.57,755.4]"
+        },
+        "roles": {},
+        "envelopeRoles": {},
+        "example": null
+      },
+      "zeroHeight": {
+        "poses": 18,
+        "hitPoses": 0,
+        "pairs": 0,
+        "maxPairs": 0,
+        "envelopePoses": 6,
+        "envelopeOnlyPoses": 6,
+        "minClearanceMm": 3.42,
+        "minAt": {
+          "yawDeg": "-29.794",
+          "bumpMm": "0.0",
+          "spinDeg": "0",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[-863.43,-1502.17,747.13]"
+        },
+        "roles": {},
+        "envelopeRoles": {
+          "5": 36
+        },
+        "example": null
+      },
+      "rigid": {
+        "poses": 144,
+        "hitPoses": 90,
+        "pairs": 14914,
+        "maxPairs": 228,
+        "envelopePoses": 96,
+        "envelopeOnlyPoses": 6,
+        "minClearanceMm": 0.0,
+        "minAt": {
+          "yawDeg": "-29.794",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[-1063.47,-1557.37,735.5]"
+        },
+        "roles": {
+          "1": 7240,
+          "5": 7674
+        },
+        "envelopeRoles": {
+          "5": 5178,
+          "1": 7042
+        },
+        "example": {
+          "yawDeg": "-29.794",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "tyreBodyPairs": "90",
+          "tyreBodyRoles": "{\"1\":15,\"5\":75}",
+          "intersectionBodyCenterMm": "[-1063.47,-1557.37,735.5]"
+        }
+      },
+      "moderate": {
+        "poses": 36,
+        "hitPoses": 18,
+        "pairs": 1495,
+        "maxPairs": 94,
+        "envelopePoses": 24,
+        "envelopeOnlyPoses": 6,
+        "minClearanceMm": 0.0,
+        "minAt": {
+          "yawDeg": "-29.794",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[-1063.47,-1557.37,735.5]"
+        },
+        "roles": {
+          "1": 244,
+          "5": 1251
+        },
+        "envelopeRoles": {
+          "5": 816,
+          "1": 190
+        },
+        "example": {
+          "yawDeg": "-29.794",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "tyreBodyPairs": "90",
+          "tyreBodyRoles": "{\"1\":15,\"5\":75}",
+          "intersectionBodyCenterMm": "[-1063.47,-1557.37,735.5]"
+        }
+      },
+      "all": {
+        "poses": 198,
+        "hitPoses": 126,
+        "pairs": 21205,
+        "maxPairs": 228,
+        "envelopePoses": 132,
+        "envelopeOnlyPoses": 6,
+        "minClearanceMm": 0.0,
+        "minAt": {
+          "yawDeg": "-29.794",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[-1063.47,-1557.37,735.5]"
+        },
+        "roles": {
+          "1": 11419,
+          "5": 9786
+        },
+        "envelopeRoles": {
+          "5": 7420,
+          "1": 12690
+        },
+        "example": {
+          "yawDeg": "-29.794",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "tyreBodyPairs": "90",
+          "tyreBodyRoles": "{\"1\":15,\"5\":75}",
+          "intersectionBodyCenterMm": "[-1063.47,-1557.37,735.5]"
+        }
+      },
+      "plus220": {
+        "poses": 18,
+        "hitPoses": 18,
+        "pairs": 3017,
+        "maxPairs": 178,
+        "envelopePoses": 18,
+        "envelopeOnlyPoses": 0,
+        "minClearanceMm": 0.0,
+        "minAt": {
+          "yawDeg": "-29.794",
+          "bumpMm": "220.0",
+          "spinDeg": "0",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[-1062.87,-1777.23,568.97]"
+        },
+        "roles": {
+          "1": 2042,
+          "5": 975
+        },
+        "envelopeRoles": {
+          "1": 2998,
+          "5": 1118
+        },
+        "example": {
+          "yawDeg": "-29.794",
+          "bumpMm": "220.0",
+          "spinDeg": "0",
+          "tyreBodyPairs": "161",
+          "tyreBodyRoles": "{\"1\":105,\"5\":56}",
+          "intersectionBodyCenterMm": "[-1062.87,-1777.23,568.97]"
+        }
+      }
+    },
+    "mechanical": {
+      "static": {
+        "poses": 1,
+        "rotatingBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 103.56,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "positionMm": "[-1151.13,-1353.27,754.3]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 152.89,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "positionMm": "[-1151.13,-1037.13,561.53]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 1,
+          "pairs": 71,
+          "maxPairs": 71,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "12": 71
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "spinDeg": "0",
+            "positionMm": "[-1091.53,-1201.03,253.53]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "positionMm": "[-1091.53,-1201.03,253.53]"
+          }
+        },
+        "caliperTyrePairs": 0
+      },
+      "zeroHeight": {
+        "poses": 18,
+        "rotatingBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 82.23,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "-29.794",
+            "bumpMm": "0.0",
+            "positionMm": "[-1059.47,-1237.5,727.87]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 147.44,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "-14.897",
+            "bumpMm": "0.0",
+            "positionMm": "[-1063.47,-1030.17,546.0]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 18,
+          "pairs": 1008,
+          "maxPairs": 71,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "12": 1008
+          },
+          "example": {
+            "yawDeg": "-29.794",
+            "bumpMm": "0.0",
+            "spinDeg": "0",
+            "positionMm": "[-1091.53,-1201.03,253.53]"
+          },
+          "minAt": {
+            "yawDeg": "-29.794",
+            "bumpMm": "0.0",
+            "positionMm": "[-1091.53,-1201.03,253.53]"
+          }
+        },
+        "caliperTyrePairs": 0
+      },
+      "rigid": {
+        "poses": 144,
+        "rotatingBody": {
+          "hitPoses": 54,
+          "pairs": 5314,
+          "maxPairs": 200,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "5": 2799,
+            "1": 2515
+          },
+          "example": {
+            "yawDeg": "-29.794",
+            "bumpMm": "105.0",
+            "spinDeg": "0",
+            "positionMm": "[-1151.93,-1286.47,743.5]"
+          },
+          "minAt": {
+            "yawDeg": "-29.794",
+            "bumpMm": "105.0",
+            "positionMm": "[-1151.93,-1286.47,743.5]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 37.81,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "-14.897",
+            "bumpMm": "155.461",
+            "positionMm": "[-1063.9,-1120.53,657.8]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 144,
+          "pairs": 8064,
+          "maxPairs": 71,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "12": 8064
+          },
+          "example": {
+            "yawDeg": "-29.794",
+            "bumpMm": "-64.539",
+            "spinDeg": "0",
+            "positionMm": "[-1091.53,-1201.03,253.53]"
+          },
+          "minAt": {
+            "yawDeg": "-29.794",
+            "bumpMm": "-64.539",
+            "positionMm": "[-1091.53,-1201.03,253.53]"
+          }
+        },
+        "caliperTyrePairs": 0
+      },
+      "moderate": {
+        "poses": 36,
+        "rotatingBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 48.93,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "-29.794",
+            "bumpMm": "35.0",
+            "positionMm": "[-1064.27,-1270.3,738.53]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 126.23,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "-14.897",
+            "bumpMm": "35.0",
+            "positionMm": "[-1061.97,-1078.63,615.4]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 36,
+          "pairs": 2016,
+          "maxPairs": 71,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "12": 2016
+          },
+          "example": {
+            "yawDeg": "-29.794",
+            "bumpMm": "0.0",
+            "spinDeg": "0",
+            "positionMm": "[-1091.53,-1201.03,253.53]"
+          },
+          "minAt": {
+            "yawDeg": "-29.794",
+            "bumpMm": "0.0",
+            "positionMm": "[-1091.53,-1201.03,253.53]"
+          }
+        },
+        "caliperTyrePairs": 0
+      },
+      "all": {
+        "poses": 198,
+        "rotatingBody": {
+          "hitPoses": 90,
+          "pairs": 15340,
+          "maxPairs": 383,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "5": 6648,
+            "1": 8692
+          },
+          "example": {
+            "yawDeg": "-29.794",
+            "bumpMm": "105.0",
+            "spinDeg": "0",
+            "positionMm": "[-1151.93,-1286.47,743.5]"
+          },
+          "minAt": {
+            "yawDeg": "-29.794",
+            "bumpMm": "105.0",
+            "positionMm": "[-1151.93,-1286.47,743.5]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 16,
+          "pairs": 60,
+          "maxPairs": 5,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "5": 60
+          },
+          "example": {
+            "yawDeg": "-29.794",
+            "bumpMm": "220.0",
+            "spinDeg": "0",
+            "positionMm": "[-863.43,-1212.13,716.5]"
+          },
+          "minAt": {
+            "yawDeg": "-29.794",
+            "bumpMm": "220.0",
+            "positionMm": "[-863.43,-1212.13,716.5]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 198,
+          "pairs": 11088,
+          "maxPairs": 71,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "12": 11088
+          },
+          "example": {
+            "yawDeg": "-29.794",
+            "bumpMm": "-105.0",
+            "spinDeg": "0",
+            "positionMm": "[-1091.53,-1201.03,253.53]"
+          },
+          "minAt": {
+            "yawDeg": "-29.794",
+            "bumpMm": "-105.0",
+            "positionMm": "[-1091.53,-1201.03,253.53]"
+          }
+        },
+        "caliperTyrePairs": 0
+      },
+      "plus220": {
+        "poses": 18,
+        "rotatingBody": {
+          "hitPoses": 18,
+          "pairs": 5567,
+          "maxPairs": 383,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "1": 3362,
+            "5": 2205
+          },
+          "example": {
+            "yawDeg": "-29.794",
+            "bumpMm": "220.0",
+            "spinDeg": "0",
+            "positionMm": "[-1062.47,-1633.0,706.9]"
+          },
+          "minAt": {
+            "yawDeg": "-29.794",
+            "bumpMm": "220.0",
+            "positionMm": "[-1062.47,-1633.0,706.9]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 16,
+          "pairs": 60,
+          "maxPairs": 5,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "5": 60
+          },
+          "example": {
+            "yawDeg": "-29.794",
+            "bumpMm": "220.0",
+            "spinDeg": "0",
+            "positionMm": "[-863.43,-1212.13,716.5]"
+          },
+          "minAt": {
+            "yawDeg": "-29.794",
+            "bumpMm": "220.0",
+            "positionMm": "[-863.43,-1212.13,716.5]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 18,
+          "pairs": 1008,
+          "maxPairs": 71,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "12": 1008
+          },
+          "example": {
+            "yawDeg": "-29.794",
+            "bumpMm": "220.0",
+            "spinDeg": "0",
+            "positionMm": "[-1091.53,-1201.03,253.53]"
+          },
+          "minAt": {
+            "yawDeg": "-29.794",
+            "bumpMm": "220.0",
+            "positionMm": "[-1091.53,-1201.03,253.53]"
+          }
+        },
+        "caliperTyrePairs": 0
+      }
+    }
+  },
+  "far_2": {
+    "wheel": "左前",
+    "tyre": {
+      "static": {
+        "poses": 1,
+        "hitPoses": 0,
+        "pairs": 0,
+        "maxPairs": 0,
+        "envelopePoses": 0,
+        "envelopeOnlyPoses": 0,
+        "minClearanceMm": 9.33,
+        "minAt": {
+          "yawDeg": "0.0",
+          "bumpMm": "0.0",
+          "spinDeg": "0",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[1063.47,-1399.37,756.03]"
+        },
+        "roles": {},
+        "envelopeRoles": {},
+        "example": null
+      },
+      "zeroHeight": {
+        "poses": 18,
+        "hitPoses": 0,
+        "pairs": 0,
+        "maxPairs": 0,
+        "envelopePoses": 6,
+        "envelopeOnlyPoses": 6,
+        "minClearanceMm": 3.42,
+        "minAt": {
+          "yawDeg": "29.794",
+          "bumpMm": "0.0",
+          "spinDeg": "0",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[863.43,-1502.17,747.13]"
+        },
+        "roles": {},
+        "envelopeRoles": {
+          "5": 36
+        },
+        "example": null
+      },
+      "rigid": {
+        "poses": 144,
+        "hitPoses": 90,
+        "pairs": 14914,
+        "maxPairs": 228,
+        "envelopePoses": 96,
+        "envelopeOnlyPoses": 6,
+        "minClearanceMm": 0.0,
+        "minAt": {
+          "yawDeg": "-21.872",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[1147.13,-1206.27,715.4]"
+        },
+        "roles": {
+          "1": 7240,
+          "5": 7674
+        },
+        "envelopeRoles": {
+          "5": 5178,
+          "1": 7042
+        },
+        "example": {
+          "yawDeg": "-21.872",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "tyreBodyPairs": "86",
+          "tyreBodyRoles": "{\"1\":17,\"5\":69}",
+          "intersectionBodyCenterMm": "[1147.13,-1206.27,715.4]"
+        }
+      },
+      "moderate": {
+        "poses": 36,
+        "hitPoses": 18,
+        "pairs": 1495,
+        "maxPairs": 94,
+        "envelopePoses": 24,
+        "envelopeOnlyPoses": 6,
+        "minClearanceMm": 0.0,
+        "minAt": {
+          "yawDeg": "-21.872",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[1147.13,-1206.27,715.4]"
+        },
+        "roles": {
+          "1": 244,
+          "5": 1251
+        },
+        "envelopeRoles": {
+          "5": 816,
+          "1": 190
+        },
+        "example": {
+          "yawDeg": "-21.872",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "tyreBodyPairs": "86",
+          "tyreBodyRoles": "{\"1\":17,\"5\":69}",
+          "intersectionBodyCenterMm": "[1147.13,-1206.27,715.4]"
+        }
+      },
+      "all": {
+        "poses": 198,
+        "hitPoses": 126,
+        "pairs": 21205,
+        "maxPairs": 228,
+        "envelopePoses": 132,
+        "envelopeOnlyPoses": 6,
+        "minClearanceMm": 0.0,
+        "minAt": {
+          "yawDeg": "-21.872",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[1147.13,-1206.27,715.4]"
+        },
+        "roles": {
+          "1": 11419,
+          "5": 9786
+        },
+        "envelopeRoles": {
+          "5": 7420,
+          "1": 12690
+        },
+        "example": {
+          "yawDeg": "-21.872",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "tyreBodyPairs": "86",
+          "tyreBodyRoles": "{\"1\":17,\"5\":69}",
+          "intersectionBodyCenterMm": "[1147.13,-1206.27,715.4]"
+        }
+      },
+      "plus220": {
+        "poses": 18,
+        "hitPoses": 18,
+        "pairs": 3017,
+        "maxPairs": 178,
+        "envelopePoses": 18,
+        "envelopeOnlyPoses": 0,
+        "minClearanceMm": 0.0,
+        "minAt": {
+          "yawDeg": "-21.872",
+          "bumpMm": "220.0",
+          "spinDeg": "0",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[863.43,-1578.87,728.83]"
+        },
+        "roles": {
+          "1": 2042,
+          "5": 975
+        },
+        "envelopeRoles": {
+          "1": 2998,
+          "5": 1118
+        },
+        "example": {
+          "yawDeg": "-21.872",
+          "bumpMm": "220.0",
+          "spinDeg": "0",
+          "tyreBodyPairs": "160",
+          "tyreBodyRoles": "{\"1\":108,\"5\":52}",
+          "intersectionBodyCenterMm": "[863.43,-1578.87,728.83]"
+        }
+      }
+    },
+    "mechanical": {
+      "static": {
+        "poses": 1,
+        "rotatingBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 103.56,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "positionMm": "[1151.13,-1353.27,754.3]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 152.89,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "positionMm": "[1151.13,-1037.13,561.53]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 1,
+          "pairs": 43,
+          "maxPairs": 43,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "12": 43
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "spinDeg": "0",
+            "positionMm": "[1088.37,-1179.47,268.9]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "positionMm": "[1088.37,-1179.47,268.9]"
+          }
+        },
+        "caliperTyrePairs": 0
+      },
+      "zeroHeight": {
+        "poses": 18,
+        "rotatingBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 82.23,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "29.794",
+            "bumpMm": "0.0",
+            "positionMm": "[1059.47,-1237.5,727.87]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 147.44,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "14.897",
+            "bumpMm": "0.0",
+            "positionMm": "[1063.47,-1030.17,546.0]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 18,
+          "pairs": 747,
+          "maxPairs": 43,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "12": 747
+          },
+          "example": {
+            "yawDeg": "-21.872",
+            "bumpMm": "0.0",
+            "spinDeg": "0",
+            "positionMm": "[1088.37,-1179.47,268.9]"
+          },
+          "minAt": {
+            "yawDeg": "-21.872",
+            "bumpMm": "0.0",
+            "positionMm": "[1088.37,-1179.47,268.9]"
+          }
+        },
+        "caliperTyrePairs": 0
+      },
+      "rigid": {
+        "poses": 144,
+        "rotatingBody": {
+          "hitPoses": 54,
+          "pairs": 5315,
+          "maxPairs": 200,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "5": 2800,
+            "1": 2515
+          },
+          "example": {
+            "yawDeg": "-21.872",
+            "bumpMm": "105.0",
+            "spinDeg": "0",
+            "positionMm": "[1151.13,-1422.5,757.17]"
+          },
+          "minAt": {
+            "yawDeg": "-21.872",
+            "bumpMm": "105.0",
+            "positionMm": "[1151.13,-1422.5,757.17]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 37.81,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "14.897",
+            "bumpMm": "155.461",
+            "positionMm": "[1063.9,-1120.53,657.8]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 144,
+          "pairs": 5976,
+          "maxPairs": 43,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "12": 5976
+          },
+          "example": {
+            "yawDeg": "-21.872",
+            "bumpMm": "-64.539",
+            "spinDeg": "0",
+            "positionMm": "[1088.37,-1179.47,268.9]"
+          },
+          "minAt": {
+            "yawDeg": "-21.872",
+            "bumpMm": "-64.539",
+            "positionMm": "[1088.37,-1179.47,268.9]"
+          }
+        },
+        "caliperTyrePairs": 0
+      },
+      "moderate": {
+        "poses": 36,
+        "rotatingBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 48.93,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "29.794",
+            "bumpMm": "35.0",
+            "positionMm": "[1064.27,-1270.3,738.53]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 126.23,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "14.897",
+            "bumpMm": "35.0",
+            "positionMm": "[1061.97,-1078.63,615.4]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 36,
+          "pairs": 1494,
+          "maxPairs": 43,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "12": 1494
+          },
+          "example": {
+            "yawDeg": "-21.872",
+            "bumpMm": "0.0",
+            "spinDeg": "0",
+            "positionMm": "[1088.37,-1179.47,268.9]"
+          },
+          "minAt": {
+            "yawDeg": "-21.872",
+            "bumpMm": "0.0",
+            "positionMm": "[1088.37,-1179.47,268.9]"
+          }
+        },
+        "caliperTyrePairs": 0
+      },
+      "all": {
+        "poses": 198,
+        "rotatingBody": {
+          "hitPoses": 90,
+          "pairs": 14577,
+          "maxPairs": 309,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "5": 6128,
+            "1": 8449
+          },
+          "example": {
+            "yawDeg": "-21.872",
+            "bumpMm": "105.0",
+            "spinDeg": "0",
+            "positionMm": "[1151.13,-1422.5,757.17]"
+          },
+          "minAt": {
+            "yawDeg": "-21.872",
+            "bumpMm": "105.0",
+            "positionMm": "[1151.13,-1422.5,757.17]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 16,
+          "pairs": 60,
+          "maxPairs": 5,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "5": 60
+          },
+          "example": {
+            "yawDeg": "-17.47",
+            "bumpMm": "220.0",
+            "spinDeg": "0",
+            "positionMm": "[1147.13,-1206.27,715.4]"
+          },
+          "minAt": {
+            "yawDeg": "-17.47",
+            "bumpMm": "220.0",
+            "positionMm": "[1147.13,-1206.27,715.4]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 198,
+          "pairs": 8217,
+          "maxPairs": 43,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "12": 8217
+          },
+          "example": {
+            "yawDeg": "-21.872",
+            "bumpMm": "-105.0",
+            "spinDeg": "0",
+            "positionMm": "[1088.37,-1179.47,268.9]"
+          },
+          "minAt": {
+            "yawDeg": "-21.872",
+            "bumpMm": "-105.0",
+            "positionMm": "[1088.37,-1179.47,268.9]"
+          }
+        },
+        "caliperTyrePairs": 0
+      },
+      "plus220": {
+        "poses": 18,
+        "rotatingBody": {
+          "hitPoses": 18,
+          "pairs": 4985,
+          "maxPairs": 309,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "1": 3121,
+            "5": 1864
+          },
+          "example": {
+            "yawDeg": "-21.872",
+            "bumpMm": "220.0",
+            "spinDeg": "0",
+            "positionMm": "[1082.9,-1282.93,819.1]"
+          },
+          "minAt": {
+            "yawDeg": "-21.872",
+            "bumpMm": "220.0",
+            "positionMm": "[1082.9,-1282.93,819.1]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 16,
+          "pairs": 60,
+          "maxPairs": 5,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "5": 60
+          },
+          "example": {
+            "yawDeg": "-17.47",
+            "bumpMm": "220.0",
+            "spinDeg": "0",
+            "positionMm": "[1147.13,-1206.27,715.4]"
+          },
+          "minAt": {
+            "yawDeg": "-17.47",
+            "bumpMm": "220.0",
+            "positionMm": "[1147.13,-1206.27,715.4]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 18,
+          "pairs": 747,
+          "maxPairs": 43,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "12": 747
+          },
+          "example": {
+            "yawDeg": "-21.872",
+            "bumpMm": "220.0",
+            "spinDeg": "0",
+            "positionMm": "[1088.37,-1179.47,268.9]"
+          },
+          "minAt": {
+            "yawDeg": "-21.872",
+            "bumpMm": "220.0",
+            "positionMm": "[1088.37,-1179.47,268.9]"
+          }
+        },
+        "caliperTyrePairs": 0
+      }
+    }
+  },
+  "far_3": {
+    "wheel": "右後",
+    "tyre": {
+      "static": {
+        "poses": 1,
+        "hitPoses": 0,
+        "pairs": 0,
+        "maxPairs": 0,
+        "envelopePoses": 0,
+        "envelopeOnlyPoses": 0,
+        "minClearanceMm": 5.61,
+        "minAt": {
+          "yawDeg": "0.0",
+          "bumpMm": "0.0",
+          "spinDeg": "0",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[-888.27,1343.17,750.93]"
+        },
+        "roles": {},
+        "envelopeRoles": {},
+        "example": null
+      },
+      "zeroHeight": {
+        "poses": 2,
+        "hitPoses": 0,
+        "pairs": 0,
+        "maxPairs": 0,
+        "envelopePoses": 0,
+        "envelopeOnlyPoses": 0,
+        "minClearanceMm": 4.64,
+        "minAt": {
+          "yawDeg": "0.0",
+          "bumpMm": "0.0",
+          "spinDeg": "60",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[-888.07,1409.7,750.93]"
+        },
+        "roles": {},
+        "envelopeRoles": {},
+        "example": null
+      },
+      "rigid": {
+        "poses": 16,
+        "hitPoses": 10,
+        "pairs": 2218,
+        "maxPairs": 296,
+        "envelopePoses": 10,
+        "envelopeOnlyPoses": 0,
+        "minClearanceMm": 0.0,
+        "minAt": {
+          "yawDeg": "0.0",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[-778.53,1236.5,735.1]"
+        },
+        "roles": {
+          "1": 1127,
+          "5": 1034,
+          "2": 57
+        },
+        "envelopeRoles": {
+          "1": 1008,
+          "5": 764,
+          "2": 36
+        },
+        "example": {
+          "yawDeg": "0.0",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "tyreBodyPairs": "115",
+          "tyreBodyRoles": "{\"1\":39,\"5\":76}",
+          "intersectionBodyCenterMm": "[-778.53,1236.5,735.1]"
+        }
+      },
+      "moderate": {
+        "poses": 4,
+        "hitPoses": 2,
+        "pairs": 232,
+        "maxPairs": 117,
+        "envelopePoses": 2,
+        "envelopeOnlyPoses": 0,
+        "minClearanceMm": 0.0,
+        "minAt": {
+          "yawDeg": "0.0",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[-778.53,1236.5,735.1]"
+        },
+        "roles": {
+          "1": 83,
+          "5": 149
+        },
+        "envelopeRoles": {
+          "1": 42,
+          "5": 74
+        },
+        "example": {
+          "yawDeg": "0.0",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "tyreBodyPairs": "115",
+          "tyreBodyRoles": "{\"1\":39,\"5\":76}",
+          "intersectionBodyCenterMm": "[-778.53,1236.5,735.1]"
+        }
+      },
+      "all": {
+        "poses": 22,
+        "hitPoses": 14,
+        "pairs": 3378,
+        "maxPairs": 306,
+        "envelopePoses": 14,
+        "envelopeOnlyPoses": 0,
+        "minClearanceMm": 0.0,
+        "minAt": {
+          "yawDeg": "0.0",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[-778.53,1236.5,735.1]"
+        },
+        "roles": {
+          "1": 1961,
+          "5": 1303,
+          "2": 114
+        },
+        "envelopeRoles": {
+          "1": 1960,
+          "5": 1164,
+          "2": 68
+        },
+        "example": {
+          "yawDeg": "0.0",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "tyreBodyPairs": "115",
+          "tyreBodyRoles": "{\"1\":39,\"5\":76}",
+          "intersectionBodyCenterMm": "[-778.53,1236.5,735.1]"
+        }
+      },
+      "plus220": {
+        "poses": 2,
+        "hitPoses": 2,
+        "pairs": 552,
+        "maxPairs": 285,
+        "envelopePoses": 2,
+        "envelopeOnlyPoses": 0,
+        "minClearanceMm": 0.0,
+        "minAt": {
+          "yawDeg": "0.0",
+          "bumpMm": "220.0",
+          "spinDeg": "0",
+          "closestBodyRole": "2",
+          "closestBodyCenterMm": "[-924.67,1147.77,851.23]"
+        },
+        "roles": {
+          "1": 413,
+          "2": 25,
+          "5": 114
+        },
+        "envelopeRoles": {
+          "1": 514,
+          "2": 16,
+          "5": 200
+        },
+        "example": {
+          "yawDeg": "0.0",
+          "bumpMm": "220.0",
+          "spinDeg": "0",
+          "tyreBodyPairs": "267",
+          "tyreBodyRoles": "{\"1\":202,\"2\":14,\"5\":51}",
+          "intersectionBodyCenterMm": "[-924.67,1147.77,851.23]"
+        }
+      }
+    },
+    "mechanical": {
+      "static": {
+        "poses": 1,
+        "rotatingBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 100.11,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "positionMm": "[-1082.47,1577.17,720.0]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 148.48,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "positionMm": "[-1082.47,1793.03,488.8]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 1,
+          "pairs": 83,
+          "maxPairs": 83,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "12": 83
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "spinDeg": "0",
+            "positionMm": "[-1108.4,1637.33,279.67]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "positionMm": "[-1108.4,1637.33,279.67]"
+          }
+        },
+        "caliperTyrePairs": 0
+      },
+      "zeroHeight": {
+        "poses": 2,
+        "rotatingBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 100.11,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "positionMm": "[-1082.47,1577.17,720.0]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 148.48,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "positionMm": "[-1082.47,1793.03,488.8]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 2,
+          "pairs": 161,
+          "maxPairs": 83,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "12": 161
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "spinDeg": "0",
+            "positionMm": "[-1108.4,1637.33,279.67]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "positionMm": "[-1108.4,1637.33,279.67]"
+          }
+        },
+        "caliperTyrePairs": 0
+      },
+      "rigid": {
+        "poses": 16,
+        "rotatingBody": {
+          "hitPoses": 6,
+          "pairs": 511,
+          "maxPairs": 126,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "5": 243,
+            "1": 268
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "105.0",
+            "spinDeg": "0",
+            "positionMm": "[-1166.13,1411.93,754.5]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "105.0",
+            "positionMm": "[-1166.13,1411.93,754.5]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 36.57,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "160.918",
+            "positionMm": "[-1082.47,1641.5,686.83]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 16,
+          "pairs": 1288,
+          "maxPairs": 83,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "12": 1288
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "-59.082",
+            "spinDeg": "0",
+            "positionMm": "[-1108.4,1637.33,279.67]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "-59.082",
+            "positionMm": "[-1108.4,1637.33,279.67]"
+          }
+        },
+        "caliperTyrePairs": 0
+      },
+      "moderate": {
+        "poses": 4,
+        "rotatingBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 66.56,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "35.0",
+            "positionMm": "[-1166.13,1343.13,753.1]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 128.78,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "35.0",
+            "positionMm": "[-1082.47,1727.63,606.0]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 4,
+          "pairs": 322,
+          "maxPairs": 83,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "12": 322
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "spinDeg": "0",
+            "positionMm": "[-1108.4,1637.33,279.67]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "positionMm": "[-1108.4,1637.33,279.67]"
+          }
+        },
+        "caliperTyrePairs": 0
+      },
+      "all": {
+        "poses": 22,
+        "rotatingBody": {
+          "hitPoses": 10,
+          "pairs": 1727,
+          "maxPairs": 385,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "5": 695,
+            "1": 1032
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "105.0",
+            "spinDeg": "0",
+            "positionMm": "[-1166.13,1411.93,754.5]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "105.0",
+            "positionMm": "[-1166.13,1411.93,754.5]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 2,
+          "pairs": 2,
+          "maxPairs": 1,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "5": 2
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "220.0",
+            "spinDeg": "0",
+            "positionMm": "[-1166.13,1622.4,698.67]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "220.0",
+            "positionMm": "[-1166.13,1622.4,698.67]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 22,
+          "pairs": 1771,
+          "maxPairs": 83,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "12": 1771
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "-105.0",
+            "spinDeg": "0",
+            "positionMm": "[-1108.4,1637.33,279.67]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "-105.0",
+            "positionMm": "[-1108.4,1637.33,279.67]"
+          }
+        },
+        "caliperTyrePairs": 0
+      },
+      "plus220": {
+        "poses": 2,
+        "rotatingBody": {
+          "hitPoses": 2,
+          "pairs": 753,
+          "maxPairs": 385,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "1": 480,
+            "5": 273
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "220.0",
+            "spinDeg": "0",
+            "positionMm": "[-1074.97,1560.7,814.33]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "220.0",
+            "positionMm": "[-1074.97,1560.7,814.33]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 2,
+          "pairs": 2,
+          "maxPairs": 1,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "5": 2
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "220.0",
+            "spinDeg": "0",
+            "positionMm": "[-1166.13,1622.4,698.67]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "220.0",
+            "positionMm": "[-1166.13,1622.4,698.67]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 2,
+          "pairs": 161,
+          "maxPairs": 83,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "12": 161
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "220.0",
+            "spinDeg": "0",
+            "positionMm": "[-1108.4,1637.33,279.67]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "220.0",
+            "positionMm": "[-1108.4,1637.33,279.67]"
+          }
+        },
+        "caliperTyrePairs": 0
+      }
+    }
+  },
+  "far_4": {
+    "wheel": "左後",
+    "tyre": {
+      "static": {
+        "poses": 1,
+        "hitPoses": 0,
+        "pairs": 0,
+        "maxPairs": 0,
+        "envelopePoses": 0,
+        "envelopeOnlyPoses": 0,
+        "minClearanceMm": 5.61,
+        "minAt": {
+          "yawDeg": "0.0",
+          "bumpMm": "0.0",
+          "spinDeg": "0",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[888.27,1343.17,750.93]"
+        },
+        "roles": {},
+        "envelopeRoles": {},
+        "example": null
+      },
+      "zeroHeight": {
+        "poses": 2,
+        "hitPoses": 0,
+        "pairs": 0,
+        "maxPairs": 0,
+        "envelopePoses": 0,
+        "envelopeOnlyPoses": 0,
+        "minClearanceMm": 4.64,
+        "minAt": {
+          "yawDeg": "0.0",
+          "bumpMm": "0.0",
+          "spinDeg": "60",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[888.07,1409.7,750.93]"
+        },
+        "roles": {},
+        "envelopeRoles": {},
+        "example": null
+      },
+      "rigid": {
+        "poses": 16,
+        "hitPoses": 10,
+        "pairs": 2181,
+        "maxPairs": 294,
+        "envelopePoses": 10,
+        "envelopeOnlyPoses": 0,
+        "minClearanceMm": 0.0,
+        "minAt": {
+          "yawDeg": "0.0",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[888.67,1220.67,729.73]"
+        },
+        "roles": {
+          "1": 1127,
+          "5": 997,
+          "2": 57
+        },
+        "envelopeRoles": {
+          "1": 1008,
+          "5": 726,
+          "2": 36
+        },
+        "example": {
+          "yawDeg": "0.0",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "tyreBodyPairs": "115",
+          "tyreBodyRoles": "{\"1\":39,\"5\":76}",
+          "intersectionBodyCenterMm": "[888.67,1220.67,729.73]"
+        }
+      },
+      "moderate": {
+        "poses": 4,
+        "hitPoses": 2,
+        "pairs": 232,
+        "maxPairs": 117,
+        "envelopePoses": 2,
+        "envelopeOnlyPoses": 0,
+        "minClearanceMm": 0.0,
+        "minAt": {
+          "yawDeg": "0.0",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[888.67,1220.67,729.73]"
+        },
+        "roles": {
+          "1": 83,
+          "5": 149
+        },
+        "envelopeRoles": {
+          "1": 42,
+          "5": 74
+        },
+        "example": {
+          "yawDeg": "0.0",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "tyreBodyPairs": "115",
+          "tyreBodyRoles": "{\"1\":39,\"5\":76}",
+          "intersectionBodyCenterMm": "[888.67,1220.67,729.73]"
+        }
+      },
+      "all": {
+        "poses": 22,
+        "hitPoses": 14,
+        "pairs": 3340,
+        "maxPairs": 306,
+        "envelopePoses": 14,
+        "envelopeOnlyPoses": 0,
+        "minClearanceMm": 0.0,
+        "minAt": {
+          "yawDeg": "0.0",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "closestBodyRole": "5",
+          "closestBodyCenterMm": "[888.67,1220.67,729.73]"
+        },
+        "roles": {
+          "1": 1961,
+          "5": 1265,
+          "2": 114
+        },
+        "envelopeRoles": {
+          "1": 1960,
+          "5": 1098,
+          "2": 68
+        },
+        "example": {
+          "yawDeg": "0.0",
+          "bumpMm": "35.0",
+          "spinDeg": "0",
+          "tyreBodyPairs": "115",
+          "tyreBodyRoles": "{\"1\":39,\"5\":76}",
+          "intersectionBodyCenterMm": "[888.67,1220.67,729.73]"
+        }
+      },
+      "plus220": {
+        "poses": 2,
+        "hitPoses": 2,
+        "pairs": 551,
+        "maxPairs": 285,
+        "envelopePoses": 2,
+        "envelopeOnlyPoses": 0,
+        "minClearanceMm": 0.0,
+        "minAt": {
+          "yawDeg": "0.0",
+          "bumpMm": "220.0",
+          "spinDeg": "0",
+          "closestBodyRole": "2",
+          "closestBodyCenterMm": "[924.67,1147.77,851.23]"
+        },
+        "roles": {
+          "1": 413,
+          "2": 25,
+          "5": 113
+        },
+        "envelopeRoles": {
+          "1": 514,
+          "2": 16,
+          "5": 186
+        },
+        "example": {
+          "yawDeg": "0.0",
+          "bumpMm": "220.0",
+          "spinDeg": "0",
+          "tyreBodyPairs": "266",
+          "tyreBodyRoles": "{\"1\":202,\"2\":14,\"5\":50}",
+          "intersectionBodyCenterMm": "[924.67,1147.77,851.23]"
+        }
+      }
+    },
+    "mechanical": {
+      "static": {
+        "poses": 1,
+        "rotatingBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 100.11,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "positionMm": "[1082.47,1577.17,720.0]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 148.48,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "positionMm": "[1082.47,1793.03,488.8]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 1,
+          "pairs": 58,
+          "maxPairs": 58,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "12": 58
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "spinDeg": "0",
+            "positionMm": "[1141.4,1632.27,250.93]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "positionMm": "[1141.4,1632.27,250.93]"
+          }
+        },
+        "caliperTyrePairs": 0
+      },
+      "zeroHeight": {
+        "poses": 2,
+        "rotatingBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 100.11,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "positionMm": "[1082.47,1577.17,720.0]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 148.48,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "positionMm": "[1082.47,1793.03,488.8]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 2,
+          "pairs": 138,
+          "maxPairs": 80,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "12": 138
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "spinDeg": "0",
+            "positionMm": "[1141.4,1632.27,250.93]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "positionMm": "[1141.4,1632.27,250.93]"
+          }
+        },
+        "caliperTyrePairs": 0
+      },
+      "rigid": {
+        "poses": 16,
+        "rotatingBody": {
+          "hitPoses": 6,
+          "pairs": 517,
+          "maxPairs": 129,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "5": 246,
+            "1": 271
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "105.0",
+            "spinDeg": "0",
+            "positionMm": "[1166.13,1411.93,754.5]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "105.0",
+            "positionMm": "[1166.13,1411.93,754.5]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 36.57,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "160.918",
+            "positionMm": "[1082.47,1641.5,686.83]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 16,
+          "pairs": 1104,
+          "maxPairs": 80,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "12": 1104
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "-59.082",
+            "spinDeg": "0",
+            "positionMm": "[1141.4,1632.27,250.93]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "-59.082",
+            "positionMm": "[1141.4,1632.27,250.93]"
+          }
+        },
+        "caliperTyrePairs": 0
+      },
+      "moderate": {
+        "poses": 4,
+        "rotatingBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 66.56,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "35.0",
+            "positionMm": "[1166.13,1343.13,753.1]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 0,
+          "pairs": 0,
+          "maxPairs": 0,
+          "minClearanceMm": 128.78,
+          "roles": {},
+          "example": null,
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "35.0",
+            "positionMm": "[1082.47,1727.63,606.0]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 4,
+          "pairs": 276,
+          "maxPairs": 80,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "12": 276
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "spinDeg": "0",
+            "positionMm": "[1141.4,1632.27,250.93]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "0.0",
+            "positionMm": "[1141.4,1632.27,250.93]"
+          }
+        },
+        "caliperTyrePairs": 0
+      },
+      "all": {
+        "poses": 22,
+        "rotatingBody": {
+          "hitPoses": 10,
+          "pairs": 1688,
+          "maxPairs": 367,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "5": 666,
+            "1": 1022
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "105.0",
+            "spinDeg": "0",
+            "positionMm": "[1166.13,1411.93,754.5]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "105.0",
+            "positionMm": "[1166.13,1411.93,754.5]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 2,
+          "pairs": 2,
+          "maxPairs": 1,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "5": 2
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "220.0",
+            "spinDeg": "0",
+            "positionMm": "[1166.13,1622.4,698.67]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "220.0",
+            "positionMm": "[1166.13,1622.4,698.67]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 22,
+          "pairs": 1518,
+          "maxPairs": 80,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "12": 1518
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "-105.0",
+            "spinDeg": "0",
+            "positionMm": "[1141.4,1632.27,250.93]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "-105.0",
+            "positionMm": "[1141.4,1632.27,250.93]"
+          }
+        },
+        "caliperTyrePairs": 0
+      },
+      "plus220": {
+        "poses": 2,
+        "rotatingBody": {
+          "hitPoses": 2,
+          "pairs": 712,
+          "maxPairs": 367,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "1": 464,
+            "5": 248
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "220.0",
+            "spinDeg": "0",
+            "positionMm": "[1109.47,1519.83,823.77]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "220.0",
+            "positionMm": "[1109.47,1519.83,823.77]"
+          }
+        },
+        "caliperBody": {
+          "hitPoses": 2,
+          "pairs": 2,
+          "maxPairs": 1,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "5": 2
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "220.0",
+            "spinDeg": "0",
+            "positionMm": "[1166.13,1622.4,698.67]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "220.0",
+            "positionMm": "[1166.13,1622.4,698.67]"
+          }
+        },
+        "caliperWheel": {
+          "hitPoses": 2,
+          "pairs": 138,
+          "maxPairs": 80,
+          "minClearanceMm": 0.0,
+          "roles": {
+            "12": 138
+          },
+          "example": {
+            "yawDeg": "0.0",
+            "bumpMm": "220.0",
+            "spinDeg": "0",
+            "positionMm": "[1141.4,1632.27,250.93]"
+          },
+          "minAt": {
+            "yawDeg": "0.0",
+            "bumpMm": "220.0",
+            "positionMm": "[1141.4,1632.27,250.93]"
+          }
+        },
+        "caliperTyrePairs": 0
+      }
+    }
+  }
+}

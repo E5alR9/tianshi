@@ -1,0 +1,37 @@
+{
+  "car": 21,
+  "definition": [
+    "BRUTE",
+    "GTX",
+    "長鼻肌肉轎跑",
+    "RWD",
+    359,
+    3.35,
+    78,
+    "#c84537",
+    0.374,
+    1.16,
+    0.724,
+    "硃砂紅"
+  ],
+  "meshes": {
+    "near": {
+      "key": "media/car21.bin",
+      "package": "Start-21.bin",
+      "offset": 0,
+      "packedBytes": 823952,
+      "decodedBytes": 823952,
+      "packed": false,
+      "sha256": "c72eeca1162e3abb08a504f575ad2fcbf40709f1ec628ede6288c18a3e8d3e6f"
+    },
+    "far": {
+      "key": "media/far21.bin",
+      "package": "Mesh-4.bin",
+      "offset": 95877,
+      "packedBytes": 128240,
+      "decodedBytes": 221360,
+      "packed": true,
+      "sha256": "527da8026255cb4a04de9ead5a96fb1eef3f7bfc6f941d3b248a238c00874d5a"
+    }
+  }
+}

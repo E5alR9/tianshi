@@ -1,0 +1,853 @@
+{
+  "base": "6f4e82f95481a1f1e4507478b2afa3917fc6cd7a",
+  "specs": {
+    "lists": {
+      "track.js": {
+        "i": 21,
+        "definition": [
+          "BRUTE",
+          "GTX",
+          "長鼻肌肉轎跑",
+          "RWD",
+          359,
+          3.35,
+          78,
+          "#c84537",
+          0.374,
+          1.16,
+          0.724,
+          "硃砂紅"
+        ],
+        "v8": 2
+      },
+      "practice-worker.js": {
+        "i": 21,
+        "definition": [
+          "BRUTE",
+          "GTX",
+          "長鼻肌肉轎跑",
+          "RWD",
+          359,
+          3.35,
+          78,
+          "#c84537",
+          0.374,
+          1.16,
+          0.724,
+          "硃砂紅"
+        ],
+        "v8": 2
+      }
+    },
+    "physicsSpec": {
+      "id": 21,
+      "name": "BRUTE GTX",
+      "mass": 1675,
+      "drive": "RWD",
+      "powerKW": 440,
+      "topSpeedKmh": 359,
+      "frontWeight": 0.55,
+      "cgHeight": 0.53,
+      "frontFrequency": 1.55,
+      "rearFrequency": 1.62,
+      "cdA": 0.87,
+      "clA": 0.35,
+      "originHeight": 0.7492589999999999,
+      "length": 5.269,
+      "width": 2.5476,
+      "height": 1.1892999999999998,
+      "wheels": [
+        {
+          "x": 1.4113,
+          "z": 1.0424,
+          "y": -0.37501,
+          "radius": 0.37525,
+          "width": 0.2928,
+          "wheelMass": 29.38
+        },
+        {
+          "x": 1.4113,
+          "z": -1.0424,
+          "y": -0.37501,
+          "radius": 0.37525,
+          "width": 0.2928,
+          "wheelMass": 29.38
+        },
+        {
+          "x": -1.3887,
+          "z": 1.0654,
+          "y": -0.37501,
+          "radius": 0.37525,
+          "width": 0.2928,
+          "wheelMass": 29.38
+        },
+        {
+          "x": -1.3887,
+          "z": -1.0654,
+          "y": -0.37501,
+          "radius": 0.37525,
+          "width": 0.2928,
+          "wheelMass": 29.38
+        }
+      ]
+    },
+    "physicsSha256": "4d2fe467baba6c11080aaff034d518418717078b4572c624888f49536ae672c5",
+    "physicsEvidence": {
+      "suspension": "c.addWheel(EI(j.x,V,j.z),j9,P9,K,j.radius),c.setWheelSuspensionStiffness(Z,O),c.setWheelSuspensionCompression(Z,6.6*(v/1.55)),c.setWheelSuspensionRelaxation(Z,7*(v/1.55)),c.setWheelMaxSuspensionTravel(Z,.22)",
+      "steering": "UB=g=>.52-.28*nA(Math.abs(g)/45,0,1)",
+      "limits": "let j=a.wheels[Z],v=Z<2?a.frontFrequency:a.rearFrequency,O=38*(v/1.55)**2,V=j.y+.25,K=.25+9.81/(4*O);c.addWheel(EI(j.x,V,j.z),j9,P9,K,j.radius),c.setWheelSuspensionStiffness(Z,O),c.setWheelSuspensionCompression(Z,6.6*(v/1.55)),c.setWheelSuspensionRelaxation(Z,7*(v/1.55)),c.setWheelMaxSuspensionTravel(Z,.22),c.setWheelMaxSuspensionForce(Z,x*9.81*(Z<2?a.frontWeight:1-a.frontWeight)*3),c.setWheelFrictionSlip(Z,MB(a)),c.setWheelSideFrictionStiffness(Z,1.5),P.wheels.push({a:j.x,l:j.z,radius:j.radius,width:j.width,hardpointY:V,restLength"
+    },
+    "classicEvidence": {
+      "track.js": [
+        {
+          "line": 343,
+          "text": "c.heave=limit(c.heave+c.damper*dt,-.105,.072);"
+        },
+        {
+          "line": 488,
+          "text": "const rack=-steer*(.42-.265*min(1,c.v/66))-bend*2.65+c.sliding*(c.slip-pathYaw);"
+        },
+        {
+          "line": 489,
+          "text": "c.rack=mix(c.rack,limit(rack,-.48,.48),1-exp(-dt*13));"
+        },
+        {
+          "line": 492,
+          "text": "c.lean=mix(c.lean,c.air?0:limit(-.00185*cornerLoad,-.064,.064),1-exp(-dt*6.8));"
+        }
+      ],
+      "practice-worker.js": [
+        {
+          "line": 343,
+          "text": "c.heave=limit(c.heave+c.damper*dt,-.105,.072);"
+        },
+        {
+          "line": 488,
+          "text": "const rack=-steer*(.42-.265*min(1,c.v/66))-bend*2.65+c.sliding*(c.slip-pathYaw);"
+        },
+        {
+          "line": 489,
+          "text": "c.rack=mix(c.rack,limit(rack,-.48,.48),1-exp(-dt*13));"
+        },
+        {
+          "line": 492,
+          "text": "c.lean=mix(c.lean,c.air?0:limit(-.00185*cornerLoad,-.064,.064),1-exp(-dt*6.8));"
+        }
+      ]
+    },
+    "travel": {
+      "front": {
+        "restLengthM": 0.31453947368421054,
+        "loadedLengthM": 0.25,
+        "droopM": -0.06453947368421054,
+        "compressionM": 0.15546052631578947,
+        "totalM": 0.22
+      },
+      "rear": {
+        "restLengthM": 0.3090824895314418,
+        "loadedLengthM": 0.25,
+        "droopM": -0.059082489531441795,
+        "compressionM": 0.1609175104685582,
+        "totalM": 0.22
+      }
+    }
+  },
+  "extract": {
+    "car": 21,
+    "definition": [
+      "BRUTE",
+      "GTX",
+      "長鼻肌肉轎跑",
+      "RWD",
+      359,
+      3.35,
+      78,
+      "#c84537",
+      0.374,
+      1.16,
+      0.724,
+      "硃砂紅"
+    ],
+    "meshes": {
+      "near": {
+        "key": "media/car21.bin",
+        "package": "Start-21.bin",
+        "offset": 0,
+        "packedBytes": 823952,
+        "decodedBytes": 823952,
+        "packed": false,
+        "sha256": "c72eeca1162e3abb08a504f575ad2fcbf40709f1ec628ede6288c18a3e8d3e6f"
+      },
+      "far": {
+        "key": "media/far21.bin",
+        "package": "Mesh-4.bin",
+        "offset": 95877,
+        "packedBytes": 128240,
+        "decodedBytes": 221360,
+        "packed": true,
+        "sha256": "527da8026255cb4a04de9ead5a96fb1eef3f7bfc6f941d3b248a238c00874d5a"
+      }
+    }
+  },
+  "format": {
+    "near": {
+      "ax": [
+        1.4110000133514404,
+        1.3890000581741333,
+        0.37400001287460327
+      ],
+      "vertices": 41985,
+      "triangles": 53352,
+      "uniqueVertexRecords": 41941,
+      "uniquePositions": 32362,
+      "indexBits": 16,
+      "maxIndex": 41984,
+      "groups": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "groupVertices": {
+        "0": 27181,
+        "1": 3507,
+        "2": 3507,
+        "3": 3507,
+        "4": 3507,
+        "5": 194,
+        "6": 194,
+        "7": 194,
+        "8": 194
+      },
+      "groupTriangles": {
+        "0": 37500,
+        "1": 3711,
+        "2": 3711,
+        "3": 3711,
+        "4": 3711,
+        "5": 252,
+        "6": 252,
+        "7": 252,
+        "8": 252
+      },
+      "plateTriangles": 4,
+      "plateAllVertices": 8,
+      "plateUsedVertices": 8,
+      "plateFrontVertices": 4,
+      "plateRearVertices": 4,
+      "zeroNormalsAll": 47,
+      "zeroNormalsPlate": 0,
+      "zeroNormalsNonPlate": 47,
+      "zeroNormalDetails": {
+        "g0/role2": 18,
+        "g0/role4": 9,
+        "g0/role14": 8,
+        "g0/role16": 10,
+        "g0/role19": 2
+      },
+      "degenerateTriangles": 789,
+      "degenerateDetails": {
+        "g0/role1": 18,
+        "g0/role2": 102,
+        "g0/role4": 223,
+        "g0/role14": 152,
+        "g0/role16": 240,
+        "g0/role19": 54
+      },
+      "badIndices": 0,
+      "unusedVertices": 0,
+      "mixedGroupTriangles": 0,
+      "role12Vertices": 392,
+      "role12Triangles": 656,
+      "role12Groups": {
+        "5": 98,
+        "6": 98,
+        "7": 98,
+        "8": 98
+      },
+      "bboxMin": [
+        -1.2738,
+        -2.7778,
+        -0.001
+      ],
+      "bboxMax": [
+        1.2738,
+        2.4912,
+        1.1883
+      ],
+      "bboxSize": [
+        2.5476,
+        5.269,
+        1.1893
+      ],
+      "sha256": "c72eeca1162e3abb08a504f575ad2fcbf40709f1ec628ede6288c18a3e8d3e6f",
+      "roundtripExact": true,
+      "expectedFromPhysics": [
+        1.4113,
+        1.3887,
+        0.3742489999999999
+      ],
+      "headerDeltaMm": [
+        -0.3,
+        0.3,
+        -0.25
+      ],
+      "headerOk": true,
+      "bboxDeltaMm": 0.0,
+      "inputPackageMatchesBaseline": true,
+      "pass": false
+    },
+    "far": {
+      "ax": [
+        1.4110000133514404,
+        1.3890000581741333,
+        0.37400001287460327
+      ],
+      "vertices": 9893,
+      "triangles": 17104,
+      "uniqueVertexRecords": 9893,
+      "uniquePositions": 9805,
+      "indexBits": 16,
+      "maxIndex": 9892,
+      "groups": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "groupVertices": {
+        "0": 7987,
+        "1": 434,
+        "2": 435,
+        "3": 480,
+        "4": 481,
+        "5": 17,
+        "6": 17,
+        "7": 21,
+        "8": 21
+      },
+      "groupTriangles": {
+        "0": 13659,
+        "1": 767,
+        "2": 765,
+        "3": 891,
+        "4": 892,
+        "5": 28,
+        "6": 28,
+        "7": 37,
+        "8": 37
+      },
+      "plateTriangles": 4,
+      "plateAllVertices": 8,
+      "plateUsedVertices": 8,
+      "plateFrontVertices": 4,
+      "plateRearVertices": 4,
+      "zeroNormalsAll": 24,
+      "zeroNormalsPlate": 0,
+      "zeroNormalsNonPlate": 24,
+      "zeroNormalDetails": {
+        "g0/role1": 5,
+        "g0/role4": 9,
+        "g0/role16": 8,
+        "g0/role19": 2
+      },
+      "degenerateTriangles": 0,
+      "degenerateDetails": {},
+      "badIndices": 0,
+      "unusedVertices": 0,
+      "mixedGroupTriangles": 0,
+      "role12Vertices": 76,
+      "role12Triangles": 130,
+      "role12Groups": {
+        "5": 17,
+        "6": 17,
+        "7": 21,
+        "8": 21
+      },
+      "bboxMin": [
+        -1.2723,
+        -2.7778,
+        -0.001
+      ],
+      "bboxMax": [
+        1.2723,
+        2.4912,
+        1.1883
+      ],
+      "bboxSize": [
+        2.5446,
+        5.269,
+        1.1893
+      ],
+      "sha256": "527da8026255cb4a04de9ead5a96fb1eef3f7bfc6f941d3b248a238c00874d5a",
+      "roundtripExact": true,
+      "expectedFromPhysics": [
+        1.4113,
+        1.3887,
+        0.3742489999999999
+      ],
+      "headerDeltaMm": [
+        -0.3,
+        0.3,
+        -0.25
+      ],
+      "headerOk": true,
+      "bboxDeltaMm": 0.0,
+      "inputPackageMatchesBaseline": true,
+      "pass": false
+    }
+  },
+  "wheels": {
+    "near": {
+      "1": {
+        "g": 1,
+        "label": "右前",
+        "sign": -1,
+        "cx": -1.0424,
+        "pivot": -1.0424,
+        "hy": -1.4110000133514404,
+        "hz": 0.37400001287460327,
+        "xlo": -1.1888,
+        "xhi": -0.896,
+        "halfw": 0.14640000000000003,
+        "R": 0.37570394432702336,
+        "zmin": -0.001,
+        "zmax": 0.7495
+      },
+      "2": {
+        "g": 2,
+        "label": "左前",
+        "sign": 1,
+        "cx": 1.0424,
+        "pivot": 1.0424,
+        "hy": -1.4110000133514404,
+        "hz": 0.37400001287460327,
+        "xlo": 0.896,
+        "xhi": 1.1888,
+        "halfw": 0.14640000000000003,
+        "R": 0.37570394432702336,
+        "zmin": -0.001,
+        "zmax": 0.7495
+      },
+      "3": {
+        "g": 3,
+        "label": "右後",
+        "sign": -1,
+        "cx": -1.0654,
+        "pivot": -1.0424,
+        "hy": 1.3890000581741333,
+        "hz": 0.37400001287460327,
+        "xlo": -1.2118,
+        "xhi": -0.919,
+        "halfw": 0.14639999999999997,
+        "R": 0.3757039007686554,
+        "zmin": -0.001,
+        "zmax": 0.7495
+      },
+      "4": {
+        "g": 4,
+        "label": "左後",
+        "sign": 1,
+        "cx": 1.0654,
+        "pivot": 1.0424,
+        "hy": 1.3890000581741333,
+        "hz": 0.37400001287460327,
+        "xlo": 0.919,
+        "xhi": 1.2118,
+        "halfw": 0.14639999999999997,
+        "R": 0.3757039007686554,
+        "zmin": -0.001,
+        "zmax": 0.7495
+      }
+    },
+    "far": {
+      "1": {
+        "g": 1,
+        "label": "右前",
+        "sign": -1,
+        "cx": -1.03705,
+        "pivot": -1.0424,
+        "hy": -1.4110000133514404,
+        "hz": 0.37400001287460327,
+        "xlo": -1.1781,
+        "xhi": -0.896,
+        "halfw": 0.14104999999999995,
+        "R": 0.3756922620935477,
+        "zmin": 0.0034,
+        "zmax": 0.7459
+      },
+      "2": {
+        "g": 2,
+        "label": "左前",
+        "sign": 1,
+        "cx": 1.03705,
+        "pivot": 1.0424,
+        "hy": -1.4110000133514404,
+        "hz": 0.37400001287460327,
+        "xlo": 0.896,
+        "xhi": 1.1781,
+        "halfw": 0.14104999999999995,
+        "R": 0.3756922620935477,
+        "zmin": 0.0034,
+        "zmax": 0.7459
+      },
+      "3": {
+        "g": 3,
+        "label": "右後",
+        "sign": -1,
+        "cx": -1.06,
+        "pivot": -1.0424,
+        "hy": 1.3890000581741333,
+        "hz": 0.37400001287460327,
+        "xlo": -1.201,
+        "xhi": -0.919,
+        "halfw": 0.14100000000000001,
+        "R": 0.3757039007686554,
+        "zmin": -0.001,
+        "zmax": 0.7495
+      },
+      "4": {
+        "g": 4,
+        "label": "左後",
+        "sign": 1,
+        "cx": 1.06,
+        "pivot": 1.0424,
+        "hy": 1.3890000581741333,
+        "hz": 0.37400001287460327,
+        "xlo": 0.919,
+        "xhi": 1.201,
+        "halfw": 0.14100000000000001,
+        "R": 0.3757039007686554,
+        "zmin": -0.001,
+        "zmax": 0.7495
+      }
+    }
+  },
+  "performance": {
+    "seconds": 18.75
+  },
+  "assets": [
+    {
+      "key": "media/aft21.webp",
+      "package": "Garage-5.bin",
+      "offset": 69474,
+      "bytes": 62912,
+      "sha256": "67df74513b1e21eb5f6c261c5f598b6941cbefe5df6659668bb69ff2cd5ec40d"
+    },
+    {
+      "key": "media/car21.bin",
+      "package": "Start-21.bin",
+      "offset": 0,
+      "bytes": 823952,
+      "sha256": "c72eeca1162e3abb08a504f575ad2fcbf40709f1ec628ede6288c18a3e8d3e6f"
+    },
+    {
+      "key": "media/dl21.webp",
+      "package": "Garage-5.bin",
+      "offset": 302450,
+      "bytes": 20964,
+      "sha256": "0db8fdd74380f48a378401f4841b1b0e39e169656969a634c885b2c40b697346"
+    },
+    {
+      "key": "media/dr21.webp",
+      "package": "Garage-5.bin",
+      "offset": 396192,
+      "bytes": 20388,
+      "sha256": "a3b73936bd1949c22c3e404886f1c4fdaf5f1c53c77afe1c67124e237cfe15a9"
+    },
+    {
+      "key": "media/far21.bin",
+      "package": "Mesh-4.bin",
+      "offset": 95877,
+      "bytes": 128240,
+      "sha256": "221a0c3e1808a26816db9727cb9c3c05ec1ee37ff04873eaaa4c87d6f8ac5f49"
+    },
+    {
+      "key": "media/finish/021.webp",
+      "package": "Start-21.bin",
+      "offset": 823952,
+      "bytes": 1134468,
+      "sha256": "3197c991d3107b5d8636609a376e6c007086c907466b8552a5661a3d61315ccf"
+    },
+    {
+      "key": "media/finish/121.webp",
+      "package": "Start-21.bin",
+      "offset": 1958420,
+      "bytes": 1211452,
+      "sha256": "b6263ecd3af92a45ec7b8c5313e40a7b74540f4308e9a1a354e65243e0442b61"
+    },
+    {
+      "key": "media/finish/221.webp",
+      "package": "Start-21.bin",
+      "offset": 3169872,
+      "bytes": 1082768,
+      "sha256": "b47b756f394c420659a64951a60d444f4890e6437a520b024f254fa7f6797796"
+    },
+    {
+      "key": "media/grid/021.mp4",
+      "package": "Start-21.bin",
+      "offset": 4252640,
+      "bytes": 755900,
+      "sha256": "968b0b5fb488f64c7f71579fd7178e01d7d3d5fcdc04762e74882e7c494b5658"
+    },
+    {
+      "key": "media/grid/021s.bin",
+      "package": "Start-21.bin",
+      "offset": 5008540,
+      "bytes": 293768,
+      "sha256": "4da087f7c1366662db501c84a46270d0f7479cce0aa251998fa30626b247e0b6"
+    },
+    {
+      "key": "media/grid/121.mp4",
+      "package": "Start-21.bin",
+      "offset": 5302308,
+      "bytes": 875469,
+      "sha256": "2b08876e98d88b883745e7ba52b4523600e266fcccf435cf4e6e17c36fedb28f"
+    },
+    {
+      "key": "media/grid/121s.bin",
+      "package": "Start-21.bin",
+      "offset": 6177777,
+      "bytes": 305901,
+      "sha256": "91cf5aaed2b5fb596011218c5d7f0663b3555a9a44447e434a8cbac9b6f345e9"
+    },
+    {
+      "key": "media/grid/221.mp4",
+      "package": "Start-21.bin",
+      "offset": 6483678,
+      "bytes": 712217,
+      "sha256": "7d54bd3ad65e69249b4fa25a93d22b7726a724541fdf76d8b3140c171c3607eb"
+    },
+    {
+      "key": "media/grid/221s.bin",
+      "package": "Start-21.bin",
+      "offset": 7195895,
+      "bytes": 259387,
+      "sha256": "4208431401974a4a5fe8bf33ec6ea12e109269ed33d94471c853c8e24d6e2679"
+    },
+    {
+      "key": "media/show21.webp",
+      "package": "Garage-5.bin",
+      "offset": 537894,
+      "bytes": 73520,
+      "sha256": "53e70ef87e7f417f84fe33974574feaf8cb691dc8cb7346905f8ed37fb335d4c"
+    },
+    {
+      "key": "media/tail21.webp",
+      "package": "Garage-5.bin",
+      "offset": 803966,
+      "bytes": 23582,
+      "sha256": "653370a3f6c126bce61d90d6310780d0298cdb2d4cea7faebb99dede69f8e455"
+    },
+    {
+      "key": "media/tint/aft21.webp",
+      "package": "Garage-5.bin",
+      "offset": 920718,
+      "bytes": 47732,
+      "sha256": "249de9b931210f59ce50442d71a84403607dc30ad5da799b914dcb5871feddf7"
+    },
+    {
+      "key": "media/tint/dl21.webp",
+      "package": "Garage-5.bin",
+      "offset": 1072214,
+      "bytes": 16830,
+      "sha256": "458ad88d21f30c9d4e7ab260d7fc1c37cb33d593f8b61b1c4116a9fd1240d9a0"
+    },
+    {
+      "key": "media/tint/dr21.webp",
+      "package": "Garage-5.bin",
+      "offset": 1140722,
+      "bytes": 17372,
+      "sha256": "d6172d04536dd620926735766ef3d760e821055aa190f177248371f3866f725e"
+    },
+    {
+      "key": "media/tint/show21.webp",
+      "package": "Garage-5.bin",
+      "offset": 1233022,
+      "bytes": 49006,
+      "sha256": "c09ff2d67e0cfe51d7937d59e2e7bfbec013facf00736373b2980fea7210c1ae"
+    },
+    {
+      "key": "media/tint/tail21.webp",
+      "package": "Garage-5.bin",
+      "offset": 1394006,
+      "bytes": 14680,
+      "sha256": "2e7ef0c5af6ae69c5def7621004ead8e93d3c3a15cd8164715fe33077a5b2643"
+    },
+    {
+      "key": "media/tint/tl21.webp",
+      "package": "Garage-5.bin",
+      "offset": 1448988,
+      "bytes": 10502,
+      "sha256": "c97894f6e27f27db0371a84d6a8511a6d4726f74b6d4499b90c119097ccc5bfa"
+    },
+    {
+      "key": "media/tint/tr21.webp",
+      "package": "Garage-5.bin",
+      "offset": 1495090,
+      "bytes": 10292,
+      "sha256": "8455b571af38610ebb04c83c486d4951da5eb7fe343e4efade383dc521c992b4"
+    },
+    {
+      "key": "media/tl21.webp",
+      "package": "Garage-5.bin",
+      "offset": 1548456,
+      "bytes": 15408,
+      "sha256": "1a240fc3a90f69f82048e029b368a127c9de8c41a8c809f82fcf1b34a1c268c6"
+    },
+    {
+      "key": "media/tr21.webp",
+      "package": "Garage-5.bin",
+      "offset": 1620468,
+      "bytes": 15564,
+      "sha256": "240ffd37110c66adc3cd5a6e5654e75513def0a4f3db7de80b604087f717af79"
+    }
+  ],
+  "images": [
+    {
+      "key": "media/aft21.webp",
+      "package": "Garage-5.bin",
+      "bytes": 62912,
+      "width": 1280,
+      "height": 704
+    },
+    {
+      "key": "media/dl21.webp",
+      "package": "Garage-5.bin",
+      "bytes": 20964,
+      "width": 564,
+      "height": 314
+    },
+    {
+      "key": "media/dr21.webp",
+      "package": "Garage-5.bin",
+      "bytes": 20388,
+      "width": 564,
+      "height": 314
+    },
+    {
+      "key": "media/show21.webp",
+      "package": "Garage-5.bin",
+      "bytes": 73520,
+      "width": 1280,
+      "height": 704
+    },
+    {
+      "key": "media/tail21.webp",
+      "package": "Garage-5.bin",
+      "bytes": 23582,
+      "width": 640,
+      "height": 488
+    },
+    {
+      "key": "media/tint/aft21.webp",
+      "package": "Garage-5.bin",
+      "bytes": 47732,
+      "width": 1280,
+      "height": 704
+    },
+    {
+      "key": "media/tint/dl21.webp",
+      "package": "Garage-5.bin",
+      "bytes": 16830,
+      "width": 564,
+      "height": 314
+    },
+    {
+      "key": "media/tint/dr21.webp",
+      "package": "Garage-5.bin",
+      "bytes": 17372,
+      "width": 564,
+      "height": 314
+    },
+    {
+      "key": "media/tint/show21.webp",
+      "package": "Garage-5.bin",
+      "bytes": 49006,
+      "width": 1280,
+      "height": 704
+    },
+    {
+      "key": "media/tint/tail21.webp",
+      "package": "Garage-5.bin",
+      "bytes": 14680,
+      "width": 640,
+      "height": 488
+    },
+    {
+      "key": "media/tint/tl21.webp",
+      "package": "Garage-5.bin",
+      "bytes": 10502,
+      "width": 520,
+      "height": 318
+    },
+    {
+      "key": "media/tint/tr21.webp",
+      "package": "Garage-5.bin",
+      "bytes": 10292,
+      "width": 520,
+      "height": 318
+    },
+    {
+      "key": "media/tl21.webp",
+      "package": "Garage-5.bin",
+      "bytes": 15408,
+      "width": 520,
+      "height": 318
+    },
+    {
+      "key": "media/tr21.webp",
+      "package": "Garage-5.bin",
+      "bytes": 15564,
+      "width": 520,
+      "height": 318
+    },
+    {
+      "key": "media/finish/021.webp",
+      "package": "Start-21.bin",
+      "bytes": 1134468,
+      "width": 4032,
+      "height": 2520
+    },
+    {
+      "key": "media/finish/121.webp",
+      "package": "Start-21.bin",
+      "bytes": 1211452,
+      "width": 4032,
+      "height": 2520
+    },
+    {
+      "key": "media/finish/221.webp",
+      "package": "Start-21.bin",
+      "bytes": 1082768,
+      "width": 4032,
+      "height": 2520
+    },
+    {
+      "key": "card21.webp",
+      "package": "card21.webp",
+      "bytes": 19450,
+      "width": 384,
+      "height": 150
+    }
+  ],
+  "cardSha256": "9085dde9bd34780e6e589848333869928a3919e11d0d4e249d62ad1a0243efa4",
+  "nearFarBboxDeltaMm": [
+    1.5,
+    0.0,
+    0.0,
+    -1.5,
+    0.0,
+    0.0
+  ]
+}

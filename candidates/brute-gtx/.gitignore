@@ -1,0 +1,4 @@
+extracted/near.bin
+extracted/far.bin
+__pycache__/
+*.so
