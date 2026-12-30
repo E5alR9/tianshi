@@ -1,0 +1,118 @@
+{
+  "near": [
+    {
+      "group": 1,
+      "pivot": [
+        -0.8085,
+        -1.3735,
+        0.33755
+      ],
+      "tyre_radius_m": 0.33757994978967576,
+      "tyre_width_m": 0.2749999999999999,
+      "rotor_pad_gap_mm": 1.1999999999999789,
+      "barrel_caliper_gap_lower_bound_mm": 7.646979456989916,
+      "bridge_rotor_gap_lower_bound_mm": 2.7441211259633116,
+      "bearing_spindle_gap_lower_bound_mm": 2.5840469979793443
+    },
+    {
+      "group": 2,
+      "pivot": [
+        0.8085,
+        -1.3735,
+        0.33755
+      ],
+      "tyre_radius_m": 0.33757994978967576,
+      "tyre_width_m": 0.2749999999999999,
+      "rotor_pad_gap_mm": 1.1999999999999789,
+      "barrel_caliper_gap_lower_bound_mm": 7.646979456989916,
+      "bridge_rotor_gap_lower_bound_mm": 2.7441211259633116,
+      "bearing_spindle_gap_lower_bound_mm": 2.5840469979793443
+    },
+    {
+      "group": 3,
+      "pivot": [
+        -0.8025,
+        1.3735,
+        0.3395
+      ],
+      "tyre_radius_m": 0.33950088365128017,
+      "tyre_width_m": 0.2849999999999999,
+      "rotor_pad_gap_mm": 1.1999999999999789,
+      "barrel_caliper_gap_lower_bound_mm": 25.385353367216535,
+      "bridge_rotor_gap_lower_bound_mm": 2.7381027577909056,
+      "bearing_spindle_gap_lower_bound_mm": 2.5593191558190704
+    },
+    {
+      "group": 4,
+      "pivot": [
+        0.8025,
+        1.3735,
+        0.3395
+      ],
+      "tyre_radius_m": 0.33950088365128017,
+      "tyre_width_m": 0.2849999999999999,
+      "rotor_pad_gap_mm": 1.1999999999999789,
+      "barrel_caliper_gap_lower_bound_mm": 25.385353367216535,
+      "bridge_rotor_gap_lower_bound_mm": 2.7381027577909056,
+      "bearing_spindle_gap_lower_bound_mm": 2.5593191558190704
+    }
+  ],
+  "far": [
+    {
+      "group": 1,
+      "pivot": [
+        -0.8085,
+        -1.3735,
+        0.33755
+      ],
+      "tyre_radius_m": 0.3375885254270353,
+      "tyre_width_m": 0.2749999999999999,
+      "rotor_pad_gap_mm": 1.1999999999999789,
+      "barrel_caliper_gap_lower_bound_mm": 5.584547526071848,
+      "bridge_rotor_gap_lower_bound_mm": 2.318670955840929,
+      "bearing_spindle_gap_lower_bound_mm": 1.1324963150300822
+    },
+    {
+      "group": 2,
+      "pivot": [
+        0.8085,
+        -1.3735,
+        0.33755
+      ],
+      "tyre_radius_m": 0.3375885254270353,
+      "tyre_width_m": 0.2749999999999999,
+      "rotor_pad_gap_mm": 1.1999999999999789,
+      "barrel_caliper_gap_lower_bound_mm": 5.584547526071848,
+      "bridge_rotor_gap_lower_bound_mm": 2.318670955840929,
+      "bearing_spindle_gap_lower_bound_mm": 1.1324963150300822
+    },
+    {
+      "group": 3,
+      "pivot": [
+        -0.8025,
+        1.3735,
+        0.3395
+      ],
+      "tyre_radius_m": 0.33955890505183356,
+      "tyre_width_m": 0.2849999999999999,
+      "rotor_pad_gap_mm": 1.1999999999999789,
+      "barrel_caliper_gap_lower_bound_mm": 23.14788704879553,
+      "bridge_rotor_gap_lower_bound_mm": 2.394918689114345,
+      "bearing_spindle_gap_lower_bound_mm": 1.1326816471486576
+    },
+    {
+      "group": 4,
+      "pivot": [
+        0.8025,
+        1.3735,
+        0.3395
+      ],
+      "tyre_radius_m": 0.33955890505183356,
+      "tyre_width_m": 0.2849999999999999,
+      "rotor_pad_gap_mm": 1.1999999999999789,
+      "barrel_caliper_gap_lower_bound_mm": 23.14788704879553,
+      "bridge_rotor_gap_lower_bound_mm": 2.394918689114345,
+      "bearing_spindle_gap_lower_bound_mm": 1.1326816471486576
+    }
+  ]
+}

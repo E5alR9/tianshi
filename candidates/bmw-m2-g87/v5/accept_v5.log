@@ -1,0 +1,218 @@
+near parts 368 role12->3 23
+far parts 296 role12->3 22
+near seat parts 2 shortened links 20
+far seat parts 0 shortened links 20
+near mounts trimmed 8
+far mounts trimmed 8
+near mirrored 7
+far mirrored 0
+00:00.056  translation      | WARNING Falling back to standard locale ("C")
+[BIN near] unique_verts=60992 (limit 65535), tris=76516
+[BIN far] unique_verts=24295 (limit 65535), tris=23136
+[BIN QA] {
+  "near": {
+    "vertices": 60992,
+    "triangles": 76516,
+    "bytes": 1191020,
+    "sha256": "edef0d8fdb3260902ee371d44fc15717091bbc3287b8668bad40d633521e3c04",
+    "header_axles_m": [
+      1.3735,
+      1.3735
+    ],
+    "header_radius_m": 0.338525,
+    "physical_radii_m": [
+      0.33755,
+      0.3395
+    ],
+    "groups": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "roles": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      13,
+      14,
+      15,
+      16,
+      19,
+      27,
+      28
+    ],
+    "registration_vertices": 8,
+    "registration_triangles": 4,
+    "zero_normals": 0,
+    "degenerate_tris": 0
+  },
+  "far": {
+    "vertices": 24295,
+    "triangles": 23136,
+    "bytes": 430376,
+    "sha256": "e4cc274fdf2c76a1d5d1e3158b69c6460cc1c468adb05ba4fe978bf83b311643",
+    "header_axles_m": [
+      1.3735,
+      1.3735
+    ],
+    "header_radius_m": 0.338525,
+    "physical_radii_m": [
+      0.33755,
+      0.3395
+    ],
+    "groups": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "roles": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      13,
+      14,
+      15,
+      16,
+      19,
+      27,
+      28
+    ],
+    "registration_vertices": 8,
+    "registration_triangles": 4,
+    "zero_normals": 0,
+    "degenerate_tris": 0
+  }
+}
+[MECH QA] PASS for near & far! Front near gaps (mm): {'rotor_pad_gap_mm': 1.2, 'barrel_caliper_gap_lower_bound_mm': 7.65, 'bridge_rotor_gap_lower_bound_mm': 2.74, 'bearing_spindle_gap_lower_bound_mm': 2.58}
+[SWEEP near g1] min_clear=32.64mm hits=0 part=R wheel arch liner 0 | ext75mm=14.18mm (hits=0)
+[SWEEP near g2] min_clear=32.64mm hits=0 part=L wheel arch liner 0 | ext75mm=14.18mm (hits=0)
+[SWEEP near g3] min_clear=25.41mm hits=0 part=R rear quarter closed side skin | ext75mm=5.48mm (hits=0)
+[SWEEP near g4] min_clear=25.41mm hits=0 part=L rear quarter closed side skin | ext75mm=5.48mm (hits=0)
+[SWEEP far g1] min_clear=27.90mm hits=0 part=R wheel arch liner 0 | ext75mm=8.82mm (hits=0)
+[SWEEP far g2] min_clear=27.90mm hits=0 part=L wheel arch liner 0 | ext75mm=8.82mm (hits=0)
+[SWEEP far g3] min_clear=22.40mm hits=0 part=R rolled arch lip 1 | ext75mm=2.40mm (hits=0)
+[SWEEP far g4] min_clear=22.40mm hits=0 part=L rolled arch lip 1 | ext75mm=2.40mm (hits=0)
+ALL QA COMPLETE!
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
+00:00.058  translation      | WARNING Falling back to standard locale ("C")
+[FULL near g1] poses=1178 clip=0 deepest=0.0mm firstClip=None minClear=12.6mm parts=[]
+[FULL near g2] poses=1178 clip=0 deepest=0.0mm firstClip=None minClear=12.6mm parts=[]
+[FULL near g3] poses=29 clip=0 deepest=0.0mm firstClip=None minClear=10.5mm parts=[]
+[FULL near g4] poses=29 clip=0 deepest=0.0mm firstClip=None minClear=10.5mm parts=[]
+[FULL far g1] poses=1178 clip=0 deepest=0.0mm firstClip=None minClear=7.1mm parts=[]
+[FULL far g2] poses=1178 clip=0 deepest=0.0mm firstClip=None minClear=7.1mm parts=[]
+[FULL far g3] poses=29 clip=0 deepest=0.0mm firstClip=None minClear=7.4mm parts=[]
+[FULL far g4] poses=29 clip=0 deepest=0.0mm firstClip=None minClear=7.4mm parts=[]
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
+00:00.051  translation      | WARNING Falling back to standard locale ("C")
+near FR hub [-0.8085, -1.3735, 0.3376] poses 279 hit pairs 0
+near FL hub [0.8085, -1.3735, 0.3376] poses 279 hit pairs 0
+near RR hub [-0.8025, 1.3735, 0.3395] poses 29 hit pairs 0
+near RL hub [0.8025, 1.3735, 0.3395] poses 29 hit pairs 0
+far FR hub [-0.8085, -1.3735, 0.3376] poses 279 hit pairs 0
+far FL hub [0.8085, -1.3735, 0.3376] poses 279 hit pairs 0
+far RR hub [-0.8025, 1.3735, 0.3395] poses 29 hit pairs 0
+far RL hub [0.8025, 1.3735, 0.3395] poses 29 hit pairs 0
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
+00:00.058  translation      | WARNING Falling back to standard locale ("C")
+samples 786946 tris 49756
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
+00:00.071  translation      | WARNING Falling back to standard locale ("C")
+center_nose      v 12 t 20 hits 0 depth_mm 0.00
+center_hood      v 10 t 16 hits 0 depth_mm 0.00
+center_cabin     v 17 t 30 hits 0 depth_mm 0.00
+center_rear      v  9 t 14 hits 0 depth_mm 0.00
+center_tail      v 14 t 24 hits 0 depth_mm 0.00
+nose_L           v 17 t 30 hits 0 depth_mm 0.00
+tail_L           v 15 t 26 hits 0 depth_mm 0.00
+sill_door_L      v 18 t 32 hits 0 depth_mm 0.00
+fender_front_L0  v 10 t 16 hits 0 depth_mm 0.00
+fender_front_L1  v 10 t 16 hits 0 depth_mm 0.00
+fender_front_L2  v 11 t 18 hits 0 depth_mm 0.00
+fender_front_L3  v 10 t 16 hits 0 depth_mm 0.00
+fender_front_L4  v 11 t 18 hits 0 depth_mm 0.00
+fender_front_L5  v 11 t 18 hits 0 depth_mm 0.00
+fender_front_L6  v 13 t 22 hits 0 depth_mm 0.00
+fender_rear_L0   v 12 t 20 hits 0 depth_mm 0.00
+fender_rear_L1   v 10 t 16 hits 0 depth_mm 0.00
+fender_rear_L2   v 11 t 18 hits 0 depth_mm 0.00
+fender_rear_L3   v 10 t 16 hits 0 depth_mm 0.00
+fender_rear_L4   v 11 t 18 hits 0 depth_mm 0.00
+fender_rear_L5   v 12 t 20 hits 0 depth_mm 0.00
+fender_rear_L6   v 10 t 16 hits 0 depth_mm 0.00
+nose_R           v 13 t 22 hits 0 depth_mm 0.00
+tail_R           v 13 t 22 hits 0 depth_mm 0.00
+sill_door_R      v 19 t 34 hits 0 depth_mm 0.00
+fender_front_R0  v  8 t 12 hits 0 depth_mm 0.00
+fender_front_R1  v  9 t 14 hits 0 depth_mm 0.00
+fender_front_R2  v 10 t 16 hits 0 depth_mm 0.00
+fender_front_R3  v  9 t 14 hits 0 depth_mm 0.00
+fender_front_R4  v  9 t 14 hits 0 depth_mm 0.00
+fender_front_R5  v  9 t 14 hits 0 depth_mm 0.00
+fender_front_R6  v 10 t 16 hits 0 depth_mm 0.00
+fender_rear_R0   v  9 t 14 hits 0 depth_mm 0.00
+fender_rear_R1   v 12 t 20 hits 0 depth_mm 0.00
+fender_rear_R2   v 11 t 18 hits 0 depth_mm 0.00
+fender_rear_R3   v 11 t 18 hits 0 depth_mm 0.00
+fender_rear_R4   v 10 t 16 hits 0 depth_mm 0.00
+fender_rear_R5   v 11 t 18 hits 0 depth_mm 0.00
+fender_rear_R6   v 11 t 18 hits 0 depth_mm 0.00
+intruding pieces 0
+wrote 10140 bytes pieces 39 verts 448 tris 740
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
+tyre near g1 poses=1178 clip=0 minClear=0.01257
+tyre near g2 poses=1178 clip=0 minClear=0.01257
+tyre near g3 poses=29 clip=0 minClear=0.01046
+tyre near g4 poses=29 clip=0 minClear=0.01046
+tyre far g1 poses=1178 clip=0 minClear=0.00711
+tyre far g2 poses=1178 clip=0 minClear=0.00711
+tyre far g3 poses=29 clip=0 minClear=0.0074
+tyre far g4 poses=29 clip=0 minClear=0.0074
+mech near FR poses=279 hitPairs=0
+mech near FL poses=279 hitPairs=0
+mech near RR poses=29 hitPairs=0
+mech near RL poses=29 hitPairs=0
+mech far FR poses=279 hitPairs=0
+mech far FL poses=279 hitPairs=0
+mech far RR poses=29 hitPairs=0
+mech far RL poses=29 hitPairs=0
+near verts 60992 tris 76516 role12 False badgeo 0
+far verts 24295 tris 23136 role12 False badgeo 0
+collision pieces 39 verts 448 tris 740
+ACCEPT PASS 0

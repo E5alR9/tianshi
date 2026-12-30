@@ -1,0 +1,188 @@
+[
+  {
+    "lod": "near",
+    "samples": [
+      {
+        "group": 1,
+        "poses": 1178,
+        "clipPoses": 0,
+        "deepestPenetrationM": 0.0,
+        "firstClipBumpM": null,
+        "minClearanceM": 0.01257,
+        "worstPose": {
+          "yawDeg": 34.55,
+          "bumpM": 0.075,
+          "part": "R wheel arch liner 0"
+        },
+        "clipParts": [],
+        "steerDeg": [
+          -34.55,
+          34.55
+        ],
+        "bumpM": [
+          -0.075,
+          0.075
+        ]
+      },
+      {
+        "group": 2,
+        "poses": 1178,
+        "clipPoses": 0,
+        "deepestPenetrationM": 0.0,
+        "firstClipBumpM": null,
+        "minClearanceM": 0.01257,
+        "worstPose": {
+          "yawDeg": -34.55,
+          "bumpM": 0.075,
+          "part": "L wheel arch liner 0"
+        },
+        "clipParts": [],
+        "steerDeg": [
+          -34.55,
+          34.55
+        ],
+        "bumpM": [
+          -0.075,
+          0.075
+        ]
+      },
+      {
+        "group": 3,
+        "poses": 29,
+        "clipPoses": 0,
+        "deepestPenetrationM": 0.0,
+        "firstClipBumpM": null,
+        "minClearanceM": 0.01046,
+        "worstPose": {
+          "yawDeg": 0.0,
+          "bumpM": 0.07,
+          "part": "R rear quarter closed side skin"
+        },
+        "clipParts": [],
+        "steerDeg": [
+          0.0,
+          0.0
+        ],
+        "bumpM": [
+          -0.07,
+          0.07
+        ]
+      },
+      {
+        "group": 4,
+        "poses": 29,
+        "clipPoses": 0,
+        "deepestPenetrationM": 0.0,
+        "firstClipBumpM": null,
+        "minClearanceM": 0.01046,
+        "worstPose": {
+          "yawDeg": 0.0,
+          "bumpM": 0.07,
+          "part": "L rear quarter closed side skin"
+        },
+        "clipParts": [],
+        "steerDeg": [
+          0.0,
+          0.0
+        ],
+        "bumpM": [
+          -0.07,
+          0.07
+        ]
+      }
+    ]
+  },
+  {
+    "lod": "far",
+    "samples": [
+      {
+        "group": 1,
+        "poses": 1178,
+        "clipPoses": 0,
+        "deepestPenetrationM": 0.0,
+        "firstClipBumpM": null,
+        "minClearanceM": 0.00711,
+        "worstPose": {
+          "yawDeg": 34.55,
+          "bumpM": 0.075,
+          "part": "R wheel arch liner 0"
+        },
+        "clipParts": [],
+        "steerDeg": [
+          -34.55,
+          34.55
+        ],
+        "bumpM": [
+          -0.075,
+          0.075
+        ]
+      },
+      {
+        "group": 2,
+        "poses": 1178,
+        "clipPoses": 0,
+        "deepestPenetrationM": 0.0,
+        "firstClipBumpM": null,
+        "minClearanceM": 0.00711,
+        "worstPose": {
+          "yawDeg": -34.55,
+          "bumpM": 0.075,
+          "part": "L wheel arch liner 0"
+        },
+        "clipParts": [],
+        "steerDeg": [
+          -34.55,
+          34.55
+        ],
+        "bumpM": [
+          -0.075,
+          0.075
+        ]
+      },
+      {
+        "group": 3,
+        "poses": 29,
+        "clipPoses": 0,
+        "deepestPenetrationM": 0.0,
+        "firstClipBumpM": null,
+        "minClearanceM": 0.0074,
+        "worstPose": {
+          "yawDeg": 0.0,
+          "bumpM": 0.07,
+          "part": "R rolled arch lip 1"
+        },
+        "clipParts": [],
+        "steerDeg": [
+          0.0,
+          0.0
+        ],
+        "bumpM": [
+          -0.07,
+          0.07
+        ]
+      },
+      {
+        "group": 4,
+        "poses": 29,
+        "clipPoses": 0,
+        "deepestPenetrationM": 0.0,
+        "firstClipBumpM": null,
+        "minClearanceM": 0.0074,
+        "worstPose": {
+          "yawDeg": 0.0,
+          "bumpM": 0.07,
+          "part": "L rolled arch lip 1"
+        },
+        "clipParts": [],
+        "steerDeg": [
+          0.0,
+          0.0
+        ],
+        "bumpM": [
+          -0.07,
+          0.07
+        ]
+      }
+    ]
+  }
+]

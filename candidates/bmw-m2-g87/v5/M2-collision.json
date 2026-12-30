@@ -1,0 +1,643 @@
+{
+ "format": "M2CH version 2",
+ "endianness": "little",
+ "layout": [
+  "char[4] magic 'M2CH'",
+  "uint32 version = 2",
+  "uint32 npieces",
+  "npieces * (uint32 nverts, uint32 ntris)",
+  "for each piece: nverts * float32 xyz, then ntris * 3 * uint16 indices local to the piece"
+ ],
+ "coordinates": "engine frame, metres, +X driver left, front -Y, +Z up",
+ "excluded": "mirrors, interior, suspension, engine, chassis, wheels, brakes",
+ "wheel_envelope": "front heave +/-75 mm and rack +/-0.52 rad with Ackermann; rear heave +/-70 mm",
+ "npieces": 39,
+ "total_verts": 448,
+ "total_tris": 740,
+ "pieces": [
+  {
+   "name": "center_nose",
+   "verts": 12,
+   "tris": 20,
+   "bounds_min": [
+    -0.45975,
+    -2.2141,
+    0.123
+   ],
+   "bounds_max": [
+    0.4593,
+    -1.82609,
+    0.91247
+   ],
+   "envelope_hits": 0
+  },
+  {
+   "name": "center_hood",
+   "verts": 10,
+   "tris": 16,
+   "bounds_min": [
+    -0.4572,
+    -1.8155,
+    0.123
+   ],
+   "bounds_max": [
+    0.4573,
+    -0.3544,
+    1.1246
+   ],
+   "envelope_hits": 0
+  },
+  {
+   "name": "center_cabin",
+   "verts": 17,
+   "tris": 30,
+   "bounds_min": [
+    -0.4593,
+    -0.34783,
+    0.123
+   ],
+   "bounds_max": [
+    0.459,
+    0.94955,
+    1.414
+   ],
+   "envelope_hits": 0
+  },
+  {
+   "name": "center_rear",
+   "verts": 9,
+   "tris": 14,
+   "bounds_min": [
+    -0.45652,
+    0.95652,
+    0.123
+   ],
+   "bounds_max": [
+    0.45993,
+    1.81087,
+    1.3011
+   ],
+   "envelope_hits": 0
+  },
+  {
+   "name": "center_tail",
+   "verts": 14,
+   "tris": 24,
+   "bounds_min": [
+    -0.45797,
+    1.82609,
+    0.123
+   ],
+   "bounds_max": [
+    0.4567,
+    2.3576,
+    0.9612
+   ],
+   "envelope_hits": 0
+  },
+  {
+   "name": "nose_L",
+   "verts": 17,
+   "tris": 30,
+   "bounds_min": [
+    0.4606,
+    -2.21355,
+    0.123
+   ],
+   "bounds_max": [
+    0.93785,
+    -1.8207,
+    0.9022
+   ],
+   "envelope_hits": 0
+  },
+  {
+   "name": "tail_L",
+   "verts": 15,
+   "tris": 26,
+   "bounds_min": [
+    0.4603,
+    1.8209,
+    0.123
+   ],
+   "bounds_max": [
+    0.91677,
+    2.3575,
+    0.9603
+   ],
+   "envelope_hits": 0
+  },
+  {
+   "name": "sill_door_L",
+   "verts": 18,
+   "tris": 32,
+   "bounds_min": [
+    0.46023,
+    -0.97612,
+    0.123
+   ],
+   "bounds_max": [
+    0.941,
+    0.9775,
+    1.36937
+   ],
+   "envelope_hits": 0
+  },
+  {
+   "name": "fender_front_L0",
+   "verts": 10,
+   "tris": 16,
+   "bounds_min": [
+    0.465,
+    -1.81853,
+    0.24337
+   ],
+   "bounds_max": [
+    0.941,
+    -1.70437,
+    0.92343
+   ],
+   "envelope_hits": 0
+  },
+  {
+   "name": "fender_front_L1",
+   "verts": 10,
+   "tris": 16,
+   "bounds_min": [
+    0.465,
+    -1.6975,
+    0.624
+   ],
+   "bounds_max": [
+    0.941,
+    -1.5807,
+    0.9405
+   ],
+   "envelope_hits": 0
+  },
+  {
+   "name": "fender_front_L2",
+   "verts": 11,
+   "tris": 18,
+   "bounds_min": [
+    0.465,
+    -1.57788,
+    0.7217
+   ],
+   "bounds_max": [
+    0.941,
+    -1.461,
+    0.9527
+   ],
+   "envelope_hits": 0
+  },
+  {
+   "name": "fender_front_L3",
+   "verts": 10,
+   "tris": 16,
+   "bounds_min": [
+    0.465,
+    -1.45587,
+    0.7627
+   ],
+   "bounds_max": [
+    0.941,
+    -1.34005,
+    0.96303
+   ],
+   "envelope_hits": 0
+  },
+  {
+   "name": "fender_front_L4",
+   "verts": 11,
+   "tris": 18,
+   "bounds_min": [
+    0.465,
+    -1.33425,
+    0.74105
+   ],
+   "bounds_max": [
+    0.941,
+    -1.2202,
+    0.96987
+   ],
+   "envelope_hits": 0
+  },
+  {
+   "name": "fender_front_L5",
+   "verts": 11,
+   "tris": 18,
+   "bounds_min": [
+    0.465,
+    -1.21965,
+    0.6763
+   ],
+   "bounds_max": [
+    0.941,
+    -1.10505,
+    0.97457
+   ],
+   "envelope_hits": 0
+  },
+  {
+   "name": "fender_front_L6",
+   "verts": 13,
+   "tris": 22,
+   "bounds_min": [
+    0.4628,
+    -1.0998,
+    0.52255
+   ],
+   "bounds_max": [
+    0.9364,
+    -0.9808,
+    0.9804
+   ],
+   "envelope_hits": 0
+  },
+  {
+   "name": "fender_rear_L0",
+   "verts": 12,
+   "tris": 20,
+   "bounds_min": [
+    0.4605,
+    0.98127,
+    0.49523
+   ],
+   "bounds_max": [
+    0.941,
+    1.1,
+    1.28417
+   ],
+   "envelope_hits": 0
+  },
+  {
+   "name": "fender_rear_L1",
+   "verts": 10,
+   "tris": 16,
+   "bounds_min": [
+    0.4618,
+    1.1,
+    0.6652
+   ],
+   "bounds_max": [
+    0.941,
+    1.216,
+    1.2306
+   ],
+   "envelope_hits": 0
+  },
+  {
+   "name": "fender_rear_L2",
+   "verts": 11,
+   "tris": 18,
+   "bounds_min": [
+    0.4644,
+    1.22195,
+    0.7318
+   ],
+   "bounds_max": [
+    0.941,
+    1.33798,
+    1.1766
+   ],
+   "envelope_hits": 0
+  },
+  {
+   "name": "fender_rear_L3",
+   "verts": 10,
+   "tris": 16,
+   "bounds_min": [
+    0.46263,
+    1.3413,
+    0.7552
+   ],
+   "bounds_max": [
+    0.941,
+    1.45878,
+    1.1221
+   ],
+   "envelope_hits": 0
+  },
+  {
+   "name": "fender_rear_L4",
+   "verts": 11,
+   "tris": 18,
+   "bounds_min": [
+    0.46487,
+    1.4616,
+    0.7124
+   ],
+   "bounds_max": [
+    0.941,
+    1.58,
+    1.0709
+   ],
+   "envelope_hits": 0
+  },
+  {
+   "name": "fender_rear_L5",
+   "verts": 12,
+   "tris": 20,
+   "bounds_min": [
+    0.46167,
+    1.58,
+    0.6187
+   ],
+   "bounds_max": [
+    0.941,
+    1.6961,
+    1.01667
+   ],
+   "envelope_hits": 0
+  },
+  {
+   "name": "fender_rear_L6",
+   "verts": 10,
+   "tris": 16,
+   "bounds_min": [
+    0.4606,
+    1.7004,
+    0.22848
+   ],
+   "bounds_max": [
+    0.941,
+    1.818,
+    0.98707
+   ],
+   "envelope_hits": 0
+  },
+  {
+   "name": "nose_R",
+   "verts": 13,
+   "tris": 22,
+   "bounds_min": [
+    -0.941,
+    -2.2136,
+    0.123
+   ],
+   "bounds_max": [
+    -0.4603,
+    -1.8207,
+    0.9022
+   ],
+   "envelope_hits": 0
+  },
+  {
+   "name": "tail_R",
+   "verts": 13,
+   "tris": 22,
+   "bounds_min": [
+    -0.91677,
+    1.8205,
+    0.123
+   ],
+   "bounds_max": [
+    -0.46247,
+    2.3575,
+    0.96033
+   ],
+   "envelope_hits": 0
+  },
+  {
+   "name": "sill_door_R",
+   "verts": 19,
+   "tris": 34,
+   "bounds_min": [
+    -0.9363,
+    -0.97612,
+    0.123
+   ],
+   "bounds_max": [
+    -0.46177,
+    0.979,
+    1.38473
+   ],
+   "envelope_hits": 0
+  },
+  {
+   "name": "fender_front_R0",
+   "verts": 8,
+   "tris": 12,
+   "bounds_min": [
+    -0.941,
+    -1.81853,
+    0.24337
+   ],
+   "bounds_max": [
+    -0.465,
+    -1.70553,
+    0.92343
+   ],
+   "envelope_hits": 0
+  },
+  {
+   "name": "fender_front_R1",
+   "verts": 9,
+   "tris": 14,
+   "bounds_min": [
+    -0.941,
+    -1.6975,
+    0.624
+   ],
+   "bounds_max": [
+    -0.465,
+    -1.5807,
+    0.9405
+   ],
+   "envelope_hits": 0
+  },
+  {
+   "name": "fender_front_R2",
+   "verts": 10,
+   "tris": 16,
+   "bounds_min": [
+    -0.941,
+    -1.57788,
+    0.7217
+   ],
+   "bounds_max": [
+    -0.465,
+    -1.461,
+    0.9527
+   ],
+   "envelope_hits": 0
+  },
+  {
+   "name": "fender_front_R3",
+   "verts": 9,
+   "tris": 14,
+   "bounds_min": [
+    -0.941,
+    -1.45587,
+    0.7627
+   ],
+   "bounds_max": [
+    -0.465,
+    -1.3405,
+    0.96303
+   ],
+   "envelope_hits": 0
+  },
+  {
+   "name": "fender_front_R4",
+   "verts": 9,
+   "tris": 14,
+   "bounds_min": [
+    -0.941,
+    -1.33425,
+    0.74105
+   ],
+   "bounds_max": [
+    -0.465,
+    -1.2202,
+    0.96987
+   ],
+   "envelope_hits": 0
+  },
+  {
+   "name": "fender_front_R5",
+   "verts": 9,
+   "tris": 14,
+   "bounds_min": [
+    -0.9408,
+    -1.21965,
+    0.6763
+   ],
+   "bounds_max": [
+    -0.465,
+    -1.1055,
+    0.97457
+   ],
+   "envelope_hits": 0
+  },
+  {
+   "name": "fender_front_R6",
+   "verts": 10,
+   "tris": 16,
+   "bounds_min": [
+    -0.9377,
+    -1.0998,
+    0.52255
+   ],
+   "bounds_max": [
+    -0.4628,
+    -0.9808,
+    0.9804
+   ],
+   "envelope_hits": 0
+  },
+  {
+   "name": "fender_rear_R0",
+   "verts": 9,
+   "tris": 14,
+   "bounds_min": [
+    -0.941,
+    0.98127,
+    0.49523
+   ],
+   "bounds_max": [
+    -0.4605,
+    1.1,
+    1.28417
+   ],
+   "envelope_hits": 0
+  },
+  {
+   "name": "fender_rear_R1",
+   "verts": 12,
+   "tris": 20,
+   "bounds_min": [
+    -0.941,
+    1.1,
+    0.6652
+   ],
+   "bounds_max": [
+    -0.4618,
+    1.216,
+    1.2306
+   ],
+   "envelope_hits": 0
+  },
+  {
+   "name": "fender_rear_R2",
+   "verts": 11,
+   "tris": 18,
+   "bounds_min": [
+    -0.941,
+    1.22195,
+    0.7318
+   ],
+   "bounds_max": [
+    -0.4643,
+    1.3347,
+    1.1766
+   ],
+   "envelope_hits": 0
+  },
+  {
+   "name": "fender_rear_R3",
+   "verts": 11,
+   "tris": 18,
+   "bounds_min": [
+    -0.941,
+    1.3413,
+    0.7552
+   ],
+   "bounds_max": [
+    -0.46243,
+    1.45878,
+    1.1221
+   ],
+   "envelope_hits": 0
+  },
+  {
+   "name": "fender_rear_R4",
+   "verts": 10,
+   "tris": 16,
+   "bounds_min": [
+    -0.941,
+    1.4616,
+    0.7124
+   ],
+   "bounds_max": [
+    -0.46487,
+    1.5797,
+    1.0709
+   ],
+   "envelope_hits": 0
+  },
+  {
+   "name": "fender_rear_R5",
+   "verts": 11,
+   "tris": 18,
+   "bounds_min": [
+    -0.941,
+    1.58525,
+    0.6187
+   ],
+   "bounds_max": [
+    -0.46143,
+    1.6961,
+    1.01667
+   ],
+   "envelope_hits": 0
+  },
+  {
+   "name": "fender_rear_R6",
+   "verts": 11,
+   "tris": 18,
+   "bounds_min": [
+    -0.941,
+    1.7004,
+    0.22848
+   ],
+   "bounds_max": [
+    -0.46187,
+    1.818,
+    0.9871
+   ],
+   "envelope_hits": 0
+  }
+ ]
+}
