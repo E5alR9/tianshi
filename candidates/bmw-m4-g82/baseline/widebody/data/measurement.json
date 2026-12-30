@@ -1,0 +1,279 @@
+{
+  "variant": "widebody",
+  "coordinateSystem": "engine: +X driver left, -Y forward, +Z up",
+  "lods": {
+    "near": {
+      "file": "widebody/input/near-g82.bin",
+      "sha256": "b93e9f70eb89fe97da6d8a03ba6bf3be3e93a8974b7bf94edef32c3b4f9509be",
+      "bytes": 1364948,
+      "vertices": 58295,
+      "triangles": 110898,
+      "indexBytes": 2,
+      "headerAxles": [
+        1.5369999408721924,
+        1.3200000524520874,
+        0.34850001335144043
+      ],
+      "fullBounds": [
+        [
+          -1.0647,
+          -2.442,
+          0.0
+        ],
+        [
+          1.0647,
+          2.4109,
+          1.3933
+        ]
+      ],
+      "paintBodyBounds": [
+        [
+          -1.0647,
+          -2.3969,
+          0.145
+        ],
+        [
+          1.0647,
+          2.3961,
+          1.1928
+        ]
+      ],
+      "role12Vertices": 0,
+      "unknownMaterials": [],
+      "degenerateTriangles": 0,
+      "groups": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "plateVertices": 4,
+      "wheelbaseMm": 2857.0,
+      "trackFrontMm": 1772.0,
+      "trackRearMm": 1790.0,
+      "materials": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        14,
+        15,
+        16,
+        19,
+        22,
+        27,
+        28
+      ],
+      "wheels": {
+        "FR": {
+          "group": 1,
+          "side": "right",
+          "handoffName": "Hub suspension FL",
+          "centerMm": [
+            -886.0,
+            -1537.0,
+            345.5
+          ],
+          "radiusMm": 345.55,
+          "widthMm": 305.0,
+          "innerAckermannDeg": 34.845,
+          "outerAckermannDeg": 25.93,
+          "localBodyTriangles": 6896
+        },
+        "FL": {
+          "group": 2,
+          "side": "left",
+          "handoffName": "Hub suspension FR",
+          "centerMm": [
+            886.0,
+            -1537.0,
+            345.5
+          ],
+          "radiusMm": 345.55,
+          "widthMm": 305.0,
+          "innerAckermannDeg": 34.845,
+          "outerAckermannDeg": 25.93,
+          "localBodyTriangles": 6898
+        },
+        "RR": {
+          "group": 3,
+          "side": "right",
+          "handoffName": "Hub suspension RL",
+          "centerMm": [
+            -895.0,
+            1320.0,
+            351.5
+          ],
+          "radiusMm": 351.54,
+          "widthMm": 325.0,
+          "innerAckermannDeg": 0.0,
+          "outerAckermannDeg": 0.0,
+          "localBodyTriangles": 7624
+        },
+        "RL": {
+          "group": 4,
+          "side": "left",
+          "handoffName": "Hub suspension RR",
+          "centerMm": [
+            895.0,
+            1320.0,
+            351.5
+          ],
+          "radiusMm": 351.54,
+          "widthMm": 325.0,
+          "innerAckermannDeg": 0.0,
+          "outerAckermannDeg": 0.0,
+          "localBodyTriangles": 7618
+        }
+      }
+    },
+    "far": {
+      "file": "widebody/input/far-g82.bin",
+      "sha256": "13c876baaecfd10325db1ccac865219d17030fd1715d612882f2806cd98dab82",
+      "bytes": 260738,
+      "vertices": 11420,
+      "triangles": 20613,
+      "indexBytes": 2,
+      "headerAxles": [
+        1.5369999408721924,
+        1.3200000524520874,
+        0.34850001335144043
+      ],
+      "fullBounds": [
+        [
+          -1.0618,
+          -2.4101,
+          0.0004
+        ],
+        [
+          1.0618,
+          2.4109,
+          1.3913
+        ]
+      ],
+      "paintBodyBounds": [
+        [
+          -1.0618,
+          -2.3967,
+          0.145
+        ],
+        [
+          1.0618,
+          2.3947,
+          1.1638
+        ]
+      ],
+      "role12Vertices": 0,
+      "unknownMaterials": [],
+      "degenerateTriangles": 0,
+      "groups": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "plateVertices": 4,
+      "wheelbaseMm": 2857.0,
+      "trackFrontMm": 1772.0,
+      "trackRearMm": 1790.0,
+      "materials": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        14,
+        15,
+        16,
+        19,
+        22,
+        27,
+        28
+      ],
+      "wheels": {
+        "FR": {
+          "group": 1,
+          "side": "right",
+          "handoffName": "Hub suspension FL",
+          "centerMm": [
+            -886.0,
+            -1537.0,
+            345.5
+          ],
+          "radiusMm": 345.55,
+          "widthMm": 305.0,
+          "innerAckermannDeg": 34.845,
+          "outerAckermannDeg": 25.93,
+          "localBodyTriangles": 1190
+        },
+        "FL": {
+          "group": 2,
+          "side": "left",
+          "handoffName": "Hub suspension FR",
+          "centerMm": [
+            886.0,
+            -1537.0,
+            345.5
+          ],
+          "radiusMm": 345.55,
+          "widthMm": 305.0,
+          "innerAckermannDeg": 34.845,
+          "outerAckermannDeg": 25.93,
+          "localBodyTriangles": 1182
+        },
+        "RR": {
+          "group": 3,
+          "side": "right",
+          "handoffName": "Hub suspension RL",
+          "centerMm": [
+            -895.0,
+            1320.0,
+            351.5
+          ],
+          "radiusMm": 351.52,
+          "widthMm": 325.0,
+          "innerAckermannDeg": 0.0,
+          "outerAckermannDeg": 0.0,
+          "localBodyTriangles": 1444
+        },
+        "RL": {
+          "group": 4,
+          "side": "left",
+          "handoffName": "Hub suspension RR",
+          "centerMm": [
+            895.0,
+            1320.0,
+            351.5
+          ],
+          "radiusMm": 351.52,
+          "widthMm": 325.0,
+          "innerAckermannDeg": 0.0,
+          "outerAckermannDeg": 0.0,
+          "localBodyTriangles": 1432
+        }
+      }
+    }
+  }
+}
