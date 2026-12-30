@@ -39,7 +39,128 @@
       1.4835,
       1.3435,
       0.352
-    ]
+    ],
+    "category": "\u5be6\u6e2c\u6578\u64da",
+    "sourceRole12": {
+      "vertices": 0,
+      "triangles": 0,
+      "byGroup": {},
+      "retainedOnBodyOrCalipers": 0,
+      "misusedOnRotatingGroups": []
+    },
+    "candidateRole12": {
+      "vertices": 0,
+      "triangles": 0,
+      "byGroup": {},
+      "retainedOnBodyOrCalipers": 0,
+      "misusedOnRotatingGroups": []
+    },
+    "role12Preserved": true,
+    "originalGeometryPreserved": true,
+    "role12Rule": "\u6b63\u5f0f\u7248 6f4e82f \u7684 role 12 \u662f\u56fa\u5b9a\u6a58\u7d05\u91d1\u5c6c\u6f06\uff0f\u6e05\u6f06\uff0c\u4e0d\u662f\u932f\u8aa4\u3002\u6b63\u78ba\u4f7f\u7528\u8005\u4fdd\u7559\uff1b\u65cb\u8f49\u4ef6 group 1\u20134 \u4e0a\u8aa4\u7528\u8005\u53ea\u5217\u51fa\uff0c\u672c\u968e\u6bb5\u4e0d\u6539\u3002",
+    "calipers": [
+      {
+        "group": 5,
+        "rotatingGroup": 1,
+        "knuckle": "Steer knuckle FL",
+        "roles": {
+          "11": 118
+        },
+        "glb": {
+          "name": "Nonspinning caliper FL",
+          "materials": [
+            {
+              "name": "Blue six-piston caliper",
+              "baseColorFactor": [
+                0.017999999225139618,
+                0.0949999988079071,
+                0.4300000071525574,
+                1
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "group": 6,
+        "rotatingGroup": 2,
+        "knuckle": "Steer knuckle FR",
+        "roles": {
+          "11": 118
+        },
+        "glb": {
+          "name": "Nonspinning caliper FR",
+          "materials": [
+            {
+              "name": "Blue six-piston caliper",
+              "baseColorFactor": [
+                0.017999999225139618,
+                0.0949999988079071,
+                0.4300000071525574,
+                1
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "group": 7,
+        "rotatingGroup": 3,
+        "knuckle": "Steer knuckle RL",
+        "roles": {
+          "11": 59
+        },
+        "glb": {
+          "name": "Nonspinning caliper RL",
+          "materials": [
+            {
+              "name": "Blue six-piston caliper",
+              "baseColorFactor": [
+                0.017999999225139618,
+                0.0949999988079071,
+                0.4300000071525574,
+                1
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "group": 8,
+        "rotatingGroup": 4,
+        "knuckle": "Steer knuckle RR",
+        "roles": {
+          "11": 59
+        },
+        "glb": {
+          "name": "Nonspinning caliper RR",
+          "materials": [
+            {
+              "name": "Blue six-piston caliper",
+              "baseColorFactor": [
+                0.017999999225139618,
+                0.0949999988079071,
+                0.4300000071525574,
+                1
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "bboxDeltaM": [
+      [
+        0.0,
+        -0.002,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "uniqueVertices": 56057
   },
   "far": {
     "vertices": 10988,
@@ -81,7 +202,128 @@
       1.4835,
       1.3435,
       0.352
-    ]
+    ],
+    "category": "\u5be6\u6e2c\u6578\u64da",
+    "sourceRole12": {
+      "vertices": 0,
+      "triangles": 0,
+      "byGroup": {},
+      "retainedOnBodyOrCalipers": 0,
+      "misusedOnRotatingGroups": []
+    },
+    "candidateRole12": {
+      "vertices": 0,
+      "triangles": 0,
+      "byGroup": {},
+      "retainedOnBodyOrCalipers": 0,
+      "misusedOnRotatingGroups": []
+    },
+    "role12Preserved": true,
+    "originalGeometryPreserved": true,
+    "role12Rule": "\u6b63\u5f0f\u7248 6f4e82f \u7684 role 12 \u662f\u56fa\u5b9a\u6a58\u7d05\u91d1\u5c6c\u6f06\uff0f\u6e05\u6f06\uff0c\u4e0d\u662f\u932f\u8aa4\u3002\u6b63\u78ba\u4f7f\u7528\u8005\u4fdd\u7559\uff1b\u65cb\u8f49\u4ef6 group 1\u20134 \u4e0a\u8aa4\u7528\u8005\u53ea\u5217\u51fa\uff0c\u672c\u968e\u6bb5\u4e0d\u6539\u3002",
+    "calipers": [
+      {
+        "group": 5,
+        "rotatingGroup": 1,
+        "knuckle": "Steer knuckle FL",
+        "roles": {
+          "11": 16
+        },
+        "glb": {
+          "name": "Nonspinning caliper FL",
+          "materials": [
+            {
+              "name": "Blue six-piston caliper",
+              "baseColorFactor": [
+                0.017999999225139618,
+                0.0949999988079071,
+                0.4300000071525574,
+                1
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "group": 6,
+        "rotatingGroup": 2,
+        "knuckle": "Steer knuckle FR",
+        "roles": {
+          "11": 16
+        },
+        "glb": {
+          "name": "Nonspinning caliper FR",
+          "materials": [
+            {
+              "name": "Blue six-piston caliper",
+              "baseColorFactor": [
+                0.017999999225139618,
+                0.0949999988079071,
+                0.4300000071525574,
+                1
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "group": 7,
+        "rotatingGroup": 3,
+        "knuckle": "Steer knuckle RL",
+        "roles": {
+          "11": 9
+        },
+        "glb": {
+          "name": "Nonspinning caliper RL",
+          "materials": [
+            {
+              "name": "Blue six-piston caliper",
+              "baseColorFactor": [
+                0.017999999225139618,
+                0.0949999988079071,
+                0.4300000071525574,
+                1
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "group": 8,
+        "rotatingGroup": 4,
+        "knuckle": "Steer knuckle RR",
+        "roles": {
+          "11": 9
+        },
+        "glb": {
+          "name": "Nonspinning caliper RR",
+          "materials": [
+            {
+              "name": "Blue six-piston caliper",
+              "baseColorFactor": [
+                0.017999999225139618,
+                0.0949999988079071,
+                0.4300000071525574,
+                1
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "bboxDeltaM": [
+      [
+        0.0,
+        -0.007,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "uniqueVertices": 10988
   },
   "cinema": {
     "vertices": 171500,
@@ -123,6 +365,127 @@
       1.4835,
       1.3435,
       0.352
-    ]
+    ],
+    "category": "\u5be6\u6e2c\u6578\u64da",
+    "sourceRole12": {
+      "vertices": 0,
+      "triangles": 0,
+      "byGroup": {},
+      "retainedOnBodyOrCalipers": 0,
+      "misusedOnRotatingGroups": []
+    },
+    "candidateRole12": {
+      "vertices": 0,
+      "triangles": 0,
+      "byGroup": {},
+      "retainedOnBodyOrCalipers": 0,
+      "misusedOnRotatingGroups": []
+    },
+    "role12Preserved": true,
+    "originalGeometryPreserved": true,
+    "role12Rule": "\u6b63\u5f0f\u7248 6f4e82f \u7684 role 12 \u662f\u56fa\u5b9a\u6a58\u7d05\u91d1\u5c6c\u6f06\uff0f\u6e05\u6f06\uff0c\u4e0d\u662f\u932f\u8aa4\u3002\u6b63\u78ba\u4f7f\u7528\u8005\u4fdd\u7559\uff1b\u65cb\u8f49\u4ef6 group 1\u20134 \u4e0a\u8aa4\u7528\u8005\u53ea\u5217\u51fa\uff0c\u672c\u968e\u6bb5\u4e0d\u6539\u3002",
+    "calipers": [
+      {
+        "group": 5,
+        "rotatingGroup": 1,
+        "knuckle": "Steer knuckle FL",
+        "roles": {
+          "11": 1406
+        },
+        "glb": {
+          "name": "Nonspinning caliper FL",
+          "materials": [
+            {
+              "name": "Blue six-piston caliper",
+              "baseColorFactor": [
+                0.017999999225139618,
+                0.0949999988079071,
+                0.4300000071525574,
+                1
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "group": 6,
+        "rotatingGroup": 2,
+        "knuckle": "Steer knuckle FR",
+        "roles": {
+          "11": 1406
+        },
+        "glb": {
+          "name": "Nonspinning caliper FR",
+          "materials": [
+            {
+              "name": "Blue six-piston caliper",
+              "baseColorFactor": [
+                0.017999999225139618,
+                0.0949999988079071,
+                0.4300000071525574,
+                1
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "group": 7,
+        "rotatingGroup": 3,
+        "knuckle": "Steer knuckle RL",
+        "roles": {
+          "11": 665
+        },
+        "glb": {
+          "name": "Nonspinning caliper RL",
+          "materials": [
+            {
+              "name": "Blue six-piston caliper",
+              "baseColorFactor": [
+                0.017999999225139618,
+                0.0949999988079071,
+                0.4300000071525574,
+                1
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "group": 8,
+        "rotatingGroup": 4,
+        "knuckle": "Steer knuckle RR",
+        "roles": {
+          "11": 665
+        },
+        "glb": {
+          "name": "Nonspinning caliper RR",
+          "materials": [
+            {
+              "name": "Blue six-piston caliper",
+              "baseColorFactor": [
+                0.017999999225139618,
+                0.0949999988079071,
+                0.4300000071525574,
+                1
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "bboxDeltaM": [
+      [
+        0.0,
+        -0.002,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "uniqueVertices": 171500
   }
 }

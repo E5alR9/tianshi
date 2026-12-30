@@ -20,7 +20,7 @@ RF = 0.254 + 0.275 * 0.35
 RR = 0.254 + 0.285 * 0.35
 FRONT_RY, FRONT_RZ = 0.466, 0.461
 MARGIN_MM = 7.0
-TRAVEL_LIMIT_M = 0.22
+TRAVEL_LIMIT_M = 0.22  # Generic sweep range only; not real suspension travel.
 STEER_LIMIT_RAD = 0.52
 WHEELBASE = 2.827
 TRACK_HALF_FRONT = 0.8135
@@ -258,7 +258,7 @@ def envelope_row(T, N, cyl, yaw):
         droop_contact_i = None
     def pack(i, kind):
         if i is None:
-            return dict(contact=False, withinLimit=True, note='在 ±220 mm 內未接觸')
+            return dict(contact=False, withinLimit=True, note='掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供')
         cen = cens[i]
         return dict(
             contact=True,
@@ -514,9 +514,9 @@ def main():
             suggestedCompressionMm=round(min(TRAVEL_LIMIT_M * 1000, cmin[0] - MARGIN_MM), 1),
             minMaxDroopMm=dmin[0],
             droopCase=dict(lod=dmin[1], wheel=dmin[3], steerDeg=dmin[4], yawSign=dmin[5]),
-            suggestedDroopMm=round(min(TRAVEL_LIMIT_M * 1000, max(0.0, dmin[0] - MARGIN_MM)), 1),
+            suggestedDroopMm=None,
             marginMm=MARGIN_MM,
-            physics0TravelLimitMm=TRAVEL_LIMIT_M * 1000,
+            genericSweepRangeMm=[-220, 220],
             physics0SteerLimitRad=STEER_LIMIT_RAD,
         )
 
@@ -577,6 +577,13 @@ def main():
         for lod in normals:
             for row in normals[lod]['samples']:
                 w.writerow(row)
+    import sys as _sys
+    _sys.dont_write_bytecode = True
+    import importlib.util
+    _spec = importlib.util.spec_from_file_location('label_data', Path(__file__).with_name('label_data.py'))
+    _mod = importlib.util.module_from_spec(_spec)
+    _spec.loader.exec_module(_mod)
+    _mod.apply()
     print('DONE', json.dumps(suggestions, ensure_ascii=False))
 
 if __name__ == '__main__':

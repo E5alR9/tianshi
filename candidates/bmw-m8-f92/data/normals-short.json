@@ -3552,7 +3552,8 @@
         "group": 0,
         "zero": false
       }
-    ]
+    ],
+    "category": "實測數據"
   },
   "far": {
     "lod": "far",
@@ -3585,7 +3586,8 @@
         "group": 0,
         "zero": false
       }
-    ]
+    ],
+    "category": "實測數據"
   },
   "cinema": {
     "lod": "cinema",
@@ -3593,6 +3595,7 @@
     "shorterThan0_5": 0,
     "shortNonZero": 0,
     "byRole": {},
-    "samples": []
+    "samples": [],
+    "category": "實測數據"
   }
 }

@@ -97,12 +97,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 0.0,
               "yawSign": 0,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 87.1,
@@ -126,12 +127,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 5.0,
               "yawSign": 1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 92.34,
@@ -155,12 +157,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 5.0,
               "yawSign": -1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 79.5,
@@ -184,12 +187,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 10.0,
               "yawSign": 1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 89.93,
@@ -213,12 +217,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 10.0,
               "yawSign": -1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 88.91,
@@ -242,12 +247,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 15.0,
               "yawSign": 1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 84.2,
@@ -271,12 +277,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 15.0,
               "yawSign": -1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 93.87,
@@ -300,12 +307,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 20.0,
               "yawSign": 1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 75.17,
@@ -329,12 +337,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 20.0,
               "yawSign": -1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 92.45,
@@ -358,12 +367,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 25.0,
               "yawSign": 1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 83.25,
@@ -387,12 +397,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 25.0,
               "yawSign": -1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 91.49,
@@ -416,12 +427,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 26.18,
               "yawSign": 1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 86.46,
@@ -445,12 +457,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 26.18,
               "yawSign": -1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 90.84,
@@ -474,12 +487,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 30.0,
               "yawSign": 1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 89.9,
@@ -503,12 +517,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 30.0,
               "yawSign": -1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 88.46,
@@ -532,12 +547,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 34.43,
               "yawSign": 1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 89.78,
@@ -561,12 +577,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 34.43,
               "yawSign": -1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             }
           ],
           "g2": [
@@ -592,12 +609,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 0.0,
               "yawSign": 0,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 92.34,
@@ -621,12 +639,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 5.0,
               "yawSign": 1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 87.1,
@@ -650,12 +669,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 5.0,
               "yawSign": -1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 89.93,
@@ -679,12 +699,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 10.0,
               "yawSign": 1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 79.5,
@@ -708,12 +729,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 10.0,
               "yawSign": -1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 84.2,
@@ -737,12 +759,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 15.0,
               "yawSign": 1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 88.91,
@@ -766,12 +789,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 15.0,
               "yawSign": -1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 75.17,
@@ -795,12 +819,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 20.0,
               "yawSign": 1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 93.87,
@@ -824,12 +849,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 20.0,
               "yawSign": -1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 81.87,
@@ -853,12 +879,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 25.0,
               "yawSign": 1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 92.45,
@@ -882,12 +909,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 25.0,
               "yawSign": -1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 86.12,
@@ -911,12 +939,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 26.18,
               "yawSign": 1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 91.49,
@@ -940,12 +969,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 26.18,
               "yawSign": -1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 89.9,
@@ -969,12 +999,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 30.0,
               "yawSign": 1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 90.84,
@@ -998,12 +1029,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 30.0,
               "yawSign": -1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 89.78,
@@ -1027,12 +1059,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 34.43,
               "yawSign": 1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 88.46,
@@ -1056,12 +1089,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 34.43,
               "yawSign": -1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             }
           ],
           "g3": [
@@ -1087,12 +1121,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 0.0,
               "yawSign": 0,
               "sourceLabel": "RL",
-              "group": 3
+              "group": 3,
+              "category": "實測數據"
             }
           ],
           "g4": [
@@ -1118,12 +1153,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 0.0,
               "yawSign": 0,
               "sourceLabel": "RR",
-              "group": 4
+              "group": 4,
+              "category": "實測數據"
             }
           ]
         }
@@ -1223,12 +1259,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 0.0,
               "yawSign": 0,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 85.95,
@@ -1252,12 +1289,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 5.0,
               "yawSign": 1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 86.45,
@@ -1281,12 +1319,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 5.0,
               "yawSign": -1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 79.5,
@@ -1310,12 +1349,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 10.0,
               "yawSign": 1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 85.83,
@@ -1339,12 +1379,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 10.0,
               "yawSign": -1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 82.23,
@@ -1368,12 +1409,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 15.0,
               "yawSign": 1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 80.04,
@@ -1397,12 +1439,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 15.0,
               "yawSign": -1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 79.65,
@@ -1426,12 +1469,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 20.0,
               "yawSign": 1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 75.17,
@@ -1455,12 +1499,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 20.0,
               "yawSign": -1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 76.98,
@@ -1484,12 +1529,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 25.0,
               "yawSign": 1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 75.28,
@@ -1513,12 +1559,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 25.0,
               "yawSign": -1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 76.35,
@@ -1542,12 +1589,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 26.18,
               "yawSign": 1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 76.48,
@@ -1571,12 +1619,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 26.18,
               "yawSign": -1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 74.31,
@@ -1600,12 +1649,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 30.0,
               "yawSign": 1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 75.77,
@@ -1629,12 +1679,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 30.0,
               "yawSign": -1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 72.0,
@@ -1658,12 +1709,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 34.43,
               "yawSign": 1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 75.15,
@@ -1687,12 +1739,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 34.43,
               "yawSign": -1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             }
           ],
           "g2": [
@@ -1718,12 +1771,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 0.0,
               "yawSign": 0,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 86.45,
@@ -1747,12 +1801,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 5.0,
               "yawSign": 1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 85.95,
@@ -1776,12 +1831,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 5.0,
               "yawSign": -1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 85.83,
@@ -1805,12 +1861,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 10.0,
               "yawSign": 1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 79.5,
@@ -1834,12 +1891,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 10.0,
               "yawSign": -1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 80.04,
@@ -1863,12 +1921,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 15.0,
               "yawSign": 1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 82.23,
@@ -1892,12 +1951,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 15.0,
               "yawSign": -1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 75.17,
@@ -1921,12 +1981,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 20.0,
               "yawSign": 1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 79.65,
@@ -1950,12 +2011,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 20.0,
               "yawSign": -1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 75.28,
@@ -1979,12 +2041,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 25.0,
               "yawSign": 1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 76.98,
@@ -2008,12 +2071,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 25.0,
               "yawSign": -1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 76.48,
@@ -2037,12 +2101,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 26.18,
               "yawSign": 1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 76.35,
@@ -2066,12 +2131,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 26.18,
               "yawSign": -1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 75.76,
@@ -2095,12 +2161,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 30.0,
               "yawSign": 1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 74.31,
@@ -2124,12 +2191,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 30.0,
               "yawSign": -1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 75.15,
@@ -2153,12 +2221,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 34.43,
               "yawSign": 1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 72.0,
@@ -2182,12 +2251,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 34.43,
               "yawSign": -1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             }
           ],
           "g3": [
@@ -2213,12 +2283,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 0.0,
               "yawSign": 0,
               "sourceLabel": "RL",
-              "group": 3
+              "group": 3,
+              "category": "實測數據"
             }
           ],
           "g4": [
@@ -2244,17 +2315,20 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 0.0,
               "yawSign": 0,
               "sourceLabel": "RR",
-              "group": 4
+              "group": 4,
+              "category": "實測數據"
             }
           ]
         }
       }
-    }
+    },
+    "category": "實測數據",
+    "sweepRangeNote": "±220 mm 只是通用掃掠範圍，不是真實懸吊行程。"
   },
   "far": {
     "restoredVertexCount": 176,
@@ -2354,12 +2428,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 0.0,
               "yawSign": 0,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 94.03,
@@ -2383,12 +2458,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 5.0,
               "yawSign": 1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 102.64,
@@ -2412,12 +2488,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 5.0,
               "yawSign": -1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 90.04,
@@ -2441,12 +2518,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 10.0,
               "yawSign": 1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 96.53,
@@ -2470,12 +2548,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 10.0,
               "yawSign": -1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 92.69,
@@ -2499,12 +2578,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 15.0,
               "yawSign": 1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 94.91,
@@ -2528,12 +2608,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 15.0,
               "yawSign": -1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 94.66,
@@ -2557,12 +2638,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 20.0,
               "yawSign": 1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 88.29,
@@ -2586,12 +2668,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 20.0,
               "yawSign": -1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 93.38,
@@ -2615,12 +2698,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 25.0,
               "yawSign": 1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 91.78,
@@ -2644,12 +2728,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 25.0,
               "yawSign": -1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 92.71,
@@ -2673,12 +2758,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 26.18,
               "yawSign": 1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 93.64,
@@ -2702,12 +2788,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 26.18,
               "yawSign": -1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 90.32,
@@ -2731,12 +2818,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 30.0,
               "yawSign": 1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 94.48,
@@ -2760,12 +2848,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 30.0,
               "yawSign": -1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 88.09,
@@ -2789,12 +2878,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 34.43,
               "yawSign": 1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 92.04,
@@ -2818,12 +2908,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 34.43,
               "yawSign": -1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             }
           ],
           "g2": [
@@ -2849,12 +2940,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 0.0,
               "yawSign": 0,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 102.64,
@@ -2878,12 +2970,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 5.0,
               "yawSign": 1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 94.03,
@@ -2907,12 +3000,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 5.0,
               "yawSign": -1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 96.53,
@@ -2936,12 +3030,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 10.0,
               "yawSign": 1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 90.04,
@@ -2965,12 +3060,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 10.0,
               "yawSign": -1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 94.97,
@@ -2994,12 +3090,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 15.0,
               "yawSign": 1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 92.69,
@@ -3023,12 +3120,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 15.0,
               "yawSign": -1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 88.29,
@@ -3052,12 +3150,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 20.0,
               "yawSign": 1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 94.66,
@@ -3081,12 +3180,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 20.0,
               "yawSign": -1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 91.78,
@@ -3110,12 +3210,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 25.0,
               "yawSign": 1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 93.38,
@@ -3139,12 +3240,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 25.0,
               "yawSign": -1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 93.64,
@@ -3168,12 +3270,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 26.18,
               "yawSign": 1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 92.71,
@@ -3197,12 +3300,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 26.18,
               "yawSign": -1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 94.48,
@@ -3226,12 +3330,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 30.0,
               "yawSign": 1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 90.32,
@@ -3255,12 +3360,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 30.0,
               "yawSign": -1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 92.04,
@@ -3284,12 +3390,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 34.43,
               "yawSign": 1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 88.09,
@@ -3313,12 +3420,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 34.43,
               "yawSign": -1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             }
           ],
           "g3": [
@@ -3344,12 +3452,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 0.0,
               "yawSign": 0,
               "sourceLabel": "RL",
-              "group": 3
+              "group": 3,
+              "category": "實測數據"
             }
           ],
           "g4": [
@@ -3375,12 +3484,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 0.0,
               "yawSign": 0,
               "sourceLabel": "RR",
-              "group": 4
+              "group": 4,
+              "category": "實測數據"
             }
           ]
         }
@@ -3480,12 +3590,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 0.0,
               "yawSign": 0,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 86.84,
@@ -3509,12 +3620,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 5.0,
               "yawSign": 1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 90.04,
@@ -3538,12 +3650,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 5.0,
               "yawSign": -1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 84.66,
@@ -3567,12 +3680,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 10.0,
               "yawSign": 1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 88.02,
@@ -3596,12 +3710,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 10.0,
               "yawSign": -1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 82.25,
@@ -3625,12 +3740,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 15.0,
               "yawSign": 1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 85.98,
@@ -3654,12 +3770,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 15.0,
               "yawSign": -1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 79.67,
@@ -3683,12 +3800,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 20.0,
               "yawSign": 1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 81.69,
@@ -3712,12 +3830,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 20.0,
               "yawSign": -1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 77.0,
@@ -3741,12 +3860,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 25.0,
               "yawSign": 1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 78.26,
@@ -3770,12 +3890,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 25.0,
               "yawSign": -1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 76.37,
@@ -3799,12 +3920,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 26.18,
               "yawSign": 1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 78.06,
@@ -3828,12 +3950,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 26.18,
               "yawSign": -1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 74.21,
@@ -3857,12 +3980,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 30.0,
               "yawSign": 1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 78.32,
@@ -3886,12 +4010,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 30.0,
               "yawSign": -1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 71.66,
@@ -3915,12 +4040,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 34.43,
               "yawSign": 1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             },
             {
               "restClearMm": 79.31,
@@ -3944,12 +4070,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 34.43,
               "yawSign": -1,
               "sourceLabel": "FL",
-              "group": 1
+              "group": 1,
+              "category": "實測數據"
             }
           ],
           "g2": [
@@ -3975,12 +4102,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 0.0,
               "yawSign": 0,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 90.04,
@@ -4004,12 +4132,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 5.0,
               "yawSign": 1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 86.84,
@@ -4033,12 +4162,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 5.0,
               "yawSign": -1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 88.02,
@@ -4062,12 +4192,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 10.0,
               "yawSign": 1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 84.66,
@@ -4091,12 +4222,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 10.0,
               "yawSign": -1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 85.98,
@@ -4120,12 +4252,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 15.0,
               "yawSign": 1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 82.25,
@@ -4149,12 +4282,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 15.0,
               "yawSign": -1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 81.69,
@@ -4178,12 +4312,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 20.0,
               "yawSign": 1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 79.67,
@@ -4207,12 +4342,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 20.0,
               "yawSign": -1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 78.26,
@@ -4236,12 +4372,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 25.0,
               "yawSign": 1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 77.0,
@@ -4265,12 +4402,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 25.0,
               "yawSign": -1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 78.06,
@@ -4294,12 +4432,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 26.18,
               "yawSign": 1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 76.37,
@@ -4323,12 +4462,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 26.18,
               "yawSign": -1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 78.32,
@@ -4352,12 +4492,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 30.0,
               "yawSign": 1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 74.21,
@@ -4381,12 +4522,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 30.0,
               "yawSign": -1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 79.31,
@@ -4410,12 +4552,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 34.43,
               "yawSign": 1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             },
             {
               "restClearMm": 71.66,
@@ -4439,12 +4582,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 34.43,
               "yawSign": -1,
               "sourceLabel": "FR",
-              "group": 2
+              "group": 2,
+              "category": "實測數據"
             }
           ],
           "g3": [
@@ -4470,12 +4614,13 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 0.0,
               "yawSign": 0,
               "sourceLabel": "RL",
-              "group": 3
+              "group": 3,
+              "category": "實測數據"
             }
           ],
           "g4": [
@@ -4501,16 +4646,19 @@
               "firstDroopContact": {
                 "contact": false,
                 "withinLimit": true,
-                "note": "在 ±220 mm 內未接觸"
+                "note": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供"
               },
               "steerDeg": 0.0,
               "yawSign": 0,
               "sourceLabel": "RR",
-              "group": 4
+              "group": 4,
+              "category": "實測數據"
             }
           ]
         }
       }
-    }
+    },
+    "category": "實測數據",
+    "sweepRangeNote": "±220 mm 只是通用掃掠範圍，不是真實懸吊行程。"
   }
 }

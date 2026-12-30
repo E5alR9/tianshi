@@ -116,7 +116,7 @@
   "photo": {
     "source": "BMW Group PressClub photo compilation T0296150EN, local inventory/refs/p4.jpg (blue M8 Competition Coupé, near-side profile)",
     "sourcePage": "https://www.press.bmwgroup.com/global/photo/compilation/T0296150EN/",
-    "method": "近側面照。輪拱外唇取車身藍色下緣；輪胎頂取唇下暗縫之後亮度回升處；輪胎底取接地前最後暗像素。比例一：前後輪外緣中心距對應軸距 2827 mm。比例二：垂直輪胎像素直徑對應名目外徑 275/35R20=700.5 mm、285/35R20=707.5 mm。照片非完全正交，兩種比例並列作為工程估計。",
+    "method": "近側面照。輪拱外唇取車身藍色下緣；輪胎頂取唇下暗縫之後亮度回升處；輪胎底取接地前最後暗像素。比例一：前後輪外緣中心距對應軸距 2827 mm。比例二：垂直輪胎像素直徑對應名目外徑 275/35R20=700.5 mm、285/35R20=707.5 mm。照片非完全正交，兩種比例並列作為暫定工程基線（照片估算）。",
     "wheelbasePx": 1871.5,
     "mmPerPxByWheelbase": 1.5106,
     "front": {
@@ -328,7 +328,8 @@
           "diaPx": 472
         }
       ]
-    }
+    },
+    "category": "暫定工程基線（照片估算，非正式規格）"
   },
   "suggestions": {
     "R2": {
@@ -347,10 +348,21 @@
         "steerDeg": 0.0,
         "yawSign": 0
       },
-      "suggestedDroopMm": 213.0,
+      "suggestedDroopMm": null,
       "marginMm": 7.0,
-      "physics0TravelLimitMm": 220.0,
-      "physics0SteerLimitRad": 0.52
+      "physics0SteerLimitRad": 0.52,
+      "categories": {
+        "minMaxCompressionMm": "實測數據",
+        "minMaxDroopMm": "實測數據",
+        "suggestedCompressionMm": "暫定工程基線",
+        "marginMm": "暫定工程基線"
+      },
+      "droopRecommendation": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供",
+      "genericSweepRangeMm": [
+        -220,
+        220
+      ],
+      "steeringCategory": "引擎轉向取樣範圍，不是官方規格"
     },
     "restored18": {
       "minMaxCompressionMm": 74.0,
@@ -368,14 +380,25 @@
         "steerDeg": 0.0,
         "yawSign": 0
       },
-      "suggestedDroopMm": 213.0,
+      "suggestedDroopMm": null,
       "marginMm": 7.0,
-      "physics0TravelLimitMm": 220.0,
-      "physics0SteerLimitRad": 0.52
+      "physics0SteerLimitRad": 0.52,
+      "categories": {
+        "minMaxCompressionMm": "實測數據",
+        "minMaxDroopMm": "實測數據",
+        "suggestedCompressionMm": "暫定工程基線",
+        "marginMm": "暫定工程基線"
+      },
+      "droopRecommendation": "掃掠範圍內沒有接觸；真實下跳行程待定，要等 GPT/Dot 提供",
+      "genericSweepRangeMm": [
+        -220,
+        220
+      ],
+      "steeringCategory": "引擎轉向取樣範圍，不是官方規格"
     }
   },
   "progressiveBumpStop": {
-    "note": "工程估計，非官方。緩衝塊在建議行程前開始漸進介入，到建議行程時限制繼續壓縮。",
+    "note": "暫定工程基線，非官方。緩衝塊在建議行程前開始漸進介入，到建議行程時限制繼續壓縮。",
     "engageStartMm": 53.0,
     "fullMm": 78.0,
     "curve": [
@@ -395,7 +418,8 @@
         "compressionMm": 78.0,
         "relativeRate": 1.0
       }
-    ]
+    ],
+    "category": "暫定工程基線"
   },
   "restoredVertexCount": {
     "near": 770,
@@ -405,5 +429,20 @@
     "near": "f4eccf790f7e1f4646547eeabd5b973ea18c2fd221c88c223271463ed1ec37a4",
     "far": "58c8abbef2209c73ec49ac3afbb27f51821d90da6f83b27df6ad2df97589afcf",
     "cinema": "833fa51a2cbed45076d5c09bf18d07c36e8835a7cb19201105d9b3fceadc4f91"
-  }
+  },
+  "dataCategories": {
+    "geometryPlateNormalsRestoredVertices": "實測數據",
+    "suggestions.measuredContactLimits": "實測數據",
+    "suggestions.suggestedCompressionAndMargin": "暫定工程基線",
+    "progressiveBumpStop": "暫定工程基線",
+    "photo": "暫定工程基線（照片估算，非正式規格）",
+    "officialSpecs": "官方規格見 REPORT.md，附出處"
+  },
+  "bumpRangeNote": "±220 mm 只是通用掃掠範圍，不是真實懸吊行程。",
+  "marginCategory": "暫定工程基線",
+  "suspension": {
+    "actualTravel": "待定，要等 GPT/Dot 提供"
+  },
+  "fleetAssignment": "M8 不自己指定車隊編號，等獨立驗收後再分配",
+  "sharedPhysics": "共用物理不改，由 Dot 獨立驗證"
 }
