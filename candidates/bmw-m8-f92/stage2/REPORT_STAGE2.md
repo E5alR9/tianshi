@@ -123,3 +123,10 @@
 - 輪組全轉向（`±0.52 rad`）與懸吊上下行程掃掠（輪胎 vs 恢復 18 mm 後的前輪拱內襯、下底板）。
 - U 型卡鉗 vs 輪圈內桶/輻條/煞車碟之幾何穿模掃掠。
 - 遊戲引擎實跑碰撞壓測、遠近 LOD 切換視覺與 FPS 效能驗收。
+
+## 私有檔案（2026-12-30 16:45 更新）
+M8 來源來自交接包，不是從零自建，授權也不明，所以 `.blend` 和 `.glb` 已經移出公開分支（新 commit 用 `git rm`，沒有改寫歷史），存放在 `/workspace/tianshi/private-handoff/bmw-m8-f92/stage2/`，同一資料夾裡有 README 和 SHA256SUMS：
+- `BMW-M8-F92-stage2.blend`：`00bf0eca5cd8fc85299d32cb2ffbdd8a002d8eb86f348e1d6684d0731dab72ed`
+- `BMW-M8-F92-stage2.glb`：`d3044e993cb4adc4470101adc347cf7a60970c92f7961fb9ba2ceeebed65640e`
+
+`accept_m8_stage2.sh` 會先核對這兩個私有檔的 SHA256，再從私有路徑讀 GLB 做檢查。換路徑時用環境變數 `M8_PRIVATE` 指定。`build_m8_stage2.py` 重建時仍會把 .blend/.glb 輸出到本資料夾，`.gitignore` 會擋住它們進 git。

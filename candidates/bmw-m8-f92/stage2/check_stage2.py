@@ -37,7 +37,9 @@ def parse_bin(path):
 
 
 # 1. Check GLB structure, PBR separation (carbon vs metal), rig hierarchy
-glb_b = (S2 / 'BMW-M8-F92-stage2.glb').read_bytes()
+import os
+PRIV = Path(os.environ.get('M8_PRIVATE', '/workspace/tianshi/private-handoff/bmw-m8-f92/stage2'))
+glb_b = (PRIV / 'BMW-M8-F92-stage2.glb').read_bytes()
 magic, ver, length = struct.unpack_from('<III', glb_b, 0)
 jn, jt = struct.unpack_from('<II', glb_b, 12)
 assert magic == 0x46546c67 and ver == 2 and length == len(glb_b) and jt == 0x4e4f534a
