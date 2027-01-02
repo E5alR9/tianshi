@@ -2,7 +2,7 @@
 const introFilm=(()=>{
  const find=id=>document.getElementById(id),film=find('film'),video=find('opening'),enter=find('enter'),app=find('app'),progress=find('lengthBar'),tip=find('loadTip');
  const mute=find('filmMute');
- const variants=['vanta-r9-low.mp4?v=21c748f6ef43182d','vanta-r9-medium.mp4?v=4ba79832c2980a72','vanta-r9-av.mp4?v=ac6e388b5ce05d52'];
+ const variants=['vanta-r9-low.mp4?v=4eebc046200010e1','vanta-r9-medium.mp4?v=dd724132bdb6e067','vanta-r9-av.mp4?v=b5947bb5994748b2'];
  const skipButton=document.createElement('button'),retryButton=document.createElement('button');
  skipButton.id='filmSkip';skipButton.type='button';I18N.assign(skipButton,"textContent",'\u7565\u904e\u5f71\u7247');skipButton.hidden=true;
  retryButton.id='filmRetry';retryButton.type='button';I18N.assign(retryButton,"textContent",'\u91cd\u65b0\u8f09\u5165');retryButton.hidden=true;

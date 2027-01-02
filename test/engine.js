@@ -2888,7 +2888,7 @@ function chaseCamera(s,film=false,width=W,height=H){
    }
    // 被擋住：最多縮到離車 3.9 公尺（不會進到車裡），剩下的靠抬高越過去；縮和放都平滑
    const boom=hypot(desired.x-target.x,desired.z-target.z)||1,want=ratio<.999?max(min(1,3.9/boom),ratio):1;chase.k=mix(chase.k,want,1-exp(-dtc*(want<chase.k?10:4)));
-   let q={x:mix(target.x,p.x,chase.k),y:p.y,z:mix(target.z,p.z,chase.k)};const need=s.rigid.floorAt?max(0,s.rigid.floorAt(q,m.d)+.75-q.y):0,lift=max(need,ratio<.999?1.2:0);chase.up=max(need,mix(chase.up,lift,1-exp(-dtc*(lift>chase.up?14:3.5))));q.y+=chase.up;p=q;
+   let q={x:mix(target.x,p.x,chase.k),y:p.y,z:mix(target.z,p.z,chase.k)};const need=s.rigid.floorAt?max(0,s.rigid.floorAt(q,m.d)+.75-q.y):0,lift=max(need,desired.y-p.y,ratio<.999?1.2:0);chase.up=max(need,mix(chase.up,lift,1-exp(-dtc*(lift>chase.up?14:3.5))));q.y+=chase.up;p=q;
   }
   const actualFar=hypot(a.x-p.x,a.z-p.z),focus=(narrow?min(W*1.08,H*.82):min(W*.86,H*.99))*(1-.17*pace);
   return {p,y:h,pitch:atan2(target.y-p.y,actualFar+8+2*pace),focus,origin:W*.5,horiz:H*(narrow?.52:.50)}

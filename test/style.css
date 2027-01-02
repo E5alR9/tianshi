@@ -225,7 +225,7 @@ body[data-screen=racing] #bay{will-change:transform}
 #film.running{cursor:pointer}
 #film:not(.running) .filmLine{display:none}
 #film:not(.running) #opening{visibility:hidden}
-#film:not(.running) .movieStage{background:#101321 url(launch.webp?v=7eae9466f7359dd0) no-repeat center / contain}
+#film:not(.running) .movieStage{background:#101321 url(launch.webp?v=ebcb5cfa5342fe9a) no-repeat center / contain}
 #opening::-webkit-media-controls-start-playback-button{display:none!important}
 #enter:disabled{opacity:.5}
 
@@ -595,9 +595,9 @@ html,body,#app,#race,#race *{-webkit-touch-callout:none;-webkit-user-drag:none}
 #film{--intro-inset:max(5vw,24px,env(safe-area-inset-left));background:#060b14}
 #film:before{inset:0;opacity:1;z-index:1;pointer-events:none;background:linear-gradient(90deg,#030710ef 0%,#050c18ad 25%,#08132130 54%,transparent 79%),linear-gradient(0deg,#030710cb,transparent 27%,transparent 80%,#03071035)}
 #film .movieStage{left:0;right:0;top:0;bottom:0;width:100%;height:100%;transform:none;box-shadow:none;isolation:isolate;overflow:hidden}
-#film .movieStage:before{content:"";position:absolute;inset:-30px;z-index:-1;background:#061320 url(launch.webp?v=7eae9466f7359dd0) center 57%/cover no-repeat;filter:blur(24px) brightness(.55) saturate(1.12);transform:scale(1.035)}
+#film .movieStage:before{content:"";position:absolute;inset:-30px;z-index:-1;background:#061320 url(launch.webp?v=ebcb5cfa5342fe9a) center 57%/cover no-repeat;filter:blur(24px) brightness(.55) saturate(1.12);transform:scale(1.035)}
 #film:not(.running) .movieStage{background:transparent}
-#film:not(.running) .movieStage:after{content:"";position:absolute;inset:0;background:url(launch.webp?v=7eae9466f7359dd0) right 55%/cover no-repeat;z-index:0;mask-image:linear-gradient(90deg,transparent 6%,#000 40%)}
+#film:not(.running) .movieStage:after{content:"";position:absolute;inset:0;background:url(launch.webp?v=ebcb5cfa5342fe9a) right 55%/cover no-repeat;z-index:0;mask-image:linear-gradient(90deg,transparent 6%,#000 40%)}
 #film .openingTitle{left:var(--intro-inset);top:41%;transform:translateY(-50%);z-index:2}
 #film .filmMark{font-size:clamp(36px,7.8vw,110px);line-height:1.08;letter-spacing:.025em;white-space:nowrap;color:#fff}
 #film .filmMark img{width:.88em;margin-right:.18em}
