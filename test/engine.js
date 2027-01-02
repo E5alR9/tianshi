@@ -1422,6 +1422,7 @@ function resize(){
  }
  const profile=qualityProfile(),limitSize=gl?Math.min(gl.getParameter(gl.MAX_RENDERBUFFER_SIZE),gl.getParameter(gl.MAX_TEXTURE_SIZE)):4096;
  ratio=Math.min(Math.max(profile.minDpr,devicePixelRatio),profile.scale,Math.sqrt((navigator.maxTouchPoints>1&&matchMedia('(pointer:coarse)').matches?Math.min(2.6e6,profile.pixels):profile.pixels)/(W*H)),limitSize/Math.max(W,H));
+ if(ready&&!sim&&pref.quality>=2&&!matchMedia('(pointer:coarse)').matches)ratio=Math.max(ratio,Math.min(2,Math.sqrt(5.6e6/(W*H)),limitSize/Math.max(W,H)));
  if(sim&&ready)ratio*=renderScale;screenEl.width=round(W*ratio);screenEl.height=round(H*ratio);
  let dr=ready?Math.min(1.5,ratio):Math.min(1.35,ratio,Math.sqrt(profile.canvas/(W*H)))*renderScale;
  layer.width=round(W*dr);layer.height=round(H*dr);ctx.setTransform(dr,0,0,dr,0,0);
