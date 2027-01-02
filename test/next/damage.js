@@ -26,7 +26,7 @@ const TianshiDamage=(()=>{
  /** 這一次要畫的網格：掉下來的板件＝只有那幾個編號的三角形；受傷的車＝加細的車殼 */
  function mesh(base,driver){
   const id=driver.model?.i??driver.damagePiece?.model??18,near=buffers[id]?.near,fine=fines[id]?.fine;if(driver.damagePiece){if(!near?.source)return null;return pieceMesh(fine&&fine.base.source===near.source?fineMesh(near,id):near,fine&&fine.base.source===near.source?fine.bytes:near.source,driver.damagePiece.groups)}
-  if(base===near){refine(base,id);return has(rig(driver))?fineMesh(base,id):base}return base
+  if(typeof externalAvailable==='function'&&externalAvailable(id))return base; /* X5、E30 的貼圖座標照原本的頂點配，不能換成切細的（筆電 Claude 抓到） */ if(base===near){refine(base,id);return has(rig(driver))?fineMesh(base,id):base}return base
  }
  function pieceMesh(m,bytes,groups){
   const key=glGeneration+':'+m.vertexCount+':'+groups.join();let r=pieces.get(key);if(r&&r.v===m.v)return r;
