@@ -2612,18 +2612,21 @@ function detailPack(id,kind){
  if(slot.mesh||slot.loading||slot.retryAt>performance.now())return slot.mesh;
  const fleet=buffers;slot.loading=true;
  if(!meshData.has(key))meshData.set(key,assets.read(key).then(blob=>blob.arrayBuffer()).catch(e=>{meshData.delete(key);throw e}));
- meshData.get(key).then(data=>{if(!ready||buffers!==fleet||gl.isContextLost())return;slot.mesh=upload(data,false);dirty=true})
+ meshData.get(key).then(data=>{if(!ready||buffers!==fleet||gl.isContextLost())return;slot.mesh=upload(data,false);if(kind==='cabin')slot.mesh.bytes=data;dirty=true})
   .catch(e=>{console.warn('Detail pack unavailable',e.message);slot.retryAt=performance.now()+8000;setTimeout(()=>{dirty=true},8100)}).finally(()=>{slot.loading=false});
  return null
 }
 function drawPanes(p,buf,cabin,packs){
  const type=buf.indexType||gl.UNSIGNED_SHORT,size=type===gl.UNSIGNED_INT?4:2,[always,roughCabin,roughBay]=buf.spans;
+ const lean=cabin&&packs?.cabin&&!packs.bay&&!packs.core&&typeof TianshiCabin!=='undefined'?TianshiCabin.get(packs.id,buf,packs.cabin):null;
+ if(lean){gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,lean[0].i);gl.drawElements(gl.TRIANGLES,lean[0].count,lean[0].type,0)}else{
  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,buf.body);gl.drawElements(gl.TRIANGLES,always,type,0);
  if(roughCabin&&!packs?.cabin)gl.drawElements(gl.TRIANGLES,roughCabin,type,always*size);
  if(roughBay&&!packs?.bay)gl.drawElements(gl.TRIANGLES,roughBay,type,(always+roughCabin)*size);
+ }
  if(packs?.cabin||packs?.bay||packs?.core){
   const bind=(v,i)=>{gl.bindBuffer(gl.ARRAY_BUFFER,v);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,i);p.a('aPos',3,gl.SHORT,false,12,0);p.a('aNor',3,gl.BYTE,true,12,6);p.a('aMat',2,gl.UNSIGNED_BYTE,false,12,9);if(p.partsOn)p.a('aPart',1,gl.UNSIGNED_BYTE,false,12,11)};
-  for(const m of [packs.cabin,packs.bay,packs.core])if(m){bind(m.v,m.i);gl.drawElements(gl.TRIANGLES,m.count,m.indexType,0)}
+  for(const m of [packs.cabin,packs.bay,packs.core])if(m){const s=lean&&m===packs.cabin?lean[1]:null;bind(m.v,s?s.i:m.i);gl.drawElements(gl.TRIANGLES,s?s.count:m.count,s?s.type:m.indexType,0)}
   bind(buf.v,buf.i)
  }
  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,buf.panes);blendPanes(p,buf.paneCount,type,0,cabin?2:1);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,buf.i)
@@ -2710,7 +2713,7 @@ function renderCar(id,r,u,d,center,lens,wheel=0,brake=0,jet=0,night=0,reflection
  p.u('uStudioShadow',selfShadow?1:0);p.u('uStudioShadowStep',selfShadow?1/studioShadow.w:0);
  if(selfShadow){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,studioShadow.texture);}
  p.u('uCabinSteer',0);p.u('uCabinDisplay',0,0,0,0);
- if(ext)externalDraw(p,ext,buf,d,reflection,cabin&&id===24?driver:null);else if(customRim)drawActualCustomRim(p,buf,customRim,!reflection&&!gl.isEnabled(gl.BLEND)?cabin?2:1:0);else if(buf.paneCount&&!reflection&&!gl.isEnabled(gl.BLEND))drawPanes(p,buf,cabin,detailPacks[id]&&(!ai||open)&&!distant&&(cabin||!driver||open)?{cabin:cabin||!driver||open?.cabin?detailPack(id,'cabin'):null,bay:!driver&&carParts.bayOpen(id)||open?.bay?detailPack(id,'bay'):null,core:open?.core?detailPack(id,'core'):null}:null);else gl.drawElements(gl.TRIANGLES,buf.count,buf.indexType||gl.UNSIGNED_SHORT,0);
+ if(ext)externalDraw(p,ext,buf,d,reflection,cabin&&id===24?driver:null);else if(customRim)drawActualCustomRim(p,buf,customRim,!reflection&&!gl.isEnabled(gl.BLEND)?cabin?2:1:0);else if(buf.paneCount&&!reflection&&!gl.isEnabled(gl.BLEND))drawPanes(p,buf,cabin,detailPacks[id]&&(!ai||open)&&!distant&&(cabin||!driver||open)?{id,cabin:cabin||!driver||open?.cabin?detailPack(id,'cabin'):null,bay:!driver&&carParts.bayOpen(id)||open?.bay?detailPack(id,'bay'):null,core:open?.core?detailPack(id,'core'):null}:null);else gl.drawElements(gl.TRIANGLES,buf.count,buf.indexType||gl.UNSIGNED_SHORT,0);
  if(typeof TianshiBadge!=='undefined'&&!distant&&!wingPiece&&!driver?.damagePiece)TianshiBadge.draw(p,id,buf,reflection);
  // Two earlier samples of the actual rim mesh give the player's fast spokes
  // finite exposure. Fixed calipers, tyres and the rest of the body stay sharp.
@@ -2869,7 +2872,7 @@ function chaseCamera(s,film=false,width=W,height=H){
   // the world-up blend prevents a full roll from putting the lens underground.
   const basis=m.phys.basis,rawPitch=limit(-(basis?.[1]?.[1]||0),-.55,.55),bodyUp=basis?.[2]||[0,1,0];
   const tilt=prev&&stamp>=prev.time?mix(prev.tilt??rawPitch,rawPitch,1-exp(-min(.15,stamp-prev.time)*7)):rawPitch;
-  s.rigidChase={heading:h,time:stamp,tilt};
+  const chase=s.rigidChase={heading:h,time:stamp,tilt,k:prev?.k??1,up:prev?.up??0},dtc=prev&&stamp>=prev.time?min(.15,stamp-prev.time):1;
   const road=t.view(m.d,m.x),aligned=cos(ang(h-road.h))>=0?1:-1,behind=t.view(m.d-far*aligned,m.x);
   let p={x:a.x-sin(h)*far+(bodyUp[0]||0)*alt*.22,y:a.y+alt-far*tilt*.38,z:a.z-cos(h)*far+(bodyUp[2]||0)*alt*.22};
   // Clearance is sampled at the camera's own road point, not the car's
@@ -2879,12 +2882,13 @@ function chaseCamera(s,film=false,width=W,height=H){
   if(s.rigid.cameraClearance){
    // Prefer lifting behind the car over shortening the boom into its body.
    // A swept sphere includes the camera near plane; no car or simulation moves.
-   let desired=p,ratio=s.rigid.cameraClearance(target,desired);
+   let desired=p,ratio=s.rigid.cameraClearance(target,desired,m.d);
    if(ratio<.999){
-    for(let lift=.8;lift<=3.21;lift+=.8){const candidate={...p,y:p.y+lift},r=s.rigid.cameraClearance(target,candidate);if(r>ratio){desired=candidate;ratio=r}if(r>.999)break}
-    if(ratio<.999){const k=max(.06,ratio);desired={x:mix(target.x,desired.x,k),y:mix(target.y,desired.y,k),z:mix(target.z,desired.z,k)}}
+    for(let lift=.8;lift<=3.21;lift+=.8){const candidate={...p,y:p.y+lift},r=s.rigid.cameraClearance(target,candidate,m.d);if(r>ratio){desired=candidate;ratio=r}if(r>.999)break}
    }
-   p=desired;
+   // 被擋住：最多縮到離車 3.9 公尺（不會進到車裡），剩下的靠抬高越過去；縮和放都平滑
+   const boom=hypot(desired.x-target.x,desired.z-target.z)||1,want=ratio<.999?max(min(1,3.9/boom),ratio):1;chase.k=mix(chase.k,want,1-exp(-dtc*(want<chase.k?10:4)));
+   let q={x:mix(target.x,p.x,chase.k),y:p.y,z:mix(target.z,p.z,chase.k)};const need=s.rigid.floorAt?max(0,s.rigid.floorAt(q,m.d)+.75-q.y):0,lift=max(need,ratio<.999?1.2:0);chase.up=max(need,mix(chase.up,lift,1-exp(-dtc*(lift>chase.up?14:3.5))));q.y+=chase.up;p=q;
   }
   const actualFar=hypot(a.x-p.x,a.z-p.z),focus=(narrow?min(W*1.08,H*.82):min(W*.86,H*.99))*(1-.17*pace);
   return {p,y:h,pitch:atan2(target.y-p.y,actualFar+8+2*pace),focus,origin:W*.5,horiz:H*(narrow?.52:.50)}

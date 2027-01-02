@@ -94,7 +94,7 @@ function readPortableSave(raw){
  if(Object.hasOwn(file,'paint'))requireValue(Array.isArray(file.paint)&&file.paint.length<=carlist.length);
  if(Object.hasOwn(file,'paintFinishes'))requireValue(Array.isArray(file.paintFinishes)&&file.paintFinishes.length<=carlist.length&&file.paintFinishes.every(x=>Number.isInteger(x)&&x>=0&&x<=3));
  save.paintFinishes=sanitizePaintFinishes(file.paintFinishes);
- if(Object.hasOwn(file,'rims'))requireValue(Array.isArray(file.rims)&&file.rims.length<=carlist.length&&file.rims.every(x=>Number.isInteger(x)&&x>=0&&x<=3));
+ if(Object.hasOwn(file,'rims'))requireValue(Array.isArray(file.rims)&&file.rims.length<=carlist.length&&file.rims.every((x,i)=>Number.isInteger(x)&&x>=0&&x<=(i===0?7:3)));
  save.rims=sanitizeRims(file.rims,carlist);
  if(Object.hasOwn(file,'nitroUpgrades'))requireValue(Array.isArray(file.nitroUpgrades)&&file.nitroUpgrades.length<=carlist.length&&file.nitroUpgrades.every(x=>nitroUpgradeLevel(x)===x));
  save.nitroUpgrades=carlist.map((_,i)=>nitroUpgradeLevel(file.nitroUpgrades?.[i]));
@@ -1279,7 +1279,7 @@ function paused(){
 }
 function resume(){if(!sim||sim.over)return;closePanel();clearKeys();state='racing';gridMovie.resume();radio.dim();enableSound();fpsStart=0;last=performance.now();elapsed=0}
 $('pause').onclick=paused;
-function changeCamera(){pref.camera=((Number.isInteger(pref.camera)?pref.camera:0)+1)%3;persist();const cockpit=[18,24].includes(sim?.me?.model?.i??pref.car);toast(pref.camera===0?'追蹤視角':pref.camera===1?'寬廣視角':!ready?'相容模式：暫用追蹤視角':cockpit?'第一人稱座艙':'引擎蓋視角（未有座艙模型）');I18N.attr($('camera'),'aria-label',pref.camera===2?(cockpit?'第一人稱座艙':'引擎蓋視角（未有座艙模型）'):pref.camera===1?'寬廣視角':'追蹤視角')}
+function changeCamera(){pref.camera=((Number.isInteger(pref.camera)?pref.camera:0)+1)%3;persist();const cockpit=[0,18,24].includes(sim?.me?.model?.i??pref.car);toast(pref.camera===0?'追蹤視角':pref.camera===1?'寬廣視角':!ready?'相容模式：暫用追蹤視角':cockpit?'第一人稱座艙':'引擎蓋視角（未有座艙模型）');I18N.attr($('camera'),'aria-label',pref.camera===2?(cockpit?'第一人稱座艙':'引擎蓋視角（未有座艙模型）'):pref.camera===1?'寬廣視角':'追蹤視角')}
 $('camera').onclick=changeCamera;
 function requestRecovery(){if(state!=='racing'||!sim?.rigid?.requestRecovery||sim.count>0)return;clearRecoveryKeys();sim.rigid.requestRecovery();}
 $('recover').onclick=requestRecovery;
