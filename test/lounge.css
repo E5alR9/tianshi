@@ -1,0 +1,1185 @@
+/* Share the original race button's footprint, including the short tablet layout. */
+#playRow{width:100%;display:grid;grid-template-columns:39fr 61fr;gap:clamp(5px,.55vw,11px);container-type:inline-size}
+#playRow button{white-space:nowrap;min-width:0;letter-spacing:.025em}
+#playRow #start{width:100%;font-size:clamp(14px,7.5cqw,39px);gap:.36em}
+#multiPlay{display:flex;align-items:center;justify-content:center;gap:.33em;border-radius:8px;background:linear-gradient(120deg,#17617d,#163449);border:1px solid #73e9fa96;font-size:clamp(12px,5.65cqw,28px);font-weight:900}
+#multiPlay svg{color:#91f2ff}
+@container (max-width:215px){#multiPlay svg{display:none}#playRow #start{font-size:7cqw}}
+@container (max-width:180px){#playRow #flag{display:none}}
+@media(orientation:portrait) and (min-aspect-ratio:3/5){#entry #event{width:37%;padding:0 1%}#entry #playRow{width:61%}#entry #change{display:none}#entry .detail small{font-size:clamp(9px,2.3vw,12px)}}
+@media(orientation:landscape) and (max-height:585px){#multiPlay{border-radius:6px}}
+
+#netSignal{z-index:5;top:27%;left:50%;transform:translateX(-50%);max-width:90%;padding:9px 16px;border-radius:8px;background:#040813eb;border:1px solid #ffda4460;color:var(--accent);text-align:center;font-size:14px;pointer-events:none}
+#panel:has(.netBody){width:min(540px,94vw);padding:clamp(16px,3.5vh,26px);background:radial-gradient(ellipse at 100% 0,#1d475c67,transparent 55%),linear-gradient(135deg,#20293bf9,#0c121ffb)}
+#panel:has(.netBody) .head{margin-bottom:12px}
+.netBody{--line:1px solid #ffffff20;--net:#83e9ff;--muted:#b6c5da;font-size:15px}
+.netBody small{color:var(--muted);font-size:12px}
+.netBody button{white-space:nowrap}
+.netBody .actions{margin-top:16px}
+.netBody .primary,.netBody .secondary{padding:0 9px;font-size:clamp(14px,4vw,17px);letter-spacing:.03em}
+.netDriver,.netLocation,.netShare,.netJoin{display:flex;align-items:center;gap:10px}
+.netDriver{min-height:64px;padding:7px 12px;background:linear-gradient(113deg,#ffffff0e,#ffffff03);border-radius:8px}
+.netDriver>small,.netLocation span,.netState{margin-left:auto;white-space:nowrap}
+.netDriver img{width:23%;max-width:96px;height:50px;object-fit:contain;display:block}
+.netCar{min-width:0}
+.netCar strong,.netCar small{display:block;max-width:100%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.netCar strong{font-size:16px;letter-spacing:.035em}
+.netCar small{margin-top:3px}
+.netCar i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:50%;border:1px solid #fff7}
+.netJoin{margin:15px 0;padding-bottom:15px;border-bottom:var(--line)}
+#panel .netBody input{border:var(--line);border-radius:7px;min-width:0;width:100%;background:#080f1c;color:#fff;user-select:text;-webkit-user-select:text;touch-action:auto;font:inherit;font-size:16px;height:46px;padding:0 12px}
+#panel .netBody input:focus{outline:2px solid var(--net)}
+#netJoin button{height:46px;padding:0 1.05em;flex:none}
+#netCode::placeholder{color:#9eacc4;font-weight:500;font-size:14px}
+#netMode{margin:0 0 10px}
+#netMode button{min-height:42px}
+#netMode button[aria-pressed=true]{background:#183f56;color:var(--net);box-shadow:inset 0 0 0 1px #77edff91}
+#netCourses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#netCourses button{display:grid;justify-items:center;gap:2px;font-size:clamp(13px,4vw,16px);border:var(--line);border-radius:8px;padding:10px 0;background:linear-gradient(150deg,#78533155,#1f1e29)}
+#netCourses button:nth-child(2){background:linear-gradient(150deg,#8f4bb951,#201e32)}
+#netCourses button:nth-child(3){background:linear-gradient(150deg,#29759366,#162736)}
+#netCourses button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent)}
+#netCourses svg{height:clamp(45px,8vh,62px);width:80%;margin-bottom:5px}
+#netCourses [aria-pressed=false] svg path{stroke:#e2ebfc}
+.netLocation{padding-bottom:10px;border-bottom:var(--line)}
+.netLocation svg{width:52px;height:39px}
+.netLocation span,.netState{font-size:14px;color:var(--muted)}
+#netScrollNote:not([hidden]){display:block;text-align:right;color:var(--net);font-size:11px}
+.netShare{justify-content:space-between}
+.netShare button{display:flex;align-items:center;gap:8px;min-height:51px;font-size:14px;color:var(--net)}
+.netShare strong{font:24px Dash;letter-spacing:.08em;color:#fff}
+#panel:has(.netList){display:flex;flex-direction:column;max-height:94dvh}
+.netBody:has(.netList){display:flex;flex-direction:column;min-height:0}
+.netBody:has(.netList)>:not(.netList){flex-shrink:0}
+.netList{display:grid;gap:4px;margin-top:8px;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#58839b #151c28}
+.netSelf{background:linear-gradient(110deg,#1b4a6099,#162b42);box-shadow:inset 3px 0 0 var(--net)}
+.netSelf em{font:700 11px sans-serif;padding:2px 5px;color:#162b42;background:var(--net);border-radius:4px;flex-shrink:0}
+.netState.lit,.netRank{color:var(--accent)}
+.netRank{font:italic 23px Dash}
+.netHint{text-align:center;color:var(--muted);font-size:14px;margin-top:15px}
+.netWait{display:flex;align-items:center;justify-content:center;gap:14px;min-height:100px}
+.netWait i{width:26px;height:26px;border:3px solid #fff2;border-top-color:var(--accent);border-radius:50%;animation:netSpin 1s linear infinite;flex:none}
+@keyframes netSpin{to{transform:rotate(360deg)}}
+.netWide{width:100%}
+@media(max-width:420px){
+ .netDriver,.netLocation,.netShare,.netJoin{gap:7px}
+ .netDriver{padding:5px 7px;min-height:57px}
+ .netDriver img{width:25%;max-width:82px}
+ .netDriver strong{font-size:14px}
+ .netDriver small,.netLocation small{font-size:11px}
+ .netShare button{gap:4px;font-size:12px}
+ .netShare strong{font-size:21px}
+ .netState{font-size:12px}
+ .netLocation svg{width:42px}
+}
+@media(max-height:585px) and (orientation:landscape){
+ #panel:has(.netBody){width:min(590px,93vw);max-height:96%;padding:10px 19px}
+ #panel:has(.netBody) .head{margin-bottom:4px}
+ .netBody>.netDriver{min-height:32px;padding:0 8px}
+ .netBody>.netDriver img{height:30px}
+ .netJoin{padding-bottom:7px;margin:5px 0 7px}
+ #netMode{margin-bottom:7px}
+ #netMode button,#panel .netBody input,#netJoin button{height:37px;min-height:0;padding:0 10px}
+ #netCourses button{padding:4px 0;gap:0}
+ #netCourses svg{height:34px;margin:0}
+ .netBody .actions{margin-top:8px}
+ .netLocation{padding:2px 0}
+ .netLocation svg{height:29px}
+ .netShare button{min-height:35px}
+ .netList,.netHint{margin-top:5px}
+ .netDriver{min-height:39px;padding:3px 10px}
+ .netDriver img{height:36px}
+ .netCar strong{font-size:14px}
+ .netCar small{margin-top:0;font-size:11px}
+}
+
+.netBody .localNote{font-size:14px;color:#b5e9fb;line-height:1.55;margin-bottom:12px}
+.netCapacity{text-align:right}
+.netCapacity span{display:block;color:#d9e5f2}
+.netFullGrid .netDriver{padding-block:3px;min-height:43px}
+.netFullGrid .netDriver img{height:42px}
+@media(min-width:700px) and (orientation:landscape) and (max-height:585px){
+ #panel:has(.netFullGrid){width:min(780px,95vw)}
+ .netFullGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .netFullGrid .netDriver{min-height:36px;padding-block:1px}
+ .netFullGrid .netDriver img{height:33px}
+ .netCapacity span{display:inline;margin-left:8px}
+}
+.netAlternate{display:block;margin:6px auto 0;min-height:40px;padding:0 12px;color:var(--net);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+@media(max-height:585px) and (orientation:landscape){.netAlternate{min-height:32px;margin-top:2px}}
+
+@media (orientation:landscape) and (max-height:355px){
+ #panel:has(.netBody){max-height:100%;padding:7px 12px}
+ #panel:has(.netBody) .head{margin-bottom:2px}
+ .netBody>.netDriver{min-height:25px;padding:0 4px}
+ #panel:has(.netBody) .head button{width:30px;height:30px}
+ .netBody>.netDriver img{height:25px}
+ .netJoin{margin:3px 0 4px;padding-bottom:4px}
+ #netMode{margin-bottom:4px}
+ #netCourses svg{height:20px}
+ #netCourses small{display:none}
+ .netAlternate{min-height:30px}
+ #netCourses button{padding:2px 0}
+ .netBody .actions{margin-top:5px}
+ .netBody .actions button{height:38px}
+}
+
+@media (orientation:portrait) and (max-width:350px){
+ .netList .netDriver img{width:16%}
+ .netList .netDriver{gap:5px}
+}
+
+@media (orientation:landscape) and (max-width:900px){
+ .netList .netDriver:has(.netRank) .netCar strong{letter-spacing:0}
+}
+@media (orientation:portrait) and (max-width:420px){
+ .netList .netDriver:has(.netRank){gap:4px}
+ .netList .netDriver:has(.netRank) img{width:12%}
+ .netList .netDriver:has(.netRank) .netCar strong{font-size:13px;letter-spacing:0}
+}
+@media (orientation:portrait) and (max-width:350px){
+ .netList .netDriver:has(.netRank) img{display:none}
+}
+
+.netEnvironment{display:grid;gap:7px;padding:8px 0}.netEnvRow{display:flex;align-items:center;gap:8px}.netEnvRow>span{min-width:36px;font-size:12px;white-space:nowrap}.netEnvRow>div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;flex:1}.netEnvRow button{font-size:11px;white-space:nowrap;padding:5px 3px;min-height:30px;border-radius:5px}.netEnvRow button[aria-pressed=true]{border-color:var(--gold,#f8c94e);color:#f8c94e;background:rgba(248,201,78,.14)}.netEnvironment>small{font-size:11px;opacity:.72}.netEnvironment #netEnvApply{min-height:30px}
+
+/* Hold-Tab roster: a lightweight race HUD, not a modal. */
+#racePlayerList[hidden]{display:none}
+#racePlayerList{position:absolute;z-index:30;top:13%;left:50%;transform:translateX(-50%);width:min(660px,calc(100% - 28px));box-sizing:border-box;max-height:74%;overflow:hidden;background:rgba(12,17,26,.94);border:1px solid rgba(235,244,255,.28);color:#f8fafc;box-shadow:0 12px 50px #0007;pointer-events:none;font-size:14px;line-height:1.35}
+#racePlayerList header{display:flex;align-items:baseline;justify-content:space-between;padding:14px 17px;border-bottom:1px solid #ffffff26;background:linear-gradient(100deg,#39465e75,transparent)}
+#racePlayerList header strong{font-size:20px;letter-spacing:.13em}
+#racePlayerList header small{color:#bbc5d5;letter-spacing:.06em}
+#racePlayerList table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
+#racePlayerList th,#racePlayerList td{text-align:left;padding:9px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#racePlayerList th{font-size:12px;color:#adbcd2;background:#ffffff0a}
+#racePlayerList th:first-child,#racePlayerList td:first-child{width:55px;padding-left:17px;font-weight:700}
+#racePlayerList th:nth-child(2){width:22%}
+#racePlayerList th:nth-child(3){width:29%}
+#racePlayerList th:nth-child(4){width:16%}
+#racePlayerList th:last-child,#racePlayerList td:last-child{text-align:right;padding-right:17px}
+#racePlayerList tbody tr{border-bottom:1px solid #ffffff12}
+#racePlayerList tbody tr.raceListSelf{background:#6686b833;color:#cbe5ff}
+#racePlayerList .raceListTag{display:inline-block;margin-left:5px;padding:1px 4px;background:#b9d4fa24;color:#d3e7ff;font-size:10px;vertical-align:1px}
+#racePlayerList footer{padding:8px 17px;color:#adbcd2;font-size:12px;text-align:right}
+#racePlayerList kbd{padding:1px 6px;border:1px solid #ffffff40;border-radius:3px;color:#fff}
+@media(max-width:620px),(max-height:500px){
+ #racePlayerList{top:10%;font-size:11px;width:min(590px,calc(100% - 16px));max-height:83%}
+ #racePlayerList header{padding:7px 10px}#racePlayerList header strong{font-size:15px}
+ #racePlayerList th,#racePlayerList td{padding:4px}#racePlayerList th{font-size:10px}
+ #racePlayerList th:first-child,#racePlayerList td:first-child{width:30px;padding-left:8px}
+ #racePlayerList th:last-child,#racePlayerList td:last-child{padding-right:8px}
+ #racePlayerList .raceListTag{font-size:8px;margin-left:2px;padding:1px 2px}
+ #racePlayerList footer{padding:3px 8px;font-size:10px}
+}
+
+
+/* Astra UI pass 1 • presentation-only overlay for d4c9bc0.
+   Keep every DOM hook and game-owned class, including [hidden], .held,
+   .gridShots, .worldCountdown, .assetLoading and .post-finish. */
+:root {
+  --ui-ink:#07111f; --ui-panel:#111d2b; --ui-line:#9db6d533;
+  --ui-muted:#b7c7dc; --ui-safe-left:max(12px,env(safe-area-inset-left));
+  --ui-safe-right:max(12px,env(safe-area-inset-right));
+  --ui-safe-top:max(var(--top),env(safe-area-inset-top));
+}
+#garage,#race{font-feature-settings:"tnum"}
+#garage header{min-width:0;gap:10px}
+#brand{min-width:0}
+#garage .tools{flex-shrink:0}
+#garage .tools button,.hudRight button{
+  border-radius:10px;background:linear-gradient(145deg,#182638eb,#081321df);
+  box-shadow:inset 0 0 0 1px var(--ui-line),0 3px 9px #0004;
+  backdrop-filter:none;
+}
+#garage .tools button:focus-visible,.hudRight button:focus-visible{outline-color:var(--accent)}
+#spec .tag{color:#e1e9f1}
+#garage .stat{color:#e4edf9}
+#garage .stat b{color:white}
+#garage .selectionhead{color:#e5eef8}
+#garage .car{border-radius:9px;box-shadow:inset 0 0 0 1px #829ab62d}
+#garage #event{background:linear-gradient(135deg,#1a2b42f0,#091321ed);border:1px solid #8da5c54a}
+#start,.primary{
+  background:linear-gradient(112deg,#ffeb85,#ffd536 54%,#eeb515);
+  color:#15180e;box-shadow:0 6px 20px #0006;
+}
+#panel,#rimBooth,#paintBooth,#plateBooth{
+  background:linear-gradient(155deg,#18273bfa,#0c1422ff);
+  border-color:#89a0bc55;
+  box-shadow:0 18px 60px #0008,inset 0 1px #ffffff18;
+  scrollbar-color:#617892 #0d1522;
+}
+#panel .head,#panel .row,#panel .score,#panel .item,#panel .actions{min-width:0}
+#panel .head h2{min-width:0;overflow-wrap:anywhere;letter-spacing:.015em}
+#panel .row>span:first-child{min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+#panel .choices,#panel .tabs{min-width:0;flex-wrap:wrap;justify-content:flex-end}
+#panel .choices button,#panel .tabs button{
+  min-width:0;white-space:normal;line-height:1.32;
+  background:#243449;border:1px solid #8a9cb632;color:#e1ebf9;
+}
+#panel .choices .on,#panel .tabs .on{background:var(--accent);border-color:#ffe88b;color:#111827}
+#panel .actions>*{min-width:0;white-space:normal;line-height:1.3}
+#panel .item{background:#1b2b3d;border:1px solid var(--ui-line)}
+#panel .item.on{border-color:var(--accent)}
+#panel .long-route-list h3{color:#dbe8f4}
+#panel p{color:#dce5f0}
+#modal:not([hidden]){padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom))}
+#modal #panel{max-height:min(90dvh,calc(100dvh - max(8px,env(safe-area-inset-top)) - max(8px,env(safe-area-inset-bottom))))}
+.post-finish #modal #panel{background:linear-gradient(150deg,#18273bf8,#0a1421ff);backdrop-filter:none;}
+/* HUD layout uses independent bounded zones, never changes input hit areas. */
+#race .hudLeft,#race .hudRight{top:var(--ui-safe-top)}
+#race .hudLeft{left:var(--ui-safe-left);max-width:31%}
+#race .hudRight{right:var(--ui-safe-right)}
+#placing,#timer,#record{max-width:100%;line-height:1.18;white-space:nowrap}
+#placing,#timer{font-variant-numeric:tabular-nums}
+#record{color:#d7e8f7;overflow:hidden;text-overflow:ellipsis}
+#race .hudLeft #map{max-width:100%;margin-top:clamp(6px,1.4vh,16px)}
+#race #rProgress{top:var(--ui-safe-top);min-width:0}
+#rProgress label{gap:6px;align-items:baseline;min-width:0}
+#rProgress label #stage{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#rProgress label #progress{flex-shrink:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+#rProgress>div{height:6px;border-radius:2px;background:#091423c9;box-shadow:inset 0 0 0 1px #aac7e640}
+#rProgress #metres{background:linear-gradient(90deg,#58d1ef,#e3faff)}
+#race #speedo{transform-origin:center bottom}
+#km #speed{inline-size:3ch;text-shadow:0 2px 10px #07101adb}
+#km #gear{border-color:#f4d65c;background:#101c2cd9;color:#ffdf64}
+#km #unit{font-size:clamp(11px,1.5vmin,19px);color:#d9e7f5;letter-spacing:.025em}
+#tach{margin-left:0}
+#race #tank{background:linear-gradient(90deg,#25a5f0,#96f9ff)}
+#race .fuel>div{box-shadow:inset 0 0 0 1px #6bd8f48c}
+#race #feat{max-width:90%;overflow-wrap:anywhere;white-space:normal;line-height:1.15}
+#raceLoading{padding-top:clamp(12px,3vh,32px);background:linear-gradient(transparent,#0d1828fa 33%,#07101d)}
+#raceLoading .loadTitle,#raceLoading .loadFooter{min-width:0;flex-wrap:wrap}
+#raceLoadCancel{min-height:40px;border-radius:8px}
+@media (orientation:portrait){
+  #race .hudLeft{left:var(--ui-safe-left);max-width:29%}
+  #race .hudRight{gap:6px;right:var(--ui-safe-right)}
+  #race .hudRight button{width:clamp(36px,9vw,44px)}
+  #race #placing,#race.cruise #placing{font-size:clamp(14px,4.1vw,21px);max-width:100%;letter-spacing:0}
+  #race #placing b{font-size:1.9em}
+  #race #timer{font-size:clamp(14px,4.2vw,21px);letter-spacing:0}
+  #race #record{font-size:clamp(9px,2.65vw,12px)}
+  #race #rProgress,#race.cruise #rProgress{left:34%;width:42%;font-size:clamp(11px,3.15vw,16px)}
+  #race #perf{max-width:42%;font-size:clamp(8px,2.45vw,12px);overflow:hidden}
+  #race #speedo{width:clamp(132px,38vw,210px)}
+  #race.manual #speedo{width:clamp(120px,33vw,178px)}
+  #race #km #speed{font-size:clamp(39px,11.4vw,69px)}
+  #race #km #gear{font-size:clamp(17px,5vw,27px)}
+  #race #km{column-gap:4px}
+  .post-finish #modal #panel{max-height:min(53dvh,calc(100dvh - 24px))}
+  #panel .row{gap:6px}
+  #panel .choices button,#panel .tabs button{font-size:clamp(11px,3.35vw,14px);padding:7px 9px}
+}
+@media(orientation:landscape) and (max-height:585px){
+  #race .hudLeft{max-width:28%}
+  #race #placing,#race.cruise #placing{font-size:clamp(15px,3.9vh,24px)}
+  #race #placing b{font-size:1.8em}
+  #race #timer{font-size:clamp(15px,4.2vh,25px)}
+  #race #record{font-size:clamp(9px,2.6vh,13px)}
+  #race #rProgress,#race.cruise #rProgress{left:34%;width:32%;font-size:clamp(10px,3.2vh,16px)}
+  #race #km #speed{font-size:clamp(32px,11.5vh,63px)}
+  #race #km #gear{font-size:clamp(15px,4.5vh,24px)}
+  #race #km #unit{font-size:clamp(9px,2.8vh,14px)}
+  #panel .choices button,#panel .tabs button{padding:6px 10px}
+  .post-finish #modal #panel{max-height:calc(100dvh - max(8px,env(safe-area-inset-top)) - max(8px,env(safe-area-inset-bottom)))}
+}
+@media(max-width:370px) and (orientation:portrait){
+  #garage header{gap:5px}
+  #garage .tools{gap:4px}
+  #garage .tools button{width:clamp(28px,8.7vw,36px)}
+  #panel .row{flex-wrap:wrap;align-items:flex-start}
+  #panel .row .choices{justify-content:flex-start;flex:1 1 auto}
+}
+@media(prefers-reduced-motion:reduce){
+  #garage .tools button,#garage .car,#panel button{transition:none}
+}
+/* R2: fixture observation, no gameplay state edits. */
+#panel .actions button{height:auto;min-height:45px;padding:9px 10px;overflow-wrap:anywhere;white-space:normal;font-size:clamp(12px,3.5vmin,17px)}
+#panel .choices button{min-height:34px}
+@media(orientation:portrait) and (max-width:540px){
+  #panel .row:has(>.choices){display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:7px;padding:10px 0}
+  #panel .row:has(>.choices)>span:first-child{font-size:13px;color:#e0eaf6}
+  #panel .row:has(>.choices)>.choices{justify-content:flex-start;gap:5px}
+  #panel .choices button{min-height:38px;padding:7px 9px}
+  #panel .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  #panel .actions .primary:last-child{grid-column:span 2}
+  #race[data-touch-mode="2"] #driveHint{bottom:calc(var(--foot) + min(19.6vw,120px) + clamp(66px,17vw,110px));z-index:1;text-align:center;max-width:66%;white-space:normal}
+}
+@media(orientation:portrait) and (min-width:541px){
+  #race[data-touch-mode="2"] #driveHint{bottom:calc(var(--foot) + min(19.6vw,120px) + 88px)}
+}
+/* Separate the speed cluster, instruction and active controls on touch screens.
+   Hit targets still use the game's data-action and original dimensions. */
+@media(pointer:coarse),(any-pointer:coarse),(max-width:900px){
+  #race[data-touch-mode="2"] .pads{bottom:calc(var(--foot) + max(14vmin,64px))}
+}
+@media(orientation:portrait){
+  #race.manual #speedo{right:59%;width:clamp(120px,31vw,178px)}
+  #race[data-touch-mode="2"] #driveHint{bottom:calc(var(--foot) + min(19.6vw,120px) + clamp(90px,25vw,140px))}
+}
+@media(orientation:landscape) and (max-height:585px){
+  #race[data-touch-mode="2"] #driveHint{bottom:calc(var(--foot) + max(23vmin,82px))}
+}
+@media(pointer:coarse),(any-pointer:coarse),(max-width:900px){
+  #race[data-touch-mode="2"] .touch-zones span{bottom:calc(var(--foot) + max(36vmin,116px))}
+}
+
+
+/* Standalone catalogue CSS; load after existing garage UI. */
+#brandGarageOpen{
+  display:inline-flex;align-items:center;gap:.25em;white-space:nowrap;
+  color:var(--accent);border:1px solid #ffdf6970;border-radius:5px;
+  background:#0d1727d9;font:inherit;letter-spacing:0;padding:.25em .46em;
+  min-height:28px;flex:none;
+}
+#brandGarageOpen::after{content:'›';font-weight:900;font-size:1.28em;line-height:1}
+#brandGarageOpen:focus-visible{outline:2px solid white;outline-offset:2px}
+#panel:has(#brandCatalog){width:min(760px,94vw);max-width:100%;overflow:auto;background:linear-gradient(155deg,#19283c,#0b1523);}
+#brandCatalog{display:grid;gap:12px;min-width:0}
+#panel #brandCatalog .brandCatalogLead{font-size:clamp(12px,1.55vmin,15px);margin:0;color:#bccbdf;line-height:1.45}
+#brandCatalog .brandCatalogSection{font-size:clamp(12px,1.8vmin,15px);letter-spacing:.08em;color:#aebed0;margin:6px 0 0}
+#brandCatalog .brandCatalogQuick,#brandCatalog .brandCatalogGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#brandCatalog .brandCatalogBrand{
+  display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;text-align:left;gap:8px;
+  min-height:52px;padding:10px 12px;min-width:0;border-radius:9px;
+  color:#f6f7fb;background:linear-gradient(135deg,#22344a,#101c2b);
+  border:1px solid #8098b63b;box-shadow:inset 0 1px #ffffff15;
+  touch-action:pan-y;
+}
+#brandCatalog .brandCatalogName{font-size:clamp(13px,2vw,17px);overflow-wrap:anywhere;min-width:0}
+#brandCatalog .brandCatalogCount{font-size:clamp(11px,1.65vmin,14px);font-variant-numeric:tabular-nums;color:#c1d1e3;white-space:nowrap}
+#brandCatalog .brandCatalogArrow{font-size:24px;line-height:1;color:#b5c9e0}
+#brandCatalog .brandCatalogAll,#brandCatalog .brandCatalogOriginal{border-color:#ffda4c96}
+#brandCatalog .brandCatalogAll .brandCatalogName,#brandCatalog .brandCatalogOriginal .brandCatalogName{color:var(--accent)}
+#brandCatalog .brandCatalogHeader{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#brandCatalog .brandCatalogBack{padding:9px 11px;min-height:40px;border-radius:8px;border:1px solid #9eb5d555;background:#1d2f45;font-size:13px}
+#brandCatalog .brandCatalogTitle{color:var(--accent);font-size:clamp(16px,2.3vmin,21px);min-width:0;overflow-wrap:anywhere}
+#brandCatalog .brandCatalogCars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#brandCatalog .brandCatalogCar{
+  display:grid;grid-template-columns:minmax(86px,38%) minmax(0,1fr);align-items:center;gap:8px;text-align:left;min-height:86px;
+  color:#edf3fb;background:linear-gradient(135deg,#1e3045,#101b2a);
+  border-radius:9px;border:1px solid #8ba4c23d;padding:7px;touch-action:pan-y;
+}
+#brandCatalog .brandCatalogCar.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px #ffda4c66}
+#brandCatalog .brandCatalogCover{display:grid;place-items:center;aspect-ratio:1.65;background:#101b2d;border-radius:6px;overflow:hidden;min-width:0}
+#brandCatalog .brandCatalogImage{width:100%;height:100%;object-fit:contain;min-width:0;pointer-events:none}
+#brandCatalog .brandCatalogCarText{display:grid;justify-items:start;gap:4px;min-width:0}
+#brandCatalog .brandCatalogModel{font-size:clamp(13px,1.9vmin,17px);line-height:1.22;overflow-wrap:anywhere}
+#brandCatalog .brandCatalogMeta{font-size:clamp(10px,1.55vmin,12px);line-height:1.34;color:#b9ccde;text-align:left;overflow-wrap:anywhere;max-width:100%}
+#brandCatalog .brandCatalogSelected{justify-content:start;color:var(--accent);font-size:11px}
+#brandCatalog button:focus-visible{outline:2px solid #f8df6e;outline-offset:2px}
+@media(max-width:540px) and (orientation:portrait){
+  #brandGarageOpen{min-height:30px;padding:.22em .35em}
+  #brandCatalog .brandCatalogGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #brandCatalog .brandCatalogQuick{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #brandCatalog .brandCatalogBrand{min-height:50px;grid-template-columns:minmax(0,1fr) auto;gap:3px;padding:8px}
+  #brandCatalog .brandCatalogBrand .brandCatalogArrow{display:none}
+  #brandCatalog .brandCatalogCars{grid-template-columns:minmax(0,1fr)}
+  #brandCatalog .brandCatalogCar{min-height:80px;grid-template-columns:minmax(90px,35%) minmax(0,1fr)}
+  #brandCatalog .brandCatalogMeta{font-size:11px}
+}
+@media(orientation:landscape) and (max-height:500px){
+  #brandGarageOpen{min-height:23px;padding:.15em .3em}
+  #brandCatalog{gap:8px}
+  #brandCatalog .brandCatalogBrand{min-height:44px;padding:7px 9px}
+  #brandCatalog .brandCatalogCar{min-height:65px;padding:5px}
+}
+@media(max-width:350px) and (orientation:portrait){
+  #brandGarageOpen{font-size:10px;min-height:27px;padding:.2em .25em}
+  #brandGarageOpen::after{display:none}
+  #brandCatalog .brandCatalogGrid{gap:5px}
+}
+/* Keep legacy page tabs accessible as the fleet grows past the current 25.
+   Catalogue entry never disappears when 6+ range buttons exceed the row. */
+#garage .selectionhead{min-width:0;gap:clamp(4px,.8vw,12px)}
+#garage .selectionhead .sectiontitle{flex:0 0 auto;min-width:0}
+#garage #fleetPages{min-width:0;flex:0 1 auto;overflow-x:auto;overflow-y:hidden;justify-content:flex-start;scrollbar-width:none;touch-action:pan-x}
+#garage #fleetPages::-webkit-scrollbar{display:none}
+#garage #fleetPages button{flex:0 0 auto;touch-action:pan-x}
+#brandCatalog .brandCatalogCover{position:relative;isolation:isolate}
+#brandCatalog .brandCatalogCover::before{content:var(--l10n-m_89d77cfa011b,'車輛預覽');position:absolute;font-size:10px;color:#8195ab;text-align:center;z-index:-1}
+#brandCatalog .brandCatalogCover.loaded::before{content:none}
+#brandCatalog .brandCatalogImage:not([src]){visibility:hidden}
+@media(max-width:350px) and (orientation:portrait){
+  #brandCatalog .brandCatalogBrand{grid-template-columns:minmax(0,1fr);align-content:center;gap:3px}
+  #brandCatalog .brandCatalogName{font-size:12px;overflow-wrap:normal}
+  #brandCatalog .brandCatalogCount{font-size:10px}
+}
+#brandCatalog .brandCatalogVariant{justify-content:start;color:#e1f2ff;background:#274056;border:1px solid #70b5e24a;border-radius:4px;padding:2px 5px;font-size:10px;white-space:normal;text-align:left}
+
+/* Standalone UI styles; append after existing lounge and catalogue styles. */
+#colors:has(#customizeCarOpen){gap:0}
+#customizeCarOpen{display:inline-flex;align-items:center;justify-content:center;gap:.55em;white-space:nowrap;
+  height:clamp(39px,5.7vh,56px);padding:0 .95em;min-width:0;font-size:clamp(13px,1.1vw,19px);
+  letter-spacing:.07em;border-radius:8px;background:linear-gradient(125deg,#25374deb,#0c1a2ceb);
+  box-shadow:inset 0 0 0 1px #92abca70,0 4px 12px #09122144;color:#fff
+}
+#customizeCarOpen .customizeOpenIcon{color:var(--accent);font-size:1.22em;line-height:1;font-weight:900}
+#customizeCarOpen .customizeOpenArrow{margin-left:.2em;color:#c0d3e7;font-size:1.34em;line-height:1}
+#customizeCarOpen:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#panel:has(#customizeCarPage){width:min(540px,94vw);max-width:100%;background:linear-gradient(150deg,#19283c,#0d1624);overflow:auto}
+#customizeCarPage{display:grid;gap:13px;min-width:0}
+#customizeCarPage .customizeCarSummary{display:grid;gap:4px;padding:12px;border-radius:9px;background:#22354b;border:1px solid #96b0cc40;min-width:0}
+#customizeCarPage .customizeCarEyebrow{font-size:11px;color:#aebfd4;letter-spacing:.1em}
+#customizeCarPage .customizeCarModel{font-size:clamp(18px,2.5vmin,26px);line-height:1.2;color:#ffdf65;overflow-wrap:anywhere}
+#panel #customizeCarPage .customizeCarHint{margin:0;line-height:1.45;color:#cbdcee;font-size:clamp(12px,1.8vmin,14px)}
+#customizeCarPage .customizeCarList{display:grid;gap:8px;min-width:0}
+#customizeCarPage .customizeCategory{
+  display:grid;grid-template-columns:38px minmax(0,1fr) auto 15px;gap:10px;align-items:center;text-align:left;
+  min-height:70px;padding:10px;background:linear-gradient(135deg,#25394f,#142133);border:1px solid #8aa6c648;
+  border-radius:9px;color:#fff;min-width:0;touch-action:pan-y
+}
+#customizeCarPage .customizeCategory:disabled{opacity:.67;cursor:not-allowed;border-style:dashed;background:#141e2c}
+#customizeCarPage .customizeCategoryIcon{width:36px;height:36px;display:grid;place-items:center;border-radius:7px;
+  background:#0d1929;border:1px solid #8ca9c54f;color:#b8d5ef;font-weight:900;
+}
+#customizeCarPage .customizeCategoryIcon svg{width:27px;height:27px;stroke:#ffd83f;fill:none}
+#customizeCarPage .customizeSwatch{background:linear-gradient(135deg,#fff5,transparent 70%),var(--customize-swatch,#243348);border-color:#e1eef8aa}
+#customizeCarPage .customizePlateIcon{letter-spacing:.02em;font-size:12px;font-family:ui-monospace,monospace}
+#customizeCarPage .customizeCategoryText{display:grid;gap:4px;min-width:0}
+#customizeCarPage .customizeCategoryTitle{font-size:clamp(15px,2.15vmin,19px);color:#f7fbff;line-height:1.25;overflow-wrap:anywhere}
+#customizeCarPage .customizeCategoryDetail{font-size:clamp(11px,1.65vmin,13px);line-height:1.35;text-align:left;color:#b8cbe0;overflow-wrap:anywhere}
+#customizeCarPage .customizeCategoryValue{font:700 clamp(11px,1.75vmin,14px)/1.3 Race,system-ui,sans-serif;text-align:right;color:#f9e5a0;overflow-wrap:anywhere;max-width:100%}
+#customizeCarPage .customizeCategoryArrow{font-size:24px;font-weight:800;color:#b8cde6}
+#customizeCarPage .customizeCategory:disabled .customizeCategoryValue{color:#c5ccda}
+#customizeCarPage .customizeExit{min-height:43px;border-radius:8px;background:#23364b;border:1px solid #8daac947;font-size:14px}
+#customizeCarPage button:focus-visible,.customizeBackToHub:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#paintBooth .paintHead:has(.customizeBackToHub),#rimBooth .paintHead:has(.customizeBackToHub),#plateBooth .paintHead:has(.customizeBackToHub){flex-wrap:wrap;gap:5px}
+.paintHead .customizeBackToHub{margin-left:auto;padding:5px 8px;border-radius:6px;color:#f8e08a;background:#182a40;border:1px solid #eac95d65;font-size:clamp(10px,1.55vmin,13px);white-space:nowrap;min-height:30px;touch-action:manipulation}
+@media(orientation:portrait){
+  #customizeCarOpen{height:clamp(34px,4.75vh,46px);font-size:clamp(12px,3.25vw,16px);padding:0 .82em}
+  #garage:has(#turnArea.fixed) #colors:has(#customizeCarOpen){left:50%}
+  #customizeCarPage{gap:10px}
+  #customizeCarPage .customizeCategory{min-height:66px;gap:7px;padding:8px;grid-template-columns:33px minmax(0,1fr) minmax(0,78px) 11px}
+  #customizeCarPage .customizeCategoryIcon{height:32px;width:32px}
+}
+@media(max-width:350px) and (orientation:portrait){
+  #customizeCarPage .customizeCategory{grid-template-columns:30px minmax(0,1fr) 10px;gap:6px}
+  #customizeCarPage .customizeCategoryIcon{height:28px;width:28px;grid-row:span 2}
+  #customizeCarPage .customizeCategoryValue{grid-column:2;text-align:left;justify-content:start}
+  #customizeCarPage .customizeCategoryArrow{grid-row:1;grid-column:3}
+}
+@media(orientation:landscape) and (max-height:500px){
+  #customizeCarOpen{height:clamp(30px,8.9vh,40px);font-size:12px;gap:.45em}
+  #customizeCarPage{gap:8px}
+  #customizeCarPage .customizeCategory{min-height:51px;padding:6px 9px}
+  #customizeCarPage .customizeCarSummary{padding:7px 10px}
+  #customizeCarPage .customizeExit{min-height:36px}
+  .paintHead .customizeBackToHub{min-height:24px;padding:3px 5px}
+}
+
+/* Active multiplayer menu/room only; leave in-race results and wait dialogs alone. */
+#panel[data-dialog-layout="net-menu"],#panel[data-dialog-layout="net-room"]{
+ width:min(1160px,calc(100vw - 48px));height:min(92dvh,600px);max-height:calc(100dvh - 18px);
+ display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden;padding:clamp(15px,2vw,26px);
+}
+#panel[data-dialog-layout="net-room"]{height:min(92dvh,700px)}
+#panel[data-dialog-layout^="net-"] .netBody{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;min-width:0;gap:8px}
+#panel[data-dialog-layout^="net-"] .netScrollBody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,2vw,28px);align-items:start;overflow:auto;min-height:0;padding:0 6px 12px 0;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#7890aa80 #111a2a}
+#panel[data-dialog-layout^="net-"] .netDialogLeft,#panel[data-dialog-layout^="net-"] .netDialogRight{min-width:0;min-height:0}
+#panel[data-dialog-layout^="net-"] .netDialogRight{border-left:1px solid #ffffff24;padding-left:clamp(14px,1.7vw,24px)}
+#panel[data-dialog-layout^="net-"] .netDialogRight .netList{margin:0;min-height:0;max-height:none;display:grid;grid-template-columns:1fr;overflow:visible}
+#panel[data-dialog-layout^="net-"] .netDialogFooter{border-top:1px solid #ffffff26;padding-top:8px;min-width:0}
+#panel[data-dialog-layout^="net-"] .netDialogFooter .actions{margin:0;gap:9px}
+#panel[data-dialog-layout^="net-"] .netDialogFooter button{min-height:44px;height:auto;padding:8px 12px;white-space:normal;line-height:1.2;font-weight:800}
+#panel[data-dialog-layout^="net-"] .netDialogFooter .netAlternate{margin:3px auto 0;min-height:27px;padding:3px 10px;font-size:12px}
+#panel[data-dialog-layout^="net-"] .netEnvironment{gap:12px;padding:6px 0}
+#panel[data-dialog-layout^="net-"] .netEnvRow{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;gap:5px}
+#panel[data-dialog-layout^="net-"] .netEnvRow>span{min-width:0;font-size:15px;font-weight:800;color:#e6edf7}
+#panel[data-dialog-layout^="net-"] .netEnvRow>div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+#panel[data-dialog-layout^="net-"] .netEnvRow button{position:relative;min-width:0;white-space:normal;overflow-wrap:anywhere;font-size:14px;min-height:37px;padding:6px 4px;border:1px solid #b7cce43d;background:#142030;color:#dce6f3;line-height:1.22;font-weight:650}
+#panel[data-dialog-layout^="net-"] .netEnvRow button[aria-pressed=true]{background:#ffda39;color:#111b27;border:2px solid #fff0a2;box-shadow:0 0 0 1px #ffda39,inset 0 1px 0 #fff9;font-weight:900;padding:5px 3px}
+#panel[data-dialog-layout^="net-"] .netEnvRow button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#panel[data-dialog-layout^="net-"] .netEnvironment>small{font-size:13px;line-height:1.55;opacity:1;color:#c1cfdf}
+#panel[data-dialog-layout^="net-"] .netEnvironment #netEnvApply{min-height:40px;font-size:14px;font-weight:800}
+@media(orientation:landscape) and (max-height:585px){
+ #panel[data-dialog-layout="net-menu"],#panel[data-dialog-layout="net-room"]{width:calc(100vw - 24px);height:calc(100dvh - 16px);padding:10px 16px}
+ #panel[data-dialog-layout^="net-"] .netBody{gap:4px}
+ #panel[data-dialog-layout^="net-"] .netEnvironment{gap:7px;padding:3px 0}
+ #panel[data-dialog-layout^="net-"] .netEnvRow>span{font-size:14px}
+ #panel[data-dialog-layout^="net-"] .netEnvRow button{font-size:13px;min-height:34px;padding:4px 2px}
+ #panel[data-dialog-layout^="net-"] .netEnvRow button[aria-pressed=true]{padding:3px 1px}
+ #panel[data-dialog-layout^="net-"] .netDialogFooter{padding-top:5px}
+ #panel[data-dialog-layout^="net-"] .netDialogFooter button{min-height:40px;padding:5px 8px;font-size:14px}
+ #panel[data-dialog-layout^="net-"] .netDialogFooter .netAlternate{min-height:24px;margin-top:2px;padding:2px 5px;font-size:12px}
+ #panel[data-dialog-layout^="net-"] .netDialogLeft>.netDriver{min-height:34px;padding:2px 8px}
+ #panel[data-dialog-layout^="net-"] .netDialogLeft>.netDriver img{height:31px}
+ #panel[data-dialog-layout^="net-"] #netCourses button{min-width:0;white-space:normal;font-size:13px}
+}
+@media(orientation:portrait),(max-width:699px){
+ #panel[data-dialog-layout="net-menu"],#panel[data-dialog-layout="net-room"]{width:calc(100vw - 22px);height:min(92dvh,780px);padding:13px 15px}
+ #panel[data-dialog-layout^="net-"] .netScrollBody{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+ #panel[data-dialog-layout^="net-"] .netDialogRight{border-left:0;border-top:1px solid #ffffff24;padding:10px 0 0}
+ #panel[data-dialog-layout^="net-"] .netEnvRow button{font-size:13px;padding:5px 2px;min-height:36px}
+ #panel[data-dialog-layout^="net-"] .netEnvRow button[aria-pressed=true]{padding:4px 1px}
+ #panel[data-dialog-layout^="net-"] .netEnvironment{gap:9px}
+ #panel[data-dialog-layout^="net-"] .netDialogFooter button{min-height:44px;padding:6px 8px;font-size:14px}
+}
+
+/* Dedicated, labelled career entrance beside the current-event card. */
+#eventGroup{display:flex;align-items:stretch;gap:clamp(5px,.55vw,11px);width:100%;min-width:0}
+#entry #eventGroup #event{width:auto;flex:1;min-width:0;gap:4%;overflow:hidden}
+#eventGroup #event .detail{min-width:0;flex:1;overflow:hidden}
+#eventGroup #event .detail>small,#eventGroup #event .detail>strong{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#eventGroup #change,#eventGroup #plan{flex-shrink:0}
+#careerOpen{flex:0 0 clamp(58px,7vw,114px);min-width:0;display:flex;align-items:center;justify-content:center;gap:.35em;border-radius:9px;color:#ffe292;background:linear-gradient(145deg,#312d238f,#152333eb);border:1px solid #d6ae5866;box-shadow:inset 0 0 0 1px #e5bb4324;font-weight:800;letter-spacing:.04em;font-size:clamp(13px,1.15vw,21px);white-space:nowrap}
+#careerOpen svg{flex:0 0 auto;width:1.12em;height:1.12em}
+#careerOpen:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.careerPanel{min-width:0}
+.careerHero{display:flex;justify-content:space-between;align-items:stretch;gap:12px;padding:clamp(10px,2vw,20px);background:linear-gradient(125deg,#35445bce,#121e30c9 70%);border:1px solid #e0b96050;border-radius:10px}
+.careerHero>div{display:flex;flex-direction:column;min-width:0;justify-content:center;gap:4px}
+.careerHero>div:first-child{flex:1}
+.careerHero small,.careerHero span{font-size:clamp(11px,1vw,15px);color:#cbd7e9;letter-spacing:.03em}
+.careerHero strong{font-size:clamp(17px,2.2vw,30px);line-height:1.2;overflow-wrap:anywhere;color:#fff}
+.careerPoints{align-items:flex-end;text-align:right;flex-shrink:0;white-space:nowrap}
+.careerPoints b{font:italic 700 clamp(28px,4vw,46px) Dash;color:var(--accent);line-height:1}
+.careerStages{display:grid;gap:7px}
+.careerStage{display:flex;align-items:center;gap:12px;padding:10px 12px;background:#0b1626a6;border:1px solid #9eb7d329;border-radius:8px;min-width:0}
+.careerStage.current{border-color:#ffd5479c;box-shadow:inset 3px 0 var(--accent)}
+.careerStage.complete{border-color:#7bd6aa66}
+.careerStageNum{font:italic 700 clamp(22px,3vw,34px) Dash;color:#a9bad2}
+.careerStage.current .careerStageNum,.careerStage.current>b{color:var(--accent)}
+.careerStage.complete>b{color:#9ae7bf}
+.careerStage .detail{flex:1;min-width:0;white-space:normal}
+.careerStage .detail strong{font-size:clamp(13px,1.4vw,20px);overflow-wrap:anywhere}
+.careerStage .detail small{font-size:11px}
+.careerStage>b{flex-shrink:0;color:#bbcce1;font-size:clamp(11px,1vw,14px)}
+.careerActions{position:sticky;bottom:0;padding-top:8px;padding-bottom:3px;background:linear-gradient(transparent,#101a29 25%)}
+@media(orientation:portrait) and (min-aspect-ratio:3/5){#entry #eventGroup{width:37%;flex:0 0 37%}#entry #eventGroup #event{width:auto;padding:0 5px}#careerOpen{flex-basis:clamp(42px,9vw,65px);font-size:12px}#careerOpen svg{display:none}}
+@media(max-width:360px) and (orientation:portrait){#eventGroup #plan{display:none}#careerOpen{flex-basis:56px;font-size:13px}#careerOpen svg{width:1em}}
+@media(max-height:585px) and (orientation:landscape){#careerOpen{border-radius:6px;flex-basis:clamp(44px,6.7vw,70px);font-size:12px}#careerOpen svg{display:none}.careerHero{padding:9px}.careerStage{padding:7px 10px}}
+@media (orientation:landscape) and (min-width:740px){
+ #modal #panel:has(.careerPanel){width:min(90vw,910px);padding:clamp(16px,2vw,28px)}
+ .careerPanel{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(10px,1.3vw,18px)}
+ .careerPanel>.careerHero{grid-column:1;grid-row:1;align-self:start}
+ .careerPanel>p{grid-column:1;grid-row:2;margin:0;align-self:start}
+ .careerPanel>.careerStages{grid-column:2;grid-row:1/3}
+ .careerPanel>.careerActions{grid-column:1/-1;grid-row:3;position:static;margin-top:0;padding:0;background:none}
+ .careerPanel>.careerActions>.primary{flex:1}
+}
+
+/* Astra brand catalogue visual gallery — only the catalogue dialog. Existing packed car artwork. */
+#panel:has(#brandCatalog){width:min(1120px,94vw);max-width:100%;overflow:auto}
+#brandCatalog{gap:14px}
+#panel #brandCatalog .brandCatalogLead{color:#bacbdd;max-width:76ch;line-height:1.48}
+#brandCatalog .brandCatalogSection{margin-top:8px;font-size:clamp(12px,1.35vw,17px);color:#e0e8f2;letter-spacing:.065em;border-left:3px solid var(--accent);padding-left:9px}
+#brandCatalog .brandCatalogQuick{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+#brandCatalog .brandCatalogGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+#brandCatalog .brandCatalogBrand{grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:auto auto;align-content:start;align-items:center;gap:0 8px;min-width:0;min-height:0;padding:0 11px 12px;border-radius:11px;overflow:hidden;background:linear-gradient(145deg,#24374b,#0d1929 86%);position:relative;border:1px solid #92abc044}
+#brandCatalog .brandCatalogGroupCover{grid-column:1/-1;grid-row:1;aspect-ratio:16/9;width:calc(100% + 22px);margin:0 -11px 9px;border-radius:0;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#415167 0%,#23364b 37%,#142335 80%);border-bottom:1px solid #ffffff1e}
+#brandCatalog .brandCatalogGroupCover:after{content:"";pointer-events:none;position:absolute;inset:0;background:linear-gradient(0deg,#101d2b59,transparent 26%);z-index:1}
+#brandCatalog .brandCatalogName{font-size:clamp(13px,1.3vw,17px);line-height:1.24;min-width:0;overflow-wrap:anywhere}
+#brandCatalog .brandCatalogCount{font-size:clamp(11px,.9vw,14px);color:#c5d5e6}
+#brandCatalog .brandCatalogArrow{font-size:21px;line-height:1;color:#aebfd4}
+#brandCatalog .brandCatalogQuick .brandCatalogBrand{grid-template-columns:minmax(100px,32%) minmax(0,1fr) auto auto;grid-template-rows:auto;align-items:center;align-content:center;padding:7px 14px 7px 7px;border-color:#f7cd5374;gap:8px;min-height:68px}
+#brandCatalog .brandCatalogQuick .brandCatalogGroupCover{grid-column:1;grid-row:1;aspect-ratio:16/9;width:100%;margin:0;border-radius:7px;border:0}
+#brandCatalog .brandCatalogQuick .brandCatalogName{grid-column:2}
+#brandCatalog .brandCatalogQuick .brandCatalogCount{grid-column:3}
+#brandCatalog .brandCatalogQuick .brandCatalogArrow{grid-column:4}
+#brandCatalog .brandCatalogAll,#brandCatalog .brandCatalogOriginal{background:linear-gradient(130deg,#2f382c,#142235 62%,#101c2a)}
+#brandCatalog .brandCatalogImage{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;min-width:0;padding:4%;filter:drop-shadow(0 6px 5px #04101d90)}
+#brandCatalog .brandCatalogCars{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#brandCatalog .brandCatalogCar{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start;min-width:0;min-height:0;padding:0;overflow:hidden;border-radius:11px;gap:0}
+#brandCatalog .brandCatalogCar .brandCatalogCover{aspect-ratio:16/9;width:100%;border-radius:0;background:radial-gradient(ellipse at 50% 40%,#415167,#1d3146 58%,#132236 95%);border-bottom:1px solid #ffffff16}
+#brandCatalog .brandCatalogCarText{padding:11px 12px 12px;align-content:start;gap:5px;min-height:79px}
+#brandCatalog .brandCatalogModel{font-size:clamp(13px,1.25vw,18px);line-height:1.22}
+#brandCatalog .brandCatalogMeta{font-size:clamp(11px,.95vw,13px);line-height:1.35;min-height:2.4em}
+#brandCatalog .brandCatalogSelected{color:var(--accent);font-size:11px}
+#brandCatalog .brandCatalogCar.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px #ffda4c66}
+#brandCatalog .brandCatalogCar .brandCatalogImage{padding:3%}
+#brandCatalog .brandCatalogQuick .brandCatalogImage{padding:2%}
+@media(hover:hover){#brandCatalog .brandCatalogBrand:hover,#brandCatalog .brandCatalogCar:hover{border-color:#ffda4c;filter:brightness(1.08)}}
+@media(max-width:1000px){#brandCatalog .brandCatalogGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(orientation:landscape) and (max-height:500px){
+ #brandCatalog{gap:8px}
+ #brandCatalog .brandCatalogQuick{gap:7px}
+ #brandCatalog .brandCatalogQuick .brandCatalogBrand{min-height:52px;grid-template-columns:minmax(72px,26%) minmax(0,1fr) auto auto;padding:5px 8px 5px 5px}
+ #brandCatalog .brandCatalogQuick .brandCatalogGroupCover{aspect-ratio:2/1}
+ #brandCatalog .brandCatalogGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ #brandCatalog .brandCatalogBrand{padding-bottom:8px}
+ #brandCatalog .brandCatalogGroupCover{aspect-ratio:2.05/1;margin-bottom:6px}
+ #brandCatalog .brandCatalogCars{gap:8px}
+ #brandCatalog .brandCatalogCarText{padding:8px 10px 9px;min-height:65px}
+}
+@media(orientation:portrait){
+ #panel:has(#brandCatalog){width:min(94vw,760px)}
+ #brandCatalog .brandCatalogGrid,#brandCatalog .brandCatalogQuick,#brandCatalog .brandCatalogCars{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #brandCatalog .brandCatalogQuick .brandCatalogBrand{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-content:start;padding:0 8px 8px;gap:0 5px}
+ #brandCatalog .brandCatalogQuick .brandCatalogGroupCover{grid-column:1/-1;grid-row:1;width:calc(100% + 16px);margin:0 -8px 6px;border-radius:0;aspect-ratio:2/1}
+ #brandCatalog .brandCatalogQuick .brandCatalogName{grid-column:1}
+ #brandCatalog .brandCatalogQuick .brandCatalogCount{grid-column:2}
+ #brandCatalog .brandCatalogArrow,#brandCatalog .brandCatalogQuick .brandCatalogArrow{display:none}
+ #brandCatalog .brandCatalogBrand{grid-template-columns:minmax(0,1fr) auto;padding:0 8px 8px;gap:0 5px}
+ #brandCatalog .brandCatalogGroupCover{width:calc(100% + 16px);margin:0 -8px 6px}
+ #brandCatalog .brandCatalogName{font-size:13px;overflow-wrap:anywhere}
+ #brandCatalog .brandCatalogCount{font-size:11px;align-self:center}
+ #brandCatalog .brandCatalogCarText{padding:8px;min-height:76px}
+ #brandCatalog .brandCatalogMeta{font-size:10px}
+}
+@media(max-width:350px) and (orientation:portrait){
+ #brandCatalog .brandCatalogName{font-size:12px}
+ #brandCatalog .brandCatalogCount{font-size:10px}
+ #brandCatalog .brandCatalogBrand,#brandCatalog .brandCatalogQuick .brandCatalogBrand{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto}
+ #brandCatalog .brandCatalogQuick .brandCatalogCount{grid-column:1}
+ #brandCatalog .brandCatalogCarText{padding:7px}
+}
+/* Sparse brand collections keep the same card size, without an empty 1120px panel. */
+#panel:has(#brandCatalog .brandCatalogCars > .brandCatalogCar:only-child){width:min(420px,94vw)}
+#brandCatalog .brandCatalogCars:has(>.brandCatalogCar:only-child){grid-template-columns:minmax(0,1fr)}
+#panel:has(#brandCatalog .brandCatalogCars > .brandCatalogCar:nth-child(2):last-child){width:min(790px,94vw)}
+#brandCatalog .brandCatalogCars:has(>.brandCatalogCar:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* Astra readable controls — only garage toolbar, existing multiplayer choice state and key hints. */
+#garage .tools{gap:clamp(5px,.7vw,12px)}
+#garage .tools button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;aspect-ratio:auto;width:clamp(52px,4.15vw,80px);height:clamp(46px,6.7vh,66px);min-height:44px;font-size:clamp(16px,1.6vw,24px);touch-action:manipulation}
+#garage .tools button:after{display:block;white-space:nowrap;font:800 clamp(11px,.88vw,15px)/1.1 Race,"PingFang TC","Microsoft JhengHei",sans-serif;color:#e6edf8;pointer-events:none}
+#garage #trophy:after{content:var(--l10n-m_1e672bcb8178,"紀錄")}
+#garage #radio:after{content:var(--l10n-m_78998a594b50,"音樂")}
+#garage #music:after{content:var(--l10n-m_5e9d80d0e3c3,"音效")}
+#garage #settings:after{content:var(--l10n-m_0d8619aae051,"設定")}
+#garage #full:after{content:var(--l10n-m_038d17665fc5,"全螢幕")}
+#garage .tools button svg{width:1.15em;height:1.15em;pointer-events:none}
+#garage #customizeCarOpen{min-height:44px;touch-action:manipulation}
+#garage #brandGarageOpen{min-height:36px;touch-action:manipulation}
+#garage #fleetPages button{min-height:34px}
+#panel[data-dialog-layout="net-menu"] #netMode button{font-weight:800;border:1px solid #8ea7c64c;color:#dce5f0}
+#panel[data-dialog-layout="net-menu"] #netMode button[aria-pressed=true]{background:#ffda39;color:#101a28;border-color:#fff0a2;box-shadow:inset 0 0 0 1px #ffec96;font-weight:900}
+#panel[data-dialog-layout="net-menu"] #netCourses button[aria-pressed=true]{background:linear-gradient(145deg,#574b24,#232721);border-color:#ffe06a;color:#ffe06a;box-shadow:inset 0 0 0 1px #ffe06a}
+#panel[data-dialog-layout="net-menu"] #netCourses button strong{line-height:1.22}
+#race #keyTips{left:max(3.7%,env(safe-area-inset-left));bottom:max(4.7%,env(safe-area-inset-bottom));gap:7px 12px;max-width:min(68vw,780px);flex-wrap:wrap;width:max-content;padding:9px 12px;line-height:1.2;border-radius:8px;background:#08111ee6;border:1px solid #aabfdd44;color:#f4f7fe;box-shadow:0 4px 16px #0006;font:700 clamp(12px,1.12vw,15px)/1.2 Race,"PingFang TC",sans-serif;pointer-events:none}
+#race #keyTips .keyTipGroup{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+#race #keyTips kbd{margin:0;padding:4px 7px;font-size:inherit;line-height:1.12;background:#26374d;border-color:#9bb2cd75;color:#fff;text-shadow:none}
+#race #keyTips .keyTipGroup>span{color:#d9e6f6}
+#race #driveHint{padding:5px 10px;line-height:1.25;font-size:clamp(11px,1.9vmin,14px);background:#071320db;border:1px solid #8faac655;border-radius:7px;color:#fff;max-width:66%;text-align:center;white-space:normal;text-shadow:none;pointer-events:none}
+@media(orientation:landscape) and (max-height:585px){
+ #garage .tools{gap:5px}
+ #garage .tools button{width:clamp(43px,5.5vw,54px);height:44px;gap:2px;font-size:17px}
+ #garage .tools button:after{font-size:10px}
+ #garage #customizeCarOpen{min-height:38px}
+ #garage #brandGarageOpen{min-height:34px}
+ #garage #fleetPages button{min-height:34px}
+ #race #keyTips{max-width:58vw;padding:6px 8px;gap:5px 9px}
+}
+@media(orientation:portrait){
+ #garage .tools{gap:4px}
+ #garage .tools button{width:clamp(36px,10.1vw,48px);height:44px;gap:2px;font-size:16px}
+ #garage .tools button:after{font-size:10px}
+ #garage #customizeCarOpen{min-height:44px}
+ #garage #brandGarageOpen{min-height:35px}
+ #garage #fleetPages button{min-height:35px}
+}
+@media(orientation:portrait) and (max-width:350px){
+ #garage .tools{gap:3px}
+ #garage .tools button{width:34px;height:44px;font-size:15px}
+ #garage .tools button:after{font-size:9px}
+ #garage #brandGarageOpen{min-height:32px}
+ #garage #fleetPages button{min-height:32px}
+}
+@media(pointer:coarse),(any-pointer:coarse),(max-width:900px){#race #keyTips{display:none}}
+
+/* Keep editable dialog controls above a mobile software keyboard. Actual visualViewport only. */
+#modal.modalKeyboard{top:var(--modal-keyboard-top,0px);bottom:auto;height:var(--modal-keyboard-height,100dvh);padding-top:max(6px,env(safe-area-inset-top));padding-bottom:max(6px,env(safe-area-inset-bottom));grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr);box-sizing:border-box}
+#modal.modalKeyboard #panel{min-height:0;max-width:100%;max-height:min(100%,calc(var(--modal-keyboard-height,100dvh) - max(6px,env(safe-area-inset-top)) - max(6px,env(safe-area-inset-bottom))))}
+#modal.modalKeyboard #panel[data-dialog-layout^="net-"] .netScrollBody{min-height:0;overscroll-behavior:contain}
+/* Prevent portrait flex columns from collapsing over one another as the keyboard reduces height. */
+#modal.modalKeyboard #panel[data-dialog-layout^="net-"] .netScrollBody>.netDialogLeft,
+#modal.modalKeyboard #panel[data-dialog-layout^="net-"] .netScrollBody>.netDialogRight{flex:0 0 auto;min-height:min-content}
+@media(orientation:portrait){
+ #modal.modalKeyboard #panel[data-dialog-layout^="net-"] .netDialogFooter .actions{display:flex;flex-direction:row;align-items:stretch;gap:6px}
+ #modal.modalKeyboard #panel[data-dialog-layout^="net-"] .netDialogFooter .actions button{min-height:36px;font-size:12px;padding:5px 6px}
+ #modal.modalKeyboard #panel[data-dialog-layout^="net-"] .netDialogFooter .netAlternate{min-height:22px;font-size:11px;padding:2px 5px;margin-top:2px}
+}
+
+/* Keep the catalogue's title/close control available when returning to a lower brand. */
+#modal #panel:has(#brandCatalog)>.head{position:sticky;top:0;z-index:5;background:linear-gradient(110deg,#19283b,#152234);border-bottom:1px solid #9db1c52f;border-radius:5px;padding:5px 8px 9px;margin-inline:-8px;box-shadow:0 5px 9px #0a142e50}
+
+/* The actual Hold-Tab roster also has a touch-only toggle; controls/steering stay live. */
+#raceRosterToggle{display:none}
+@media(pointer:coarse),(any-pointer:coarse),(max-width:900px){
+ #race .hudRight #raceRosterToggle{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;width:44px;height:44px;aspect-ratio:auto;font-size:15px;pointer-events:auto;touch-action:manipulation}
+ #race .hudRight #raceRosterToggle svg{width:17px;height:17px;pointer-events:none}
+ #race .hudRight #raceRosterToggle span{font:800 10px/1.1 Race,"PingFang TC","Microsoft JhengHei",sans-serif;pointer-events:none}
+ #race .hudRight #raceRosterToggle[aria-expanded=true]{background:#ffda39;color:#101b28;box-shadow:inset 0 0 0 1px #fff0a2}
+ #race #racePlayerList{border-radius:10px;border-color:#9db7d477;box-shadow:0 8px 24px #0007}
+ #race #racePlayerList footer{color:#e4edf9;font-size:11px}
+ #race.gridShots #raceRosterToggle,#race.assetLoading #raceRosterToggle,.post-finish #race #raceRosterToggle{visibility:hidden!important}
+}
+@media(orientation:landscape) and (max-height:585px) and (max-width:900px),(orientation:landscape) and (max-height:585px) and (pointer:coarse),(orientation:landscape) and (max-height:585px) and (any-pointer:coarse){
+ #race #racePlayerList{top:max(14%,calc(var(--ui-safe-top) + 48px));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));width:min(590px,calc(100% - max(12px,env(safe-area-inset-left)) - max(12px,env(safe-area-inset-right))));margin-inline:auto;transform:none;max-height:calc(100% - max(14%,calc(var(--ui-safe-top) + 48px)) - max(8px,env(safe-area-inset-bottom)))}
+}
+@media(orientation:portrait) and (max-width:900px),(orientation:portrait) and (pointer:coarse),(orientation:portrait) and (any-pointer:coarse){
+ #race #racePlayerList{top:max(19%,calc(var(--ui-safe-top) + 150px));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));width:auto;transform:none;max-height:calc(100% - max(19%,calc(var(--ui-safe-top) + 150px)) - max(8px,env(safe-area-inset-bottom)))}
+ #race:has(#recover:not([hidden])) #racePlayerList{top:max(22%,calc(var(--ui-safe-top) + 200px));max-height:calc(100% - max(22%,calc(var(--ui-safe-top) + 200px)) - max(8px,env(safe-area-inset-bottom)))}
+ #race #racePlayerList th,#race #racePlayerList td{padding-inline:4px}
+ #race #racePlayerList th:first-child,#race #racePlayerList td:first-child{width:29px;padding-left:7px}
+ #race #racePlayerList th:nth-child(2){width:24%}
+ #race #racePlayerList th:nth-child(3){width:33%}
+ #race #racePlayerList th:nth-child(4){width:17%}
+}
+
+@media(orientation:landscape) and (max-height:360px) and (max-width:900px),(orientation:landscape) and (max-height:360px) and (pointer:coarse),(orientation:landscape) and (max-height:360px) and (any-pointer:coarse){#race #racePlayerList th,#race #racePlayerList td{padding-block:3px}}
+
+/* Narrow portrait TouchDrive: keep the existing instruction beneath the speed/fuel cluster.
+   No hit area, pedal mode, text or driving state changes. */
+@media(orientation:portrait) and (max-width:420px){
+ #race[data-touch-mode="0"] #driveHint{bottom:calc(var(--foot) + 4px);max-width:min(58vw,220px);font-size:clamp(10px,3.4vw,12px);line-height:1.2;padding:5px 8px;white-space:normal;pointer-events:none}
+}
+
+/* Optional/unavailable catalogue thumbnail is explicit and never shown as an endless load. */
+#brandCatalog .brandCatalogCover.unavailable::before{content:var(--l10n-m_2ed96aef7b1b,"暫無車圖");color:#cad6e7;font-size:clamp(11px,1.6vmin,14px);z-index:0}
+
+/* Random public matchmaking is a separate one-click entry; mapped quick match unchanged. */
+#playRow{grid-template-columns:29fr 29fr 42fr}
+#playRow #start{font-size:clamp(12px,5.8cqw,36px)}
+#playRow #multiPlay,#playRow #randomPlay{font-size:clamp(10px,4.35cqw,22px);gap:.22em;min-width:0;padding-inline:3px;letter-spacing:0}
+#randomPlay{display:flex;align-items:center;justify-content:center;border-radius:8px;background:linear-gradient(120deg,#3a447b,#202d57);border:1px solid #b9baff96;font-weight:900;color:#f3f1ff}
+@container(max-width:360px){#playRow #multiPlay svg,#playRow #flag{display:none}}
+@container(max-width:200px){#playRow{gap:3px;grid-template-columns:30fr 30fr 40fr}#playRow #multiPlay,#playRow #randomPlay{font-size:clamp(9px,4.6cqw,12px)}#playRow #start{font-size:clamp(11px,6cqw,15px)}}
+#panel[data-dialog-layout="net-menu"] .netDialogFooter .actions button{min-width:0;flex:1;padding-inline:5px}
+#panel[data-dialog-layout="net-menu"] .netDialogFooter .actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+@media(orientation:portrait){
+ #panel[data-dialog-layout="net-menu"] .netScrollBody>.netDialogLeft,#panel[data-dialog-layout="net-menu"] .netScrollBody>.netDialogRight{flex:0 0 auto;min-height:min-content}
+ #panel[data-dialog-layout="net-menu"] .netDialogFooter .actions button{font-size:clamp(11px,3.65vw,14px)}
+ #panel[data-dialog-layout="net-menu"] #netMatch svg{display:none}
+}
+
+/* Server measured per-seat RTT, separate from the finish time column. */
+#race #racePlayerList th:nth-child(2){width:18%}
+#race #racePlayerList th:nth-child(3){width:23%}
+#race #racePlayerList th:nth-child(4){width:14%}
+#race #racePlayerList th:nth-child(5){width:18%}
+#race #racePlayerList th:last-child,#race #racePlayerList td:last-child{width:65px;text-align:right}
+@media(max-width:900px){#race #racePlayerList th:last-child,#race #racePlayerList td:last-child{width:50px;padding-inline:3px}}
+@media(max-width:420px){#race #racePlayerList th:nth-child(2){width:18%}#race #racePlayerList th:nth-child(3){width:20%}#race #racePlayerList th:nth-child(4){width:13%}#race #racePlayerList th:nth-child(5){width:17%}#race #racePlayerList th:last-child,#race #racePlayerList td:last-child{width:46px;padding-inline:2px;font-size:10px}}
+
+/* Subtle scrim only behind the performance readout, not the car or light rig. */
+#garage #bars{position:relative;isolation:isolate}
+#garage #bars::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:-15px -38px -14px -14px;border-radius:14px;background:linear-gradient(90deg,rgba(4,9,17,.78) 0%,rgba(4,9,17,.64) 65%,rgba(4,9,17,.36) 87%,rgba(4,9,17,0) 100%)}
+#garage #bars .stat{color:#fff;text-shadow:0 1px 3px #000,0 0 8px #000a}
+#garage #bars .stat small{color:#e5edf7}
+#entry #eventGroup #event{gap:clamp(3px,.55vw,9px);padding-inline:clamp(5px,.65vw,12px)}
+#eventGroup #event #plan{width:clamp(26px,3.5vw,52px)}
+#eventGroup #event .detail{overflow:visible}
+#eventGroup #event .detail>small{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.12;font-size:clamp(10px,1.5vmin,13px);letter-spacing:0}
+@media(orientation:portrait) and (max-width:420px){#garage #bars::before{inset:-9px -12px -9px -7px;background:linear-gradient(90deg,rgba(4,9,17,.7),rgba(4,9,17,.54) 76%,rgba(4,9,17,.07))}#eventGroup #event #plan{width:32px}#eventGroup #event .detail>small{font-size:10px}}
+@media(orientation:landscape) and (max-height:460px){#eventGroup #event #plan{width:24px}#eventGroup #event #change{width:14px}#eventGroup #event .detail>small{font-size:9.5px;white-space:nowrap;letter-spacing:-.1px}}
+
+/* Gemini visual review: quieter garage actions, readable status and controls.
+   Append after the existing responsive lounge rules. No layout/logic replacement. */
+#garage #playRow #multiPlay,#garage #playRow #randomPlay{
+  background:linear-gradient(135deg,#222e40,#121d2e);
+  border-color:#61738a80;color:#e4ebf2;
+  box-shadow:inset 0 1px 0 #ffffff0b;
+}
+#garage #playRow #multiPlay svg{color:#c6d4e4}
+#garage #playRow #multiPlay:focus-visible,#garage #playRow #randomPlay:focus-visible{outline:2px solid #ffdf58;outline-offset:2px}
+@media(hover:hover){
+ #garage #playRow #multiPlay:hover,#garage #playRow #randomPlay:hover{border-color:#a4b6cb;background:linear-gradient(135deg,#2a384d,#1b293d);filter:none}
+}
+#garage #playRow #start,#panel[data-dialog-layout="settings"] .dialogFooter #done{
+ background:linear-gradient(112deg,#ffe35f 0%,#ffd02b 53%,#edaf07 100%);
+ color:#15180e;border-color:#f0c43a;box-shadow:0 4px 16px #0005;
+}
+#panel[data-dialog-layout="settings"] .dialogFooter #done:not(:disabled){opacity:1}
+#panel,#panel[data-dialog-layout] .dialogBody,#panel[data-dialog-layout^="net-"] .netScrollBody,#panel #songList,#panel #brandCatalog,
+#rimBooth,#paintBooth,#plateBooth{
+ scrollbar-width:thin;scrollbar-color:#53667d #111a27;
+}
+:is(#panel,#panel[data-dialog-layout] .dialogBody,#panel[data-dialog-layout^="net-"] .netScrollBody,#panel #songList,#panel #brandCatalog,#rimBooth,#paintBooth,#plateBooth)::-webkit-scrollbar{
+ width:6px;height:6px;
+}
+:is(#panel,#panel[data-dialog-layout] .dialogBody,#panel[data-dialog-layout^="net-"] .netScrollBody,#panel #songList,#panel #brandCatalog,#rimBooth,#paintBooth,#plateBooth)::-webkit-scrollbar-track{
+ background:#111a27;border-radius:6px;
+}
+:is(#panel,#panel[data-dialog-layout] .dialogBody,#panel[data-dialog-layout^="net-"] .netScrollBody,#panel #songList,#panel #brandCatalog,#rimBooth,#paintBooth,#plateBooth)::-webkit-scrollbar-thumb{
+ background:#53667d;border:1px solid #111a27;border-radius:6px;
+}
+/* Race toast stays in its existing location. Garage toast is no longer over pins. */
+body[data-screen="garage"] #toast{
+ top:max(calc(env(safe-area-inset-top) + 60px),13vh);bottom:auto;
+ max-width:calc(100vw - 2 * var(--edge));box-sizing:border-box;
+ white-space:normal;overflow-wrap:anywhere;text-align:center;
+ border:1px solid #61738a80;box-shadow:0 8px 22px #0006;
+ padding:9px 18px;background:#0d1a2cf5;
+}
+@media(orientation:portrait){body[data-screen="garage"] #toast{top:max(calc(env(safe-area-inset-top) + 72px),27vh);font-size:13px;padding:8px 14px}}
+@media(orientation:landscape) and (max-height:460px){body[data-screen="garage"] #toast{top:max(calc(env(safe-area-inset-top) + 44px),13vh);font-size:12px;padding:7px 12px}}
+/* Five equal quality controls, including the two-character labels, without
+   the flex wrapping/center offset introduced by generic settings choices. */
+#panel[data-dialog-layout="settings"] .row:has(>#quality){align-items:center}
+#panel[data-dialog-layout="settings"] #quality{
+ display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+ min-width:0;width:100%;max-width:none;gap:4px;align-items:stretch;
+}
+#panel[data-dialog-layout="settings"] #quality button{
+ box-sizing:border-box;min-width:0;max-width:none;width:100%;
+ padding:6px 2px;white-space:nowrap;justify-content:center;
+ font-size:clamp(11px,1.55vmin,14px);letter-spacing:0;
+}
+@media(max-width:440px){
+ #panel[data-dialog-layout="settings"] #quality{gap:3px}
+ #panel[data-dialog-layout="settings"] #quality button{font-size:11px;padding-inline:1px}
+}
+/* Loaded/unavailable are already maintained by attachCover; lazy cards can
+   truthfully show a waiting state before IntersectionObserver fetches them. */
+#brandCatalog .brandCatalogCover:not(.loaded):not(.unavailable)::before{
+ content:var(--l10n-m_666abe94b83d,"載入車圖…");display:grid;place-items:center;position:absolute;
+ inset:0;z-index:1;color:#b6c5d7;font-size:clamp(10px,1.5vmin,13px);
+ pointer-events:none;background:#101b2d63;
+}
+#brandCatalog .brandCatalogCover:not(.loaded):not(.unavailable)::after{
+ content:"";position:absolute;z-index:2;left:calc(50% - 7px);bottom:24%;
+ width:14px;height:14px;box-sizing:border-box;border:2px solid #d0af583a;border-top-color:#d9b75d;border-radius:50%;animation:geminiThumbnailSpin .85s linear infinite;
+ pointer-events:none;
+}
+@keyframes geminiThumbnailSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#brandCatalog .brandCatalogCover:not(.loaded):not(.unavailable)::after{animation:none}}
+#brandCatalog .brandCatalogCover.unavailable::before{
+ content:var(--l10n-m_2ed96aef7b1b,"暫無車圖");z-index:1;color:#a8b5c5;pointer-events:none;
+}
+#brandCatalog .brandCatalogCover.unavailable::after,#brandCatalog .brandCatalogCover.loaded::after{content:none}
+#brandCatalog .brandCatalogCover.unavailable .brandCatalogImage{visibility:hidden}
+#garage #fleet .quickSlot:not(.quickEmpty):has(img:not([src]))::after{
+ content:var(--l10n-m_666abe94b83d,"載入車圖…");position:absolute;z-index:2;inset:25% 4px auto;
+ font-size:clamp(9px,1.4vmin,12px);color:#b6c5d7;text-align:center;
+ pointer-events:none;
+}
+
+/* Nitro capacity upgrade: the hub has its own #customizeCarPage styles,
+   but this sibling page is #nitroUpgradePage. Scope all rules to it. */
+#panel:has(#nitroUpgradePage){
+ width:min(650px,94vw);max-width:100%;max-height:min(92dvh,760px);
+ padding:clamp(16px,2.4vw,30px);
+ background:linear-gradient(150deg,#19283c,#0d1624);
+ overflow:auto;overscroll-behavior:contain;
+ scrollbar-width:thin;scrollbar-color:#53667d #111a27;
+}
+#nitroUpgradePage{display:grid;gap:12px;min-width:0}
+#nitroUpgradePage .customizeCarSummary{
+ display:grid;gap:6px;min-width:0;padding:12px 15px;
+ background:linear-gradient(130deg,#263a50,#17263b);
+ border:1px solid #7f97b454;border-radius:9px;
+}
+#nitroUpgradePage .customizeCarEyebrow{
+ display:block;min-width:0;color:#c0d0e1;font-size:12px;
+ line-height:1.35;letter-spacing:.025em;overflow-wrap:anywhere;
+}
+#nitroUpgradePage .customizeCarModel{
+ display:block;color:#ffdc60;font-size:clamp(23px,4vmin,33px);
+ font-weight:800;letter-spacing:.025em;line-height:1.25;
+ overflow-wrap:anywhere;
+}
+#nitroUpgradePage .customizeCarModel::before{
+ content:var(--l10n-m_a79907f7380f,"預覽容量");display:block;font-size:11px;font-weight:600;
+ color:#a9bdd2;letter-spacing:.08em;margin-bottom:3px;
+}
+#panel #nitroUpgradePage .customizeCarHint{
+ margin:0;line-height:1.6;color:#bccdde;font-size:clamp(12px,1.8vmin,14px);
+}
+#nitroUpgradePage .customizeCarList{
+ display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0;
+}
+#nitroUpgradePage .customizeCategory{
+ box-sizing:border-box;display:grid;align-items:center;
+ grid-template-columns:36px minmax(0,1fr) auto 20px;gap:10px;
+ border:1px solid #718aa655;border-radius:9px;background:#1a2b40;
+ width:100%;min-width:0;min-height:65px;padding:10px 12px;
+ text-align:left;touch-action:manipulation;transition:border-color .15s,background .15s;
+}
+#nitroUpgradePage .customizeCategory.on{
+ border-color:#eec64f;background:linear-gradient(120deg,#3a3630,#243044);
+ box-shadow:inset 3px 0 0 #ffcf38;
+}
+#nitroUpgradePage .customizeCategoryIcon{
+ box-sizing:border-box;display:grid;place-items:center;width:36px;height:36px;
+ border:1px solid #7a91ad70;border-radius:7px;background:#101d2e;color:#edcf7c;
+ font:800 20px/1 Race,system-ui,sans-serif;
+}
+#nitroUpgradePage .on .customizeCategoryIcon{
+ border-color:#e9c650;color:#151b25;background:#ffd34b;
+}
+#nitroUpgradePage .customizeCategoryText{display:grid;gap:4px;min-width:0}
+#nitroUpgradePage .customizeCategoryTitle{
+ color:#f1f6fc;font-size:clamp(14px,2.1vmin,17px);line-height:1.3;overflow-wrap:anywhere;
+}
+#nitroUpgradePage .customizeCategoryDetail{
+ color:#bdcde0;font-size:clamp(11px,1.7vmin,13px);line-height:1.3;overflow-wrap:anywhere;
+}
+#nitroUpgradePage .customizeCategoryValue{
+ color:#f4dda0;font:700 clamp(13px,2.1vmin,17px)/1.3 Race,system-ui,sans-serif;
+ text-align:right;white-space:nowrap;
+}
+#nitroUpgradePage .customizeCategoryArrow{
+ font-size:0;display:grid;place-items:center;width:20px;height:20px;
+}
+#nitroUpgradePage .customizeCategoryArrow::before{
+ content:"";width:16px;height:16px;display:grid;place-items:center;
+ border:1px solid #9eb4cc80;border-radius:50%;box-sizing:border-box;
+}
+#nitroUpgradePage .on .customizeCategoryArrow::before{
+ content:"✓";color:#152030;font:800 12px/1 system-ui,sans-serif;
+ border-color:#ffd34b;background:#ffd34b;
+}
+#nitroUpgradePage .actions{margin:0;align-items:stretch;min-width:0}
+#nitroUpgradePage .actions button{
+ min-width:0;min-height:45px;height:auto;padding:10px 8px;
+ line-height:1.2;font-size:clamp(14px,2.3vmin,18px);white-space:normal;
+}
+#nitroUpgradePage .actions .secondary{
+ background:#243247;color:#d7e1ee;border:1px solid #7990af55;flex:1;
+}
+#nitroUpgradePage .actions .primary{
+ background:linear-gradient(112deg,#ffe35f,#ffd02b 53%,#edaf07);
+ color:#15180e;border:1px solid #f0c43a;flex:1.45;
+}
+#nitroUpgradePage button:focus-visible{outline:2px solid #ffe15c;outline-offset:2px}
+@media(hover:hover){
+ #nitroUpgradePage .customizeCategory:hover{border-color:#b9c6d8;filter:none;background:#243951}
+ #nitroUpgradePage .customizeCategory.on:hover{border-color:#ffd34b;background:#3a3630}
+}
+@media(min-width:700px) and (orientation:landscape){
+ #panel:has(#nitroUpgradePage){width:min(830px,94vw)}
+ #nitroUpgradePage .customizeCarList{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(orientation:landscape) and (max-height:460px){
+ #panel:has(#nitroUpgradePage){padding:12px 16px;max-height:calc(100dvh - 16px)}
+ #panel:has(#nitroUpgradePage) .head{margin:0 0 8px}
+ #panel:has(#nitroUpgradePage) .head h2{font-size:clamp(19px,5vh,26px)}
+ #nitroUpgradePage{gap:7px}
+ #nitroUpgradePage .customizeCarSummary{padding:7px 10px;gap:3px;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+ #nitroUpgradePage .customizeCarModel{font-size:21px}
+ #nitroUpgradePage .customizeCarModel::before{font-size:10px;margin-bottom:0}
+ #panel #nitroUpgradePage .customizeCarHint{line-height:1.35;font-size:12px}
+ #nitroUpgradePage .customizeCarList{gap:6px}
+ #nitroUpgradePage .customizeCategory{min-height:50px;padding:6px 8px;gap:7px;grid-template-columns:30px minmax(0,1fr) auto 17px}
+ #nitroUpgradePage .customizeCategoryIcon{width:30px;height:30px;font-size:17px}
+ #nitroUpgradePage .customizeCategoryArrow{width:17px;height:17px}
+ #nitroUpgradePage .actions button{min-height:40px;padding:6px 8px}
+}
+@media(max-width:440px) and (orientation:portrait){
+ #panel:has(#nitroUpgradePage){width:calc(100vw - 22px);padding:15px}
+ #nitroUpgradePage{gap:10px}
+ #nitroUpgradePage .customizeCategory{min-height:61px;padding:8px 9px;gap:7px;grid-template-columns:31px minmax(0,1fr) auto 18px}
+ #nitroUpgradePage .customizeCategoryIcon{width:31px;height:31px;font-size:18px}
+ #nitroUpgradePage .customizeCategoryArrow{width:18px;height:18px}
+}
+@media(prefers-reduced-motion:reduce){#nitroUpgradePage .customizeCategory{transition:none}}
+/* Avoid clipping longer localized quality labels in the original equal-width grid. */
+html:not([lang="zh-TW"]):not([lang="zh-CN"]) #panel[data-dialog-layout="settings"] #quality{display:flex;flex-wrap:wrap;justify-content:flex-end;max-width:100%;gap:4px}
+html:not([lang="zh-TW"]):not([lang="zh-CN"]) #panel[data-dialog-layout="settings"] #quality button{width:auto;min-width:0;flex:0 0 auto;white-space:nowrap;padding-inline:7px}
+@media(orientation:portrait){html:not([lang="zh-TW"]):not([lang="zh-CN"]) #panel[data-dialog-layout="settings"] #quality{justify-content:flex-start}}
+
+/* NEO preview: actual garage, settings and race controls */
+body.neo-ui{--accent:#c4ff00;--neo-cyan:#38dceb;--neo-rail:35%;--neo-foot:clamp(28px,5vh,48px)}
+body.neo-ui #garage{isolation:isolate;border-top:3px solid var(--accent);border-radius:0}
+body.neo-ui #neoRail{position:absolute;inset:0 auto var(--neo-foot) 0;width:var(--neo-rail);padding:clamp(10px,2.6vh,28px) 4.4% 12px 3%;z-index:8;overflow:auto;scrollbar-width:thin;box-sizing:border-box;isolation:isolate}
+body.neo-ui #neoRail:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,#090e12 0%,#111a21 75%,#182428 100%);clip-path:polygon(0 0,100% 0,94% 100%,0 100%);border-right:1px solid #b6ff0046}
+body.neo-ui #neoRail #brand{position:static;display:flex;align-items:center;margin:0 0 2.4vh;gap:8px}
+body.neo-ui #neoRail #brand>img{width:clamp(30px,6.7vh,60px)}
+body.neo-ui #neoRail #brand h1{font-size:clamp(23px,4.8vh,42px)}
+body.neo-ui #neoRail #brand small{font-size:clamp(8px,1.6vh,13px)}
+body.neo-ui .neoHeadingRow{display:flex;align-items:baseline;gap:10px;margin:0 0 1.2vh;padding-bottom:1vh;border-bottom:1px solid #b5ff0050}
+body.neo-ui .neoHeadingRow h2{margin:0;font-size:clamp(19px,3.7vh,32px);line-height:1.1;letter-spacing:.05em}
+body.neo-ui .neoCode{font:italic 700 clamp(10px,2vh,17px) Dash,sans-serif;color:var(--accent);letter-spacing:.14em}
+body.neo-ui #entry{position:static;display:flex;flex-direction:column;gap:1.2vh;width:100%;min-width:0;max-width:none;transform:none}
+body.neo-ui .neoCurrent{display:flex;flex-direction:column;gap:6px}
+body.neo-ui .neoCurrent>.neoLabel{color:var(--neo-cyan);font:600 clamp(10px,1.8vh,14px) sans-serif;letter-spacing:.08em}
+body.neo-ui #entry #eventGroup{position:static;display:block;width:100%;min-width:0}
+body.neo-ui #entry #eventGroup #event{width:100%;height:clamp(41px,8vh,65px);border-radius:0;background:#18242b;border:1px solid #44535b;box-shadow:none;clip-path:polygon(0 0,97% 0,100% 20%,100% 100%,0 100%);justify-content:flex-start}
+body.neo-ui #entry #plan{width:clamp(26px,6vh,48px);height:80%;display:block}
+body.neo-ui #entry .detail{min-width:0;overflow:hidden}
+body.neo-ui #entry .detail strong,body.neo-ui #entry .detail small{max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:clamp(10px,1.8vh,15px)}
+body.neo-ui #neoLobbyMenu,body.neo-ui #neoGarageMenu{display:flex;flex-direction:column;gap:clamp(4px,.9vh,9px);width:100%}
+body.neo-ui .neoMenuButton,body.neo-ui #neoLobbyMenu #multiPlay{position:relative;box-sizing:border-box;display:flex;align-items:center;justify-content:flex-start;gap:10px;min-height:36px;height:clamp(36px,6.5vh,58px);width:100%;flex:none;white-space:normal;text-align:left;padding:5px 12px;color:#eaf4f6;background:linear-gradient(100deg,#1f2a32,#111a21);border:1px solid #43525a;border-left:3px solid #71898a;border-radius:0;clip-path:polygon(0 0,96% 0,100% 27%,100% 100%,0 100%);font:700 clamp(12px,2.1vh,18px) sans-serif;box-shadow:none;transform:none}
+body.neo-ui .neoMenuButton:hover,body.neo-ui .neoMenuButton:focus-visible,body.neo-ui #neoLobbyMenu #multiPlay:hover,body.neo-ui #neoLobbyMenu #multiPlay:focus-visible{border-color:var(--accent);color:var(--accent);background:#243430}
+body.neo-ui .neoMenuButton.neoPrimary{background:var(--accent);border-color:var(--accent);color:#101810;box-shadow:none}
+body.neo-ui .neoIcon,body.neo-ui .neoMenuButton>svg{flex:0 0 22px;width:22px;height:22px;display:inline-flex}
+body.neo-ui .neoIcon svg{width:100%;height:100%}
+body.neo-ui .neoMenuButton .neoLabel{flex:1;min-width:0}
+body.neo-ui .neoBtnNum{margin-left:auto;font:italic 700 11px Dash,sans-serif;opacity:.7}
+body.neo-ui .neoArrow{font:700 18px Dash,sans-serif;margin-left:auto;opacity:.8}
+body.neo-ui #neoShortcuts{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+body.neo-ui #neoShortcuts button{height:clamp(29px,5vh,40px);min-height:0;min-width:0;width:100%;border-radius:0;font-size:clamp(10px,1.75vh,14px);padding:3px 5px;box-shadow:none}
+body.neo-ui #neoShortcuts #start{grid-column:1/-1;background:#add900;color:#081211}
+body.neo-ui #neoShortcuts button svg{width:17px;height:17px}
+body.neo-ui:not(.neo-garage-page) #neoGarageMenu,body.neo-ui.neo-garage-page #entry{display:none}
+body.neo-ui .neoGarageRow{display:grid;grid-template-columns:minmax(62px,30%) 1fr auto;align-items:center;gap:4px;min-height:clamp(34px,5.8vh,50px);background:#18242b;padding:4px 8px;border-left:2px solid #42cbd3;border-bottom:1px solid #45535b}
+body.neo-ui .neoGarageRow:has(.neoChange){grid-template-columns:minmax(62px,30%) 24px minmax(0,1fr) 24px}
+body.neo-ui .neoGarageRow>.neoLabel{font-size:clamp(11px,1.8vh,15px);color:#b2c9cc}
+body.neo-ui .neoValue,body.neo-ui .neoChange{background:none;border:0;color:white;padding:4px;min-width:0;line-height:1.25;text-align:left;white-space:normal;overflow-wrap:anywhere;font:700 clamp(11px,2vh,16px) sans-serif}
+body.neo-ui .neoValue:disabled{opacity:.45}
+body.neo-ui .neoValue:hover,body.neo-ui .neoChange:hover{color:var(--accent)}
+body.neo-ui .neoChange{color:var(--accent);text-align:center}
+body.neo-ui #neoPaintValue:before{content:"";display:inline-block;width:16px;height:16px;border:1px solid #fff8;background:var(--neo-color);margin-right:6px;vertical-align:middle}
+body.neo-ui #neoGarageMenu #colors{position:static;inset:auto;transform:none;display:flex;align-items:center;min-width:0;width:100%;max-width:none;gap:4px;flex-wrap:wrap;padding:3px 0}
+body.neo-ui #neoGarageMenu #colors button{min-height:28px}
+body.neo-ui #garage .deck{display:none!important}
+body.neo-ui #garage header{position:absolute;top:clamp(7px,1.8vh,18px);left:auto;right:2%;width:auto;display:flex;z-index:9;pointer-events:none}
+body.neo-ui #garage header .tools{pointer-events:auto;gap:6px}
+body.neo-ui #garage header .tools button{border-radius:0;background:#111b23e8;border:1px solid #4c5b62}
+body.neo-ui #app:not(.painting):not(.rimming):not(.plating):not(.customizeLive) #plinth{left:68%;top:54%;width:min(64vw,112vh)}
+body.neo-ui #stageShade{background:linear-gradient(90deg,#071015a0 0%,transparent 60%),linear-gradient(0deg,#070d12e8,transparent 37%),linear-gradient(180deg,#0910159a,transparent 36%)}
+body.neo-ui #garage #spec{position:absolute;left:38%;top:12%;width:60%;transform:none;z-index:3}
+body.neo-ui #garage #spec .tag{gap:8px;font-size:clamp(10px,2vh,16px);letter-spacing:.08em;flex-wrap:wrap}
+body.neo-ui #neoModelNo{padding:3px 10px;background:var(--accent);color:#101814;transform:skewX(-10deg);text-shadow:none;font:italic bold 19px Dash,sans-serif}
+body.neo-ui #neoVehicleBrand{color:#dce9e6;text-transform:uppercase}
+body.neo-ui #garage #model{font-size:clamp(28px,6.8vh,56px);line-height:1.12;white-space:normal;margin:6px 0;color:#f6fff9;text-shadow:0 2px 12px #000}
+body.neo-ui #garage #model em{color:var(--accent)}
+body.neo-ui #neoPlate{position:absolute;right:3%;top:23%;z-index:4;padding:7px 14px;background:#101c24d9;border-left:3px solid var(--neo-cyan);transform:skewX(-9deg);display:flex;align-items:center;gap:8px;color:#f5fff9;font:italic 700 clamp(11px,2.2vh,18px) Dash,sans-serif}
+body.neo-ui #neoPlatePaint{width:18px;height:18px;display:block;border:1px solid #fff8}
+body.neo-ui #neoFavorites{position:absolute;left:38%;right:3%;top:28%;z-index:5}
+body.neo-ui:not(.neo-garage-page) #neoFavorites{display:none}
+body.neo-ui #neoFavorites .selection{width:100%;max-width:none;min-width:0}
+body.neo-ui #neoFavorites .selectionhead{font-size:clamp(10px,1.7vh,14px);margin-bottom:4px}
+body.neo-ui #neoFavorites #fleet{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+body.neo-ui #neoFavorites .car{height:clamp(28px,5.6vh,45px);min-width:0;padding:3px 4px;border-radius:0;background:#141e26da;clip-path:polygon(0 0,94% 0,100% 25%,100% 100%,0 100%);border:1px solid #5d697077}
+body.neo-ui #neoFavorites .car img,body.neo-ui #neoFavorites .car canvas{display:none}
+body.neo-ui #neoFavorites .car span{font-size:clamp(8px,1.5vh,13px);overflow:hidden;max-width:100%;white-space:nowrap;text-overflow:ellipsis}
+body.neo-ui #neoFavorites .car.on{background:#c4ff00;color:#071411;border-color:#c4ff00}
+body.neo-ui #neoStats{position:absolute;left:38%;right:3%;bottom:calc(var(--neo-foot) + 12px);display:grid;grid-template-columns:3fr 1fr;gap:0;z-index:5;background:#101b22e8;clip-path:polygon(1% 0,100% 0,100% 88%,98% 100%,0 100%);border-top:1px solid #718d8d;padding:12px 15px}
+body.neo-ui #garage #bars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:auto;max-width:none;gap:0}
+body.neo-ui #garage #bars:before{display:none}
+body.neo-ui #neoStats .stat{border-right:1px solid #42545a;padding:0 12px;min-width:0;color:white;text-shadow:none;display:flex;flex-direction:column;gap:7px}
+body.neo-ui #neoStats .stat:nth-child(4){border-right:none}
+body.neo-ui #neoStats .stat>div:first-child{display:flex;align-items:flex-start;flex-direction:column;gap:3px;font-size:clamp(10px,1.8vh,15px)}
+body.neo-ui #neoStats .stat b{font:italic 700 clamp(20px,4.4vh,38px) Dash,sans-serif}
+body.neo-ui #neoStats .stat small{font-size:10px;color:#c2d0d4;margin-left:3px}
+body.neo-ui #neoStats .stat>div:nth-child(2){height:3px;background:#314c55}
+body.neo-ui #neoStats .stat>div:nth-child(2)>i{display:block;height:100%;background:var(--neo-cyan)}
+body.neo-ui #neoKeyFooter{position:absolute;left:0;right:0;bottom:0;height:var(--neo-foot);z-index:8;display:flex;align-items:center;gap:clamp(10px,2vw,30px);padding:0 3%;background:#0b131b;border-top:1px solid #4c5a6090;font-size:11px;box-sizing:border-box}
+body.neo-ui .neoKeyPair{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;color:#b8cbd0}
+body.neo-ui .neoKeyPair kbd{border:1px solid #5c6b6f;padding:2px 5px;color:#eaf3e8;font:700 11px sans-serif}
+body.neo-ui #app:is(.painting,.rimming,.plating,.customizeLive) :is(#neoRail,#neoStats,#neoFavorites,#neoPlate,#neoKeyFooter){display:none!important}
+body.neo-ui #modal.neo-event-modal{place-items:start start;background:transparent;backdrop-filter:none;padding:clamp(8px,2.2vh,22px) 2.5%;z-index:30}
+body.neo-ui #modal.neo-event-modal #panel{width:34vw;max-width:none;max-height:calc(100dvh - 2 * clamp(8px,2.2vh,22px));margin:0;border-radius:0;background:#101b24f7;border:1px solid #5e7c78;border-top:3px solid var(--accent)}
+body.neo-ui #modal.neo-event-modal #panel .item{border-radius:0}
+body.neo-ui #neoEventPreview{position:absolute;bottom:calc(var(--neo-foot) + 12px);left:39%;right:3%;display:grid;grid-template-columns:1fr 31%;gap:14px;background:#111c24ef;border-left:3px solid var(--neo-cyan);padding:12px 20px;pointer-events:none;color:#e6f2ee}
+body.neo-ui #neoEventPreview[hidden]{display:none}
+body.neo-ui #neoEventName{font-size:clamp(20px,4vh,34px);color:var(--accent);margin:4px 0}
+body.neo-ui #neoEventDetail,body.neo-ui #neoEventMode{font-size:clamp(11px,2vh,15px)}
+body.neo-ui #neoEventMap svg{width:100%;height:clamp(60px,16vh,130px);fill:none}
+body.neo-ui #neoRaceMeta{left:var(--ui-safe-left);top:var(--top);display:flex;flex-direction:column;gap:4px;background:#101b22e8;border-left:3px solid var(--accent);padding:7px 15px;clip-path:polygon(0 0,93% 0,100% 25%,100% 100%,0 100%)}
+body.neo-ui .neoRaceBrand{font:italic 700 clamp(18px,3vh,30px) Dash,sans-serif;color:var(--accent);letter-spacing:.1em}
+body.neo-ui #neoRaceModel,body.neo-ui #neoRacePlace{font-size:clamp(10px,1.8vh,14px);color:#d4e6e6}
+body.neo-ui #neoMiniMap{left:var(--ui-safe-left);bottom:var(--foot);max-width:22vw;background:#101a23a8;border-left:2px solid var(--neo-cyan);padding:6px}
+body.neo-ui #neoMiniMap #map{display:block;max-width:100%;margin:0}
+body.neo-ui #race .hudLeft{left:auto;right:var(--edge);align-items:flex-end;top:var(--top);background:#0d1821c9;border-right:3px solid var(--accent);padding:7px 12px}
+body.neo-ui #race .hudRight{top:calc(var(--top) + 18vh)}
+body.neo-ui #race :is(#neoRaceMeta,#neoMiniMap){pointer-events:none}
+body.neo-ui #race:is(.gridShots,.assetLoading,.post-finish) :is(#neoRaceMeta,#neoMiniMap),body.neo-ui:is(.gridShots,.assetLoading,.post-finish) :is(#neoRaceMeta,#neoMiniMap){display:none}
+body.neo-ui #race .fuel>div i{background:var(--neo-cyan)}
+@media(orientation:landscape) and (min-width:901px){
+body.neo-ui #race #speedo{right:var(--edge);background:#101c24c0;border-right:3px solid var(--neo-cyan);padding:10px;transform:skewX(-8deg)}
+body.neo-ui.post-finish #modal{place-items:center start;background:transparent;padding-left:3%}
+body.neo-ui.post-finish #modal:before{display:none}
+body.neo-ui.post-finish #panel{width:36vw;max-width:none;background:#111b23f7;border-radius:0;border-top:3px solid var(--accent)}
+}
+@media(orientation:landscape) and (max-height:480px){
+body.neo-ui{--neo-rail:40%;--neo-foot:22px}
+body.neo-ui #neoRail{padding:6px 5% 8px 2%}
+body.neo-ui #neoRail #brand{margin-bottom:5px}
+body.neo-ui .neoHeadingRow{margin-bottom:4px;padding-bottom:4px}
+body.neo-ui .neoMenuButton,body.neo-ui #neoLobbyMenu #multiPlay{min-height:29px;height:30px}
+body.neo-ui #neoGarageMenu{gap:3px}
+body.neo-ui .neoGarageRow{min-height:27px;padding:2px 5px}
+body.neo-ui #garage #spec{left:42%;top:10%;width:56%}
+body.neo-ui #neoPlate{top:22%;padding:3px 8px}
+body.neo-ui #neoFavorites{left:42%;top:31%;right:2%}
+body.neo-ui #neoStats{left:42%;right:2%;bottom:calc(var(--neo-foot) + 5px);padding:6px}
+body.neo-ui #neoStats .stat{padding:0 6px;gap:3px}
+body.neo-ui #neoStats .stat b{font-size:clamp(16px,4.4vh,25px)}
+body.neo-ui #neoStats .stat small{font-size:9px}
+body.neo-ui #neoKeyFooter{padding:0 2%;gap:10px;font-size:9px}
+body.neo-ui .neoKeyPair kbd{font-size:9px}
+body.neo-ui #modal.neo-event-modal #panel{width:40vw}
+body.neo-ui #neoEventPreview{left:45%}
+body.neo-ui #neoMiniMap{top:calc(var(--top) + 15vh);bottom:auto;max-width:19vw}
+body.neo-ui #race .hudRight{top:calc(var(--top) + 20vh)}
+}
+@media(orientation:portrait){
+body.neo-ui{--neo-rail:100%;--neo-foot:0px}
+body.neo-ui #neoRail{inset:53% 0 0;width:100%;padding:10px 5% 20px;background:#111b22}
+body.neo-ui #neoRail:before{clip-path:none}
+body.neo-ui #neoRail #brand>img{width:32px}
+body.neo-ui #neoRail #brand h1{font-size:24px}
+body.neo-ui #neoRail #brand{margin-bottom:8px}
+body.neo-ui #garage #spec{left:4%;top:5%;width:92%}
+body.neo-ui #garage #model{font-size:clamp(25px,6vw,39px)}
+body.neo-ui #app:not(.painting):not(.rimming):not(.plating):not(.customizeLive) #plinth{left:50%;top:29%;width:min(100vw,52vh)}
+body.neo-ui #neoPlate{top:19%;right:4%}
+body.neo-ui #neoStats{left:3%;right:3%;top:42%;bottom:auto;padding:6px}
+body.neo-ui #neoStats .stat{padding:0 4px;gap:3px}
+body.neo-ui #neoStats .stat b{font-size:clamp(17px,5vw,24px)}
+body.neo-ui #neoStats .stat small{font-size:9px}
+body.neo-ui #neoKeyFooter{display:none}
+body.neo-ui.neo-garage-page #neoRail{top:61%}
+body.neo-ui #neoFavorites{left:4%;right:4%;top:51%}
+body.neo-ui #neoFavorites .car{height:28px}
+body.neo-ui #modal.neo-event-modal{place-items:center;background:#060c12b9;backdrop-filter:blur(5px);padding:8px}
+body.neo-ui #modal.neo-event-modal #panel{width:94vw;max-width:94vw}
+body.neo-ui #neoEventPreview{display:none}
+body.neo-ui #neoMiniMap{top:calc(var(--top) + 10vh);bottom:auto;max-width:27vw}
+}
+body.neo-ui #garage #neoShortcuts{display:grid!important;grid-template-columns:1fr 1fr!important;align-items:stretch!important;width:100%!important}
+body.neo-ui #garage #neoShortcuts :is(#careerOpen,#randomPlay,#start){position:static!important;inset:auto!important;transform:none!important;display:flex!important;justify-content:center!important;align-items:center!important;width:100%!important;height:clamp(27px,5vh,44px)!important;min-height:0!important;border-radius:0!important;font-size:clamp(11px,2vh,16px)!important;padding:3px 8px!important;margin:0!important;background:#18272e!important;border:1px solid #576c71!important;color:#e4f1eb!important;box-shadow:none!important}
+body.neo-ui #garage #neoShortcuts #start{grid-column:1/-1!important;background:var(--accent)!important;color:#101810!important;border-color:var(--accent)!important}
+body.neo-ui #garage #neoShortcuts #start #flag svg{width:20px;height:20px}
+body.neo-ui #garage #neoShortcuts #start::before,body.neo-ui #garage #neoShortcuts #start::after{display:none!important}
+body.neo-ui #garage .neoMenuButton .neoLabel{text-align:left}
+body.neo-ui #garage #spec .tag:has(#replica:not([hidden])) #type{display:none}
+body.neo-ui #modal.neo-event-modal #panel{width:35.5vw}
+body.neo-ui #modal.neo-event-modal #panel .item{min-width:0;overflow:visible}
+body.neo-ui #modal.neo-event-modal #panel .item strong,body.neo-ui #modal.neo-event-modal #panel .item small{white-space:normal!important;overflow-wrap:anywhere;line-height:1.15;max-width:100%}
+body.neo-ui #neoEventPreview{background:#101b24fc}
+body.neo-ui.neo-event-open #neoStats{visibility:hidden}
+@media(orientation:landscape) and (max-height:480px){body.neo-ui #modal.neo-event-modal #panel{width:42vw}}
+@media(orientation:portrait){body.neo-ui #modal.neo-event-modal #panel{width:94vw}}
+
+body.neo-ui #garage #neoRail #brand .brandSkydrive{width:clamp(65px,10vw,132px);min-width:48px}
+body.neo-ui #garage #neoRail #brand .brandSkydrive img{width:108%;max-width:none}
+body.neo-ui #modal.neo-event-modal #panel{background:#101b24}
+body.neo-ui.neo-event-open #neoRail{visibility:hidden}
+body.neo-ui #modal.neo-event-modal #panel .dialogFooter #done{background:var(--accent)!important;border-color:var(--accent)!important;color:#101810!important;border-radius:0!important}
+body.neo-ui #modal.neo-event-modal #panel .dialogFooter #done:before,body.neo-ui #modal.neo-event-modal #panel .dialogFooter #done:after{display:none}
+body.neo-ui #garage #neoLobbyMenu .neoMenuButton>.neoLabel{text-align:left;justify-content:flex-start}
+
+body.neo-ui #modal.neo-event-modal #panel .dialogBody{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:5px!important}
+body.neo-ui #modal.neo-event-modal #panel .dialogBody>*{flex-shrink:0;min-width:0}
+body.neo-ui #modal.neo-event-modal #panel .item{min-height:40px!important;padding:5px 9px!important;gap:8px!important;display:flex!important;align-items:center!important;width:100%!important}
+body.neo-ui #modal.neo-event-modal #panel .item .detail{flex:1;min-width:0}
+body.neo-ui #modal.neo-event-modal #panel .item .mono{font-size:11px}
+body.neo-ui #modal.neo-event-modal #panel .item svg{width:42px;height:30px}
+body.neo-ui #modal.neo-event-modal #panel #typePick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+body.neo-ui #modal.neo-event-modal #panel #typePick button{font-size:12px;min-height:30px}
+@media(orientation:landscape) and (max-height:480px){
+body.neo-ui #garage #neoRail{padding-bottom:4px}
+body.neo-ui #neoRail #brand{margin-bottom:3px}
+body.neo-ui #neoRail .neoHeadingRow{padding-bottom:2px;margin-bottom:2px}
+body.neo-ui #neoRail #entry{gap:4px}
+body.neo-ui #neoLobbyMenu{gap:3px}
+body.neo-ui #garage #neoShortcuts :is(#careerOpen,#randomPlay,#start){height:27px!important}
+body.neo-ui #garage #spec{top:15%}
+body.neo-ui #neoFavorites{top:32%}
+body.neo-ui #neoPlate{top:24%}
+}
+
+body.neo-ui #modal.neo-event-modal #panel .dialogFooter #accept,body.neo-ui.post-finish #panel #again{background:var(--accent)!important;border-color:var(--accent)!important;color:#101810!important;border-radius:0!important}
+body.neo-ui #modal.neo-event-modal #panel .dialogFooter #accept:before,body.neo-ui #modal.neo-event-modal #panel .dialogFooter #accept:after,body.neo-ui.post-finish #panel #again:before,body.neo-ui.post-finish #panel #again:after{display:none!important}
+body.neo-ui #race:is(.layout-editing,.layout-garage-preview) :is(#neoRaceMeta,#neoMiniMap){display:none}
+@media(orientation:landscape) and (min-width:901px){
+body.neo-ui #neoMiniMap{bottom:calc(var(--foot) + 52px)}
+body.neo-ui #race .hudRight{top:calc(var(--top) + 23vh)}
+body.neo-ui #race #rProgress{top:calc(var(--top) + 87px);left:var(--ui-safe-left);right:auto;transform:none;width:clamp(150px,18vw,260px);background:#101b22b3;padding:6px 10px;border-left:3px solid var(--neo-cyan)}
+}
+
+@media(orientation:landscape) and (max-height:480px){
+body.neo-ui #modal.neo-event-modal #panel .dialogBody>#typePick{order:-5}
+body.neo-ui #modal.neo-event-modal #panel .dialogBody>p{order:-4}
+body.neo-ui #modal.neo-event-modal #panel .dialogBody>#locations{order:-3}
+body.neo-ui #modal.neo-event-modal #panel .dialogBody>.long-route-list{order:1}
+body.neo-ui #modal.neo-event-modal #panel .dialogBody .item{min-height:34px!important}
+}
+@media(orientation:portrait){
+body.neo-ui #garage #spec{top:9%}
+body.neo-ui #neoPlate{top:20%}
+body.neo-ui #garage #neoRail .neoMenuButton{height:40px;min-height:40px}
+}

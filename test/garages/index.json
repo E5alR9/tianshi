@@ -1,0 +1,79 @@
+{
+ "version": 2,
+ "defaultId": "studio",
+ "scenes": [
+  {
+   "id": "terrace",
+   "name": {
+    "zh-Hant": "海邊黃昏露台",
+    "en": "Seaside Terrace"
+   },
+   "sceneFile": "terrace/terrace.json",
+   "thumbnail": "terrace/thumb.jpg",
+   "bytes": 655066,
+   "triangles": 9102,
+   "materialCount": 5,
+   "optionalHighFile": null,
+   "sha256": {
+    "terrace/terrace.json": "b1fcff014b41aec764e6a6cad933a42b4be304750492f0530a0d510c24898311",
+    "terrace/terrace.glb": "d81298537f00dec64bc9f94d118cd87068c24d157e53b39efe1e7f51883641d1",
+    "terrace/terrace-sky.jpg": "7102b4f2d36ec1aacb096cbc2703e6cd4fef7472519bacf9b48b352bf6442341",
+    "terrace/thumb.jpg": "94a2c370c996076c28abbade5dda94a704b85279fa0e740de3d9b818cb12c890"
+   }
+  },
+  {
+   "id": "parking",
+   "name": {
+    "zh-Hant": "夜間地下停車場",
+    "en": "Underground Car Park"
+   },
+   "sceneFile": "parking/parking.json",
+   "thumbnail": "parking/thumb.jpg",
+   "bytes": 603761,
+   "triangles": 14721,
+   "materialCount": 6,
+   "optionalHighFile": null,
+   "sha256": {
+    "parking/parking.json": "3171a87abc2f7a3c0fa155e19b85347521bfed1756c542a23e9c383798d70d65",
+    "parking/parking.glb": "a5a85a31c25a4c326610b3f1080eed60e194dde679f561cd70066236ee34d775",
+    "parking/thumb.jpg": "566986f3e03e45bb589907d9989d20bc0edb6161e653ff107cb3db7a28b81eb5"
+   }
+  },
+  {
+   "id": "pit",
+   "name": {
+    "zh-Hant": "賽道維修站",
+    "en": "Pit Garage"
+   },
+   "sceneFile": "pit/pit.json",
+   "thumbnail": "pit/thumb.jpg",
+   "bytes": 554457,
+   "triangles": 14936,
+   "materialCount": 6,
+   "optionalHighFile": null,
+   "sha256": {
+    "pit/pit.json": "1dd3fcd815104251149e6fb98e302b37f24f5c6e33dcdd9326c64705fb8087d1",
+    "pit/pit.glb": "96f4bc5520371389c26869f5bacfd842094de87d6e51d1c5a1c1dbb426460539",
+    "pit/thumb.jpg": "666cf50d4a6575ca2efc44f6c5dfc659622f0b92cd5924a1b4b88be909c1fd3f"
+   }
+  },
+  {
+   "id": "slash",
+   "name": {
+    "zh-Hant": "斜切",
+    "en": "Slash"
+   },
+   "sceneFile": "slash/slash.json",
+   "thumbnail": "slash/thumb.jpg",
+   "bytes": 293434,
+   "triangles": 8252,
+   "materialCount": 3,
+   "optionalHighFile": null,
+   "sha256": {
+    "slash/slash.json": "33adf5cd42b02d2b69e8c234e581e9ad2453d9f0acca84260b84630953e5f5a5",
+    "slash/slash.glb": "6ba0ec4b0b55349f190873de1db1c006619d7b4e360e98fdbb66857c4ff29218",
+    "slash/thumb.jpg": "d07acae12e950d36c3d02ed31af685592926ad9cfb89ec564f414d4d7eb9a9a3"
+   }
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+// 車況圖（主人手繪，2027-01-01）：從正上方看。車身分段：灰＝完好、黃＝撞凹或鬆、紅＝撞掉；四個輪胎隨磨損 灰→黃→紅，爆胎打叉，掉了只剩虛線框
+(()=>{
+ if(new URLSearchParams(location.search).get('physics')!=='next')return;
+ addEventListener('keydown',e=>{if(e.code==='KeyJ'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey)toggleRain()});
+ const phone=matchMedia('(pointer:coarse)').matches,css=document.createElement('style');css.textContent=`#nxCar{position:fixed;z-index:60;left:${phone?'calc(122px + env(safe-area-inset-left))':'184px'};top:${phone?'80px':'120px'};width:${phone?58:84}px;pointer-events:none;filter:drop-shadow(0 1px 2px #000a)}#nxCar[hidden]{display:none}body:has(#modal:not([hidden])) :is(.touch-zones,.pads,.tap-actions,#nxCar,#nxBar,#nxTune,#nxInfo,#nxLoad,#nxHint){display:none!important}#nxCar *{vector-effect:non-scaling-stroke}`;document.head.append(css);
+ const box=document.createElement('div');box.id='nxCar';box.hidden=true;
+ const L=(id,d,w=5)=>`<path data-p="${id}" d="${d}" fill="none" stroke-width="${w}" stroke-linecap="round"/>`,A=(id,d)=>`<path data-a="${id}" d="${d}" stroke="none"/>`,T=(k,x,y)=>`<g data-t="${k}"><rect x="${x}" y="${y}" width="15" height="28" rx="3.5" stroke-width="2.5"/><path d="M${x+3} ${y+6}l9 16m0-16l-9 16" stroke="#000" stroke-width="2.5" fill="none"/></g>`;
+ box.innerHTML='<svg viewBox="0 0 92 156" style="display:block;width:100%;height:auto;max-width:none;max-height:none;margin:0">'+A('hood','M26 14H66L64 46H28Z')+A('roof','M30 58H62V92H30Z')+A('engine_cover','M30 97H62V132H30Z')+T(1,5,20)+T(0,72,20)+T(3,3,104)+T(2,74,104)
+  +L('bumper_F','M26 8Q46 3 66 8')+L('fl','M23 12V50')+L('fr','M69 12V50')+L('door_L','M23 56V96')+L('door_R','M69 56V96')+L('rl','M23 102V140')+L('rr','M69 102V140')+L('wing','M28 141H64',4)+L('bumper_R','M25 149Q46 153 67 149')+L('mirror_L','M14 58L20 55',5)+L('mirror_R','M78 58L72 55',5)+'</svg>';document.body.append(box);
+ const G='#c9ced6',Y='#ffd21f',R='#ff3326',q=s=>box.querySelector(s),mix=(a,b,t)=>`rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*t))})`,heat=w=>w<.5?mix([201,206,214],[255,210,31],w/.5):mix([255,210,31],[255,51,38],Math.min(1,(w-.5)/.38));
+ const ZONE=[['bumper_F',p=>p[1]<-2],['bumper_R',p=>p[1]>1.95],['hood',p=>p[1]<-1.1&&p[2]>.62&&Math.abs(p[0])<.7],['roof',p=>p[2]>.98],['engine_cover',p=>p[1]>.4&&p[2]>.8&&Math.abs(p[0])<.65],['fl',p=>p[0]>0&&p[1]<-.95],['fr',p=>p[0]<0&&p[1]<-.95],['rl',p=>p[0]>0&&p[1]>.55],['rr',p=>p[0]<0&&p[1]>.55],['door_L',p=>p[0]>0],['door_R',p=>p[0]<=0]];
+ // 永遠貼在小地圖右邊、跟它一樣高，不管螢幕多大
+ const map=document.querySelector('#map');let spot='';const stick=()=>{const b=map?.getBoundingClientRect();if(!b||b.height<30)return;const h=Math.max(70,Math.min(150,b.height)),w=h*92/156,key=[b.right,b.top,h].map(Math.round).join();if(key===spot)return;spot=key;box.style.left=b.right+8+'px';box.style.top=b.top+(b.height-h)/2+'px';box.style.width=w+'px'};
+ let old='';setInterval(()=>{if(!box.hidden)stick();let m=null;try{m=document.body.dataset.screen==='racing'&&sim?.rigid?.next?sim.me:null}catch{}box.hidden=!m?.phys;if(!m?.phys)return;const r=m.damageRig,s={};
+  for(const d of r?.dents||[])if(d.depth>.012){const z=ZONE.find(z=>z[1](d.point));if(z)s[z[0]]=1}for(const p of r?.panels||[])if(p.state!=='fixed')s[p.def.id]=p.state==='off'?2:Math.max(1,s[p.def.id]||0);
+  const w=m.phys.wheels.map(x=>x.tire>1.5?'off':x.tire>.5?'burst':Math.round((x.wear||0)*25)/25),key=JSON.stringify([s,w]);if(key===old)return;old=key;
+  for(const e of box.querySelectorAll('[data-p]'))e.setAttribute('stroke',[G,Y,R][s[e.dataset.p]||0]);for(const e of box.querySelectorAll('[data-a]')){const k=s[e.dataset.a]||0;e.setAttribute('fill',['#ffffff14','#ffd21f8c','#ff3326a6'][k])}
+  w.forEach((x,j)=>{const g=q(`[data-t="${j}"]`),[b,c]=g.children;b.setAttribute('fill',x==='off'?'none':x==='burst'?R:x<.04?'#0006':heat(x));b.setAttribute('stroke',x==='off'?R:G);b.setAttribute('stroke-dasharray',x==='off'?'3 3':'none');c.style.display=x==='burst'?'':'none'})},150);
+})();

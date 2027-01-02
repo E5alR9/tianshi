@@ -1,0 +1,225 @@
+{
+ "version": 1,
+ "metersPerUnit": 1,
+ "camera": {
+  "target": [
+   0,
+   0,
+   0.62
+  ],
+  "distance": 8.14,
+  "pitchDeg": 9.4,
+  "verticalFovDeg": 30.4,
+  "aspect": 1.7778,
+  "carNoseAzimuthDeg": 225,
+  "zoomMin": 0.75,
+  "zoomMax": 1.3
+ },
+ "room": {
+  "floorRadius": 12.78,
+  "coveRadius": 3.0,
+  "wallHeight": 14.0,
+  "floorTint": 1.0,
+  "floorRoughness": 0.22,
+  "floorSpecular": 0.006,
+  "carReflection": 0.42
+ },
+ "ambient": [
+  0.03,
+  0.0305,
+  0.0325
+ ],
+ "washes": [
+  {
+   "position": [
+    4.4,
+    6.0,
+    0
+   ],
+   "sigma": [
+    5.4,
+    4.8,
+    2
+   ],
+   "radiance": [
+    0.096,
+    0.074,
+    0.053
+   ]
+  },
+  {
+   "position": [
+    -0.5,
+    -0.5,
+    0
+   ],
+   "sigma": [
+    9,
+    9,
+    2
+   ],
+   "radiance": [
+    0.05,
+    0.052,
+    0.056
+   ]
+  },
+  {
+   "position": [
+    0.1,
+    1.6,
+    0
+   ],
+   "sigma": [
+    5.6,
+    5.6,
+    1.3
+   ],
+   "radiance": [
+    0.088,
+    0.086,
+    0.085
+   ]
+  }
+ ],
+ "ring": {
+  "radius": 4.6,
+  "width": 0.016,
+  "radiance": [
+   0.34,
+   0.29,
+   0.23
+  ]
+ },
+ "lights": [
+  {
+   "center": [
+    -3.3,
+    -2.0,
+    4.7
+   ],
+   "halfU": [
+    -1.5451,
+    2.5715,
+    0.0
+   ],
+   "halfV": [
+    0.3433,
+    0.2063,
+    0.3769
+   ],
+   "radiance": [
+    3.1,
+    3.5,
+    4.1
+   ]
+  },
+  {
+   "center": [
+    0.2,
+    3.6,
+    3.55
+   ],
+   "halfU": [
+    2.889,
+    0.2528,
+    0.0
+   ],
+   "halfV": [
+    0.0222,
+    -0.2539,
+    0.3083
+   ],
+   "radiance": [
+    8.5,
+    5.6,
+    3.2
+   ]
+  },
+  {
+   "center": [
+    4.3,
+    1.3,
+    4.25
+   ],
+   "halfU": [
+    -1.5456,
+    3.4715,
+    0.0
+   ],
+   "halfV": [
+    0.1389,
+    0.0618,
+    -0.1857
+   ],
+   "radiance": [
+    19,
+    13.6,
+    8.6
+   ]
+  },
+  {
+   "center": [
+    6.6,
+    -0.8,
+    4.1
+   ],
+   "halfU": [
+    -0.5606,
+    4.5657,
+    0.0
+   ],
+   "halfV": [
+    0.0629,
+    0.0077,
+    -0.1135
+   ],
+   "radiance": [
+    13.0,
+    10.4,
+    7.8
+   ]
+  },
+  {
+   "center": [
+    1.2,
+    -5.9,
+    4.5
+   ],
+   "halfU": [
+    3.1922,
+    0.2232,
+    0.0
+   ],
+   "halfV": [
+    0.0116,
+    -0.1666,
+    -0.2492
+   ],
+   "radiance": [
+    2.3,
+    2.6,
+    3.1
+   ]
+  }
+ ],
+ "bars": [],
+ "exposure": 0.88,
+ "props": {
+  "file": "terrace.glb",
+  "lighting": "baked"
+ },
+ "backdrop": {
+  "file": "terrace-sky.jpg",
+  "radius": 60,
+  "zRange": [
+   -18,
+   30
+  ],
+  "centerAzimuthDeg": 90,
+  "spanDeg": 360,
+  "intensity": 1.6,
+  "wrapS": "repeat",
+  "wrapT": "clamp-to-edge"
+ }
+}
